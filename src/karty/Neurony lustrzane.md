@@ -1,37 +1,35 @@
 ---
 tytuł: Neurony lustrzane
-dyscyplina: socjologia
+dyscyplina: biologia
 rodziny:
 - '[[Umysły innych]]'
-- '[[Wspólna intencjonalność]]'
-głębokość:
-- komórka
-- sieć mózgowa
-opis: 'Neurony lustrzane (ang. mirror neurons) w korze przedruchowej makaka są aktywne zarówno wtedy, gdy małpa chwyta przedmiot, jak wtedy, gdy patrzy na podobny ruch człowieka. U ludzi pojedyncze neurony aktywne przy wykonaniu i obserwacji ruchu zarejestrowano w dodatkowym polu ruchowym i w hipokampie. Metaanaliza badań fMRI oddziela system lustrzany, aktywny przy widoku ruchu ciała, od sieci mentalizacji, aktywnej przy wnioskowaniu o celach i przekonaniach.'
-myśl: 'Machnięcie ręką może przywoływać taksówkę albo odganiać osę, więc zamiar widzianego ruchu wybierasz z kontekstu, a ruch ciała i cudze przekonania to domeny uzupełniających się systemów: lustrzanego i [[Konstruowanie innych umysłów|mentalizacji]].'
+- '[[Współpraca i konflikt]]'
 sieci:
 - kod: DAN
-  powód: 'Metaanaliza ponad 200 badań fMRI lokuje system lustrzany w przedniej części bruzdy śródciemieniowej i w korze przedruchowej (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->, a bruzda śródciemieniowa należy do grzbietowej sieci uwagi (Corbetta i Shulman 2002)<!--[s:corbetta2002-dorsal-ips-fef-ventral-tpj]-->.'
+  powód: 'Patrzysz, jak barista chwyta kubek. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi. Według metaanalizy Van Overwalle''a i Baetens, opartej na ponad 200 badaniach funkcjonalnego rezonansu magnetycznego, system lustrzany tworzą przednia część bruzdy śródciemieniowej i kora przedruchowa (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->. Bruzdę śródciemieniową Corbetta i Shulman zaliczają do sieci grzbietowej uwagi (Corbetta i Shulman 2002)<!--[s:corbetta2002-dorsal-ips-fef-ventral-tpj]-->.'
 - kod: DMN
-  powód: 'Sieć mentalizacji, czyli skrzyżowanie skroniowo-ciemieniowe, przyśrodkowa kora przedczołowa i przedklinek, jest aktywna przy wnioskowaniu o celach i przekonaniach (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->, a grzbietowo-przyśrodkowa część sieci domyślnej pokrywa się z mapami mentalizacji (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->.'
+  powód: 'Zastanawiasz się, czy znajomy, który nie odpisał, jest na Ciebie zły. W spójnej kognitywistyce to aktywność sieci domyślnej. Van Overwalle i Baetens wiążą wnioskowanie o celach i przekonaniach z systemem mentalizacji, czyli ze skrzyżowaniem skroniowo-ciemieniowym, przyśrodkową korą przedczołową i przedklinkiem (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->. Według Andrews-Hanny, Smallwooda i Sprenga grzbietowo-przyśrodkowa część sieci domyślnej pokrywa się z mapami metaanaliz mentalizacji (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'Gallese i in. 1996: neurony lustrzane w obszarze F5 makaka'
+- tytuł: 'Gallese i in. 1996: Action recognition in the premotor cortex'
   url: https://doi.org/10.1093/brain/119.2.593
 - tytuł: 'Rizzolatti i Craighero 2004: The mirror-neuron system'
   url: https://doi.org/10.1146/annurev.neuro.27.070203.144230
-- tytuł: 'Mukamel i in. 2010: pojedyncze neurony człowieka przy wykonaniu i obserwacji ruchu'
+- tytuł: 'Mukamel i in. 2010: Single-neuron responses in humans during execution and observation of actions'
   url: https://doi.org/10.1016/j.cub.2010.02.045
-- tytuł: 'Van Overwalle i Baetens 2009: metaanaliza systemu lustrzanego i mentalizacji'
+- tytuł: 'Van Overwalle i Baetens 2009: Understanding others'' actions and goals by mirror and mentalizing systems: a meta-analysis'
   url: https://doi.org/10.1016/j.neuroimage.2009.06.009
-- tytuł: 'Kilner, Friston i Frith 2007: system lustrzany w kodowaniu predykcyjnym'
+- tytuł: 'Kilner, Friston i Frith 2007: Predictive coding: an account of the mirror neuron system'
   url: https://doi.org/10.1007/s10339-007-0170-2
 rekordy:
 - kilner_2007
+stan: gotowa
 ---
-W korze przedruchowej dwóch makaków, w obszarze F5, zespół Vittoria Gallesego zarejestrował aktywność 532 neuronów, a 92 z nich były aktywne zarówno wtedy, gdy małpa wykonywała ruch, jak wtedy, gdy patrzyła, jak podobny ruch wykonuje człowiek prowadzący badanie. Te neurony lustrzane (ang. mirror neurons) odpowiadały najczęściej na chwytanie, manipulowanie i odkładanie przedmiotów, reagowały na rękę albo usta działające na przedmiot, a widok samej ręki albo samego przedmiotu, nawet jedzenia, zostawiał je obojętnymi (Gallese i in. 1996)<!--[s:gallese1996-mirror-neurons-perform-and-observe]-->.
+Neurony lustrzane (ang. mirror neurons) to neurony aktywne zarówno wtedy, gdy małpa wykonuje czynność, jak wtedy, gdy widzi podobną czynność wykonywaną przez kogoś innego (Gallese i in. 1996)<!--[s:gallese1996-mirror-neurons-perform-and-observe]-->. W korze przedruchowej dwóch makaków, w obszarze F5, zespół Vittoria Gallesego zarejestrował aktywność 532 neuronów, a 92 z nich były aktywne zarówno wtedy, gdy małpa wykonywała czynność, jak wtedy, gdy patrzyła, jak podobną czynność wykonuje człowiek prowadzący badanie. Te neurony odpowiadały najczęściej na chwytanie, manipulowanie i odkładanie przedmiotów. Do pobudzenia widokiem potrzebowały interakcji działającego z przedmiotem, bo widok samego działającego albo samego przedmiotu, nawet jedzenia, zostawiał je obojętnymi.
 
 Przegląd z 2004 roku opiera system lustrzany człowieka, z rdzeniem w przedniej części dolnego płacika ciemieniowego, dolnej części zakrętu przedśrodkowego i tylnej części zakrętu czołowego dolnego, na dowodach pośrednich, bo pojedynczych neuronów w tych obszarach u ludzi wtedy nie rejestrowano (Rizzolatti i Craighero 2004)<!--[s:rizzolatti2004-human-mirror-evidence-indirect]-->. Pojedyncze neurony aktywne zarówno przy wykonaniu, jak przy obserwacji chwytu i mimiki emocji zarejestrowano u pacjentów później, w dodatkowym polu ruchowym oraz w hipokampie i jego otoczeniu (Mukamel i in. 2010)<!--[s:mukamel2010-mirror-responses-sma-mtl]-->.
 
-Ten sam ruch może jednak wynikać z różnych zamiarów. Ktoś na ulicy nagle macha ręką, a Ty rozstrzygasz, czy przywołuje taksówkę, czy odgania osę. Kilner, Friston i Frith opisują system lustrzany w ujęciu [[Kodowanie predykcyjne|kodowania predykcyjnego]], w którym najbardziej prawdopodobną przyczynę widzianego ruchu daje minimalizacja zaskoczenia (ang. prediction error) na wszystkich poziomach hierarchii kory zaangażowanych w obserwację (Kilner, Friston i Frith 2007)<!--[s:kilner2007-same-kinematics-different-intentions]-->. Metaanaliza ponad 200 badań fMRI pokazuje, że system lustrzany jest aktywny, kiedy widzisz ruch części ciała, a sieć mentalizacji (ang. mentalizing network), kiedy zachowanie przedstawione abstrakcyjnie pozwala wnioskować o celach, przekonaniach albo kwestiach moralnych. Oba systemy rzadko są aktywne jednocześnie, więc autorzy uznają je za uzupełniające się (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->. Kiedy widzisz machającą rękę, budujesz więc [[Konstruowanie innych umysłów|model cudzego zamiaru]] z ruchu i z kontekstu.
+Ten sam ruch może jednak wynikać z różnych zamiarów. Ktoś na ulicy nagle macha ręką, a Ty rozstrzygasz, czy przywołuje taksówkę, czy odgania osę. Kilner, Friston i Frith opisują system lustrzany w ujęciu [[Kodowanie predykcyjne|kodowania predykcyjnego]], w którym najbardziej prawdopodobną przyczynę widzianego ruchu daje minimalizacja [[Zaskoczenie|zaskoczenia]] (ang. prediction error) na wszystkich poziomach hierarchii kory zaangażowanych w obserwację (Kilner, Friston i Frith 2007)<!--[s:kilner2007-same-kinematics-different-intentions]-->. Według metaanalizy Van Overwalle'a i Baetens, opartej na ponad 200 badaniach funkcjonalnego rezonansu magnetycznego (ang. functional magnetic resonance imaging, fMRI), system lustrzany jest aktywny, kiedy widzisz ruch części ciała. System mentalizacji (ang. mentalizing system) jest według nich aktywny, kiedy zachowanie przedstawione abstrakcyjnie pozwala wnioskować o celach, przekonaniach albo kwestiach moralnych. Oba systemy rzadko są aktywne jednocześnie, więc autorzy uznają je za uzupełniające się (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->.
+
+W [[Kognitywistyka|spójnej kognitywistyce]] Twoje [[Modele Mentalne|Modele Mentalne]] cudzych zamiarów, część [[Konstruowanie innych umysłów|konstruowania innych umysłów]], kształtują się z widzianych ruchów i z kontekstu. Kiedy widzisz machającą rękę, polegasz na nich, żeby rozstrzygnąć, co ten ruch znaczy.

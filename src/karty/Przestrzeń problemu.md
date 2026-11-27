@@ -3,14 +3,9 @@ tytuł: Przestrzeń problemu
 dyscyplina: psychologia
 rodziny:
 - '[[Rozwiązywanie problemów i planowanie]]'
-głębokość:
-- organizm
-- sieć mózgowa
-opis: 'Allen Newell i Herbert Simon opisali rozwiązywanie nieznanych problemów jako przeszukiwanie przestrzeni problemu (problem space), w której operator przenosi z jednego stanu do drugiego, a strategia wybiera operator. U doświadczonych projektantów przestrzeń problemu i przestrzeń rozwiązań rozwijają się razem. Olgierd Borowiecki rysuje taką przestrzeń jako stany połączone algorytmami.'
-myśl: 'Problem to mapa stanów i przejść między nimi, a w twórczym projektowaniu ta mapa rozwija się razem z rozwiązaniem.'
 sieci:
 - kod: CN
-  powód: 'Metaanaliza 31 zbiorów danych z zadaniem planowania Wieża Londynu (Tower of London) wskazała obustronnie środkową część grzbietowo-bocznej kory przedczołowej i dolną korę ciemieniową, a także między innymi przedklinek i jądro ogoniaste (Nitschke i in. 2017)<!--[s:nitschke2017-planning-mid-dlpfc-parietal]-->.'
+  powód: 'Planujesz, w jakiej kolejności przestawić meble, żeby zmieścić szafę. W spójnej kognitywistyce to aktywność sieci kontroli. W metaanalizie 31 zbiorów danych z zadaniem planowania Wieża Londynu (ang. Tower of London) Nitschke i współpracownicy znaleźli obustronny udział środkowej części grzbietowo-bocznej kory przedczołowej i dolnej kory ciemieniowej, a także między innymi przedklinka i jądra ogoniastego (Nitschke i in. 2017)<!--[s:nitschke2017-planning-mid-dlpfc-parietal]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -21,17 +16,16 @@ materiały:
   url: https://doi.org/10.1016/S0142-694X(01)00009-6
 - tytuł: 'Ohlsson 2012: The Problems with Problem Solving'
   url: https://doi.org/10.7771/1932-6246.1144
-- tytuł: 'Nitschke i in. 2017: metaanaliza planowania w Wieży Londynu'
+- tytuł: 'Nitschke i in. 2017: A meta-analysis on the neural basis of planning: Activation likelihood estimation of functional brain imaging results in the Tower of London task'
   url: https://doi.org/10.1002/hbm.23368
 rekordy:
-- obraz_mozgi-wlasne-states-and-algorithms
-- obraz_mozgi-wlasne-states-and-algorithms-2
 - product-bytes_problem-solution-space_dLcVHLiN2yo
+stan: gotowa
 ---
-Na szkicu Olgierda Borowieckiego kwadraty to stany (STATE), a zygzakowate linie między nimi to algorytmy (ALGORITHM). Stany od S1 do S5 tworzą pętlę, od S3 odchodzi boczny stan S3', a w kolejnej wersji szkicu długi algorytm As prowadzi z S1 prosto do S3, skrótem z pominięciem S2.
+Przestrzeń problemu (ang. problem space) to reprezentacja możliwych rozwiązań, w której każde zastosowanie operatora przenosi Cię z jednego stanu problemu do innego (Ohlsson 2012)<!--[s:ohlsson2012-operator-state-to-state]-->. W grze planszowej stanem jest układ na planszy, a operatorem dozwolony ruch. Ohlsson nazywa tę reprezentację generatywną, a wyborem operatora kieruje w niej strategia przeszukiwania.
 
-Stany połączone przejściami to także słownik Allena Newella i Herberta Simona. Według Stellana Ohlssona ich główny trwały wkład to teoria, że ludzie rozwiązują problemy, przeszukując heurystycznie przestrzeń problemu (problem space) (Ohlsson 2012)<!--[s:ohlsson2012-heuristic-search-problem-space]-->. Przestrzeń problemu to generatywna reprezentacja możliwych rozwiązań, każde zastosowanie operatora przenosi Cię z jednego stanu problemu do innego, a operator wybiera strategia przeszukiwania (Ohlsson 2012)<!--[s:ohlsson2012-operator-state-to-state]-->. W grze planszowej stanem jest układ na planszy, operatorem dozwolony ruch, a reguły ruchów często [[Makro - strategia z modeli|odkrywasz]] z kolejnych posunięć.
+Według Stellana Ohlssona główny trwały wkład Allena Newella i Herberta Simona to teoria, że ludzie rozwiązują problemy, przeszukując heurystycznie przestrzeń problemu (Ohlsson 2012)<!--[s:ohlsson2012-heuristic-search-problem-space]-->. Ta teoria pozostaje według niego podstawą rozumienia, jak ludzie rozwiązują nieznane problemy, ale jest poważnie niepełna. Na początku lat 70. Newell i Simon zaproponowali, by badania skupiły się na pytaniu, skąd biorą się przestrzenie problemów i strategie przeszukiwania.
 
-Valerio Zanini radzi zespołom produktowym najpierw zrozumieć przestrzeń problemu, a dopiero potem przejść do przestrzeni rozwiązań, bo zespół, który od razu buduje pierwszy pomysł, dowiaduje się za późno, czy był trafny (Zanini 2020)<!--[s:zanini2020-understand-problem-space-first]-->. Kees Dorst i Nigel Cross, analizując protokoły dziewięciu doświadczonych projektantów przemysłowych, opisali twórcze projektowanie jako współewolucję (co-evolution) przestrzeni problemu i przestrzeni rozwiązań, które rozwijają się razem (Dorst i Cross 2001)<!--[s:dorst2001-coevolution-problem-solution-spaces]-->.
+W projektowaniu i w zarządzaniu produktem przestrzenią problemu nazywa się co innego, samo sformułowanie problemu, które oddziela się od przestrzeni rozwiązań (Zanini 2020; Dorst i Cross 2001)<!--[s:zanini2020-understand-problem-space-first]--><!--[s:dorst2001-coevolution-problem-solution-spaces]-->. Valerio Zanini radzi zespołom produktowym najpierw zrozumieć przestrzeń problemu, a dopiero potem przejść do przestrzeni rozwiązań, bo zespół, który od razu buduje pierwszy pomysł, dowiaduje się za późno, czy był trafny (Zanini 2020)<!--[s:zanini2020-understand-problem-space-first]-->. Kees Dorst i Nigel Cross, analizując protokoły dziewięciu doświadczonych projektantów przemysłowych, zastosowali swoje obserwacje do modelu twórczego projektowania jako współewolucji (ang. co-evolution) przestrzeni problemu i przestrzeni rozwiązań. Według autorów obserwacje potwierdziły ogólną trafność tego modelu (Dorst i Cross 2001)<!--[s:dorst2001-coevolution-problem-solution-spaces]-->.
 
-Na początku lat 70. Newell i Simon wskazali dziedzinie pytanie, skąd biorą się przestrzenie problemów i strategie przeszukiwania (Ohlsson 2012)<!--[s:ohlsson2012-heuristic-search-problem-space]-->. Nawet [[Planowanie pająka Portia|pająki skaczące]] po zejściu z wieży wybierały pomost prowadzący do niewidocznej już ofiary, a Fiona Cross i Robert Jackson widzą w tym poznanie oparte na reprezentacji (Cross i Jackson 2016)<!--[s:cross2016-15-species-correct-walkway]-->.
+[[Planowanie pająka Portia|Pająki skaczące]] z 15 gatunków polujących na inne pająki po zejściu z wieży istotnie częściej wybierały pomost prowadzący do niewidocznej już ofiary, a Fiona Cross i Robert Jackson proponują uznać to za przykład poznania opartego na reprezentacji (Cross i Jackson 2016)<!--[s:cross2016-15-species-correct-walkway]-->.

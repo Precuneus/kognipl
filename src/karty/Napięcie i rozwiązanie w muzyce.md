@@ -3,29 +3,33 @@ tytuł: Napięcie i rozwiązanie w muzyce
 dyscyplina: psychologia
 rodziny:
 - '[[Muzyka]]'
-głębokość:
-- organizm
-- komórka
-opis: Muzyka ustanawia tonację, która brzmi jak dom, oddala się od niej przez interwały i akordy ciągnące ku rozwiązaniu, a potem zwykle do niej wraca. W badaniu PET przy szczycie emocji podczas słuchania prążkowie uwalniało dopaminę, a w fazie antycypacji tego szczytu bardziej angażowało się jądro ogoniaste, w samym szczycie jądro półleżące.
-myśl: 'Jądro ogoniaste angażuje się już w antycypacji szczytu emocji przy muzyce, więc część przyjemności z napięcia i rozwiązania to być może [[Predykcja|predykcja]] powrotu do tonacji, która brzmi jak dom.'
-sieci: []
-bez_sieci: 'Dopamina przy muzyce uwalnia się w prążkowiu, a jego części dzielą się czasem: jądro ogoniaste w antycypacji, jądro półleżące w szczycie emocji (Salimpoor i in. 2011)<!--[s:salimpoor2011-caudate-anticipation-accumbens-peak]-->; to jądra podkorowe spoza map sieci kory.'
+sieci:
+- kod: LIM
+  powód: 'Utwór zawisa przed ostatnim akordem, a Ciebie coś ciągnie ku jego rozwiązaniu. W spójnej kognitywistyce to aktywność sieci limbicznej, którą tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Lehne, Rohrmeier i Koelsch znaleźli aktywność związaną z napięciem muzycznym w lewej bocznej korze okołooczodołowej, w części oczodołowej zakrętu czołowego dolnego (Lehne, Rohrmeier i Koelsch 2014)<!--[s:lehne2014-tension-flow-lateral-ofc-amygdala]-->.'
+bez_sieci: ''
 ryciny: []
 materiały:
 - tytuł: 'GST Channel, music theory is witchcraft'
   url: https://youtu.be/7mLqpA-PMwM?t=25
   czas: 0:25–2:17 (1:52)
-- tytuł: 'Vsauce, What Is The Scariest Thing? (dysonans i tryton)'
+- tytuł: 'Vsauce (Mind Field), What Is The Scariest Thing?'
   url: https://youtu.be/9Vmwsg8Eabo?t=1181
   czas: 19:41–22:00 (2:19)
+- tytuł: 'Lehne i Koelsch 2015: Toward a general psychological model of tension and suspense'
+  url: https://doi.org/10.3389/fpsyg.2015.00079
+- tytuł: 'Lehne, Rohrmeier i Koelsch 2014: Tension-related activity in the orbitofrontal cortex and amygdala: an fMRI study with music'
+  url: https://doi.org/10.1093/scan/nst141
 - tytuł: 'Salimpoor i in. 2011: Anatomically distinct dopamine release during anticipation and experience of peak emotion to music'
   url: https://doi.org/10.1038/nn.2726
 rekordy:
 - gst-channel_music-theory-witchcraft_7mLqpA-PMwM
 - vsauce_scariest-thing_9Vmwsg8Eabo
+stan: gotowa
 ---
-Melodia zaczyna od dźwięku, który słyszysz jako dom, oddala się od niego i zwykle wraca. Tryton dzieli oktawę na pół, więc to najdalszy punkt od domu, a każdy krok za trytonem prowadzi już z powrotem. Tryton, akord zwiększony i akord zmniejszony brzmią jak strefy przejściowe, w których trudno się zatrzymać, bo ciągną ku rozwiązaniu.
+Napięcie w muzyce (ang. musical tension) to doświadczenie, które budzą dysonans i brzmienia niestabilne, a rozwiązanie (ang. resolution) to odprężenie przy brzmieniu stabilnym i konsonansowym (Lehne i Koelsch 2015)<!--[s:lehne2015-musical-instability-tension-stable-resolution]-->. Lehne i Koelsch piszą, za badaniami Lerdahla i Krumhansl, że akordy odbiegające od tonacji ustanowionej w utworze brzmią mniej stabilnie i budzą większe napięcie niż akordy z tej tonacji. Muzykę tonalną Lehne, Rohrmeier i Koelsch opisują jako ciągły przepływ napięcia i rozwiązania, ściśle związany z [[Predykcja|predykcją]], który w dużej mierze pośredniczy w emocjach budzonych przez muzykę (Lehne, Rohrmeier i Koelsch 2014)<!--[s:lehne2014-tension-flow-lateral-ofc-amygdala]-->.
 
-Pozytonowa tomografia emisyjna (ang. positron emission tomography, PET) pokazała u słuchaczy uwalnianie dopaminy w prążkowiu (ang. striatum) przy szczycie pobudzenia emocjonalnego podczas słuchania muzyki (Salimpoor i in. 2011)<!--[s:salimpoor2011-caudate-anticipation-accumbens-peak]-->. Rezonans czynnościowy (ang. functional magnetic resonance imaging, fMRI) z tymi samymi utworami i słuchaczami rozdzielił przebieg w czasie: jądro ogoniaste (ang. caudate nucleus) angażowało się bardziej w fazie antycypacji szczytu, jądro półleżące (ang. nucleus accumbens) w czasie samego szczytu (Salimpoor i in. 2011)<!--[s:salimpoor2011-caudate-anticipation-accumbens-peak]-->. Antycypacja abstrakcyjnej nagrody może więc uwalniać dopaminę w innej drodze anatomicznej niż ta, która towarzyszy samej przyjemności (Salimpoor i in. 2011)<!--[s:salimpoor2011-caudate-anticipation-accumbens-peak]-->.
+W ogólnym modelu Lehnego i Koelscha napięcie, w muzyce tak samo jak w filmie czy powieści, rodzi się ze stanów konfliktu, niestabilności, dysonansu albo niepewności, które uruchamiają procesy predykcyjne skierowane ku przyszłym zdarzeniom ważnym emocjonalnie (Lehne i Koelsch 2015)<!--[s:lehne2015-tension-from-instability-predictive]-->. Predykcje w muzyce opierają się według nich na wiedzy nabytej przez lata słuchania danego systemu muzycznego, na przykład zachodniej muzyki tonalnej, oraz na wiedzy z bieżącego utworu. Za Davidem Huronem autorzy podkreślają, że napięcie przychodzi przed zdarzeniem, a [[Zaskoczenie|zaskoczenie]] po nim, kiedy zdarzenie nie spełnia predykcji (Lehne i Koelsch 2015)<!--[s:lehne2015-musical-predictions-knowledge-huron]-->.
 
-Związek antycypacji szczytu z napięciem przed rozwiązaniem harmonicznym to hipoteza, którą pomiar zostawia otwartą: muzyka oddalająca się od domu budzi w Twoich sieciach [[Predykcja|predykcję]] powrotu, a Twoje prążkowie może reagować już na nią. Rozdział antycypacji i samej przyjemności przypomina rozróżnienie z karty [[Chcenie i lubienie]], a rolę dopaminy w uczeniu się z zaskoczenia opisuje [[Dopaminowe zaskoczenie nagrodą|dopaminowe zaskoczenie nagrodą]].
+Lehne, Rohrmeier i Koelsch zebrali od słuchaczy ciągłe oceny napięcia przy czterech utworach fortepianowych, a potem w funkcjonalnym rezonansie magnetycznym (ang. functional magnetic resonance imaging, fMRI) znaleźli wzrost aktywności związany z napięciem w lewej bocznej korze okołooczodołowej. W okresach rosnącego napięcia aktywowało się też prawe ciało migdałowate (Lehne, Rohrmeier i Koelsch 2014)<!--[s:lehne2014-tension-flow-lateral-ofc-amygdala]-->. Salimpoor i współpracownicy pokazali w pozytonowej tomografii emisyjnej (ang. positron emission tomography, PET) uwalnianie dopaminy w prążkowiu (ang. striatum) słuchaczy przy szczycie pobudzenia emocjonalnego podczas słuchania muzyki (Salimpoor i in. 2011)<!--[s:salimpoor2011-caudate-anticipation-accumbens-peak]-->. W badaniu fMRI z tymi samymi utworami i słuchaczami rozdzielili przebieg w czasie. Jądro ogoniaste (ang. caudate nucleus) angażowało się bardziej w fazie antycypacji szczytu, a jądro półleżące (ang. nucleus accumbens) w czasie samego szczytu, więc według autorów antycypacja abstrakcyjnej nagrody może uwalniać dopaminę w innej drodze anatomicznej niż ta, która towarzyszy samej przyjemności.
+
+Salimpoor i współpracownicy wiązali szczyty z emocją słuchaczy, więc związek antycypacji szczytu z napięciem przed rozwiązaniem harmonicznym to hipoteza, którą ich pomiar zostawia otwartą. W [[Kognitywistyka|spójnej kognitywistyce]] napięcie, które czujesz, to aktywność Twoich sieci, a predykcje Twoich [[Modele Mentalne|Modeli Mentalnych]] muzyki, kształtowanych przez lata słuchania, obejmują już rozwiązanie. Rozdział antycypacji i samej przyjemności przypomina rozróżnienie [[Chcenie i lubienie|chcenia i lubienia]], a rolę dopaminy w uczeniu się z zaskoczenia opisuje [[Dopaminowe zaskoczenie nagrodą|dopaminowe zaskoczenie nagrodą]].

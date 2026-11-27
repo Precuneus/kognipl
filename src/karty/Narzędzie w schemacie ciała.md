@@ -3,39 +3,36 @@ tytuł: Narzędzie w schemacie ciała
 dyscyplina: psychologia
 rodziny:
 - '[[Schemat ciała i narzędzia]]'
-głębokość:
-- komórka
-- organizm
-opis: 'Po pięciu minutach zgarniania jedzenia grabiami część neuronów makaka, które odpowiadały na bodźce przy dłoni, odpowiada wzdłuż całych grabi. U ludzi myszka w dłoni przesuwa przestrzeń wokół ręki aż do ekranu, dlatego gra z awatarem nadaje się do badania ucieleśnienia (ang. embodiment).'
-myśl: 'Schemat ciała obejmuje najpewniej narzędzie, którym właśnie działasz, więc kursor i postać w [[Mózg dla ruchu|grze]] mogą stać się częścią Twojego ciała.'
 sieci:
 - kod: SMN
-  powód: 'Neurony, których pola recepcyjne objęły grabie, leżą w tylnej części zakrętu zaśrodkowego, gdzie zbiega się bioinformacja somatosensoryczna i wzrokowa (Iriki i in. 1996)<!--[s:iriki1996-rake-visual-rf-extend]-->.'
+  powód: 'Grabiami przyciągasz liście spod płotu i czujesz koniec grabi jak przedłużenie ręki. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej. Iriki, Tanaka i Iwamura znaleźli u makaków neurony, których wzrokowe pola recepcyjne przy używaniu grabi objęły całe narzędzie, w tylnej części zakrętu zaśrodkowego, gdzie zbiega się bioinformacja somatosensoryczna i wzrokowa (Iriki, Tanaka i Iwamura 1996)<!--[s:iriki1996-rake-visual-rf-extend]-->.'
 - kod: DAN
-  powód: 'Przestrzeń wokół ciała mapuje sieć obszarów czołowych i ciemieniowych, a jej zasięg rośnie, gdy działasz narzędziem (Serino 2019)<!--[s:serino2019-pps-shaped-by-tool-use]-->.'
+  powód: 'Sięgasz kijem po piłkę spod szafy. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi. Według Serina przestrzeń peripersonalną mapuje sieć obszarów czołowych i ciemieniowych, a jej zasięg może rosnąć, gdy działasz narzędziem (Serino 2019)<!--[s:serino2019-pps-shaped-by-tool-use]-->.'
 bez_sieci: ''
+obszary:
+- zakręt zaśrodkowy
 ryciny: []
 materiały:
 - tytuł: 'Anton Petrov, World''s First Tool-Using Cow Shocked Cognitive Scientists'
   url: https://youtu.be/dq3odE3OuGA?t=100
   czas: 1:40–2:20 (0:40)
-- tytuł: 'Iriki i in. 1996: neurony makaka i grabie'
+- tytuł: 'Iriki, Tanaka i Iwamura 1996: Coding of modified body schema during tool use by macaque postcentral neurones'
   url: https://doi.org/10.1097/00001756-199610020-00010
 - tytuł: 'Maravita i Iriki 2004: Tools for the body (schema)'
   url: https://doi.org/10.1016/j.tics.2003.12.008
-- tytuł: 'Bassolino i in. 2010: myszka komputerowa i przestrzeń okołoosobowa'
+- tytuł: 'Bassolino i in. 2010: Everyday use of the computer mouse extends peripersonal space representation'
   url: https://doi.org/10.1016/j.neuropsychologia.2009.11.009
-- tytuł: 'Borowiecki 2025: Embodied Pixels'
-  url: https://doi.org/10.26913/ava22503
+- tytuł: 'Holmes 2012: Does tool use extend peripersonal space? A review and re-analysis'
+  url: https://doi.org/10.1007/s00221-012-3042-7
 rekordy:
 - Iriki_1996
 - maravita_iriki_2004
-- borowiecki_2025b
 - anton-petrov_cow-tools_dq3odE3OuGA
 - obraz_informacyjne-2-figure1-1
+stan: gotowa
 ---
-Makaki japońskie przez dwa tygodnie uczyły się przyciągać grabiami jedzenie leżące poza zasięgiem ręki (Maravita i Iriki 2004)<!--[s:maravita2004-two-weeks-rake-training]-->. W tylnej części zakrętu zaśrodkowego, gdzie zbiega się bioinformacja somatosensoryczna i wzrokowa, zespół Irikiego znalazł wiele neuronów dwumodalnych, odpowiadających na dotyk dłoni i na to, co widać tuż przy niej (Iriki i in. 1996)<!--[s:iriki1996-rake-visual-rf-extend]-->. Po pięciu minutach zgarniania jedzenia grabiami wzrokowe pole recepcyjne (ang. receptive field), czyli część przestrzeni, z której bodziec pobudza neuron, obejmowało u części tych neuronów całą długość grabi, a przy biernym trzymaniu grabi zostawało przy dłoni (Maravita i Iriki 2004)<!--[s:maravita2004-rf-expansion-after-minutes]-->.
+Narzędzie w schemacie ciała to narzędzie, które po aktywnym użyciu prawdopodobnie włącza się do schematu ciała (ang. body schema), jakby dłoń wydłużyła się po jego koniec (Maravita i Iriki 2004)<!--[s:maravita2004-tools-in-body-schema]-->. Makaki japońskie przez dwa tygodnie uczyły się przyciągać grabiami jedzenie leżące poza zasięgiem ręki (Maravita i Iriki 2004)<!--[s:maravita2004-two-weeks-rake-training]-->. W tylnej części zakrętu zaśrodkowego, gdzie zbiega się [[Bioinformacja|bioinformacja]] somatosensoryczna i wzrokowa, zespół Irikiego znalazł wiele neuronów dwumodalnych, odpowiadających na dotyk dłoni i na to, co widać tuż przy niej (Iriki, Tanaka i Iwamura 1996)<!--[s:iriki1996-rake-visual-rf-extend]-->. Po pięciu minutach zgarniania jedzenia grabiami wzrokowe pole recepcyjne (ang. receptive field), czyli część przestrzeni, z której bodziec pobudza neuron, obejmowało u części tych neuronów całą długość grabi, a przy biernym trzymaniu grabi zostawało przy dłoni (Maravita i Iriki 2004)<!--[s:maravita2004-rf-expansion-after-minutes]-->. Maravita i Iriki uznają te wyniki za zgodne z włączeniem narzędzia do schematu ciała.
 
-Te wyniki zgadzają się z włączeniem narzędzia do schematu ciała (ang. body schema), tak jakby dłoń wydłużyła się aż po koniec narzędzia (Maravita i Iriki 2004)<!--[s:maravita2004-tools-in-body-schema]-->. Osoby, które na co dzień używają myszki komputerowej, siedząc przed ekranem z wolną dłonią, szybciej reagują na dotyk prawej dłoni, gdy dźwięk rozlega się przy niej, niż gdy rozlega się przy ekranie (Bassolino i in. 2010)<!--[s:bassolino2010-mouse-extends-apps]-->. Z myszką w tej dłoni, nawet trzymaną biernie, dźwięk przy ekranie przyspiesza reakcję tak samo jak dźwięk przy dłoni (Bassolino i in. 2010)<!--[s:bassolino2010-mouse-extends-apps]-->. [[Przestrzeń okołoosobowa]] (ang. peripersonal space) prawej dłoni sięga wtedy aż do ekranu, tak jak pole recepcyjne makaka sięgało końca grabi.
+W badaniu Bassolino i współpracowników 16 osób na co dzień używających myszki komputerowej, siedząc przed ekranem z wolną dłonią, szybciej reagowało na dotyk prawej dłoni, gdy dźwięk rozlegał się przy niej, niż gdy rozlegał się przy ekranie (Bassolino i in. 2010)<!--[s:bassolino2010-mouse-extends-apps]-->. Z myszką w tej dłoni, nawet trzymaną biernie, dźwięk przy ekranie przyspieszał reakcję tak samo jak dźwięk przy dłoni. Według autorów [[Przestrzeń peripersonalna|przestrzeń peripersonalna]] (ang. peripersonal space) prawej dłoni rozszerzała się wtedy w stronę ekranu. Przypomina to pole recepcyjne makaka, które po zgarnianiu jedzenia grabiami sięgało ich końca. Holmes w ponownej analizie siedmiu eksperymentów z zadaniem zgodności międzymodalnej (ang. crossmodal congruency task) w ogólnych zarysach potwierdza mimo to wcześniejszy wynik, według którego używanie narzędzia nie rozszerza dosłownie przestrzeni peripersonalnej, choć efekty były małe, a moc statystyczna niska (Holmes 2012)<!--[s:holmes2012-tool-use-not-literal-extension]-->.
 
-Awatar na ekranie staje się więc prawdopodobnie dla mózgu częścią ciała tak jak prawdziwa ręka, a gra komputerowa daje środowisko do badania poznania w postaci, w jakiej działa ono w codziennym świecie (Borowiecki 2025)<!--[s:borowiecki2025-avatar-as-body]-->. Kiedy prowadzisz postać w [[Mózg dla ruchu|grze sportowej]], Twoje modele ciała obejmują ją najpewniej tak, jak modele makaka objęły grabie, przez stałą zgodność tego, co widzisz, z tym, co robisz (Borowiecki 2025)<!--[s:borowiecki2025-avatar-as-body]-->.
+W [[Kognitywistyka|spójnej kognitywistyce]] awatar na ekranie staje się prawdopodobnie częścią schematu ciała tak jak narzędzie, a gra komputerowa daje środowisko do badania poznania w postaci, w jakiej działa ono w codziennym świecie. Kiedy prowadzisz postać w [[Mózg dla ruchu|grze sportowej]], Twoje [[Modele Mentalne|Modele Mentalne]] ciała kształtują się przy stałej zgodności tego, co widzisz, z tym, co robisz, więc obejmują ją prawdopodobnie tak, jak u makaka objęły grabie.

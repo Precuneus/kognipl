@@ -4,35 +4,36 @@ dyscyplina: socjologia
 rodziny:
 - '[[Więź i przywiązanie]]'
 - '[[Rozwój dziecka]]'
-głębokość:
-- grupa organizmów
-- organizm
-- sieć mózgowa
-opis: 'Koregulacja (ang. co-regulation) to wzajemna regulacja stanów niemowlęcia i opiekuna przez ekspresje emocji obu stron. U dzieci zdjęcie matki osłabia reakcję ciała migdałowatego, a połączenie tej struktury z korą przedczołową wygląda wtedy dojrzalej, jak u nastolatków. Według Nim Tottenham dostępność rodzica w dzieciństwie daje trwałe rusztowanie procesom emocji w mózgu.'
-myśl: 'Dziecko reguluje swoje stany najpierw przez opiekuna: zdjęcie matki osłabia reakcję jego ciała migdałowatego w latach, w których połączenie tej struktury z korą przedczołową jest jeszcze niedojrzałe.'
-sieci: []
-bez_sieci: 'Koregulacja żyje między dwoma ciałami, w wymianie ekspresji emocji (Tronick 1989)<!--[s:tronick1989-infant-caretaker-mutual-regulation]-->, a w mózgu dziecka w połączeniu ciała migdałowatego z przyśrodkową korą przedczołową, które około 10. roku życia zmienia znak z dodatniego na ujemny (Gee i in. 2013)<!--[s:gee2013-amygdala-mpfc-switch-at-ten]-->.'
+sieci:
+- kod: DMN
+  powód: 'Myślisz o mamie, która czeka na Ciebie w domu. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Gee i współpracownicy znaleźli, że przy zdjęciach matki połączenie ciała migdałowatego z korą przedczołową wyglądało u dzieci dojrzalej, jak u nastolatków (Gee i in. 2014)<!--[s:gee2014-maternal-buffering-amygdala-pfc]-->.'
+bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'HealthyGamerGG, How Your Brain Perceives Love When You Have Autism: emocjonalne lustrzenie'
+- tytuł: 'HealthyGamerGG, How Your Brain Perceives Love When You Have Autism'
   url: https://youtu.be/KlSsI2CKYaQ?t=14
   czas: 0:14–1:43 (1:29)
-- tytuł: 'Stickly, Why Do We Always Need to Pet Everything?: włókna C-dotykowe'
+- tytuł: 'Stickly, Why Do We Always Need to Pet Everything?'
   url: https://youtu.be/ZcUn_n4vmm8?t=238
   czas: 3:58–5:08 (1:10)
-- tytuł: 'Tronick 1989: emocje i komunikacja emocjonalna niemowląt'
+- tytuł: 'Tronick 1989: Emotions and emotional communication in infants'
   url: https://doi.org/10.1037/0003-066X.44.2.112
-- tytuł: 'Gee i in. 2014: matka buforuje obwód ciała migdałowatego i kory przedczołowej'
+- tytuł: 'Gee i in. 2013: A developmental shift from positive to negative connectivity in human amygdala-prefrontal circuitry'
+  url: https://doi.org/10.1523/JNEUROSCI.3446-12.2013
+- tytuł: 'Bloom i in. 2022: Age-related change in task-evoked amygdala-prefrontal circuitry: a multiverse approach with an accelerated longitudinal cohort aged 4-22 years'
+  url: https://doi.org/10.1002/hbm.25847
+- tytuł: 'Gee i in. 2014: Maternal buffering of human amygdala-prefrontal circuitry during childhood but not during adolescence'
   url: https://doi.org/10.1177/0956797614550878
-- tytuł: 'Solano Durán i Isaac 2026: dotyk matki a rozwój interocepcji'
+- tytuł: 'Solano Durán i Isaac 2026: Development of interoception: the critical role of maternal affective touch in early attachment'
   url: https://doi.org/10.3389/fnins.2026.1748486
 rekordy:
 - healthygamergg_love-autism_KlSsI2CKYaQ
 - stickly_pet-everything_ZcUn_n4vmm8
 - duran_isaac_2026
+stan: gotowa
 ---
-Niemowlę marszczy twarz i odwraca głowę, opiekunka zwalnia, ścisza głos i czeka, aż dziecko znów na nią spojrzy. Ekspresje emocji niemowlęcia i opiekuna służą według Edwarda Tronicka wzajemnej regulacji ich interakcji, czyli koregulacji (ang. co-regulation), a emocje niemowlęcia są dużo lepiej zorganizowane, niż dawniej sądzono (Tronick 1989)<!--[s:tronick1989-infant-caretaker-mutual-regulation]-->.
+Koregulacja (ang. co-regulation) to wzajemna regulacja interakcji niemowlęcia i opiekuna przez ekspresje emocji obu stron (Tronick 1989)<!--[s:tronick1989-infant-caretaker-mutual-regulation]-->. Według Edwarda Tronicka emocje niemowlęcia i jego komunikacja emocjonalna są dużo lepiej zorganizowane, niż dawniej sądzono. Niemowlę marszczy twarz i odwraca głowę, więc opiekunka zwalnia, ścisza głos i czeka, aż dziecko znów na nią spojrzy.
 
-W mózgu dziecka tę regulację widać w ciele migdałowatym. Połączenie funkcjonalne ciała migdałowatego z przyśrodkową korą przedczołową jest u osób młodszych niż 10 lat dodatnie, a od 10. roku życia ujemne (Gee i in. 2013)<!--[s:gee2013-amygdala-mpfc-switch-at-ten]-->. Kiedy dzieci oglądały zdjęcia matki, reakcja ich ciała migdałowatego słabła, a połączenie z korą przedczołową wyglądało dojrzalej, jak u nastolatków; efekt ograniczał się do dzieci, a silniejszy wpływ matki na ten obwód szedł w parze z silniejszą relacją matki z dzieckiem (Gee i in. 2014)<!--[s:gee2014-maternal-buffering-amygdala-pfc]-->. Nim Tottenham argumentuje, że dostępność rodzica w dzieciństwie daje ważne i trwałe rusztowanie procesom neuroafektywnym (Tottenham 2015)<!--[s:tottenham2015-caregiving-scaffolds-amygdala-mpfc]-->.
+W badaniu Gee i współpracowników [[Łączność funkcjonalna|połączenie funkcjonalne]] ciała migdałowatego z przyśrodkową korą przedczołową było u osób młodszych niż 10 lat dodatnie, a u starszych ujemne (Gee i in. 2013)<!--[s:gee2013-amygdala-mpfc-switch-at-ten]-->. W innym badaniu Gee i współpracowników reakcja ciała migdałowatego dzieci słabła, kiedy oglądały zdjęcia matki, a połączenie ciała migdałowatego z korą przedczołową wyglądało wtedy dojrzalej, jak u nastolatków (Gee i in. 2014)<!--[s:gee2014-maternal-buffering-amygdala-pfc]-->. Efekt ograniczał się do dzieci, a silniejszy wpływ matki na ten obwód szedł w parze z silniejszą relacją matki z dzieckiem. Bloom i współpracownicy, wśród nich Gee i Tottenham, sprawdzili, jak takie wyniki zależą od wyborów analitycznych, w podłużnej grupie 98 osób w wieku od 4 do 22 lat. Zmiana tego połączenia z wiekiem okazała się niespójna między metodami, a spójniej wychodził spadek reakcji ciała migdałowatego na twarze (Bloom i in. 2022)<!--[s:bloom2022-amygdala-mpfc-age-change-not-consistent]-->. Nim Tottenham argumentuje, że dostępność rodzica w dzieciństwie daje ważne i trwałe rusztowanie procesom neuroafektywnym (Tottenham 2015)<!--[s:tottenham2015-caregiving-scaffolds-amygdala-mpfc]-->.
 
-Solano Durán i Isaac proponują tę samą relacyjną drogę dla [[Interocepcja|interocepcji]]: wczesne przywiązanie, wspierane czułym dotykiem matki, daje kontekst, w którym bioinformacja z wnętrza ciała łączy się w ośrodkowym układzie nerwowym, a dziecko uczy się ją trafnie czuć i interpretować (Solano Durán i Isaac 2026)<!--[s:duran2026-attachment-shapes-interoception-proposal]-->. To propozycja teoretyczna, którą dane dopiero sprawdzą. Jeśli trafnie rozpoznajesz u siebie głód, niepokój czy zmęczenie, ta umiejętność mogła według tej hipotezy powstać w relacji, w [[Dotyk afektywny|dotyku]] i twarzy opiekuna.
+Solano Durán i Isaac proponują tę samą relacyjną drogę dla [[Interocepcja|interocepcji]]. Według nich wczesne przywiązanie, wspierane czułym dotykiem matki, daje kontekst, w którym ośrodkowy układ nerwowy scala to, co płynie z wnętrza ciała, a dziecko uczy się to trafnie czuć i interpretować (Solano Durán i Isaac 2026)<!--[s:duran2026-attachment-shapes-interoception-proposal]-->. To propozycja teoretyczna, którą dane dopiero sprawdzą. Jeśli trafnie rozpoznajesz u siebie głód, niepokój czy zmęczenie, ta umiejętność mogła według tej hipotezy powstać w relacji, w [[Dotyk afektywny|czułym dotyku]] matki.

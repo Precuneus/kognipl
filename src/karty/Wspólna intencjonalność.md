@@ -2,37 +2,35 @@
 tytuł: Wspólna intencjonalność
 dyscyplina: socjologia
 rodziny:
-- '[[Wspólna intencjonalność]]'
+- '[[Współpraca i konflikt]]'
 - '[[Rozwój dziecka]]'
-głębokość:
-- grupa organizmów
-- organizm
-opis: 'Wspólna intencjonalność (ang. shared intentionality) to udział z innymi we wspólnym działaniu, ze wspólnym celem, podziałem ról i wspólną uwagą. Według Michaela Tomasella i współpracowników to ona odróżnia poznanie człowieka od poznania innych gatunków, a u dziecka rozwija się przez pierwsze 14 miesięcy życia. Trzylatki po wspólnym działaniu dzielą się łupem znacznie równiej niż po nagrodzie, która spadła im z nieba, a szympansy udostępniają jedzenie partnerowi tak samo często po współpracy i bez niej.'
-myśl: 'Między 12. a 14. miesiącem życia dziecko zaczyna tworzyć z dorosłym wspólny cel i dzielić z nim role, a z takich wspólnych działań wyrastają według Tomasella symbole językowe, normy i instytucje, czyli kultura.'
-sieci: []
-bez_sieci: 'Wspólna intencjonalność żyje między osobami: we wspólnym celu, podziale ról i wspólnym polu afordancji, które komunikacja buduje i przestawia w trakcie wspólnego działania (Tison i Poirier 2021)<!--[s:tison2021-shared-fields-of-affordances]-->.'
+sieci:
+- kod: DMN
+  powód: 'Budujesz z kimś wieżę z klocków i wiesz, który klocek ta osoba poda za chwilę. W spójnej kognitywistyce to aktywność sieci domyślnej, której rola to „Ja, przeszłość i przyszłość, inni ludzie.” Spreng, Mar i Kim znaleźli obszary wspólne badaniom teorii umysłu, pamięci autobiograficznej i nawigacji, między innymi skrzyżowanie skroniowo-ciemieniowe i przedklinek (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
+bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'The Rest Is Science, The Importance Of "Soft Fascination": ognisko a kooperacja'
+- tytuł: 'The Rest Is Science, The Importance Of "Soft Fascination"'
   url: https://youtu.be/7sJLgNxGWu8?t=1848
   czas: 30:48–32:51 (2:03)
-- tytuł: 'Stickly, Why Do We Always Need to Pet Everything?: koewolucja psa i człowieka'
+- tytuł: 'Stickly, Why Do We Always Need to Pet Everything?'
   url: https://youtu.be/ZcUn_n4vmm8?t=766
   czas: 12:46–14:44 (1:58)
 - tytuł: 'Tomasello i in. 2005: Understanding and sharing intentions'
   url: https://doi.org/10.1017/S0140525X05000129
-- tytuł: 'Hamann i in. 2011: współpraca a równy podział u dzieci i szympansów'
+- tytuł: 'Hamann i in. 2011: Collaboration encourages equal sharing in children but not in chimpanzees'
   url: https://doi.org/10.1038/nature10278
-- tytuł: 'Tison i Poirier 2021: komunikacja jako wspólne pole afordancji'
+- tytuł: 'Tison i Poirier 2021: Active inference and cooperative communication: An ecological alternative to the alignment view'
   url: https://doi.org/10.3389/fpsyg.2021.708780
 rekordy:
 - the-rest-is-science_soft-fascination_7sJLgNxGWu8
 - stickly_pet-everything_ZcUn_n4vmm8
 - tison_2021
 - psouni_2019
+stan: gotowa
 ---
-Kiedy roczne dziecko podaje Ci klocek, po który sięgasz przy waszej wspólnej wieży, a potem samo kładzie następny, widzisz wspólną intencjonalność (ang. shared intentionality) w działaniu. Między 12. a 14. miesiącem życia dziecko potrafi zamienić się z dorosłym rolami i pomóc mu w jego roli, a oboje tworzą wspólny cel, ustalają wspierające się role i razem kierują uwagę na przedmioty (Tomasello i in. 2005)<!--[s:tomasello2005-joint-intentions-12-14-months]-->.
+Wspólna intencjonalność (ang. shared intentionality) to według Tomasella i współpracowników zdolność udziału z innymi we wspólnych działaniach ze wspólnymi celami i intencjami (Tomasello i in. 2005)<!--[s:tomasello2005-apes-no-joint-intentions-attention]-->. Kiedy roczne dziecko podaje Ci klocek, po który sięgasz przy waszej wspólnej wieży, a potem samo kładzie następny, widzisz ją w działaniu. W wieku 12–14 miesięcy dziecko potrafi już według nich zamienić się z dorosłym rolami i pomóc mu w jego roli, a oboje tworzą wspólny cel, ustalają wspierające się role i razem kierują uwagę na przedmioty (Tomasello i in. 2005)<!--[s:tomasello2005-joint-intentions-12-14-months]-->.
 
-Michael Tomasello i współpracownicy stawiają tezę, że kluczowa różnica między poznaniem człowieka a poznaniem innych gatunków to zdolność udziału we wspólnych działaniach ze wspólnymi celami i intencjami. Wielkie małpy rozumieją według nich podstawy działania celowego, ale w działaniach opartych na wspólnych intencjach i wspólnej uwadze nie uczestniczą (Tomasello i in. 2005)<!--[s:tomasello2005-apes-no-joint-intentions-attention]-->. Różnicę między gatunkami widać też w dzieleniu się łupem: trzylatki dzielą się z partnerem znacznie równiej po wspólnym działaniu niż po nagrodzie, która spadła im z nieba, albo po działaniu każdego osobno, a szympansy udostępniają partnerowi jedzenie tak samo często po współpracy i bez niej (Hamann i in. 2011)<!--[s:hamann2011-children-share-after-collaboration]-->. Z takich wspólnych działań wyrastają według Tomasella symbole językowe, normy społeczne i instytucje (Tomasello i in. 2005)<!--[s:tomasello2005-cultural-cognition-symbols-norms]-->, czyli kultura.
+Ta zdolność to według tych autorów kluczowa różnica między poznaniem człowieka a poznaniem innych gatunków. Wielkie małpy rozumieją według nich podstawy działania celowego, ale w działaniach opartych na wspólnych intencjach i wspólnej uwadze nie uczestniczą. Różnicę między gatunkami widać też w dzieleniu się łupem. Hamann i współpracownicy znaleźli, że trzylatki dzieliły się z partnerem znacznie równiej po wspólnym działaniu niż po nagrodzie, która spadła im z nieba, albo po działaniu każdego osobno, a szympansy udostępniały partnerowi jedzenie tak samo często po współpracy i bez niej (Hamann i in. 2011)<!--[s:hamann2011-children-share-after-collaboration]-->. Z takich wspólnych działań wyrastają według Tomasella swoiście ludzkie formy poznania kulturowego, od symboli językowych przez normy społeczne po instytucje (Tomasello i in. 2005)<!--[s:tomasello2005-cultural-cognition-symbols-norms]-->.
 
-Komunikacja w takim działaniu buduje i przestawia według Tisona i Poiriera wspólne pole afordancji (ang. field of affordances), tak by para osiągnęła lokalny cel wspólnego działania (Tison i Poirier 2021)<!--[s:tison2021-shared-fields-of-affordances]-->. Kiedy przy przeprowadzce mówisz „podnieś z tamtej strony”, zmieniasz to, na co kanapa pozwala osobie po drugiej stronie. Wspólna uwaga z dorosłym pomaga też trzylatkom i czterolatkom w [[Test fałszywych przekonań|teście fałszywych przekonań]] (Psouni i in. 2019)<!--[s:psouni2019-joint-attention-raises-fbt-pass]-->. Wspólny łup kusi zaś tych, którzy korzystają z cudzego wkładu, czyli [[Problem gapowicza|gapowiczów]].
+Komunikacja w takim działaniu buduje i przestawia według Tisona i Poiriera wspólne pole afordancji (ang. field of affordances), tak by para osiągnęła lokalny cel wspólnego działania (Tison i Poirier 2021)<!--[s:tison2021-shared-fields-of-affordances]-->. Kiedy przy przeprowadzce mówisz „podnieś z tamtej strony”, zmieniasz to, na co kanapa pozwala osobie po drugiej stronie. W badaniu Psouni i współpracowników trzylatki i czterolatki, które oglądały [[Test fałszywych przekonań|test fałszywych przekonań]] razem z dorosłym, zdawały go częściej, niż podają dane normatywne (Psouni i in. 2019)<!--[s:psouni2019-joint-attention-raises-fbt-pass]-->.

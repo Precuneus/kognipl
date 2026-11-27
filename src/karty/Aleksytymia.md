@@ -4,18 +4,13 @@ dyscyplina: psychologia
 rodziny:
 - '[[Neuroróżnorodność]]'
 - '[[Konstruowanie emocji]]'
-głębokość:
-- organizm
-- sieć mózgowa
-opis: 'Aleksytymia (ang. alexithymia) to trudność w rozpoznaniu i opisaniu własnych emocji. W metaanalizie badań kwestionariuszowych dotyczyła około połowy osób autystycznych i około 5% osób neurotypowych, a wiąże się ze słabszym odczytem stanu ciała, także poza emocjami.'
-myśl: 'Własną emocję rozpoznajesz między innymi przez odczyt ciała, więc przy słabszym odczycie, jak w aleksytymii, fala uczucia może zostać bez nazwy.'
 sieci:
 - kod: SN
-  powód: 'Przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy, obszaru sieci istotności, pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
+  powód: 'Patrzysz, jak ktoś bliski kaleczy się nożem, a w Tobie coś się ściska. W spójnej kognitywistyce to aktywność sieci istotności, z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Bird i współpracownicy znaleźli, że przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'HealthyGamerGG, rozmowa Aloka Kanojii z autystyczną rozmówczynią o miłości i aleksytymii'
+- tytuł: 'HealthyGamerGG, How Your Brain Perceives Love When You Have Autism'
   url: https://youtu.be/KlSsI2CKYaQ?t=105
   czas: 1:45–6:23 (4:38)
 - tytuł: 'Kinnaird, Stewart i Tchanturia 2019: Investigating alexithymia in autism, a systematic review and meta-analysis'
@@ -26,14 +21,17 @@ materiały:
   url: https://doi.org/10.1016/j.cortex.2016.03.021
 - tytuł: 'Bird i in. 2010: Empathic brain responses in insula are modulated by levels of alexithymia but not autism'
   url: https://doi.org/10.1093/brain/awq060
+- tytuł: 'Nicholson i in. 2018: Interoceptive impairments do not lie at the heart of autism or alexithymia'
+  url: https://doi.org/10.1037/abn0000370
 rekordy:
 - healthygamergg_love-autism_KlSsI2CKYaQ
 - 2026-10-11_cos-jak-doswiadczenie
+stan: gotowa
 ---
-Autystyczna rozmówczyni psychiatry Aloka Kanojii czuje czasem przy bliskich przyjaciołach falę uczucia i zastanawia się, czy się w kimś z nich zakochała, choć wie, że kocha ich jako przyjaciół (Kanojia, 2026)<!--[s:kanojia-love-autism-welling-feeling]-->. Każda emocja jest dla niej trochę niewyraźna, a Kanojia nazywa to ślepotą na barwy własnych stanów emocjonalnych (Kanojia, 2026)<!--[s:kanojia-colorblind-internal-state]-->.
+Aleksytymia (ang. alexithymia) to trudność w rozpoznaniu i opisaniu własnych emocji (Brewer, Cook i Bird 2016)<!--[s:brewer2016-general-interoception]-->. Według tych autorów rozpoznanie własnej emocji wymaga [[Interocepcja|interocepcji]] (ang. interoception), [[Bioinformacja|bioinformacji]] o stanie wnętrza ciała. W ich próbie 105 osób bez rozpoznania i 103 osób zgłaszających rozpoznanie psychiatryczne osoby z silniejszą aleksytymią słabiej oceniały w kwestionariuszach własną interocepcję poza emocjami i widziały więcej podobieństwa między stanami emocjonalnymi a innymi stanami ciała.
 
-Aleksytymia (ang. alexithymia) to trudność w rozpoznaniu i opisaniu własnych emocji (Brewer i in. 2016)<!--[s:brewer2016-general-interoception]-->. W metaanalizie 15 badań z Torontońską Skalą Aleksytymii, kwestionariuszem samoopisu, aleksytymię miało 49,93% osób autystycznych i 4,89% osób neurotypowych (Kinnaird i in. 2019)<!--[s:kinnaird2019-prevalence-half]-->. Geoffrey Bird i Richard Cook proponują hipotezę aleksytymii, według której trudności emocjonalne, tam gdzie występują u osób ze [[Spektrum autyzmu|spektrum autyzmu]], należą do często współwystępującej aleksytymii (Bird i Cook 2013)<!--[s:bird2013-alexithymia-hypothesis]-->.
+W metaanalizie 15 badań z Torontońską Skalą Aleksytymii, kwestionariuszem samoopisu, aleksytymię miało 49,93% osób autystycznych i 4,89% osób neurotypowych (Kinnaird, Stewart i Tchanturia 2019)<!--[s:kinnaird2019-prevalence-half]-->. Geoffrey Bird i Richard Cook proponują hipotezę aleksytymii, według której trudności emocjonalne, tam gdzie występują u osób ze [[Spektrum autyzmu|spektrum autyzmu]], wynikają z często współwystępującej z autyzmem aleksytymii (Bird i Cook 2013)<!--[s:bird2013-alexithymia-hypothesis]-->. W dwóch eksperymentach Shaha i współpracowników nietypowa trafność interocepcji szła za poziomem aleksytymii, więc autorzy przypisują trudności interoceptywne w autyzmie współwystępującej aleksytymii (Shah i in. 2016)<!--[s:shah2016-alexithymia-not-autism-ia]-->. U 137 dorosłych neurotypowych Nicholson i współpracownicy nie znaleźli związku trafności śledzenia bicia serca ani z aleksytymią, ani z cechami autyzmu (Nicholson i in. 2018)<!--[s:nicholson2018-no-ia-link-alexithymia-autism]-->. U 46 dorosłych autystycznych trafność nie była w ich badaniu słabsza niż u 48 neurotypowych, także przy współwystępującej aleksytymii.
 
-Emocję rozpoznajesz między innymi przez [[Interocepcja|interocepcję]] (ang. interoception), odczyt stanu własnego ciała (Brewer i in. 2016)<!--[s:brewer2016-general-interoception]-->. W dwóch eksperymentach nietypowa trafność interocepcji szła za poziomem aleksytymii, więc autorzy przypisują trudności interoceptywne w autyzmie współwystępującej aleksytymii (Shah i in. 2016)<!--[s:shah2016-alexithymia-not-autism-ia]-->. W próbie 105 osób bez rozpoznania i 103 osób zgłaszających rozpoznanie psychiatryczne osoby z silniejszą aleksytymią słabiej oceniały własny odczyt stanów ciała poza emocjami i widziały więcej podobieństwa między stanami emocjonalnymi a innymi stanami ciała (Brewer i in. 2016)<!--[s:brewer2016-general-interoception]-->.
+Autystyczna rozmówczyni psychiatry Aloka Kanojii, która sądzi, że ma aleksytymię, czuje czasem przy bliskich przyjaciołach falę uczucia i zastanawia się, czy się w kimś z nich zakochała, choć wie, że kocha ich jako przyjaciół (Kanojia 2026)<!--[s:kanojia-love-autism-welling-feeling]-->. Żadna emocja nie jest dla niej całkiem wyraźna, a Kanojia nazywa to ślepotą na barwy własnych stanów emocjonalnych (Kanojia 2026)<!--[s:kanojia-colorblind-internal-state]-->.
 
-Jeśli odczyt ciała jest słabszy, fala uczucia może zostać bez nazwy, a przyjaźń i zakochanie mogą przeżywać się podobnie. Jak emocję składa się ze stanu ciała i z sytuacji, opisuje [[Teoria emocji konstruowanych|teoria emocji konstruowanych]]. Według Kanojii rozpoznawania własnych emocji uczysz się od dziecka, kiedy czujesz coś, czego jeszcze nie rozumiesz, a potem widzisz tę emocję wyolbrzymioną na twarzy rodzica (Kanojia, 2026)<!--[s:kanojia-emotional-mirroring]-->.
+Jak emocję buduje się ze stanu ciała i z sytuacji, opisuje [[Teoria emocji konstruowanych|teoria emocji konstruowanych]]. Według Kanojii rozpoznawania własnych emocji uczysz się od dziecka, kiedy czujesz coś, czego jeszcze nie rozumiesz, a potem widzisz tę emocję wyolbrzymioną na twarzy rodzica (Kanojia 2026)<!--[s:kanojia-emotional-mirroring]-->. Kanojia podaje to jako obserwację klinicysty i zastrzega, że nie w każdej kulturze tak jest.

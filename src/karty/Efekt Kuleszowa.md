@@ -3,16 +3,9 @@ tytuł: Efekt Kuleszowa
 dyscyplina: psychologia
 rodziny:
 - '[[Konstruowanie emocji]]'
-głębokość:
-- organizm
-- sieć mózgowa
-opis: 'Ta sama neutralna twarz aktora wydaje się radosna, smutna albo głodna zależnie od ujęcia, z którym zestawia ją montaż. Efekt Kuleszowa (ang. Kuleshov effect) pokazuje, że emocję na cudzej twarzy składa kontekst, a współczesna replikacja potwierdza, że jakiś efekt Kuleszowa istnieje.'
-myśl: 'Emocję, którą widzisz na cudzej twarzy, składa kontekst ujęć, więc tę samą minę czytasz jako radość, smutek albo głód, a smutek nad porzuconą lampą z reklamy IKEA składasz z montażu tak, jak opisuje to [[Teoria emocji konstruowanych|teoria emocji konstruowanych]].'
 sieci:
-- kod: SN
-  powód: 'Twarze zestawione z filmem emocjonalnym dawały silniejszą odpowiedź BOLD między innymi w przednim zakręcie obręczy (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->.'
 - kod: LIM
-  powód: 'Ta sama zmiana kontekstu podnosiła odpowiedź BOLD w obu biegunach skroniowych (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->.'
+  powód: 'Ta sama twarz aktora porusza Cię inaczej po smutnej scenie, a inaczej po wesołej. W spójnej kognitywistyce to aktywność sieci limbicznej („Coś mnie przyciąga albo odpycha.”). Mobbs i współpracownicy znaleźli, że twarze zestawione z filmem emocjonalnym dawały silniejszą odpowiedź w obu biegunach skroniowych niż te same twarze zestawione z filmem neutralnym (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->. Według Uddin, Yeo i Sprenga przednie płaty skroniowe i kora okołooczodołowa to obszary nazywane czasem siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -22,7 +15,7 @@ materiały:
 - tytuł: 'Beth Roars, The Song that Proves Eminem is the Modern Day Shakespeare'
   url: https://youtu.be/OEGJ8-QNLq0?t=509
   czas: 8:29–10:23 (1:54)
-- tytuł: 'Mobbs i in. 2006: The Kuleshov Effect, kontekst a przypisywanie emocji'
+- tytuł: 'Mobbs i in. 2006: The Kuleshov Effect: the influence of contextual framing on emotional attributions'
   url: https://doi.org/10.1093/scan/nsl014
 - tytuł: 'Barratt i in. 2016: Does the Kuleshov Effect Really Exist?'
   url: https://doi.org/10.1177/0301006616638595
@@ -31,9 +24,10 @@ rekordy:
 - 2026-09-26_lampa-konstruowanie
 - 2026-09-26_zastrzezenia-do-filmow
 - beth-roars_eminem-stan_OEGJ8-QNLq0
+stan: gotowa
 ---
-Według filmowej legendy radziecki reżyser Lew Kuleszow zestawił zbliżenie neutralnej twarzy aktora z trzema kontekstami, radością, smutkiem i głodem, a widzowie widzieli w tej twarzy emocję zgodną z kontekstem. Taśma z eksperymentu zaginęła, a próby replikacji dawały wyniki sprzeczne albo niepewne (Barratt i in. 2016)<!--[s:barratt2016-kuleshov-legend-footage-lost]-->. W replikacji z 2016 roku 36 osób obejrzało po 24 sekwencje z neutralnymi twarzami w sześciu warunkach emocjonalnych. Osoby badane częściej wybierały kategorię emocji zgodną z kontekstem niż pozostałe, a oceny, czy emocja jest przyjemna i jak silnie pobudzona, wypadały zgodnie z kontekstem (Barratt i in. 2016)<!--[s:barratt2016-36-viewers-context-congruent]-->. Olgierd Borowiecki używa samej historii efektu jako lekcji o nauce: słynne twierdzenie zostaje obalone, potem częściowo przywrócone, a spór trwa.
+Efekt Kuleszowa (ang. Kuleshov effect) to zmiana emocji, którą widz dostrzega na tej samej neutralnej twarzy, zależnie od ujęcia, z którym zestawia ją montaż (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->. Według filmowej legendy radziecki reżyser Lew Kuleszow zestawił zbliżenie neutralnej twarzy aktora z trzema kontekstami, radością, smutkiem i głodem, a widzowie widzieli w tej twarzy emocję zgodną z kontekstem. Taśma z eksperymentu zaginęła, a próby replikacji dawały wyniki sprzeczne albo niepewne (Barratt i in. 2016)<!--[s:barratt2016-kuleshov-legend-footage-lost]-->. W replikacji z 2016 roku 36 osób obejrzało po 24 sekwencje z neutralnymi twarzami w sześciu warunkach emocjonalnych. Osoby badane częściej wybierały kategorię emocji zgodną z kontekstem niż pozostałe, a oceny, czy emocja jest przyjemna i jak silnie pobudzona, wypadały zgodnie z kontekstem. Według autorów tej replikacji wyniki sugerują, że jakiś efekt Kuleszowa jednak istnieje, choć ruchy oczu nie różniły się między warunkami emocjonalnymi (Barratt i in. 2016)<!--[s:barratt2016-36-viewers-context-congruent]-->.
 
-Gdy identyczne twarze zestawiano z filmem emocjonalnym, osoby badane inaczej oceniały ich minę i stan umysłu niż po zestawieniu z filmem neutralnym, a fMRI pokazywało silniejszą odpowiedź BOLD w obu biegunach skroniowych, przednim zakręcie obręczy, ciele migdałowatym i bruździe skroniowej górnej (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->. W bruździe skroniowej górnej kończy się [[Trzeci szlak wzrokowy|boczny szlak wzrokowy]], którym płynie bioinformacja o mimice i spojrzeniu. Twoje modele składają więc emocję cudzej twarzy z miny i z tego, co widzisz wokół niej, tak samo jak [[Teoria emocji konstruowanych|teoria emocji konstruowanych]] opisuje składanie każdej emocji.
+Mobbs i współpracownicy znaleźli, że po zestawieniu identycznych twarzy z filmem emocjonalnym osoby badane inaczej oceniały ich minę i stan umysłu niż po zestawieniu z filmem neutralnym. W [[Skaner MRI|funkcjonalnym rezonansie magnetycznym]] (ang. functional magnetic resonance imaging, fMRI) te same twarze po filmie emocjonalnym dawały silniejszą odpowiedź w obu biegunach skroniowych, przednim zakręcie obręczy, ciele migdałowatym i bruździe skroniowej górnej (Mobbs i in. 2006)<!--[s:mobbs2006-context-alters-face-attributions]-->. Według propozycji Pitchera i Ungerleider [[Trzeci szlak wzrokowy|trzeci szlak wzrokowy]] biegnie po bocznej powierzchni mózgu do bruzdy skroniowej górnej, która odpowiada na ruch twarzy i ciała, także na mimikę i spojrzenie (Pitcher i Ungerleider 2021)<!--[s:pitcher2021-three-visual-pathways]--><!--[s:pitcher2021-sts-moving-faces-bodies]-->. W [[Kognitywistyka|spójnej kognitywistyce]] emocja, którą widzisz na cudzej twarzy, to aktywność, w której polegasz naraz na [[Modele Mentalne|Modelach Mentalnych]] twarzy i sytuacji, kształtujących się przy każdym spotkaniu z ludźmi.
 
-Olgierd Borowiecki pokazuje na zajęciach reklamę IKEA, w której stara lampa ląduje na ulicy, gdy w domu pojawia się nowa. Na końcu mężczyzna mówi widzom, że lampa nic nie czuje, a nowa jest dużo lepsza. Olgierd pyta, skąd smutek nad lampą. Wiąże tę reklamę z konstruowaniem emocji według Barrett, z konstruowaniem znaczenia z precyzyjnie zbudowanego filmu oraz z teorią umysłu, także wobec AI. Lampa to kształt w kilku ujęciach, a porzucenie i żal składasz z montażu Ty, tak jak [[Konstruowanie innych umysłów|składasz cudze umysły]]. W dźwięku trenerka głosu Beth Roars słyszy, jak w piosence „Stan” Eminema ten sam fragment „Thank You” Dido brzmi coraz mroczniej. Jej zdaniem głos Dido trwa ten sam, a zmienia się słuchacz.
+Tak samo z kolejnych ujęć kształtuje się smutek nad wyrzuconą lampą w reklamie IKEA „Lamp” z 2002 roku, przy którym [[Konstruowanie innych umysłów|konstruujesz umysł]] przedmiotu. Trenerka głosu Beth Roars słyszy, jak w piosence „Stan” Eminema ten sam fragment „Thank You” Dido brzmi coraz mroczniej, w miarę jak rośnie kontrast między nim a głosem Eminema. Jej zdaniem głos Dido pozostaje ten sam, a zmienia się słuchacz (Beth Roars 2026)<!--[s:bethroars2026-same-sample-darker]-->.

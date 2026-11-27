@@ -3,23 +3,17 @@ tytuł: Uczenie z modelem i bez modelu
 dyscyplina: psychologia
 rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
-- '[[Cel a nawyk]]'
-głębokość:
-- sieć mózgowa
-- organizm
-opis: 'Uczenie bez modelu (ang. model-free learning) korzysta z doświadczenia wprost, przez zaskoczenie nagrodą, a uczenie z modelem (ang. model-based learning) buduje model przejść między stanami świata i ich skutków, po czym ocenia działania, przeszukując ten model. Nathaniel Daw, Yael Niv i Peter Dayan proponują, że sterowanie przejmuje ten z obu kontrolerów, którego oszacowanie powinno być w danej chwili trafniejsze, co Olgierd rozpisuje na wybór domowego zajęcia i automatyczne pójście po pranie.'
-myśl: 'Według Dawa, Niv i Dayana działanie prowadzi ten z kontrolerów, którego oszacowanie jest w danej chwili pewniejsze, kontroler bez modelu powtarzający to, co się opłaciło, albo kontroler z modelem planujący na modelu świata.'
 sieci:
 - kod: CN
-  powód: 'Zaskoczenie stanem, z którego uczy się kontroler z modelem, zespół Gläschera znalazł w aktywności bocznej kory przedczołowej (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->, rdzenia sieci kontroli (Uddin i in. 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
+  powód: 'Planujesz kolejne kroki dnia i sprawdzasz, czy plan zgadza się z tym, co zastajesz. W spójnej kognitywistyce to aktywność sieci kontroli z rdzeniem w bocznej korze przedczołowej i w przedniej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Gläscher i współpracownicy znaleźli zaskoczenie stanem, sygnał uczenia z modelem, w aktywności bocznej kory przedczołowej (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->.'
 - kod: DAN
-  powód: 'To samo zaskoczenie stanem pojawiło się w bruździe śródciemieniowej (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->, w którą sięga rdzeń sieci grzbietowej uwagi (Uddin i in. 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.'
+  powód: 'Sięgasz po klamerkę i przypinasz pranie do sznurka. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi, do której rdzenia należą górny płacik ciemieniowy z bruzdą śródciemieniową i przypuszczalne czołowe pole ruchów oczu (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. Gläscher i współpracownicy znaleźli zaskoczenie stanem, sygnał uczenia z modelem, w aktywności bruzdy śródciemieniowej (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'Daw, Niv i Dayan 2005: rywalizacja kory przedczołowej i prążkowia o sterowanie'
+- tytuł: 'Daw, Niv i Dayan 2005: Uncertainty-based competition between prefrontal and dorsolateral striatal systems for behavioral control'
   url: https://doi.org/10.1038/nn1560
-- tytuł: 'Gläscher i in. 2010: zaskoczenie stanem i zaskoczenie nagrodą w mózgu'
+- tytuł: 'Gläscher i in. 2010: States versus rewards: dissociable neural prediction error signals underlying model-based and model-free reinforcement learning'
   url: https://doi.org/10.1016/j.neuron.2010.04.016
 - tytuł: 'Dolan i Dayan 2013: Goals and habits in the brain'
   url: https://doi.org/10.1016/j.neuron.2013.09.007
@@ -27,9 +21,12 @@ rekordy:
 - obraz_mozgi-wlasne-untitled
 - obraz_mozgi-wlasne-mb-and-mf-controllers-in-the-brain-drawio-3
 - glascher_2010
+stan: gotowa
 ---
-Na szkicu Olgierda o tym, czym zająć się w domu, kuchnią, salonem czy szafą, decyduje namysł nad godziną, dniem i tym, co zrobiła już druga osoba. Pójście do łazienki po pranie odbywa się potem automatycznie, a przy praniu namysł wraca z pytaniem o słońce, od którego zależy, czy pranie zawiśnie na balkonie, czy na tarasie. Namysł Olgierd podpisuje jako kontroler z modelem (ang. model-based), a automatyczne wykonanie jako kontroler bez modelu (ang. model-free). Na drugim schemacie przypisuje pierwszemu planowanie, wyobraźnię i ukierunkowaną eksplorację, a drugiemu nawyki, automatyzm i [[Eksploracja i eksploatacja|eksploatację]].
+Uczenie bez modelu (ang. model-free learning) korzysta z doświadczenia wprost, przez [[Zaskoczenie|zaskoczenie]] nagrodą (ang. reward prediction error), a uczenie z modelem (ang. model-based learning) ocenia działania, przeszukując model świata (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->. W uczeniu z modelem centralną rolę gra według Gläschera i współpracowników zaskoczenie stanem (ang. state prediction error), różnica między modelem a przejściem, które faktycznie nastąpiło.
 
-Kontroler bez modelu uczy się z doświadczenia wprost, przez [[Dopaminowe zaskoczenie nagrodą|zaskoczenie nagrodą]] (ang. reward prediction error), a kontroler z modelem buduje model przejść między stanami świata i ich skutków, po czym ocenia działania, przeszukując ten model; w jego nauce centralną rolę gra zaskoczenie stanem (ang. state prediction error), różnica między modelem a przejściem, które faktycznie nastąpiło. Jan Gläscher z zespołem badał w funkcjonalnym rezonansie magnetycznym (fMRI) ludzi rozwiązujących zadanie, w którym każdy wybór prowadzi do kolejnego stanu z określonym prawdopodobieństwem. Zespół znalazł zaskoczenie stanem w aktywności bruzdy śródciemieniowej i bocznej kory przedczołowej, a zaskoczenie nagrodą w aktywności prążkowia brzusznego (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->.
+Jan Gläscher z zespołem badał w funkcjonalnym rezonansie magnetycznym (ang. functional magnetic resonance imaging, fMRI) ludzi rozwiązujących zadanie, w którym każdy wybór prowadzi do kolejnego stanu z określonym prawdopodobieństwem. Zespół znalazł zaskoczenie stanem w aktywności bruzdy śródciemieniowej i bocznej kory przedczołowej, a [[Dopaminowe zaskoczenie nagrodą|zaskoczenie nagrodą]] w aktywności prążkowia brzusznego (Gläscher i in. 2010)<!--[s:glascher2010-spe-ips-lpfc-rpe-striatum]-->.
 
-Nathaniel Daw, Yael Niv i Peter Dayan proponują, że oba kontrolery, związany z korą przedczołową i związany z prążkowiem grzbietowo-bocznym, rywalizują o sterowanie, bo kontroler bez modelu jest prostszy w obliczeniach, a kontroler z modelem elastyczniej i oszczędniej korzysta z doświadczenia; działanie prowadzi ten, którego oszacowanie powinno być w danej chwili trafniejsze (Daw i in. 2005)<!--[s:daw2005-arbitration-by-uncertainty]-->. Raymond Dolan i Peter Dayan wiążą prążkowie grzbietowo-przyśrodkowe z [[Działanie celowe i nawykowe|działaniem celowym]] i kontrolą z modelem, a prążkowie grzbietowo-boczne z nawykiem i kontrolą bez modelu (Dolan i Dayan 2013)<!--[s:dolan2013-dms-goal-dls-habit]-->. W tym ujęciu Twoje pójście do łazienki, powtórzone setki razy, ma pewne oszacowanie kontrolera bez modelu, a pogoda zmienia się z dnia na dzień, więc pytanie o słońce zostaje przy modelu.
+Nathaniel Daw, Yael Niv i Peter Dayan proponują, że oba kontrolery, związany z korą przedczołową i związany z prążkowiem grzbietowo-bocznym, rywalizują o sterowanie, bo kontroler bez modelu jest prostszy w obliczeniach, a kontroler z modelem elastyczniej i oszczędniej korzysta z doświadczenia. Działanie prowadzi według nich ten, którego oszacowanie powinno być w danej chwili trafniejsze (Daw, Niv i Dayan 2005)<!--[s:daw2005-arbitration-by-uncertainty]-->. Na podstawie badań na gryzoniach Raymond Dolan i Peter Dayan wiążą prążkowie grzbietowo-przyśrodkowe z [[Działanie celowe i nawykowe|działaniem celowym]] i kontrolą z modelem, a prążkowie grzbietowo-boczne z nawykiem i kontrolą bez modelu, przy czym oba sposoby kontroli traktują jako krańce prawdopodobnie jednego spektrum (Dolan i Dayan 2013)<!--[s:dolan2013-dms-goal-dls-habit]-->. W [[Kognitywistyka|spójnej kognitywistyce]] nawyk to ten sam proces co działanie celowe, kształtowany dłużej, aż przebiega [[Od uwagi do automatyzmu|automatycznie]].
+
+Kiedy decydujesz, czym zająć się w domu, kuchnią, salonem czy szafą, bierzesz pod uwagę godzinę, dzień i to, co zrobiła już druga osoba. Pójście do łazienki po pranie odbywa się potem automatycznie, a przy praniu wraca pytanie o słońce, od którego zależy, czy pranie zawiśnie na balkonie, czy na tarasie. W ujęciu Dawa, Niv i Dayana Twoje pójście do łazienki, powtórzone setki razy, ma trafne oszacowanie kontrolera bez modelu, a pogoda zmienia się z dnia na dzień, więc pytanie o słońce zostaje przy modelu.

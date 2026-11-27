@@ -2,13 +2,9 @@
 tytuł: Działanie przed motywacją
 dyscyplina: psychologia
 rodziny:
-- '[[Luka między intencją a działaniem]]'
-głębokość:
-- organizm
-opis: 'Aktywacja behawioralna (ang. behavioural activation) leczy depresję planowaniem codziennych czynności, które mają na nowo połączyć osobę z nagrodami płynącymi z otoczenia. W metaanalizach badań z losowym przydziałem łagodzi objawy skuteczniej niż warunki kontrolne, a kolejność, w której krok wyprzedza chęć, pozostaje hipotezą o jej mechanizmie.'
-myśl: 'Motywacja bywa skutkiem działania, więc mały zaplanowany krok może ją wyprzedzić, a terapia depresji zbudowana na planowaniu czynności działa w badaniach z losowym przydziałem.'
+- '[[Intencja i sprawczość]]'
 sieci: []
-bez_sieci: 'Skuteczność aktywacji behawioralnej mierzą skale objawów depresji w badaniach klinicznych z losowym przydziałem.'
+bez_sieci: 'Skuteczność aktywacji behawioralnej mierzą skale objawów depresji w badaniach klinicznych z losowym przydziałem. W spójnej kognitywistyce Modele Mentalne, na których polegasz w każdym nawyku, kształtują się w każdej sieci mózgu.'
 ryciny: []
 materiały:
 - tytuł: 'HealthyGamerGG, Time Traps You In Regret'
@@ -22,13 +18,12 @@ materiały:
 - tytuł: 'Ekers i in. 2014: Behavioural activation for depression; an update of meta-analysis of effectiveness and sub group analysis'
   url: https://doi.org/10.1371/journal.pone.0100100
 rekordy:
-- 2026-09-26_ocena-ciekawosc-system
 - healthygamergg_time-regret_mVhdgZMLOjg
 - mark-manson_harsh-truths-20s_lwmVAWXQyY4
-- borowiecki_2025
+stan: gotowa
 ---
-Chcesz przyjść na zajęcia, a brakuje Ci energii. Olgierd Borowiecki zapisał to pytanie, przygotowując kurs Wstęp do kognitywistyki, obok przekonania, że ciekawość ma w sobie każda osoba, a potrzebuje środowiska, które ją rozpali. Alok Kanojia, psychiatra, odpowiada hasłem, że to działanie prowadzi do nadziei, a Mark Manson, że motywacja jest skutkiem działania, a najmniejszy krok daje rozpęd.
+W [[Kognitywistyka|spójnej kognitywistyce]] działanie przed motywacją to kolejność, w której nawyk uruchamia działanie przed chęcią, a intencja pojawia się, gdy nawyki zawodzą. John Dewey, filozof pragmatyzmu, pisał, że istotą nawyku jest nabyta skłonność do sposobów reagowania, szczególna wrażliwość na pewne rodzaje bodźców. Nawyk oznacza według niego wolę (Dewey 1922)<!--[s:dewey1922-habit-means-will]--><!--[s:dewey1922-deliberation-starts-when-action-blocked]-->. Namysł nad tym, co zrobić, zaczyna się według Deweya wtedy, gdy sprawne działanie zostaje zablokowane przez konflikt dawnego nawyku z nowym impulsem. [[Od uwagi do automatyzmu|Nawyk]] to w spójnej kognitywistyce ten sam proces co dążenie do celu, kształtowany tak długo, aż przebiega automatycznie.
 
-Na planowaniu czynności opiera się aktywacja behawioralna (ang. behavioural activation), terapia depresji korzystająca z zasad [[Warunkowanie klasyczne i instrumentalne|warunkowania instrumentalnego]]: zaplanowane czynności mają na nowo połączyć osobę w depresji z nagrodami płynącymi z otoczenia (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. W metaanalizie 16 badań z losowym przydziałem, obejmujących 780 osób, planowanie przyjemnych czynności dało wobec warunków kontrolnych efekt 0,87, który autorzy nazywają dużym, a wobec terapii poznawczej 0,02, czyli obie terapie działały podobnie (Cuijpers i in. 2007)<!--[s:cuijpers2007-activity-scheduling-087]-->. Nowsza metaanaliza 26 badań z 1524 osobami potwierdziła przewagę nad warunkami kontrolnymi (standaryzowana różnica średnich, SMD = −0,74), przy niskiej jakości większości badań i krótkiej obserwacji (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. Skuteczność terapii jest więc udokumentowana, a kolejność, w której krok wyprzedza chęć, pozostaje hipotezą o jej mechanizmie.
+Na planowaniu czynności opiera się aktywacja behawioralna (ang. behavioural activation), terapia depresji korzystająca z zasad [[Warunkowanie klasyczne i instrumentalne|warunkowania instrumentalnego]]. Według Ekersa i współpracowników zaplanowane czynności mają na nowo połączyć osobę w depresji z nagrodami płynącymi z otoczenia (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. Cuijpers, van Straten i Warmerdam w metaanalizie 16 badań z losowym przydziałem, obejmujących 780 osób, znaleźli dla planowania przyjemnych czynności standaryzowaną różnicę 0,87 wobec warunków kontrolnych i 0,02 wobec terapii poznawczej, więc obie terapie działały podobnie (Cuijpers, van Straten i Warmerdam 2007)<!--[s:cuijpers2007-activity-scheduling-087]-->. W nowszej metaanalizie 26 badań z 1524 osobami Ekers i współpracownicy potwierdzili przewagę nad warunkami kontrolnymi w 25 badaniach z 1088 osobami (standaryzowana różnica średnich, ang. standardized mean difference, SMD = −0,74), przy niskiej jakości większości badań i krótkiej obserwacji (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. Skuteczność terapii jest więc udokumentowana, a kolejność, w której krok wyprzedza chęć, pozostaje hipotezą o jej mechanizmie.
 
-Olgierd w artykule o spektrum ruchów od eksploracyjnych do eksploatacyjnych (XPLR-XPLT) streszcza pragmatystów, takich jak Dewey, którzy odwrócili zwykły obraz działania: nawyk umożliwia działanie, a intencja pojawia się, gdy nawyki zawodzą (Borowiecki 2025)<!--[s:borowiecki2025-pragmatists-habit-before-intention]-->. Kiedy rano wkładasz buty, zanim pojawi się chęć wyjścia, dajesz otoczeniu okazję, by odpowiedziało nagrodą, a powód, dla którego to robisz, [[Interpretator lewej półkuli|lewa półkula]] może dopisać później. Obraz siły woli jako baterii stracił oparcie w replikacjach [[Wyczerpanie ego|wyczerpania ego]].
+Kiedy rano wkładasz buty, zanim pojawi się chęć wyjścia, dajesz otoczeniu okazję, by odpowiedziało nagrodą. Obraz siły woli jako baterii opiera się na [[Wyczerpanie ego|wyczerpaniu ego]], a w powtórce jednej standardowej procedury w 23 laboratoriach, z 2141 osobami, ten efekt okazał się bliski zera (Hagger i in. 2016)<!--[s:hagger2016-rrr-d004]-->.

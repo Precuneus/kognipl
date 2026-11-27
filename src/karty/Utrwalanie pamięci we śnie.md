@@ -2,16 +2,10 @@
 tytuł: Utrwalanie pamięci we śnie
 dyscyplina: psychologia
 rodziny:
-- '[[Utrwalanie śladu]]'
-głębokość:
-- organizm
-- sieć mózgowa
-- komórka
-opis: 'Sen po nauce, porównany z czuwaniem, podnosi wynik odroczonego testu, a w jednym z badań wyraźnie tylko u osób, które wiedziały, że test nastąpi. W śnie wolnofalowym zespoły neuronów hipokampa aktywują się ponownie w kolejności z dnia, a u myszy podobna ponowna aktywacja w prążkowiu towarzyszy utrwalaniu wprawy ruchowej także po zniszczeniu hipokampa.'
-myśl: 'W śnie po nauce zespoły neuronów aktywują się ponownie w kolejności z dnia, a sen najwięcej daje temu, co według Ciebie jeszcze się przyda.'
+- '[[Systemy pamięci]]'
 sieci:
 - kod: DMN
-  powód: 'Hipokamp, w którym ponowna aktywacja zespołów neuronów zachodzi głównie w śnie wolnofalowym (Diekelmann i Born 2010)<!--[s:diekelmann2010-sws-reactivation-transfer-assumed]-->, należy do przyśrodkowo-skroniowej podsieci sieci domyślnej (Andrews-Hanna i in. 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
+  powód: 'Rano przypominasz sobie słówka z wieczornej nauki. W spójnej kognitywistyce to aktywność sieci domyślnej („Ja, przeszłość i przyszłość, inni ludzie.”). Według Diekelmann i Borna ponowna aktywacja zespołów neuronów hipokampa zachodzi głównie w śnie wolnofalowym (Diekelmann i Born 2010)<!--[s:diekelmann2010-sws-reactivation-transfer-assumed]-->, a według Andrews-Hanny, Smallwooda i Sprenga hipokamp należy do przyśrodkowo-skroniowej podsieci sieci domyślnej (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -25,15 +19,20 @@ materiały:
   url: https://doi.org/10.1002/hipo.22488
 - tytuł: 'Thompson i in. 2026: Replay of procedural memory is independent of the hippocampus'
   url: https://doi.org/10.1038/s41593-026-02362-5
+- tytuł: 'Ashton i Cairney 2021: Future-relevant memories are not selectively strengthened during sleep'
+  url: https://doi.org/10.1371/journal.pone.0258110
 rekordy:
 - diekelmann_born_2010
 - wilhelm_2011
 - thompson_2026
+stan: gotowa
 ---
-Wieczorem uczysz się par słów, położenia przedmiotów i sekwencji stukania palcami, a potem śpisz albo czuwasz. W badaniu z takimi zadaniami sen po nauce, porównany z czuwaniem, wyraźnie podniósł wynik odroczonego testu tylko u osób, którym po nauce zapowiedziano ten test, więc według autorek i autorów sen wspiera utrwalanie (consolidation) wspomnień ważnych dla przyszłego działania, przypuszczalnie przez ich ponowne przetwarzanie w śnie wolnofalowym (slow-wave sleep) (Wilhelm i in. 2011)<!--[s:wilhelm2011-sleep-benefits-expected-retrieval]-->.
+Utrwalanie pamięci we śnie (ang. sleep-dependent memory consolidation) to według Rascha i Borna przekształcanie świeżych wspomnień w śnie, które włącza je do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->.
 
-Sen wolnofalowy to stan sprzyjający utrwalaniu, w którym świeżo nabyte wzorce aktywności neuronów aktywują się ponownie i przekształcają tak, by włączyć się do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->. W hipokampie ta ponowna aktywacja (replay) zachodzi głównie w śnie wolnofalowym, zwykle w mniejszości rejestrowanych neuronów, a założenie, że przekazuje ona wzorce do kory nowej, czeka na bezpośredni dowód (Diekelmann i Born 2010)<!--[s:diekelmann2010-sws-reactivation-transfer-assumed]-->. U gryzoni sekwencja aktywności [[Komórki miejsca i komórki siatki|komórek hipokampa]] z trasy przebytej na jawie wraca w czasie fal ostrych z falkami (sharp wave-ripples), trwających 40–100 ms, 10 do 20 razy szybciej (Buzsáki 2015)<!--[s:buzsaki2015-spw-duration-replay-compression]-->.
+Według Rascha i Borna sen wolnofalowy (ang. slow-wave sleep) to stan sprzyjający utrwalaniu, w którym świeżo nabyte wzorce aktywności neuronów aktywują się ponownie i przekształcają tak, by włączyć się do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->. W hipokampie ta ponowna aktywacja (ang. replay) zachodzi głównie w śnie wolnofalowym, zwykle w mniejszości rejestrowanych neuronów, a założenie, że przekazuje ona wzorce do kory nowej, w 2010 roku czekało na bezpośredni dowód (Diekelmann i Born 2010)<!--[s:diekelmann2010-sws-reactivation-transfer-assumed]-->. U gryzoni sekwencja aktywności [[Komórki miejsca i komórki siatki|komórek hipokampa]] z trasy przebytej na jawie wraca w czasie fal ostrych z falkami (ang. sharp wave-ripples), trwających 40–100 milisekund (ms), 10 do 20 razy szybciej (Buzsáki 2015)<!--[s:buzsaki2015-spw-duration-replay-compression]-->.
 
-Ponowna aktywacja zachodzi też poza hipokampem. U myszy utrwalających pamięć proceduralną (procedural memory) sekwencje aktywności wracają w grzbietowym prążkowiu także po całkowitym obustronnym zniszczeniu hipokampa. Z ich treści da się odczytać późniejszy wzrost sprawności, a pierwszeństwo mają sekwencje związane z ważnymi zdarzeniami (Thompson i in. 2026)<!--[s:thompson2026-striatal-replay-without-hippocampus]-->. [[Pacjent H.M.|Pacjentowi H.M.]] usunięto hipokamp i sąsiednie struktury (Buzsáki i Moser 2013)<!--[s:buzsaki2013-two-discoveries-hm-and-place]-->, a mimo to w dziesięciu próbach nauczył się rysować gwiazdę widzianą w lustrze i utrzymał tę umiejętność przez trzy dni, choć samych ćwiczeń nie pamiętał (Squire 2009)<!--[s:squire2009-hm-mirror-drawing-no-recollection]-->.
+Wieczorem uczysz się par słów, położenia przedmiotów i sekwencji stukania palcami, a potem śpisz albo czuwasz. W badaniu z takimi zadaniami sen po nauce, porównany z czuwaniem, wyraźnie podniósł wynik odroczonego testu tylko u osób, którym po nauce zapowiedziano ten test, więc według autorek i autorów sen wspiera utrwalanie wspomnień ważnych dla przyszłego działania, przypuszczalnie przez ich ponowne przetwarzanie w śnie wolnofalowym (Wilhelm i in. 2011)<!--[s:wilhelm2011-sleep-benefits-expected-retrieval]-->. Ashton i Cairney w dwóch eksperymentach nie powtórzyli tego wyniku. Osoby, które po nauce spały, pamiętały w nich pary słów lepiej niż czuwające, ale zapowiedź testu nie wpływała na utrwalanie, a według autorów razem z innymi nieudanymi próbami replikacji pokazuje to, że sen nie wspiera wybiórczo wspomnień uznanych za ważne na przyszłość (Ashton i Cairney 2021)<!--[s:ashton2021-no-future-relevance-effect]-->.
 
-Kiedy kładziesz się spać po nauce, Twoje sieci najpewniej aktywują ponownie sekwencje z dnia, a to, co według Ciebie przyda się jutro, ma w tej nocnej przebudowie pierwszeństwo, więc rano [[Pamięć jako rekonstrukcja|składasz wspomnienie]] z sieci już innych niż wieczorem.
+Ponowna aktywacja zachodzi też poza hipokampem. U myszy utrwalających pamięć proceduralną (ang. procedural memory) sekwencje aktywności wracają w grzbietowym prążkowiu także po całkowitym obustronnym zniszczeniu hipokampa. Z ich treści da się odczytać późniejszy wzrost sprawności, a pierwszeństwo mają sekwencje związane z ważnymi zdarzeniami (Thompson i in. 2026)<!--[s:thompson2026-striatal-replay-without-hippocampus]-->. [[Pacjent H.M.|Pacjentowi H.M.]] usunięto obustronnie przyśrodkowe części płatów skroniowych, w tym mniej więcej przednią połowę hipokampa (Corkin i in. 1997)<!--[s:corkin1997-hm-lesion-extent]-->, a mimo to w dziesięciu próbach nauczył się rysować gwiazdę widzianą w lustrze i utrzymał tę umiejętność przez trzy dni, choć samych ćwiczeń nie pamiętał (Squire 2009)<!--[s:squire2009-hm-mirror-drawing-no-recollection]-->.
+
+Kiedy kładziesz się spać po nauce, w Twoim hipokampie najpewniej wracają sekwencje z dnia, więc rano [[Pamięć jako rekonstrukcja|składasz wspomnienie]] z sieci już innych niż wieczorem.

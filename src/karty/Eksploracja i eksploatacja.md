@@ -4,16 +4,11 @@ dyscyplina: psychologia
 rodziny:
 - '[[Wybór i wartość]]'
 - '[[Uczenie ze wzmocnieniem]]'
-głębokość:
-- organizm
-- sieć mózgowa
-opis: 'Eksploatacja (ang. exploitation) to sięganie po znaną nagrodę, a eksploracja (ang. exploration) to sprawdzanie słabiej znanych opcji w poszukiwaniu lepszej. Ludzie łączą eksplorację ukierunkowaną, w której wybór przechyla się ku temu, czego można się dowiedzieć, z eksploracją losową, w której nowe opcje odkrywa szum decyzji.'
-myśl: 'Kto zbiera wyłącznie znaną nagrodę, utyka na drodze, która działa średnio dobrze, więc eksploracja, ukierunkowana albo losowa, to cena, jaką płacisz dziś za lepszą drogę jutro.'
 sieci:
 - kod: CN
-  powód: 'Przy wyborach eksploracyjnych w grze hazardowej kora czołowo-biegunowa, obszar sieci kontroli, była aktywniejsza razem z bruzdą śródciemieniową (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
+  powód: 'Grasz w nowej grze i próbujesz opcji, o której jeszcze nic nie wiesz. W spójnej kognitywistyce to aktywność sieci kontroli. Daw i współpracownicy znaleźli, że przy wyborach eksploracyjnych w grze hazardowej aktywniejsze były kora czołowo-biegunowa i bruzda śródciemieniowa (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
 - kod: DMN
-  powód: 'Przy wyborach eksploatacyjnych, opartych na wartości, aktywność typową dla takich decyzji wykazywały prążkowie i brzuszno-przyśrodkowa kora przedczołowa, obszar sieci domyślnej (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
+  powód: 'Zamawiasz w restauracji to samo danie co zawsze. W spójnej kognitywistyce to aktywność sieci domyślnej. Według Dawa i współpracowników przy wyborach eksploatacyjnych, opartych na wartości, aktywność typową dla takich decyzji wykazywały prążkowie i brzuszno-przyśrodkowa kora przedczołowa (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -23,24 +18,18 @@ materiały:
 - tytuł: 'Yosh, I Trained an AI to Beat This Absurd World Record'
   url: https://youtu.be/1AGVABna3xQ?t=671
   czas: 11:11–12:36 (1:25)
-- tytuł: 'Borowiecki 2025: Neural Mechanisms of Organism-Dependent Affordances: The XPLR-XPLT Movement Spectrum'
-  url: https://doi.org/10.2478/slgr-2025-0041
 - tytuł: 'Wilson i in. 2014: Humans use directed and random exploration to solve the explore-exploit dilemma'
   url: https://doi.org/10.1037/a0038199
 - tytuł: 'Daw i in. 2006: Cortical substrates for exploratory decisions in humans'
   url: https://doi.org/10.1038/nature04766
 rekordy:
 - yosh_ai-world-record_1AGVABna3xQ
-- borowiecki_2025
-- obraz_mozgi-wlasne-remembering-and-learning
-- obraz_mozgi-wlasne-surroundings-system
-- obraz_mozgi-wlasne-organism-surroundings-system
-- 2026-10-05_maja-perspektywy-zawodowe
+stan: gotowa
 ---
-Twórca kanału Yosh trenował agenta uczenia ze wzmocnieniem (ang. reinforcement learning) do pobicia rekordu trasy w grze wyścigowej, z nagrodą za postęp na trasie. Agent omijał krawędzie ramp, bo na początku treningu były dla niego za trudne, więc całą nagrodę zbierał na bezpiecznej linii, a o szybszej nie miał się skąd dowiedzieć. Autor zamknął bezpieczną drogę ścianami i dopiero zmiana otoczenia zmusiła agenta do szukania nowej. Rekord człowieka, który agent gonił, padł według autora przypadkiem, przy eksperymentowaniu z liniami.
+Eksploatacja (ang. exploitation) to sięganie po znaną nagrodę, a eksploracja (ang. exploration) to sprawdzanie słabiej znanych opcji w poszukiwaniu lepszej (Wilson i in. 2014)<!--[s:wilson2014-horizon-directed-and-random]-->. Wilson i współpracownicy opisują wybór między nimi jako dylemat wspólny dla wszystkich organizmów. W eksploracji ukierunkowanej wybór przechyla się ku temu, czego można się dowiedzieć, a w losowej nowe opcje odkrywa szum decyzji. Gdy osoby badane miały przed sobą sześć wyborów zamiast jednego, szukały wiedzy częściej i wybierały bardziej losowo, co według autorów wskazuje, że ludzie korzystają z obu strategii.
 
-Wilson i współpracownicy opisują ten dylemat jako wspólny dla wszystkich organizmów: eksploatacja (ang. exploitation) to sięganie po znaną nagrodę, a eksploracja (ang. exploration) to sprawdzanie słabiej znanych opcji w poszukiwaniu lepszej. W eksploracji ukierunkowanej wybór przechyla się ku temu, czego można się dowiedzieć, a w losowej nowe opcje odkrywa szum decyzji. Gdy osoby badane miały przed sobą sześć wyborów zamiast jednego, szukały wiedzy częściej i wybierały bardziej losowo, co wskazuje, że ludzie korzystają z obu strategii (Wilson i in. 2014)<!--[s:wilson2014-horizon-directed-and-random]-->.
+Twórca kanału Yosh trenował agenta uczenia ze wzmocnieniem (ang. reinforcement learning) do pobicia rekordu trasy w grze wyścigowej, z nagrodą za tempo postępu na trasie. Agent omijał krawędzie ramp, bo na początku treningu były dla niego za trudne, więc dalej szlifował bezpieczną linię środkiem, a o szybszej nie miał się skąd dowiedzieć. Autor zamknął środek ścianami i dopiero zmiana otoczenia zmusiła agenta do szukania nowej drogi (Yosh 2026)<!--[s:yosh2026-agent-avoids-ramp-sides-walls]-->. Rekord, który agent gonił, gracz ustanowił, jak sam powiedział autorowi, na linii, której nie planował (Yosh 2026)<!--[s:yosh2026-record-line-unplanned]-->. Według autora ludzie próbują różnych linii, bo są mniej precyzyjni albo wiedzą, że muszą eksperymentować.
 
-Olgierd Borowiecki zauważa, że neuronauka łączy w tej ramie ruchy z decyzjami: eksploracja to wykonywanie nowych działań, eksploatacja powtarzanie dawnych z predykcją podobnych wyników, a dane pokazują, że ruchy i decyzje zmieniają się każde na własnym spektrum (Borowiecki 2025)<!--[s:borowiecki2025-ee-framework-conflates]-->. Dlatego opisuje same ruchy, od eksploracyjnych (XPLR) do eksploatacyjnych (XPLT), od elastycznych do automatycznych: ta sama droga wspinaczkowa daje początkującej osobie afordancje (ang. affordances) XPLR, zachęcające do ruchów elastycznych, a ekspertce afordancje XPLT, zachęcające do ruchów automatycznych, bo zmienił się repertuar ruchów organizmu i jego realizacja w sieciach (Borowiecki 2025)<!--[s:borowiecki2025-xplr-xplt-climbing-route]-->. W odręcznym szkicu łączy eksplorację ukierunkowaną z hipokampem, a nawyki i eksploatację z grzbietowo-bocznym prążkowiem. W innym szkicu rozpina otoczenie od środowiska, które się eksploruje, po niszę, którą się eksploatuje.
+W [[Kognitywistyka|spójnej kognitywistyce]] ruchy mają własne spektrum, oddzielne od spektrum decyzji, od eksploracyjnych (XPLR), elastycznych, do eksploatacyjnych (XPLT), automatycznych. Ta sama droga wspinaczkowa daje początkującej osobie afordancje (ang. affordances) XPLR, zachęcające do ruchów elastycznych, a ekspertce afordancje XPLT, zachęcające do ruchów automatycznych, bo zmienił się repertuar ruchów organizmu i jego realizacja w sieciach.
 
-W rozmowie o tym, co robić po studiach, Olgierd radzi próbować różnych dróg, od strategii komercjalizacji po projektowanie gier, bo dopiero próba pokazuje, co kliknie, a czasem wystarczy na nią kilka dni. Twoja kariera to ta sama gra co trasa agenta: znana linia daje pewną nagrodę, [[Efekt kosztów utopionych|koszty utopione]] utrzymują na niej dłużej, niż warto, a [[Poczucie sprawczości|sprawczość]] to wybór, w które gry i pokoje w ogóle zajrzysz. [[Uczenie z modelem i bez modelu|Uczenie z modelem]] pozwala sprawdzić część dróg w wyobraźni, zanim zapłacisz za nie czasem.
+Wybór zawodu to ta sama gra co trasa agenta. Znana linia daje pewną nagrodę, a [[Efekt kosztów utopionych|koszty utopione]] utrzymują na niej dłużej, niż warto. [[Uczenie z modelem i bez modelu|Uczenie z modelem]] pozwala sprawdzić część dróg w wyobraźni, zanim zapłacisz za nie czasem.

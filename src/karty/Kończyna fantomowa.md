@@ -3,28 +3,23 @@ tytuł: Kończyna fantomowa
 dyscyplina: psychologia
 rodziny:
 - '[[Schemat ciała i narzędzia]]'
-głębokość:
-- organizm
-- sieć mózgowa
-opis: 'Po amputacji ręka, której już nie ma, dalej trwa w doświadczeniu, a u większości osób boli. Kończynę fantomową (ang. phantom limb), krótko fantom, czuje też ponad połowa badanych z całą ręką zaraz po znieczuleniu splotu ramiennego, więc Twoje modele ciała działają dalej po odcięciu bioinformacji z kończyny.'
-myśl: 'Ciało, które czujesz, to Twoje modele ciała, więc ręka trwa w doświadczeniu po amputacji, a nawet u kobiety urodzonej bez przedramion.'
 sieci:
 - kod: SMN
-  powód: 'Obszar ręki w korze ruchowej i somatosensorycznej osób jednorękich przejmuje ta kończyna, której dana osoba używa najwięcej (Makin i in. 2013)<!--[s:makin2013-deprived-cortex-overused-limb]-->.'
+  powód: 'Czujesz swoją rękę i nią ruszasz. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej, kory ruchowej i somatosensorycznej po obu stronach bruzdy środkowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. Makin i współpracownicy znaleźli, że obszar ręki w korze czuciowo-ruchowej osób jednorękich wykorzystuje ta kończyna, której dana osoba używa najwięcej (Makin i in. 2013)<!--[s:makin2013-deprived-cortex-overused-limb]-->.'
 - kod: DAN
-  powód: 'Ruch fantomowej dłoni u kobiety urodzonej bez przedramion to aktywność kory przedruchowej i ciemieniowej po obu stronach mózgu (Brugger i in. 2000)<!--[s:brugger2000-congenital-phantoms-premotor-parietal]-->.'
+  powód: 'Sięgasz po kubek i koordynujesz przy tym oko i rękę. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi, z górnym płacikiem ciemieniowym w rdzeniu (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. Brugger i współpracownicy znaleźli przy ruchach fantomowej dłoni kobiety urodzonej bez przedramion aktywację kory przedruchowej i ciemieniowej obu półkul (Brugger i in. 2000)<!--[s:brugger2000-congenital-phantoms-premotor-parietal]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
-- tytuł: 'Ramachandran i Rogers-Ramachandran 1996: lustro i ręka fantomowa'
+- tytuł: 'Ramachandran i Rogers-Ramachandran 1996: Synaesthesia in phantom limbs induced with mirrors'
   url: https://doi.org/10.1098/rspb.1996.0058
-- tytuł: 'Brugger i in. 2000: fantomy kończyn wrodzenie nieobecnych'
+- tytuł: 'Brugger i in. 2000: Beyond re-membering: phantom sensations of congenitally absent limbs'
   url: https://doi.org/10.1073/pnas.100510697
-- tytuł: 'Makin i in. 2013: obszar ręki przejmuje kończyna używana najwięcej'
+- tytuł: 'Makin i in. 2013: Deprivation-related and use-dependent plasticity go hand in hand'
   url: https://doi.org/10.7554/eLife.01273
 - tytuł: 'Schone i in. 2022: Making sense of phantom limb pain'
   url: https://doi.org/10.1136/jnnp-2021-328428
-- tytuł: 'Savarit i in. 2025: ręka fantomowa po znieczuleniu splotu ramiennego'
+- tytuł: 'Savarit i in. 2025: Phantom limb experience after brachial plexus anaesthesia'
   url: https://doi.org/10.1093/braincomms/fcaf025
 rekordy:
 - makin_2013
@@ -32,9 +27,12 @@ rekordy:
 - schone_2022
 - savarit_2025
 - obraz_mozgi-homunculus-map-spencer-sutton
+stan: gotowa
 ---
-Lustro ustawione pionowo przed osobą po amputacji ręki nakładało odbicie zdrowej dłoni na miejsce, w którym czuła ona dłoń fantomową (Ramachandran i Rogers-Ramachandran 1996)<!--[s:ramachandran1996-mirror-kinesthesia]-->. Gdy zdrowa dłoń się ruszała, sześć z dziesięciu osób czuło ruch także w fantomie, wśród nich D.S., którego fantom przez dziesięć lat trwał w bezruchu (Ramachandran i Rogers-Ramachandran 1996)<!--[s:ramachandran1996-mirror-kinesthesia]-->. U pięciu osób fantomowa dłoń zaciskała się w bolesnym skurczu, a u czterech z nich skurcz puszczał, gdy dzięki lustru dłoń mogła się otworzyć (Ramachandran i Rogers-Ramachandran 1996)<!--[s:ramachandran1996-clenching-spasms-relieved]-->.
+Kończyna fantomowa (ang. phantom limb) to doznanie kończyny, której nie ma po amputacji albo od urodzenia, albo z której na czas znieczulenia nie dociera [[Bioinformacja|bioinformacja]] (Brugger i in. 2000; Savarit i in. 2025)<!--[s:brugger2000-congenital-phantoms-premotor-parietal]--><!--[s:savarit2025-phantom-after-block]-->. Ból fantomowy dotyka większości osób po amputacji. Metaanaliza 39 badań z 12 738 osobami po amputacji, którą przytaczają Schone i współpracownicy, szacuje jego częstość na 64% przy dużej niejednorodności badań (Schone i in. 2022)<!--[s:schone2022-plp-prevalence-64]-->. Po zablokowaniu nerwów obwodowych osoby badane czują przemieszczenie i ruch kończyny, z której bioinformacja nie dociera, więc doznanie położenia i ruchu kończyny, zwykle należące do [[Propriocepcja|propriocepcji]] (ang. proprioception), trwa wtedy bez bioinformacji z receptorów (Proske i Gandevia 2012)<!--[s:proske2012-experimental-phantom]-->. Proske i Gandevia wiążą to doznanie z obszarami ruchowymi mózgu.
 
-Ręka trwa w doświadczeniu tak długo, jak trwają Twoje modele ręki. Gdy przed operacją znieczulenie splotu ramiennego odcina bioinformację z ręki, ponad połowa badanych (54%) czuje rękę fantomową zaraz po zadziałaniu blokady (Savarit i in. 2025)<!--[s:savarit2025-phantom-after-block]-->. Kobieta urodzona bez przedramion i nóg czuje wyraźnie wszystkie cztery brakujące kończyny, a ruch fantomowej dłoni to u niej aktywność kory przedruchowej i ciemieniowej przy ciszy w pierwszorzędowej korze ruchowej i somatosensorycznej (Brugger i in. 2000)<!--[s:brugger2000-congenital-phantoms-premotor-parietal]-->. U osób jednorękich, od urodzenia albo po amputacji, obszar ręki w korze przejmuje ta kończyna, której dana osoba używa najwięcej, zdrowa dłoń albo kikut (Makin i in. 2013)<!--[s:makin2013-deprived-cortex-overused-limb]-->, więc modele ciała zmieniają się też z tym, co robisz. Po zablokowaniu nerwów obwodowych osoby badane czują przemieszczenie i ruch kończyny, z której bioinformacja nie dociera, a to doznanie to aktywność obszarów ruchowych mózgu (Proske i Gandevia 2012)<!--[s:proske2012-experimental-phantom]-->: doznanie, gdzie jest kończyna i jak się rusza, zwykle należące do [[Propriocepcja|propriocepcji]], trwa wtedy bez bioinformacji z receptorów.
+W badaniu Savarit i współpracowników 39 osób czekało na operację barku, nadgarstka albo dłoni, a 20 z nich czuło rękę fantomową zaraz po zadziałaniu znieczulenia splotu ramiennego (Savarit i in. 2025)<!--[s:savarit2025-phantom-after-block]-->. Kobieta urodzona bez przedramion i nóg czuje wyraźnie wszystkie cztery brakujące kończyny. Brugger i współpracownicy znaleźli przy ruchach jej fantomowej dłoni aktywację kory przedruchowej i ciemieniowej obu półkul, bez aktywacji pierwszorzędowych obszarów czuciowo-ruchowych (Brugger i in. 2000)<!--[s:brugger2000-congenital-phantoms-premotor-parietal]-->. U osób jednorękich, od urodzenia albo po amputacji, obszar ręki w korze wykorzystuje ta kończyna, której dana osoba używa najwięcej, zdrowa dłoń albo kikut (Makin i in. 2013)<!--[s:makin2013-deprived-cortex-overused-limb]-->. W [[Kognitywistyka|spójnej kognitywistyce]] [[Modele Mentalne|Modele Mentalne]] ciała kształtują się więc także z tym, co robisz.
 
-Ból fantomowy dotyka większości osób po amputacji, w metaanalizie 64% (Schone i in. 2022)<!--[s:schone2022-plp-prevalence-64]-->, a lustro jako terapia daje w badaniach z losowym przydziałem wyniki podobne do terapii porównawczych (Schone i in. 2022)<!--[s:schone2022-mirror-therapy-rct-no-difference]-->. Ręka, którą czujesz w tej chwili, to również Twoje modele ciała, a bioinformacja z prawdziwej ręki, propriocepcja (ang. proprioception) i dotyk, na bieżąco je aktualizuje. [[Iluzja gumowej ręki]] pokazuje, że te modele obejmują nawet gumową rękę, gdy wzrok i dotyk się zgadzają.
+Lustro ustawione pionowo przed osobą po amputacji ręki nakładało odbicie zdrowej dłoni na miejsce, w którym czuła ona dłoń fantomową (Ramachandran i Rogers-Ramachandran 1996)<!--[s:ramachandran1996-mirror-kinesthesia]-->. Gdy zdrowa dłoń się ruszała, sześć z dziesięciu osób czuło ruch także w fantomie, wśród nich D.S., którego fantom przez dziesięć lat trwał w bezruchu. U pięciu osób fantomowa dłoń zaciskała się w bolesnym skurczu, a u czterech z nich skurcz puszczał, gdy dzięki lustru dłoń mogła się otworzyć (Ramachandran i Rogers-Ramachandran 1996)<!--[s:ramachandran1996-clenching-spasms-relieved]-->. Według przeglądu systematycznego Aternali i Katza, który przytaczają Schone i współpracownicy, lustro jako terapia bólu fantomowego nie różni się jednak w badaniach z losowym przydziałem od terapii porównawczych (Schone i in. 2022)<!--[s:schone2022-mirror-therapy-rct-no-difference]-->.
+
+W spójnej kognitywistyce ręka, którą czujesz w tej chwili, to aktywność Twoich sieci, a czując ją, polegasz na Modelach Mentalnych ręki, które kształtowały się latami. Bioinformacja z propriocepcji i dotyku na bieżąco aktualizuje ich [[Predykcja|predykcje]]. [[Iluzja gumowej ręki]] pokazuje, że Modele Mentalne ręki obejmują nawet gumową rękę, gdy wzrok i dotyk się zgadzają.

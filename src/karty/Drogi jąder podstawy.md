@@ -1,16 +1,17 @@
 ---
 tytuł: Drogi jąder podstawy
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
-- '[[Jądra podstawy]]'
+- '[[Anatomia mózgu]]'
 - '[[Sterowanie ruchem]]'
-głębokość:
-- sieć mózgowa
-- komórka
-opis: 'W klasycznym schemacie jąder podstawy (ang. basal ganglia) droga bezpośrednia ułatwia ruch, a droga pośrednia go hamuje; z tego bilansu Roger Albin z zespołem i Mahlon DeLong wyprowadzają objawy chorób Parkinsona i Huntingtona. Droga hiperbezpośrednia biegnie z kory ruchowej przez jądro niskowzgórzowe z pominięciem prążkowia i dociera do gałki bladej szybciej niż drogi przez prążkowie, a u myszy neurony obu klasycznych dróg aktywują się razem, gdy zwierzę zaczyna działanie.'
-myśl: 'Jądra podstawy według hipotezy Jonathana Minka zdejmują hamowanie z wybranego programu ruchowego i hamują konkurencyjne, a obie klasyczne drogi pracują przy tym razem.'
 sieci: []
-bez_sieci: 'Do prążkowia biegną u naczelnych projekcje z kory czołowej wielu sieci: z kory oczodołowej i przyśrodkowej przedczołowej, z grzbietowo-bocznej kory przedczołowej i z obszarów ruchowych (Haber 2003)<!--[s:haber2003-frontal-gradient-into-striatum]-->, więc drogi jąder podstawy dotyczą wielu sieci naraz. Drogę hiperbezpośrednią Nambu i współpracownicy opisali jako biegnącą z obszarów ruchowych kory (Nambu i in. 2002)<!--[s:nambu2002-hyperdirect-first-then-direct]-->.'
+bez_sieci: 'Według przeglądu Haber u naczelnych do prążkowia biegną projekcje z kory czołowej, między innymi z kory okołooczodołowej i przyśrodkowej kory przedczołowej, z grzbietowo-bocznej kory przedczołowej i z obszarów ruchowych (Haber 2003)<!--[s:haber2003-frontal-gradient-into-striatum]-->. Drogi jąder podstawy dotyczą więc wielu sieci naraz.'
+obszary:
+- jądro ogoniaste
+- skorupa
+- gałka blada
+- istota czarna
+- jądro niskowzgórzowe
 ryciny: []
 materiały:
 - tytuł: 'Brains Explained, The Basal Ganglia - Direct and Indirect Pathways'
@@ -21,19 +22,24 @@ materiały:
   czas: 0:13–2:13 (2:00)
 - tytuł: 'Albin, Young i Penney 1989: The functional anatomy of basal ganglia disorders'
   url: https://doi.org/10.1016/0166-2236(89)90074-X
-- tytuł: 'Kravitz i in. 2010: optogenetyczne sterowanie drogami jąder podstawy u myszy'
+- tytuł: 'Kravitz i in. 2010: Regulation of parkinsonian motor behaviours by optogenetic control of basal ganglia circuitry'
   url: https://doi.org/10.1038/nature09159
-- tytuł: 'Cui i in. 2013: współaktywacja drogi bezpośredniej i pośredniej'
+- tytuł: 'Cui i in. 2013: Concurrent activation of striatal direct and indirect pathways during action initiation'
   url: https://doi.org/10.1038/nature11846
 rekordy:
 - brains-explained_direct-indirect-pathways_NcIWYCkKwVA
 - uchicago-online_hyperdirect-pathway_APXYe_P1BLA
 - brains-explained_action-selection_bfl6bHACIg0
+stan: gotowa
 ---
-Według klasycznego schematu jąder podstawy (ang. basal ganglia) droga bezpośrednia (ang. direct pathway) z prążkowia (ang. striatum) ułatwia ruch, a droga pośrednia (ang. indirect pathway) go hamuje. Alexxai Kravitz z zespołem sprawdził ten schemat u myszy, pobudzając światłem neurony prążkowia jednej albo drugiej drogi. Pobudzenie drogi pośredniej dawało stan jak w chorobie Parkinsona, z zastyganiem, spowolnieniem ruchów i rzadszym ruszaniem z miejsca, a pobudzenie drogi bezpośredniej zmniejszało zastyganie i zwiększało ruch, u myszy z modelem choroby Parkinsona całkowicie znosząc te deficyty (Kravitz i in. 2010)<!--[s:kravitz2010-indirect-freezing-direct-locomotion]-->.
+Drogi jąder podstawy to droga bezpośrednia (ang. direct pathway) i droga pośrednia (ang. indirect pathway), którymi prążkowie (ang. striatum) wpływa na jądra wyjścia jąder podstawy (ang. basal ganglia) (Gerfen i Surmeier 2011)<!--[s:gerfen2011-direct-indirect-anatomy]-->. Prążkowie, największe z jąder podstawy, obejmuje jądro ogoniaste, skorupę i prążkowie brzuszne z jądrem półleżącym. Droga bezpośrednia biegnie z prążkowia do wewnętrznej części gałki bladej (ang. globus pallidus) i do części siatkowatej istoty czarnej (ang. substantia nigra pars reticulata). To jądra wyjścia, których hamujące neurony rzutują między innymi do wzgórza. Droga pośrednia biegnie z prążkowia przez zewnętrzną część gałki bladej i jądro niskowzgórzowe (ang. subthalamic nucleus) do tych samych jąder wyjścia.
 
-Roger Albin z zespołem wyprowadza z tego bilansu objawy chorób: zaburzenia hiperkinetyczne, z nadmiarem ruchów, wiąże z uszkodzeniem neuronów prążkowia rzutujących do bocznej części gałki bladej (ang. globus pallidus), a zaburzenia hipokinetyczne, jak chorobę Parkinsona, ze wzrostem aktywności wyjścia jąder podstawy (Albin i in. 1989)<!--[s:albin1989-hyper-hypokinetic-model]-->. Mahlon DeLong rozpina na tym schemacie spektrum od choroby Parkinsona po chorobę Huntingtona (DeLong 1990)<!--[s:delong1990-hypo-hyperkinetic-spectrum]-->. [[Dopaminowe zaskoczenie nagrodą|Dopamina]] podnosi pobudliwość neuronów drogi bezpośredniej przez receptory D1, a obniża pobudliwość neuronów drogi pośredniej przez receptory D2, więc jej ubytek w modelach choroby Parkinsona przechyla bilans ku tłumieniu ruchu (Gerfen i Surmeier 2011)<!--[s:gerfen2011-d1-raises-d2-lowers-spn-excitability]--><!--[s:gerfen2011-da-loss-favors-movement-suppression]-->.
+Według klasycznego schematu droga bezpośrednia ułatwia ruch, a droga pośrednia go hamuje. Alexxai Kravitz z zespołem sprawdził ten schemat u myszy, pobudzając światłem neurony prążkowia jednej albo drugiej drogi. Pobudzenie drogi pośredniej dawało stan jak w chorobie Parkinsona, z zastyganiem, spowolnieniem ruchów i rzadszym ruszaniem z miejsca, a pobudzenie drogi bezpośredniej zmniejszało zastyganie i zwiększało ruch, u myszy z modelem choroby Parkinsona całkowicie znosząc te deficyty (Kravitz i in. 2010)<!--[s:kravitz2010-indirect-freezing-direct-locomotion]-->.
 
-Obszary ruchowe kory mają też drogę hiperbezpośrednią (ang. hyperdirect pathway), przez jądro niskowzgórzowe (ang. subthalamic nucleus) do gałki bladej, z pominięciem prążkowia i szybszą od dróg przez prążkowie. W modelu Atsushiego Nambu, gdy kora zaczyna ruch, ta droga najpierw szeroko hamuje obszary wzgórza i kory związane z programem wybranym i z konkurencyjnymi, potem droga bezpośrednia uwalnia program wybrany, a na końcu prawdopodobnie droga pośrednia znów rozlegle hamuje te obszary (Nambu i in. 2002)<!--[s:nambu2002-hyperdirect-first-then-direct]-->.
+Roger Albin z zespołem wyprowadza z tego bilansu objawy chorób ruchu. Zaburzenia hiperkinetyczne, z nadmiarem ruchów, wiąże z wybiórczym uszkodzeniem neuronów prążkowia rzutujących do bocznej części gałki bladej, a zaburzenia hipokinetyczne, jak chorobę Parkinsona, ze wzrostem aktywności wyjścia jąder podstawy (Albin, Young i Penney 1989)<!--[s:albin1989-hyper-hypokinetic-model]-->. Mahlon DeLong rozpina na tym schemacie spektrum od choroby Parkinsona po chorobę Huntingtona (DeLong 1990)<!--[s:delong1990-hypo-hyperkinetic-spectrum]-->. Dopamina podnosi pobudliwość neuronów drogi bezpośredniej przez receptory D1, a obniża pobudliwość neuronów drogi pośredniej przez receptory D2, więc jej ubytek w modelach choroby Parkinsona przechyla bilans ku tłumieniu ruchu (Gerfen i Surmeier 2011)<!--[s:gerfen2011-d1-raises-d2-lowers-spn-excitability]--><!--[s:gerfen2011-da-loss-favors-movement-suppression]-->.
 
-U myszy neurony obu klasycznych dróg zwiększają aktywność razem, gdy zwierzę zaczyna działanie (Cui i in. 2013)<!--[s:cui2013-concurrent-activation-at-initiation]-->, a obie drogi są potrzebne do płynnego rozpoczęcia i wykonania wyuczonej sekwencji naciśnięć dźwigni (Tecuapetla i in. 2016)<!--[s:tecuapetla2016-both-pathways-initiation-execution]-->. Jonathan Mink ujmuje jądra podstawy jako układ wyboru, który szeroko hamuje konkurencyjne programy ruchowe, a ogniskowo zdejmuje hamowanie z programu, który ma się wykonać (Mink 1996)<!--[s:mink1996-inhibit-competing-programs]-->. Części prążkowia łączy przy tym [[Spirala jąder podstawy|spirala]], w której wpływ biegnie od obwodów limbicznych przez poznawcze do ruchowych (Haber 2003)<!--[s:haber2003-limbic-to-cognitive-to-motor]-->. Kiedy sięgasz po kubek, Twoje jądra podstawy w tym ujęciu zdejmują hamowanie z ruchu ręki, a ruchy, które by mu przeszkadzały, utrzymują w hamowaniu.
+Według Atsushiego Nambu i współpracowników obszary ruchowe kory mają też drogę hiperbezpośrednią (ang. hyperdirect pathway), przez jądro niskowzgórzowe do gałki bladej, z pominięciem prążkowia i szybszą od dróg przez prążkowie (Nambu, Tokuno i Takada 2002)<!--[s:nambu2002-hyperdirect-first-then-direct]-->. W ich modelu, gdy kora zaczyna ruch, ta droga najpierw szeroko hamuje obszary wzgórza i kory związane z programem wybranym i z konkurencyjnymi, potem droga bezpośrednia uwalnia program wybrany, a na końcu prawdopodobnie droga pośrednia znów rozlegle hamuje te obszary.
+
+W zadaniu instrumentalnym neurony obu dróg w grzbietowym prążkowiu myszy zwiększały aktywność razem, gdy zwierzę zaczynało działanie, co według autorów podważa klasyczny obraz dróg działających przeciwstawnie (Cui i in. 2013)<!--[s:cui2013-concurrent-activation-at-initiation]-->. U myszy obie drogi okazały się też potrzebne do płynnego rozpoczęcia i wykonania wyuczonej sekwencji naciśnięć dźwigni (Tecuapetla i in. 2016)<!--[s:tecuapetla2016-both-pathways-initiation-execution]-->. Jonathan Mink ujmuje jądra podstawy jako układ wyboru, który szeroko hamuje konkurencyjne programy ruchowe, a ogniskowo zdejmuje hamowanie z programu, który ma się wykonać (Mink 1996)<!--[s:mink1996-inhibit-competing-programs]-->. Według Haber części prążkowia łączy u naczelnych, przez neurony dopaminowe śródmózgowia, [[Spirala jąder podstawy|spirala]], w której wpływ biegnie od obwodów limbicznych przez poznawcze do ruchowych (Haber 2003)<!--[s:haber2003-limbic-to-cognitive-to-motor]-->.
+
+W [[Kognitywistyka|spójnej kognitywistyce]] ruch to [[Predykcja|predykcja]] proprioceptywna, którą spełnia łuk odruchowy rdzenia. Adams, Shipp i Friston opisują, jak wyższe piętra kory wysyłają w dół predykcje proprioceptywne, a [[Zaskoczenie|zaskoczenie]] proprioceptywne pobudza w rdzeniu neuron ruchowy do skurczu mięśnia (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. Kiedy sięgasz po kubek, Twoja kora wysyła w dół predykcje położenia ręki, a według Minka jądra podstawy zdejmują wtedy hamowanie z tego ruchu. Ruchy, które by mu przeszkadzały, utrzymują w hamowaniu.

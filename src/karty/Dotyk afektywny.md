@@ -4,14 +4,9 @@ dyscyplina: psychologia
 rodziny:
 - '[[Propriocepcja i dotyk]]'
 - '[[Interocepcja]]'
-głębokość:
-- komórka
-- sieć mózgowa
-opis: 'Powolne głaskanie owłosionej skóry z prędkością od 1 do 10 cm na sekundę najsilniej pobudza cienkie włókna C dotykowe (ang. C-tactile afferents), a tę właśnie prędkość ludzie oceniają jako najprzyjemniejszą. U osoby bez grubych włókien czuciowych takie głaskanie daje słaby, przyjemny dotyk i pobudza wyspę, a kora somatosensoryczna pozostaje cicha.'
-myśl: 'Obok szybkich włókien mielinowych owłosiona skóra ma wolne włókna C dotykowe, które prowadzą przyjemny dotyk do wyspy, tam gdzie dociera [[Interocepcja|interocepcja]].'
 sieci:
 - kod: SN
-  powód: 'Pobudzenie włókien C dotykowych to aktywność wyspy przy ciszy w S1 i S2 (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->, a wyspa należy do sieci istotności.'
+  powód: 'Czyjaś dłoń niespodziewanie dotyka Twojego ramienia i od razu to czujesz. W spójnej kognitywistyce zaskoczenie, w którym przeważa bioinformacja z wnętrza ciała, biegnie w stronę sieci istotności z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Crucianelli, Enmalm i Ehrsson zaliczają dotyk afektywny do interocepcji, bo obejmują nią także bioinformację z cienkich włókien skóry (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -22,18 +17,19 @@ materiały:
   url: https://doi.org/10.1038/nn896
 - tytuł: 'Löken i in. 2009: Coding of pleasant touch by unmyelinated afferents in humans'
   url: https://doi.org/10.1038/nn.2312
-- tytuł: 'Crucianelli, Enmalm i Ehrsson 2022: interocepcja jako niezależne zmysły'
+- tytuł: 'Crucianelli, Enmalm i Ehrsson 2022: Interoception as independent cardiac, thermosensory, nociceptive, and affective touch perceptual submodalities'
   url: https://doi.org/10.1016/j.biopsycho.2022.108355
-- tytuł: 'Solano Durán i Isaac 2026: dotyk matki i rozwój interocepcji'
+- tytuł: 'Solano Durán i Isaac 2026: Development of interoception: the critical role of maternal affective touch in early attachment'
   url: https://doi.org/10.3389/fnins.2026.1748486
 rekordy:
 - stickly_pet-everything_ZcUn_n4vmm8
 - ted-ed_ian-waterman-touch_X7xOEez75B0
 - crucianelli_2022
 - duran_isaac_2026
+stan: gotowa
 ---
-Osoba bez grubych, szybko przewodzących włókien czuciowych, w położeniu podobnym do [[Ian Waterman|Iana Watermana]] (Miall i in. 2021)<!--[s:miall2021-iw-large-fibre-no-pps-bias]-->, czuje pobudzenie wolnych, bezmielinowych włókien C dotykowych (ang. C-tactile afferents) jako słaby, przyjemny dotyk (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->. W rezonansie magnetycznym aktywność pojawia się wtedy w wyspie (ang. insula), a pierwszo- i drugorzędowa kora somatosensoryczna (S1, S2) pozostaje cicha (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->.
+Dotyk afektywny (ang. affective touch) to głaskanie owłosionej skóry z prędkością najprzyjemniejszą dla osób badanych, przy której włókna C dotykowe odpowiadają najsilniej (Löken i in. 2009)<!--[s:loken2009-ct-velocity-1-10]-->. Obok szybkich włókien mielinowych owłosiona skóra ma wolne, bezmielinowe włókna C dotykowe (ang. C-tactile afferents), odpowiadające na lekki dotyk (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->. Według Lökena i współpracowników włókna C dotykowe odpowiadają najsilniej na głaskanie miękkim pędzlem z prędkością od 1 do 10 centymetrów na sekundę, a tę właśnie prędkość osoby badane oceniają jako najprzyjemniejszą. Te włókna to według nich uprzywilejowana droga przyjemnego dotyku, która prawdopodobnie prowadzi bioinformację o czułym kontakcie z drugą osobą.
 
-Obok szybkich włókien mielinowych owłosiona skóra ma wolne włókna C dotykowe, odpowiadające na lekki dotyk (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->. Włókna C dotykowe odpowiadają najsilniej na głaskanie miękkim pędzlem z prędkością od 1 do 10 cm na sekundę, a tę właśnie prędkość osoby badane oceniają jako najprzyjemniejszą (Löken i in. 2009)<!--[s:loken2009-ct-velocity-1-10]-->. Te włókna to prawdopodobnie uprzywilejowany kanał przyjemnego dotyku, prowadzący bioinformację o czułym kontakcie z drugą osobą (Löken i in. 2009)<!--[s:loken2009-ct-velocity-1-10]-->.
+Olausson i współpracownicy zbadali osobę bez grubych, szybko przewodzących włókien czuciowych (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->. Takie włókna stracił jako dorosły [[Ian Waterman|Ian Waterman]] (Miall i in. 2021)<!--[s:miall2021-iw-large-fibre-no-pps-bias]-->. Osoba zbadana przez zespół Olaussona czuła pobudzenie swoich włókien C dotykowych jako słaby, przyjemny dotyk. W rezonansie magnetycznym aktywność pojawiała się wtedy w wyspie (ang. insula), bez aktywności pierwszo- i drugorzędowej kory somatosensorycznej (S1, S2) (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->.
 
-[[Interocepcja|Interocepcja]] (ang. interoception) obejmuje bioinformację z narządów wewnętrznych i z cienkich włókien skóry, więc dotyk afektywny (ang. affective touch) należy do niej obok bicia serca, temperatury i bólu (Crucianelli i in. 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->. Dokładność każdego z tych zmysłów zmienia się między osobami w dużej mierze niezależnie od pozostałych (Crucianelli i in. 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->. Czuły dotyk matki daje być może niemowlęciu kontekst, w którym uczy się ono odczuwać i rozumieć bioinformację z wnętrza ciała (Solano Durán i Isaac 2026)<!--[s:duran2026-attachment-shapes-interoception-proposal]-->. Kiedy głaszczesz psa albo ktoś głaszcze Cię po ramieniu, włóknami C dotykowymi płynie bioinformacja o tej chwili do wyspy, do układu wspierającego [[Allostaza|allostazę]] i emocje (Kleckner i in. 2017)<!--[s:kleckner2017-salience-default-system]-->.
+[[Interocepcja|Interocepcja]] (ang. interoception) obejmuje według Crucianelli, Enmalma i Ehrssona bioinformację z narządów wewnętrznych i z cienkich włókien skóry, więc autorzy zaliczają do niej dotyk afektywny obok bicia serca, temperatury i bólu (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->. Dokładność każdego z tych zmysłów zmieniała się w ich badaniu między osobami w dużej mierze niezależnie od pozostałych. Solano Durán i Isaac proponują, że czuły dotyk matki daje niemowlęciu kontekst, w którym uczy się ono odczuwać i rozumieć bioinformację z wnętrza ciała (Solano Durán i Isaac 2026)<!--[s:duran2026-attachment-shapes-interoception-proposal]-->. Kiedy ktoś głaszcze Cię po ramieniu, włóknami C dotykowymi płynie bioinformacja o tej chwili. U osoby zbadanej przez zespół Olaussona ich pobudzenie wiązało się z aktywnością wyspy (Olausson i in. 2002)<!--[s:olausson2002-ct-pleasant-insula]-->. Przednią część wyspy Kleckner i współpracownicy zaliczają do układu wspierającego [[Allostaza|allostazę]] i emocje (Kleckner i in. 2017)<!--[s:kleckner2017-salience-default-system]-->.
