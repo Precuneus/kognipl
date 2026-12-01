@@ -34,17 +34,20 @@ export function graf(root) {
     return g; });
 
   // etykiety mają stały rozmiar na ekranie: rdzeń zawsze, rodziny z daleka, karty z bliska
-  const tag = (text, cls) => { const g = el('g', { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
-    t.textContent = text; const b = t.getBBox(); r.setAttribute('x', b.x - 6); r.setAttribute('y', b.y - 3); r.setAttribute('width', b.width + 12); r.setAttribute('height', b.height + 6);
-    return { g, w: b.width + 12, h: b.height + 6 }; };
+  // nazwa karty jest linkiem do jej karty (jego słowo, 2026-12-01: *the click on the name should also move to a given wiki card*); nazwa rodziny przybliża
+  const tag = (text, cls, href) => { const g = el(href ? 'a' : 'g', href ? { class: 'gw-tag ' + cls, href } : { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
+    t.textContent = text; const b = t.getBBox(); r.setAttribute('x', b.x - 7); r.setAttribute('y', b.y - 4); r.setAttribute('width', b.width + 14); r.setAttribute('height', b.height + 8);
+    return { g, w: b.width + 14, h: b.height + 8 }; };
   const famT = G.fams.map((x, i) => (x.n >= 2 ? Object.assign(tag(x.f, 'gw-fam'), { i }) : null)).filter(Boolean);
   famT.forEach((t) => { t.g.setAttribute('data-f', G.fams[t.i].f); t.line = el('line', {}, leadG); });
+  // rodzina nazwana tak jak jedna z jej kart: z bliska nazywa ją karta, więc nagłówek rodziny nie powtarza tego słowa (design: words never repeat)
+  const SAM = G.fams.map((x) => G.nodes.some((n) => n.f[0] === x.f && n.h === x.f));
   // dyscypliny i dziedziny kognitywistyki, karty bez rodziny, stoją na wewnętrznym pierścieniu i są nazwane zawsze, jak rdzeń
   const dys = (n) => !n.c && !n.f.length;
-  const cardT = G.nodes.map((n, i) => (n.c || dys(n) ? null : Object.assign(tag(n.h, 'gw-card'), { i }))).filter(Boolean);
-  const coreT = G.nodes.map((n, i) => (n.c ? Object.assign(tag(n.h, 'gw-core'), { i }) : null)).filter(Boolean).sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg)
-    .concat(G.nodes.map((n, i) => (dys(n) ? Object.assign(tag(n.h, 'gw-dys'), { i }) : null)).filter(Boolean));
-  coreT.forEach((t) => { t.line = el('line', {}, leadG); });
+  const cardT = G.nodes.map((n, i) => (n.c || dys(n) ? null : Object.assign(tag(n.h, 'gw-card', n.u), { i }))).filter(Boolean);
+  const coreT = G.nodes.map((n, i) => (n.c ? Object.assign(tag(n.h, 'gw-core', n.u), { i }) : null)).filter(Boolean).sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg)
+    .concat(G.nodes.map((n, i) => (dys(n) ? Object.assign(tag(n.h, 'gw-dys', n.u), { i }) : null)).filter(Boolean));
+  coreT.forEach((t) => { t.line = el('line', { class: 'gw-lh' }, leadG); });
   const order = cardT.slice().sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg);
 
   // widok: dopasowanie układu do okna, na nim przybliżenie
@@ -79,14 +82,19 @@ export function graf(root) {
     coreT.forEach((t) => { const n = G.nodes[t.i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(k);
       if (X < 0 || X > VW || Y < 0 || Y > VH) { t.g.style.display = 'none'; t.line.style.display = 'none'; return; }   // komórka poza kadrem: jej nazwa też
       let ux = X - cX, uy = Y - cY; const l = Math.hypot(ux, uy); if (l < 2) { ux = 0; uy = 1; } else { ux /= l; uy /= l; }
-      // nazwa rdzenia i dyscypliny stoi zawsze: najpierw tuż przy komórce, potem dalej, z cienką nitką do niej, a gdy nic nie jest wolne,
-      // tam, gdzie zachodzi tylko na inną nazwę, nigdy na komórkę (audyt 2026-12-01: na telefonie cztery komórki zostawały bez nazwy)
+      // nazwa rdzenia i dyscypliny stoi zawsze: najpierw tuż przy komórce, potem dalej, z nitką do niej; gdy nic nie jest wolne, tam, gdzie
+      // najmniej zachodzi na inne nazwy, nigdy na komórkę rdzenia ani dyscypliny (audyt i przegląd 2026-12-01: na telefonie nazwy znikały,
+      // a potem Sztuczna inteligencja przykrywała Zaskoczenie)
       const ax = rr + 8 + t.w / 2, ay = rr + 13, oc = Math.abs(ux) > 0.5 ? [Math.sign(ux), 0] : [0, Math.sign(uy || 1)];
       const kand = [];
-      for (const m of [1, 1.8, 2.7]) kand.push([oc[0] * ax * m, oc[1] * ay * m], [0, ay * m], [0, -ay * m], [ax * m, 0], [-ax * m, 0], [ax, ay * m], [-ax, ay * m], [ax, -ay * m], [-ax, -ay * m]);
+      for (const m of [1, 1.8, 2.7, 3.6, 4.5]) { const q = Math.max(1, m * 0.6); kand.push([oc[0] * ax * m, oc[1] * ay * m], [0, ay * m], [0, -ay * m], [ax * m, 0], [-ax * m, 0], [ax * q, ay * m], [-ax * q, ay * m], [ax * q, -ay * m], [-ax * q, -ay * m]); }
       const wKadrze = () => t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2;
-      let ok = kand.find(([dx, dy]) => { t.sx = cx_(t, X + dx); t.sy = Y + dy; return wKadrze() && !placed.some((p) => over(p, t)); });
-      if (!ok) ok = kand.find(([dx, dy]) => { t.sx = cx_(t, X + dx); t.sy = Y + dy; return wKadrze() && !placed.some((p) => p.kom && over(p, t)); }) || kand[0];
+      const ov = (a) => Math.max(0, Math.min(a.sx + a.w / 2, t.sx + t.w / 2) - Math.max(a.sx - a.w / 2, t.sx - t.w / 2) + 3)
+        * Math.max(0, Math.min(a.sy + a.h / 2, t.sy + t.h / 2) - Math.max(a.sy - a.h / 2, t.sy - t.h / 2) + 2);
+      let ok = null, best = Infinity;
+      kand.forEach(([dx, dy], j) => { t.sx = cx_(t, X + dx); t.sy = Y + dy; if (!wKadrze() || placed.some((p) => p.kom && over(p, t))) return;
+        const s = placed.reduce((a, p) => a + (p.kom ? 0 : ov(p)), 0) * 10 + j; if (s < best) { best = s; ok = [dx, dy]; } });
+      if (!ok) ok = kand[0];
       t.sx = cx_(t, X + ok[0]); t.sy = Y + ok[1]; placed.push(t); put(t, t.sx, t.sy, true);
       const daleko = Math.abs(ok[0]) > ax * 1.2 || Math.abs(ok[1]) > ay * 1.2;
       t.line.style.display = daleko ? '' : 'none';
@@ -119,7 +127,7 @@ export function graf(root) {
       // na wąskim ekranie z daleka nazwa rodziny na jej tkance, z bliska nad nią jak nagłówek; nazwa, której brak miejsca, czeka na przybliżenie
       famT.slice().sort((a, c) => G.fams[c.i].n - G.fams[a.i].n).forEach((t) => { const x = G.fams[t.i], b = x.b, X = sx(x.px, x.py),
           Y = far ? sy(x.px, x.py) : Math.min(sy(b[0], b[1]), sy(b[2], b[1]), sy(b[0], b[3]), sy(b[2], b[3])) - 30 * Math.min(1, k / 3);
-        t.sx = cx_(t, X); t.sy = Y; const ok = X > -60 && X < VW + 60 && Y - t.h / 2 > 2 && Y + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t));
+        t.sx = cx_(t, X); t.sy = Y; const ok = !(!far && SAM[t.i]) && X > -60 && X < VW + 60 && Y - t.h / 2 > 2 && Y + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t));
         if (ok) placed.push(t); put(t, t.sx, Y, ok); t.line.style.display = 'none'; });
     }
     // etykieta karty próbuje czterech stron, zanim ustąpi większemu przybliżeniu
@@ -183,7 +191,13 @@ export function graf(root) {
   const place = (e) => { const b = root.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = tip.offsetWidth, h = tip.offsetHeight;
     const top = y + 14 + h > b.height - 8 ? y - h - 14 : y + 14;
     tip.style.left = Math.max(8, Math.min(x + 14, b.width - w - 8)) + 'px'; tip.style.top = Math.max(8, top) + 'px'; };
-  const open = (i) => { const u = G.nodes[i].u; if (u === '/wiki/') { const a = document.querySelector('.wi'); if (a) a.scrollIntoView({ behavior: cicho() ? 'auto' : 'smooth' }); } else location.href = u; };
+  const open = (i) => { location.href = G.nodes[i].u; };
+  // nazwa karty działa jak jej komórka: najechanie nazywa ją i zapala jej połączenia, klik otwiera kartę, a przeciągnięcie widoku jej nie otwiera
+  cardT.concat(coreT).forEach((t) => {
+    t.g.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(t.i, e); });
+    t.g.addEventListener('pointermove', (e) => { if (lit === t.i) place(e); });
+    t.g.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
+    t.g.addEventListener('click', (e) => { e.stopPropagation(); if (moved) e.preventDefault(); }); });
   circ.forEach((c, i) => {
     c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(i, e); });
     c.addEventListener('pointermove', (e) => { if (lit === i) place(e); });

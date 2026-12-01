@@ -45,8 +45,6 @@
 .at-wroc[hidden]{display:none}
 /* karta zaznaczenia pod widokami Atlasu, w szablonie karty wiki, bez odstępów strony; przy adresie z #siec-… albo #obszar-… czeka
    ukryta, aż skrypt postawi kartę zaznaczenia w miejscu przeglądu (2026-11-11) */
-.wk.at-karta{max-width:none;margin:0;padding:0}
-.at-karta .wk-grid{margin-top:0}
 /* pole szukania obszaru w kroju listy, wyniki pod nim w kroju dymka */
 .at-szukaj{position:relative}
 .at-szukaj input{box-sizing:border-box;width:250px;max-width:100%;font:500 13px/1.2 Inter,sans-serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:7px 14px;min-height:34px}
@@ -289,9 +287,9 @@
 .wk-meta{color:#a09888;margin-left:.4em}
 .wk-chips{display:flex;flex-wrap:wrap;gap:8px}
 .wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
-.wk-wstep{margin:0;padding:0 0 32px}
+.wk-do-atlasu-gora{display:none}
 @media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:720px){.wk{margin:0 20px;padding:28px 0 64px;max-width:none}.wk.at-karta{margin:0;padding:0}.wk.wk-wstep{margin:0;padding:0 0 24px}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
+@media (max-width:720px){.wk{margin:0 20px;padding:28px 0 64px;max-width:none}.wk-do-atlasu-gora{display:block;margin:14px 0 0}.wk-do-atlasu-dol{display:none}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
 /* żywa rycina, wspólna dla wpisów i kart (jego słowo, 2026-11-02: *updating one animation updates the other one also*); przycisk zaskoczenia
    na środku pod ryciną, jako wezwanie do działania (*Move the zaskoczenie button to the center bottom, make it more CTA*) */
 .wz-zywa{position:relative;width:100%}

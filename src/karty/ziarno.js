@@ -109,7 +109,7 @@ export async function ziarno() {
   const KOL = JSON.parse(mozg.dataset.kolory);
   const NETS = JSON.parse(mozg.dataset.kolejnosc); // numer w mapie − 1, ostatni to kora bez sieci
   const N = NETS.length - 1;
-  const URL = JSON.parse(mozg.dataset.karty || '{}'); // karta własnej sieci nie prowadzi do siebie
+  const URL = JSON.parse(mozg.dataset.karty || '{}'); // sieć prowadzi do swojej karty w wiki
   const NAZWA = JSON.parse(mozg.dataset.nazwy || '{}');
   const WSP = JSON.parse(mozg.dataset.wspolne || '[]');
   const REG = JSON.parse(mozg.dataset.regiony || '[]'); // [nazwa, karta obszaru, płat, karta płatów, adres]; numer w mapie obszarów − 1
@@ -636,8 +636,9 @@ export async function ziarno() {
         karty.hidden = !lista.length;
       }
     } else if (wybor.typ === 'plat') {
-      // płat: jego nazwa, pod kartą Płaty mózgu karty, których miejsce leży w jego obszarach
-      tu.innerHTML = '<span>' + esc(wybor.p) + '</span>';
+      // płat: jego nazwa prowadzi do karty Płaty mózgu w wiki, bo płat nie ma własnej karty; pod widokami karty, których miejsce leży
+      // w jego obszarach (przegląd 2026-12-01: bez linku płat nie prowadził do żadnej karty)
+      tu.innerHTML = PRZEGLAD.platy ? link(PRZEGLAD.platy[1], esc(wybor.p)) : '<span>' + esc(wybor.p) + '</span>';
       const lista = REG.map((r, j) => [r, j + 1]).filter(([r]) => r[2] === wybor.p).flatMap(([, j]) => KARTY_OBSZARU[j] || []).filter((x, j, a) => a.findIndex((y) => y[1] === x[1]) === j);
       if (karty) {
         karty.querySelector('.wk-chips').innerHTML = lista.map(([h, u, c]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + c + '">' + esc(h) + '</a>').join('');
@@ -676,8 +677,8 @@ export async function ziarno() {
   // strona zaznaczenia: sieć albo obszar z kartą ma swoją stronę, brak zaznaczenia przegląd trybu, reszta adres /atlas/#siec-…
   // albo /atlas/#obszar-…; zaznaczenie zmienia adres bez nowego wpisu w historii, jak dotąd
   // płat i oba przeglądy anatomii stoją na stronie Płaty mózgu: płat z adresem #plat-…, przegląd Obszarów z #obszary
-  // Połączenia stoją na stronie Sieci wielkoskalowe (/atlas/#polaczenia, parcela /atlas/#polaczenie-<numer>), pod widokami karta sieci
-  // zaznaczonej parceli
+  // Połączenia stoją na stronie /atlas/ (/atlas/#polaczenia, parcela /atlas/#polaczenie-<numer>), pod widokami karty sieci zaznaczonej
+  // parceli
   const stronaWyboru = (w, t) => (!w ? (t === 'sieci' || t === 'polaczenia' ? STRONY.sieci : STRONY.obszary) : w.typ === 'parcela' ? '' : w.typ === 'plat' ? STRONY.platy || STRONY.obszary : w.typ === 'siec' ? (w.kody.length === 1 ? STRONY.siec[w.kody[0]] : '') : STRONY.obszar[w.n]) || '';
   const kartyWyboru = (w, t) => (w && w.typ === 'parcela' ? sieciParceli(w.k).map((n) => STRONY.siec[n]).filter(Boolean) : w && w.typ === 'siec' && w.kody.length > 1 ? w.kody.map((n) => STRONY.siec[n]).filter(Boolean) : [stronaWyboru(w, t)].filter(Boolean));
   function adres() {
@@ -697,7 +698,7 @@ export async function ziarno() {
     if (t === 'polaczenia') zPolaczeniami();
   }
   const nazwaWSzukaniu = () => (wybor && wybor.typ === 'obszar' ? REG[wybor.n - 1][0] : wybor && wybor.typ === 'parcela' ? nazwaParceli(wybor.k) : '');
-  function wybierz(w, bezAdresu, przewin) {
+  function wybierz(w, bezAdresu) {
     wybor = w;
     LIT.clear();
     (w && w.typ === 'siec' ? w.kody : WSZYSTKIE).forEach((n) => LIT.add(n));
@@ -718,7 +719,7 @@ export async function ziarno() {
     // stan zostaje też na siatce, żeby mózg w 3D, który wczytuje się dłużej, zaczął od bieżącego zaznaczenia
     if (ATLAS) {
       const nazwa = !w ? '' : w.typ === 'obszar' ? REG[w.n - 1][0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? nazwaParceli(w.k) : w.kody.join(' · ');
-      const detail = { karty: kartyWyboru(w, tryb), przewin: !!przewin, tryb, lit: [...LIT], wybor: w, nazwa };
+      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa };
       mozg.__stan = detail;
       mozg.dispatchEvent(new CustomEvent('atlas-wybor', { detail }));
     }
@@ -783,9 +784,8 @@ export async function ziarno() {
       wybierz(z.w, true);
       if (z.w && z.w.typ === 'obszar') doObszaru(z.w.n);
     };
-    // link do strony Atlasu w samym Atlasie, z karty pod widokami, z listy kart albo z wiersza nad tytułem, zaznacza na miejscu i
-    // zmienia kartę bez przeładowania; link z karty albo z listy kart przewija do nowej karty. Nasłuch na oknie, po dymku terminu:
-    // pierwsze stuknięcie w termin otwiera dymek i wtedy link czeka
+    // link do strony Atlasu w samym Atlasie, z wiersza nad tytułem albo z listy płatów, zaznacza na miejscu bez przeładowania; link do
+    // karty w wiki prowadzi do niej. Nasłuch na oknie, po dymku terminu: pierwsze stuknięcie w termin otwiera dymek i wtedy link czeka
     addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest && e.target.closest('a[href]');
@@ -797,7 +797,7 @@ export async function ziarno() {
       e.preventDefault();
       if (z.t !== tryb) ustawTryb(z.t);
       hotReg = 0;
-      wybierz(z.w, false, !!a.closest('.at-karta, .at-karty, .td'));
+      wybierz(z.w, false);
       if (z.w && z.w.typ === 'obszar') doObszaru(z.w.n);
     });
     zAdresu();

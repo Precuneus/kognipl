@@ -4,12 +4,10 @@
 // półkulami (*I'd like the view on the both hemispheres on the sections*), przełącznik Sieci i Obszary, klik zaznacza sieć albo obszar we wszystkich widokach (*The view should be modified to click
 // different regions (and a switch region/network) and clicking should switch to the marked region/network*); nad tytułem stoi
 // zaznaczenie z linkami. Ziarno i zaznaczanie robi `src/karty/ziarno.js`.
-// Anatomia stoi tutaj, a wiki zostaje dla pojęć i przypadków (jego słowa, 2026-11-10: *When I have a network choosen, or a region...
-// below the brains the card of this network/region should be visible. And then below the other cards. I want to move the anatomy
-// (networks/regions) to the atlas page, and keep wiki for the conceptual things / cases etc... linking back and forth*, potem
-// 2026-11-11: *ok, execute*): każda karta anatomii ma tu własną stronę ze swoim zaznaczeniem i kartą pod widokami, pod nią karty
-// zaznaczenia; klik w Atlasie zmienia kartę na miejscu i adres bez przeładowania. Bez zaznaczenia pod widokami stoi przegląd trybu:
-// Sieci wielkoskalowe w trybie Sieci, Płaty mózgu w trybie Obszary.
+// Atlas nie ma kart, każda karta stoi w wiki (jego słowa, 2026-12-01: *Every card should be in wiki, the atlas should not have cards.
+// Cards in wiki should point to the atlas*; wcześniej od 2026-11-11 karta anatomii stała tu pod widokami): karta, którą Atlas zaznacza,
+// ma tu stronę ze swoim zaznaczeniem, wiersz nad tytułem prowadzi do jej karty w wiki, a pod widokami stoją karty zaznaczenia; bez
+// zaznaczenia wiersz nazywa kartę przeglądu trybu, Sieci wielkoskalowe w trybie Sieci, Płaty mózgu w trybie Płaty i Obszary.
 import Base from '../../layouts/Base.astro';
 import '../../styles/wiki.css';
 import TerminDymek from '../../components/TerminDymek.astro';
@@ -46,10 +44,13 @@ const PRZEGLAD = { sieci: przeglad('sieci'), platy: przeglad('platy') };
 const TYTULY = Object.fromEntries(ATLAS.map((a) => [a.sciezka, a.sciezka === '/atlas/' || !a.k ? 'Atlas mózgu · kogni.pl' : a.k.h + ' · Atlas mózgu · kogni.pl']));
 const glowna = s.sciezka === '/atlas/';
 const tytul = glowna || !k ? 'Atlas mózgu · kogni.pl' : k.h + ' · Atlas mózgu · kogni.pl';
-const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i cięcia w trzech płaszczyznach. Każda sieć mózgowa ma tu swoją kartę, a przy obszarach widać przypisane do nich karty wiki.' : String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim();
+const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i cięcia w trzech płaszczyznach. Po zaznaczeniu sieci, płata albo obszaru Atlas prowadzi do kart wiki, które dotyczą zaznaczenia.'
+  // strona zaznaczenia ma własny opis, bo karta stoi w wiki i jej definicja byłaby tu powtórzonym fragmentem bez treści (przegląd 2026-12-01)
+  : s.tryb === 'platy' ? 'Atlas mózgu na kogni.pl pokazuje płaty na mózgu do obracania i cięcia w trzech płaszczyznach. Link prowadzi do karty „Płaty mózgu” w wiki, a po zaznaczeniu płata Atlas wypisuje karty, które dotyczą zaznaczenia.'
+  : 'Atlas mózgu na kogni.pl zaznacza „' + k.h + '” w mózgu do obracania i cięcia w trzech płaszczyznach. Linki prowadzą do karty „' + k.h + '” w wiki i do kart, które dotyczą zaznaczenia.';
 ---
 <Base title={tytul} activePage="atlas" description={opis}>
-  <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho');if(/^#(siec|obszar|plat|polaczenie)-/.test(location.hash))document.documentElement.classList.add('at-czeka')})();</script>
+  <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
   <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
   <article class="wk at" style="--ink:#f0c060;--base:#c89a3c">
     {/* drzwi w obie strony: karta prowadzi do Atlasu linkiem pod listą sieci, Atlas wraca do karty, z której przyszedł czytelnik (design:
@@ -131,7 +132,6 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
     const { karty: chce, nazwa, wybor } = (e as CustomEvent).detail as { karty: string[]; nazwa: string; wybor?: { typ: string } };
     // płat nie ma własnej karty: tytuł nazywa płat; zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
     document.title = wybor && wybor.typ === 'plat' ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
-    document.documentElement.classList.remove('at-czeka');
   });
   ziarno();
   ciecia(mozg);

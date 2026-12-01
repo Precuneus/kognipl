@@ -1,14 +1,12 @@
 ---
-// Karta wiki w jednym szablonie: strona karty i pierwszy artykuł na /wiki/ (2026-10-22).
+// Karta wiki w jednym szablonie, ta sama na stronie każdej karty (2026-10-22; od 2026-12-01 także Kognitywistyka, wcześniej artykuł na /wiki/).
 import { template } from '../rocznik/views/karta.js';
 import { GRUPY, BASE, INK, NETN, segs, netCard, card, backlinks, slugify, INDEKS, rodzinaUrl, rodzinaKol, dyscyplinaUrl } from '../karty/data.js';
 import { KOLOR } from '../karty/mozg.js';
 import '../styles/wiki.css';
 import TerminDymek from './TerminDymek.astro';
-// wAtlasie: ta sama karta pod widokami Atlasu, bez ścieżki, bez przełącznika animacji i dymka (Atlas ma własne), z tytułem jako h2 pod
-// tytułem Atlasu i bez linku do Atlasu
-interface Props { k: any; wstep?: boolean; wAtlasie?: boolean }
-const { k, wstep = false, wAtlasie = false } = Astro.props;
+interface Props { k: any }
+const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
 const DOP = { socjologia: 'socjologii', psychologia: 'psychologii', biologia: 'biologii', fizyka: 'fizyki' };
 const group = GRUPY[k.g] ? GRUPY[k.g].charAt(0).toUpperCase() + GRUPY[k.g].slice(1) : 'Wiki';
@@ -58,28 +56,28 @@ const nets = k.nets.map(([kod, why]) => ({ kod, name: NETN[kod] || kod, why, to:
 // (jego słowa, 2026-11-10: *lets remove the graphics of the sieci mozgowe from the wiki. We will link them to the atlas, and link back
 // from atlas to the wiki*). Rycina żywa się rusza, więc jej karta ma przełącznik animacji (2026-11-10: *Animations off should switch
 // off all animations*).
-const ruch = !wAtlasie && (kurs || items.some((b) => b.zywa));
-// sieci karty w Atlasie: jedna sieć otwiera stronę swojej karty w Atlasie, kilka sieci adres #siec-sn+dmn z nimi zaznaczonymi
+const ruch = kurs || items.some((b) => b.zywa);
 // karta prowadzi do Atlasu: karta, którą Atlas zaznacza, do swojego zaznaczenia, karta jednej sieci do tej sieci (2026-12-01: *Cards in wiki
 // should point to the atlas*)
 const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && nets[0].to.atlas ? nets[0].to.atlas.sciezka : '/atlas/' + (nets.length ? '#siec-' + nets.map((n) => n.kod.toLowerCase()).join('+') : '');
-const Owijka = wAtlasie ? 'section' : 'article';
 ---
   {ruch && <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>}
   {ruch && <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>}
-  <Owijka class={'wk' + (wstep ? ' wk-wstep' : '') + (wAtlasie ? ' at-karta' : '')} style={'--ink:' + ink + ';--base:' + base} data-strona={wAtlasie ? k.url : undefined} aria-label={wAtlasie ? k.h : undefined}>
-  {!wAtlasie && <nav aria-label="Ścieżka" class="wk-path">
+  <article class="wk" style={'--ink:' + ink + ';--base:' + base}>
+  <nav aria-label="Ścieżka" class="wk-path">
     {/* ścieżka: dyscyplina nazwana wprost, link do jej karty; karta samej dyscypliny i karty całej wiki stoją pod Wiki (2026-11-24) */}
     {k.d === 'wiki' || k.d.toLowerCase() === k.h.toLowerCase()
       ? <Fragment><a href={INDEKS}>Wiki</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>
       : <Fragment><a href={dyscyplinaUrl(k.g)} style={'color:' + INK[k.g]}>{group}</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>}
-  </nav>}
+  </nav>
   <div class="wk-grid wk-grid-karta">
     <div class="wk-col wk-lewa">
       <section aria-label="Termin" class="wk-box wk-mysl">
         <h2>Termin</h2>
-        {wAtlasie ? <h2 class="wk-h1">{k.h}</h2> : <h1>{k.h}</h1>}
+        <h1>{k.h}</h1>
         {rodz.length > 0 && <p class="wk-rodziny">{rodz.map((r, i) => [i ? ' · ' : '', rodzinaUrl(r, k) ? <a href={rodzinaUrl(r, k)} style={'color:' + rodzinaKol(r)}>{r}</a> : r])}</p>}
+        {/* karta, którą Atlas zaznacza, ma na telefonie link do Atlasu u góry, bo jej panel sieci stoi tam dopiero po całym opisie (przegląd 2026-12-01) */}
+        {k.atlas && <p class="wk-do-atlasu wk-do-atlasu-gora"><a href={doAtlasu}>Zobacz w atlasie</a></p>}
       </section>
       <section aria-label="Opis" class="wk-box wk-opis">
         <h2>Opis</h2>
@@ -94,7 +92,7 @@ const Owijka = wAtlasie ? 'section' : 'article';
           : <figure class="wk-fig"><Fragment set:html={b.fig} /><figcaption>{b.cap}</figcaption></figure>
         ))}
         {/* karta dyscypliny prowadzi do swojej części indeksu, która zbiera wszystkie jej karty (przegląd 2026-11-25) */}
-        {!wAtlasie && DOP[k.d] && k.d === k.h.toLowerCase() && <p class="wk-p">Wszystkie karty {DOP[k.d]} zbiera <a href={INDEKS + '#' + slugify(k.d)}>indeks kart</a>.</p>}
+        {DOP[k.d] && k.d === k.h.toLowerCase() && <p class="wk-p">Wszystkie karty {DOP[k.d]} zbiera <a href={INDEKS + '#' + slugify(k.d)}>indeks kart</a>.</p>}
         {Astro.slots.has('indeks') && <slot name="indeks" />}
       </section>
     </div>
@@ -114,7 +112,7 @@ const Owijka = wAtlasie ? 'section' : 'article';
             </dl>
           </Fragment>
         ) : <p class="wk-p">{k.nw}</p>}
-        {!wAtlasie && <p class="wk-do-atlasu"><a href={doAtlasu}>{k.atlas || nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>}
+        <p class={'wk-do-atlasu' + (k.atlas ? ' wk-do-atlasu-dol' : '')}><a href={doAtlasu}>{k.atlas || nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>
       </section>
       )}
       {kinds.length > 0 && (
@@ -136,6 +134,5 @@ const Owijka = wAtlasie ? 'section' : 'article';
       )}
     </div>
   </div>
-</Owijka>
-{/* skrypty karty (rycina żywa, Iskra) wołają strony wiki, bo Atlas woła je inaczej: karta zmienia się w nim bez przeładowania */}
-{!wAtlasie && <TerminDymek />}
+</article>
+<TerminDymek />

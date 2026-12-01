@@ -6,27 +6,11 @@ export function getStaticPaths() {
   return KARTY.map((k) => ({ params: { karta: k.id }, props: { k } }));
 }
 const { k } = Astro.props;
-// pierwszy artykuł ma jeden adres, /wiki/, więc jego adres karty przekierowuje tam, z ?zapytaniem i #kotwicą; strona przekierowania
-// nie trafia do mapy witryny. Każda inna karta stoi tu, także karta anatomii (2026-12-01)
-const to = k.przekieruj ? k.url : '';
+// każda karta stoi w wiki pod własnym adresem, także Kognitywistyka i karty anatomii (2026-12-01)
 ---
-{to ? (
-  <html lang="pl">
-  <head>
-  <meta charset="utf-8">
-  <title>kogni.pl</title>
-  <meta name="robots" content="noindex">
-  <link rel="canonical" href={'https://kogni.pl' + to}>
-  <meta http-equiv="refresh" content={'0; url=' + to}>
-  <script is:inline define:vars={{ to }}>location.replace(to + location.search + location.hash);</script>
-  </head>
-  <body><p><a href={to}>{'kogni.pl' + to}</a></p></body>
-  </html>
-) : (
-  <Base title={k.h + ' · wiki · kogni.pl'} activePage="wiki" description={String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim()}>
-    <KartaWiki k={k} />
-  </Base>
-)}
+<Base title={k.h + ' · wiki · kogni.pl'} activePage="wiki" description={String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim()}>
+  <KartaWiki k={k} />
+</Base>
 <script>
   import { mozg } from '../../rocznik/2026/ryciny/zywe/mozg.js';
   document.querySelectorAll('.wz-zywa[data-zywa="mozg"]').forEach((el) => mozg(el as HTMLElement));

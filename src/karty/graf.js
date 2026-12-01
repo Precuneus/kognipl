@@ -2,7 +2,7 @@
 // Liczony przy każdym budowaniu z samych kart (ich odnośników, rodzin i dyscyplin), więc nowa karta albo nowy odnośnik wchodzi do grafu
 // z następnym budowaniem i nic nie jest przepisywane ręcznie (jego słowo, 2026-12-01: *modifications to wiki (new links, new cards) should be
 // always synced with the graph*). Układ jest deterministyczny: ta sama wiki daje te same miejsca, więc karta ma swoje stałe miejsce.
-import { KARTY, card, BASE, INK, GRUPY, RDZEN } from './data.js';
+import { KARTY, card, BASE, INK, GRUPY, RDZEN, rodzinaG } from './data.js';
 
 // proporcje bliskie kadrowi, który zostaje po nazwach rodzin z boków
 const W = 1250, H = 1000, CX = W / 2, CY = H / 2, RX = W * 0.4, RY = H * 0.39;
@@ -33,7 +33,8 @@ links.forEach(([a, b]) => { nodes[a].deg++; nodes[b].deg++; });
 const famMap = new Map();
 nodes.forEach((n) => { if (n.fam && n.core < 0) { if (!famMap.has(n.fam)) famMap.set(n.fam, []); famMap.get(n.fam).push(n); } });
 const major = (ms) => { const c = {}; ms.forEach((m) => { c[m.k.g] = (c[m.k.g] || 0) + 1; }); return +Object.entries(c).sort((a, b) => b[1] - a[1])[0][0]; };
-let fams = [...famMap.entries()].map(([f, ms]) => ({ f, ms, g: major(ms) }))
+// dyscyplina rodziny to jej dyscyplina w dyscypliny.json, jak w indeksie i na kartach; większość jej kart tylko wtedy, gdy plik jej nie zna
+let fams = [...famMap.entries()].map(([f, ms]) => ({ f, ms, g: rodzinaG(f) ?? major(ms) }))
   .sort((a, b) => ORDER.indexOf(a.g) - ORDER.indexOf(b.g) || b.ms.length - a.ms.length || a.f.localeCompare(b.f, 'pl'));
 
 // rodziny połączone ze sobą stają obok siebie: kolejność z barycentrów sąsiadów, w obrębie dyscypliny
@@ -77,6 +78,10 @@ Object.entries(SEK).forEach(([g, s]) => {
     ms.forEach((n) => { n.ia = Math.max(lo, Math.min(hi, n.ia)); }); }
   ms.forEach((n) => { n.fx = CX + Math.cos(n.ia) * RX * RIX; n.fy = CY + Math.sin(n.ia) * RY * RIY; });
 });
+// karta bez rodziny, której dyscyplina nie ma jeszcze rodzin (albo karta całej wiki spoza rdzenia), staje na dole wewnętrznego pierścienia,
+// każda w swoim miejscu, nigdy jedna na drugiej
+nodes.filter((n) => n.core < 0 && !n.fam && n.fx === undefined).forEach((n, i, a) => {
+  const ang = Math.PI / 2 + (i - (a.length - 1) / 2) * 0.3; n.fx = CX + Math.cos(ang) * RX * RIX; n.fy = CY + Math.sin(ang) * RY * RIY; });
 
 // miejsca: rdzeń przypięty w środku, karta przy kotwicy swojej rodziny, karta bez rodziny przypięta na wewnętrznym pierścieniu
 nodes.forEach((n, i) => {

@@ -95,6 +95,7 @@ export const card = (name) => byName[name];
 export const rodzinaUrl = (r) => (famOf[r] !== undefined ? INDEKS + '#' + slugify(r) : '');
 // kolor rodziny to kolor jej dyscypliny, jak jej tkanka w grafie, także na karcie rdzenia w złocie
 export const rodzinaKol = (r) => INK[famOf[r]];
+export const rodzinaG = (r) => famOf[r];
 // Dyscyplina nazwana wprost prowadzi do swojej karty (jego słowo, 2026-11-24: *call them directly*).
 export const dyscyplinaUrl = (gi) => { const k = GRUPY[gi] && byName[GRUPY[gi].charAt(0).toUpperCase() + GRUPY[gi].slice(1)]; return k ? k.url : INDEKS + '#' + slugify(GRUPY[gi] || ''); };
 export const netCard = (kod) => byName[NETCARD[kod]];
@@ -112,10 +113,7 @@ doAtlasu(byName['Sieci wielkoskalowe'], { sciezka: '/atlas/', tryb: 'sieci' });
 doAtlasu(byName['Płaty mózgu'], { sciezka: '/atlas/' + slugify('Płaty mózgu') + '/', tryb: 'platy' });
 Object.keys(NETN).forEach((kod) => { const k = netCard(kod); if (k) doAtlasu(k, { sciezka: '/atlas/' + k.id + '/', tryb: 'sieci', siec: kod }); });
 OBSZARY.forEach(({ nazwa }, i) => { const k = kartaObszaru(nazwa); if (k && !k.atlas) doAtlasu(k, { sciezka: '/atlas/' + k.id + '/', tryb: 'obszary', obszar: i + 1 }); });
-// pierwszy artykuł ma jeden adres, /wiki/, z indeksem kart pod sobą; jego adres karty przekierowuje tam (przegląd 2026-11-25)
-const PIERWSZY = byName['Kognitywistyka'];
-if (PIERWSZY) { PIERWSZY.wiki = PIERWSZY.url; PIERWSZY.url = INDEKS; PIERWSZY.przekieruj = true; }
-// adresy Atlasu dla skryptu: sieć i obszar ze swoją kartą, oba przeglądy
+// adresy Atlasu dla skryptu: sieć i obszar z kartą, oba przeglądy
 export const STRONY = {
   sieci: '/atlas/', obszary: ATLAS[1].sciezka, platy: ATLAS[1].sciezka,
   siec: Object.fromEntries(ATLAS.filter((s) => s.siec).map((s) => [s.siec, s.sciezka])),

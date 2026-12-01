@@ -1,6 +1,6 @@
 ---
 // Wiki otwiera się grafem swoich kart (jego słowo, 2026-12-01: *The first page on the wiki should be a graph, we will design it*);
-// pierwszy artykuł i indeks stoją pod nim. Dane liczy graf.js przy budowaniu, z samych kart.
+// indeks kart stoi pod nim, nic więcej (2026-12-01). Dane liczy graf.js przy budowaniu, z samych kart.
 import { GRAF } from '../karty/graf.js';
 ---
 <section class="gw">
@@ -30,19 +30,22 @@ import { GRAF } from '../karty/graf.js';
 .gw-hull{stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;cursor:zoom-in}
 .gw-n{cursor:pointer;transition:opacity .15s}.gw-hit{fill:transparent}.gw-wyp{fill-opacity:.7}.gw-nc .gw-wyp{fill-opacity:.5}
 .gw-dim .gw-n{opacity:.16}.gw-dim .gw-n.on{opacity:1}.gw-dim .gw-fl{opacity:.15}.gw-dim .gw-hull{opacity:.3}
-/* etykieta jak w całym serwisie: krój treści, ciepła biel na ciemnym, zaokrąglonym polu z cienką ciepłą ramką */
-.gw-tag{pointer-events:none}.gw-tag rect{fill:rgba(18,17,13,.9);stroke:rgba(122,100,64,.6);stroke-width:.8}
-.gw-tag text{fill:#ebe3d3;font-family:var(--font-body);font-weight:500;font-size:11px}
-.gw-fam{pointer-events:all;cursor:zoom-in}.gw-fam text{fill:#ebe3d3;font-size:12px}.gw-fam.on rect{stroke:#f0c060}
+/* etykieta jak w całym serwisie, ta sama co nazwy na mózgu Atlasu (.wk-nl): Inter 12 px, ciepła biel na ciemnym, zaokrąglonym polu z cienką ciepłą ramką; rdzeń większy */
+.gw-tag{pointer-events:none}a.gw-tag{pointer-events:all;cursor:pointer}a.gw-tag:hover rect,a.gw-tag:focus-visible rect{stroke:#f0c060}a.gw-tag:focus{outline:none}.gw-tag rect{fill:rgba(14,13,11,.9);stroke:rgba(226,200,150,.45);stroke-width:1}
+.gw-tag text{fill:#e2ddd4;font-family:Inter,sans-serif;font-weight:500;font-size:12px}
+/* nazwa rodziny nazywa tkankę, nie kartę: przerywana ramka jak przy każdej nazwanej strukturze (design), więc nie czyta się jak nazwa karty (jego słowa, 2026-12-01: *on the graph its "bol i placebo", while on the card its just efekt placebo*) */
+.gw-fam{pointer-events:all;cursor:zoom-in}.gw-fam rect{stroke-dasharray:3 2}.gw-fam.on rect{stroke:#f0c060}
 /* nitka od nazwy rodziny do jej tkanki: daleka etykieta dostaje cienką linię (design) */
 .gw-lead line{stroke:rgba(203,184,143,.42);stroke-width:.8}.gw-lead line.on{stroke:#f0c060}
 .gw-dim .gw-hull.on{opacity:1;fill-opacity:.22 !important;stroke-opacity:.7 !important}.gw-dim .gw-fl.on{opacity:1;stroke:#f0c060}
-.gw-core text{font-size:13.5px}.gw-core rect{stroke:#7a6440}.gw-dys text{font-size:12px}
+.gw-core text{font-size:13.5px}
+/* nitka od nazwy rdzenia albo dyscypliny, która stoi dalej od swojej komórki: jaśniejsza od połączeń, żeby nie czytała się jak jedno z nich */
+.gw-lead line.gw-lh{stroke:rgba(235,227,211,.62);stroke-width:1}
 .gw-tip{position:absolute;z-index:2;max-width:320px;padding:9px 12px;background:rgba(18,17,13,.95);border:1px solid rgba(180,155,100,.35);border-radius:10px;font-size:13px;line-height:1.5;color:#ebe3d3;pointer-events:none}
 .gw-tip b{display:block;font-weight:500;margin-bottom:3px}.gw-tip span{color:#b9b1a3}
 .gw-ster{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px}
 .gw-b{width:36px;height:36px;border-radius:10px;border:1px solid rgba(180,155,100,.35);background:rgba(18,17,13,.85);color:#ebe3d3;font:400 20px/1 var(--font-body);cursor:pointer}
 .gw-b:hover{border-color:#f0c060}.gw-b:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 /* na telefonie pudełko ma proporcje stojącego grafu, bez pustych pasów nad nim i pod nim */
-@media (max-width:720px){.gw{height:min(78svh,136vw);min-height:420px;margin-top:12px}.gw-ster{right:12px;bottom:12px}}
+@media (max-width:720px){.gw{height:min(78svh,136vw);min-height:420px;margin-top:12px}.gw-ster{right:12px;bottom:12px}.gw-core text{font-size:12px}}
 </style>
