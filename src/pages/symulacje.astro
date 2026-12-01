@@ -19,7 +19,15 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 <Base title="Symulacje · model predykcji i zaskoczenia w mózgu · kogni.pl" activePage="symulacje" description={opis}>
 <main class="sym">
 <h1 class="sr">Symulacje. Model predykcji i zaskoczenia w mózgu</h1>
-<div class="app">
+<div class="app laduje">
+  <div class="pasek" id="pasek">
+    <div class="sceny" role="group" aria-label="Scena"><button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Myślenie</button></div>
+    <div class="chips" id="chips">
+      <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje<span class="rytm"> · wolniejszy rytm</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar<span class="rytm"> · szybszy rytm</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button class="chip" data-c="D" aria-pressed="false" hidden><i style="background:var(--dopa)"></i>dopamina<span class="at-podpis" aria-hidden="true"></span></button>
+    </div>
+  </div>
   <div class="stage" id="stage">
     <div class="view" id="vB"><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
     <div class="view" id="vF"><canvas id="cF" aria-label="Postać, jej rdzeń kręgowy, nerwy rąk i nóg, zakresy stawów"></canvas></div>
@@ -27,20 +35,16 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
     <div id="tags"></div>
   </div>
   <div class="bar">
-    <div class="btns">
-      <button id="bPlay" aria-label="Pauza">⏸</button>
-      <button id="bView" aria-label="Widok od nowa">↻</button>
-      <button id="bOsobno" aria-pressed="false" title="Obracaj mózg i postać osobno">Obrót osobno</button>
-      <button id="bWolno" aria-pressed="false" aria-label="Tempo dziesięć razy wolniej">0,1×</button>
-      <button id="bNazwy" aria-pressed="true" title="Nazwy regionów przy mózgu">Nazwy</button>
-      <button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Myślenie</button>
-      <button id="bSeq" aria-pressed="false">Po kolei</button>
-      <span class="seq" id="seq" hidden><button id="bPrev" aria-label="Poprzednia część">‹</button><span id="seqN" aria-live="polite"></span><button id="bNext" aria-label="Następna część">›</button></span>
+    <div class="grupa czas" role="group" aria-label="Czas">
+      <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl">⏸</span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
+      <button id="bSeq" class="sw" role="switch" aria-checked="false">Po kolei<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">następny scenariusz</span></button></span>
+      <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
-    <div class="chips" id="chips">
-      <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i>predykcje · wolniejszy rytm</button>
-      <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i>pomiar · szybszy rytm</button>
-      <button class="chip" data-c="D" aria-pressed="false" hidden><i style="background:var(--dopa)"></i>dopamina</button>
+    <div class="grupa widok" role="group" aria-label="Widok">
+      <button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">widok startowy</span></button>
+      <button id="bOsobno" class="sw" role="switch" aria-checked="false">Obrót osobno<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
     <div class="ex" id="ex" aria-live="polite"></div>
   </div>
@@ -63,7 +67,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 
 <style is:global>
 .sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
-.sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding-block:12px;box-sizing:border-box}
+.sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding-block:12px;box-sizing:border-box}
 .sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;min-height:0}
 .sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
 .sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -73,31 +77,64 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .tag{position:absolute;left:0;top:0;background:var(--tag);border:1px solid rgba(240,192,96,.45);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:500;color:#efe8dc;white-space:nowrap;opacity:0;transition:opacity .25s}
 .sym .tag.on{opacity:1}
 .sym .tag.side{padding:1px 7px;font-size:11px;color:var(--fg2);border-color:rgba(180,155,100,.35)}
-/* the regions of a scene, named in a column at each side of the brain: always there, brighter while the region is in play (--w), gold while the ring points at it */
-.sym .tag.kol{white-space:normal;max-width:132px;padding:3px 8px;font-size:11px;line-height:1.25;border-color:rgba(240,192,96,calc(.16 + .5*var(--w,0)));transition:opacity .25s,border-color .25s}
+/* the regions of a scene, named in a column at each side of the brain: always there, brighter while the region is in play (--w), gold only for the one region the moment is about, so several regions in play never wear its gold */
+.sym .tag.kol{white-space:normal;max-width:132px;padding:3px 8px;font-size:11px;line-height:1.25;border-color:rgba(180,155,100,calc(.22 + .3*var(--w,0)));transition:opacity .25s,border-color .25s}
 .sym .tag.kol.pr{text-align:right}
 .sym .tag.kol.on{opacity:calc(.6 + .4*var(--w,0));pointer-events:auto;cursor:default}
 .sym .tag.kol.krag{border-color:var(--candle);color:#fff6e0}
 @media (max-width:760px){.sym .tag.kol{max-width:84px;font-size:10px;line-height:1.15;padding:2px 4px;background:rgba(28,26,20,.82)}.sym .tag.kol:not(.pr){max-width:104px}}
-.sym .bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
-.sym .btns{display:flex;gap:6px;align-items:center}
+/* the controls by what they act on, each kind in the Atlas's form: above the model the scene as a segmented group and the key of the rhythms; under it the time and the view */
+.sym .pasek,.sym .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}
+.sym .pasek{position:relative;z-index:5}
+.sym .grupa{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sym button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:40px;height:36px;cursor:pointer;font-size:15px;padding:0 10px}
 @media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym button[aria-pressed=true]{border-color:var(--candle)}
-.sym #bSeq,.sym #bWolno,.sym .sc{font-size:13px;white-space:nowrap}
-.sym .btns{flex-wrap:wrap}
+.sym .sceny{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 14px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
+.sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
+@media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
+.sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
+.sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
+.sym #bPlay{font-size:13px}
+.sym .sw{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;min-width:0}
+@media (hover:hover){.sym .glif:hover,.sym .sw:hover{color:var(--candle);border-color:rgba(226,200,150,.45)}}
+.sym .sw[aria-checked=true] .at-wl-tor{background:rgba(240,192,96,.16)}
+.sym .sw[aria-checked=true] .at-wl-tor::after{transform:translateX(16px);background:#f0c060}
+/* each control names what a press does, at once on hover or focus, in the tag the Atlas's switches use */
+@media (hover:hover){.sym .glif:hover .at-podpis,.sym .sw:hover .at-podpis,.sym .chip:hover .at-podpis{opacity:1}}
+.sym .glif:focus-visible .at-podpis,.sym .sw:focus-visible .at-podpis,.sym .chip:focus-visible .at-podpis{opacity:1}
+.sym .pasek .at-podpis{bottom:auto;top:calc(100% + 8px)}
+.sym .widok .sw:last-child .at-podpis,.sym .chip[data-c=M] .at-podpis{left:auto;right:0;transform:none}   /* the label of the last control on a row stays inside the screen */
+#bSeq[aria-checked=false] .at-podpis::before{content:'pokaż scenariusze po kolei'}
+#bSeq[aria-checked=true] .at-podpis::before{content:'wróć do przepływu'}
+#bWolno[aria-checked=false] .at-podpis::before{content:'dziesięć razy wolniej'}
+#bWolno[aria-checked=true] .at-podpis::before{content:'przywróć zwykłe tempo'}
+#bOsobno[aria-checked=false] .at-podpis::before{content:'obracaj mózg i postać osobno'}
+#bOsobno[aria-checked=true] .at-podpis::before{content:'obracaj mózg i postać razem'}
+#bNazwy[aria-checked=true] .at-podpis::before{content:'schowaj nazwy'}
+#bNazwy[aria-checked=false] .at-podpis::before{content:'pokaż nazwy'}
+.chip[data-c=P][aria-pressed=false] .at-podpis::before{content:'tylko predykcje'}
+.chip[data-c=M][aria-pressed=false] .at-podpis::before{content:'tylko pomiar'}
+.chip[data-c=D][aria-pressed=false] .at-podpis::before{content:'tylko dopamina'}
+.chip[aria-pressed=true] .at-podpis::before{content:'pokaż wszystkie rytmy'}
+/* the name of the scenario playing: in the flow it follows the loop, dimmer; in the parts it carries its number and the arrows */
 .sym .seq{display:flex;gap:6px;align-items:center}
-.sym .seq[hidden]{display:none}
-.sym #seqN{font-size:13px;color:var(--fg);min-width:10em;text-align:center;white-space:nowrap}
+.sym .seq:not(.on) .glif{visibility:hidden}
+.sym #seqN{font-size:13px;color:var(--fg2);min-width:11em;text-align:center;white-space:nowrap}
+.sym .seq.on #seqN{color:var(--fg)}
+.sym .app.laduje button{cursor:progress}
 .sym .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.sym .chip{font-size:12px;color:var(--fg2);height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}   /* a pill wraps whole onto the next line, its text inside it */
+.sym .chip{position:relative;font-size:12px;color:var(--fg2);height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}   /* a pill wraps whole onto the next line, its text inside it */
 .sym .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .sym .chip.dim{border-color:rgba(180,155,100,.1)}
 .sym .chip.dim i{opacity:.3}
 .sym #cB:focus-visible{outline:2px solid var(--candle);outline-offset:-3px}
-.sym .chip[hidden]{display:none}
-.sym .ex{grid-column:1/-1;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;height:2.7em;overflow:hidden;color:var(--fg)}
+.sym .chip[hidden]{display:inline-flex;visibility:hidden}   /* a scene with no dopamine keeps the chip's place, so the row and the model under it hold their size from scene to scene */
+.sym .chip[data-c=D]{order:-1}   /* the kept place stands at the inner end of the key, so the visible chips meet the right edge of the model */
+@media (max-width:760px){.sym .chip[data-c=D]{order:0}.sym .chip .rytm{display:none}}   /* on a phone the key names the rhythms alone, all three on one line; the caption says which is slower */
+.sym .ex{flex:1 1 100%;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;height:2.7em;overflow:hidden;color:var(--fg)}
 .sym .foot{grid-column:1/-1;font-size:11px;color:#8f8678;line-height:1.5}
 .sym .err{position:absolute;inset:0;display:grid;place-items:center;color:var(--fg2);font-size:14px;padding:20px;text-align:center}
 .sym .cie{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--font-b);color:var(--fg2);letter-spacing:.04em}
@@ -117,11 +154,13 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .cie-x .gal,.sym .cie-y .gal{top:50%}
 .sym .cie-z .gal{left:50%}
 .sym .gal:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
-@media (max-width:760px){.sym .seq{flex-basis:100%}
+@media (max-width:760px){.sym .seq{flex-basis:100%;order:3}
 .sym #seqN{min-width:0;flex:1}
-.sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr)}
-.sym .bar{grid-template-columns:1fr}
+.sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
+.sym .sceny{display:flex;width:100%;box-sizing:border-box}
+.sym .sceny button{flex:1 1 auto;padding:8px 4px;font-size:12px}
 .sym .chips{justify-content:flex-start}
+.sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}
 .sym .foot{line-height:1.4}}
 @media (prefers-reduced-motion:reduce){.sym .tag,.sym .tag.kol{transition:none}}
@@ -130,7 +169,8 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-weight:300;padding:0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
 .sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
-@media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - 24px)}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the model fills the screen and the controls follow on scroll */
+@media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 34px)}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
+@media (max-width:380px){.sym .sceny button{font-size:11px;padding:8px 2px}}
 .sym .sym-karty{margin:6px 0 18px}
 .sym .sym-zrodla{margin:0 0 28px}
 .sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -162,8 +202,16 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 // the model fills the screen under the site's header, whatever height the header takes
-const gora = () => { const h = document.querySelector('.rocznik-header, header'); document.querySelector('.sym').style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); };
-gora(); addEventListener('resize', gora);
+const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
+gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.ready) document.fonts.ready.then(gora);
+
+// a press made before the model's data has loaded is kept and applied once the buttons are wired, so no press is lost while the page looks ready
+const kolejka = []; let gotowe = false;
+document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym .app button'); if (!b) return;
+  e.stopImmediatePropagation(); kolejka.push(b);
+  if (b.classList.contains('sc')) for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);   // the press shows at once
+  else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
+  else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }, true);
 
 (async () => {
 
@@ -1666,7 +1714,7 @@ function kotwice(wym) { const r = RECT.get(cB), k = {}, D = ciala(), sc = RG[sce
     for (const c of ['L', 'R']) sc.sloty[c].sort((x, y) => k[x].e[1] - k[y].e[1]); }   // top to bottom as the regions stand in the opening view, fixed from then on, so the lines fan without crossing
   sc.kot = k; }
 function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB), cz = RECT.get('cz'), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760, sc = RG[scena], D = ciala(); let s = '';
-  const xl = x0 + (waski ? 5 : 12), xr = (cz ? cz.left - SR.left : x0 + r.width) - (waski ? 3 : 10), gora = y0 + (waski ? 38 : 60), dol = y0 + r.height - (waski ? 38 : 60);
+  const xl = x0 + (waski ? 5 : 12), xr = (cz ? cz.left - SR.left : x0 + r.width) - (waski ? 3 : 10), gora = y0 + (waski ? 48 : 60), dol = y0 + r.height - (waski ? 48 : 60);   // on a phone the columns start under the 40 px field of the cut sliders
   const txt = (id) => ((sc.et.find((e) => e[0] === id)[2]) || NAZWY[KOD_S[id]]).replace('niskowzg', 'nisko­wzg').replace('przedczo', 'przed­czo');   // a soft hyphen where a narrow column breaks the word
   sc.zaj = { L: [], R: [] };
   if (nazwy && sc.sloty) for (const kol of ['L', 'R']) { const ids = sc.sloty[kol], els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '')));
@@ -1903,29 +1951,30 @@ function klatka(now) {
   if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
   for (const [id, el] of Object.entries(tagEls)) if (!live.has(id)) el.classList.remove('on');
   if (ex.textContent !== opis) ex.textContent = opis;
+  if (!C) { let n = '', a0 = -Infinity; for (const c of CZ()) if (tl >= c.a && tl < c.b && c.a > a0) { a0 = c.a; n = c.n; } const sN = $('seqN'); if (sN.textContent !== n) sN.textContent = n; }   // in the flow the scenario whose moment is playing is named, the latest begun where two overlap
   rB.render(sB, camB); rF.render(sF, camF);
   if (zb > 0) { camF.position.copy(camF0); camF.lookAt(fT); camF.updateMatrixWorld(); }
 }
-function ustawGraj(v) { playing = v; $('bPlay').textContent = v ? '⏸' : '▶'; $('bPlay').setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); dirty = true; }
+function ustawGraj(v) { playing = v; const b = $('bPlay'); b.querySelector('.gl').textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); dirty = true; }
 function rysujScenariusze() { const ol = $('scn'); ol.textContent = '';   // the scenarios of the scene playing: a press plays one, and it takes its own address
   CZ().forEach((c, i) => { const li = document.createElement('li'), b = document.createElement('button'), sp = document.createElement('span'); b.type = 'button'; b.textContent = c.n; sp.textContent = c.op;
     b.onclick = () => { ustawCzesc(czesc === i ? -1 : i); if (czesc >= 0) { ustawGraj(true); stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); } };
     li.append(b, sp); ol.appendChild(li); }); }
 let adresy = false;
-function ustawCzesc(i) { czesc = i; tc = 0; const on = i >= 0; $('seq').hidden = !on; $('bSeq').setAttribute('aria-pressed', on);
+function ustawCzesc(i) { czesc = i; tc = 0; const on = i >= 0; $('seq').classList.toggle('on', on); $('bSeq').setAttribute('aria-checked', on); $('seqN').setAttribute('aria-live', on ? 'polite' : 'off');   // in the flow the name follows the loop unannounced
   [...$('scn').children].forEach((li, j) => { const b = li.firstChild; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   if (adresy) { const h = '#' + scena + (on ? '/' + CZ()[i].id : ''); if (location.hash !== h && !(h === '#chod' && !location.hash)) history.replaceState(null, '', h); }
   if (on) $('seqN').textContent = `${CZ()[i].n} · ${i + 1}/${CZ().length}`; dirty = true; }
 $('bPlay').onclick = () => ustawGraj(!playing);
-$('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-pressed', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
-$('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-pressed', wolno); };
+$('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-checked', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
+$('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-checked', wolno); };
 $('bView').onclick = () => { ctl.target.copy(target); camB.position.copy(target).add(START.clone().multiplyScalar(DAL(scena))); ctl.update(); camF.position.copy(fT).add(START.clone().normalize().multiplyScalar(420)); ctlF.update(); prowadzi = 'B'; for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); } lica(); };
 $('bSeq').onclick = () => { if (czesc >= 0) { const c = CZ()[czesc]; t = c.a + (tc % (c.b - c.a)); ustawCzesc(-1); } else { ustawCzesc(0); ustawGraj(true); } };
 $('bNext').onclick = () => ustawCzesc((czesc + 1) % CZ().length);
 $('bPrev').onclick = () => ustawCzesc((czesc - 1 + CZ().length) % CZ().length);
 // a scene's cortical patches are denser than the glass; the wide network of ventral attention and salience (code 6) a lighter veil than a single area
 const DAL = () => innerWidth <= 760 ? 1.3 : 1.15;   // every scene's brain stands back so the columns of names have room
-$('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-pressed', nazwy); if (!nazwy) wskazEt = null; dirty = true; };
+$('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-checked', nazwy); if (!nazwy) wskazEt = null; dirty = true; };
 function ustawScene(sc) { scena = sc; wskazEt = null; RG[sc].od = performance.now(); U.uReg.value.fill(0); for (const c of RG[sc].on) U.uReg.value[c] = c === 6 ? 0.45 : 1; if (U.uReg.value[6]) U.uReg.value[7] = 0.45; wczytajRegiony(); { const d = camB.position.clone().sub(ctl.target).normalize(); camB.position.copy(ctl.target).add(d.multiplyScalar(START.length() * DAL(sc))); ctl.update(); rozmiar(); } for (const e of document.querySelectorAll('.sym-karty [data-scena]')) e.hidden = e.dataset.scena !== sc; { const b = $('kart'); if (b) b.hidden = !b.querySelector('[data-scena=' + sc + ']'); } LOOP = sc === 'kubek' ? LOOP_K : sc === 'wstawac' ? LOOP_WS : sc === 'mysl' ? LOOP_M : LOOP_W; t = 0; rysujScenariusze(); ustawCzesc(-1);
   for (const [id, s] of [['sChod', 'chod'], ['sKubek', 'kubek'], ['sKuchnia', 'kuchnia'], ['sWstawac', 'wstawac'], ['sMysl', 'mysl']]) $(id).setAttribute('aria-pressed', sc === s);
   const chD = document.querySelector('.chip[data-c=D]'); const dop = sc === 'kuchnia' || sc === 'mysl'; if (!dop && iso === 'D') chD.click(); chD.hidden = !dop;
@@ -1951,5 +2000,7 @@ window.__model = { tnij(os, a, b) { wczytajObjetosc(); OSIE[os].t = [a, b]; OSIE
 rozmiar();
 if (reduce) Promise.race([Promise.all([wczytajObjetosc(), wczytajKuchnie(), wczytajPetle(), wczytajRegiony(), document.fonts ? document.fonts.ready : null]), new Promise((r) => setTimeout(r, 8000))]).then(() => requestAnimationFrame(klatka));   // for a reader who set less motion the first frame waits for the data, so nothing is painted late
 else { requestAnimationFrame(klatka); setTimeout(wczytajObjetosc, 1500); setTimeout(wczytajKuchnie, 2500); setTimeout(wczytajPetle, 3500); }
+gotowe = true; document.querySelector('.sym .app').classList.remove('laduje');
+for (const b of kolejka.splice(0)) { if (b.classList.contains('sc')) b.setAttribute('aria-pressed', 'false'); else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }   // the early marks undone, the presses made for real in their order
 })();
 </script>
