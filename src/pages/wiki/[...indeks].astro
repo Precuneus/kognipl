@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import KartaWiki from '../../components/KartaWiki.astro';
 import IndeksWiki from '../../components/IndeksWiki.astro';
+import GrafWiki from '../../components/GrafWiki.astro';
 import { INK, WIKI_ON, KARTY, NETN, card, netCard, segs } from '../../karty/data.js';
 import { KOLOR } from '../../karty/mozg.js';
 // pierwszy artykuł wiki: karta Kognitywistyka w szablonie karty (jego słowo, 2026-10-22)
@@ -26,6 +27,8 @@ export function getStaticPaths() {
 }
 ---
 <Base title="Wiki · kogni.pl" activePage="wiki" description={String((pierwsza && pierwsza.def) || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim()}>
+  {/* wiki otwiera się grafem swoich kart, artykuł i indeks pod nim (jego słowo, 2026-12-01) */}
+  {WIKI_ON && <GrafWiki />}
   <div class="wi">
     {/* lista sieci w prawym panelu pierwszego artykułu, w miejscu jego części Sieć mózgowa (jego słowo, 2026-10-23: *embed the sieci mozgowe in the wiki main page to the panel to the right*) */}
     {pierwsza ? (
