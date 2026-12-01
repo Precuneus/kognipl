@@ -5,7 +5,7 @@
 // 3d brain, from lateral to medial to lateral?*); z `mozg-widoki.json` zostały kolejność sieci i sieci wspólne.
 import D from './mozg-widoki.json';
 import O from './objetosc.json';
-import { NETN, netCard, card, slugify, kartaObszaru } from './data.js';
+import { NETN, netCard, card, slugify, kartaObszaru, INK } from './data.js';
 import { OBSZARY, JAK, wGrupie } from './obszary.js';
 
 export const DANE = D;
@@ -181,7 +181,8 @@ export function listaObszarow(REG, karty) {
 export function kartySieci(KARTY) {
   return Object.fromEntries(Object.keys(NETN).map((kod) => {
     const own = netCard(kod);
-    return [kod, KARTY.filter((x) => x !== own && x.nets.some((n) => n[0] === kod)).map((x) => [x.h, x.url])];
+    // karta w kolorze, który ma w grafie i na swojej stronie: rdzeń złoty, reszta w barwie dyscypliny (2026-12-01)
+    return [kod, KARTY.filter((x) => x !== own && x.nets.some((n) => n[0] === kod)).map((x) => [x.h, x.url, INK[x.kol]])];
   }));
 }
 

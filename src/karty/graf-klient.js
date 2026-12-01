@@ -39,8 +39,12 @@ export function graf(root) {
     return { g, w: b.width + 12, h: b.height + 6 }; };
   const famT = G.fams.map((x, i) => (x.n >= 2 ? Object.assign(tag(x.f, 'gw-fam'), { i }) : null)).filter(Boolean);
   famT.forEach((t) => { t.g.setAttribute('data-f', G.fams[t.i].f); t.line = el('line', {}, leadG); });
-  const cardT = G.nodes.map((n, i) => (n.c ? null : Object.assign(tag(n.h, 'gw-card'), { i }))).filter(Boolean);
-  const coreT = G.nodes.map((n, i) => (n.c ? Object.assign(tag(n.h, 'gw-core'), { i }) : null)).filter(Boolean).sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg);
+  // dyscypliny i dziedziny kognitywistyki, karty bez rodziny, stoją na wewnętrznym pierścieniu i są nazwane zawsze, jak rdzeń
+  const dys = (n) => !n.c && !n.f.length;
+  const cardT = G.nodes.map((n, i) => (n.c || dys(n) ? null : Object.assign(tag(n.h, 'gw-card'), { i }))).filter(Boolean);
+  const coreT = G.nodes.map((n, i) => (n.c ? Object.assign(tag(n.h, 'gw-core'), { i }) : null)).filter(Boolean).sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg)
+    .concat(G.nodes.map((n, i) => (dys(n) ? Object.assign(tag(n.h, 'gw-dys'), { i }) : null)).filter(Boolean));
+  coreT.forEach((t) => { t.line = el('line', {}, leadG); });
   const order = cardT.slice().sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg);
 
   // widok: dopasowanie układu do okna, na nim przybliżenie
@@ -67,16 +71,27 @@ export function graf(root) {
     famPaths.forEach((p) => { p.style.strokeOpacity = fo * Math.min(0.55, 0.07 + 0.08 * p._c); });
     hulls.forEach((h) => { h.style.fillOpacity = Math.max(0.025, 0.09 - (k - 1) * 0.03); h.style.strokeOpacity = Math.max(0.06, 0.28 - (k - 1) * 0.09); });
     const placed = [{ sx: VW - 38, sy: VH - 62, w: 60, h: 100 }];   // miejsce przycisków + i −
-    // rdzeń od najczęściej linkowanej karty; etykieta, która zachodzi na postawioną, ustępuje
+    // komórki rdzenia i dyscyplin są przeszkodą dla każdej nazwy, więc żadna etykieta ich nie zakrywa
+    coreT.forEach((t) => { const n = G.nodes[t.i], rr = n.r * s0 * Math.sqrt(k); placed.push({ sx: sx(n.x, n.y), sy: sy(n.x, n.y), w: rr * 1.6, h: rr * 1.6, kom: 1 }); });
+    // rdzeń od najczęściej linkowanej karty, potem dyscypliny; etykieta, która zachodzi na postawioną, ustępuje
     const cX = sx(G.cx, G.cy), cY = sy(G.cx, G.cy);
-    // nazwa pojęcia rdzenia stoi na zewnątrz od środka, żeby nie zakrywała sąsiednich komórek
+    // nazwa pojęcia rdzenia i dyscypliny stoi na zewnątrz od środka, żeby nie zakrywała sąsiednich komórek
     coreT.forEach((t) => { const n = G.nodes[t.i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(k);
-      if (X < 0 || X > VW || Y < 0 || Y > VH) { t.g.style.display = 'none'; return; }   // komórka poza kadrem: jej nazwa też
+      if (X < 0 || X > VW || Y < 0 || Y > VH) { t.g.style.display = 'none'; t.line.style.display = 'none'; return; }   // komórka poza kadrem: jej nazwa też
       let ux = X - cX, uy = Y - cY; const l = Math.hypot(ux, uy); if (l < 2) { ux = 0; uy = 1; } else { ux /= l; uy /= l; }
-      const outC = Math.abs(ux) > 0.5 ? [Math.sign(ux) * (rr + 8 + t.w / 2), 0] : [0, Math.sign(uy || 1) * (rr + 13)];
-      for (const [dx, dy] of [outC, [0, rr + 13], [0, -(rr + 13)], [rr + 8 + t.w / 2, 0], [-(rr + 8 + t.w / 2), 0]]) {
-        t.sx = cx_(t, X + dx); t.sy = Y + dy; if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
-      t.g.style.display = 'none'; });
+      // nazwa rdzenia i dyscypliny stoi zawsze: najpierw tuż przy komórce, potem dalej, z cienką nitką do niej, a gdy nic nie jest wolne,
+      // tam, gdzie zachodzi tylko na inną nazwę, nigdy na komórkę (audyt 2026-12-01: na telefonie cztery komórki zostawały bez nazwy)
+      const ax = rr + 8 + t.w / 2, ay = rr + 13, oc = Math.abs(ux) > 0.5 ? [Math.sign(ux), 0] : [0, Math.sign(uy || 1)];
+      const kand = [];
+      for (const m of [1, 1.8, 2.7]) kand.push([oc[0] * ax * m, oc[1] * ay * m], [0, ay * m], [0, -ay * m], [ax * m, 0], [-ax * m, 0], [ax, ay * m], [-ax, ay * m], [ax, -ay * m], [-ax, -ay * m]);
+      const wKadrze = () => t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2;
+      let ok = kand.find(([dx, dy]) => { t.sx = cx_(t, X + dx); t.sy = Y + dy; return wKadrze() && !placed.some((p) => over(p, t)); });
+      if (!ok) ok = kand.find(([dx, dy]) => { t.sx = cx_(t, X + dx); t.sy = Y + dy; return wKadrze() && !placed.some((p) => p.kom && over(p, t)); }) || kand[0];
+      t.sx = cx_(t, X + ok[0]); t.sy = Y + ok[1]; placed.push(t); put(t, t.sx, t.sy, true);
+      const daleko = Math.abs(ok[0]) > ax * 1.2 || Math.abs(ok[1]) > ay * 1.2;
+      t.line.style.display = daleko ? '' : 'none';
+      if (daleko) { const ex = Math.max(t.sx - t.w / 2, Math.min(t.sx + t.w / 2, X)), ey = Math.max(t.sy - t.h / 2, Math.min(t.sy + t.h / 2, Y)), l = Math.hypot(ex - X, ey - Y) || 1;
+        t.line.setAttribute('x1', X + (ex - X) / l * rr); t.line.setAttribute('y1', Y + (ey - Y) / l * rr); t.line.setAttribute('x2', ex); t.line.setAttribute('y2', ey); } });
     // z daleka nazwa rodziny na środku jej tkanki, z bliska nad nią jak nagłówek
     const far = k < 2.1;
     if (far && outward) {

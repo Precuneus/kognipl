@@ -21,6 +21,9 @@ export const INDEKS = '/wiki/';
 export const GRUPY = D.dyscypliny.map((g) => g.nazwa);
 const famOf = {};
 D.dyscypliny.forEach((g, gi) => g.rodziny.forEach((r) => { famOf[r] = gi; }));
+// rdzeń spójnej kognitywistyki: pojęcia, do których prowadzi najwięcej odnośników; w środku grafu i na swoich kartach w złocie Iskry,
+// a ścieżka karty dalej idzie od jej dyscypliny (design: kolor należy do struktury, ta sama w grafie i na karcie)
+export const RDZEN = ['Kognitywistyka', 'Modele Mentalne', 'Bioinformacja', 'Predykcja', 'Zaskoczenie', 'Odległość od receptorów'];
 
 // Kolor grupy: base do mózgu i nici, ink do tekstu na ciemnym tle.
 // piąty kolor, złoty, mają karty całej wiki, jak Mapa osnów (grupa: wiki, 2026-10-23)
@@ -54,8 +57,8 @@ export const ALL = Object.entries(notes).map(([file, mod]) => {
   r2.forEach((r) => { if (famOf[r] === undefined) throw new Error('Karta ' + stem + ': nieznana rodzina ' + r); });
   return {
     id: slugify(title), stem, h: title, url: '/wiki/' + slugify(title) + '/',
-    // kolor i ścieżka karty idą od jej dyscypliny; karta samej dyscypliny i karty całej wiki stoją pod Wiki
-    g, d, r2,
+    // ścieżka karty idzie od jej dyscypliny, kolor też, poza rdzeniem w złocie; karta samej dyscypliny i karty całej wiki stoją pod Wiki
+    g, d, r2, kol: RDZEN.includes(title) ? 4 : g,
     body: blocks(mod.rawContent()),
     // sieć limbiczna jest ósmą siecią modelu, osobno od domyślnej (jego słowo, 2026-11-09: *i do not add the limbiczna network to the
     // domyslna anymore*; w soczewce z 2026-11-01 leży na osi wartości, w poprzek osi odległości od receptorów)
@@ -90,19 +93,21 @@ export const card = (name) => byName[name];
 // Rodzina na karcie prowadzi do karty o tej nazwie, gdy taka jest (Predykcja, Interocepcja), a inaczej do swojego akapitu w indeksie.
 // rodzina zawsze prowadzi do swojego akapitu w indeksie, także gdy nosi nazwę karty (przegląd 2026-11-25: jedna etykieta, jeden cel)
 export const rodzinaUrl = (r) => (famOf[r] !== undefined ? INDEKS + '#' + slugify(r) : '');
+// kolor rodziny to kolor jej dyscypliny, jak jej tkanka w grafie, także na karcie rdzenia w złocie
+export const rodzinaKol = (r) => INK[famOf[r]];
 // Dyscyplina nazwana wprost prowadzi do swojej karty (jego słowo, 2026-11-24: *call them directly*).
 export const dyscyplinaUrl = (gi) => { const k = GRUPY[gi] && byName[GRUPY[gi].charAt(0).toUpperCase() + GRUPY[gi].slice(1)]; return k ? k.url : INDEKS + '#' + slugify(GRUPY[gi] || ''); };
 export const netCard = (kod) => byName[NETCARD[kod]];
 
-// Anatomia stoi w Atlasie, wiki zostaje dla pojęć i przypadków (jego słowa, 2026-11-10: *I want to move the anatomy (networks/regions)
-// to the atlas page, and keep wiki for the conceptual things / cases etc... linking back and forth*, potem 2026-11-11: *ok, execute*).
-// Do Atlasu idą karty, które Atlas zaznacza: karta każdej sieci, karta obszaru z listy obszarów i dwa przeglądy, Sieci wielkoskalowe
-// bez zaznaczenia w trybie Sieci i Płaty mózgu bez zaznaczenia w trybie Obszary. Każda ma w Atlasie własną stronę z tym zaznaczeniem i
-// kartą pod widokami, a jej adres w wiki przekierowuje tam; `url` karty prowadzi już do Atlasu, więc każdy link do niej też.
+// Każda karta stoi w wiki, a Atlas nie ma kart (jego słowa, 2026-12-01: *Every card should be in wiki, the atlas should not have cards.
+// Cards in wiki should point to the atlas*; wcześniej od 2026-11-11 karty anatomii stały pod widokami Atlasu, a ich adres w wiki tam
+// przekierowywał). Karta, którą Atlas zaznacza, karta każdej sieci, karta obszaru z listy obszarów i dwa przeglądy, Sieci wielkoskalowe
+// w trybie Sieci i Płaty mózgu w trybie Płaty, ma w Atlasie stronę ze swoim zaznaczeniem, bez karty; `atlas` karty niesie jej adres,
+// a karta w wiki prowadzi tam linkiem „Zobacz w atlasie”.
 export const KARTA_OBSZARU = { 'istota biała przodomózgowia': 'Istota szara i istota biała' };
 export const kartaObszaru = (n) => byName[KARTA_OBSZARU[n] || n.charAt(0).toUpperCase() + n.slice(1)];
 export const ATLAS = [];
-const doAtlasu = (k, s) => { if (k) { k.wiki = k.url; k.url = s.sciezka; k.atlas = s; } ATLAS.push({ k: k || null, ...s }); };
+const doAtlasu = (k, s) => { if (k) k.atlas = s; ATLAS.push({ k: k || null, ...s }); };
 doAtlasu(byName['Sieci wielkoskalowe'], { sciezka: '/atlas/', tryb: 'sieci' });
 doAtlasu(byName['Płaty mózgu'], { sciezka: '/atlas/' + slugify('Płaty mózgu') + '/', tryb: 'platy' });
 Object.keys(NETN).forEach((kod) => { const k = netCard(kod); if (k) doAtlasu(k, { sciezka: '/atlas/' + k.id + '/', tryb: 'sieci', siec: kod }); });
@@ -131,7 +136,7 @@ export function segs(t) {
         : fam !== undefined ? { t: m[4] || m[3], url: INDEKS + '#' + slugify(m[3]), color: INK[fam], label: m[3] } : { t: m[4] || m[3] });
     } else {
       const k = byName[m[1]];
-      out.push(k ? { t: m[2] || m[1], url: k.url, color: INK[k.g], label: k.h, def: k.def } : { t: m[2] || m[1] });
+      out.push(k ? { t: m[2] || m[1], url: k.url, color: INK[k.kol], label: k.h, def: k.def } : { t: m[2] || m[1] });
     }
     last = re.lastIndex;
   }

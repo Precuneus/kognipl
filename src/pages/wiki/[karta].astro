@@ -6,9 +6,9 @@ export function getStaticPaths() {
   return KARTY.map((k) => ({ params: { karta: k.id }, props: { k } }));
 }
 const { k } = Astro.props;
-// karta anatomii stoi w Atlasie (2026-11-11), więc jej stary adres w wiki przekierowuje tam, z ?zapytaniem i #kotwicą, jak stare adresy
-// strony; strona przekierowania nie trafia do mapy witryny
-const to = k.atlas || k.przekieruj ? k.url : '';
+// pierwszy artykuł ma jeden adres, /wiki/, więc jego adres karty przekierowuje tam, z ?zapytaniem i #kotwicą; strona przekierowania
+// nie trafia do mapy witryny. Każda inna karta stoi tu, także karta anatomii (2026-12-01)
+const to = k.przekieruj ? k.url : '';
 ---
 {to ? (
   <html lang="pl">

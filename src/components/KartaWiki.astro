@@ -1,7 +1,7 @@
 ---
 // Karta wiki w jednym szablonie: strona karty i pierwszy artykuł na /wiki/ (2026-10-22).
 import { template } from '../rocznik/views/karta.js';
-import { GRUPY, BASE, INK, NETN, segs, netCard, card, backlinks, slugify, INDEKS, rodzinaUrl, dyscyplinaUrl } from '../karty/data.js';
+import { GRUPY, BASE, INK, NETN, segs, netCard, card, backlinks, slugify, INDEKS, rodzinaUrl, rodzinaKol, dyscyplinaUrl } from '../karty/data.js';
 import { KOLOR } from '../karty/mozg.js';
 import '../styles/wiki.css';
 import TerminDymek from './TerminDymek.astro';
@@ -9,7 +9,7 @@ import TerminDymek from './TerminDymek.astro';
 // tytułem Atlasu i bez linku do Atlasu
 interface Props { k: any; wstep?: boolean; wAtlasie?: boolean }
 const { k, wstep = false, wAtlasie = false } = Astro.props;
-const ink = INK[k.g], base = BASE[k.g];
+const ink = INK[k.kol], base = BASE[k.kol];
 const DOP = { socjologia: 'socjologii', psychologia: 'psychologii', biologia: 'biologii', fizyka: 'fizyki' };
 const group = GRUPY[k.g] ? GRUPY[k.g].charAt(0).toUpperCase() + GRUPY[k.g].slice(1) : 'Wiki';
 
@@ -60,7 +60,9 @@ const nets = k.nets.map(([kod, why]) => ({ kod, name: NETN[kod] || kod, why, to:
 // off all animations*).
 const ruch = !wAtlasie && (kurs || items.some((b) => b.zywa));
 // sieci karty w Atlasie: jedna sieć otwiera stronę swojej karty w Atlasie, kilka sieci adres #siec-sn+dmn z nimi zaznaczonymi
-const doAtlasu = nets.length === 1 && nets[0].to ? nets[0].to.url : '/atlas/' + (nets.length ? '#siec-' + nets.map((n) => n.kod.toLowerCase()).join('+') : '');
+// karta prowadzi do Atlasu: karta, którą Atlas zaznacza, do swojego zaznaczenia, karta jednej sieci do tej sieci (2026-12-01: *Cards in wiki
+// should point to the atlas*)
+const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && nets[0].to.atlas ? nets[0].to.atlas.sciezka : '/atlas/' + (nets.length ? '#siec-' + nets.map((n) => n.kod.toLowerCase()).join('+') : '');
 const Owijka = wAtlasie ? 'section' : 'article';
 ---
   {ruch && <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>}
@@ -70,14 +72,14 @@ const Owijka = wAtlasie ? 'section' : 'article';
     {/* ścieżka: dyscyplina nazwana wprost, link do jej karty; karta samej dyscypliny i karty całej wiki stoją pod Wiki (2026-11-24) */}
     {k.d === 'wiki' || k.d.toLowerCase() === k.h.toLowerCase()
       ? <Fragment><a href={INDEKS}>Wiki</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>
-      : <Fragment><a href={dyscyplinaUrl(k.g)}>{group}</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>}
+      : <Fragment><a href={dyscyplinaUrl(k.g)} style={'color:' + INK[k.g]}>{group}</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>}
   </nav>}
   <div class="wk-grid wk-grid-karta">
     <div class="wk-col wk-lewa">
       <section aria-label="Termin" class="wk-box wk-mysl">
         <h2>Termin</h2>
         {wAtlasie ? <h2 class="wk-h1">{k.h}</h2> : <h1>{k.h}</h1>}
-        {rodz.length > 0 && <p class="wk-rodziny">{rodz.map((r, i) => [i ? ' · ' : '', rodzinaUrl(r, k) ? <a href={rodzinaUrl(r, k)}>{r}</a> : r])}</p>}
+        {rodz.length > 0 && <p class="wk-rodziny">{rodz.map((r, i) => [i ? ' · ' : '', rodzinaUrl(r, k) ? <a href={rodzinaUrl(r, k)} style={'color:' + rodzinaKol(r)}>{r}</a> : r])}</p>}
       </section>
       <section aria-label="Opis" class="wk-box wk-opis">
         <h2>Opis</h2>
@@ -112,7 +114,7 @@ const Owijka = wAtlasie ? 'section' : 'article';
             </dl>
           </Fragment>
         ) : <p class="wk-p">{k.nw}</p>}
-        {!wAtlasie && <p class="wk-do-atlasu"><a href={doAtlasu}>{nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>}
+        {!wAtlasie && <p class="wk-do-atlasu"><a href={doAtlasu}>{k.atlas || nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>}
       </section>
       )}
       {kinds.length > 0 && (
@@ -129,7 +131,7 @@ const Owijka = wAtlasie ? 'section' : 'article';
       {back.length > 0 && (
         <section aria-label="Linkują tutaj" class="wk-box">
           <h2>Linkują tutaj</h2>
-          <div class="wk-chips">{back.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.g]}>{b.h}</a>)}</div>
+          <div class="wk-chips">{back.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div>
         </section>
       )}
     </div>

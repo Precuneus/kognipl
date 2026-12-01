@@ -52,7 +52,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
   <h2>Karty</h2>
   {Object.entries(chipy).filter(([, ks]) => ks.length).map(([sc, ks]) => (
     <div class="wk-chips" data-scena={sc} hidden={sc !== 'chod'}>
-      {ks.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.g]}>{k.h}</a>)}
+      {ks.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.kol]}>{k.h}</a>)}
     </div>
   ))}
   </div>

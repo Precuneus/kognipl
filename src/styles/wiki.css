@@ -47,9 +47,6 @@
    ukryta, aż skrypt postawi kartę zaznaczenia w miejscu przeglądu (2026-11-11) */
 .wk.at-karta{max-width:none;margin:0;padding:0}
 .at-karta .wk-grid{margin-top:0}
-.at-miejsce{display:flex;flex-direction:column;gap:24px}
-.at-miejsce:empty{display:none}
-html.at-czeka .at-miejsce{visibility:hidden}
 /* pole szukania obszaru w kroju listy, wyniki pod nim w kroju dymka */
 .at-szukaj{position:relative}
 .at-szukaj input{box-sizing:border-box;width:250px;max-width:100%;font:500 13px/1.2 Inter,sans-serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:7px 14px;min-height:34px}

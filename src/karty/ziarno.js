@@ -125,6 +125,7 @@ export async function ziarno() {
   // pokazują, a sieci karty prowadzą do atlasu linkiem pod listą
   const ATLAS = mozg.hasAttribute('data-atlas');
   const KARTY_SIECI = JSON.parse(mozg.dataset.kartySieci || '{}');
+  const PRZEGLAD = JSON.parse(mozg.dataset.przeglad || '{}');   // karty przeglądów trybów: [nazwa, adres w wiki]
   // karty obszaru: karty, których miejsce leży w tym obszarze (pole `obszary` karty), numer obszaru jak w mapie obszarów
   const KARTY_OBSZARU = JSON.parse(mozg.dataset.kartyObszaru || '{}');
   // strony Atlasu (2026-11-11, jego *ok, execute* na anatomię w Atlasie): sieć i obszar z własną kartą mają adres /atlas/<karta>/,
@@ -618,8 +619,10 @@ export async function ziarno() {
   }
   function panel() {
     if (!tu) return;
-    // wiersz nad tytułem ma zawsze swoją wysokość, pusty bez zaznaczenia, więc widoki nie skaczą (audyt Atlasu, 2026-11-10)
-    if (!wybor) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
+    // wiersz nad tytułem ma zawsze swoją wysokość, więc widoki nie skaczą (audyt Atlasu, 2026-11-10); bez zaznaczenia nazywa kartę
+    // przeglądu trybu i prowadzi do niej w wiki, bo Atlas nie ma kart (2026-12-01)
+    if (!wybor) { const p = PRZEGLAD[tryb === 'platy' || tryb === 'obszary' ? 'platy' : tryb === 'sieci' ? 'sieci' : ''];
+      tu.innerHTML = p ? link(p[1], esc(p[0])) : ''; if (karty) karty.hidden = true; return; }
     if (wybor.typ === 'parcela') {
       // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart; pod nimi klucz barw. Karty jej sieci pod kartą
       if (!D) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
@@ -627,9 +630,9 @@ export async function ziarno() {
       tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + polk + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('')
         + '<span class="at-klucz"><i class="at-klucz-w" aria-hidden="true"></i>włókna<i class="at-klucz-r" aria-hidden="true"></i>aktywność razem</span>';
       const lista = [];
-      kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], n]); }));
+      kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
-        karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, n]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + KOL[n] + '">' + esc(h) + '</a>').join('');
+        karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, c]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + c + '">' + esc(h) + '</a>').join('');
         karty.hidden = !lista.length;
       }
     } else if (wybor.typ === 'plat') {
@@ -643,9 +646,9 @@ export async function ziarno() {
     } else if (wybor.typ === 'siec') {
       tu.innerHTML = wybor.kody.map((n) => link(URL[n], (wybor.kody.length > 1 ? kodKrotki : kodHtml)(n))).join(' · ');
       const lista = [];
-      wybor.kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], n]); }));
+      wybor.kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
-        karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, n]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + KOL[n] + '">' + esc(h) + '</a>').join('');
+        karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, c]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + c + '">' + esc(h) + '</a>').join('');
         karty.hidden = !lista.length;
       }
     } else {
@@ -710,8 +713,8 @@ export async function ziarno() {
     }
     if (wybierajPlat) wybierajPlat.value = w && w.typ === 'plat' ? w.p : '';
     rysujWszystko();
-    // karta zaznaczenia staje pod widokami: wczytuje ją strona Atlasu (jego słowa, 2026-11-10: *below the brains the card of this
-    // network/region should be visible. And then below the other cards*)
+    // zaznaczenie zmienia adres i tytuł strony Atlasu; karta zaznaczenia stoi w wiki, a wiersz nad tytułem i karty pod widokami do niej
+    // prowadzą (jego słowa, 2026-12-01: *Every card should be in wiki, the atlas should not have cards*)
     // stan zostaje też na siatce, żeby mózg w 3D, który wczytuje się dłużej, zaczął od bieżącego zaznaczenia
     if (ATLAS) {
       const nazwa = !w ? '' : w.typ === 'obszar' ? REG[w.n - 1][0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? nazwaParceli(w.k) : w.kody.join(' · ');

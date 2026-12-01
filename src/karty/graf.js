@@ -2,12 +2,10 @@
 // Liczony przy każdym budowaniu z samych kart (ich odnośników, rodzin i dyscyplin), więc nowa karta albo nowy odnośnik wchodzi do grafu
 // z następnym budowaniem i nic nie jest przepisywane ręcznie (jego słowo, 2026-12-01: *modifications to wiki (new links, new cards) should be
 // always synced with the graph*). Układ jest deterministyczny: ta sama wiki daje te same miejsca, więc karta ma swoje stałe miejsce.
-import { KARTY, card, BASE, INK } from './data.js';
+import { KARTY, card, BASE, INK, GRUPY, RDZEN } from './data.js';
 
 // proporcje bliskie kadrowi, który zostaje po nazwach rodzin z boków
 const W = 1250, H = 1000, CX = W / 2, CY = H / 2, RX = W * 0.4, RY = H * 0.39;
-// rdzeń: pojęcia spójnej kognitywistyki, do których prowadzi najwięcej odnośników
-const RDZEN = ['Kognitywistyka', 'Modele Mentalne', 'Bioinformacja', 'Predykcja', 'Zaskoczenie', 'Odległość od receptorów'];
 // kolejność dyscyplin na pierścieniu: biologia, psychologia, socjologia, fizyka (indeksy z dyscypliny.json)
 const ORDER = [2, 1, 0, 3, 4];
 
@@ -43,7 +41,8 @@ const NB = new Map();
 links.forEach(([a, b]) => { const p = nodes[a].core < 0 && nodes[a].fam, q = nodes[b].core < 0 && nodes[b].fam; if (!p || !q || p === q) return;
   [[p, q], [q, p]].forEach(([x, y]) => { if (!NB.has(x)) NB.set(x, new Map()); NB.get(x).set(y, (NB.get(x).get(y) || 0) + 1); }); });
 const place = () => { const tot = fams.reduce((s, x) => s + Math.sqrt(x.ms.length), 0); let ac = 0;
-  fams.forEach((x) => { const w = Math.sqrt(x.ms.length); x.a = -Math.PI / 2 + 2 * Math.PI * (ac + w / 2) / tot; ac += w; }); };
+  fams.forEach((x) => { const w = Math.sqrt(x.ms.length); x.a0 = -Math.PI / 2 + 2 * Math.PI * ac / tot; x.a = -Math.PI / 2 + 2 * Math.PI * (ac + w / 2) / tot;
+    ac += w; x.a1 = -Math.PI / 2 + 2 * Math.PI * ac / tot; }); };
 place();
 for (let it = 0; it < 40; it++) {
   const byF = new Map(fams.map((x) => [x.f, x]));
@@ -59,12 +58,32 @@ for (let it = 0; it < 40; it++) {
 const famA = new Map(fams.map((x) => [x.f, x]));
 fams.forEach((x) => { x.ax = CX + Math.cos(x.a) * RX; x.ay = CY + Math.sin(x.a) * RY; });
 
-// miejsca: rdzeń przypięty w środku, karta przy kotwicy swojej rodziny, karta bez rodziny w sektorze swojej dyscypliny
+// karty bez rodziny, dyscypliny i dziedziny kognitywistyki, stoją na wewnętrznym pierścieniu, między rdzeniem a rodzinami: poziom niżej
+// od rdzenia, poziom wyżej od rodzin. Kąt mówi, czyje są: karta dyscypliny w osi sektora swoich rodzin, jak brama do nich, jej dziedziny
+// obok niej w tym samym sektorze, każda zwrócona ku rodzinom, z którymi łączą ją odnośniki (design: układ niesie znaczenie)
+const RIX = 0.68, RIY = 0.6, SEK = {};   // szerzej w poziomie, żeby nazwy rdzenia z boków miały miejsce
+fams.forEach((x) => { const s = SEK[x.g] || (SEK[x.g] = { a0: x.a0, a1: x.a1 }); s.a0 = Math.min(s.a0, x.a0); s.a1 = Math.max(s.a1, x.a1); });
+const NBR = nodes.map(() => []); links.forEach(([a, b]) => { NBR[a].push(b); NBR[b].push(a); });
+Object.entries(SEK).forEach(([g, s]) => {
+  const ms = nodes.filter((n) => n.core < 0 && !n.fam && n.k.g === +g); if (!ms.length) return;
+  const m = Math.min(0.12, (s.a1 - s.a0) / 4), lo = s.a0 + m, hi = s.a1 - m, mid = (s.a0 + s.a1) / 2;
+  ms.forEach((n) => { if (n.k.h.toLowerCase() === GRUPY[n.k.g]) { n.ia = mid; return; }
+    let sx = 0, sy = 0; NBR[n.i].forEach((j) => { const f = nodes[j].core < 0 && nodes[j].fam; if (f) { sx += Math.cos(famA.get(f).a); sy += Math.sin(famA.get(f).a); } });
+    let a = sx || sy ? Math.atan2(sy, sx) : mid; while (a < mid - Math.PI) a += 2 * Math.PI; while (a > mid + Math.PI) a -= 2 * Math.PI;
+    n.ia = Math.max(lo, Math.min(hi, a)); });
+  // karty jednego sektora rozsuwają się po łuku, żeby ich nazwy się nie nakładały
+  const gap = Math.min(0.3, (hi - lo) / Math.max(1, ms.length - 1)); ms.sort((p, q) => p.ia - q.ia || p.k.h.localeCompare(q.k.h, 'pl'));
+  for (let it = 0; it < 60; it++) { for (let i = 1; i < ms.length; i++) { const d = ms[i].ia - ms[i - 1].ia; if (d < gap) { ms[i - 1].ia -= (gap - d) / 2; ms[i].ia += (gap - d) / 2; } }
+    ms.forEach((n) => { n.ia = Math.max(lo, Math.min(hi, n.ia)); }); }
+  ms.forEach((n) => { n.fx = CX + Math.cos(n.ia) * RX * RIX; n.fy = CY + Math.sin(n.ia) * RY * RIY; });
+});
+
+// miejsca: rdzeń przypięty w środku, karta przy kotwicy swojej rodziny, karta bez rodziny przypięta na wewnętrznym pierścieniu
 nodes.forEach((n, i) => {
   if (n.core === 0) { n.fx = CX; n.fy = CY; }
   else if (n.core > 0) { const a = -Math.PI / 2 + (n.core - 1) * 2 * Math.PI / 5; n.fx = CX + Math.cos(a) * 128; n.fy = CY + Math.sin(a) * 100; n.ca = a; }
   else if (n.fam) { n.tx = famA.get(n.fam).ax; n.ty = famA.get(n.fam).ay; }
-  else { const a = -Math.PI / 2 + 2 * Math.PI * (ORDER.indexOf(n.k.g) + 0.5) / 5; n.tx = CX + Math.cos(a) * RX * 0.5; n.ty = CY + Math.sin(a) * RY * 0.5; }
+  else if (n.fx === undefined) { n.fx = CX; n.fy = CY + RY * RIY; }
   const ph = i * Math.PI * (3 - Math.sqrt(5)), pr = 4 * Math.sqrt(i + 0.5);
   if (n.fx !== undefined) { n.x = n.fx; n.y = n.fy; } else { n.x = n.tx + Math.cos(ph) * pr; n.y = n.ty + Math.sin(ph) * pr; }
   n.vx = 0; n.vy = 0; n.r = rad(n);

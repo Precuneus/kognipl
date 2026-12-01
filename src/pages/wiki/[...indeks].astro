@@ -42,11 +42,11 @@ export function getStaticPaths() {
             <p class="wn-lead">Wybierz sieć, żeby zobaczyć ją w atlasie.</p>
             <ul class="sieci-legend wn-legend" aria-label="Sieci mózgu">
               {/* link do karty sieci na jej nazwie, bez okna pod listą (jego słowo, 2026-11-09: *the link to the given network should be next
-                  to its name. Remove this pop-up window below the list*); karta sieci stoi w Atlasie, więc nazwa otwiera Atlas na niej (2026-11-11) */}
+                  to its name. Remove this pop-up window below the list*); nazwa otwiera Atlas na tej sieci, a jej karta stoi w wiki (2026-12-01) */}
               {SIECI.map((s) => (
                 <li class="wn-row" style={'--c:' + s.kolor}>
                   <span class="sieci-sw" aria-hidden="true"></span>
-                  <span class="sieci-txt"><a class="wn-sel" href={s.own ? s.own.url : '/atlas/#siec-' + s.kod.toLowerCase()} data-k={s.kod}><span class="sieci-kod">{s.kod}</span> <span class="sieci-nazwa">{s.nazwa}</span></a>{s.rola && <span class="wn-rola">{s.rola}</span>}<span class="wn-n">{ile(s.karty.length)}</span></span>
+                  <span class="sieci-txt"><a class="wn-sel" href={s.own && s.own.atlas ? s.own.atlas.sciezka : '/atlas/#siec-' + s.kod.toLowerCase()} data-k={s.kod}><span class="sieci-kod">{s.kod}</span> <span class="sieci-nazwa">{s.nazwa}</span></a>{s.rola && <span class="wn-rola">{s.rola}</span>}<span class="wn-n">{ile(s.karty.length)}</span></span>
                 </li>
               ))}
             </ul>

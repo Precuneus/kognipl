@@ -12,7 +12,6 @@
 // Sieci wielkoskalowe w trybie Sieci, Płaty mózgu w trybie Obszary.
 import Base from '../../layouts/Base.astro';
 import '../../styles/wiki.css';
-import KartaWiki from '../../components/KartaWiki.astro';
 import TerminDymek from '../../components/TerminDymek.astro';
 import { KARTY, NETN, INK, ATLAS, STRONY, netCard } from '../../karty/data.js';
 import { KOLOR } from '../../karty/mozg.js';
@@ -34,13 +33,17 @@ const OBJETOSC = { krok: OBJ.krok, poczatek: OBJ.poczatek, wymiar: OBJ.wymiar, s
 const sieciListy = DANE.kolejnosc.filter((n) => NETN[n]);
 // karty obszaru: karty, których miejsce leży w zaznaczonym obszarze, w kolorze swojej grupy
 const kartyObszaru = {};
-KARTY.forEach((x) => x.obszary.forEach((n) => { (kartyObszaru[n] = kartyObszaru[n] || []).push([x.h, x.url, INK[x.g]]); }));
+KARTY.forEach((x) => x.obszary.forEach((n) => { (kartyObszaru[n] = kartyObszaru[n] || []).push([x.h, x.url, INK[x.kol]]); }));
 // lista obszarów: najważniejsze płaty i obszary na początku (2026-11-11, `listaObszarow` w `widoki.js`)
 const grupy = listaObszarow(REG, kartyObszaru);
 // karty wiki po adresie: Atlas otwarty z karty wiki pokazuje link z powrotem do niej (jego słowa, 2026-11-10: *We will link them to the
 // atlas, and link back from atlas to the wiki*)
 const WIKI = Object.fromEntries(KARTY.filter((x) => x.url.startsWith('/wiki/')).map((x) => [x.url, x.h]));
 const start = { tryb: s.tryb, siec: s.siec, obszar: s.obszar };
+// karty przeglądów i tytuły stron Atlasu: zaznaczenie z kartą nazywa ją w tytule, choć karta stoi w wiki (2026-12-01)
+const przeglad = (t) => { const x = ATLAS.find((a) => a.tryb === t && !a.siec && !a.obszar); return x && x.k ? [x.k.h, x.k.url] : null; };
+const PRZEGLAD = { sieci: przeglad('sieci'), platy: przeglad('platy') };
+const TYTULY = Object.fromEntries(ATLAS.map((a) => [a.sciezka, a.sciezka === '/atlas/' || !a.k ? 'Atlas mózgu · kogni.pl' : a.k.h + ' · Atlas mózgu · kogni.pl']));
 const glowna = s.sciezka === '/atlas/';
 const tytul = glowna || !k ? 'Atlas mózgu · kogni.pl' : k.h + ' · Atlas mózgu · kogni.pl';
 const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i cięcia w trzech płaszczyznach. Każda sieć mózgowa ma tu swoją kartę, a przy obszarach widać przypisane do nich karty wiki.' : String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim();
@@ -54,7 +57,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
         i pudełko tytułu zeszły ze strony (jego słowa, 2026-11-11: *remove the wiki>atlas and the atlas box from the top of the page - just
         taking place*) */}
     <a class="at-wroc" href="/wiki/" data-wiki={JSON.stringify(WIKI)} hidden><span aria-hidden="true">← </span><span></span></a>
-    <div class="at-grid wk-brain" data-ziarno data-atlas data-kolory={JSON.stringify(KOLOR)} data-kolejnosc={JSON.stringify(DANE.kolejnosc)} data-lit={[...WSZYSTKIE].join(',')} data-karty={JSON.stringify(karty)} data-nazwy={JSON.stringify(NETN)} data-wspolne={JSON.stringify(DANE.wspolne || [])} data-regiony={JSON.stringify(REG)} data-karty-sieci={JSON.stringify(kartySieci(KARTY))} data-karty-obszaru={JSON.stringify(kartyObszaru)} data-strony={JSON.stringify(STRONY)} data-platy={JSON.stringify(PLAT_KOL)} data-start={JSON.stringify(start)} data-objetosc={JSON.stringify(OBJETOSC)} data-polaczenia="/images/mozg-widoki/polaczenia.bin">
+    <div class="at-grid wk-brain" data-ziarno data-atlas data-kolory={JSON.stringify(KOLOR)} data-kolejnosc={JSON.stringify(DANE.kolejnosc)} data-lit={[...WSZYSTKIE].join(',')} data-karty={JSON.stringify(karty)} data-nazwy={JSON.stringify(NETN)} data-wspolne={JSON.stringify(DANE.wspolne || [])} data-regiony={JSON.stringify(REG)} data-karty-sieci={JSON.stringify(kartySieci(KARTY))} data-przeglad={JSON.stringify(PRZEGLAD)} data-tytuly={JSON.stringify(TYTULY)} data-karty-obszaru={JSON.stringify(kartyObszaru)} data-strony={JSON.stringify(STRONY)} data-platy={JSON.stringify(PLAT_KOL)} data-start={JSON.stringify(start)} data-objetosc={JSON.stringify(OBJETOSC)} data-polaczenia="/images/mozg-widoki/polaczenia.bin">
       {/* tytułem strony jest nazwa pudełka mózgu (jego słowa, 2026-11-11: *Rename mozg to Atlas Mózgu*), w kroju etykiet pudełek; obok niej
           zaznaczenie z linkami, które stało nad tytułem (jego słowa, 2026-11-10: *list a region/network above the title*) */}
       {/* mózg nie stoi w pudełku (jego słowa, 2026-11-11: *do not box it*) */}
@@ -106,8 +109,6 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
           </div>
         </div>
       </section>
-      {/* karta zaznaczenia pod widokami; przy kilku zaznaczonych sieciach ich karty jedna pod drugą */}
-      <div class="at-miejsce">{k && <KartaWiki k={k} wAtlasie />}</div>
       <section aria-label="Karty" class="wk-box at-karty" hidden>
         <h2>Karty</h2>
         <div class="wk-chips"></div>
@@ -118,45 +119,19 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
   <TerminDymek />
 </Base>
 <script>
-  import { iskraKursu } from '../../karty/iskra.js';
-  const iskra = iskraKursu({ zmienna: true });
   import { ziarno } from '../../karty/ziarno.js';
   import { mozg3d } from '../../karty/mozg3d.js';
   import { ciecia } from '../../karty/ciecia.js';
-  // karta zaznaczenia: strona Atlasu z kartą bierze z niej sekcję karty; pobrane strony zostają w pamięci strony
+  // Atlas nie ma kart (2026-12-01): zaznaczenie zmienia tytuł strony na nazwę zaznaczenia, a karta stoi w wiki, do której prowadzi link
+  // w zaznaczeniu nad widokami
   const mozg = document.querySelector<HTMLElement>('.at-grid')!;
-  const miejsce = document.querySelector<HTMLElement>('.at-miejsce')!;
-  const pamiec = new Map<string, Promise<{ karta: Element | null; tytul: string }>>();
-  const pobierz = (p: string) => {
-    if (!pamiec.has(p)) pamiec.set(p, fetch(p).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => {
-      const d = new DOMParser().parseFromString(t, 'text/html');
-      return { karta: d.querySelector('.at-karta'), tytul: d.title };
-    }));
-    return pamiec.get(p)!;
-  };
   const OGOLNY = 'Atlas mózgu · kogni.pl';
-  let zadanie = 0;
-  mozg.addEventListener('atlas-wybor', async (e) => {
-    const { karty: chce, przewin, nazwa } = (e as CustomEvent).detail as { karty: string[]; przewin: boolean; nazwa: string };
-    const jest = [...miejsce.querySelectorAll<HTMLElement>('.at-karta')].map((x) => x.dataset.strona);
-    const nr = ++zadanie;
-    if (chce.join() !== jest.join()) {
-      try {
-        const wyn = await Promise.all(chce.map(pobierz));
-        if (nr !== zadanie) return;
-        miejsce.replaceChildren(...wyn.filter((w) => w.karta).map((w) => document.importNode(w.karta!, true)));
-        const dymek = document.querySelector<HTMLElement>('.td-w'); if (dymek) dymek.hidden = true;
-        iskra();
-      } catch (err) { /* karta się nie wczytała: zostaje poprzednia, adres prowadzi do nowej po przeładowaniu */ }
-    }
-    if (nr !== zadanie) return;
-    // tytuł karty, a bez jednej karty nazwa zaznaczenia przed nazwą Atlasu (przegląd Atlasu 2026-11-11)
-    // płat nie ma własnej karty: tytuł nazywa płat, nie kartę Płaty mózgu pod nim (przegląd 2026-11-11)
-    const plat = ((e as CustomEvent).detail as { wybor?: { typ: string } }).wybor?.typ === 'plat';
-    try { document.title = plat ? nazwa + ' · ' + OGOLNY : chce.length === 1 ? (await pobierz(chce[0])).tytul : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY; } catch (err) {}
-    if (nr !== zadanie) return;
+  const TYTULY = JSON.parse(mozg.dataset.tytuly || '{}');
+  mozg.addEventListener('atlas-wybor', (e) => {
+    const { karty: chce, nazwa, wybor } = (e as CustomEvent).detail as { karty: string[]; nazwa: string; wybor?: { typ: string } };
+    // płat nie ma własnej karty: tytuł nazywa płat; zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
+    document.title = wybor && wybor.typ === 'plat' ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
     document.documentElement.classList.remove('at-czeka');
-    if (przewin) (miejsce.querySelector('.at-karta') || mozg.querySelector('.at-karty') || miejsce).scrollIntoView({ block: 'start' });
   });
   ziarno();
   ciecia(mozg);
