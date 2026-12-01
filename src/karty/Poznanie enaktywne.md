@@ -1,0 +1,32 @@
+---
+tytuł: Poznanie enaktywne
+dyscyplina: socjologia
+rodziny:
+- '[[Nauka jako zbiorowość]]'
+sieci: []
+bez_sieci: 'Poznanie enaktywne to ujęcie, które opisuje poznanie jako działanie organizmu w świecie.'
+ryciny: []
+materiały:
+- tytuł: 'Varela, Thompson i Rosch 1991 (wydanie poprawione 2016): The Embodied Mind'
+  url: https://mitpress.mit.edu/9780262529365/the-embodied-mind/
+- tytuł: 'Ward, Silverman i Villalobos 2017: Introduction: The Varieties of Enactivism'
+  url: https://doi.org/10.1007/s11245-017-9484-6
+- tytuł: 'Thompson 2007: Mind in Life'
+  url: https://www.hup.harvard.edu/books/9780674057517
+- tytuł: 'Noller 2025: 4E cognition and the coevolution of human–AI interaction'
+  url: https://doi.org/10.1007/s44163-025-00595-0
+rekordy:
+- thompson_2007
+stan: gotowa
+---
+Poznanie enaktywne (ang. enactive cognition) to ujęcie, według którego świat i umysł wyłaniają się z historii działań organizmu w świecie (Varela, Thompson i Rosch 1991)<!--[s:varela2016-enactive-named]-->. Francisco Varela, Evan Thompson i Eleanor Rosch zaproponowali tę nazwę w książce The Embodied Mind (pol. ucieleśniony umysł). Przeciwstawili ją przekonaniu, że poznanie przedstawia świat dany z góry w umyśle danym z góry. Noller zalicza poznanie enaktywne do czterech E [[Poznanie 4E|poznania 4E]] (ang. embodied, embedded, enactive, extended) i pisze, że wyłania się ono z czynnego zaangażowania i nadawania sensu (ang. sense-making), a [[Poznanie ucieleśnione|poznanie ucieleśnione]] kształtują możliwości percepcyjne i ruchowe ciała (Noller 2025)<!--[s:noller2025-4e-dimensions-defined]-->.
+
+We wstępnym sformułowaniu Vareli, Thompsona i Rosch percepcja polega na działaniu kierowanym percepcyjnie, a struktury poznawcze wyłaniają się z powtarzających się wzorców czuciowo-ruchowych, dzięki którym percepcja może kierować działaniem (Varela, Thompson i Rosch 1991)<!--[s:varela2016-enaction-two-points]-->.
+
+Ward, Silverman i Villalobos opisują co najmniej trzy częściowo odrębne nurty enaktywizmu, które rozwinęły się od wydania tej książki (Ward, Silverman i Villalobos 2017)<!--[s:ward2017-three-currents]-->. Pierwszy, nazywany czasem enaktywizmem autopoietycznym, według nich ugruntowuje poznanie w dynamice żywych systemów. Thompson pisze, że samowytwarzająca się, czyli autopoietyczna organizacja życia już zakłada poznanie, a gdzie jest życie, tam jest umysł (Thompson 2007)<!--[s:thompson2007-life-mind-continuity]-->. Drugi nurt, enaktywizm czuciowo-ruchowy, opisuje według Warda i współpracowników strukturę i charakter doświadczenia percepcyjnego przez związki wrażeń z działaniem ciała. Trzeci, enaktywizm radykalny, skupia się na argumentach za odrzuceniem wyjaśnień przez reprezentacje i za wyjaśnieniami opartymi na wzorcach ucieleśnionej interakcji.
+
+> [!kurs]
+> Ujęcie enaktywne opisuje aktywność, w której percepcja polega na działaniu kierowanym percepcyjnie, a struktury poznawcze wyłaniają się z powtarzających się wzorców czuciowo-ruchowych. Ta sama aktywność od środka to doświadczanie, w którym [[Modele Mentalne|Modele Mentalne]] kształtują się przy tych powtórzeniach. Ruch to [[Predykcja|predykcja]] proprioceptywna, którą spełnia łuk odruchowy. Gdy docierająca [[Bioinformacja|bioinformacja]] różni się od predykcji, [[Zaskoczenie|zaskoczenie]] aktualizuje Model Mentalny.
+
+> [!przykład]
+> Stajesz na lodzie po roku przerwy. Pierwsze odepchnięcia są sztywne, bo bioinformacja z nogi różni się od predykcji Twoich [[Modele Mentalne|Modeli Mentalnych]] jazdy. Zaskoczenie aktualizuje je przy każdym odepchnięciu. Po kilkunastu okrążeniach te Modele Mentalne znów kształtują się w powtarzanym ruchu, a Ty polegasz na nich bez patrzenia pod łyżwy. Na rysie w lodzie łyżwa ucieka w bok i zaskoczenie znów je aktualizuje. Przy następnym okrążeniu noga omija rysę.
