@@ -4,7 +4,8 @@
 // always synced with the graph*). Układ jest deterministyczny: ta sama wiki daje te same miejsca, więc karta ma swoje stałe miejsce.
 import { KARTY, card, BASE, INK } from './data.js';
 
-const W = 1600, H = 1000, CX = W / 2, CY = H / 2, RX = W * 0.4, RY = H * 0.39;
+// proporcje bliskie kadrowi, który zostaje po nazwach rodzin z boków
+const W = 1250, H = 1000, CX = W / 2, CY = H / 2, RX = W * 0.4, RY = H * 0.39;
 // rdzeń: pojęcia spójnej kognitywistyki, do których prowadzi najwięcej odnośników
 const RDZEN = ['Kognitywistyka', 'Modele Mentalne', 'Bioinformacja', 'Predykcja', 'Zaskoczenie', 'Odległość od receptorów'];
 // kolejność dyscyplin na pierścieniu: biologia, psychologia, socjologia, fizyka (indeksy z dyscypliny.json)
@@ -61,7 +62,7 @@ fams.forEach((x) => { x.ax = CX + Math.cos(x.a) * RX; x.ay = CY + Math.sin(x.a) 
 // miejsca: rdzeń przypięty w środku, karta przy kotwicy swojej rodziny, karta bez rodziny w sektorze swojej dyscypliny
 nodes.forEach((n, i) => {
   if (n.core === 0) { n.fx = CX; n.fy = CY; }
-  else if (n.core > 0) { const a = -Math.PI / 2 + (n.core - 1) * 2 * Math.PI / 5; n.fx = CX + Math.cos(a) * 96; n.fy = CY + Math.sin(a) * 74; n.ca = a; }
+  else if (n.core > 0) { const a = -Math.PI / 2 + (n.core - 1) * 2 * Math.PI / 5; n.fx = CX + Math.cos(a) * 128; n.fy = CY + Math.sin(a) * 100; n.ca = a; }
   else if (n.fam) { n.tx = famA.get(n.fam).ax; n.ty = famA.get(n.fam).ay; }
   else { const a = -Math.PI / 2 + 2 * Math.PI * (ORDER.indexOf(n.k.g) + 0.5) / 5; n.tx = CX + Math.cos(a) * RX * 0.5; n.ty = CY + Math.sin(a) * RY * 0.5; }
   const ph = i * Math.PI * (3 - Math.sqrt(5)), pr = 4 * Math.sqrt(i + 0.5);
@@ -128,5 +129,5 @@ export const GRAF = {
   fams: fams.map((x) => ({ f: x.f, g: x.g, n: x.ms.length, hull: x.hull, px: r1(x.px), py: r1(x.py), b: [r1(x.x0), r1(x.y0), r1(x.x1), r1(x.y1)] })),
   famLinks: [...agg.entries()].map(([key, c]) => { const [p, q] = key.split('|'), A = fams[famIdx.get(p)], B = fams[famIdx.get(q)];
     const mx = (A.px + B.px) / 2, my = (A.py + B.py) / 2;
-    return [c, `M${r1(A.px)},${r1(A.py)}Q${r1(mx + (CX - mx) * 0.42)},${r1(my + (CY - my) * 0.42)} ${r1(B.px)},${r1(B.py)}`]; }),
+    return [c, `M${r1(A.px)},${r1(A.py)}Q${r1(mx + (CX - mx) * 0.42)},${r1(my + (CY - my) * 0.42)} ${r1(B.px)},${r1(B.py)}`, famIdx.get(p), famIdx.get(q)]; }),
 };

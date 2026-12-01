@@ -12,10 +12,10 @@ export function graf(root) {
   const BASE = G.base, INK = G.ink;   // kolory dyscyplin przychodzą z danymi, żeby skrypt nie ciągnął kart do przeglądarki
   const svg = root.querySelector('svg'), tip = root.querySelector('.gw-tip');
   const world = el('g', {}, svg), hullG = el('g', {}, world), famG = el('g', {}, world), linkG = el('g', {}, world), nodeG = el('g', {}, world);
-  const labG = el('g', { class: 'gw-lab' }, svg);
+  const labG = el('g', { class: 'gw-lab' }, svg), leadG = el('g', { class: 'gw-lead' }, labG);   // nitki od nazw rodzin pod etykietami
 
   const hulls = G.fams.map((x) => el('path', { d: x.hull, class: 'gw-hull', fill: BASE[x.g], stroke: BASE[x.g] }, hullG));
-  const famPaths = G.famLinks.map(([c, d]) => { const p = el('path', { d, class: 'gw-fl', 'stroke-width': 0.5 + Math.sqrt(c) * 0.8 }, famG); p._c = c; return p; });
+  const famPaths = G.famLinks.map(([c, d, a, b]) => { const p = el('path', { d, class: 'gw-fl', 'stroke-width': 0.5 + Math.sqrt(c) * 0.8 }, famG); p._c = c; p._p = a; p._q = b; return p; });
   const nb = G.nodes.map(() => []);
   const lp = G.links.map(([a, b, d]) => { const p = el('path', { d, class: 'gw-l' }, linkG); p._a = a; p._b = b; nb[a].push(b); nb[b].push(a);
     p._hub = G.nodes[a].c || G.nodes[b].c; return p; });
@@ -26,16 +26,18 @@ export function graf(root) {
     t.textContent = text; const b = t.getBBox(); r.setAttribute('x', b.x - 6); r.setAttribute('y', b.y - 3); r.setAttribute('width', b.width + 12); r.setAttribute('height', b.height + 6);
     return { g, w: b.width + 12, h: b.height + 6 }; };
   const famT = G.fams.map((x, i) => (x.n >= 2 ? Object.assign(tag(x.f, 'gw-fam'), { i }) : null)).filter(Boolean);
-  famT.forEach((t) => t.g.setAttribute('data-f', G.fams[t.i].f));
+  famT.forEach((t) => { t.g.setAttribute('data-f', G.fams[t.i].f); t.line = el('line', {}, leadG); });
   const cardT = G.nodes.map((n, i) => (n.c ? null : Object.assign(tag(n.h, 'gw-card'), { i }))).filter(Boolean);
   const coreT = G.nodes.map((n, i) => (n.c ? Object.assign(tag(n.h, 'gw-core'), { i }) : null)).filter(Boolean).sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg);
   const order = cardT.slice().sort((a, b) => G.nodes[b.i].deg - G.nodes[a.i].deg);
 
   // widok: dopasowanie układu do okna, na nim przybliżenie
   // na wysokim ekranie układ staje pionowo, żeby graf wypełnił telefon (design: portrait first)
-  let VW = 0, VH = 0, s0 = 1, t0x = 0, t0y = 0, rot = false, Z = { k: 1, x: 0, y: 0 };
-  const fit = () => { const b = svg.getBoundingClientRect(); VW = b.width; VH = b.height; rot = VH > VW * 1.1;
-    const LW = rot ? G.H : G.W, LH = rot ? G.W : G.H; s0 = Math.min(VW / LW, VH / LH) * 0.98; t0x = (VW - LW * s0) / 2; t0y = (VH - LH * s0) / 2; };
+  // na szerokim ekranie pierścień zostawia z boków miejsce na nazwy rodzin, które stoją na zewnątrz jak tarcza
+  let VW = 0, VH = 0, s0 = 1, t0x = 0, t0y = 0, rot = false, outward = false, Z = { k: 1, x: 0, y: 0 };
+  const fit = () => { const b = svg.getBoundingClientRect(); VW = b.width; VH = b.height; rot = VH > VW * 1.1; outward = !rot && VW >= 900;
+    const LW = rot ? G.H : G.W, LH = rot ? G.W : G.H, px = outward ? Math.min(230, VW * 0.16) : 0, py = outward ? 30 : 0;
+    s0 = Math.min((VW - 2 * px) / LW, (VH - 2 * py) / LH) * 0.98; t0x = (VW - LW * s0) / 2; t0y = (VH - LH * s0) / 2; };
   const bx = (x, y) => (rot ? (G.H - y) * s0 + t0x : x * s0 + t0x), by = (x, y) => (rot ? x * s0 + t0y : y * s0 + t0y);
   const sx = (x, y) => bx(x, y) * Z.k + Z.x, sy = (x, y) => by(x, y) * Z.k + Z.y;
   // etykieta zostaje w kadrze, wskazując swoją tkankę od brzegu
@@ -47,21 +49,52 @@ export function graf(root) {
     world.setAttribute('transform', rot ? `matrix(0,${S},${-S},0,${S * G.H + t0x * k + Z.x},${t0y * k + Z.y})` : `matrix(${S},0,0,${S},${t0x * k + Z.x},${t0y * k + Z.y})`);
     circ.forEach((c, i) => c.setAttribute('r', G.nodes[i].r * rk));
     const lo = Math.max(0, Math.min(0.3, (k - 1.5) * 0.3)), fo = Math.max(0, Math.min(1, (2.1 - k) * 1.2));
-    lp.forEach((p) => { p.style.strokeOpacity = p._hub ? 0 : lo; });
+    // z bliska wyraźne są połączenia między kartami w kadrze; te, które z niego wychodzą, przygasają, a najechanie pokazuje je w całości
+    const inV = (n) => { const X = sx(n.x, n.y), Y = sy(n.x, n.y); return X > 0 && X < VW && Y > 0 && Y < VH; };
+    lp.forEach((p) => { p.style.strokeOpacity = p._hub ? 0 : (inV(G.nodes[p._a]) && inV(G.nodes[p._b]) ? lo : lo * 0.22); });
     famPaths.forEach((p) => { p.style.strokeOpacity = fo * Math.min(0.55, 0.07 + 0.08 * p._c); });
     hulls.forEach((h) => { h.style.fillOpacity = Math.max(0.025, 0.09 - (k - 1) * 0.03); h.style.strokeOpacity = Math.max(0.06, 0.28 - (k - 1) * 0.09); });
     const placed = [{ sx: VW - 38, sy: VH - 62, w: 60, h: 100 }];   // miejsce przycisków + i −
     // rdzeń od najczęściej linkowanej karty; etykieta, która zachodzi na postawioną, ustępuje
+    const cX = sx(G.cx, G.cy), cY = sy(G.cx, G.cy);
+    // nazwa pojęcia rdzenia stoi na zewnątrz od środka, żeby nie zakrywała sąsiednich komórek
     coreT.forEach((t) => { const n = G.nodes[t.i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(k);
-      for (const [dx, dy] of [[0, rr + 13], [0, -(rr + 13)], [rr + 8 + t.w / 2, 0], [-(rr + 8 + t.w / 2), 0]]) {
+      if (X < 0 || X > VW || Y < 0 || Y > VH) { t.g.style.display = 'none'; return; }   // komórka poza kadrem: jej nazwa też
+      let ux = X - cX, uy = Y - cY; const l = Math.hypot(ux, uy); if (l < 2) { ux = 0; uy = 1; } else { ux /= l; uy /= l; }
+      const outC = Math.abs(ux) > 0.5 ? [Math.sign(ux) * (rr + 8 + t.w / 2), 0] : [0, Math.sign(uy || 1) * (rr + 13)];
+      for (const [dx, dy] of [outC, [0, rr + 13], [0, -(rr + 13)], [rr + 8 + t.w / 2, 0], [-(rr + 8 + t.w / 2), 0]]) {
         t.sx = cx_(t, X + dx); t.sy = Y + dy; if (!placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
       t.g.style.display = 'none'; });
     // z daleka nazwa rodziny na środku jej tkanki, z bliska nad nią jak nagłówek
     const far = k < 2.1;
-    famT.forEach((t) => { const x = G.fams[t.i], b = x.b, X = sx(x.px, x.py),
-        Y = far ? sy(x.px, x.py) : Math.min(sy(b[0], b[1]), sy(b[2], b[1]), sy(b[0], b[3]), sy(b[2], b[3])) - 30 * Math.min(1, k / 3);
-      t.sx = cx_(t, X); t.sy = Y; const ok = X > -60 && X < VW + 60 && Y > -20 && Y < VH + 20 && !placed.some((p) => over(p, t));
-      if (ok) placed.push(t); put(t, t.sx, Y, ok); });
+    if (far && outward) {
+      // z daleka nazwy rodzin stoją jak tarcza: obok swojej tkanki, od strony brzegu kadru, z cienką nitką do niej
+      const o = outward ? 1 : -1;
+      famT.forEach((t) => { const x = G.fams[t.i], b = x.b, X = sx(x.px, x.py), Y = sy(x.px, x.py);
+        const rad = Math.max(...[[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map(([u, v]) => Math.hypot(sx(u, v) - X, sy(u, v) - Y))) * 0.7 + 5;
+        let ux = X - cX, uy = Y - cY; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l;
+        t.ex = X + ux * o * rad; t.ey = Y + uy * o * rad; t.side = Math.abs(ux) > 0.3 ? Math.sign(ux * o) : 0; t.vs = Math.sign(uy * o) || 1;
+        t.sx = t.side ? t.ex + t.side * (12 + t.w / 2) : t.ex; t.sy = t.side ? t.ey : t.ey + t.vs * (10 + t.h / 2); });
+      // nazwy z boków rozsuwają się w pionie, z góry i z dołu w poziomie
+      for (let it = 0; it < 90; it++) { let mv = false;
+        for (let i = 0; i < famT.length; i++) for (let j = i + 1; j < famT.length; j++) { const a = famT[i], c = famT[j];
+          const ox = (a.w + c.w) / 2 + 4 - Math.abs(a.sx - c.sx), oy = (a.h + c.h) / 2 + 3 - Math.abs(a.sy - c.sy);
+          if (ox <= 0 || oy <= 0) continue; mv = true;
+          if (a.side && c.side || (a.side || c.side) && oy < ox) { const d = (a.sy < c.sy ? -1 : 1) * oy / 2; a.sy += d; c.sy -= d; }
+          else { const d = (a.sx < c.sx ? -1 : 1) * ox / 2; a.sx += d; c.sx -= d; } }
+        famT.forEach((t) => { t.sx = cx_(t, t.sx); t.sy = Math.max(t.h / 2 + 4, Math.min(VH - t.h / 2 - 4, t.sy)); });
+        if (!mv) break; }
+      famT.slice().sort((a, c) => G.fams[c.i].n - G.fams[a.i].n).forEach((t) => {
+        const ok = !placed.some((p) => over(p, t)); if (ok) placed.push(t); put(t, t.sx, t.sy, ok);
+        const nx = t.side ? t.sx - t.side * t.w / 2 : t.sx, ny = t.side ? t.sy : t.sy - t.vs * t.h / 2;
+        t.line.setAttribute('x1', t.ex); t.line.setAttribute('y1', t.ey); t.line.setAttribute('x2', nx); t.line.setAttribute('y2', ny); t.line.style.display = ok ? '' : 'none'; });
+    } else {
+      // na wąskim ekranie z daleka nazwa rodziny na jej tkance, z bliska nad nią jak nagłówek; nazwa, której brak miejsca, czeka na przybliżenie
+      famT.slice().sort((a, c) => G.fams[c.i].n - G.fams[a.i].n).forEach((t) => { const x = G.fams[t.i], b = x.b, X = sx(x.px, x.py),
+          Y = far ? sy(x.px, x.py) : Math.min(sy(b[0], b[1]), sy(b[2], b[1]), sy(b[0], b[3]), sy(b[2], b[3])) - 30 * Math.min(1, k / 3);
+        t.sx = cx_(t, X); t.sy = Y; const ok = X > -60 && X < VW + 60 && Y - t.h / 2 > 2 && Y + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t));
+        if (ok) placed.push(t); put(t, t.sx, Y, ok); t.line.style.display = 'none'; });
+    }
     // etykieta karty próbuje czterech stron, zanim ustąpi większemu przybliżeniu
     const need = k < 1.5 ? Infinity : k < 2.2 ? 14 : k < 3 ? 6 : 0;
     order.forEach((t) => { const n = G.nodes[t.i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(k);
@@ -132,7 +165,11 @@ export function graf(root) {
       if (e.pointerType === 'touch' && touchLit !== i) { touchLit = i; show(i, e); return; } open(i); });
   });
   hulls.forEach((h, i) => h.addEventListener('click', (e) => { e.stopPropagation(); if (!moved) focus(i); }));
-  famT.forEach((t) => t.g.addEventListener('click', (e) => { e.stopPropagation(); focus(t.i); }));
+  famT.forEach((t) => { t.g.addEventListener('click', (e) => { e.stopPropagation(); focus(t.i); });
+    t.g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch') return; const f = G.fams[t.i].f; root.classList.add('gw-dim'); t.g.classList.add('on'); t.line.classList.add('on');
+      hulls[t.i].classList.add('on'); circ.forEach((c, j) => c.classList.toggle('on', G.nodes[j].f[0] === f));
+      famPaths.forEach((p) => p.classList.toggle('on', p._p === t.i || p._q === t.i)); });
+    t.g.addEventListener('pointerleave', () => { t.g.classList.remove('on'); t.line.classList.remove('on'); hulls[t.i].classList.remove('on'); famPaths.forEach((p) => p.classList.remove('on')); hide(); }); });
   svg.addEventListener('click', () => { if (moved) return; touchLit = -1; hide(); if (Z.k > 1.01) home(); });
   root.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'in') zoomAt(1.8, VW / 2, VH / 2); else if (Z.k / 1.8 <= 1.05) home(); else zoomAt(1 / 1.8, VW / 2, VH / 2); }));
   // Esc oddala także wtedy, gdy przybliżenie przyszło z kliknięcia, a fokus został na stronie
