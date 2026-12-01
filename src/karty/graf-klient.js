@@ -19,7 +19,19 @@ export function graf(root) {
   const nb = G.nodes.map(() => []);
   const lp = G.links.map(([a, b, d]) => { const p = el('path', { d, class: 'gw-l' }, linkG); p._a = a; p._b = b; nb[a].push(b); nb[b].push(a);
     p._hub = G.nodes[a].c || G.nodes[b].c; return p; });
-  const circ = G.nodes.map((n) => el('circle', { cx: n.x, cy: n.y, r: n.r, class: 'gw-n', fill: n.c ? INK[4] : BASE[n.g] }, nodeG));
+  // karta jest neuronem: to samo ciało dla każdej i wypustka ku każdej karcie, z którą łączy ją link, więc liczbę połączeń widać w wypustkach, a nie w rozmiarze (design)
+  const SOMA = [3.4, 9], WYP = [7.5, 18], f2 = (v) => v.toFixed(2);
+  const circ = G.nodes.map((n, i) => { const c = n.c ? 1 : 0, s = SOMA[c], L = WYP[c], w = c ? 0.9 : 1.25, b = s * 0.8, mid = s + L * 0.45, t = s + L;
+    const g = el('g', { class: c ? 'gw-n gw-nc' : 'gw-n' }, nodeG), fill = INK[c ? 4 : n.g];
+    let d = '';
+    for (const j of new Set(nb[i])) { const m = G.nodes[j], a = Math.atan2(m.y - n.y, m.x - n.x), co = Math.cos(a), si = Math.sin(a);
+      d += `M${f2(co * b - si * w)},${f2(si * b + co * w)}Q${f2(co * mid - si * w * 0.35)},${f2(si * mid + co * w * 0.35)} ${f2(co * t)},${f2(si * t)}`
+        + `Q${f2(co * mid + si * w * 0.35)},${f2(si * mid - co * w * 0.35)} ${f2(co * b + si * w)},${f2(si * b - co * w)}Z`; }
+    el('circle', { r: s + L * 0.6, class: 'gw-hit' }, g);
+    if (d) el('path', { d, fill, class: 'gw-wyp' }, g);
+    el('circle', { r: s, fill }, g);
+    n.r = t * 0.85;   // etykieta karty staje za końcami jej wypustek
+    return g; });
 
   // etykiety mają stały rozmiar na ekranie: rdzeń zawsze, rodziny z daleka, karty z bliska
   const tag = (text, cls) => { const g = el('g', { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
@@ -47,7 +59,7 @@ export function graf(root) {
   function draw() {
     const k = Z.k, S = s0 * k, rk = 1 / Math.sqrt(k);
     world.setAttribute('transform', rot ? `matrix(0,${S},${-S},0,${S * G.H + t0x * k + Z.x},${t0y * k + Z.y})` : `matrix(${S},0,0,${S},${t0x * k + Z.x},${t0y * k + Z.y})`);
-    circ.forEach((c, i) => c.setAttribute('r', G.nodes[i].r * rk));
+    circ.forEach((c, i) => c.setAttribute('transform', `translate(${G.nodes[i].x},${G.nodes[i].y}) scale(${rk})`));
     const lo = Math.max(0, Math.min(0.3, (k - 1.5) * 0.3)), fo = Math.max(0, Math.min(1, (2.1 - k) * 1.2));
     // z bliska wyraźne są połączenia między kartami w kadrze; te, które z niego wychodzą, przygasają, a najechanie pokazuje je w całości
     const inV = (n) => { const X = sx(n.x, n.y), Y = sy(n.x, n.y); return X > 0 && X < VW && Y > 0 && Y < VH; };
@@ -63,7 +75,7 @@ export function graf(root) {
       let ux = X - cX, uy = Y - cY; const l = Math.hypot(ux, uy); if (l < 2) { ux = 0; uy = 1; } else { ux /= l; uy /= l; }
       const outC = Math.abs(ux) > 0.5 ? [Math.sign(ux) * (rr + 8 + t.w / 2), 0] : [0, Math.sign(uy || 1) * (rr + 13)];
       for (const [dx, dy] of [outC, [0, rr + 13], [0, -(rr + 13)], [rr + 8 + t.w / 2, 0], [-(rr + 8 + t.w / 2), 0]]) {
-        t.sx = cx_(t, X + dx); t.sy = Y + dy; if (!placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
+        t.sx = cx_(t, X + dx); t.sy = Y + dy; if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
       t.g.style.display = 'none'; });
     // z daleka nazwa rodziny na środku jej tkanki, z bliska nad nią jak nagłówek
     const far = k < 2.1;
@@ -100,7 +112,7 @@ export function graf(root) {
     order.forEach((t) => { const n = G.nodes[t.i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(k);
       if (n.deg < need || X < 0 || X > VW || Y < 0 || Y > VH) { t.g.style.display = 'none'; return; }
       for (const [dx, dy] of [[0, rr + 11], [0, -(rr + 11)], [rr + 6 + t.w / 2, 0], [-(rr + 6 + t.w / 2), 0]]) {
-        t.sx = cx_(t, X + dx); t.sy = Y + dy; if (!placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
+        t.sx = cx_(t, X + dx); t.sy = Y + dy; if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
       t.g.style.display = 'none'; });
     root.classList.toggle('gw-blisko', k > 1.01);
   }
