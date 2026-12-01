@@ -13,6 +13,8 @@ obszary:
 - klinek
 - zakręt językowaty
 - biegun potyliczny
+- zakręt wrzecionowaty, część skroniowa
+- zakręt wrzecionowaty, część potyliczna
 ryciny: []
 materiały:
 - tytuł: 'Sadato i in. 1996: kora wzrokowa w czytaniu Braille''a u osób niewidomych'
@@ -40,4 +42,6 @@ Kahn i Krubitzer usunęli oba oczy sześciu dydelfom krótkoogonowym (Monodelphi
 
 [[Okresy krytyczne|Okresy krytyczne]] to ograniczone okna rozwoju, w których mózg rozwija się prawidłowo tylko przy właściwej stymulacji (Voss 2013)<!--[s:voss2013-critical-period-definition]-->. Osoby bez wzorzystego widzenia przez pierwsze 2 do 6 miesięcy życia, z powodu zaćmy obu oczu, po latach gorzej rozróżniały twarze różniące się tylko odstępami między rysami (Le Grand i in. 2001)<!--[s:legrand2001-configural-face-deficit]-->, a po co najmniej pięciu takich miesiącach miały słabsze interakcje słuchowo-wzrokowe (Putzar i in. 2007)<!--[s:putzar2007-cataract-reduced-audiovisual]-->. Ale u osób, których ślepota zaczęła się przed pierwszymi urodzinami i trwała 8 do 17 lat, wrażliwość na kontrast, miara podstawowego widzenia, rosła jeszcze po usunięciu zaćmy (Kalia i in. 2014)<!--[s:kalia2014-contrast-sensitivity-after-late-surgery]-->. Tego, co rozpozna wzrokiem osoba niewidoma od urodzenia, kiedy po latach zacznie widzieć, dotyczy [[Pytanie Molyneux|pytanie Molyneux]].
 
-Aktywność Twojej kory wzrokowej to widzenie, bo od urodzenia płynie do niej [[Bioinformacja|bioinformacja]] z [[Pręciki, czopki i droga wzrokowa|pręcików i czopków]]. Z niej kształtują się Twoje [[Modele Mentalne|Modele Mentalne]] kształtów i ruchu. U osoby niewidomej od urodzenia do tej samej kory płynie bioinformacja z palców na wypukłych literach, a kora ta jest aktywna także przy słowach i zdaniach. Aktywność jej kory wzrokowej to więc najpewniej dotyk i język, a Modele Mentalne, na których polega, czytając palcami, kształtują się także tam.
+Zespół Katarzyny Rączy sprawdzał zasadę zachowania zadania (ang. task-specific principle), według której obszar kory zachowuje po ślepocie swoje zadanie, choć docierają do niego bodźce innego zmysłu (Rączy i in. 2019)<!--[s:raczy2019-task-specific-principle]--><!--[s:raczy2019-vot-braille-repetition-suppression]-->. U 13 dorosłych niewidomych od urodzenia lewa brzuszna kora potyliczno-skroniowa (ang. ventral occipitotemporal cortex) odpowiadała słabiej na powtórzone pseudosłowo w alfabecie Braille'a, tak jak [[Obszar wzrokowy słów|obszar wzrokowy słów]] osób widzących na pseudosłowo czytane wzrokiem, więc według autorek i autorów ta zasada obejmuje u nich przynajmniej częściowo czytanie.
+
+Jeśli o zadaniu ludzkiej kory decyduje to, co płynie do niej od urodzenia, aktywność Twojej kory wzrokowej to widzenie dzięki [[Bioinformacja|bioinformacji]] z [[Pręciki, czopki i droga wzrokowa|pręcików i czopków]]. Z niej kształtują się Twoje [[Modele Mentalne|Modele Mentalne]] kształtów i ruchu. U osoby niewidomej od urodzenia do tej samej kory płynie bioinformacja z palców na wypukłych literach, a kora ta jest aktywna także przy słowach i zdaniach. Przy tym założeniu aktywność jej kory wzrokowej to dotyk i język, a kształtują się tam także Modele Mentalne, na których polega przy czytaniu palcami.

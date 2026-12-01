@@ -12,7 +12,9 @@ sieci:
   powód: 'Ogarniasz wzrokiem całą scenę. Widzenie sceny to między innymi aktywność sieci wzrokowej, której rdzeń tworzy kora płata potylicznego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->, a polegasz przy tym na swoich Modelach Mentalnych sceny. Zespół Bálinta pojawia się najczęściej po obustronnym uszkodzeniu obszaru potyliczno-ciemieniowego (Denburg i in. 2009)<!--[s:denburg2009-balint-three-components]-->.'
 bez_sieci: ''
 obszary:
-- płacik ciemieniowy górny
+- zakręt kątowy
+- zakręt potyliczny górny
+- przedklinek
 ryciny: []
 materiały:
 - tytuł: 'Balint Syndrome'
@@ -26,11 +28,13 @@ materiały:
   url: https://doi.org/10.1016/j.ijpsycho.2008.02.012
 - tytuł: 'Andersen i in. 2014: Optic ataxia: from Balint''s syndrome to the parietal reach region'
   url: https://doi.org/10.1016/j.neuron.2014.02.025
+- tytuł: 'Borchers i in. 2013: Guidelines and quality measures for the diagnosis of optic ataxia'
+  url: https://doi.org/10.3389/fnhum.2013.00324
 rekordy:
 - denburg_et_al_2008
 stan: gotowa
 ---
-Zespół Bálinta (ang. Bálint's syndrome) to nabyte zaburzenie percepcji pola widzenia jako całości, najczęściej po obustronnym uszkodzeniu obszaru potyliczno-ciemieniowego. Składają się na nie symultanagnozja (ang. simultanagnosia), apraksja okoruchowa (ang. ocular apraxia) i ataksja wzrokowa (ang. optic ataxia) (Denburg i in. 2009)<!--[s:denburg2009-balint-three-components]-->. Według Denburg i współpracowników osoba z symultanagnozją widzi wyraźnie tylko mały wycinek pola widzenia, reszta jest „nieostra” i „we mgle”, a wyraźny wycinek jest niestabilny i może bez ostrzeżenia przesunąć się w dowolną stronę. W apraksji okoruchowej spojrzenie utyka na jednym miejscu. W ataksji wzrokowej ręka sięga obok celu widzianego w polu przeciwnym do uszkodzenia, źle układa dłoń do chwytu, a sięgnięcia nie da się skorygować w trakcie ruchu (Husain i Stein 1988; Andersen i in. 2014)<!--[s:husain1988-balint-patient-gaze-neglect-misreaching]--><!--[s:andersen2014-optic-ataxia-ppc-misreaching]-->. Ataksja wzrokowa pojawia się też osobno, po jednostronnym uszkodzeniu płacika ciemieniowego górnego dowolnej półkuli (Chechlacz i Humphreys 2014)<!--[s:chechlacz2014-optic-ataxia-spl]-->, obszaru z rdzenia [[Sieć grzbietowa uwagi|sieci grzbietowej uwagi]] (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.
+Zespół Bálinta (ang. Bálint's syndrome) to nabyte zaburzenie percepcji pola widzenia jako całości, najczęściej po obustronnym uszkodzeniu obszaru potyliczno-ciemieniowego. Składają się na nie symultanagnozja (ang. simultanagnosia), apraksja okoruchowa (ang. ocular apraxia) i ataksja wzrokowa (ang. optic ataxia) (Denburg i in. 2009)<!--[s:denburg2009-balint-three-components]-->. Według Denburg i współpracowników osoba z symultanagnozją widzi wyraźnie tylko mały wycinek pola widzenia, reszta jest „nieostra” i „we mgle”, a wyraźny wycinek jest niestabilny i może bez ostrzeżenia przesunąć się w dowolną stronę. W apraksji okoruchowej spojrzenie utyka na jednym miejscu. W ataksji wzrokowej ręka sięga obok celu widzianego w polu przeciwnym do uszkodzenia, źle układa dłoń do chwytu, a sięgnięcia nie da się skorygować w trakcie ruchu (Husain i Stein 1988; Andersen i in. 2014)<!--[s:husain1988-balint-patient-gaze-neglect-misreaching]--><!--[s:andersen2014-optic-ataxia-ppc-misreaching]--><!--[s:andersen2014-optic-ataxia-unilateral-ppc]-->. Według Andersena i współpracowników ataksja wzrokowa pojawia się też osobno, po jednostronnym uszkodzeniu tylnej kory ciemieniowej. Svenja Borchers i współpracownicy przytaczają analizę uszkodzeń u 16 osób z ataksją wzrokową, w której Karnath i Perenin wskazali boczną i przyśrodkową część skrzyżowania ciemieniowo-potylicznego jako miejsca uszkodzone swoiście w tej ataksji (Borchers i in. 2013)<!--[s:borchers2013-oa-lesions-poj-karnath-perenin]-->.
 
 Rezső Bálint, młody węgierski lekarz, zapisał w 1907 roku obserwacje pacjenta z uszkodzeniem tylnych części obu [[Płaty mózgu|płatów ciemieniowych]]. Spojrzenie pacjenta utykało w jednym miejscu, przedmioty wokół pomijał, a ręką sięgał obok celu (Husain i Stein 1988)<!--[s:husain1988-balint-patient-gaze-neglect-misreaching]-->. Świat takiej osoby rozpada się na serię pojedynczych przedmiotów (Rizzo i Vecera 2002)<!--[s:rizzo2002-balint-components-dissociable]-->. Składniki zespołu mogą według autorów występować osobno i nakładają się na [[Zaniedbywanie stronne|zaniedbywanie stronne]] (ang. hemispatial neglect), pomijanie bodźców po stronie przeciwnej do uszkodzenia mózgu.
 

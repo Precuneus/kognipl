@@ -18,6 +18,10 @@ materiały:
   url: https://doi.org/10.1146/annurev-neuro-072116-031109
 - tytuł: 'Keiflin i Janak 2015: Dopamine prediction errors in reward learning and addiction: from theory to neural circuitry'
   url: https://doi.org/10.1016/j.neuron.2015.08.037
+- tytuł: 'Matsumoto i Hikosaka 2009: Two types of dopamine neuron distinctly convey positive and negative motivational signals'
+  url: https://doi.org/10.1038/nature08028
+- tytuł: 'Bromberg-Martin, Matsumoto i Hikosaka 2010: Dopamine in motivational control: rewarding, aversive, and alerting'
+  url: https://doi.org/10.1016/j.neuron.2010.11.022
 rekordy:
 - schultz_dayan_montague_1997
 - watabe_uchida_2017
@@ -30,5 +34,9 @@ Dopaminowe zaskoczenie nagrodą (ang. reward prediction error) to różnica mię
 W badaniach, które opisują Schultz, Dayan i Montague, małpa ma dotknąć dźwigni, gdy zapali się małe światło, a nagrodą jest odrobina soku owocowego podana do ust. Przed treningiem większość neuronów dopaminowych odpowiada krótką serią potencjałów czynnościowych po podaniu soku (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-monkeys-juice-lever-light]-->. Po treningu odpowiadają w chwili, gdy zapala się światło, a sam sok zostawia ich aktywność taką jak w spoczynku. Gdy światło się zapala, a sok nie nadchodzi, aktywność spada wyraźnie poniżej spoczynkowej dokładnie w chwili, w której sok miał przyjść (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-response-transfers-to-cs]-->.
 
 Wolfram Schultz, Peter Dayan i Read Montague interpretują ten wzorzec jako [[Zaskoczenie|zaskoczenie]] nagrodą. Według nich neurony dopaminowe zwiększają aktywność, gdy nagroda jest lepsza od predykcji, utrzymują ją, gdy nagroda zgadza się z predykcją, a zmniejszają, gdy jest gorsza. W badaniach, które opisują, na bodźce zapowiadające zdarzenia awersyjne odpowiadało bardzo niewiele z nich (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-signed-error-few-aversive]-->. Według przeglądu Mitsuko Watabe-Uchidy z zespołem neurony dopaminowe same obliczają różnicę między nagrodą a jej predykcją, łącząc wiele osobnych, nadmiarowych połączeń dochodzących z innych obszarów (Watabe-Uchida, Eshel i Uchida 2017)<!--[s:watabeuchida2017-dopamine-calculates-rpe]-->.
+
+W 2009 roku Masayuki Matsumoto i Okihide Hikosaka zapisali u dwóch małp aktywność 103 neuronów dopaminowych w części zbitej istoty czarnej i w polu brzusznym nakrywki oraz wokół nich (Matsumoto i Hikosaka 2009)<!--[s:matsumoto2009-airpuff-cue-excites-more]-->. Jedne bodźce zapowiadały małpie sok, a inne podmuch powietrza w twarz. Bodziec zapowiadający podmuch pobudzał 38 z tych neuronów, podobnie jak bodziec zapowiadający sok, a hamował 24. Pobudzane leżały bardziej grzbietowo-bocznie w części zbitej istoty czarnej, a hamowane bardziej brzuszno-przyśrodkowo, niektóre w polu brzusznym nakrywki. Sam podmuch hamował za to więcej neuronów, niż pobudzał.
+
+Według przeglądu Ethana Bromberg-Martina, Matsumoto i Hikosaki neurony dopaminowe odpowiadają też na zdarzenia awersyjne i na zdarzenia alarmujące, niespodziewane bodźce o potencjalnie dużym znaczeniu (Bromberg-Martin, Matsumoto i Hikosaka 2010)<!--[s:brombergmartin2010-value-salience-alerting]-->. Część z nich zwiększa aktywność po nagrodzie, a zmniejsza po zdarzeniu awersyjnym, zgodnie z interpretacją Schultza, Dayana i Montague'a. Inne zwiększają ją po obu zdarzeniach, a autorzy wiążą tę aktywność z istotnością motywacyjną (ang. motivational salience).
 
 Ronald Keiflin i Patricia Janak piszą, że nowsze badania wspierają przyczynową rolę dopaminowego zaskoczenia w uczeniu się o nagrodach naturalnych, a w kontekście [[Uzależnienie jako uczenie się|uzależnienia]] od narkotyków to pytanie czeka na bezpośredni test (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->. Jeśli Twoje neurony dopaminowe działają jak u małp Schultza, pierwsza wygrana w nowej grze pobudza je w chwili wygranej, a po wielu rundach pobudza je już dźwięk, który wygraną zapowiada.
