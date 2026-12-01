@@ -14,6 +14,10 @@ materiały:
   url: https://doi.org/10.1038/s41562-019-0626-2
 - tytuł: 'Thagard 2023: Cognitive Science, Stanford Encyclopedia of Philosophy'
   url: https://plato.stanford.edu/entries/cognitive-science/
+- tytuł: 'Varela, Thompson i Rosch 1991 (wydanie poprawione 2016): The Embodied Mind'
+  url: https://mitpress.mit.edu/9780262529365/the-embodied-mind/
+- tytuł: 'Gallagher 2023: Embodied and Enactive Approaches to Cognition'
+  url: https://doi.org/10.1017/9781009209793
 rekordy:
 - nunez_et_al_2019
 - thompson_2007
@@ -28,6 +32,8 @@ Miller datuje poczęcie kognitywistyki na 11 września 1956 roku, kiedy w Massac
 Główna hipoteza kognitywistyki, [[Podejście obliczeniowe|hipoteza obliczeniowa]], głosi, że myślenie najlepiej rozumieć w kategoriach struktur reprezentacji w umyśle i działających na nich procedur obliczeniowych (Thagard 2023)<!--[s:thagard2023-central-hypothesis]-->. Według Thagarda większość badań przyjmuje, że reprezentacje umysłowe przypominają struktury danych w komputerze, a procedury obliczeniowe algorytmy. Hasłem rewolucji poznawczej było „poznanie to obliczanie” (Núñez i in. 2019)<!--[s:nunez2019-integration-not-materialized]-->.
 
 Hipoteza obliczeniowa to empiryczne przypuszczenie, które może okazać się fałszywe (Thagard 2023)<!--[s:thagard2023-critique-challenges]-->. Krytycy, których wymienia Thagard, zarzucają kognitywistyce, że pomija emocje, świadomość, ciało i fizyczne otoczenie, w którym myślenie jest [[Poznanie osadzone|osadzone]], oraz to, że myślenie jest z natury społeczne. Według Núñeza i współpracowników podstawy kognitywistyki podważyły nowe ujęcia, wśród nich konekcjonizm (ang. connectionism) i [[Poznanie ucieleśnione|poznanie ucieleśnione]] (ang. embodied cognition) (Núñez i in. 2019)<!--[s:nunez2019-hard-core-challenges]-->. Evan Thompson w [[Poznanie enaktywne|ujęciu enaktywnym]] (ang. enactive approach) wiąże umysł z samym życiem (Thompson 2007)<!--[s:thompson2007-life-mind-continuity]-->.
+
+Thompson wyróżnia w kognitywistyce główne podejścia, z których każde przyjmuje własną metaforę umysłu (Thompson 2007)<!--[s:thompson2007-three-approaches]--><!--[s:thompson2007-embodied-dynamicism-critical]-->. W kognitywizmie (ang. cognitivism) metaforą umysłu jest komputer cyfrowy, w konekcjonizmie sieć neuronowa, a w dynamicyzmie ucieleśnionym (ang. embodied dynamicism) ucieleśniony system dynamiczny w świecie. Według Thompsona kognitywizm dominował od lat 50. do 70. XX wieku, w latach 80. jego ortodoksję zaczął podważać konekcjonizm, a w latach 90. dynamicyzm ucieleśniony, krytyczny wobec [[Podejście obliczeniowe|podejścia obliczeniowego]] zarówno w wersji kognitywizmu, jak i konekcjonizmu. We współczesnych mu badaniach wszystkie te nurty według niego współistnieją, osobno i w różnych formach mieszanych. Wcześniej Francisco Varela, Thompson i Eleanor Rosch proponowali ujmować kognitywistykę jako ciąg kolejnych etapów, od kognitywizmu przez emergencję, czyli etap konekcjonizmu, do [[Poznanie enaktywne|ujęcia enaktywnego]] (Varela, Thompson i Rosch 1991)<!--[s:varela2016-three-successive-stages]-->. W ich oczach kognitywistyka nie jest przy tym dziedziną jednolitą. Według Shauna Gallaghera idea [[Poznanie 4E|poznania 4E]], czyli poznania ucieleśnionego, osadzonego, rozszerzonego i enaktywnego, to być może najbardziej wpływowa próba wyznaczenia obszaru poznania ucieleśnionego w szerokim sensie, obejmującego wszystkie te ujęcia (Gallagher 2023)<!--[s:gallagher2023-4e-and-more-es]-->. W spójnej kognitywistyce podejście obliczeniowe i ujęcia 4E to kolejne pokolenia tej dziedziny. Poznanie 4E może być zarazem obliczeniowe, zależnie od tego, jak rozumie się obliczenia, a w takim przypadku oba pokolenia się dopełniają.
 
 W raporcie dla Fundacji Sloana z 1978 roku sześć dziedzin kognitywistyki połączono w sześciokąt, w którym każda linia oznaczała obszar badań wspólny dwóm z nich (Miller 2003)<!--[s:miller2003-hexagon-1978]-->.
 
