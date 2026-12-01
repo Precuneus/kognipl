@@ -29,7 +29,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
     </div>
   </div>
   <div class="stage" id="stage">
-    <div class="view" id="vB"><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
+    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">widok startowy</span></button><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
     <div class="view" id="vF"><canvas id="cF" aria-label="Postać, jej rdzeń kręgowy, nerwy rąk i nóg, zakresy stawów"></canvas></div>
     <svg id="link" aria-hidden="true"><circle id="lpk" r="4.5" fill="#ff5340" opacity="0"/><path id="lp" fill="none" stroke="rgba(240,192,96,.10)" stroke-width="1"/><path id="lb" fill="none" stroke="#5f8fff" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round"/><path id="lr" fill="none" stroke="#ff5340" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><g id="lead"></g></svg>
     <div id="tags"></div>
@@ -42,7 +42,6 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
       <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
     <div class="grupa widok" role="group" aria-label="Widok">
-      <button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">widok startowy</span></button>
       <button id="bOsobno" class="sw" role="switch" aria-checked="false">Obrót osobno<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
@@ -101,6 +100,8 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
 .sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
 .sym #bPlay{font-size:13px}
+.sym #bView{position:absolute;left:10px;top:6px;z-index:4}   /* ↻ in the top left corner of the brain's view, where the Atlas keeps its own */
+.sym #bView .at-podpis{bottom:auto;top:calc(100% + 8px);left:0;transform:none}
 .sym .sw{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;min-width:0}
 @media (hover:hover){.sym .glif:hover,.sym .sw:hover{color:var(--candle);border-color:rgba(226,200,150,.45)}}
 .sym .sw[aria-checked=true] .at-wl-tor{background:rgba(240,192,96,.16)}
@@ -163,7 +164,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .sceny{display:flex;width:100%;box-sizing:border-box}
 .sym .sceny button{flex:1 1 auto;padding:8px 4px;font-size:12px}
 .sym .chips{justify-content:flex-start}
-.sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
+.sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}
 .sym .foot{line-height:1.4}}
 @media (prefers-reduced-motion:reduce){.sym .tag,.sym .tag.kol{transition:none}}
@@ -1799,6 +1800,7 @@ cB.addEventListener('blur', () => { if (wskazana) { wskazana = null; dirty = tru
 stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return;
   { const te = e.target.closest && e.target.closest('.tag.kol'), et = te ? te.dataset.et : null; if (et !== wskazEt) { wskazEt = et; dirty = true; }   // a label under the pointer rings its region
     if (et) { const k = etSt(et); if (k !== wskazana) { wskazana = k; wskazanaDo = Infinity; dirty = true; } return; } }
+  if (e.target.closest && e.target.closest('#bView')) return;   // over ↻ the pointer names nothing on the brain
   const r = stage.getBoundingClientRect(); const k = najblizsza(e.clientX - r.left, e.clientY - r.top);
   if (k !== wskazana) { wskazana = k; wskazanaDo = Infinity; dirty = true; }
   const naCie = e.target.closest && e.target.closest('.cie');
@@ -1808,7 +1810,7 @@ tagBox.addEventListener('focusout', () => { wskazEt = null; wskazana = null; dir
 tagBox.addEventListener('keydown', (e) => { const te = e.target.closest('.tag.kol'); if (te && e.key === 'Enter') idzDoAtlasu(te.dataset.et); });
 stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && (wskazana || najechany || wskazEt)) { wskazana = null; wskazEt = null; najechany = null; czekaRuch = null; dirty = true; } }); // a finger leaves on every lift
 stage.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; }, true); // capture: the orbit control takes the event on the canvas
-stage.addEventListener('pointerup', (e) => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || (e.target.closest && e.target.closest('.cie'))) return;
+stage.addEventListener('pointerup', (e) => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || (e.target.closest && e.target.closest('.cie, #bView'))) return;
   { const te = e.target.closest && e.target.closest('.tag.kol'); if (te) { const et = te.dataset.et; if (e.pointerType === 'mouse' || wskazEt === et) { idzDoAtlasu(et); return; }   // a click, or a second tap on the name already explained, follows it into the Atlas, as a term link does
     wskazEt = et; wskazana = etSt(et); wskazanaDo = performance.now() + 6000; dirty = true; return; } }
   const r = stage.getBoundingClientRect(); const k = najblizsza(e.clientX - r.left, e.clientY - r.top);
