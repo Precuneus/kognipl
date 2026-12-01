@@ -267,6 +267,11 @@
 .wk-nl{position:absolute;z-index:1;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
 .wk-kody .wk-kod-dalej{color:#b3ab9e}
 .wk-widok figcaption{margin:4px 0 0;text-align:center;font-size:13px;color:#8f877a}
+/* współrzędna stoi pod podpisem przekroju: wąski przekrój strzałkowy nie mieści obu w jednym wierszu */
+.wk-widok figcaption:has(.wk-mm){flex-direction:column;align-items:center}
+.wk-mm{display:block;white-space:nowrap}
+.wk-mm-pole{width:2.6em;margin:0 3px;padding:0 1px;font:inherit;color:#d8cfbf;text-align:center;background:transparent;border:0;border-bottom:1px dashed #8f877a;border-radius:0}
+.wk-mm-pole:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .wk-zrodlo{margin:2px 0 0;text-align:center;font-size:11.5px;line-height:1.5;color:#8f877a}
 /* źródło rysunków mózgu stoi na końcu karty, pod wszystkimi pudełkami (jego słowa, 2026-11-10: *Move the text describing the images
    somewhere*) */

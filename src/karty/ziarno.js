@@ -196,6 +196,51 @@ export async function ziarno() {
       plastry(v, m); uloz(v); wspolnota(v); tagi(); rysuj(v);
     });
   }
+  // współrzędne MNI przekrojów: liczba w podpisie przekroju, którą można wpisać, i adres ?x=…&y=…&z=…, który je zapamiętuje
+  // liczby całe, jak współrzędne szczytów w artykułach
+  const naMM = (mm) => String(Math.round(mm)).replace('-', '\u2212');
+  const zMM = (s) => Number(String(s).trim().replace(/\u2212|\u2013/g, '-').replace(',', '.'));
+  const OS_P = { x: 'strzalkowy', y: 'czolowy', z: 'poziomy' };
+  const ciecieMM = (p) => { const s = mozg.querySelector('.at-suwak[data-p="' + p + '"]'); return s ? Number(s.value) : 0; };
+  // mózg w 3D idzie za przekrojami jak po wyborze obszaru: zdejmuje lewy plaster do x, przekroje spoczywają w punkcie
+  const doPunktu = (x, y, z) => mozg.dispatchEvent(new CustomEvent('atlas-punkt', { detail: { x, y, z } }));
+  let zapis = 0;
+  function zapiszCiecia() {
+    if (!ATLAS || zapis) return;
+    zapis = setTimeout(() => {
+      zapis = 0;
+      const q = new URLSearchParams(location.search);
+      let wlasne = false;
+      for (const os in OS_P) {
+        const s = mozg.querySelector('.at-suwak[data-p="' + OS_P[os] + '"]');
+        if (!s) continue;
+        if (Number(s.value) !== Number(s.defaultValue)) wlasne = true;
+        q.set(os, String(Math.round(Number(s.value))));
+      }
+      // cięcia startowe nie trafiają do adresu
+      if (!wlasne) for (const os in OS_P) q.delete(os);
+      const n = q.toString(), teraz = location.search.replace(/^\?/, '');
+      if (n !== teraz) history.replaceState(history.state, '', location.pathname + (n ? '?' + n : '') + location.hash);
+    }, 250);
+  }
+  function wpiszCiecia(w) {
+    const x = Number.isFinite(w.x) ? w.x : ciecieMM('strzalkowy'), y = Number.isFinite(w.y) ? w.y : ciecieMM('czolowy'), z = Number.isFinite(w.z) ? w.z : ciecieMM('poziomy');
+    ustaw('strzalkowy', x, true); ustaw('czolowy', y, true); ustaw('poziomy', z, true);
+    doPunktu(x, y, z);
+  }
+  mozg.querySelectorAll('.wk-mm-pole').forEach((f) => {
+    const os = Object.keys(OS_P).find((k) => OS_P[k] === f.dataset.p);
+    f.addEventListener('change', () => {
+      const mm = zMM(f.value);
+      if (!Number.isFinite(mm)) { f.value = naMM(ciecieMM(f.dataset.p)); return; }
+      wpiszCiecia({ [os]: mm });
+      f.value = naMM(ciecieMM(f.dataset.p));
+    });
+    f.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') f.blur();
+      else if (e.key === 'Escape') { f.value = naMM(ciecieMM(f.dataset.p)); f.blur(); }
+    });
+  });
   // obszar wybrany z listy, z adresu albo z linku: trzy cięcia przechodzą przez jego punkt najbliższy środkowi, więc obszar widać we
   // wszystkich przekrojach i na ścianie cięcia w 3D (przegląd Atlasu 2026-11-11: kora oczodołowo-czołowa i hipokamp nie leżały
   // w żadnym przekroju, a student przesuwał trzy suwaki na ślepo); klik w przekroju cięć nie rusza, bo obszar już tam widać
@@ -232,6 +277,9 @@ export async function ziarno() {
   }
   function plastry(v, mm) {
     v.mm = mm;
+    const pole = v.fig.querySelector('.wk-mm-pole');
+    if (pole && document.activeElement !== pole) pole.value = naMM(mm);
+    zapiszCiecia();
     const T = plaster(vol, OBJ, 0, v.zywy, mm), B = plaster(vol, OBJ, 1, v.zywy, mm), A = plaster(vol, OBJ, 2, v.zywy, mm), Y = plaster(vol, OBJ, 3, v.zywy, mm);
     const FW = T.W, FH = T.H, L = FW * FH;
     const lab = new Uint8Array(L), kora = new Float32Array(L), rv = new Uint8Array(L), dwie = new Uint8Array(L), pl = new Uint8Array(L);
@@ -686,7 +734,7 @@ export async function ziarno() {
     const h = wybor && wybor.typ === 'plat' ? '#plat-' + platAdres(wybor.p) : !wybor ? (tryb === 'obszary' && STRONY.platy ? '#obszary' : tryb === 'polaczenia' ? '#polaczenia' : '')
       : wybor.typ === 'parcela' ? '#polaczenie-' + (wybor.k + 1)
       : p ? '' : wybor.typ === 'siec' ? '#siec-' + wybor.kody.map((n) => n.toLowerCase()).join('+') : '#obszar-' + REG[wybor.n - 1][4];
-    history.replaceState(null, '', (p || STRONY.sieci || location.pathname) + h);
+    history.replaceState(null, '', (p || STRONY.sieci || location.pathname) + location.search + h);
   }
   function ustawTryb(t) {
     tryb = t;
@@ -801,6 +849,12 @@ export async function ziarno() {
       if (z.w && z.w.typ === 'obszar') doObszaru(z.w.n);
     });
     zAdresu();
+    // współrzędne z adresu, ?x=-42&y=-60&z=30 w milimetrach MNI, ustawiają przekroje po zaznaczeniu, więc link pokazuje to samo cięcie
+    if (vol) {
+      const q = new URLSearchParams(location.search), w = {};
+      for (const os of ['x', 'y', 'z']) if (q.has(os) && Number.isFinite(zMM(q.get(os)))) w[os] = zMM(q.get(os));
+      if (Object.keys(w).length) wpiszCiecia(w);
+    }
     // wstecz, dalej i link do Atlasu z samego Atlasu zmieniają tylko adres: zaznaczenie idzie za nim
     addEventListener('hashchange', zAdresu);
     // klik w mózg w 3D zaznacza jak klik w przekroju: drugi klik w to samo zdejmuje zaznaczenie; karta wczytuje się bez przewijania
