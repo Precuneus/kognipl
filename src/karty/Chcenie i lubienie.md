@@ -5,7 +5,7 @@ rodziny:
 - '[[Wybór i wartość]]'
 sieci:
 - kod: LIM
-  powód: 'Zapach ciasta przyciąga Cię do kuchni, a pierwszy kęs sprawia Ci przyjemność. W spójnej kognitywistyce to aktywność sieci limbicznej, którą tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Morales i Berridge potwierdzili u szczurów gorący punkt hedoniczny w przedniej części kory okołooczodołowej, w którym pobudzenie optogenetyczne podwajało liczbę reakcji lubienia na smak sacharozy (Morales i Berridge 2026)<!--[s:morales2026-ofc-insula-hotspots-double-liking]-->.'
+  powód: 'Zapach ciasta przyciąga Cię do kuchni, a pierwszy kęs sprawia Ci przyjemność. W spójnej kognitywistyce to aktywność sieci limbicznej, którą w podziale Yeo i współpracowników tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Morales i Berridge potwierdzili u szczurów gorący punkt hedoniczny w przedniej części kory okołooczodołowej, w którym pobudzenie optogenetyczne podwajało liczbę reakcji lubienia na smak sacharozy (Morales i Berridge 2026)<!--[s:morales2026-ofc-insula-hotspots-double-liking]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

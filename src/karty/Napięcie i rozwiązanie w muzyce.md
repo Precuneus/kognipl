@@ -5,7 +5,7 @@ rodziny:
 - '[[Muzyka]]'
 sieci:
 - kod: LIM
-  powód: 'Utwór zawisa przed ostatnim akordem, a Ciebie coś ciągnie ku jego rozwiązaniu. W spójnej kognitywistyce to aktywność sieci limbicznej, którą tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Lehne, Rohrmeier i Koelsch znaleźli aktywność związaną z napięciem muzycznym w lewej bocznej korze okołooczodołowej, w części oczodołowej zakrętu czołowego dolnego (Lehne, Rohrmeier i Koelsch 2014)<!--[s:lehne2014-tension-flow-lateral-ofc-amygdala]-->.'
+  powód: 'Utwór zawisa przed ostatnim akordem, a Ciebie coś ciągnie ku jego rozwiązaniu. W spójnej kognitywistyce to aktywność sieci limbicznej, którą w podziale Yeo i współpracowników tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Lehne, Rohrmeier i Koelsch znaleźli aktywność związaną z napięciem muzycznym w lewej bocznej korze okołooczodołowej, w części oczodołowej zakrętu czołowego dolnego (Lehne, Rohrmeier i Koelsch 2014)<!--[s:lehne2014-tension-flow-lateral-ofc-amygdala]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

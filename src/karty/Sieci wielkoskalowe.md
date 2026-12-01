@@ -21,7 +21,7 @@ sieci:
 - kod: DMN
   powód: 'Myślisz o sobie, o przeszłości i przyszłości, o innych ludziach. W spójnej kognitywistyce to aktywność sieci domyślnej.'
 - kod: LIM
-  powód: 'Coś Cię przyciąga albo odpycha. W spójnej kognitywistyce to aktywność sieci limbicznej, którą tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
+  powód: 'Coś Cię przyciąga albo odpycha. W spójnej kognitywistyce to aktywność sieci limbicznej, którą w podziale Yeo i współpracowników tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

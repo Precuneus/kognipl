@@ -5,7 +5,7 @@ rodziny:
 - '[[Wybór i wartość]]'
 sieci:
 - kod: LIM
-  powód: 'Wahasz się między dwiema ofertami pracy, aż jedna z nich zaczyna Cię przyciągać. W spójnej kognitywistyce to aktywność sieci limbicznej, którą tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Eslinger i Damasio opisali pacjenta E.V.R. po obustronnym usunięciu kory okołooczodołowej i dolnej przyśrodkowej części kory czołowej (Eslinger i Damasio 1985)<!--[s:eslinger1985-evr-superior-intelligence]-->.'
+  powód: 'Wahasz się między dwiema ofertami pracy, aż jedna z nich zaczyna Cię przyciągać. W spójnej kognitywistyce to aktywność sieci limbicznej, którą w podziale Yeo i współpracowników tworzą kora okołooczodołowa i przednia część płatów skroniowych (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Eslinger i Damasio opisali pacjenta E.V.R. po obustronnym usunięciu kory okołooczodołowej i dolnej przyśrodkowej części kory czołowej (Eslinger i Damasio 1985)<!--[s:eslinger1985-evr-superior-intelligence]-->.'
 - kod: DMN
   powód: 'Wyobrażasz sobie, jak za rok ocenisz dzisiejszą decyzję. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Bechara i współpracownicy znaleźli, że osoby z uszkodzeniem brzuszno-przyśrodkowej kory przedczołowej wybierały w grze kartami tak, jakby kierowały nimi wyłącznie natychmiastowe korzyści (Bechara i in. 1994)<!--[s:bechara1994-oblivious-to-future-consequences]-->.'
 bez_sieci: ''
