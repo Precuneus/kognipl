@@ -7,7 +7,7 @@ rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
 sieci:
 - kod: VAN
-  powód: 'Coś niespodziewanego przerywa Twój plan. To aktywność skrzyżowania skroniowo-ciemieniowego i dolnej kory czołowej, sieci wykrywającej bodźce istotne, zwłaszcza wyraziste albo niespodziewane, która działa jak bezpiecznik dla sieci grzbietowej uwagi (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]-->. W spójnej kognitywistyce ta aktywność to prawdopodobnie predykcja skutków tego, co przerwało Twój plan.'
+  powód: 'Coś niespodziewanego przerywa Twój plan. To aktywność skrzyżowania skroniowo-ciemieniowego i dolnej kory czołowej, sieci wykrywającej bodźce istotne, zwłaszcza wyraziste albo niespodziewane, którą Corbetta i Shulman opisali jako bezpiecznik dla sieci grzbietowej uwagi (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]--><!--[s:corbetta2002-circuit-breaker-proposal]-->. W spójnej kognitywistyce ta aktywność to prawdopodobnie predykcja skutków tego, co przerwało Twój plan.'
 - kod: SN
   powód: 'Po przegranej niespodziewanie ściska Cię w żołądku, a Twoje predykcje obejmują to, czym ta przegrana grozi. W spójnej kognitywistyce to aktywność sieci istotności, której rdzeń leży w przedniej wyspie i przedniej części środkowego zakrętu obręczy, a nazwa pochodzi od szerokiej roli w wyłapywaniu tego, co ważne, czyli istotne (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'
 - kod: DMN

@@ -6,7 +6,7 @@ rodziny:
 - '[[Inne zmysły]]'
 - '[[Propriocepcja i dotyk]]'
 sieci: []
-bez_sieci: 'Rozwój integracji wielozmysłowej badano w neuronach wzgórków górnych w śródmózgowiu zwierząt, poza sieciami kory, a u ludzi w zachowaniu, w zadaniach słuchowo-wzrokowych i wzrokowo-dotykowych.'
+bez_sieci: 'Rozwój integracji wielozmysłowej badano u zwierząt w neuronach, głównie we wzgórkach górnych w śródmózgowiu, a u ludzi w zachowaniu, w zadaniach słuchowo-wzrokowych i wzrokowo-dotykowych. Wallace i współpracownicy prześledzili ten rozwój także w korze kota, a integracja we wzgórkach górnych wymaga według nich dojrzałych połączeń z kory (Wallace i in. 2006)<!--[s:wallace2006-aes-integration-matures-sc-depends-on-cortex]-->.'
 obszary:
 - wzgórek górny
 ryciny: []
