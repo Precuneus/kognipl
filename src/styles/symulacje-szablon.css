@@ -1,0 +1,130 @@
+/* The Symulacje template, shared by the scenes that live on their own pages (/symulacje/dotykanie/): a copy of the style block of
+   src/pages/symulacje.astro without Myślenie's thought bubble, so the scenes read as one page. A change to the template there is carried here. */
+.sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
+.sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding-block:12px;box-sizing:border-box}
+.sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;min-height:0}
+.sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
+.sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
+.sym #vB canvas{cursor:grab}
+.sym #link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sym #tags{position:absolute;inset:0;pointer-events:none}
+.sym .tag{position:absolute;left:0;top:0;background:var(--tag);border:1px solid rgba(240,192,96,.45);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:500;color:#efe8dc;white-space:nowrap;opacity:0;transition:opacity .25s}
+.sym .tag.on{opacity:1}
+.sym .tag.side{padding:1px 7px;font-size:11px;color:var(--fg2);border-color:rgba(180,155,100,.35)}
+/* the regions of a scene, named in a column at each side of the brain: always there, brighter while the region is in play (--w), gold only for the one region the moment is about, so several regions in play never wear its gold */
+.sym .tag.kol{white-space:normal;max-width:132px;padding:3px 8px;font-size:11px;line-height:1.25;border-color:rgba(180,155,100,calc(.22 + .3*var(--w,0)));transition:opacity .25s,border-color .25s}
+.sym .tag.kol.pr{text-align:right}
+.sym .tag.kol.on{opacity:calc(.6 + .4*var(--w,0));pointer-events:auto;cursor:pointer}
+.sym .tag.kol:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .tag.kol.krag{border-color:var(--candle);color:#fff6e0}
+@media (max-width:760px){.sym .tag.kol{max-width:84px;font-size:10px;line-height:1.15;padding:2px 4px;background:rgba(28,26,20,.82)}.sym .tag.kol:not(.pr){max-width:104px}}
+/* the controls by what they act on, each kind in the Atlas's form: above the model the scene as a segmented group and the key of the rhythms; under it the time and the view */
+.sym .pasek,.sym .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}
+.sym .pasek{position:relative;z-index:5;justify-content:flex-start}
+.sym .pasek .chips{margin-left:auto}
+.sym .sym-tytul{flex:none;margin:0;max-width:19em;font:500 11.5px/1.3 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:#a09888}   /* the page's name in the letters of the Atlas's label */
+.sym .grupa{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sym button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:40px;height:36px;cursor:pointer;font-size:15px;padding:0 10px}
+@media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
+.sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym button[aria-pressed=true]{border-color:var(--candle)}
+.sym .sceny{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 14px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
+.sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
+@media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 14px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+.sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
+@media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
+.sym .sceny a:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .app>*,.sym .pasek>*{min-width:0}   /* a row wider than the screen scrolls inside itself, never the page */
+.sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
+.sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
+.sym #bPlay{font-size:13px}
+.sym #bView{position:absolute;left:10px;top:6px;z-index:4}   /* ↻ in the top left corner of the brain's view, where the Atlas keeps its own */
+.sym #bView .at-podpis{bottom:auto;top:calc(100% + 8px);left:0;transform:none}
+.sym .sw{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;min-width:0}
+@media (hover:hover){.sym .glif:hover,.sym .sw:hover{color:var(--candle);border-color:rgba(226,200,150,.45)}}
+.sym .sw[aria-checked=true] .at-wl-tor{background:rgba(240,192,96,.16)}
+.sym .sw[aria-checked=true] .at-wl-tor::after{transform:translateX(16px);background:#f0c060}
+/* each control names what a press does, at once on hover or focus, in the tag the Atlas's switches use */
+@media (hover:hover){.sym .glif:hover .at-podpis,.sym .sw:hover .at-podpis,.sym .chip:hover .at-podpis{opacity:1}}
+.sym .glif:focus-visible .at-podpis,.sym .sw:focus-visible .at-podpis,.sym .chip:focus-visible .at-podpis{opacity:1}
+.sym .pasek .at-podpis{bottom:auto;top:calc(100% + 8px)}
+.sym .widok .sw:last-child .at-podpis,.sym .chip[data-c=M] .at-podpis{left:auto;right:0;transform:none}   /* the label of the last control on a row stays inside the screen */
+#bSeq[aria-checked=false] .at-podpis::before{content:'pokaż scenariusze po kolei'}
+#bSeq[aria-checked=true] .at-podpis::before{content:'wróć do przepływu'}
+#bWolno[aria-checked=false] .at-podpis::before{content:'zwolnij dziesięć razy'}
+#bWolno[aria-checked=true] .at-podpis::before{content:'przywróć zwykłe tempo'}
+#bOsobno[aria-checked=false] .at-podpis::before{content:'obracaj mózg i postać osobno'}
+#bOsobno[aria-checked=true] .at-podpis::before{content:'obracaj mózg i postać razem'}
+#bNazwy[aria-checked=true] .at-podpis::before{content:'schowaj nazwy'}
+#bNazwy[aria-checked=false] .at-podpis::before{content:'pokaż nazwy'}
+.chip[data-c=P][aria-pressed=false] .at-podpis::before{content:'pokaż tylko predykcje'}
+.chip[data-c=M][aria-pressed=false] .at-podpis::before{content:'pokaż tylko pomiar'}
+.chip[data-c=D][aria-pressed=false] .at-podpis::before{content:'pokaż tylko dopaminę'}
+.chip[aria-pressed=true] .at-podpis::before{content:'pokaż wszystkie rytmy'}
+/* the name of the scenario playing: in the flow it follows the loop, dimmer; in the parts it carries its number and the arrows */
+.sym .seq{display:flex;gap:6px;align-items:center}
+.sym .seq:not(.on) .glif{visibility:hidden}
+.sym #seqN{font-size:13px;color:var(--fg2);min-width:11em;text-align:center;white-space:nowrap}
+.sym .seq.on #seqN{color:var(--fg)}
+.sym .app.laduje button{cursor:progress}
+.sym .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sym .chip{position:relative;font-size:12px;color:var(--fg2);height:30px;padding:0 10px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}   /* a pill wraps whole onto the next line, its text inside it */
+.sym .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sym .chip.dim{border-color:rgba(180,155,100,.1)}
+.sym .chip.dim i{opacity:.3}
+.sym #cB:focus-visible{outline:2px solid var(--candle);outline-offset:-3px}
+.sym .chip[hidden]{display:inline-flex;visibility:hidden}   /* a scene with no dopamine keeps the chip's place, so the row and the model under it hold their size from scene to scene */
+.sym .chip[data-c=D]{order:-1}   /* the kept place stands at the inner end of the key, so the visible chips meet the right edge of the model */
+@media (max-width:760px){.sym .chip[data-c=D]{order:0}.sym .chip .rytm{display:none}.sym .chip{padding:0 8px;gap:5px}.sym .sym-tytul{max-width:none;flex-basis:100%}.sym .pasek .chips{margin-left:0}}   /* on a phone the key names the rhythms alone, all three on one line; the caption says which is slower */
+.sym .ex{flex:1 1 100%;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;height:2.7em;overflow:hidden;color:var(--fg)}
+.sym .foot{grid-column:1/-1;font-size:11px;color:#8f8678;line-height:1.5}
+.sym .err{position:absolute;inset:0;display:grid;place-items:center;color:var(--fg2);font-size:14px;padding:20px;text-align:center}
+.sym .cie{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--font-b);color:var(--fg2);letter-spacing:.04em}
+.sym .cie-x,.sym .cie-y{left:50%;transform:translateX(-50%);width:min(58%,420px);height:28px}
+.sym .cie-x{top:6px}
+.sym .cie-y{bottom:6px}
+.sym .cie-z{right:6px;top:50%;transform:translateY(-50%);height:min(58%,340px);width:34px;flex-direction:column}
+.sym .kon{white-space:nowrap;text-shadow:0 0 3px var(--panel),0 0 7px var(--panel)}
+.sym .tor{position:relative;flex:1 1 auto;align-self:stretch;touch-action:none;cursor:pointer}
+.sym .tor::before{content:'';position:absolute;background:rgba(160,152,136,.35);border-radius:2px}
+.sym .cie-x .tor::before,.sym .cie-y .tor::before{left:0;right:0;top:50%;height:4px;margin-top:-2px}
+.sym .cie-z .tor::before{top:0;bottom:0;left:50%;width:4px;margin-left:-2px}
+.sym .zost{position:absolute;background:var(--candle);opacity:.6;border-radius:2px;pointer-events:none}
+.sym .cie-x .zost,.sym .cie-y .zost{top:50%;height:4px;margin-top:-2px}
+.sym .cie-z .zost{left:50%;width:4px;margin-left:-2px}
+.sym .gal{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--candle);box-sizing:border-box;transform:translate(-50%,-50%);cursor:grab}
+.sym .cie-x .gal,.sym .cie-y .gal{top:50%}
+.sym .cie-z .gal{left:50%}
+.sym .gal:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
+@media (max-width:760px){.sym .seq{flex-basis:100%}.sym #bPrev .at-podpis{left:0;transform:none}.sym #bNext .at-podpis{left:auto;right:0;transform:none}
+.sym #seqN{min-width:0;flex:1}
+.sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
+.sym .sceny{display:flex;width:100%;box-sizing:border-box}
+.sym .sceny button,.sym .sceny a{flex:1 0 30%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
+.sym .chips{justify-content:flex-start}
+.sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
+.sym .ex{font-size:16px;height:5.4em}
+.sym .foot{line-height:1.4}}
+@media (prefers-reduced-motion:reduce){.sym .tag,.sym .tag.kol{transition:none}}
+.sym .bez-ruchu .tag,.sym .bez-ruchu .tag.kol{transition:none}   /* the site's Animacje switch, as the system setting */
+.sym .tag.kol:not(.on){visibility:hidden}   /* a name switched off is off for a screen reader too */
+.sym{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-weight:300;padding:0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
+@media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 34px)}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
+@media (max-width:380px){.sym .sceny button,.sym .sceny a{font-size:11px;padding:8px 2px}}
+.sym .sym-karty{margin:6px 0 18px}
+.sym .sym-zrodla{margin:0 0 28px}
+.sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sym .sym-scn li{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(180,155,100,.12)}
+.sym .sym-scn li:first-child{border-top:0}
+.sym .sym-scn button{height:auto;min-height:36px;padding:4px 0;border:0;background:none;text-align:left;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:var(--fg);white-space:normal;border-radius:6px}
+.sym .sym-scn button[aria-current=true]{color:var(--candle)}
+@media (hover:hover){.sym .sym-scn button:hover{color:var(--candle)}}
+.sym .sym-scn span{font-size:14px;line-height:1.5;color:var(--fg2)}
+.sym .sym-kart{margin-top:26px}
+.sym .sym-kart[hidden]{display:none}
+@media (max-width:760px){.sym .sym-scn li{grid-template-columns:1fr}}
+.sym .sym-karty[hidden],.sym .sym-karty [hidden]{display:none}

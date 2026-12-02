@@ -21,7 +21,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 <div class="app laduje">
   <div class="pasek" id="pasek">
     <h1 class="sym-tytul"><span class="sr">Symulacje. </span>Model predykcji i zaskoczenia w mózgu</h1>
-    <div class="sceny" role="group" aria-label="Scena"><button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Myślenie</button></div>
+    <div class="sceny" role="group" aria-label="Scena"><button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Myślenie</button><a href="/symulacje/dotykanie/">Dotykanie</a></div>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -97,6 +97,11 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 14px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
 .sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 14px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+.sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
+@media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
+.sym .sceny a:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .app>*,.sym .pasek>*{min-width:0}   /* a row wider than the screen scrolls inside itself, never the page */
 .sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
 .sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
 .sym #bPlay{font-size:13px}
@@ -162,7 +167,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
 .sym .sceny{display:flex;width:100%;box-sizing:border-box}
-.sym .sceny button{flex:1 1 auto;padding:8px 4px;font-size:12px}
+.sym .sceny button,.sym .sceny a{flex:1 0 30%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
 .sym .chips{justify-content:flex-start}
 .sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}
@@ -174,7 +179,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
 @media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 34px)}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
-@media (max-width:380px){.sym .sceny button{font-size:11px;padding:8px 2px}}
+@media (max-width:380px){.sym .sceny button,.sym .sceny a{font-size:11px;padding:8px 2px}}
 .sym .sym-karty{margin:6px 0 18px}
 .sym .sym-zrodla{margin:0 0 28px}
 .sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}
