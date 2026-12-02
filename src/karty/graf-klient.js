@@ -138,6 +138,7 @@ export function graf(root) {
         t.sx = cx_(t, X + dx); t.sy = Y + dy; if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
       t.g.style.display = 'none'; });
     root.classList.toggle('gw-blisko', k > 1.01);
+    if (lit >= 0 && !tip.hidden) place();   // przy przybliżeniu dymek idzie za swoją komórką
   }
 
   // przejście do widoku: krótki ruch, a przy wyłączonych animacjach od razu
@@ -185,22 +186,33 @@ export function graf(root) {
     circ.forEach((c, j) => c.classList.toggle('on', s.has(j))); lp.forEach((p) => p.classList.toggle('on', p._a === i || p._b === i));
     const n = G.nodes[i]; tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = n.h; tip.appendChild(b);
     if (n.d) { const s2 = document.createElement('span'); s2.textContent = n.d; tip.appendChild(s2); }
-    tip.hidden = false; place(e); };
+    tip.hidden = false; place(); };
   const hide = () => { lit = -1; root.classList.remove('gw-dim'); circ.forEach((c) => c.classList.remove('on')); lp.forEach((p) => p.classList.remove('on')); tip.hidden = true; };
-  // dymek pod kursorem, a przy dolnej krawędzi nad nim, żeby nic z niego nie zostało ucięte
-  const place = (e) => { const b = root.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = tip.offsetWidth, h = tip.offsetHeight;
-    const top = y + 14 + h > b.height - 8 ? y - h - 14 : y + 14;
-    tip.style.left = Math.max(8, Math.min(x + 14, b.width - w - 8)) + 'px'; tip.style.top = Math.max(8, top) + 'px'; };
+  // dymek stoi w rogu grafu, który najmniej go zakrywa, i zostaje w nim od karty do karty; przechodzi do innego rogu tylko wtedy, gdy ten
+  // zakryłby wskazaną komórkę, jej zapalone połączenia albo nazwy (jego słowo, 2026-12-02: dymek ma mniej zakrywać graf)
+  let rog = -1;
+  const place = () => { if (lit < 0) return; const n = G.nodes[lit], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(Z.k), w = tip.offsetWidth, h = tip.offsetHeight;
+    const pts = G.nodes.map((m) => [sx(m.x, m.y), sy(m.x, m.y)]), on = new Set(nb[lit]), litP = [];
+    on.forEach((j) => { for (let u = 0.12; u < 1; u += 0.12) litP.push([X + (pts[j][0] - X) * u, Y + (pts[j][1] - Y) * u]); litP.push(pts[j]); });
+    const tags = cardT.concat(coreT).map((t) => [t, t.i === lit || on.has(t.i) ? 40 : 8]).concat(famT.map((t) => [t, 8])).filter(([t]) => t.g.style.display !== 'none' && t.sx !== undefined);
+    const rogi = [[8, 8], [VW - w - 8, 8], [8, VH - h - 8]];   // prawy dolny róg zajmują przyciski + i −
+    let best = Infinity, wyb = 0;
+    rogi.forEach(([l, t], q) => { l = Math.max(8, l); t = Math.max(8, t); const r = l + w, b = t + h, inR = (p) => p[0] > l - 4 && p[0] < r + 4 && p[1] > t - 4 && p[1] < b + 4;
+      let c = X > l - rr - 6 && X < r + rr + 6 && Y > t - rr - 6 && Y < b + rr + 6 ? 1000 : 0;   // komórka zostaje odsłonięta
+      litP.forEach((p) => { if (inR(p)) c += 40; });
+      tags.forEach(([g, wg]) => { const ox = Math.min(r, g.sx + g.w / 2) - Math.max(l, g.sx - g.w / 2), oy = Math.min(b, g.sy + g.h / 2) - Math.max(t, g.sy - g.h / 2); if (ox > 0 && oy > 0) c += wg * ox * oy / (g.w * g.h); });
+      pts.forEach((p, j) => { if (j !== lit && !on.has(j) && inR(p)) c += 1; });
+      if (q !== rog) c += 12;   // róg, w którym dymek już stał, wygrywa przy podobnym wyniku, żeby nie skakał
+      if (c < best) { best = c; wyb = q; } });
+    rog = wyb; tip.style.left = Math.max(8, rogi[wyb][0]) + 'px'; tip.style.top = Math.max(8, rogi[wyb][1]) + 'px'; };
   const open = (i) => { location.href = G.nodes[i].u; };
   // nazwa karty działa jak jej komórka: najechanie nazywa ją i zapala jej połączenia, klik otwiera kartę, a przeciągnięcie widoku jej nie otwiera
   cardT.concat(coreT).forEach((t) => {
     t.g.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(t.i, e); });
-    t.g.addEventListener('pointermove', (e) => { if (lit === t.i) place(e); });
     t.g.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
     t.g.addEventListener('click', (e) => { e.stopPropagation(); if (moved) e.preventDefault(); }); });
   circ.forEach((c, i) => {
     c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(i, e); });
-    c.addEventListener('pointermove', (e) => { if (lit === i) place(e); });
     c.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
     c.addEventListener('click', (e) => { e.stopPropagation(); if (moved) return;
       if (e.pointerType === 'touch' && touchLit !== i) { touchLit = i; show(i, e); return; } open(i); });
