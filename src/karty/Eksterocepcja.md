@@ -1,0 +1,48 @@
+---
+tytuł: Eksterocepcja
+dyscyplina: psychologia
+rodziny:
+- '[[Inne zmysły]]'
+- '[[Propriocepcja i dotyk]]'
+- '[[Oko i barwa]]'
+sieci:
+- kod: VIS
+  powód: 'Widzisz, co jest wokół Ciebie. W spójnej kognitywistyce to aktywność sieci wzrokowej, pierwszorzędowej kory wzrokowej (V1) i otaczającej ją kory płata potylicznego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->.'
+- kod: SMN
+  powód: 'Czujesz dotyk na skórze. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej, kory ruchowej i somatosensorycznej po obu stronach bruzdy środkowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. Yeo i współpracownicy zaliczają do tej sieci także korę słuchową, ale zastrzegają możliwe rozmycie sygnału między sąsiednimi zakrętami (Yeo i in. 2011)<!--[s:yeo2011-somatomotor-auditory-insula]-->.'
+bez_sieci: ''
+obszary:
+- klinek
+- zakręt językowaty
+- biegun potyliczny
+- zakręt zaśrodkowy
+- kora gruszkowata
+ryciny: []
+materiały:
+- tytuł: 'Sherrington 1906: The integrative action of the nervous system'
+  url: https://archive.org/details/integrativeacti00shergoog
+- tytuł: 'Betts i in. 2022: Anatomy and Physiology 2e (OpenStax), 14.2 Central Processing'
+  url: https://openstax.org/books/anatomy-and-physiology-2e/pages/14-2-central-processing
+- tytuł: 'Khalsa i in. 2018: Interoception and mental health, a roadmap'
+  url: https://doi.org/10.1016/j.bpsc.2017.12.004
+- tytuł: 'Toussaint, Heinzle i Stephan 2024: A computationally informed distinction of interoception and exteroception'
+  url: https://doi.org/10.1016/j.neubiorev.2024.105608
+- tytuł: 'Dikeçligil i Gottfried 2024: What does the human olfactory system do, and how does it do it?'
+  url: https://doi.org/10.1146/annurev-psych-042023-101155
+rekordy:
+- toussaint_et_al_2024
+stan: gotowa
+---
+Eksterocepcja (ang. exteroception) to [[Bioinformacja|bioinformacja]] o otoczeniu, na przykład o świetle, dźwięku, zapachu, smaku, dotyku i cieple. Bioinformacja to zdarzenie, w którym energia docierająca spoza komórki trafia na receptor dostrojony do niej przez organizm i steruje uwolnieniem energii zgromadzonej w komórce. Eksterocepcja to jej kategoria odpowiadająca na pytanie „Co jest wokół mnie”, obok [[Propriocepcja|propriocepcji]], bioinformacji o położeniu i ruchu ciała, oraz [[Interocepcja|interocepcji]], bioinformacji o stanie wnętrza ciała.
+
+Podręcznik anatomii i fizjologii OpenStax dzieli receptory według rodzaju bodźca (Betts i in. 2022)<!--[s:betts2022-receptor-types-by-stimulus]--><!--[s:betts2022-chemoreceptor-taste-smell]--><!--[s:betts2022-parietal-somatosensation]--><!--[s:betts2022-photoreceptor-bipolar-rgc-spike]--><!--[s:betts2022-optic-tract-lgn-occipital]--><!--[s:betts2022-occipital-visual-areas-17-18]--><!--[s:betts2022-dorsal-column-three-neurons]--><!--[s:betts2022-auditory-pathway-relays]--><!--[s:betts2022-gustatory-pathway-cortex]--><!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->. Fotoreceptory, czyli pręciki i czopki siatkówki, odpowiadają na światło. Chemoreceptory odbierają smak i zapach, mechanoreceptory nacisk, drgania i dźwięk, a termoreceptory temperaturę. Według podręcznika bioinformacja z siatkówki płynie przez ciało kolankowate boczne wzgórza do kory wzrokowej płata potylicznego, gdzie leży [[Pręciki, czopki i droga wzrokowa|pierwszorzędowa kora wzrokowa]] (ang. primary visual cortex, V1). Bioinformacja o dotyku z ciała poniżej szyi płynie przez rdzeń kręgowy, rdzeń przedłużony i wzgórze do zakrętu zaśrodkowego, gdzie leży pierwszorzędowa kora somatosensoryczna (ang. primary somatosensory cortex, S1). Bioinformacja słuchowa płynie nerwem przedsionkowo-ślimakowym do pnia mózgu, a dalej przez ciało kolankowate przyśrodkowe wzgórza do kory słuchowej płata skroniowego. Bioinformacja smakowa płynie nerwami twarzowym i językowo-gardłowym do pnia mózgu, a dalej przez wzgórze do kory smakowej. Większość dróg zmysłowych biegnie do kory przez wzgórze, ale droga węchowa omija wzgórze. Według przeglądu Dikeçligil i Gottfrieda bioinformacja zapachowa dociera do kory węchowej, między innymi do kory gruszkowatej, po dwóch synapsach od neuronu węchowego (Dikeçligil i Gottfried 2024)<!--[s:dikecligil2024-two-synapses-no-thalamic-relay]-->.
+
+Fizjolog Charles Sherrington podzielił receptory na trzy pola, eksteroceptywne, proprioceptywne i interoceptywne (Sherrington 1906)<!--[s:sherrington1906-three-receptive-fields]--><!--[s:sherrington1906-exteroceptive-receptor-wealth]--><!--[s:sherrington1906-distance-receptors-projicience]-->. Pole eksteroceptywne to u niego zewnętrzna powierzchnia ciała, otwarta na wszystko, co dzieje się w otoczeniu. Pole proprioceptywne leży w głębi ciała, w mięśniach, ścięgnach, stawach i ścianach naczyń, a interoceptywne to wewnętrzna powierzchnia ciała, zwykle przewodu pokarmowego. Według Sherringtona pole eksteroceptywne ma znacznie więcej receptorów niż interoceptywne, a prawie wszystkie jego rodzaje receptorów, dotyku, zimna i ciepła, światła, dźwięku i bodźców uszkadzających ciało, występują tylko w nim. Wśród nich Sherrington wyróżnił telereceptory (ang. distance receptors), receptory zapachu, światła i dźwięku, odpowiadające na przedmioty z daleka. Doznania z tych receptorów są według niego od razu rzutowane w świat poza ciałem, w kierunku i na odległość ich źródeł, a tę właściwość mają wyłącznie doznania z pola eksteroceptywnego. Sherrington pisał też, że każde zwierzę doświadcza tylko tych cech otoczenia, które pobudzają jego receptory. Świat, jaki istnieje dla danego zwierzęcia, Jakob von Uexküll nazwał jego [[Umwelt]] (Fitzgerald 2025)<!--[s:fitzgerald2025-umwelt-uexkull-term]-->. Podręcznik OpenStax podaje, że niektóre zwierzęta mają receptory, których człowiek nie ma, na przykład niektóre węże receptory ciepła, pszczoły nadfioletu, a ptaki wędrowne pola magnetycznego (Betts i in. 2022)<!--[s:betts2022-receptors-humans-lack]-->.
+
+W [[Kognitywistyka|spójnej kognitywistyce]] kategorie bioinformacji zachodzą na siebie. Według Sherringtona receptory proprioceptywne pobudza zwykle ruch, który sam był odpowiedzią na bodziec z receptora na powierzchni ciała (Sherrington 1906)<!--[s:sherrington1906-proprioceptors-excited-by-action]--><!--[s:sherrington1906-three-receptive-fields]-->. Narządy smaku leżą u niego w polu interoceptywnym, na początku przewodu pokarmowego, ale spójna kognitywistyka zalicza smak do eksterocepcji. Według przeglądu Khalsy i współpracowników współczesne definicje interocepcji obejmują też to, co płynie ze skóry i mięśni szkieletowych włóknami drogi rdzeniowo-wzgórzowej (Khalsa i in. 2018)<!--[s:khalsa2018-skin-muscle-lamina-i]-->. Toussaint, Heinzle i Stephan proponują, żeby o przynależności bodźca do interocepcji albo eksterocepcji decydowała pętla regulacji, którą bodziec zasila, pętla ciała albo otoczenia (Toussaint, Heinzle i Stephan 2024)<!--[s:toussaint2024-loop-not-receptor-location]-->. Położenie receptora traci wtedy znaczenie.
+
+> [!kurs]
+> Badania opisują eksterocepcję przez aktywność receptorów zmysłowych i obszarów kory, do których płynie od nich bioinformacja z otoczenia, takich jak V1 i S1. Ta sama aktywność od środka to doświadczanie otoczenia w oparciu o [[Modele Mentalne|Modele Mentalne]], których [[Predykcja|predykcje]] obejmują światło, dźwięk, zapach, smak i dotyk. Gdy bioinformacja z otoczenia odbiega od predykcji, [[Zaskoczenie|zaskoczenie]] aktualizuje te Modele Mentalne. Eksterocepcja płynie zawsze razem z propriocepcją i interocepcją, a [[Odległość od receptorów|odległość od receptorów]], zaskoczenie i wartość, czyli to, co przyciąga albo odpycha, obejmują ją, każde w innej proporcji, jak na przykład w ruchu odpowiadającym na dotyk skóry.
+
+> [!przykład]
+> Przechodzisz przez cichą uliczkę między blokami i patrzysz w telefon. Twoje [[Modele Mentalne|Modele Mentalne]] ulicy kształtowały się przez lata przy samochodach, które słychać, zanim pojawią się w polu widzenia, więc polegasz na słuchu. Z lewej sunie samochód elektryczny i widzisz go dopiero kilka metrów przed sobą. Światło od karoserii dociera do Twoich oczu, a do uszu tylko szum opon. Twoje predykcje obejmowały warkot silnika, więc zaskoczenie aktualizuje Model Mentalny ulicy. Cofasz się o krok i czujesz, jak przyspiesza Ci serce. Przy następnym przejściu rozglądasz się, zanim zejdziesz z krawężnika.
