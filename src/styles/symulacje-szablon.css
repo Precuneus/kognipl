@@ -29,10 +29,10 @@
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym button[aria-pressed=true]{border-color:var(--candle)}
 .sym .sceny{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
-.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 14px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 11px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
 .sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
-.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 14px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 11px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
 .sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
 .sym .sceny a:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
@@ -102,7 +102,7 @@
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
 .sym .sceny{display:flex;width:100%;box-sizing:border-box}
-.sym .sceny button,.sym .sceny a{flex:1 0 30%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
+.sym .sceny button,.sym .sceny a{flex:1 0 22%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
 .sym .chips{justify-content:flex-start}
 .sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}

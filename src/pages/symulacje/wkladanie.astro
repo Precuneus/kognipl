@@ -1,0 +1,594 @@
+---
+// Symulacje, scena Wkładanie: karta wkładana w szczelinę skrzynki u zdrowej osoby, u pacjentki D.F. (Goodale i Milner 1992) i w ataksji
+// wzrokowej, szlak grzbietowy do bruzdy śródciemieniowej i kory przedruchowej, brzuszny do kory skroniowej dolnej i hipokampa. Szablon strony
+// Symulacje (src/styles/symulacje-szablon.css). Źródło sceny i jej dane: THREADS/COURSES/01 Neurokogni/2026-12-02 Szlaki wzrokowe/.
+import Base from '../../layouts/Base.astro';
+import '../../styles/wiki.css';
+import '../../styles/symulacje-szablon.css';
+import { KARTY, INK } from '../../karty/data.js';
+const KARTY_SCENY = ['Szlak brzuszny i grzbietowy', 'Pręciki, czopki i droga wzrokowa', 'Sieć wzrokowa', 'Zespół Bálinta', 'Hipokamp', 'Propriocepcja', 'Predykcja', 'Zaskoczenie'];
+const karty = KARTY_SCENY.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean);
+const SCN = [
+  { id: 'zdrowa', n: 'Zdrowa osoba', o: 'Szczelina skrzynki na listy obraca się w ciemności między próbami. Kiedy zapala się światło, prawa dłoń jeszcze w drodze ustawia kartę wzdłuż otworu i wkłada ją do skrzynki. W rogu widoku ta sama osoba w drugim zadaniu pokazuje obrotem karty w powietrzu, jak ustawiona jest szczelina. W modelu pomiar płynie z pierwszorzędowej kory wzrokowej, V1, szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, gdzie dotyczy położenia szczeliny względem dłoni, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa, gdzie dotyczy tego, czym jest skrzynka.' },
+  { id: 'df', n: 'D.F.', o: 'Pacjentka D.F. ledwie potrafiła pokazać, jak ustawiona jest szczelina, a kartę wkładała w nią tak sprawnie jak osoby zdrowe (Goodale i Milner 1992)<!--[s:goodale1992-df-slot-card-areas-18-19]-->. Jej boczny obszar potyliczny, LO, na szlaku brzusznym wydaje się funkcjonalnie zniszczony w całości (Milner i Goodale 2008)<!--[s:milner2008-df-ventral-lo-lesion]-->. W modelu pomiar gaśnie w obszarze LO, a szlakiem grzbietowym płynie do kory przedruchowej i obszaru dłoni.' },
+  { id: 'ataksja', n: 'Ataksja wzrokowa', o: 'Osoby z ataksją wzrokową po uszkodzeniu tylnej kory ciemieniowej sięgają niecelnie do widzianych przedmiotów, które bez trudu rozpoznają (Goodale i Milner 1992)<!--[s:goodale1992-optic-ataxia-orient-scale-grasp]-->. Według tych autorów osoby z ataksją źle ustawiają też dłoń względem przedmiotu, który można obracać w różne położenia. W modelu pomiar gaśnie w uszkodzonej bruździe śródciemieniowej i nie dochodzi do kory przedruchowej, a szlakiem brzusznym płynie do hipokampa.' },
+];
+const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładają prawą dłonią kartę w szczelinę skrzynki na listy. Model mózgu obok pokazuje, jak pomiar płynie z kory wzrokowej szlakiem grzbietowym do kory przedruchowej, a szlakiem brzusznym do hipokampa. Pacjentka D.F. z uszkodzonym szlakiem brzusznym ledwie potrafiła pokazać, jak ustawiona jest szczelina, a kartę wkładała w nią sprawnie.';
+---
+<Base title="Wkładanie · symulacje · kogni.pl" activePage="symulacje" description={opis}>
+<main class="sym">
+<div class="app laduje">
+  <div class="pasek" id="pasek">
+    <h1 class="sym-tytul"><span class="sr">Symulacje, scena Wkładanie. </span>Model predykcji i zaskoczenia w mózgu</h1>
+    <nav class="sceny" aria-label="Scena"><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Myślenie</a><a href="/symulacje/dotykanie/">Dotykanie</a><a href="/symulacje/wkladanie/" aria-current="page">Wkładanie</a></nav>
+    <div class="chips" id="chips">
+      <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button class="chip" data-c="D" aria-pressed="false" hidden><i style="background:var(--dopa)"></i>dopamina<span class="at-podpis" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">widok startowy</span></button><canvas id="cB" tabindex="0" aria-label="Lewa półkula z przezroczystą korą, oczy i droga wzrokowa. Z V1 pomiar płynie szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">przód</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span></div><span class="kon">tył</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div><svg id="link" aria-hidden="true"></svg><div id="tags"></div></div>
+    <div class="view" id="vS"><canvas id="cS" aria-label="Widok oczami osoby, skrzynka na listy ze szczeliną i prawa dłoń z kartą, w rogu ocena ustawienia szczeliny."></canvas><span class="tag on rog" tabindex="0" data-opis="Widok oczami osoby z kartą w prawej dłoni. Między próbami szczelina skrzynki na listy obraca się w ciemności.">widok oczami osoby</span><span class="tag on rog prawy" id="tOc" tabindex="0" data-opis="Drugie zadanie. Osoba pokazuje obrotem karty w powietrzu, bez wkładania, jak ustawiona jest szczelina. Przerywana linia pokazuje ocenę osoby, ciągła złota linia szczelinę.">ocena ustawienia</span></div>
+  </div>
+  <div class="bar">
+    <div class="grupa czas" role="group" aria-label="Czas">
+      <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl">⏸</span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
+      <button id="bSeq" class="sw" role="switch" aria-checked="false">Po kolei<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">następny scenariusz</span></button></span>
+      <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+    </div>
+    <div class="grupa widok" role="group" aria-label="Widok">
+      <button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+    </div>
+    <div class="ex" id="ex" aria-live="polite"></div>
+  </div>
+</div>
+<section aria-label="Scenariusze" class="wk-box sym-karty">
+  <h2>Scenariusze</h2>
+  <ol class="sym-scn" id="scn">
+    {SCN.map((c) => <li><button data-id={c.id}>{c.n}</button><span set:html={c.o} /></li>)}
+  </ol>
+  <div class="sym-kart">
+  <h2>Karty</h2>
+  <div class="wk-chips">{karty.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.kol]}>{k.h}</a>)}</div>
+  </div>
+</section>
+<div class="foot sym-zrodla">Scena biegnie w czasie rzeczywistym i zwalnia, gdy pomiar płynie przez mózg, żeby było widać jego drogę. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. Rytmy są pokazane wolniej, w zbliżonej proporcji. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii, ku obszarom bliższym receptorom, przebiegały w paśmie beta, około 14–18 Hz, a wpływy biegnące w górę w pasmach theta, około 4 Hz, oraz gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Goodale i Milner opisują, że pacjentka D.F. ledwie potrafiła pokazać słowami albo obrotem ręki lub karty w dłoni, jak ustawiona jest duża szczelina, która mogła przyjmować jedno z kilku położeń. Wkładała w nią jednak dłoń albo kartę tak sprawnie jak osoby zdrowe i od samego początku ruchu prawidłowo obracała dłoń (Goodale i Milner 1992)<!--[s:goodale1992-df-slot-card-areas-18-19]--><!--[s:goodale1992-df-grip-scaling-slot-onset]-->. Uszkodzenie szlaku brzusznego jest u D.F. obustronne i częściowe, ale boczny obszar potyliczny, LO, najściślej związany z percepcją kształtu przedmiotów, wydaje się funkcjonalnie zniszczony w całości (Milner i Goodale 2008)<!--[s:milner2008-df-ventral-lo-lesion]-->. Osoby z ataksją wzrokową po uszkodzeniu tylnej kory ciemieniowej sięgają niecelnie do przedmiotów, które widzą i bez trudu rozpoznają (Goodale i Milner 1992)<!--[s:goodale1992-optic-ataxia-orient-scale-grasp]-->. Według tych autorów osoby z ataksją źle ustawiają też dłoń i palce względem przedmiotu, który można obracać w różne położenia. Ataksję wzrokową może wywołać jednostronne uszkodzenie tylnej kory ciemieniowej (Andersen i in. 2014)<!--[s:andersen2014-optic-ataxia-unilateral-ppc]--><!--[s:andersen2014-pv1988-misreach-wrist-orientation]-->. W badaniu Perenin i Vighetta z 1988 roku, opisanym w przeglądzie Andersena i in., osoby z jednostronnym uszkodzeniem kierowały rękę obok celu i źle obracały nadgarstek, a u większości osób ze zmianą w lewej półkuli prawa ręka sięgała niecelnie w obu połowach pola widzenia. Pręciki i czopki zmieniają potencjał błonowy pod wpływem światła, a potencjał czynnościowy wytwarza dopiero komórka zwojowa siatkówki (Betts i in. 2022)<!--[s:betts2022-photoreceptor-bipolar-rgc-spike]-->. Aksony komórek zwojowych tworzą nerw wzrokowy, a w skrzyżowaniu wzrokowym włókna z nosowych połówek siatkówek przechodzą na drugą stronę, więc każde pasmo wzrokowe prowadzi z obu oczu włókna przeciwnej połowy pola widzenia (Dragoi 2026)<!--[s:dragoi2026-retina-optic-nerve-lgn]--><!--[s:dragoi2026-chiasm-contralateral-hemifield]-->. Większość włókien pasma kończy się w ciele kolankowatym bocznym wzgórza, a aksony tego jądra rozchodzą się jako promienistość wzrokowa do kory prążkowanej, pierwszorzędowej kory wzrokowej, V1 (Dragoi 2026)<!--[s:dragoi2026-retina-optic-nerve-lgn]--><!--[s:dragoi2026-optic-radiations-v1]-->. Z V1 to, co pozwala umiejscowić przedmioty i dostrzec ich ruch, płynie wyżej, szlakiem grzbietowym, a to, co pozwala rozpoznać barwę i kształt, niżej, szlakiem brzusznym (Dragoi 2026)<!--[s:dragoi2026-dorsal-ventral-streams]-->. Kravitz i in. (2011)<!--[s:kravitz2011-three-dorsal-pathways-pcc-rsc]--> wyróżniają w szlaku grzbietowym trzy drogi, do kory przedczołowej, do kory przedruchowej i do płata skroniowego przyśrodkowego, które służą przede wszystkim kolejno przestrzennej pamięci roboczej, działaniom kierowanym wzrokiem i nawigacji. Według tych autorów droga do płata skroniowego przyśrodkowego biegnie także przez tylną część zakrętu obręczy i korę retrosplenialną. Jedna z dróg wychodzących ze szlaku brzusznego prowadzi u makaka z przedniej kory skroniowej dolnej do kory okołowęchowej, śródwęchowej i hipokampa (Kravitz i in. 2013)<!--[s:kravitz2013-ventral-to-mtl]-->. Kravitz i in. (2011)<!--[s:kravitz2011-streams-converge-mtl]--> upatrują w płacie skroniowym przyśrodkowym, do którego prowadzi zarówno szlak brzuszny, jak i droga ze szlaku grzbietowego, jednego z głównych miejsc ich spotkania. Opóźnienia odpowiedzi na szlaku brzusznym makaka rosną od 40–60 ms w V1 do 80–100 ms w przedniej korze skroniowej dolnej (Kravitz i in. 2013)<!--[s:kravitz2013-rf-size-and-complexity-grow]-->. W modelu pomiar płynie pozostałymi drogami w tym samym tempie co szlakiem brzusznym. Według Adamsa, Shippa i Fristona wyższe piętra kory wysyłają w dół predykcje proprioceptywne, a różnica między predykcją a pomiarem z wrzecion mięśniowych pobudza neuron ruchowy, który wywołuje skurcz mięśnia, jak w klasycznym łuku odruchowym (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. Powrót zmienionych predykcji tymi samymi drogami, jego kolejność i prowadzenie dłoni podczas ruchu pochodzą z modelu. Rozrzut ocen ustawienia szczeliny i odległość, w jakiej dłoń w ataksji wzrokowej sięga obok niej, są w modelu umowne i nie mają źródła. Ocenę ustawienia szczeliny model pokazuje u zdrowej osoby, przyjmując ją jako trafną, oraz u D.F., o której ocenie piszą źródła sceny. Dla ataksji wzrokowej źródła sceny takiego zadania nie opisują. Rysunek pokazuje lewą półkulę, do której dochodzi prawa połowa pola widzenia i z której w modelu płyną predykcje do prawej ręki wkładającej kartę. Zniszczona kora LO leży w modelu na dolnym zakręcie potylicznym, a uszkodzenie w ataksji wzrokowej obejmuje w modelu płacik ciemieniowy górny i górną część zakrętu kątowego wzdłuż bruzdy śródciemieniowej. Kora z szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011), obszary, pasmo wzrokowe, ciało kolankowate boczne, hipokamp i promienistość wzrokowa z Allen Human Reference Atlas 3D (CC BY 4.0). Pęczek podłużny górny III i droga korowo-rdzeniowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Cienki łuk przez tylną część zakrętu obręczy i korę retrosplenialną pochodzi z modelu, bo dla tej gałęzi atlas nie podaje włókien. Oczy, nerwy wzrokowe, skrzynka, karta i dłoń narysowane w przybliżeniu.</div>
+</main>
+</Base>
+
+<style is:global>
+/* the scene's own parts in the template: on the right what the eyes see, with the report of the slot's setting in its upper right corner */
+.sym .view .tag.rog{left:12px;top:12px;opacity:1;pointer-events:auto;cursor:help}
+.sym .view .tag.rog.prawy{left:auto;right:12px}
+.sym .view .tag.rog:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .tag.kol.on:not([role=link]){cursor:help}   /* the retina, the chiasm and the corticospinal tract lie outside the Atlas, so their names explain and lead nowhere */
+</style>
+
+<script>
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import O from '../../karty/objetosc.json';
+
+const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
+gora(); addEventListener('resize', gora);
+const $ = (i) => document.getElementById(i);
+// a press made before the data has loaded is kept and made once the controls are wired, as on the main page, so no press is lost while the page looks ready
+const kolejka = []; let gotowe = false;
+document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b) return;
+  e.stopImmediatePropagation(); kolejka.push(b);
+  if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');   // the press shows at once
+  else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  else if (b.id === 'bPlay') { const g = b.querySelector('.gl'), v = g.textContent !== '⏸'; g.textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); }
+  else if (b.closest('#scn')) for (const x of document.querySelectorAll('#scn button')) x.setAttribute('aria-current', x === b); }, true);
+const BETA = new THREE.Color('#5f8fff'), GAMMA = new THREE.Color('#ff5340'), DIM = new THREE.Color('#8a7d62'), BONE = new THREE.Color('#d9d1c3');
+const clamp01 = (u) => Math.min(1, Math.max(0, u));
+const smooth = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('bez-ruchu');
+if (RM) { const b = $('bPlay'); b.querySelector('.gl').textContent = '▶'; b.querySelector('.at-podpis').textContent = 'wznów'; b.setAttribute('aria-label', 'Odtwórz'); }   // for a reader who set less motion the model opens paused, so the button says so while the data loads
+const NAZWY = ['', ...O.obszary.map((o) => o[1])], RODZAJ = ['', ...O.obszary.map((o) => o[2])];
+async function gz(name) { // the data files are gzip, served beside the page
+  const r = await fetch('/images/symulacje/' + name + '.bin'); if (!r.ok) throw new Error(name);
+  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+}
+let pow, dat;
+try { [pow, dat] = await Promise.all([gz('powierzchnia'), gz('szlaki')]); }
+catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych. Odśwież stronę.</div>'); throw e; }
+
+// ---------- the surface, its left hemisphere, and for each vertex its route, the lesions and what each lesion cuts off ----------
+const dv = new DataView(pow.buffer); const nv = dv.getUint32(0, true), nf = dv.getUint32(4, true); let o = 8;
+const p16 = new Int16Array(pow.buffer.slice(o, o + nv * 6)); o += nv * 6;
+const ind = new Uint16Array(pow.buffer.slice(o, o + nf * 6)); o += nf * 6 + nv;
+const allen = pow.slice(o, o + nv);
+const pos = new Float32Array(nv * 3); for (let i = 0; i < nv * 3; i++) pos[i] = p16[i] / 10;
+const dd = new DataView(dat.buffer); const nv2 = dd.getUint32(0, true);
+const aW = Float32Array.from(dat.subarray(4, 4 + nv2), (x) => x / 255), aL = Float32Array.from(dat.subarray(4 + nv2, 4 + 2 * nv2)), aF = Float32Array.from(dat.subarray(4 + 2 * nv2, 4 + 3 * nv2));
+const jn = dd.getUint32(4 + 3 * nv2, true), J = JSON.parse(new TextDecoder().decode(dat.subarray(8 + 3 * nv2, 8 + 3 * nv2 + jn)));
+const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+
+// ---------- the scenarios and the clock: one trial is the slot turning in the dark, the light, the flow, the reach and the post; times in ms
+// from the light; the scene runs at 0.03 of real time while the measurement travels through the brain and its changed predictions come back ----------
+const SCN = [{ id: 'zdrowa', n: 'Zdrowa osoba' }, { id: 'df', n: 'D.F.' }, { id: 'ataksja', n: 'Ataksja wzrokowa' }];
+const PROBY = 3;                      // trials per scenario in the flow
+const T = { start: -1300, reach: 320, mt: 900, end: 2700 };
+const TU = J.lmax + 10;               // the changed predictions start back once every route has arrived
+const ZW = 0.5;                       // ms of return per ms of climb: a point the red reached later is passed earlier by the front coming back
+const POWROT = TU + (J.lmax - 20) * ZW;   // the front is back at the thalamus by now
+const TR = { nerw: [4, 22], trakt: [22, 31], promien: [31, 50], slf: [J.parStart, J.pmvLat], cst: [J.handLat + 2, J.handLat + 14] };
+const U = { uT: { value: -2000 }, uPh: { value: 0 }, uSt: { value: 0 }, uRuch: { value: 0 }, uWP: { value: 1 }, uWM: { value: 1 },
+  uTu: { value: TU }, uLmax: { value: J.lmax }, uZw: { value: ZW }, uHipV: { value: J.hipVent }, uHipM: { value: J.hipMed }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uDim: { value: DIM }, uDz: { value: 330 } };
+const VOLLEY = `float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/3.0))*exp(-u/25.0); }
+  float front(float t, float at){ return smoothstep(at - 4.0, at + 4.0, t); }`;   // a volley at one point in ms, and the changed predictions passing it
+
+// ---------- brain view ----------
+const cB = $('cB'), rB = new THREE.WebGLRenderer({ canvas: cB, antialias: true, alpha: true }); rB.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rB.localClippingEnabled = true;
+const sB = new THREE.Scene();
+const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);
+const target = new THREE.Vector3(-26, -36, 4), START = new THREE.Vector3(-320, -96, 70);
+camB.position.copy(target).add(START);
+const ctl = new OrbitControls(camB, cB); ctl.target.copy(target); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 160; ctl.maxDistance = 900;
+const lewa = []; for (let f = 0; f < nf; f++) { const a = ind[f * 3], b = ind[f * 3 + 1], c = ind[f * 3 + 2]; if (pos[a * 3] < 0 && pos[b * 3] < 0 && pos[c * 3] < 0) lewa.push(a, b, c); }
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+for (const [n, a] of [['aW', aW], ['aL', aL], ['aF', aF]]) geo.setAttribute(n, new THREE.BufferAttribute(a, 1));
+const aSel = new Float32Array(nv); geo.setAttribute('aSel', new THREE.BufferAttribute(aSel, 1));
+geo.setIndex(lewa); geo.computeVertexNormals();
+// each vertex computes its own predictions and measurement: the measurement reaches it at its latency and goes out where the changed predictions
+// have passed; a lesion stops its stream, the ventral beyond LO for D.F., the dorsal beyond the intraparietal sulcus and what it feeds in optic
+// ataxia, so the cortex it cuts off keeps its predictions and gets no measurement; the hippocampus is reached by the ventral stream and by the
+// branch through the cingulate, each unless its own lesion stops it; while the hand moves, the dorsal route carries its guidance
+const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, clipping: true, uniforms: { ...U, uBase: { value: new THREE.Color('#b9a888') } },
+  vertexShader: `#include <clipping_planes_pars_vertex>
+    attribute float aW; attribute float aL; attribute float aF; attribute float aSel;
+    uniform float uT; uniform float uPh; uniform float uSt; uniform float uRuch; uniform float uTu; uniform float uLmax; uniform float uZw; uniform float uHipV; uniform float uHipM;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vSel; varying float vLes;
+    ${VOLLEY}
+    float bit(float f, float b){ return mod(floor(f/exp2(b) + 0.001), 2.0); }
+    float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+    void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vec4 mvPosition = mv;
+      #include <clipping_planes_vertex>
+      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vSel = aSel;
+      float df = (uSt > 0.5 && uSt < 1.5) ? 1.0 : 0.0, oa = uSt > 1.5 ? 1.0 : 0.0;
+      float g = floor(aF/32.0 + 0.001), w = aW;
+      vLes = df*bit(aF, 0.0) + oa*bit(aF, 1.0);
+      float on = 1.0 - (df*bit(aF, 2.0) + oa*bit(aF, 3.0));
+      float beta = 0.55 + 0.45*sin(6.2832*(aL/14.0 + 3.0*uPh));              // blue at 3 a second, running toward V1
+      float pr = (0.10 + 0.40*w)*beta, me = 0.0;
+      if (g > 4.5 && g < 5.5) { float tv = df > 0.5 ? 1e4 : uHipV, tm = oa > 0.5 ? 1e4 : uHipM;
+        me = max(obw(uT - tv), obw(uT - tm)); if (uT > min(tv, tm)) me = max(me, 0.07); }
+      else { me = obw(uT - aL); if (uT > aL) me = max(me, 0.07); }
+      float back = uTu + (uLmax - aL)*uZw;
+      me *= 1.0 - front(uT, back);                                            // goes out where the changed predictions have passed
+      float d = bit(aF, 4.0)*uRuch;                                           // the hand moving in view: predictions of where it will be, and the small misfits they leave
+      me = max(me, 0.30*d*step(0.82, hash(floor(position*0.8) + floor(uPh*9.0))));
+      me *= on;
+      pr *= 1.0 - 0.6*clamp(me*w, 0.0, 1.0);                                  // where the red runs high the blue dims
+      pr += (0.8*obw(uT - back) + 0.35*d*beta)*on;                            // the front comes back only where the red went
+      vPr = pr*w; vMe = me*w;
+      gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `#include <clipping_planes_pars_fragment>
+    uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uWP; uniform float uWM;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vSel; varying float vLes;
+    void main(){
+      #include <clipping_planes_fragment>
+      float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+      float pr = (vPr + 0.05)*uWP, me = vMe*0.72*uWM;
+      vec3 c = uBase*0.8 + uBeta*pr*0.85 + uGamma*me*1.15;
+      float a = 0.035 + 0.40*f + 0.30*pr + 0.55*me;
+      if (vLes > 0.5) { float h = step(0.5, fract((vP.x + vP.y + vP.z)/2.6)); c = mix(vec3(0.10, 0.09, 0.08), vec3(0.45, 0.38, 0.26), 0.35*h); a = 0.85; }   // destroyed cortex, hatched: no flow
+      float s = clamp(vSel, 0.0, 1.0); c = mix(c, vec3(0.94, 0.75, 0.38), s*0.5); a = min(1.0, a + 0.3*s);
+      gl_FragColor = vec4(c, a); }` }));
+kora.renderOrder = 2; sB.add(kora);
+
+// ---------- the drawn routes; the measurement climbs red from the receptors, the predictions run blue toward them ----------
+// kind 0 the optic nerves and tract, 1 the optic radiation, 2 SLF III, 3 the corticospinal fibres, 6 the branch through the cingulate
+{ const P = [], D = [], Ln = [], K = [], T0 = [], T1 = [], I = []; let base = 0;
+  const add = (pts, kind, t0, t1, off) => { let tot = 0; for (let i = 1; i < pts.length; i++) tot += pts[i].distanceTo(pts[i - 1]);
+    let d = 0; pts.forEach((p, i) => { if (i) { d += p.distanceTo(pts[i - 1]); I.push(base + i - 1, base + i); } const q = off ? p.clone().add(off) : p;
+      P.push(q.x, q.y, q.z); D.push(d); Ln.push(tot); K.push(kind); T0.push(t0); T1.push(t1); }); base += pts.length; };
+  const rng = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+  const wiazka = (src, kind, t, n, r) => { const pts = src.map(V); for (let k = 0; k < n; k++) add(pts, kind, t[0], t[1], new THREE.Vector3((rng() - 0.5) * r, (rng() - 0.5) * r, (rng() - 0.5) * r)); };
+  wiazka(J.nerwL, 0, TR.nerw, 8, 1.6); wiazka(J.nerwR, 0, TR.nerw, 8, 1.6); wiazka(J.trakt, 0, TR.trakt, 10, 2.0);
+  wiazka(J.promien, 1, TR.promien, 26, 5.0);
+  J.slf.forEach((a) => add(a.map(V), 2, TR.slf[0], TR.slf[1]));
+  J.cst.forEach((a) => add(a.map(V), 3, TR.cst[0], TR.cst[1]));
+  { const c = new THREE.CatmullRomCurve3(J.med.map(V)); add(c.getPoints(60), 6, J.ipsC, J.hipMed); }   // a thin join: the atlas holds no fibre for this branch
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  for (const [n, a] of [['aD', D], ['aLn', Ln], ['aK', K], ['aT0', T0], ['aT1', T1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, 1));
+  g.setIndex(I);
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U,
+    vertexShader: `attribute float aD; attribute float aLn; attribute float aK; attribute float aT0; attribute float aT1; uniform float uDz;
+      varying float vD; varying float vLn; varying float vK; varying float vT0; varying float vT1; varying float vF;
+      void main(){ vD = aD; vLn = aLn; vK = aK; vT0 = aT0; vT1 = aT1; vec4 mv = modelViewMatrix*vec4(position,1.0);
+        vF = 1.0 - 0.6*smoothstep(uDz - 50.0, uDz + 70.0, -mv.z); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uPh; uniform float uWP; uniform float uWM; uniform float uSt; uniform float uRuch; uniform float uTu; uniform float uLmax; uniform float uZw;
+      varying float vD; varying float vLn; varying float vK; varying float vT0; varying float vT1; varying float vF;
+      ${VOLLEY}
+      void main(){
+        float at = vT0 + (vT1 - vT0)*vD/max(vLn, 1.0);
+        float down = 0.5 + 0.5*sin(6.2832*(vD/26.0 + 3.0*uPh));              // predictions, long and slow, toward the receptors, 3 a second
+        float up = pow(0.5 + 0.5*sin(6.2832*(vD/9.0 - 12.0*uPh)), 9.0);      // measurement, short pulses away from them, 12 a second
+        vec3 c = uDim*0.10;
+        if (vK > 2.5 && vK < 3.5) {                                           // corticospinal: the proprioceptive predictions run down, stronger while the hand moves
+          float wave = obw(uT - at), trace = (uT > at && uT < uTu) ? 0.16 : 0.0;
+          c += uBeta*((0.14 + 0.6*uRuch)*down + 2.0*max(wave, trace))*uWP;
+        } else {
+          float back = uTu + (uLmax - at)*uZw;                                // the changed predictions come back down the same path, the top first
+          bool wznosi = vK < 0.5;                                             // the optic nerves and tract climb only
+          float gate = ((vK > 1.5 && vK < 2.5) || vK > 5.5) && uSt > 1.5 ? 0.0 : 1.0;   // SLF III and the cingulate join get nothing past the parietal lesion
+          float wave = obw(uT - at)*(wznosi ? 1.0 : 1.0 - front(uT, back));
+          float trace = (uT > at && uT < (wznosi ? uTu : back)) ? 0.16 : 0.0;   // a climb-only route keeps its trace until the whole climb is done, then fades
+          float pr = wznosi ? 0.0 : (0.26*(1.0 + 0.6*uRuch)*down*(1.0 - 0.7*clamp(wave, 0.0, 1.0)) + 1.6*obw(uT - back))*gate;
+          c += uBeta*pr*uWP + uGamma*((0.10 + 0.35*uRuch)*up + 2.2*max(wave, trace))*gate*uWM;
+        }
+        gl_FragColor = vec4(c*vF, 1.0); }` });
+  const l = new THREE.LineSegments(g, m); l.renderOrder = 1; l.frustumCulled = false; sB.add(l); }
+
+// the eyes, drawn in an approximate place, and the lateral geniculate nucleus and the hippocampus as bodies from the Atlas's labels: an ellipsoid of the voxels of each
+const krag = (p, r, op) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial({ color: BONE, transparent: true, opacity: op, depthWrite: false, wireframe: true }));
+  m.position.copy(p); m.renderOrder = 3; sB.add(m); return m; };
+for (const s of ['L', 'R']) krag(V(J.oko[s]), 11.5, 0.10);
+const JASNE = new THREE.Color('#e8dcc4');
+const cialoReg = (e) => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: JASNE.clone(), transparent: true, opacity: 0.6, depthWrite: false }));
+  const [a, b, c] = e.v.map(V), M = new THREE.Matrix4().makeBasis(a, b, c); m.quaternion.setFromRotationMatrix(M); m.scale.set(...e.r); m.position.copy(V(e.c)); m.renderOrder = 4; sB.add(m); return m; };
+const CIALA = { lgn: cialoReg(J.ciala.lgn), hipokamp: cialoReg(J.ciala.hipokamp) };
+const obwJ = (u) => (u < 0 ? 0 : 1.45 * (1 - Math.exp(-u / 3)) * Math.exp(-u / 25));
+function barwCiala(t, st) {   // a flow lies on a body as a tint: red as it arrives, blue as the changed predictions pass back
+  const tinted = (m, me, pr) => { m.material.color.copy(JASNE).lerp(GAMMA, Math.min(1, me * 0.8)).lerp(BETA, Math.min(1, pr * 0.7)); };
+  const back = (l) => TU + (J.lmax - l) * ZW;
+  tinted(CIALA.lgn, obwJ(t - 31) * (t < back(31) ? 1 : 0), obwJ(t - back(31)));
+  const hb = back(J.hipVent);
+  tinted(CIALA.hipokamp, Math.max(st === 1 ? 0 : obwJ(t - J.hipVent), st === 2 ? 0 : obwJ(t - J.hipMed)) * (t < hb ? 1 : 0), obwJ(t - hb));
+}
+
+// ---------- the cuts, as the Atlas cuts: a track with two knobs per axis; the cortex clipped, every route and station whole in the opening, each face the Atlas's section ----------
+const OB = { krok: O.krok, poczatek: O.poczatek, wymiar: O.wymiar };
+const [NX, NY, NZ] = OB.wymiar, KR = OB.krok, X0 = OB.poczatek[0] - KR / 2, WMM = (2 * NX - 1) * KR;
+const Y_TOP = OB.poczatek[1] + (NY - 0.5) * KR, Y_BOT = OB.poczatek[1] - KR / 2, Z_TOP = OB.poczatek[2] + (NZ - 0.5) * KR, Z_BOT = OB.poczatek[2] - KR / 2;
+let vol = null, volP = null, licaCzeka = false;
+const wczytajObjetosc = () => volP || (volP = gz('objetosc').then((v) => { vol = v; lica(); }, () => {}));
+function plaster(pole, p, mm) {
+  const NV = NX * NY * NZ, f = pole * NV, idx = (os, n, v) => Math.max(0, Math.min(n - 1, Math.round((v - OB.poczatek[os]) / KR)));
+  if (p === 'strzalkowy') { const xi = idx(0, NX, -Math.abs(mm)), W = NY, H = NZ, out = new Uint8Array(W * H);
+    for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) out[r * W + c] = vol[f + ((NY - 1 - c) * NZ + (NZ - 1 - r)) * NX + xi]; return { W, H, v: out }; }
+  const W = 2 * NX - 1, H = p === 'czolowy' ? NZ : NY, i = p === 'czolowy' ? idx(1, NY, mm) : idx(2, NZ, mm), out = new Uint8Array(W * H);
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const xi = c < NX ? c : 2 * (NX - 1) - c, yi = p === 'czolowy' ? i : NY - 1 - r, zi = p === 'czolowy' ? NZ - 1 - r : i; out[r * W + c] = vol[f + (yi * NZ + zi) * NX + xi]; }
+  return { W, H, v: out };
+}
+function kontur(a, W, H, prog, x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1) {
+  let d = ''; const P = (x, y) => (x + 0.5).toFixed(2) + ' ' + (y + 0.5).toFixed(2);
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const v0 = a[y * W + x], v1 = a[y * W + x + 1], v2 = a[(y + 1) * W + x + 1], v3 = a[(y + 1) * W + x];
+    const c = (v0 > prog ? 8 : 0) | (v1 > prog ? 4 : 0) | (v2 > prog ? 2 : 0) | (v3 > prog ? 1 : 0); if (c === 0 || c === 15) continue;
+    const t = (u, w) => (prog - u) / (w - u), g = [x + t(v0, v1), y], pr = [x + 1, y + t(v1, v2)], dl = [x + t(v3, v2), y + 1], l = [x, y + t(v0, v3)];
+    const seg = { 1: [l, dl], 2: [dl, pr], 3: [l, pr], 4: [g, pr], 5: [l, g, dl, pr], 6: [g, dl], 7: [l, g], 8: [l, g], 9: [g, dl], 10: [g, pr, l, dl], 11: [g, pr], 12: [l, pr], 13: [dl, pr], 14: [l, dl] }[c];
+    for (let s = 0; s < seg.length; s += 2) d += 'M' + P(...seg[s]) + 'L' + P(...seg[s + 1]); }
+  return d;
+}
+const OSIE = { x: { lo: -70.5, hi: 70.5, a: -70.5, b: 70.5, t: [0, 1] }, y: { lo: -106.5, hi: 73.5, a: 73.5, b: -106.5, t: [0, 1] },   /* the brain is seen from the left, the face on the left */ z: { lo: -72, hi: 81, a: 81, b: -72, t: [0, 1] } };
+const mmT = (q, t) => q.a + t * (q.b - q.a);
+const pudlo = (os) => { const q = OSIE[os], u = mmT(q, q.t[0]), v = mmT(q, q.t[1]); return [Math.min(u, v), Math.max(u, v)]; };
+const tnie = (os, j) => { const [lo, hi] = pudlo(os), q = OSIE[os]; return j === 0 ? lo > q.lo + 0.5 : hi < q.hi - 0.5; };
+const OSI = { x: 0, y: 1, z: 2 };
+const PLASZ = {}; for (const os of ['x', 'y', 'z']) { const n = [0, 0, 0]; n[OSI[os]] = 1; PLASZ[os] = [new THREE.Plane(new THREE.Vector3(...n), 1e4), new THREE.Plane(new THREE.Vector3(...n).negate(), 1e4)]; }
+kora.material.clippingPlanes = Object.values(PLASZ).flat();
+function ustawPlaszczyzny() { for (const os in OSIE) { const [lo, hi] = pudlo(os); PLASZ[os][0].constant = tnie(os, 0) ? -lo : 1e4; PLASZ[os][1].constant = tnie(os, 1) ? hi : 1e4; } }
+const wPudle = (p) => ['x', 'y', 'z'].every((os) => { const [lo, hi] = pudlo(os), v = p.getComponent(OSI[os]); return (!tnie(os, 0) || v >= lo - 0.6) && (!tnie(os, 1) || v <= hi + 0.6); });
+let wybor = null;
+const PRZ = { x: 'strzalkowy', y: 'czolowy', z: 'poziomy' }, lico = {};
+const ramkaM = new THREE.LineBasicMaterial({ color: 0xf0c060, transparent: true, opacity: 0.4 });
+function obraz(os, mm) {
+  const p = PRZ[os], Tt = plaster(0, p, mm), B = plaster(1, p, mm), A = plaster(2, p, mm), W = Tt.W, H = Tt.H, S = 6;
+  const strona = (i) => (os === 'x' ? (mm > 0 ? 1 : -1) : (i % W) < NX - 1 ? -1 : (i % W) > NX - 1 ? 1 : 0);
+  const zaz = (i) => wybor && A.v[i] === wybor.kod && (strona(i) === wybor.h || strona(i) === 0);
+  const cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; const g = cv.getContext('2d');
+  let c0 = W, c1 = -1, r0 = H, r1 = -1; const M = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) { const a = A.v[i], rz = RODZAJ[a] || '', kom = rz === 'komora'; if (Tt.v[i] <= 127 && !kom) continue;
+    const x = i % W, y = (i / W) | 0; if (x < c0) c0 = x; if (x > c1) c1 = x; if (y < r0) r0 = y; if (y > r1) r1 = y;
+    const z = zaz(i); if (z) M[i] = 1; g.fillStyle = z ? '#b98f45' : kom ? '#100e0b' : (B.v[i] >= 128 || rz === 'biala') ? '#5a5040' : '#2f2920'; g.fillRect(x * S, y * S, S + 1, S + 1); }
+  let d = kontur(Tt.v, W, H, 127.5) + kontur(B.v, W, H, 127.5);
+  g.setTransform(S, 0, 0, S, 0, 0); g.strokeStyle = 'rgba(226,221,212,.55)'; g.lineWidth = 1.2 / S; g.stroke(new Path2D(d));
+  if (wybor) { g.strokeStyle = '#f0c060'; g.lineWidth = 2 / S; g.stroke(new Path2D(kontur(M, W, H, 0.5))); }
+  const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+  return { tx, A: A.v, T: Tt.v, W, H, strona, bb: c1 < 0 ? null : [Math.max(0, c0 - 1) / W, Math.min(W, c1 + 2) / W, 1 - Math.min(H, r1 + 2) / H, 1 - Math.max(0, r0 - 1) / H] };
+}
+function usunLico(L, tex) { sB.remove(L.m, L.r); L.m.geometry.dispose(); L.m.material.dispose(); L.r.geometry.dispose(); if (tex) L.im.tx.dispose(); }
+function postawLico(os, j) {
+  const id = os + j, L = lico[id];
+  if (!vol || !tnie(os, j)) { if (L) { usunLico(L, true); delete lico[id]; } return; }
+  const v = pudlo(os)[j], klucz = v.toFixed(2) + '|' + (wybor ? wybor.kod + ':' + wybor.h : '');
+  const im = L && L.klucz === klucz ? L.im : obraz(os, v); if (L) usunLico(L, L.im !== im);
+  let [xa, xb] = pudlo('x'), [ya, yb] = pudlo('y'), [za, zb] = pudlo('z');
+  xa = Math.max(xa, X0); xb = Math.min(xb, X0 + WMM); ya = Math.max(ya, Y_BOT); yb = Math.min(yb, Y_TOP); za = Math.max(za, Z_BOT); zb = Math.min(zb, Z_TOP);
+  const Dy = Y_TOP - Y_BOT, Dz = Z_TOP - Z_BOT;
+  if (im.bb) { const [u0, u1, v0, v1] = im.bb;
+    if (os !== 'x') { xa = Math.max(xa, X0 + u0 * WMM); xb = Math.min(xb, X0 + u1 * WMM); } else { ya = Math.max(ya, Y_TOP - u1 * Dy); yb = Math.min(yb, Y_TOP - u0 * Dy); }
+    if (os === 'z') { ya = Math.max(ya, Y_BOT + v0 * Dy); yb = Math.min(yb, Y_BOT + v1 * Dy); } else { za = Math.max(za, Z_BOT + v0 * Dz); zb = Math.min(zb, Z_BOT + v1 * Dz); } }
+  if (!im.bb || xa >= xb || ya >= yb || za >= zb) { im.tx.dispose(); delete lico[id]; return; }
+  const ux = (x) => (x - X0) / WMM, vy = (y) => (y - Y_BOT) / Dy, vz = (z) => (z - Z_BOT) / Dz, uy = (y) => (Y_TOP - y) / Dy;
+  let Pp, Uv;
+  if (os === 'z') { Pp = [xa, ya, v, xb, ya, v, xb, yb, v, xa, yb, v]; Uv = [ux(xa), vy(ya), ux(xb), vy(ya), ux(xb), vy(yb), ux(xa), vy(yb)]; }
+  else if (os === 'y') { Pp = [xa, v, za, xb, v, za, xb, v, zb, xa, v, zb]; Uv = [ux(xa), vz(za), ux(xb), vz(za), ux(xb), vz(zb), ux(xa), vz(zb)]; }
+  else { Pp = [v, ya, za, v, yb, za, v, yb, zb, v, ya, zb]; Uv = [uy(ya), vz(za), uy(yb), vz(za), uy(yb), vz(zb), uy(ya), vz(zb)]; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Uv, 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: im.tx, alphaTest: 0.5, side: THREE.DoubleSide })); m.renderOrder = 0; m.userData.id = id;
+  const r = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)), ramkaM); r.renderOrder = 0;
+  sB.add(m, r); lico[id] = { m, r, im, klucz };
+}
+function lica() { licaCzeka = true; }
+function licaTeraz() { ustawPlaszczyzny(); for (const os of ['x', 'y', 'z']) for (const j of [0, 1]) postawLico(os, j); }
+function obrysuj() { aSel.fill(0);
+  if (wybor) { const w = (q) => allen[q] === wybor.kod && (pos[q * 3] > 0 ? 1 : -1) === wybor.h;
+    for (let f = 0; f < ind.length; f += 3) { const a = ind[f], b = ind[f + 1], c = ind[f + 2], ia = w(a), ib = w(b), ic = w(c); if (!ia && !ib && !ic) continue; const s = ia && ib && ic ? 0.16 : 1;
+      if (ia) aSel[a] = Math.max(aSel[a], s); if (ib) aSel[b] = Math.max(aSel[b], s); if (ic) aSel[c] = Math.max(aSel[c], s); } }
+  else if (zloto && KORA_ST.has(zloto)) { const c = V(J.st[zloto]); for (let q = 0; q < nv; q++) if (pos[q * 3] < 0) { const d = Math.hypot(pos[q * 3] - c.x, pos[q * 3 + 1] - c.y, pos[q * 3 + 2] - c.z); aSel[q] = d < 8 ? 1 : d < 12 ? (12 - d) / 4 : 0; } }
+  geo.attributes.aSel.needsUpdate = true; }
+const ray = new THREE.Raycaster(), NDC = new THREE.Vector2(), trafKora = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+function traf(cx, cy) {
+  const r = cB.getBoundingClientRect(); if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return null;
+  NDC.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(NDC, camB); let best = null;
+  for (const h of ray.intersectObject(trafKora, false)) { if (!wPudle(h.point)) continue; let vi = h.face.a, bd = Infinity;
+    for (const q of [h.face.a, h.face.b, h.face.c]) { const d = (pos[q * 3] - h.point.x) ** 2 + (pos[q * 3 + 1] - h.point.y) ** 2 + (pos[q * 3 + 2] - h.point.z) ** 2; if (d < bd) { bd = d; vi = q; } }
+    if (allen[vi] && NAZWY[allen[vi]]) best = { kod: allen[vi], h: pos[vi * 3] > 0 ? 1 : -1, d: h.distance }; break; }
+  const ms = Object.values(lico).map((L) => L.m);
+  for (const h of ms.length ? ray.intersectObjects(ms, false) : []) { const im = lico[h.object.userData.id].im;
+    const c = Math.min(im.W - 1, Math.floor(h.uv.x * im.W)), rr = Math.min(im.H - 1, Math.floor((1 - h.uv.y) * im.H)), i = rr * im.W + c;
+    if (im.T[i] <= 127 || !im.A[i] || !NAZWY[im.A[i]]) continue; if (!best || h.distance < best.d) best = { kod: im.A[i], h: im.strona(i) || (h.point.x > 0 ? 1 : -1), d: h.distance }; break; }
+  return best;
+}
+function suwaki() {
+  for (const el of document.querySelectorAll('.cie')) {
+    const os = el.dataset.os, q = OSIE[os], tor = el.querySelector('.tor'), gal = [...el.querySelectorAll('.gal')], zost = el.querySelector('.zost'), pion = os === 'z', GAP = 4 / (q.hi - q.lo);
+    q.rys = () => { gal.forEach((g, i) => { g.style[pion ? 'top' : 'left'] = (q.t[i] * 100) + '%'; g.setAttribute('aria-valuenow', Math.round(q.t[i] * 100)); });
+      zost.style[pion ? 'top' : 'left'] = (q.t[0] * 100) + '%'; zost.style[pion ? 'height' : 'width'] = ((q.t[1] - q.t[0]) * 100) + '%'; };
+    const ustaw = (i, t) => { t = clamp01(t); q.t[i] = i === 0 ? Math.min(t, q.t[1] - GAP) : Math.max(t, q.t[0] + GAP); q.t[i] = clamp01(q.t[i]); q.rys(); lica(); };
+    const tNa = (e) => { const b = tor.getBoundingClientRect(); return pion ? (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width; };
+    let ciag = -1;
+    tor.addEventListener('pointerdown', (e) => { e.preventDefault(); wczytajObjetosc(); const t = tNa(e); ciag = t <= q.t[0] ? 0 : t >= q.t[1] ? 1 : Math.abs(t - q.t[0]) <= Math.abs(t - q.t[1]) ? 0 : 1;
+      tor.setPointerCapture(e.pointerId); ustaw(ciag, t); gal[ciag].focus({ preventScroll: true }); });
+    tor.addEventListener('pointermove', (e) => { if (ciag >= 0) ustaw(ciag, tNa(e)); });
+    for (const ev of ['pointerup', 'pointercancel']) tor.addEventListener(ev, () => { ciag = -1; });
+    gal.forEach((g, i) => g.addEventListener('keydown', (e) => { const d = { ArrowRight: 0.02, ArrowDown: 0.02, ArrowLeft: -0.02, ArrowUp: -0.02, PageDown: 0.1, PageUp: -0.1 }[e.key];
+      if (d !== undefined) { e.preventDefault(); wczytajObjetosc(); ustaw(i, q.t[i] + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); wczytajObjetosc(); ustaw(i, e.key === 'Home' ? 0 : 1); } }));
+    q.rys(); }
+}
+suwaki();
+
+// ---------- the scene's regions, named in a column at each side of the brain, each with a thin line to its region. A name explains its region on hover,
+// on focus and on a first tap; a click, a second tap or Enter opens the Atlas with the region selected, as on the main page ----------
+const ST = [   // a soft hyphen where a narrow column breaks a long word, as on the main page; a span mark in a text is taken off before it shows
+  ['siatkowka', 'siatkówka', 'Światło odbite od skrzynki pada na pręciki i czopki, a pomiar płynie stąd nerwem wzrokowym.'],
+  ['skrzyzowanie', 'skrzyżowanie wzrokowe', 'Włókna z nosowych połówek siatkówek przechodzą tu na drugą stronę, więc do lewej półkuli płynie pomiar z prawej połowy pola widzenia obu oczu.'],
+  ['lgn', 'ciało kolankowate boczne', 'Jądro wzgórza, w którym kończy się większość włókien pasma wzrokowego. Stąd pomiar płynie promienistością wzrokową do pierwszorzędowej kory wzrokowej.'],
+  ['v1', 'V1', 'Pierwszorzędowa kora wzrokowa, V1. Stąd pomiar płynie szlakiem grzbietowym do bruzdy śródciemieniowej i brzusznym do kory skroniowej dolnej.'],
+  ['lo', 'boczny obszar poty­liczny', 'Boczny obszar potyliczny, LO, na szlaku brzusznym, najściślej związany z percepcją kształtu przedmiotów (Milner i Goodale 2008)<!--[s:milner2008-df-ventral-lo-lesion]-->. Według nich u pacjentki D.F. wydaje się zniszczony funkcjonalnie całkowicie.'],
+  ['te', 'kora skroniowa dolna', 'Szlak brzuszny. W modelu predykcje i pomiar dotyczą tu tego, czym jest przedmiot, skrzynki na listy ze szczeliną.'],
+  ['okolowechowa', 'kora około­węchowa', 'W modelu szlak brzuszny dochodzi tu do płata skroniowego przyśrodkowego, w którym leży hipokamp.'],
+  ['hipokamp', 'hipokamp', 'W modelu dochodzą tu oba szlaki, brzuszny przez korę okołowęchową i grzbietowy przez korę retrosplenialną. Kravitz i in. (2011)<!--[s:kravitz2011-streams-converge-mtl]--> upatrują w płacie skroniowym przyśrodkowym jednego z głównych miejsc spotkania obu szlaków.'],
+  ['rsc', 'kora retro­splenialna', 'Droga ze szlaku grzbietowego do płata skroniowego przyśrodkowego biegnie także przez tylną część zakrętu obręczy i korę retrosplenialną (Kravitz i in. 2011)<!--[s:kravitz2011-three-dorsal-pathways-pcc-rsc]-->. W modelu u D.F. tylko tędy pomiar dochodzi do hipokampa.'],
+  ['ips', 'bruzda śród­ciemieniowa', 'Szlak grzbietowy. W modelu predykcje i pomiar dotyczą tu położenia szczeliny względem dłoni. Uszkodzenie tylnej kory ciemieniowej, w której leży bruzda, może wywołać ataksję wzrokową (Andersen i in. 2014)<!--[s:andersen2014-optic-ataxia-unilateral-ppc]-->.'],
+  ['aip', 'zakręt nad­brzeżny', 'W modelu stąd pęczek podłużny górny III prowadzi pomiar ze szlaku grzbietowego do kory przedruchowej.'],
+  ['pmv', 'kora przed­ruchowa brzuszna', 'Droga ze szlaku grzbietowego do kory przedruchowej służy według Kravitza i in. (2011)<!--[s:kravitz2011-three-dorsal-pathways-pcc-rsc]--> działaniom kierowanym wzrokiem. W modelu pomiar dochodzi tu pęczkiem podłużnym górnym III.'],
+  ['dlon', 'kora ruchowa, dłoń', 'Obszar dłoni w zakręcie przedśrodkowym. Stąd w modelu predykcje proprioceptywne płyną do rdzenia kręgowego.'],
+  ['cst', 'droga korowo-rdzeniowa', 'Włókna z obszaru dłoni do rdzenia kręgowego. Według Adamsa, Shippa i Fristona (2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]--> płyną nimi w dół predykcje proprioceptywne, a w rdzeniu różnica między predykcją a pomiarem z wrzecion mięśniowych pobudza neurony ruchowe.'],
+];
+// the Atlas's region for each name: a structure by its own name, a cortical patch by the gyrus the page cuts it from; the retina, the chiasm and
+// the corticospinal tract lie outside the Atlas
+const ATLAS = { lgn: 'ciało kolankowate boczne', v1: 'biegun potyliczny', lo: 'zakręt potyliczny dolny', te: 'zakręt skroniowy dolny', okolowechowa: 'zakręt okołowęchowy', hipokamp: 'hipokamp', rsc: 'cieśń zakrętu obręczy', ips: 'zakręt kątowy', aip: 'zakręt nadbrzeżny', pmv: 'zakręt przedśrodkowy', dlon: 'zakręt przedśrodkowy' };
+const slugAtlasu = (x) => x.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const doAtlasu = (id) => { if (ATLAS[id]) location.href = '/atlas/#obszar-' + slugAtlasu(ATLAS[id]); };
+const KORA_ST = new Set(['v1', 'lo', 'te', 'okolowechowa', 'hipokamp', 'rsc', 'ips', 'aip', 'pmv', 'dlon']);
+// when the measurement reaches each name, and which lesion stops it there: w vision before the streams part, b the ventral stream past LO,
+// g the dorsal stream past the intraparietal sulcus, h the hippocampus, r the hand area and its fibres, lit again while the hand moves
+const SL = J.stLat, ST_LAT = { siatkowka: [4, 'w'], skrzyzowanie: [22, 'w'], lgn: [31, 'w'], v1: [50, 'w'], lo: [SL.lo, 'w'], te: [SL.te, 'b'], okolowechowa: [SL.okolowechowa, 'b'], hipokamp: [SL.hipokamp, 'h'], rsc: [SL.rsc, 'g'], ips: [SL.ips, 'g'], aip: [SL.aip, 'g'], pmv: [SL.pmv, 'g'], dlon: [SL.dlon, 'r'], cst: [SL.cst, 'r'] };
+const tagsEl = $('tags'), linkSvg = $('link'), tagEl = {};
+let nazwy = true, wskazEt = null, wskazDo = 0, sloty = null, zloto = null, zlotoBylo = undefined, WB = 1, HB = 1;
+for (const [id, n] of ST) { const e = document.createElement('div'); e.className = 'tag kol on'; e.textContent = n; e.tabIndex = 0; if (ATLAS[id]) e.setAttribute('role', 'link'); tagsEl.appendChild(e); tagEl[id] = e;
+  const wskaz = (do_) => { wskazEt = id; wskazDo = do_; };
+  e.addEventListener('pointerenter', (ev) => { if (ev.pointerType === 'mouse') wskaz(Infinity); });
+  e.addEventListener('pointerleave', (ev) => { if (ev.pointerType === 'mouse' && wskazEt === id && document.activeElement !== e) wskazEt = null; });
+  e.addEventListener('focus', () => wskaz(Infinity)); e.addEventListener('blur', () => { if (wskazEt === id) wskazEt = null; });
+  // the lift comes before a tap's focus, so a first tap explains and a second one, on the name already explained, follows it
+  e.addEventListener('pointerup', (ev) => { if (ev.pointerType === 'mouse') { doAtlasu(id); return; } if (wskazEt === id) { if (ATLAS[id]) doAtlasu(id); else wskazEt = null; return; } wskaz(performance.now() + 6000); });
+  e.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') doAtlasu(id); }); }
+const dodatkowy = document.createElement('div'); dodatkowy.className = 'tag kol'; tagsEl.appendChild(dodatkowy);
+const v3 = new THREE.Vector3(), rzut = (p) => { v3.copy(p).project(camB); return [(v3.x + 1) / 2 * WB, (1 - v3.y) / 2 * HB, v3.z < 1]; };
+function ustawSloty() { const P = ST.map(([id]) => [id, rzut(V(J.st[id]))]); const xs = P.map((p) => p[1][0]).sort((a, b) => a - b), srod = xs[Math.floor(xs.length / 2)];
+  sloty = { L: P.filter((p) => p[1][0] <= srod).sort((a, b) => a[1][1] - b[1][1]).map((p) => p[0]), R: P.filter((p) => p[1][0] > srod).sort((a, b) => a[1][1] - b[1][1]).map((p) => p[0]) }; }
+const wGrze = (id, t, st, ruch) => { const [l0, k] = ST_LAT[id];
+  if ((k === 'b' && st === 1) || ((k === 'g' || k === 'r') && st === 2 && ruch <= 0)) return 0;
+  const l = k === 'h' ? (st === 1 ? J.hipMed : st === 2 ? J.hipVent : l0) : l0;
+  let w = t >= l && !(k === 'r' && st === 2) ? Math.exp(-(t - l) / 120) : 0; if (k === 'r' || (k === 'g' && st !== 2)) w = Math.max(w, 0.5 * ruch); return clamp01(w); };
+let XR = 0;   // the right column's edge, left of the vertical cut track
+function kolumny(t, st, ruch) {
+  if (!sloty) ustawSloty();
+  const waski = innerWidth <= 760, xl = waski ? 5 : 12, gora = waski ? 48 : 60, dol = HB - (waski ? 48 : 60);   // between the cut tracks; on a phone under their 40 px field
+  XR = $('vB').querySelector('.cie-z').offsetLeft - (waski ? 3 : 10);
+  let html = '';
+  for (const kol of ['L', 'R']) { const ids = sloty[kol], els = ids.map((id) => tagEl[id]);
+    els.forEach((e) => { if (!e._sz) { e._sz = e.offsetWidth; e._sh = e.offsetHeight; } });
+    const suma = els.reduce((a, e) => a + e._sh, 0), luz = dol - gora - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0;
+    let yy = gora + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
+    ids.forEach((id, i) => { const e = els[i], y = Math.round(yy + e._sh / 2), on = id === zloto, ww = on ? 1 : wGrze(id, t, st, ruch), x = kol === 'L' ? xl : XR; yy += e._sh + odst;
+      e.classList.toggle('on', nazwy); e.classList.toggle('pr', kol === 'R'); e.classList.toggle('krag', on); e.style.setProperty('--w', ww.toFixed(2));
+      e.style.transform = `translate(${x}px,${y}px) translate(${kol === 'L' ? '0' : '-100%'},-50%)`;
+      const [px, py, vis] = rzut(V(J.st[id])); if (!nazwy || !vis) return;
+      const lx = kol === 'L' ? x + e._sz : x - e._sz, al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(2), ax = px.toFixed(1), ay = py.toFixed(1);
+      html += `<line x1="${lx}" y1="${y}" x2="${ax}" y2="${ay}" stroke="rgba(240,192,96,${al})" stroke-width="1"/><circle cx="${ax}" cy="${ay}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
+  linkSvg.innerHTML = html;
+}
+
+// ---------- what the eyes see: the letterbox with its slot and the right hand with the card ----------
+const cS = $('cS'), gS = cS.getContext('2d'), tOc = $('tOc');
+let WS = 1, HS = 1;
+function rozmiar() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const b = $('vB').getBoundingClientRect(); WB = Math.max(1, b.width); HB = Math.max(1, b.height); rB.setSize(WB, HB, false); camB.aspect = WB / HB; camB.updateProjectionMatrix(); linkSvg.setAttribute('viewBox', `0 0 ${WB} ${HB}`); sloty = null; for (const e of Object.values(tagEl)) e._sz = 0;
+  const s = $('vS').getBoundingClientRect(); WS = Math.max(1, s.width); HS = Math.max(1, s.height); cS.width = Math.round(WS * dpr); cS.height = Math.round(HS * dpr); gS.setTransform(dpr, 0, 0, dpr, 0, 0); }
+new ResizeObserver(rozmiar).observe($('stage')); rozmiar();
+// geometry in metres, the eye at the origin, x right, y up, z ahead
+const BOARD = { z: 0.50, cy: -0.05, w: 0.40, h: 0.30 }, CARD = { len: 0.10, dep: 0.07 }, START_H = { x: 0.11, y: -0.17, z: 0.30 };
+const SLOT = { len: 0.125, wid: 0.016 };
+const proj = (x, y, z) => { const f = 0.62 * Math.min(WS, HS * 1.05); return [WS / 2 + f * x / z, HS * 0.42 - f * y / z, f / z]; };   // sized by the view's height too, so the resting hand stays in a short view on a phone
+const ANG = [0, 30, 60, 90, 120, 150];
+const wygodny = (th) => (th > 100 ? th - 180 : th);          // the right hand turns the card the short way: 150° is taken as -30°
+let sc = 0, trial = { th: 60, th0: 0, ph: 60, rep: 60, err: [0, 0], werr: 0 };
+const rand = (a, b) => a + Math.random() * (b - a);
+function nowaProba() {
+  const prev = trial.th; let th; do th = ANG[Math.floor(Math.random() * ANG.length)]; while (th === prev);
+  trial = { th, th0: prev, ph: wygodny(th), rep: th + rand(-4, 4), err: [0, 0], werr: 0 };
+  if (sc === 1) trial.rep = th + (Math.random() < 0.5 ? -1 : 1) * rand(35, 85);                    // D.F.: the report misses
+  if (sc === 2) { const a = rand(0, 6.283); trial.err = [0.075 * Math.cos(a), 0.055 * Math.sin(a)]; trial.werr = (Math.random() < 0.5 ? -1 : 1) * rand(35, 60); }   // optic ataxia: the reach and the wrist miss
+}
+// the reach: a minimum-jerk path, passing halfway a little after half its time and bowing outward by a tenth of its length
+const minJerk = (w) => w * w * w * (10 - 15 * w + 6 * w * w);
+const zasieg = (u) => minJerk(Math.pow(clamp01(u), 1.125));
+function rysujScene(t) {
+  const g = gS; g.clearRect(0, 0, WS, HS);
+  const swiatlo = t < 0 ? 0.28 : 1;
+  const b = BOARD, c1 = proj(-b.w / 2, b.cy + b.h / 2, b.z), c2 = proj(b.w / 2, b.cy - b.h / 2, b.z);
+  g.save(); g.globalAlpha = swiatlo;
+  g.fillStyle = 'rgba(185,168,136,0.07)'; g.strokeStyle = 'rgba(217,209,195,0.55)'; g.lineWidth = 1.2;
+  g.beginPath(); g.roundRect(c1[0], c1[1], c2[0] - c1[0], c2[1] - c1[1], 10); g.fill(); g.stroke();
+  // the slot turns in the dark between trials
+  const kat = t < T.start + 200 ? trial.th0 : t < -300 ? trial.th0 + (trial.th - trial.th0) * smooth((t - T.start - 200) / (-300 - T.start - 200)) : trial.th;
+  const sp = proj(0, b.cy, b.z);
+  g.translate(sp[0], sp[1]); g.rotate(-kat * Math.PI / 180);
+  const sl = SLOT.len * sp[2], sw = SLOT.wid * sp[2];
+  g.fillStyle = '#050504'; g.strokeStyle = 'rgba(240,192,96,0.75)'; g.lineWidth = 1.4;
+  g.beginPath(); g.roundRect(-sl / 2, -sw / 2, sl, sw, sw / 2); g.fill(); g.stroke();
+  g.restore();
+  // the hand and the card
+  let hx = START_H.x, hy = START_H.y, hz = START_H.z, phi = 0, wsun = 0, karta = 1;
+  const tx = trial.err[0], ty = b.cy + trial.err[1], tz = b.z - CARD.dep;
+  const phT = trial.ph + trial.werr;
+  if (t >= T.reach && t < T.reach + T.mt) {
+    const u = (t - T.reach) / T.mt, s = zasieg(u);
+    const dx = tx - START_H.x, dy = ty - START_H.y, dz = tz - START_H.z, L3 = Math.hypot(dx, dy, dz);
+    hx = START_H.x + dx * s + 0.1 * L3 * Math.sin(Math.PI * s); hy = START_H.y + dy * s; hz = START_H.z + dz * s;
+    phi = phT * smooth(u / 0.75);
+  } else if (t >= T.reach + T.mt) {
+    const u2 = t - T.reach - T.mt; hx = tx; hy = ty; hz = tz; phi = phT;
+    if (sc !== 2) { wsun = 0.055 * smooth(u2 / 260); if (u2 > 420) { karta = 1 - smooth((u2 - 420) / 220); } }   // pushed through, let go, the card drops in
+    if (u2 > 640) { const s = smooth((u2 - 640) / 760); hx = tx + (START_H.x - tx) * s; hy = ty + (START_H.y - ty) * s; hz = tz + wsun + (START_H.z - tz - wsun) * s; phi = phT * (1 - s); if (sc !== 2) wsun = 0; }
+  }
+  const zc = hz + wsun;                                      // the card's near edge, held between the thumb and the fingers
+  const ca = Math.cos(phi * Math.PI / 180), sa = Math.sin(phi * Math.PI / 180);
+  const edge = (z) => [proj(hx - ca * CARD.len / 2, hy - sa * CARD.len / 2, z), proj(hx + ca * CARD.len / 2, hy + sa * CARD.len / 2, z)];
+  const zFar = Math.min(zc + CARD.dep, b.z);                 // what has passed the slot is behind the board
+  const posted = sc !== 2 && t >= T.reach + T.mt;
+  if (karta > 0.02) {
+    g.save(); g.globalAlpha = swiatlo * (posted && karta < 1 ? karta : 1);
+    const [n1, n2] = edge(zc), [f1, f2] = edge(zFar);
+    g.fillStyle = 'rgba(226,221,212,0.16)'; g.strokeStyle = 'rgba(226,221,212,0.85)'; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(n1[0], n1[1]); g.lineTo(n2[0], n2[1]); g.lineTo(f2[0], f2[1]); g.lineTo(f1[0], f1[1]); g.closePath(); g.fill(); g.stroke();
+    if (sc === 2 && zc + CARD.dep >= b.z - 0.001) { g.strokeStyle = 'rgba(240,226,200,0.95)'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(f1[0], f1[1]); g.lineTo(f2[0], f2[1]); g.stroke(); }   // the edge stops on the board beside the slot
+    g.restore();
+  }
+  // the right hand seen from behind: the knuckles along the card's near edge, turning with it; the wrist nearer the eye, below and to the
+  // right of them; the fingers over the edge on the card's upper face, the thumb under it; the forearm out to the lower right corner
+  const nX = -sa, nY = ca;                                   // the card's face normal, up when the card lies flat
+  const P3 = (dx, dy, dz, nrm) => proj(hx + dx + nX * nrm, hy + dy + nY * nrm, zc + dz);
+  const k1 = P3(-ca * 0.043, -sa * 0.043, -0.014, 0.012), k2 = P3(ca * 0.043, sa * 0.043, -0.014, 0.012);
+  const wc = proj(hx + 0.022, hy - 0.05, zc - 0.095);
+  const fx = WS * 1.06 - wc[0], fy = HS * 1.12 - wc[1], fl = Math.hypot(fx, fy) || 1, px = -fy / fl, py = fx / fl, hw = 0.027 * wc[2];
+  let wA = [wc[0] + px * hw, wc[1] + py * hw], wB = [wc[0] - px * hw, wc[1] - py * hw];
+  if (Math.hypot(k2[0] - wA[0], k2[1] - wA[1]) + Math.hypot(k1[0] - wB[0], k1[1] - wB[1]) > Math.hypot(k2[0] - wB[0], k2[1] - wB[1]) + Math.hypot(k1[0] - wA[0], k1[1] - wA[1])) [wA, wB] = [wB, wA];
+  g.save(); g.globalAlpha = swiatlo; g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = 'rgba(217,209,195,0.8)'; g.fillStyle = 'rgba(42,38,30,0.92)'; g.lineWidth = 1.3;
+  const grow = 1.7, far = [WS * 1.06, HS * 1.12];             // the forearm widens toward the elbow, each side continuing its own wrist corner
+  const fA = [far[0] + (wA[0] - wc[0]) * grow, far[1] + (wA[1] - wc[1]) * grow], fB = [far[0] + (wB[0] - wc[0]) * grow, far[1] + (wB[1] - wc[1]) * grow];
+  g.beginPath(); g.moveTo(wA[0], wA[1]); g.lineTo(fA[0], fA[1]); g.lineTo(fB[0], fB[1]); g.lineTo(wB[0], wB[1]); g.closePath(); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(k1[0], k1[1]); g.lineTo(k2[0], k2[1]); g.lineTo(wA[0], wA[1]); g.lineTo(wB[0], wB[1]); g.closePath(); g.fill(); g.stroke();
+  for (let f = 0; f < 4; f++) { const u = 0.14 + f * 0.24, d0 = -0.043 + 0.086 * u;      // the fingers, over the edge onto the card
+    const a = P3(ca * d0, sa * d0, -0.014, 0.012), e = P3(ca * d0 * 0.95, sa * d0 * 0.95, 0.024, 0.004);
+    g.lineWidth = Math.max(1.4, 0.009 * a[2]); g.strokeStyle = 'rgba(217,209,195,0.75)'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(e[0], e[1]); g.stroke(); }
+  const t1 = P3(-ca * 0.040, -sa * 0.040, -0.03, -0.006), t2 = P3(-ca * 0.022, -sa * 0.022, 0.016, -0.004);   // the thumb, under the edge
+  g.lineWidth = Math.max(1.6, 0.011 * t1[2]); g.strokeStyle = 'rgba(217,209,195,0.55)'; g.beginPath(); g.moveTo(t1[0], t1[1]); g.lineTo(t2[0], t2[1]); g.stroke();
+  g.restore();
+  // the report in the upper right corner, under its tag; optic ataxia keeps none, since the scene's sources describe the report for D.F. and healthy people only
+  tOc.style.visibility = sc === 2 || !nazwy ? 'hidden' : ''; if (sc === 2) return;
+  const R = Math.max(20, Math.min(WS, HS) * 0.085), ox = WS - 18 - R, oy = 12 + tOc.offsetHeight + 12 + R;
+  const rk = trial.rep, ra = smooth((t - 380) / 250);       // the estimate appears when the report starts, never the previous trial's
+  g.save(); g.translate(ox, oy); g.strokeStyle = 'rgba(180,155,100,0.35)'; g.lineWidth = 1; g.beginPath(); g.arc(0, 0, R, 0, 6.283); g.stroke();
+  g.rotate(-kat * Math.PI / 180); g.strokeStyle = 'rgba(240,192,96,0.85)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-R * 0.8, 0); g.lineTo(R * 0.8, 0); g.stroke();
+  g.rotate(-(rk - kat) * Math.PI / 180); g.setLineDash([5, 4]); g.strokeStyle = `rgba(226,221,212,${(0.95 * ra).toFixed(3)})`; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-R * 0.95, 0); g.lineTo(R * 0.95, 0); g.stroke();
+  g.restore();
+}
+
+// ---------- the line under the views, and the region the moment is about ----------
+function chwila(t) {
+  if (t < 0) return ['Szczelina obraca się w ciemności.', null];
+  if (t < 16) return ['Światło odbite od skrzynki pada na siatkówkę, a pomiar płynie nerwem wzrokowym.', 'siatkowka'];
+  if (t < 31) return ['Za skrzyżowaniem wzrokowym pomiar z prawej połowy pola widzenia obu oczu płynie pasmem wzrokowym do ciała kolankowatego bocznego lewej półkuli.', t < 22 ? 'skrzyzowanie' : 'lgn'];
+  if (t < 52) return ['Promienistością wzrokową pomiar płynie do pierwszorzędowej kory wzrokowej, V1.', 'v1'];
+  if (t < J.parStart) return sc === 1 ? ['W modelu pomiar gaśnie na szlaku brzusznym w uszkodzonym bocznym obszarze potylicznym, LO, a szlakiem grzbietowym płynie do bruzdy śródciemieniowej.', 'lo']
+    : sc === 2 ? ['W modelu pomiar gaśnie na szlaku grzbietowym w uszkodzonej bruździe śródciemieniowej, a szlakiem brzusznym płynie do kory skroniowej dolnej.', 'ips']
+    : ['Z V1 pomiar płynie dwoma szlakami, grzbietowym do bruzdy śródciemieniowej i brzusznym do kory skroniowej dolnej.', t < 75 ? 'ips' : 'te'];
+  if (t < J.pmvLat + 10) return sc === 2 ? ['W modelu pomiar ze szlaku grzbietowego nie dochodzi do kory przedruchowej.', 'pmv'] : ['Pęczkiem podłużnym górnym pomiar płynie ze szlaku grzbietowego do kory przedruchowej, a dalej do obszaru dłoni.', 'pmv'];
+  if (t < TU) return sc === 1 ? ['W modelu do hipokampa dochodzi tylko gałąź szlaku grzbietowego, przez korę retrosplenialną.', 'rsc']
+    : sc === 2 ? ['W modelu do hipokampa dochodzi tylko szlak brzuszny, przez korę okołowęchową.', 'okolowechowa']
+    : ['Oba szlaki dochodzą do hipokampa, brzuszny przez korę okołowęchową i grzbietowy przez korę retrosplenialną.', 'hipokamp'];
+  if (t < POWROT) return ['W modelu zmienione predykcje uwzględniają już nowe ustawienie szczeliny i wracają w stronę V1 drogami, którymi przyszedł pomiar.', 'v1'];
+  if (t < T.reach) return ['Z obszaru dłoni drogą korowo-rdzeniową płyną do rdzenia kręgowego predykcje proprioceptywne.', 'cst'];
+  if (sc === 1) return ['D.F. ledwie potrafi pokazać, jak ustawiona jest szczelina, a kartę wkłada w nią tak sprawnie jak osoby zdrowe.', 'ips'];
+  if (sc === 2) return ['Dłoń sięga obok szczeliny i źle obraca kartę.', 'ips'];
+  return ['Jeszcze przed szczeliną dłoń obraca kartę i wkłada ją w otwór. W modelu szlak grzbietowy prowadzi dłoń przez cały ruch.', 'ips'];
+}
+
+// ---------- controls ----------
+let rogOpis = null, seq = false, nr = 0, t = T.start, play = !RM, wolno = false, ph = 0, last = performance.now();
+const ex = $('ex'); let exTxt = '';
+const ustawGraj = (v) => { play = v; const b = $('bPlay'); b.querySelector('.gl').textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); };
+$('bPlay').onclick = () => ustawGraj(!play);
+$('bView').onclick = () => { camB.position.copy(target).add(START); ctl.target.copy(target); for (const os in OSIE) { OSIE[os].t = [0, 1]; OSIE[os].rys && OSIE[os].rys(); } lica(); };
+$('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-checked', wolno); };
+$('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-checked', nazwy); if (!nazwy) wskazEt = null; document.querySelectorAll('.view .tag.rog').forEach((e) => e.style.visibility = nazwy ? '' : 'hidden'); };
+const chips = document.querySelectorAll('.chip'); let solo = null;
+chips.forEach((c) => c.onclick = () => { solo = solo === c.dataset.c ? null : c.dataset.c; chips.forEach((x) => { x.setAttribute('aria-pressed', x.dataset.c === solo); x.classList.toggle('dim', !!solo && x.dataset.c !== solo); });
+  U.uWP.value = !solo || solo === 'P' ? 1 : 0.12; U.uWM.value = !solo || solo === 'M' ? 1 : 0.12; });
+const scnBtn = [...document.querySelectorAll('#scn button')];
+function ustawSc(i, zProb = false) { sc = (i + SCN.length) % SCN.length; U.uSt.value = sc; nr = 0; t = T.start; nowaProba();
+  scnBtn.forEach((b, j) => b.setAttribute('aria-current', j === sc)); $('seqN').textContent = seq ? `${sc + 1}/${SCN.length} · ${SCN[sc].n}` : SCN[sc].n;
+  if (seq) { const h = '#' + SCN[sc].id; if (location.hash !== h) history.replaceState(null, '', h); } else if (location.hash && !zProb) history.replaceState(null, '', location.pathname); }
+const ustawSeq = (v) => { seq = v; $('bSeq').setAttribute('aria-checked', v); $('seq').classList.toggle('on', v); ustawSc(sc); };
+$('bSeq').onclick = () => ustawSeq(!seq);
+$('bPrev').onclick = () => ustawSc(sc - 1); $('bNext').onclick = () => ustawSc(sc + 1);
+scnBtn.forEach((b, i) => b.onclick = () => { if (!seq) { seq = true; $('bSeq').setAttribute('aria-checked', true); $('seq').classList.add('on'); } ustawSc(i); document.querySelector('.app').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+{ const i = SCN.findIndex((c) => '#' + c.id === location.hash); if (i >= 0) { seq = true; $('bSeq').setAttribute('aria-checked', true); $('seq').classList.add('on'); ustawSc(i); } else ustawSc(0); }
+if (!play) { ustawGraj(false); t = 100; }   // paused, the model shows the measurement in both streams
+document.querySelectorAll('.view .tag.rog').forEach((e) => { const on = () => { rogOpis = e.dataset.opis; }, off = () => { rogOpis = null; };
+  e.addEventListener('pointerenter', on); e.addEventListener('focus', on); e.addEventListener('pointerleave', off); e.addEventListener('blur', off); });
+// the brain: a press names a structure in the nearer column and rims it in gold; a second press on it lets it go
+let wcis = null;
+cB.addEventListener('pointerdown', (e) => { wcis = [e.clientX, e.clientY]; });
+cB.addEventListener('pointerup', (e) => { if (!wcis || Math.hypot(e.clientX - wcis[0], e.clientY - wcis[1]) > 5) return; const tr = traf(e.clientX, e.clientY);
+  const ten = tr && wybor && tr.kod === wybor.kod && tr.h === wybor.h; wybor = !tr || ten ? null : tr; zlotoBylo = undefined; lica();
+  dodatkowy.textContent = wybor ? NAZWY[wybor.kod] : ''; dodatkowy._x = e.clientX - cB.getBoundingClientRect().left; });
+
+// the scene slows to 0.03 of real time while the measurement travels and its changed predictions come back
+const tempo = (tt) => (tt < 0 ? 1 : tt < POWROT ? 0.03 : tt < POWROT + 140 ? 0.03 + 0.97 * smooth((tt - POWROT) / 140) : 1);
+const ruchu = (tt) => (tt < T.reach ? 0 : tt < T.reach + T.mt ? smooth((tt - T.reach) / 150) : 1 - smooth((tt - T.reach - T.mt) / 600));
+function klatka(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (play) { const sp = wolno ? 0.1 : 1; t += dt * 1000 * tempo(t) * sp; ph += dt * sp;
+    if (t > T.end) { t = T.start; nr++; nowaProba(); if (!seq && nr >= PROBY) ustawSc(sc + 1, true); } }
+  const ruch = ruchu(t);
+  U.uT.value = t; U.uPh.value = ph; U.uRuch.value = ruch;
+  ctl.update(); U.uDz.value = camB.position.distanceTo(ctl.target);
+  if (licaCzeka) { licaCzeka = false; licaTeraz(); }
+  if (wskazEt && performance.now() > wskazDo) wskazEt = null;
+  const [txt, z] = chwila(t); zloto = wskazEt || z;
+  if (zloto !== zlotoBylo) { zlotoBylo = zloto; obrysuj(); }
+  barwCiala(t, sc); rB.render(sB, camB); kolumny(t, sc, ruch);
+  dodatkowy.classList.toggle('on', !!wybor && nazwy); dodatkowy.classList.toggle('krag', !!wybor);
+  if (wybor) { const ew = dodatkowy.offsetWidth, x = (dodatkowy._x || 0) < WB / 2 ? 10 : XR - ew; dodatkowy.style.transform = `translate(${x}px,${HB - 30}px)`; }
+  rysujScene(t);
+  const o2 = rogOpis || (wskazEt ? ST.find((x) => x[0] === wskazEt)[2].replace(/<!--[^>]*-->/g, '') : txt); if (o2 !== exTxt) { ex.textContent = o2; exTxt = o2; }
+  requestAnimationFrame(klatka);
+}
+requestAnimationFrame(klatka);
+gotowe = true; document.querySelector('.app').classList.remove('laduje');
+for (const b of kolejka.splice(0)) { if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }   // the early marks undone, the presses made for real in their order
+</script>
