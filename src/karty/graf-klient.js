@@ -10,7 +10,7 @@ export function graf(root) {
   if (!root) return;
   const G = JSON.parse(root.querySelector('#gw-dane').textContent);
   const BASE = G.base, INK = G.ink;   // kolory dyscyplin przychodzą z danymi, żeby skrypt nie ciągnął kart do przeglądarki
-  const svg = root.querySelector('svg'), tip = root.querySelector('.gw-tip');
+  const svg = root.querySelector('svg'), tip = root.querySelector('.gw-tip'), nazwa = root.querySelector('.gw-nazwa');
   const world = el('g', {}, svg), hullG = el('g', {}, world), famG = el('g', {}, world), linkG = el('g', {}, world), nodeG = el('g', {}, world);
   const labG = el('g', { class: 'gw-lab' }, svg), leadG = el('g', { class: 'gw-lead' }, labG);   // nitki od nazw rodzin pod etykietami
 
@@ -187,7 +187,12 @@ export function graf(root) {
     const n = G.nodes[i]; tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = n.h; tip.appendChild(b);
     if (n.d) { const s2 = document.createElement('span'); s2.textContent = n.d; tip.appendChild(s2); }
     tip.hidden = false; place(); };
-  const hide = () => { lit = -1; root.classList.remove('gw-dim'); circ.forEach((c) => c.classList.remove('on')); lp.forEach((p) => p.classList.remove('on')); tip.hidden = true; };
+  const hide = () => { lit = -1; root.classList.remove('gw-dim'); circ.forEach((c) => c.classList.remove('on')); lp.forEach((p) => p.classList.remove('on')); tip.hidden = true; nazwa.hidden = true; };
+  // nazwa karty przy kursorze nad jej komórką, obok dymku w rogu (jego słowo, 2026-12-02: *keep it but add also a label with the name at the cursor's position*);
+  // nad nazwą karty jej nie ma, bo nazwa stoi już pod kursorem; pod kursorem i na prawo, a przy krawędzi grafu nad nim albo na lewo
+  const przyKursorze = (e, i) => { if (!e || e.clientX === undefined) { nazwa.hidden = true; return; } if (nazwa._i !== i) { nazwa.textContent = G.nodes[i].h; nazwa._i = i; } nazwa.hidden = false;
+    const b = root.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = nazwa.offsetWidth, h = nazwa.offsetHeight, nad = e.pointerType === 'touch' || y + 18 + h > b.height - 8;
+    nazwa.style.left = (x + 14 + w > b.width - 8 ? Math.max(8, x - 14 - w) : x + 14) + 'px'; nazwa.style.top = Math.max(8, nad ? y - h - 18 : y + 18) + 'px'; };
   // dymek stoi w rogu grafu, który najmniej go zakrywa, i zostaje w nim od karty do karty; przechodzi do innego rogu tylko wtedy, gdy ten
   // zakryłby wskazaną komórkę, jej zapalone połączenia albo nazwy (jego słowo, 2026-12-02: dymek ma mniej zakrywać graf)
   let rog = -1;
@@ -212,10 +217,11 @@ export function graf(root) {
     t.g.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
     t.g.addEventListener('click', (e) => { e.stopPropagation(); if (moved) e.preventDefault(); }); });
   circ.forEach((c, i) => {
-    c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(i, e); });
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') { show(i, e); przyKursorze(e, i); } });
+    c.addEventListener('pointermove', (e) => { if (lit === i && e.pointerType !== 'touch') przyKursorze(e, i); });
     c.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') hide(); });
     c.addEventListener('click', (e) => { e.stopPropagation(); if (moved) return;
-      if (e.pointerType === 'touch' && touchLit !== i) { touchLit = i; show(i, e); return; } open(i); });
+      if (e.pointerType === 'touch' && touchLit !== i) { touchLit = i; show(i, e); przyKursorze(e, i); return; } open(i); });
   });
   hulls.forEach((h, i) => h.addEventListener('click', (e) => { e.stopPropagation(); if (!moved) focus(i); }));
   famT.forEach((t) => { t.g.addEventListener('click', (e) => { e.stopPropagation(); focus(t.i); });

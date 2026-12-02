@@ -4,6 +4,8 @@
    ============================================= */
 
 :root {
+  /* the one gap between the header and the first block of every subpage, the Atlas's and the cards' (his, 2026-12-02: spacing below the header inconsistent and sometimes too close) */
+  --pod-naglowkiem: 56px;
   --bg-deep: #0e0d0b;
   --bg-surface: #16140f;
   --bg-card: #1c1a14;
@@ -26,6 +28,7 @@
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Inter', sans-serif;
 }
+@media (max-width: 720px) { :root { --pod-naglowkiem: 28px; } }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { overflow-x: clip; }

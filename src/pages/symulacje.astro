@@ -66,7 +66,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 
 <style is:global>
 .sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
-.sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding-block:12px;box-sizing:border-box}
+.sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:var(--pod-naglowkiem) 0 12px;box-sizing:border-box}   /* the site's one gap under the header */
 .sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;min-height:0}
 .sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
 .sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -178,7 +178,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-weight:300;padding:0 max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
 .sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
-@media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 34px)}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
+@media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 22px - var(--pod-naglowkiem))}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
 @media (max-width:380px){.sym .sceny button,.sym .sceny a{font-size:11px;padding:8px 2px}}
 .sym .sym-karty{margin:6px 0 18px}
 .sym .sym-zrodla{margin:0 0 28px}

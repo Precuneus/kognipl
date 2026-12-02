@@ -1,6 +1,6 @@
 /* Karta wiki i wpis zajęć: jedno pudełko, jedna kolumna (wydzielone z KartaWiki.astro, 2026-11-01). */
 /* kolumna na linii logo, jak w indeksie wiki (2026-10-22) */
-.wk{max-width:1168px;margin:0 auto;padding:56px 24px 80px}
+.wk{max-width:1168px;margin:0 auto;padding:var(--pod-naglowkiem) 24px 80px}
 .wk-path{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f685d}
 .wk-path a{color:var(--ink);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 .wk-path [aria-current]{color:#e2ddd4}
@@ -294,7 +294,7 @@
 .wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
 .wk-do-atlasu-gora{display:none}
 @media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:720px){.wk{margin:0 20px;padding:28px 0 64px;max-width:none}.wk-do-atlasu-gora{display:block;margin:14px 0 0}.wk-do-atlasu-dol{display:none}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
+@media (max-width:720px){.wk{margin:0 20px;padding:var(--pod-naglowkiem) 0 64px;max-width:none}.wk-do-atlasu-gora{display:block;margin:14px 0 0}.wk-do-atlasu-dol{display:none}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
 /* żywa rycina, wspólna dla wpisów i kart (jego słowo, 2026-11-02: *updating one animation updates the other one also*); przycisk zaskoczenia
    na środku pod ryciną, jako wezwanie do działania (*Move the zaskoczenie button to the center bottom, make it more CTA*) */
 .wz-zywa{position:relative;width:100%}
