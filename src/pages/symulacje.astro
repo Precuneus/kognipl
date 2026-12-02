@@ -29,7 +29,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
     </div>
   </div>
   <div class="stage" id="stage">
-    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">widok startowy</span></button><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
+    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok startowy</span></button><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
     <div class="view" id="vF"><canvas id="cF" aria-label="Postać, jej rdzeń kręgowy, nerwy rąk i nóg, zakresy stawów"></canvas></div>
     <svg id="link" aria-hidden="true"><circle id="lpk" r="4.5" fill="#ff5340" opacity="0"/><path id="lp" fill="none" stroke="rgba(240,192,96,.10)" stroke-width="1"/><path id="lb" fill="none" stroke="#5f8fff" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round"/><path id="lr" fill="none" stroke="#ff5340" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><g id="lead"></g></svg>
     <div id="tags"></div>
@@ -38,7 +38,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
     <div class="grupa czas" role="group" aria-label="Czas">
       <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl">⏸</span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
       <button id="bSeq" class="sw" role="switch" aria-checked="false">Po kolei<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
-      <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">następny scenariusz</span></button></span>
+      <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">pokaż poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">pokaż następny scenariusz</span></button></span>
       <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
     <div class="grupa widok" role="group" aria-label="Widok">
@@ -113,15 +113,15 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .widok .sw:last-child .at-podpis,.sym .chip[data-c=M] .at-podpis{left:auto;right:0;transform:none}   /* the label of the last control on a row stays inside the screen */
 #bSeq[aria-checked=false] .at-podpis::before{content:'pokaż scenariusze po kolei'}
 #bSeq[aria-checked=true] .at-podpis::before{content:'wróć do przepływu'}
-#bWolno[aria-checked=false] .at-podpis::before{content:'dziesięć razy wolniej'}
+#bWolno[aria-checked=false] .at-podpis::before{content:'zwolnij dziesięć razy'}
 #bWolno[aria-checked=true] .at-podpis::before{content:'przywróć zwykłe tempo'}
 #bOsobno[aria-checked=false] .at-podpis::before{content:'obracaj mózg i postać osobno'}
 #bOsobno[aria-checked=true] .at-podpis::before{content:'obracaj mózg i postać razem'}
 #bNazwy[aria-checked=true] .at-podpis::before{content:'schowaj nazwy'}
 #bNazwy[aria-checked=false] .at-podpis::before{content:'pokaż nazwy'}
-.chip[data-c=P][aria-pressed=false] .at-podpis::before{content:'tylko predykcje'}
-.chip[data-c=M][aria-pressed=false] .at-podpis::before{content:'tylko pomiar'}
-.chip[data-c=D][aria-pressed=false] .at-podpis::before{content:'tylko dopamina'}
+.chip[data-c=P][aria-pressed=false] .at-podpis::before{content:'pokaż tylko predykcje'}
+.chip[data-c=M][aria-pressed=false] .at-podpis::before{content:'pokaż tylko pomiar'}
+.chip[data-c=D][aria-pressed=false] .at-podpis::before{content:'pokaż tylko dopaminę'}
 .chip[aria-pressed=true] .at-podpis::before{content:'pokaż wszystkie rytmy'}
 /* the name of the scenario playing: in the flow it follows the loop, dimmer; in the parts it carries its number and the arrows */
 .sym .seq{display:flex;gap:6px;align-items:center}
@@ -158,7 +158,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .cie-x .gal,.sym .cie-y .gal{top:50%}
 .sym .cie-z .gal{left:50%}
 .sym .gal:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
-@media (max-width:760px){.sym .seq{flex-basis:100%;order:3}
+@media (max-width:760px){.sym .seq{flex-basis:100%}.sym #bPrev .at-podpis{left:0;transform:none}.sym #bNext .at-podpis{left:auto;right:0;transform:none}
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
 .sym .sceny{display:flex;width:100%;box-sizing:border-box}
@@ -215,7 +215,12 @@ document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotow
   e.stopImmediatePropagation(); kolejka.push(b);
   if (b.classList.contains('sc')) for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);   // the press shows at once
   else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
-  else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }, true);
+  else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  else if (b.id === 'bPlay') { const g = b.querySelector('.gl'), v = g.textContent !== '⏸'; g.textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); } }, true);
+
+// on a phone the scenario's line stands over the caption it names, so the time and the view stay together and no empty row parts them
+const waski = matchMedia('(max-width:760px)'), seqMiejsce = () => { const q = document.getElementById('seq'); if (waski.matches) document.getElementById('ex').before(q); else document.getElementById('bSeq').after(q); };
+seqMiejsce(); waski.addEventListener('change', seqMiejsce);
 
 (async () => {
 
