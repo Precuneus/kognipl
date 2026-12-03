@@ -141,7 +141,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
     const r = new URL(document.referrer);
     const h = r.origin === location.origin ? JSON.parse(wroc!.dataset.wiki || '{}')[r.pathname] : '';
     const sym = r.origin === location.origin && r.pathname.startsWith('/symulacje/');
-    if (wroc && (h || sym)) { wroc.href = r.pathname; (wroc.lastElementChild as HTMLElement).textContent = h || 'Symulacje'; wroc.hidden = false; }
+    if (wroc && (h || sym)) { wroc.href = r.pathname; (wroc.lastElementChild as HTMLElement).textContent = h || 'Animacje'; wroc.hidden = false; }
     // z Symulacji wraca do sceny i scenariusza, które adres poprzedniej strony gubi; zaznaczenie w Atlasie nie dodaje wpisu w historii
     if (wroc && sym) wroc.addEventListener('click', (e) => { if (history.length > 1) { e.preventDefault(); history.back(); } });
   } catch (e) {} // wejście bez poprzedniej strony albo z innej witryny: link zostaje ukryty
