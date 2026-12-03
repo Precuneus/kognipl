@@ -103,8 +103,6 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
     <button type="button" class="roj-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
     <a class="roj-btn roj-story" href="#czesc" tabindex="-1" aria-hidden="true">Story</a>
     {/* na telefonie sieci są za małe, by trafić je palcem, więc pod mózgiem stoją ich nazwy; dotknięcie robi to samo co kliknięcie sieci (jego, 2026-11-05: *build ... the start screen on phone*) */}
-    {/* wiek mózgu (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł suwaka wieku pod mózgiem): od narodzin sieci dojrzewają od receptorów ku sieci domyślnej, a w starości słabną od dalekiego końca; spoczynek na 30 latach to mózg dorosły */}
-    <div class="roj-wiek"><span class="roj-wiek-kon" aria-hidden="true">narodziny</span><div class="roj-wiek-tor"><input type="range" min="0" max="90" step="1" value="30" aria-label="Wiek mózgu" aria-valuetext="30 lat" /><span class="roj-wiek-tag" aria-hidden="true">30 lat</span><span class="roj-wiek-podpis" aria-hidden="true">zmień wiek mózgu</span></div><span class="roj-wiek-kon" aria-hidden="true">90 lat</span></div>
     <nav class="roj-sieci-lista" aria-label="Sieci mózgu">{SIECI.map(([n, nazwa]) => <button type="button" data-n={n} style={'--c:' + KOLOR[n]}>{String(nazwa).replace(/^Sieć /, '')}</button>)}</nav>
   </section>
   <section class="roj-st lewo pierwszy" data-k="czesc" id="czesc">
@@ -221,23 +219,7 @@ html.roj-blok{overscroll-behavior:none}
 body:has(.roj) .rocznik-head.roj-glowa-trzyma{position:sticky;top:0;z-index:20;transition:opacity .35s ease}
 body:has(.roj) .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
 /* na telefonie nazwy sieci spod mózgu gasną przy wejściu w historię, zanim przejadą pod przytrzymanym menu (render 2026-11-16) */
-.roj-wchodzi .roj-sieci-lista,.roj-wchodzi .roj-wiek{opacity:0;pointer-events:none;transition:opacity .25s ease}
-/* suwak wieku pod mózgiem jak suwaki Atlasu (gałka i tor z `.at-gal` i `.at-tor` w wiki.css), końce nazwane, wiek na znaczniku nad gałką,
-   a to, co robi, na znaczniku pod torem przy najechaniu i przy fokusie */
-.roj-wiek{position:absolute;left:50%;top:0;z-index:3;display:flex;align-items:center;gap:10px;width:min(380px,90vw);transform:translateX(-50%);--u:.3333}
-.roj-wiek-kon{font:400 12px/1 Inter,sans-serif;color:#8f877a;white-space:nowrap}
-.roj-wiek-tor{position:relative;flex:1 1 auto;height:46px}
-.roj-wiek input{position:absolute;left:0;right:0;bottom:4px;width:100%;margin:0;height:24px;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
-.roj-wiek input:active{cursor:grabbing}
-.roj-wiek input::-webkit-slider-runnable-track{height:4px;background:rgba(160,152,136,.35);border-radius:2px}
-.roj-wiek input::-moz-range-track{height:4px;background:rgba(160,152,136,.35);border-radius:2px}
-.roj-wiek input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b,0 0 10px 2px rgba(240,192,96,.35)}
-.roj-wiek input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b,0 0 10px 2px rgba(240,192,96,.35)}
-.roj-wiek input:focus-visible{outline:2px solid #f0c060;outline-offset:4px;border-radius:4px}
-.roj-wiek-tag{position:absolute;top:0;left:calc(8px + var(--u) * (100% - 16px));transform:translateX(-50%);padding:2px 8px;font:500 12.5px/1.3 Inter,sans-serif;color:#ebe3d3;background:#16140f;border:1px solid rgba(235,227,211,.28);border-radius:7px;white-space:nowrap;pointer-events:none}
-.roj-wiek-podpis{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 Inter,sans-serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:4px 7px;pointer-events:none;opacity:0;transition:opacity .15s}
-@media (hover:hover){.roj-wiek-tor:hover .roj-wiek-podpis{opacity:1}}
-.roj-wiek-tor:focus-within .roj-wiek-podpis{opacity:1}
+.roj-wchodzi .roj-sieci-lista{opacity:0;pointer-events:none;transition:opacity .25s ease}
 /* przełącznik animacji w prawym górnym rogu, na wysokości logo; stoi na ekranie przez całą historię (jego słowo, 2026-10-22) */
 .roj-anim{position:fixed;right:calc(8vw - 10px);top:32px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.55);border:0;border-radius:15px;cursor:pointer;font-family:Inter,sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:var(--mgla)}
 .roj-anim:hover{color:var(--kosc)}
@@ -585,15 +567,6 @@ function size() {
   // (jego zrzut, 2026-11-13: limbiczna pod paskiem, pusty pas między mózgiem a nazwami)
   const lista = $('.roj-sieci-lista') as HTMLElement | null;
   if (lista) lista.style.top = MOB ? Math.round(BS.cy + BS.bw * .375 + 16 - $('.roj').offsetTop) + 'px' : '';
-  // suwak wieku stoi stałą odległość pod mózgiem, na telefonie pod nazwami sieci
-  const wiekEl = $('.roj-wiek') as HTMLElement | null;
-  if (wiekEl) {
-    // stała odległość pod mózgiem; na niskim ekranie suwak staje nad Story, choćby zachodził na dolny brzeg mózgu. Na telefonie pas pod
-    // mózgiem zajmują nazwy sieci i Story, a nad mózgiem jest puste miejsce, więc suwak stoi tam, stałą odległość nad mózgiem
-    const story = $('.roj-story') as HTMLElement | null, top0 = $('.roj').offsetTop;
-    const chce = MOB ? BS.cy - BS.bw * .375 - wiekEl.offsetHeight - 10 - top0 : BS.cy + BS.bw * .375 + 14 - top0;
-    wiekEl.style.top = Math.round(story && !MOB ? Math.min(chce, story.offsetTop - wiekEl.offsetHeight - 10) : chce) + 'px';
-  }
   // c0..c1: odcinek, na którym ekran trwa w swoim stanie; przejścia między c1 jednego a c0 następnego.
   SEC = $$('.roj-st').map((s) => {
     const lep = s.classList.contains('poziom') || s.classList.contains('lepkie') || s.classList.contains('oba'), hh = lep ? H : s.offsetHeight;
@@ -1294,47 +1267,8 @@ addEventListener('pointermove', (ev) => {
   if (TUG.on) { TUG.x = x; TUG.y = y; kick(); }
 }, { passive: true });
 addEventListener('pointerup', () => { if (TUG.on) tugPusc(performance.now()); TUG.arm = null; });
-// Wiek mózgu (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł suwaka wieku pod mózgiem). Kora czuciowa i ruchowa zmienia się
-// głównie w pierwszej dekadzie, asocjacyjna dłużej; uwaga i sieć kontroli dojrzewają przed domyślną, a kora asocjacyjna, także paralimbiczna,
-// cienieje do wczesnych lat dwudziestych [s:sydnor2021-sensorimotor-to-association-development] [s:sydnor2021-sensory-systems-adult-like-at-birth-default-last]
-// [s:sydnor2021-association-cortex-into-early-twenties]. Źródła dają kolejność i ten koniec, mierzony grubością kory; wiek pełnej dojrzałości
-// każdej sieci poniżej rozkłada tę kolejność między dwa lata a ten koniec i jest ilustracją kolejności, nie pomiarem. U urodzonych o czasie
-// sieć domyślna dwutygodniowego dziecka jest szczątkowa, a w wieku dwóch lat ma już układ dorosłej, tylko słabszy [s:gao2009-dmn-primitive-at-two-weeks];
-// u wcześniaków w wieku terminu porodu sieci czuciowe mają układ dorosły, a domyślnej nie widać [s:fransson2007-sensory-networks-present-dmn-absent].
-// W starości sieci tracą odrębność: czuciowe równo od dwudziestki, asocjacyjne od około 50 lat szybciej
-// [s:chan2014-association-segregation-falls-faster-after-50] [s:andrewshanna2007-default-disrupted-visual-spared]; istota szara kory późno
-// dojrzewającej starzeje się szybciej i jest bardziej podatna na zanik, z przyśrodkowym płatem skroniowym jako nazwanym wyjątkiem
-// [s:douaud2014-late-developing-network-degenerates-faster] [s:tamnes2013-last-in-first-out-with-mtl-exception], więc sieci asocjacyjne
-// tracą razem, domyślna tylko trochę więcej, bez lustra dojrzewania. Sieć limbiczna (kora oczodołowo-czołowa przyśrodkowa i biegun skroniowy,
-// które Tamnes i Sydnor liczą do kory dojrzewającej późno i zmieniającej się w starości) idzie z asocjacyjnymi. Niedojrzała sieć szarzeje i przygasa.
-// [b przy narodzinach, r w wieku 2 lat, A pełna dojrzałość]
-const W_DOJR: Record<number, number[]> = { 2: [.7, .85, 10], 3: [.7, .85, 10], 4: [.35, .6, 16], 8: [.35, .6, 16], 6: [.3, .55, 17], 5: [.25, .5, 19], 7: [.1, .45, 23], 9: [.25, .5, 21] };
-// ile traci do 90 lat: czuciowe tylko równo od dwudziestki, asocjacyjne i limbiczna głównie po 50
-const W_STAR: Record<number, number[]> = { 2: [.12, 0], 3: [.14, 0], 4: [.1, .26], 8: [.1, .24], 6: [.1, .26], 5: [.1, .28], 7: [.1, .34], 9: [.1, .3] };
-const WIEK: any = { a: 30, inny: false, f: {} as Record<number, number>, t: -1e9, k: 0 };
-function wiekLicz() {
-  const a = WIEK.a; WIEK.inny = a !== 30;
-  for (const n of [...ODD_LINIA, 9]) {
-    const [b, r, A] = W_DOJR[n], [lin, asoc] = W_STAR[n];
-    const dojr = b + (r - b) * sm(cl(a / 2)) + (1 - r) * sm(cl((a - 2) / (A - 2)));
-    WIEK.f[n] = dojr * (1 - lin * cl((a - 20) / 70) - asoc * sm(cl((a - 50) / 40)));
-  }
-}
-{
-  const wiekIn = $('.roj-wiek input') as HTMLInputElement | null, wiekTag = $('.roj-wiek-tag') as HTMLElement | null;
-  const lata = (a: number) => (a === 0 ? 'noworodek' : a === 1 ? '1 rok' : a % 10 >= 2 && a % 10 <= 4 && (a % 100 < 12 || a % 100 > 14) ? a + ' lata' : a + ' lat');
-  wiekIn?.addEventListener('input', () => {
-    WIEK.a = +wiekIn.value; const t = lata(WIEK.a);
-    if (wiekTag) wiekTag.textContent = t;
-    wiekIn.setAttribute('aria-valuetext', t); wiekIn.parentElement!.style.setProperty('--u', String(WIEK.a / 90));
-    WIEK.t = performance.now(); wiekLicz(); kick();
-  });
-}
 // przed rysowaniem punktów: światło sieci wzrokowej przy ruchu kursora, którego mózg jeszcze nie przewiduje
 function klatkaNowych(now: number) {
-  // światło suwaka wieku: pełne przez 3,5 s od ostatniego ruchu suwaka, przy każdym wieku tak samo, potem gaśnie; zostaje szarość i przygaszenie
-  const od = now - WIEK.t;
-  WIEK.k = CICHO ? (WIEK.t > 0 ? .8 : 0) : od < 3500 ? 1 : od < 5000 ? 1 - (od - 3500) / 1500 : 0;
   PRZ.tlum = MYSZ.typ === 'mouse' && now - MYSZ.t < 350 && !OBROT.drag && !TUG.on && KLv < .01 && !CICHO && MOZG_AKT ? .55 * cl(1 - PRZ.P / .85) * LD.w : 0;
   PRZ.kx = MYSZ.x; PRZ.ky = MYSZ.y;
 }
@@ -2639,17 +2573,10 @@ function frame() {
     if (A.k === 'dyscypliny') al = s2[2] * t;
     const c1 = s1[3], c2 = s2[3];
     let cr = c1[0] + (c2[0] - c1[0]) * q, cg = c1[1] + (c2[1] - c1[1]) * q, cb = c1[2] + (c2[2] - c1[2]) * q, lit = 0;
-    let wiekGl = 0;
+    let wzrGl = 0;
     if (p.X !== undefined && !p.wn && LD.w > .005) {
-      // wiek: niedojrzała albo osłabiona sieć szarzeje i przygasa
-      if ((WIEK.inny || WIEK.k > .01) && p.net > 1 && WIEK.f[p.net] !== undefined) {
-        const f = WIEK.f[p.net], k = 1 - (1 - f) * LD.w, g2 = (1 - k) * .85;
-        al *= .22 + .78 * k; sz *= .75 + .25 * k; cr += (125 - cr) * g2; cg += (116 - cg) * g2; cb += (102 - cb) * g2;
-        // póki czytelnik przesuwa suwak, sieci świecą tak, jak są dojrzałe, więc widać, które już są, a które jeszcze nie
-        wiekGl = WIEK.k * LD.w * f * f; al = Math.min(1, al + .5 * wiekGl); sz *= 1 + .3 * wiekGl;
-      }
       // ruch kursora, którego mózg jeszcze nie przewiduje: sieć wzrokowa świeci, cała, i gaśnie, kiedy ruch staje się przewidywalny
-      if (PRZ.tlum > .01 && wSieci(p, 2)) { al = Math.min(1, al + .5 * PRZ.tlum); wiekGl = Math.max(wiekGl, .8 * PRZ.tlum); }
+      if (PRZ.tlum > .01 && wSieci(p, 2)) { al = Math.min(1, al + .5 * PRZ.tlum); wzrGl = .8 * PRZ.tlum; }
     }
     if (SLOWA_FORMA && p.sl) for (const [n, gi] of p.sl) {
       const sw = WS[n]; if (!sw || sw.forma <= 0) continue;
@@ -2677,7 +2604,7 @@ function frame() {
       }
     }
     // GL: punkt, którego dotyka zabawa Iskry, świeci jak w jej snopie
-    let GL = wiekGl > .06 ? .75 * wiekGl : 0;
+    let GL = wzrGl > .06 ? .75 * wzrGl : 0;
     if (LD.w > .005 && p.net > 1 && !p.med) {
       // ekran startowy: kawałek sieci ciągnięty przez Iskrę i fala po stuknięciu
       const pu = STX.pull;
@@ -3016,7 +2943,7 @@ function obracaj(x: number, y: number) {
 }
 addEventListener('pointerdown', (ev) => {
   OBROT.przeciagnal = false;
-  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek,.roj-wiek')) return;
+  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek')) return;
   if (naSnopie(ev.clientX, ev.clientY)) { TUG.arm = { x: ev.clientX, y: ev.clientY }; return; }
   if (!naMozgu(ev.clientX, ev.clientY)) return;
   OBROT.drag = { x: ev.clientX, y: ev.clientY, t: performance.now(), ruch: 0 }; OBROT.vy = OBROT.vp = 0;
@@ -3026,7 +2953,7 @@ addEventListener('pointerup', () => { if (OBROT.drag) { OBROT.drag = null; docum
 let TY0 = 0, TX0 = 0, TGEST = false;
 addEventListener('touchstart', (ev) => {
   TY0 = ev.touches[0].clientY; TX0 = ev.touches[0].clientX; TGEST = false;
-  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek,.roj-wiek') && naMozgu(TX0, TY0);
+  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek') && naMozgu(TX0, TY0);
 }, { passive: true });
 addEventListener('touchend', () => { if (OBROT.drag) { OBROT.drag = null; kick(); } OBROT.dotyk = false; }, { passive: true });
 addEventListener('touchmove', (ev) => {
@@ -3095,7 +3022,7 @@ addEventListener('click', (ev) => {
   const el = ev.target as HTMLElement;
   if (OBROT.przeciagnal) { OBROT.przeciagnal = false; return; }
   if (performance.now() - TUG.end < 300) return;
-  if (el.closest('a,button,.roj-dymek,.roj-wiek')) return;
+  if (el.closest('a,button,.roj-dymek')) return;
   let n = naSieci(ev.clientX, ev.clientY); if (!n) { dymekZamknij(); return; }
   // w grze za jej światłem miejsce wspólne kilku sieci liczy się dla sieci, na którą Iskra świeci
   if (ST.mode === 'wskazuje' && WSK.cel && n !== WSK.cel && NA_PKT && wSieci(NA_PKT, WSK.cel)) n = WSK.cel;
@@ -3190,7 +3117,7 @@ DYM.addEventListener('pointercancel', puscChwyt);
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') dymekZamknij(); });
 addEventListener('scroll', () => { if (DYM_N && Math.abs(scrollY - DYM_Y) > 40) dymekZamknij(); }, { passive: true });
 addEventListener('resize', dymekZamknij);
-addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag || TUG.on) return; const nad = (ev.target as HTMLElement).closest('a,button,.roj-wiek'); document.body.style.cursor = !nad && naSnopie(ev.clientX, ev.clientY) ? 'grab' : naSieci(ev.clientX, ev.clientY) && !nad ? 'pointer' : ''; }, { passive: true });
+addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag || TUG.on) return; const nad = (ev.target as HTMLElement).closest('a,button'); document.body.style.cursor = !nad && naSnopie(ev.clientX, ev.clientY) ? 'grab' : naSieci(ev.clientX, ev.clientY) && !nad ? 'pointer' : ''; }, { passive: true });
 addEventListener('pageshow', () => { PUSZCZ = 0; kick(); });
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) e.target.classList.add('in');
