@@ -2,15 +2,16 @@
 import Base from '../layouts/Base.astro';
 import '../styles/karta-strony.css';
 ---
-<Base title="Prywatność · kogni.pl" activePage="prywatnosc" description="Jakie dane zostają po wizycie na kogni.pl: dzienniki odwiedzin GitHuba i to, o co prosisz w przeglądarce.">
+<Base title="Prywatność · kogni.pl" activePage="prywatnosc" description="Jakie dane zostają po wizycie na kogni.pl: licznik odwiedzin na moim hostingu, dzienniki odwiedzin GitHuba i to, o co prosisz w przeglądarce.">
 
 <div class="ostronie">
   <h1>Prywatność</h1>
 
   <div class="ostronie-card">
-    <p class="ostronie-lead">Strona nie zapisuje ciasteczek, a czcionki, skrypty i obrazy ładuje z własnego adresu.</p>
+    <p class="ostronie-lead">Strona nie zapisuje ciasteczek, a czcionki, skrypty i obrazy ładuje z kogni.pl i stats.kogni.pl.</p>
     <div class="ostronie-line" aria-hidden="true"></div>
     <p class="ostronie-txt">Prowadzę ją sam. W przeglądarce zostaje tylko Twój wybór animacji.</p>
+    <p class="ostronie-txt">Odwiedziny liczy program Matomo, który działa na moim hostingu w OVH, pod adresem stats.kogni.pl. Zapisuje, które strony otwierasz, skąd przychodzisz, w które linki do innych stron klikasz, z jakiego kraju (ustala go po adresie IP) oraz jakiego urządzenia i przeglądarki używasz, a Twój adres IP skraca o dwa ostatnie bajty, zanim go zapisze.</p>
     <p class="ostronie-txt">Stronę udostępnia GitHub. Dla bezpieczeństwa zapisuje adres IP każdej wizyty, jak opisuje to jego <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">oświadczenie o prywatności</a>.</p>
   </div>
 </div>
