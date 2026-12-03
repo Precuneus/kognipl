@@ -355,18 +355,18 @@ function dojscia(konce, cel) {
 const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, uniforms: { ...U, uBase: { value: new THREE.Color('#b9a888') } },
   vertexShader: `#include <clipping_planes_pars_vertex>
-    attribute float aB; attribute float aN; attribute float aFa; varying float vFa; attribute float aSel; attribute float aCel; attribute float aNaw; attribute float aDo; attribute float aDoK; attribute float aDoL; uniform float uKu; uniform float uZdL[2]; uniform float uLatS[2]; uniform float uPred[12]; uniform float uMeas[12]; uniform float uSN[2]; uniform float uSNp[2]; uniform float uWys; uniform float uCelP; uniform float uCelM; uniform float uNawP; attribute float aReg; uniform float uWskId; uniform float uWskH; uniform float uReg[8]; varying float vWsk; varying float vRo; varying float vSel; attribute float aMy; uniform float uMyA[11]; uniform vec3 uMyK[11]; uniform float uMyOn; uniform float uMyW; uniform float uMyF[11]; uniform float uDrF[12]; uniform float uDrB[12]; uniform float uDrG[12]; uniform float uDrW[12]; attribute float aDr; attribute float aDrS; varying float vDrS; varying vec3 vDrK; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF;
+    attribute float aB; attribute float aN; attribute float aFa; varying float vFa; attribute float aSel; attribute float aCel; attribute float aNaw; attribute float aDo; attribute float aDoK; attribute float aDoL; uniform float uKu; uniform float uZdL[2]; uniform float uLatS[2]; uniform float uPred[12]; uniform float uMeas[12]; uniform float uSN[2]; uniform float uSNp[2]; uniform float uWys; uniform float uCelP; uniform float uCelM; uniform float uNawP; attribute float aReg; uniform float uWskId; uniform float uWskH; uniform float uReg[8]; varying float vWsk; varying float vRo; varying float vSel; attribute float aMy; uniform float uMyA[11]; uniform vec3 uMyK[11]; uniform float uMyOn; uniform float uMyW; uniform float uMyF[11]; uniform float uDrF[12]; uniform float uDrB[12]; uniform float uDrG[12]; uniform float uDrW[12]; attribute float aDr; attribute float aFok; varying vec3 vDrK; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF;
     varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vS; varying float vSN;
     void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vec4 mvPosition = mv;
       #include <clipping_planes_vertex>
-      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vS = aB; vSel = aSel; vFa = aFa; vWsk = (aReg > 0.5 && (abs(aReg - uWskId) < 0.5 || (aReg > 6.5 && abs(uWskId - 6.0) < 0.5)) && (uWskH == 0.0 || uWskH*position.x > 0.0)) ? 1.0 : 0.0; vRo = uReg[int(aReg + 0.5)]; int my = int(aMy + 0.5); vMyA = uMyOn*uMyA[my]*((uMyW > 0.5 && abs(aMy - uMyW) > 0.5) ? 0.45 : 1.0); vMyK = uMyK[my]; vMyP = uMyOn*step(0.5, aMy); vMyG = (uMyW > 0.5 && abs(aMy - uMyW) < 0.5) ? uMyOn : 0.0; int dr = int(aDr + 0.5); vMyF = max(uMyF[my], uDrF[dr]); vDrS = aDrS; vDrK = vec3(uDrB[dr], uDrG[dr], uDrW[dr]);
+      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vS = aB; vSel = aSel; vFa = aFa; vWsk = (aReg > 0.5 && (abs(aReg - uWskId) < 0.5 || (aReg > 6.5 && abs(uWskId - 6.0) < 0.5)) && (uWskH == 0.0 || uWskH*position.x > 0.0)) ? 1.0 : 0.0; vRo = uReg[int(aReg + 0.5)]; int my = int(aMy + 0.5); vMyA = uMyOn*uMyA[my]*((uMyW > 0.5 && abs(aMy - uMyW) > 0.5) ? 0.45 : 1.0); vMyK = uMyK[my]; vMyP = uMyOn*step(0.5, aMy); vMyG = (uMyW > 0.5 && abs(aMy - uMyW) < 0.5) ? uMyOn : 0.0; int dr = int(aDr + 0.5); vMyF = aFok; vDrK = vec3(uDrB[dr], uDrG[dr], uDrW[dr]);
       int h = position.x > 0.0 ? 6 : 0; int b = aB < 0.0 ? -1 : aB < ${PASMA[0]} ? 0 : aB < ${PASMA[1]} ? 1 : aB < ${PASMA[2]} ? 2 : aB < ${PASMA[3]} ? 3 : 4;
       vPr = b < 0 ? 0.0 : uPred[h + b]; vMe = b < 0 ? 0.0 : uMeas[h + b]; vSN = aN*uSN[position.x > 0.0 ? 1 : 0];
       vPr += aNaw*uNawP + aCel*uCelP; vMe += aCel*uCelM;
       float dociera = max(aDo, aDoK*uKu); vMe = vMe*dociera + aDoL*(uZdL[position.x > 0.0 ? 1 : 0] + 0.6*uLatS[position.x > 0.0 ? 1 : 0]); vSN *= max(dociera, aDoL); vPr += 0.8*aN*uSNp[position.x > 0.0 ? 1 : 0]*max(dociera, aDoL); if (aReg > 6.5) vSN += uWys;   // measurement only where a drawn fibre arrives; the lateral tracts bring the large surprise on
       gl_Position = projectionMatrix*mv; }`,
   fragmentShader: `#include <clipping_planes_pars_fragment>
-    uniform float uKu; uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; varying float vSel; varying float vFa; varying float vWsk; varying float vRo; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF; varying float vDrS; varying vec3 vDrK; uniform float uMyV; uniform float uTnij;
+    uniform float uKu; uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; varying float vSel; varying float vFa; varying float vWsk; varying float vRo; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF; varying vec3 vDrK; uniform float uMyV; uniform float uTnij;
     varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vS; varying float vSN;
     float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
     void main(){
@@ -375,13 +375,13 @@ const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       }
       float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);
       float beta = 0.55 + 0.45*sin(6.2832*(vS*2.5 - uFb*uT));
-      float grain = hash(floor(vP*0.9) + floor(uT*uFg));
+      float grain = hash(floor(vP*(uMyV > 0.001 ? 2.6 : 0.9)) + floor(uT*uFg));   // finer cells in the film's close shots, where millimetre cells read as a mosaic
       float me = vMe*uWM*(0.55 + 0.45*grain), pr = max(vPr, 0.16)*uWP*beta*(1.0 - 0.7*clamp(vMe*uWM + vSN*uWM - 0.25, 0.0, 1.0)); // predictions in every area, stronger on the body map's active bands
       vec3 c = mix(uBase, vec3(0.86, 0.78, 0.62), 0.38*vRo); c = mix(c, vec3(0.86, 0.78, 0.62), 0.18*vMyP); c = mix(c, vMyK, clamp(vMyA, 0.0, 1.0)*0.38); c = mix(c, uBeta, clamp(pr*0.9,0.0,1.0)); c = mix(c, uGamma, clamp(me + vSN*(0.6+0.3*grain)*uWM,0.0,1.0));
       float a = (0.035 + 0.40*f + 0.34*vFa*(1.0 - f))*0.2 + 0.28*pr*0.4 + 0.45*me + 0.38*vSN*uWM + 0.36*vRo + 0.06*vMyP + 0.2*clamp(vMyA, 0.0, 1.0);   // the crowns of the gyri a little denser
       float s = clamp(vSel, 0.0, 1.0); c = mix(c, vec3(0.94, 0.75, 0.38), s*0.85); a = min(1.0, a + 0.55*s); c = mix(c, vec3(0.93, 0.76, 0.42), vWsk*0.5); a = min(1.0, a + 0.35*vWsk); c = mix(c, vec3(0.93, 0.76, 0.42), vMyG*0.5); a = min(1.0, a + 0.3*vMyG); // the selected region: a gold rim, the flow running inside it
-      if (uMyV > 0.001) { float fo = clamp(vMyF, 0.0, 1.0), vv = min(1.0, uMyV/0.7); c = mix(c, vec3(1.0, 0.91, 0.72), 0.72*uMyV*fo); c = mix(c, uBeta*1.15, 0.6*fo*vDrK.x); c = mix(c, uGamma*1.1, 0.6*fo*vDrK.y); c = mix(c, vec3(1.0), 0.7*fo*vDrK.z);
-        c *= 1.0 - 0.6*uMyV*fo*smoothstep(0.35, 0.9, vDrS); a = mix(a, 0.5*a + 0.02*f, vv*(1.0 - fo)) + uMyV*fo*(0.5 + 0.3*f + 0.2*max(vDrK.x, max(vDrK.y, vDrK.z))); }   // a shot: its regions light near white, a dark seam between neighbours, each flushing with what reaches it; the rest of the glass keeps half its light, so the brain stays in view
+      if (uMyV > 0.001) { float fo = smoothstep(0.36, 0.44, vMyF), vv = min(1.0, uMyV/0.7); c = mix(c, vec3(1.0, 0.91, 0.72), 0.5*uMyV*fo); c *= mix(1.0, 0.5 + 0.45*max(0.0, dot(normalize(vN), normalize(vec3(-0.3, 0.55, 0.78)))) + 0.15*f, uMyV*fo);   // lit, and shaded by the folds under a light from above c = mix(c, uBeta*1.15, 0.6*fo*vDrK.x); c = mix(c, uGamma*1.1, 0.6*fo*vDrK.y); c = mix(c, vec3(1.0), 0.7*fo*vDrK.z);
+        a = mix(a, 0.5*a + 0.02*f, vv*(1.0 - fo)) + uMyV*fo*(0.3 + 0.45*f + 0.25*max(vDrK.x, max(vDrK.y, vDrK.z))); }   // a shot: its regions light near white, a dark seam between neighbours, each flushing with what reaches it; the rest of the glass keeps half its light, so the brain stays in view
       gl_FragColor = vec4(c, a); }`
 }));
 kora.renderOrder = 2; sB.add(kora);
@@ -407,7 +407,7 @@ kora.renderOrder = 2; sB.add(kora);
         vPr = uPred[i]; vMe = uMeas[i]; vec4 mv = modelViewMatrix*vec4(position,1.0);
         vF = (1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z))*(1.0 - min(1.0, uFibV/0.7));   // the far side of the brain fades, so near and far read apart; a close shot leaves the atlas's bundles out
         gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; uniform float uFibV;
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; uniform float uFibV; uniform float uMyOn;
       varying float vD; varying float vK; varying float vPr; varying float vMe; varying float vF; varying float vL; varying float vB; varying float vZ; varying float vZa; varying float vZb; varying float vWz; varying float vWc; varying float vWy;
       float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/0.003))*exp(-u/0.025); }   // a volley at one point: rising over a few milliseconds, fading over tens
       float paczka(float d, float L, float t, float t0, float t1, float kon){ if (d < 0.0 || d > L) return 0.0; return obw(t - (t0 + (t1 - t0)*d/L)); }   // it reaches each point of L millimetres in turn
@@ -429,7 +429,7 @@ kora.renderOrder = 2; sB.add(kora);
           if (vK > 0.5 && vK < 1.5 && vZ > 0.012) up *= exp(-(vZ - 0.012)/0.004);
           if (vK > 1.5 && abs(vB - vZb) < 0.5) rv = max(rv, paczka(vD, vL, vZ, 0.023, 0.028, 0.06)); }                  // the correction from the cerebellum climbs to the cortex
         c += ((uGamma*2.6 + vec3(0.15))*up*uWM + (uBeta*2.6 + vec3(0.15))*rv*uWP)*vZa*vF;
-        gl_FragColor = vec4(c, 1.0 - min(1.0, uFibV/0.7)); }` });   // a shot's veil thins the bundles' alpha as well: additive lines write full alpha into the transparent canvas
+        gl_FragColor = vec4(c, (1.0 - uMyOn)*(1.0 - smoothstep(0.0, 0.12, uFibV))); }` });   // veiled, the lines add light and write no alpha, so they never darken the page   // a shot's veil thins the bundles' alpha as well: additive lines write full alpha into the transparent canvas
   const l = new THREE.LineSegments(g, m); l.renderOrder = 1; l.frustumCulled = false; sB.add(l); }
 
 const kula = (p, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), new THREE.MeshBasicMaterial({ color: BETA.clone(), transparent: true, opacity: 0.4, depthWrite: false, depthTest: false })); m.position.copy(p); m.renderOrder = 4; sB.add(m); return m; };
@@ -1168,7 +1168,7 @@ function budujPetle(buf) {
     vertexShader: `attribute float aS; attribute float aS2; attribute float aSL; attribute float aSL2; attribute float aG; attribute float aH; attribute float aPa; uniform float uZd[2]; uniform float uZdA[2]; uniform float uZdB[2]; uniform float uLatS[2]; uniform float uDz; uniform float uFibV; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
       void main(){ int hh = int(aH + 0.5); bool noga = uZdB[hh] < 1.5; vS = noga ? aS2 : aS; vSL = noga ? aSL2 : aSL; vSh = aS; vLs = uLatS[hh]; vOk = (aPa > 1.5 || (noga ? aPa < 0.5 : aPa > 0.5)) ? 1.0 : 0.0; vG = aG; vZ = uZd[hh]; vA = uZdA[hh]; vec4 mv = modelViewMatrix*vec4(position,1.0);
         vF = (1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z))*(1.0 - min(1.0, uFibV/0.7)); gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uWP; uniform float uWM; uniform float uT; uniform float uFg; uniform float uKu; uniform float uFibV; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uWP; uniform float uWM; uniform float uT; uniform float uFg; uniform float uKu; uniform float uFibV; uniform float uMyOn; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
       void main(){
         float t0 = vG < 0.5 ? 0.002 : vG < 1.5 ? 0.008 : vG < 2.5 ? 0.013 : 0.005, t1 = vG < 0.5 ? 0.008 : vG < 1.5 ? 0.013 : vG < 2.5 ? 0.023 : 0.025;   // into the pons, across to the cerebellum, back to the thalamus; the lateral tracts outward
         float fr = clamp((vZ - t0)/(t1 - t0), 0.0, 1.0)*vSL, kon = vG > 2.5 ? 0.06 : 0.05;
@@ -1180,7 +1180,7 @@ function budujPetle(buf) {
         if (vG > 2.5 && vS < 9.0e4) { float ub = vZ - (0.030 + 0.020*(1.0 - clamp(vS/vSL, 0.0, 1.0))); bl = ub < 0.0 ? 0.0 : 1.45*(1.0 - exp(-ub/0.003))*exp(-ub/0.025); if (ub > 0.0) pk *= exp(-ub/0.004); }
         bool back = vG > 1.5 && vG < 2.5;                                       // what comes back out of the cerebellum is the correction
         vec3 col = back ? uBeta*1.3 + vec3(0.15) : uGamma*1.1;
-        gl_FragColor = vec4((uDim*0.08 + col*pk*amp*(back ? uWP : uWM) + (uBeta*1.3 + vec3(0.15))*bl*amp*uWP + uGamma*st*0.6*uWM)*vF, 1.0 - min(1.0, uFibV/0.7)); }` }));
+        gl_FragColor = vec4((uDim*0.08 + col*pk*amp*(back ? uWP : uWM) + (uBeta*1.3 + vec3(0.15))*bl*amp*uWP + uGamma*st*0.6*uWM)*vF, (1.0 - uMyOn)*(1.0 - smoothstep(0.0, 0.12, uFibV))); }` }));
   l.renderOrder = 1; l.frustumCulled = false; sB.add(l);
   dojscia(konce, aDoL); geo.attributes.aDoL.needsUpdate = true; dirty = true; LATK = konce; zlaczCS(); PETLE_W = Wl; zbudujMysl();
   { const c = srodek((i) => aN[i] > 0 && aDoL[i] > 0.3);
@@ -1194,7 +1194,7 @@ const wczytajKuchnie = () => kuP || (kuP = gz('kuchnia').then(budujKuchnie, () =
 const SOLID_KU = new Set(['CaH', 'Pu', 'GPe', 'GPi', 'STH', 'SNc', 'SNr', 'VA', 'VL', 'MD', 'VPL', 'MoTg']);   // the nuclei a drawn loop runs through, and the two bodies on the body's own pathway
 const KOL_J = { CaH: '#dcc48c', CaB: '#c4ad7a', Pu: '#d2b077', NAC: '#b39a68', GPe: '#aaa3ba', GPi: '#cbc4da', STH: '#d99f8c', SNc: '#9d8bc0', SNr: '#a79eac', VTA: '#9d8bc0', VA: '#a9b99b', VL: '#bccaa9', MD: '#93a888', VPL: '#cdd8bd', MoTg: '#c2b193', CbDN: '#b9c0a0', PnBa: '#cbbfa8', Hip: '#c2bfae' };   // light enough to read as bodies against the dark glass, a hue per group
 const SKROT = { 6: 'CaH', 7: 'CaB', 9: 'Pu', 10: 'NAC', 11: 'GPe', 12: 'GPi', 45: 'STH', 142: 'SNc', 143: 'SNr', 144: 'VTA', 36: 'VPL', 125: 'MoTg', 63: 'CbDN', 122: 'PnBa', 34: 'VA', 35: 'VL', 30: 'MD', 105: 'Hip' };
-function czytajSiatki(buf, dv, q, SOLID) {   // bodies cut from the Atlas's volume: a count, then code, hemisphere, vertices and faces for each
+function czytajSiatki(buf, dv, q, SOLID, gladz) {   // bodies cut from the Atlas's volume: a count, then code, hemisphere, vertices and faces for each
   const nm = dv.getUint32(q, true); q += 4; const grupa = new THREE.Group(), siatki = [], sr = {}, rr = {};
   for (let k = 0; k < nm; k++) {
     const kod = buf[q], h = dv.getInt8(q + 1), n = dv.getUint32(q + 2, true), f = dv.getUint32(q + 6, true); q += 10;
@@ -1202,6 +1202,10 @@ function czytajSiatki(buf, dv, q, SOLID) {   // bodies cut from the Atlas's volu
     const ix = n < 65536 ? new Uint16Array(buf.buffer.slice(q, q + f * 6)) : new Uint32Array(buf.buffer.slice(q, q + f * 12)); q += f * (n < 65536 ? 6 : 12);
     const ps = new Float32Array(n * 3); const c = new THREE.Vector3(); for (let i = 0; i < n * 3; i++) ps[i] = p16[i] / 10;
     for (let i = 0; i < n; i++) c.add(new THREE.Vector3(ps[i * 3], ps[i * 3 + 1], ps[i * 3 + 2])); c.divideScalar(n || 1);
+    if (gladz) { const nb = Array.from({ length: n }, () => new Set()), tmp = new Float32Array(n * 3);   // the film's hippocampus: its voxel steps smoothed away, shrinking and swelling in turn (Taubin), so it keeps its size and shades without speckle
+      for (let t = 0; t < ix.length; t += 3) { const a = ix[t], b = ix[t + 1], e = ix[t + 2]; nb[a].add(b).add(e); nb[b].add(a).add(e); nb[e].add(a).add(b); }
+      for (let it = 0; it < 16; it++) { const lam = it % 2 ? -0.53 : 0.5; for (let i = 0; i < n; i++) { let sx = 0, sy = 0, sz = 0, k = 0; for (const j of nb[i]) { sx += ps[j * 3]; sy += ps[j * 3 + 1]; sz += ps[j * 3 + 2]; k++; }
+        for (let d = 0; d < 3; d++) tmp[i * 3 + d] = k ? ps[i * 3 + d] + lam * ([sx, sy, sz][d] / k - ps[i * 3 + d]) : ps[i * 3 + d]; } ps.set(tmp); } }
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(ps, 3)); gg.setIndex(new THREE.BufferAttribute(ix, 1)); gg.computeVertexNormals();
     const s = SKROT[kod]; sr[s + (h < 0 ? 'L' : 'R')] = c;
     const m = new THREE.Mesh(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
@@ -1259,8 +1263,8 @@ function budujKuchnie(buf) {
   const wlokna = new THREE.LineSegments(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { ...U, uCS: { value: uCS } },
     vertexShader: `attribute float aD; attribute float aK; attribute float aH; attribute float aJ; uniform float uCS[6]; varying float vD; varying float vW; varying float vKk; varying float vJ;
       void main(){ vD = aD; vKk = aK; vJ = aJ; vW = uCS[int(aH + 0.5)*3 + int(aK + 0.5)]; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; uniform float uCelM; varying float vD; varying float vW; varying float vKk; varying float vJ;
-      void main(){ float b = 0.5 + 0.5*sin(6.2832*(vD/26.0 + uFb*uT)); float g = vKk < 0.5 ? pow(0.5 + 0.5*sin(6.2832*(vD/9.0 + uFg*uT)), 9.0)*uCelM*vJ : 0.0; gl_FragColor = vec4(uDim*0.05 + uBeta*b*vW*uWP*0.34 + uGamma*g*uWM*1.4, 1.0); }` }));
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; uniform float uCelM; uniform float uMyOn; varying float vD; varying float vW; varying float vKk; varying float vJ;
+      void main(){ float b = 0.5 + 0.5*sin(6.2832*(vD/26.0 + uFb*uT)); float g = vKk < 0.5 ? pow(0.5 + 0.5*sin(6.2832*(vD/9.0 + uFg*uT)), 9.0)*uCelM*vJ : 0.0; gl_FragColor = vec4(uDim*0.05 + uBeta*b*vW*uWP*0.34 + uGamma*g*uWM*1.4, 1.0 - uMyOn); }` }));   // in Odpływanie myślami the fibres add light only: their near-black, written opaque, read as dark strokes through a faint body
   wlokna.renderOrder = 1; wlokna.frustumCulled = false; sB.add(wlokna);
   const { grupa, siatki, sr, rr } = czytajSiatki(buf, dv, q, SOLID_KU);
   // the loops' arms: a gentle arc from nucleus to nucleus, bowed away from the midline
@@ -1350,6 +1354,19 @@ const DRKOD = { pcc: 1, rsc: 3, phg: 4, mpfc: 5, vmpfc: 6, dmpfc: 7, ang: 8, tpj
 { const aMy = new Float32Array(nv);
   for (let i = 0; i < nv; i++) { const s = siec[i]; aMy[i] = s === 1 || s === 2 ? 1 : s === 3 || s === 4 ? 2 : s === 5 || s === 6 ? 3 : s === 7 || s === 8 ? 4 : s === 9 || s === 10 ? 5 : s >= 11 && s <= 13 ? 6 : s === 15 ? 7 : s === 16 ? 8 : s === 17 ? 9 : 0; }
   geo.setAttribute('aMy', new THREE.BufferAttribute(aMy, 1)); }
+// a shot's light on the cortex: each vertex takes the focus of its network or region, the field is spread over the mesh's neighbours and
+// cut at an even contour in the fragment, so a lit patch has a round edge and no holes where a vertex fell outside its mask
+let SAS = null; const sasiedzi = () => SAS || (SAS = (() => { const ix = geo.index.array, zb = Array.from({ length: nv }, () => new Set());
+  for (let t = 0; t < ix.length; t += 3) { const p = ix[t], q = ix[t + 1], r = ix[t + 2]; zb[p].add(q).add(r); zb[q].add(p).add(r); zb[r].add(p).add(q); }
+  const off = new Uint32Array(nv + 1); for (let i = 0; i < nv; i++) off[i + 1] = off[i] + zb[i].size; const nb = new Uint32Array(off[nv]); for (let i = 0; i < nv; i++) nb.set([...zb[i]], off[i]);
+  return { off, nb }; })());   // built on the film's first frame, so the other scenes pay nothing for it
+geo.setAttribute('aFok', new THREE.BufferAttribute(new Float32Array(nv), 1).setUsage(THREE.DynamicDrawUsage));
+const FOK = { kl: '', a: new Float32Array(nv), b: new Float32Array(nv) };
+function fokKory() { const my = geo.attributes.aMy.array, dr = geo.attributes.aDr.array, sz = geo.attributes.aDrS.array, F = U.uMyF.value, D = U.uDrF.value;
+  const kl = Array.from(F, (x) => x.toFixed(2)).join() + '|' + Array.from(D, (x) => x.toFixed(2)).join(); if (kl === FOK.kl) return; FOK.kl = kl;
+  let a = FOK.a, b = FOK.b; for (let i = 0; i < nv; i++) { const d = D[dr[i] | 0] || 0; a[i] = Math.max(F[my[i] | 0] || 0, sz[i] && d > 0 ? 0.55 * d : d); }   // a seam between two regions dips, so neighbours stay apart
+  const { off, nb } = sasiedzi(); for (let it = 0; it < 6; it++) { for (let i = 0; i < nv; i++) { let s = 2 * a[i], n = 2; for (let k = off[i]; k < off[i + 1]; k++) { s += a[nb[k]]; n++; } b[i] = s / n; } const c = a; a = b; b = c; }
+  const at = geo.attributes.aFok; at.array.set(a); at.needsUpdate = true; }
 for (const c of Object.values(MYKOD)) U.uMyK.value[c].set('#efe2c4');   // a patch in play brightens toward warm light
 // a place on the cortex: the vertex of the patch nearest the patch's middle, in each hemisphere
 const naKorze = (test) => { const c = srodek(test), o = { L: null, R: null }, d = { L: 1e9, R: 1e9 };
@@ -1495,7 +1512,7 @@ function czytajDrogi(buf) { const dv = new DataView(buf.buffer); let q = 4; cons
     for (const c of cnt) { o[name].push(Array.from(pts.subarray(a * 3, (a + c) * 3), (v) => v / 10)); a += c; } }
   return o; }
 const wczytajDrogi = () => drP || (drP = gz('mysl_drogi').then((buf) => { DROGI_M = czytajDrogi(buf); if (MYR && MYR.bezD) { for (const r of MYR) { sB.remove(r.l); r.l.geometry.dispose(); r.l.material.dispose(); } MYR = null; } zbudujMysl(); }, () => { drP = null; }));
-const wczytajMysl = () => myP || (myP = gz('myslenie').then((buf) => { HIPD = czytajSiatki(buf, new DataView(buf.buffer), 0, new Set(['Hip'])); HIPD.grupa.visible = false; zbudujMysl(); }).catch(() => { myP = null; }));   // a failed load is tried again on the next visit
+const wczytajMysl = () => myP || (myP = gz('myslenie').then((buf) => { HIPD = czytajSiatki(buf, new DataView(buf.buffer), 0, new Set(['Hip']), true); HIPD.grupa.visible = false; zbudujMysl(); }).catch(() => { myP = null; }));   // a failed load is tried again on the next visit
 setTimeout(() => { if (!PETLE_W) bezPetli = true; if (!DROGI_M) bezDrog = true; zbudujMysl(); }, 8000);   // the cingulum's fibres wait for petle.bin; past 8 s the routes take arcs and a late file rebuilds them
 function miejsceM(k) {   // a place of the routes, in the right hemisphere
   const J = (s) => (HIPD && HIPD.sr[s + 'R']) || (KUD && KUD.sr[s + 'R']), v = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -1591,7 +1608,7 @@ function myslKlatka(M, tl, p, uT) {
   // the routes: each segment end coloured from its route's event now and the blue front returning
   if (MYR) for (let ri = 0; ri < MYR.length; ri++) { const r = MYR[ri], eA = biezace(EV_A[ri], tl), eB = biezace(EV_B[ri], tl), C = r.C; let mx = 0;
     for (let j = 0; j < r.U.length / 3; j++) for (let s = 0; s < 2; s++) { const d = r.U[j * 3 + s], L = r.U[j * 3 + 2], u = d / L, o = (j * 2 + s) * 3;
-      const a = natez(eA, u, tl), b = natez(eB, u, tl), dd = eA && eA[5] ? L - d : d; let R = 0.05, Gc = 0.045, Bc = 0.04; mx = Math.max(mx, a, b);
+      const a = natez(eA, u, tl), b = natez(eB, u, tl), dd = eA && eA[5] ? L - d : d; let R = 0.2, Gc = 0.17, Bc = 0.13;   // an idle stretch in the glass's warm tone, so a route never stands as a black tube mx = Math.max(mx, a, b);
       if (a > 0.003) { const k = eA[3];
         if (k === 0 || k === 4 || k === 6) { const g = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 9 - 12 * uT)), 9), v = Math.min(1.4, a * g * 1.6) * wM; R += GAMMA.r * v; Gc += GAMMA.g * v; Bc += GAMMA.b * v; }
         else if (k === 1 || k === 5) { const v = Math.min(1.2, a * (0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 26 - 3 * uT))) * 1.4) * wP; R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; }
@@ -1630,9 +1647,9 @@ const BEAT_M = (tl) => (tl < 8.9 ? 'odplyw' : tl < 15.6 ? 'wspomnienie' : tl < 1
 const zlotoM = (tl) => { const dd = DYMKI.find((x) => tl >= x[0] + 0.1 && tl < x[1] + 0.15); if (dd) return dd[3];
   const b = BEAT_M(tl); return b === 'plan' ? (tl < 30.4 ? 'Hip' : 'cn') : b === 'decyzja' ? (tl < po(20.97) ? 'cn' : 'smn') : { odplyw: 'dmA', wspomnienie: 'Hip', jutro: 'dmC', osoba: 'dmB', chec: tl < 25.2 ? 'sal' : 'VTA', kroki: tl < po(24.6) ? 'Pu' : 'smn', kawa: 'VTA' }[b]; };   // the plan's gold follows the return from the hippocampus; the decision's moves from prefrontal to motor   // in Decyzja the gold moves from the control network, with „Teraz”, to the sensorimotor network as he rises
 const STACJE_M = {
-  dmA: ['sieć domyślna A', 'W modelu ta część przedstawia rdzeń sieci domyślnej. Według Andrews-Hanny i współpracowników (2010) rdzeń tworzą tylna część zakrętu obręczy i przednia przyśrodkowa kora przedczołowa, aktywne, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych.'],   // [s:andrewshanna2010-core-and-two-subsystems]
-  dmC: ['sieć domyślna C', 'W modelu ta część przedstawia podsystem przyśrodkowego płata skroniowego. Tworzą go hipokamp, kora przyhipokampowa, kora retrosplenialna, tylna część dolnego płacika ciemieniowego i brzuszno-przyśrodkowa kora przedczołowa, a jego mapa najbardziej odpowiadała mapom metaanaliz badań nad myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function]
-  dmB: ['sieć domyślna B', 'W modelu ta część przedstawia podsystem grzbietowo-przyśrodkowy. Tworzą go grzbietowo-przyśrodkowa kora przedczołowa, skrzyżowanie skroniowo-ciemieniowe, boczna kora skroniowa i biegun skroniowy, a w zestawieniu 526 metaanaliz jego mapa najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
+  dmA: ['rdzeń sieci domyślnej', 'W modelu rdzeń to część A sieci domyślnej z podziału Yeo i współpracowników na siedemnaście sieci. Według Andrews-Hanny i współpracowników (2010) rdzeń tworzą tylna część zakrętu obręczy i przednia przyśrodkowa kora przedczołowa, aktywne, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych.'],   // [s:andrewshanna2010-core-and-two-subsystems]
+  dmC: ['podsystem przyśrodkowego płata skroniowego', 'W modelu ten podsystem to część C sieci domyślnej z podziału Yeo i współpracowników na siedemnaście sieci. Tworzą go hipokamp, kora przyhipokampowa, kora retrosplenialna, tylna część dolnego płacika ciemieniowego i brzuszno-przyśrodkowa kora przedczołowa, a jego mapa najbardziej odpowiadała mapom metaanaliz badań nad myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function]
+  dmB: ['podsystem grzbietowo-przyśrodkowy', 'W modelu ten podsystem to część B sieci domyślnej z podziału Yeo i współpracowników na siedemnaście sieci. Tworzą go grzbietowo-przyśrodkowa kora przedczołowa, skrzyżowanie skroniowo-ciemieniowe, boczna kora skroniowa i biegun skroniowy, a w zestawieniu 526 metaanaliz jego mapa najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
   cn: ['sieć kontroli', 'Planowanie własnej przyszłości i planowanie przestrzenne angażowały sieć kontroli, pierwsze razem z siecią domyślną, drugie z siecią grzbietową uwagi (Spreng i in. 2010). W spoczynku sieć kontroli łączy się z pasem biegnącym przez jądro ogoniaste i skorupę (Choi, Yeo i Buckner 2012).'],   // [s:spreng2010-autobiographical-planning-dmn] [s:choi2012-frontoparietal-central-band]
   dan: ['sieć grzbietowa uwagi', 'Planowanie przestrzenne angażowało sieć grzbietową uwagi (Spreng i in. 2010). W modelu stąd predykcja wstania biegnie do kory przedruchowej.'],   // [s:spreng2010-autobiographical-planning-dmn]
   sal: ['sieć istotności', 'Według modelu Menona i Uddin sieć istotności przełącza inne sieci wielkoskalowe (Menon i Uddin 2010). W modelu czerwień z wnętrza ciała dociera tu przez wyspę i odrywa postać od zamyślenia.'],   // [s:menon2010-salience-network-switching]
@@ -1673,7 +1690,7 @@ const CZESCI_M = [
 // (0.625 shaves the front to 6 mm before the AC), the veil, the regions in focus]. The camera's tracks run through the keys without stops
 // and without overshoot (monotone cubic Hermite, Fritsch and Carlson), so each move carries its speed into the next; the cuts, the veil and
 // the focus follow the names (NAZ_M). A drag or a cut slider hands the camera to the reader, ↻ hands it back.
-const REZ = { on: false, ost: '', v: 0, fokus: () => 1, naz: '', strony: {}, ki: -1 };
+const REZ = { on: false, ost: '', v: 0, fokus: () => 1, naz: '*', strony: {}, ki: -1 };   // '*': the scene's full list stands until the film names its first moment
 const REG_ATLAS = { pcc: 'obszar-zakret-obreczy-czesc-tylna', rsc: 'obszar-ciesn-zakretu-obreczy', phg: 'obszar-zakret-przyhipokampowy-czesc-tylna', mpfc: 'obszar-zakret-czolowy-gorny', vmpfc: 'obszar-zakret-prosty', dmpfc: 'obszar-zakret-czolowy-gorny', ang: 'obszar-zakret-katowy', tpj: 'obszar-zakret-nadbrzezny', ltc: 'obszar-zakret-skroniowy-srodkowy', tp: 'obszar-biegun-skroniowy' };
 const REG_ET = { pcc: 'tylna część zakrętu obręczy', rsc: 'kora retrosplenialna', phg: 'kora przyhipokampowa', Hip: 'hipokamp', mpfc: 'przednia przyśrodkowa kora przedczołowa', vmpfc: 'brzuszno-przyśrodkowa kora przedczołowa',
   dmpfc: 'grzbietowo-przyśrodkowa kora przedczołowa', ang: 'zakręt kątowy', tpj: 'skrzyżowanie skroniowo-ciemieniowe', ltc: 'boczna kora skroniowa', tp: 'biegun skroniowy' };
@@ -1682,9 +1699,9 @@ const KLATKI = [
   [3.4, [0, -24, 10], -52, 20, 1, 0, 0, 1, 0.25],
   [7.0, [6, -16, 12], -178, 12, 0.78, 0.5, 0, 1, 0.75],
   [8.3, [10, -20, 6], -172, 20, 0.72, 0.5, 0, 1, 0.8],
-  [9.7, [24, -28, -14], -168, -26, 0.5, 0.5, 0.542, 1, 0.85],
-  [11.6, [25, -31, -12], -160, -18, 0.47, 0.5, 0.542, 1, 0.85],
-  [12.5, [20, -36, -2], -172, 6, 0.52, 0.5, 0.3, 1, 0.85],
+  [9.7, [24, -28, -14], -168, -26, 0.5, 0.5, 0, 1, 0.85],
+  [11.6, [25, -31, -12], -160, -18, 0.47, 0.5, 0, 1, 0.85],
+  [12.5, [20, -36, -2], -172, 6, 0.52, 0.5, 0, 1, 0.85],
   [13.9, [6, -46, 18], -178, 16, 0.5, 0.5, 0, 1, 0.85],
   [15.0, [6, -46, 24], -180, 10, 0.74, 0.5, 0, 1, 0.8],
   [18.0, [6, 38, 10], -180, 10, 0.74, 0.5, 0, 1, 0.8],
@@ -1735,7 +1752,8 @@ function rezyserM(tl) {
   U.uMyV.value = v; U.uFibV.value = v; REZ.v = v; REZ.fokus = fokus;
   for (const [id, c] of Object.entries(MYKOD)) U.uMyF.value[c] = fokus(id);
   for (const [id, c] of Object.entries(DRKOD)) U.uDrF.value[c] = fokus(id);
-  if (reduce && i !== REZ.ki) { REZ.ki = i; REZ.strony = {}; REZ.naz = ''; }   // with less motion each shot is cut to, so its names take their sides anew
+  fokKory();
+  if (reduce && i !== REZ.ki) { REZ.ki = i; REZ.strony = {}; REZ.naz = '*'; }   // with less motion each shot is cut to, so its names take their sides anew
   const ids = NAZ_M.filter((n) => tl >= n[1] && tl < n[2]).map((n) => n[0]), kl = ids.join();   // the names of this moment
   if (kl !== REZ.naz) { REZ.naz = kl; const r = RECT.get(cB), xc = r ? r.left - SR.left + r.width / 2 : 0;
     for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
@@ -1744,11 +1762,12 @@ function rezyserM(tl) {
       return nm ? [id, REZ.strony[id], nm] : [id, REZ.strony[id]]; });
     RG.mysl.sloty = null; RG.mysl.pelne = false; }
   const vv = Math.min(1, v / 0.7);   // the veil at full strength from 0.7 on
-  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = (1 - 0.9 * vv * (1 - fokus(mm.userData.s))) * (U.uTnij.value && !wPudle(mm.geometry.boundingSphere.center) ? 0 : 1);   // the bodies out of the shot all but vanish, and the blade takes the bodies it passes
-  if (MYR) for (const r of MYR) { const f = Math.max(fokus(r.skad), fokus(r.dokad), fokus(CEL_M[r.skad] || r.skad), fokus(CEL_M[r.dokad] || r.dokad)); r.l.material.opacity = 0.9 * (1 - 0.95 * vv * (1 - f)) * (1 - vv * (1 - Math.min(1, (r.akt || 0) * 2.5))); } }   // a route shows in a shot while its flow runs
+  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) { const op = Math.max(fokus(mm.userData.s), 1 - smooth(vv * 1.4)) * (U.uTnij.value && !wPudle(mm.geometry.boundingSphere.center) ? 0 : 1); mm.material.uniforms.uOp.value = op; if (D === MYD) mm.visible = op > 0.01; }   // a body the shot does not use leaves it: drawn faint, a voxel mesh reads as stripes   // the bodies out of the shot all but vanish, and the blade takes the bodies it passes
+  if (MYR) for (const r of MYR) { const f = Math.max(fokus(r.skad), fokus(r.dokad), fokus(CEL_M[r.skad] || r.skad), fokus(CEL_M[r.dokad] || r.dokad)); r.l.material.opacity = 0.9 * (1 - 0.95 * vv * (1 - f)) * Math.min(1, 0.08 + (r.akt || 0) * 2.5); }   // a route shows while its flow runs; idle, it all but leaves
+  for (const mm of [...(MYD ? MYD.siatki : []), ...(REGD ? REGD.siatki : [])]) { const mt = mm.material; if (!mm.userData.film) { mm.userData.film = [mt.uniforms.uSol.value, mt.depthWrite]; mt.uniforms.uSol.value = 1; mt.depthWrite = true; } } }   // in the film every body is drawn solid, as the hippocampus is: glass bodies blended their voxel faces in drawing order and read as bricks   // a route shows in a shot while its flow runs
 function zwolnijRez(zostaw) {   // the reader takes the camera (zostaw: the cuts stay where the film left them) or the scene is left
   REZ.on = false; REZ.ost = ''; U.uMyV.value = 0; U.uFibV.value = 0; U.uTnij.value = 0; REZ.v = 0; U.uDrF.value.fill(0); U.uDrB.value.fill(0); U.uDrG.value.fill(0); U.uDrW.value.fill(0); if (REZ.naz !== '*') { REZ.naz = '*'; REZ.strony = {}; RG.mysl.et = ET_MY; RG.mysl.sloty = null; }
-  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = 1; if (MYR) for (const r of MYR) r.l.material.opacity = 0.9;
+  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) { mm.material.uniforms.uOp.value = 1; if (mm.userData.film) { [mm.material.uniforms.uSol.value, mm.material.depthWrite] = mm.userData.film; mm.userData.film = null; } if (D === MYD) mm.visible = true; } if (MYR) for (const r of MYR) r.l.material.opacity = 0.9;
   if (!zostaw) for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); }
   lica(); dirty = true; }
 ctl.addEventListener('start', () => { if (scena === 'mysl' && REZ.on) zwolnijRez(true); });
@@ -1878,8 +1897,8 @@ const etSt = (et) => !et ? null : scena === 'kuchnia' ? (ET_ST[et] || null) : sc
 const ATLAS_ET = { pm: 'obszar-zakret-czolowy-gorny', sma: 'obszar-zakret-czolowy-gorny', dl: 'obszar-zakret-czolowy-srodkowy', kor: 'siec-smn', reka: 'siec-smn', sn: 'siec-van+sn', vis: 'siec-vis', smn: 'siec-smn', dan: 'siec-dan', dmn: 'siec-dmn', dmA: 'siec-dmn', dmB: 'siec-dmn', dmC: 'siec-dmn', cn: 'siec-cn', lim: 'siec-lim', sal: 'siec-sn' };
 const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const idzDoAtlasu = (et) => { const e = RG[scena].et.find((x) => x[0] === et); location.href = '/atlas/#' + (ATLAS_ET[et] || (scena === 'mysl' && REG_ATLAS[et]) || 'obszar-' + slugAtlasu((e && e[2]) || NAZWY[KOD_S[et]] || '')); };
-const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'sieć domyślna C'], ['dmA', 'L', 'sieć domyślna A'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
-  ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'sieć domyślna B'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
+const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'podsystem przyśrodkowego płata skroniowego'], ['dmA', 'L', 'rdzeń sieci domyślnej'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
+  ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'podsystem grzbietowo-przyśrodkowy'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
 RG.mysl = { et: ET_MY, on: [], kl: 'my' };
 const KOD_S = Object.fromEntries(Object.entries(SKROT).map(([a, b]) => [b, +a]));
 let wskazEt = null, nazwy = true;   // the columns of names, switched by the Nazwy button
@@ -1905,12 +1924,12 @@ function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB)
   const txt = (id) => ((sc.et.find((e) => e[0] === id)[2]) || NAZWY[KOD_S[id]]).replace('niskowzg', 'nisko­wzg').replace('przedczo', 'przed­czo');   // a soft hyphen where a narrow column breaks the word
   sc.zaj = { L: [], R: [] };
   if (nazwy && sc.sloty) for (const kol of ['L', 'R']) { const ids = sc.sloty[kol], els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '')));
-    els.forEach((el, i) => { if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
+    els.forEach((el, i) => { el.classList.toggle('pr', kol === 'R'); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
     const suma = els.reduce((a, el) => a + el._sh, 0), luz = dol - gora - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0; let yy = gora + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
     ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], yT = yy + el._sh / 2; el._y = scena === 'mysl' && !reduce && el._y != null && el.classList.contains('on') ? el._y + (yT - el._y) * 0.18 : yT; const y = Math.round(el._y); yy += el._sh + odst;   // in the film a tag glides to its slot as names come and go if (!k) return; sc.zaj[kol].push([y - el._sh / 2, y + el._sh / 2, id]); if (ukryte.has(id)) return;
       const x = Math.round(kol === 'L' ? xl : xr);
       const tr = `translate(${x}px,${y}px) translate(${kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
-      const on = id === krag || zlote.includes(id), ww = on ? 1 : (akt[id] || 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
+      const on = id === krag || zlote.includes(id), ww = on ? 1 : Math.max(akt[id] || 0, scena === 'mysl' && REZ.on ? 0.7 : 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
       el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + sc.kl + id);
       const lx = kol === 'L' ? x + el._sz : x - el._sz, [ax, ay] = k.e, ex = Math.round(ax), ey = Math.round(ay), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);
       s += `<line x1="${lx}" y1="${y}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
