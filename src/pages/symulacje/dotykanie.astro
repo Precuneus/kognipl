@@ -20,7 +20,7 @@ const opis = 'Osoba w skanerze ogląda w goglach salę z położenia obcej osoby
 <div class="app laduje">
   <div class="pasek" id="pasek">
     <h1 class="sym-tytul"><span class="sr">Animacje, scena Dotykanie. </span>Model predykcji i zaskoczenia w mózgu</h1>
-    <nav class="sceny" aria-label="Scena"><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Myślenie</a><a href="/symulacje/dotykanie/" aria-current="page">Dotykanie</a><a href="/symulacje/wkladanie/">Wkładanie</a></nav>
+    <div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Dotykanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Odpływanie myślami</a><a href="/symulacje/dotykanie/" aria-current="page">Dotykanie</a><a href="/symulacje/wkladanie/">Wkładanie</a></nav></div>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -74,13 +74,15 @@ const opis = 'Osoba w skanerze ogląda w goglach salę z położenia obcej osoby
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import O from '../../karty/objetosc.json';
+import { menuScen } from '../../karty/sceny-menu.js';
 
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
 gora(); addEventListener('resize', gora);
 const $ = (i) => document.getElementById(i);
 // a press made before the data has loaded is kept and made once the controls are wired, as on the main page, so no press is lost while the page looks ready
 const kolejka = []; let gotowe = false;
-document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b) return;
+menuScen(document.querySelector('.sym .sceny-menu'));   // the scene menu opens at once, before the data
+document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b || b.classList.contains('sceny-btn')) return;
   e.stopImmediatePropagation(); kolejka.push(b);
   if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');   // the press shows at once
   else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');

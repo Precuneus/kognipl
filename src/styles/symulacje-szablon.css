@@ -28,14 +28,21 @@
 @media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym button[aria-pressed=true]{border-color:var(--candle)}
-.sym .sceny{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
-.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 11px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
+/* the scenes: a button naming the scene playing opens the list of scenes under it (his, 2026-12-03: *Make a different menu for the animacje... When I click I see a list to choose from*) */
+.sym .sceny-menu{position:relative;flex:none}
+.sym .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 12px 0 16px;font:500 13px/1 var(--font-b);color:var(--candle);background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap;min-width:0}
+.sym .sceny-btn .strz{flex:none;width:10px;height:6px;color:#cfc8bb;transition:transform .2s}
+.sym .sceny-btn[aria-expanded=true] .strz{transform:rotate(180deg)}
+@media (hover:hover){.sym .sceny-btn:hover{border-color:rgba(240,192,96,.75)}}
+.sym .sceny{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;padding:4px;box-sizing:border-box;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sym .sceny[hidden]{display:none}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:10px;padding:10px 14px;height:auto;min-height:38px;min-width:0;text-align:left;white-space:nowrap}
 .sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
-@media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
-.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 11px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+@media (hover:hover){.sym .sceny button:hover{color:var(--candle);background:rgba(240,192,96,.08)}}
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:10px;padding:10px 14px;min-height:38px;box-sizing:border-box;white-space:nowrap;display:flex;align-items:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
 .sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
-.sym .sceny a:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .sceny a:focus-visible,.sym .sceny button:focus-visible{outline:2px solid var(--candle);outline-offset:-2px}
 .sym .app>*,.sym .pasek>*{min-width:0}   /* a row wider than the screen scrolls inside itself, never the page */
 .sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
 .sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
@@ -101,8 +108,7 @@
 @media (max-width:760px){.sym .seq{flex-basis:100%}.sym #bPrev .at-podpis{left:0;transform:none}.sym #bNext .at-podpis{left:auto;right:0;transform:none}
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
-.sym .sceny{display:flex;width:100%;box-sizing:border-box}
-.sym .sceny button,.sym .sceny a{flex:1 0 22%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
+.sym .sceny-menu{flex-basis:100%}.sym .sceny-btn{width:100%}.sym .sceny{width:100%}   /* on a phone the menu takes the row, its list as wide */
 .sym .chips{justify-content:flex-start}
 .sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}
@@ -114,7 +120,6 @@
 .sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
 @media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 22px - var(--pod-naglowkiem))}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
-@media (max-width:380px){.sym .sceny button,.sym .sceny a{font-size:11px;padding:8px 2px}}
 .sym .sym-karty{margin:6px 0 18px}
 .sym .sym-zrodla{margin:0 0 28px}
 .sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}

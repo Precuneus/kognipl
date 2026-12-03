@@ -11,7 +11,7 @@ const KARTY_SCEN = {
   kubek: ['Propriocepcja', 'Predykcja', 'Zaskoczenie', 'Bioinformacja'],
   kuchnia: ['Drogi jąder podstawy', 'Działanie celowe i nawykowe', 'Dopaminowe zaskoczenie nagrodą'],
   wstawac: ['Predykcja', 'Zaskoczenie', 'Bioinformacja'],
-  mysl: ['Sieć domyślna', 'Sieć kontroli', 'Sieć grzbietowa uwagi', 'Sieć istotności', 'Spirala jąder podstawy', 'Eksperyment Libeta', 'Dopaminowe zaskoczenie nagrodą'],   // the networks the cascade runs through and the decision; the two drafts show once they are public
+  mysl: ['Sieć domyślna', 'Hipokamp', 'Wyobrażanie przyszłości', 'Konstruowanie innych umysłów', 'Sieć kontroli', 'Sieć grzbietowa uwagi', 'Sieć istotności', 'Spirala jąder podstawy', 'Eksperyment Libeta', 'Dopaminowe zaskoczenie nagrodą'],   // the networks the cascade runs through and the decision; the two drafts show once they are public
 };
 const chipy = Object.fromEntries(Object.entries(KARTY_SCEN).map(([sc, h]) => [sc, h.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean)]));
 const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, otwiera szafkę, wstaje z krzesła i myśli o kawie, a mózg obok pokazuje, jak płyną w nim predykcje, pomiar i zaskoczenie.';
@@ -21,7 +21,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 <div class="app laduje">
   <div class="pasek" id="pasek">
     <h1 class="sym-tytul"><span class="sr">Animacje. </span>Model predykcji i zaskoczenia w mózgu</h1>
-    <div class="sceny" role="group" aria-label="Scena"><button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Myślenie</button><a href="/symulacje/dotykanie/">Dotykanie</a><a href="/symulacje/wkladanie/">Wkładanie</a></div>
+    <div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Chodzenie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" id="sceny" role="group" aria-label="Scena" hidden><button id="sChod" class="sc" aria-pressed="true">Chodzenie</button><button id="sKubek" class="sc" aria-pressed="false">Sięganie</button><button id="sKuchnia" class="sc" aria-pressed="false">Otwieranie</button><button id="sWstawac" class="sc" aria-pressed="false">Wstawanie</button><button id="sMysl" class="sc" aria-pressed="false">Odpływanie myślami</button><a href="/symulacje/dotykanie/">Dotykanie</a><a href="/symulacje/wkladanie/">Wkładanie</a></div></div>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -60,7 +60,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
   ))}
   </div>
 </section>
-<div class="foot sym-zrodla">Ruch biegnie w czasie rzeczywistym i zwalnia w chwili zaskoczenia, żeby było widać, którędy zaskoczenie płynie. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. Rytmy są pokazane wolniej, w tej samej proporcji. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii, ku obszarom bliższym receptorom, przebiegały w paśmie beta, około 14–18 Hz, a wpływy biegnące w górę w pasmach theta, około 4 Hz, oraz gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. U ludzi przy chwycie precyzyjnym rytm beta, 15–30 Hz, płynie między korą a mięśniami dłoni w obu kierunkach, z opóźnieniem około 23 ms w każdą stronę (Witham i in. 2011)<!--[s:witham2011-beta-cmc-both-directions]--><!--[s:witham2011-loop-delays-each-way]-->, a włókna czuciowe wrzecion mięśniowych, jak się wydaje, szczególnie dobrze przewodzą go z mięśni do ośrodkowego układu nerwowego (Baker 2007)<!--[s:baker2007-spindles-expected-actual-beta]-->. U zdrowych młodych mężczyzn na bieżni z dwoma pasami o różnej prędkości sprzężenie rytmu beta między okolicą czuciowo-ruchową a mięśniem piszczelowym przednim, mierzone przy kontakcie pięty z podłożem, słabło na początku przystosowania (Oshima i in. 2026)<!--[s:oshima2026-beta-cmc-drops-at-perturbation]-->. Model przepływu według aktywnego wnioskowania, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. Pętle jąder podstawy według Alexandra, DeLonga i Stricka (1986)<!--[s:alexander1986-motor-loop-through-vlo]--><!--[s:alexander1986-prefrontal-loop-through-va-md]-->, projekcje kory i neuronów dopaminowych do prążkowia według Haber (2003)<!--[s:haber2003-frontal-gradient-into-striatum]--><!--[s:haber2003-ventral-tier-snc-to-dorsal-striatum]-->, spirala prążkowia i neuronów dopaminowych według Haber, Fudge i McFarland (2000)<!--[s:haber2000-shell-core-central-dorsolateral]-->, podział prążkowia na sieci, z jego sprzężenia z korą w spoczynku, według Choi, Yeo i Bucknera (2012)<!--[s:choi2012-seven-network-striatal-zones]-->, kolejność dróg jąder podstawy według modelu Nambu i współpracowników (2002)<!--[s:nambu2002-hyperdirect-first-then-direct]-->, hamowanie w jądrach podstawy według hipotezy Minka (1996)<!--[s:mink1996-inhibit-competing-programs]-->. Pętla móżdżku według Kelly i Stricka (2003)<!--[s:kelly2003-cerebrocerebellar-closed-loops]-->, uczenie się móżdżku z zaskoczenia czuciowego według Tsenga i współpracowników (2007)<!--[s:tseng2007-sensory-prediction-errors-drive-adaptation]-->, badających adaptację sięgania u ludzi. Pęczek skośny czołowy według Cataniego i współpracowników (2012)<!--[s:catani2012-frontal-aslant-tract]-->, pęczek podłużny górny III według Thiebaut de Schotten i współpracowników (2011)<!--[s:thiebautdeschotten2011-slf-iii-ventral-right-lateralized]-->, obręcz według Bubb, Metzler-Baddeley i Aggletona (2018)<!--[s:bubb2018-cingulum-frontal-parietal-course]-->. Aktywność aksonów dopaminowych przed początkiem biegu u myszy według badania (Howe i Dombeck 2016)<!--[s:howe2016-transients-lead-locomotion-initiation]-->, wpływ pobudzania neuronów dopaminowych na chwilę ruchu według badania (Hamilos i in. 2021)<!--[s:hamilos2021-activation-earlier-inhibition-later]-->, działanie dopaminy na drogi prążkowia według przeglądu (Gerfen i Surmeier 2011)<!--[s:gerfen2011-d1-raises-d2-lowers-spn-excitability]-->, odpowiedź neuronów dopaminowych na nagrodę i jej zapowiedź u małp według Schultza, Dayana i Montague'a (1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-monkeys-juice-lever-light]-->. Pierwsza minuta po wstaniu według przeglądu (Harms i in. 2021)<!--[s:harms2021-hr-abrupt-in-first-3s]--><!--[s:harms2021-pressure-nadir-at-8s-baroreflex-recovery]-->, drogi bioinformacji z wnętrza ciała i model EPIC, Embodied Predictive Interoception Coding, według przeglądu (Khalsa i in. 2018)<!--[s:khalsa2018-afferent-pathways]--><!--[s:khalsa2018-epic-predictions-insula]-->. Kora z szablonu MNI ICBM152 2009c (Fonov i in. 2011), obszary z Allen Human Reference Atlas 3D (CC BY 4.0), jądra pod korą z CIT168 (Pauli, Nili i Tyszka 2018, CC BY 4.0), sieci Yeo i in. 2011 w parcelacji Schaefera i in. 2018. Drogi, także korowo-prążkowiowe, z atlasu HCP-1065 (Yeh 2022, CC BY-SA 4.0), dane Human Connectome Project (WU-Minn, Van Essen i Ugurbil). Predykcje hamujące drogi przewidzianej bioinformacji według modelu trasowania predykcyjnego, predictive routing (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Cienkie łuki łączą obszary bez wspólnej drogi w atlasie i pochodzą z modelu. Sieć domyślna po falach ostrych hipokampa u makaków według badania (Kaplan i in. 2016)<!--[s:kaplan2016-ripples-increase-dmn-selectively]--><!--[s:kaplan2016-dmn-rise-lags-ripple-onset]-->, fale ostre według przeglądu (Buzsáki 2015)<!--[s:buzsaki2015-spw-duration-replay-compression]-->, rytm theta hipokampa przy planowaniu drogi według badania (Kaplan i in. 2020)<!--[s:kaplan2020-theta-planning-novel-mazes]-->, planowanie w sieciach domyślnej, kontroli i grzbietowej uwagi według badania (Spreng i in. 2010)<!--[s:spreng2010-autobiographical-planning-dmn]-->, wyobrażanie ruchu według metaanalizy (Hétu i in. 2013)<!--[s:hetu2013-mi-fronto-parietal-m1-not-consistent]-->, przełączanie sieci według modelu Menona i Uddin (2010)<!--[s:menon2010-salience-network-switching]-->, rytm beta przy ruchu według przeglądu (Kilavik i in. 2013)<!--[s:kilavik2013-beta-low-during-movement-rebounds-after]-->, chwila zgłaszanej chęci ruchu, około 150 ms przed nim, według badania (Schurger, Sitt i Dehaene 2012)<!--[s:schurger2012-neural-decision-distinct]-->. Ruch postaci z bazy CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217.</div>
+<div class="foot sym-zrodla">Ruch biegnie w czasie rzeczywistym i zwalnia w chwili zaskoczenia, żeby było widać, którędy zaskoczenie płynie. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. Rytmy są pokazane wolniej, w tej samej proporcji. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii, ku obszarom bliższym receptorom, przebiegały w paśmie beta, około 14–18 Hz, a wpływy biegnące w górę w pasmach theta, około 4 Hz, oraz gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. U ludzi przy chwycie precyzyjnym rytm beta, 15–30 Hz, płynie między korą a mięśniami dłoni w obu kierunkach, z opóźnieniem około 23 ms w każdą stronę (Witham i in. 2011)<!--[s:witham2011-beta-cmc-both-directions]--><!--[s:witham2011-loop-delays-each-way]-->, a włókna czuciowe wrzecion mięśniowych, jak się wydaje, szczególnie dobrze przewodzą go z mięśni do ośrodkowego układu nerwowego (Baker 2007)<!--[s:baker2007-spindles-expected-actual-beta]-->. U zdrowych młodych mężczyzn na bieżni z dwoma pasami o różnej prędkości sprzężenie rytmu beta między okolicą czuciowo-ruchową a mięśniem piszczelowym przednim, mierzone przy kontakcie pięty z podłożem, słabło na początku przystosowania (Oshima i in. 2026)<!--[s:oshima2026-beta-cmc-drops-at-perturbation]-->. Model przepływu według aktywnego wnioskowania, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. Pętle jąder podstawy według Alexandra, DeLonga i Stricka (1986)<!--[s:alexander1986-motor-loop-through-vlo]--><!--[s:alexander1986-prefrontal-loop-through-va-md]-->, projekcje kory i neuronów dopaminowych do prążkowia według Haber (2003)<!--[s:haber2003-frontal-gradient-into-striatum]--><!--[s:haber2003-ventral-tier-snc-to-dorsal-striatum]-->, spirala prążkowia i neuronów dopaminowych według Haber, Fudge i McFarland (2000)<!--[s:haber2000-shell-core-central-dorsolateral]-->, podział prążkowia na sieci, z jego sprzężenia z korą w spoczynku, według Choi, Yeo i Bucknera (2012)<!--[s:choi2012-seven-network-striatal-zones]-->, kolejność dróg jąder podstawy według modelu Nambu i współpracowników (2002)<!--[s:nambu2002-hyperdirect-first-then-direct]-->, hamowanie w jądrach podstawy według hipotezy Minka (1996)<!--[s:mink1996-inhibit-competing-programs]-->. Pętla móżdżku według Kelly i Stricka (2003)<!--[s:kelly2003-cerebrocerebellar-closed-loops]-->, uczenie się móżdżku z zaskoczenia czuciowego według Tsenga i współpracowników (2007)<!--[s:tseng2007-sensory-prediction-errors-drive-adaptation]-->, badających adaptację sięgania u ludzi. Pęczek skośny czołowy według Cataniego i współpracowników (2012)<!--[s:catani2012-frontal-aslant-tract]-->, pęczek podłużny górny III według Thiebaut de Schotten i współpracowników (2011)<!--[s:thiebautdeschotten2011-slf-iii-ventral-right-lateralized]-->, obręcz według Bubb, Metzler-Baddeley i Aggletona (2018)<!--[s:bubb2018-cingulum-frontal-parietal-course]-->. Aktywność aksonów dopaminowych przed początkiem biegu u myszy według badania (Howe i Dombeck 2016)<!--[s:howe2016-transients-lead-locomotion-initiation]-->, wpływ pobudzania neuronów dopaminowych na chwilę ruchu według badania (Hamilos i in. 2021)<!--[s:hamilos2021-activation-earlier-inhibition-later]-->, działanie dopaminy na drogi prążkowia według przeglądu (Gerfen i Surmeier 2011)<!--[s:gerfen2011-d1-raises-d2-lowers-spn-excitability]-->, odpowiedź neuronów dopaminowych na nagrodę i jej zapowiedź u małp według Schultza, Dayana i Montague'a (1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-monkeys-juice-lever-light]-->. Pierwsza minuta po wstaniu według przeglądu (Harms i in. 2021)<!--[s:harms2021-hr-abrupt-in-first-3s]--><!--[s:harms2021-pressure-nadir-at-8s-baroreflex-recovery]-->, drogi bioinformacji z wnętrza ciała i model EPIC, Embodied Predictive Interoception Coding, według przeglądu (Khalsa i in. 2018)<!--[s:khalsa2018-afferent-pathways]--><!--[s:khalsa2018-epic-predictions-insula]-->. Kora z szablonu MNI ICBM152 2009c (Fonov i in. 2011), obszary z Allen Human Reference Atlas 3D (CC BY 4.0), jądra pod korą z CIT168 (Pauli, Nili i Tyszka 2018, CC BY 4.0), sieci Yeo i in. 2011 w parcelacji Schaefera i in. 2018. Drogi, wśród nich korowo-prążkowiowe, wiązka obręczy, pęczek podłużny górny I, pęczek podłużny dolny i promienistość wzgórzowa przednia, z atlasu HCP-1065 (Yeh 2022, CC BY-SA 4.0), dane Human Connectome Project (WU-Minn, Van Essen i Ugurbil). Predykcje hamujące drogi przewidzianej bioinformacji według modelu trasowania predykcyjnego, predictive routing (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Cienkie łuki łączą obszary bez wspólnej drogi w atlasie i pochodzą z modelu. Rdzeń sieci domyślnej i jej podsystemy według Andrews-Hanny i współpracowników (2010) oraz Andrews-Hanny, Smallwooda i Sprenga (2014)<!--[s:andrewshanna2010-core-and-two-subsystems]--><!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]--><!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->. W przeglądzie z 2014 roku podsystem grzbietowo-przyśrodkowy był w dużej mierze lewostronny, a model, jak w całej scenie, prowadzi drogi prawą półkulą. W modelu część A podziału Yeo i współpracowników na siedemnaście sieci przedstawia rdzeń, część C podsystem przyśrodkowego płata skroniowego, a część B podsystem grzbietowo-przyśrodkowy. Sieć domyślna po falach ostrych hipokampa u makaków według badania (Kaplan i in. 2016)<!--[s:kaplan2016-ripples-increase-dmn-selectively]--><!--[s:kaplan2016-dmn-rise-lags-ripple-onset]-->, fale ostre według przeglądu (Buzsáki 2015)<!--[s:buzsaki2015-spw-duration-replay-compression]-->, rytm theta hipokampa przy planowaniu drogi według badania (Kaplan i in. 2020)<!--[s:kaplan2020-theta-planning-novel-mazes]-->, planowanie w sieciach domyślnej, kontroli i grzbietowej uwagi według badania (Spreng i in. 2010)<!--[s:spreng2010-autobiographical-planning-dmn]-->, wyobrażanie ruchu według metaanalizy (Hétu i in. 2013)<!--[s:hetu2013-mi-fronto-parietal-m1-not-consistent]-->, przełączanie sieci według modelu Menona i Uddin (2010)<!--[s:menon2010-salience-network-switching]-->, rytm beta przy ruchu według przeglądu (Kilavik i in. 2013)<!--[s:kilavik2013-beta-low-during-movement-rebounds-after]-->, chwila zgłaszanej chęci ruchu, około 150 ms przed nim, według badania (Schurger, Sitt i Dehaene 2012)<!--[s:schurger2012-neural-decision-distinct]-->. Ruch postaci z bazy CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217.</div>
 </main>
 </Base>
 
@@ -93,14 +93,21 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 @media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym button[aria-pressed=true]{border-color:var(--candle)}
-.sym .sceny{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
-.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 11px;height:auto;min-height:32px;min-width:0;white-space:nowrap}
+/* the scenes: a button naming the scene playing opens the list of scenes under it (his, 2026-12-03: *Make a different menu for the animacje... When I click I see a list to choose from*) */
+.sym .sceny-menu{position:relative;flex:none}
+.sym .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 12px 0 16px;font:500 13px/1 var(--font-b);color:var(--candle);background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap;min-width:0}
+.sym .sceny-btn .strz{flex:none;width:10px;height:6px;color:#cfc8bb;transition:transform .2s}
+.sym .sceny-btn[aria-expanded=true] .strz{transform:rotate(180deg)}
+@media (hover:hover){.sym .sceny-btn:hover{border-color:rgba(240,192,96,.75)}}
+.sym .sceny{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;padding:4px;box-sizing:border-box;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sym .sceny[hidden]{display:none}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:10px;padding:10px 14px;height:auto;min-height:38px;min-width:0;text-align:left;white-space:nowrap}
 .sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
-@media (hover:hover){.sym .sceny button:hover{color:var(--candle)}}
-.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:999px;padding:8px 11px;min-height:32px;box-sizing:border-box;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+@media (hover:hover){.sym .sceny button:hover{color:var(--candle);background:rgba(240,192,96,.08)}}
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:10px;padding:10px 14px;min-height:38px;box-sizing:border-box;white-space:nowrap;display:flex;align-items:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
 .sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
-.sym .sceny a:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
+.sym .sceny a:focus-visible,.sym .sceny button:focus-visible{outline:2px solid var(--candle);outline-offset:-2px}
 .sym .app>*,.sym .pasek>*{min-width:0}   /* a row wider than the screen scrolls inside itself, never the page */
 .sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
 .sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
@@ -166,8 +173,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 @media (max-width:760px){.sym .seq{flex-basis:100%}.sym #bPrev .at-podpis{left:0;transform:none}.sym #bNext .at-podpis{left:auto;right:0;transform:none}
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
-.sym .sceny{display:flex;width:100%;box-sizing:border-box}
-.sym .sceny button,.sym .sceny a{flex:1 0 22%;padding:8px 4px;font-size:12px}.sym .sceny{flex-wrap:wrap;border-radius:18px}
+.sym .sceny-menu{flex-basis:100%}.sym .sceny-btn{width:100%}.sym .sceny{width:100%}   /* on a phone the menu takes the row, its list as wide */
 .sym .chips{justify-content:flex-start}
 .sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
 .sym .ex{font-size:16px;height:5.4em}
@@ -179,7 +185,6 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sym .ex{height:4.1em}   /* three lines on a wide screen, so no caption is cut */
 @media (max-width:760px){.sym .app{height:auto}.sym .stage{height:calc(100svh - var(--sym-gora,64px) - var(--sym-pasek,84px) - 22px - var(--pod-naglowkiem))}.sym .ex{height:auto;min-height:5.4em}}   /* on a phone the first screen is the row of scenes and the model, and the time, the view and the caption follow on scroll */
-@media (max-width:380px){.sym .sceny button,.sym .sceny a{font-size:11px;padding:8px 2px}}
 .sym .sym-karty{margin:6px 0 18px}
 .sym .sym-zrodla{margin:0 0 28px}
 .sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -209,6 +214,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { menuScen } from '../karty/sceny-menu.js';
 
 // the model fills the screen under the site's header, whatever height the header takes
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
@@ -216,8 +222,9 @@ gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.r
 
 // a press made before the model's data has loaded is kept and applied once the buttons are wired, so no press is lost while the page looks ready
 const kolejka = []; let gotowe = false;
-document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym .app button'); if (!b) return;
-  e.stopImmediatePropagation(); kolejka.push(b);
+const menuS = menuScen(document.querySelector('.sym .sceny-menu'));   // the scene menu opens at once, before the data
+document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym .app button'); if (!b || b.classList.contains('sceny-btn')) return;
+  e.stopImmediatePropagation(); kolejka.push(b); if (b.classList.contains('sc')) { menuS.zamknij(); menuS.nazwij(b.textContent); }
   if (b.classList.contains('sc')) for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);   // the press shows at once
   else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
   else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
@@ -287,7 +294,7 @@ const VPL = { L: new THREE.Vector3(-17.7, -21.3, 3.3), R: new THREE.Vector3(17.7
 const uPred = new Float32Array(12), uMeas = new Float32Array(12);
 const U = { uDz: { value: 330 }, uT: { value: 0 }, uPred: { value: uPred }, uMeas: { value: uMeas }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uDim: { value: new THREE.Color('#8a7d62') },
   uWP: { value: 1 }, uWM: { value: 1 }, uSN: { value: [0, 0] }, uSNp: { value: [0, 0] }, uLatS: { value: [0, 0] }, uWys: { value: 0 }, uFb: { value: 3.0 }, uFg: { value: 12.0 }, uCelP: { value: 0 }, uCelM: { value: 0 }, uNawP: { value: 0 }, uKu: { value: 0 }, uWskId: { value: 0 }, uWskH: { value: 0 }, uReg: { value: new Float32Array(8) },
-  uMyA: { value: new Float32Array(9) }, uMyK: { value: Array.from({ length: 9 }, () => new THREE.Color()) }, uMyOn: { value: 0 }, uMyW: { value: 0 },   // Myślenie: each network patch's activity and colour, the patch the gold ring names
+  uMyA: { value: new Float32Array(11) }, uMyK: { value: Array.from({ length: 11 }, () => new THREE.Color()) }, uMyOn: { value: 0 }, uMyW: { value: 0 }, uMyF: { value: new Float32Array(11) }, uMyV: { value: 0 }, uTnij: { value: 0 }, uFibV: { value: 0 },   // Myślenie: each network patch's activity and colour, the patch the gold ring names
   uZd: { value: [-1, -1] }, uZdA: { value: [0, 0] }, uZdB: { value: [-1, -1] }, uZdL: { value: [0, 0] }, uWz: { value: [-1, -1] }, uWc: { value: [0.05, 0.05] }, uWy: { value: [0.035, 0.035] } };   // per hemisphere: the time since a surprise arrived, how large, at which band, and what reached the lateral cortex
 
 // ---------- brain view ----------
@@ -348,22 +355,22 @@ function dojscia(konce, cel) {
 const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, uniforms: { ...U, uBase: { value: new THREE.Color('#b9a888') } },
   vertexShader: `#include <clipping_planes_pars_vertex>
-    attribute float aB; attribute float aN; attribute float aFa; varying float vFa; attribute float aSel; attribute float aCel; attribute float aNaw; attribute float aDo; attribute float aDoK; attribute float aDoL; uniform float uKu; uniform float uZdL[2]; uniform float uLatS[2]; uniform float uPred[12]; uniform float uMeas[12]; uniform float uSN[2]; uniform float uSNp[2]; uniform float uWys; uniform float uCelP; uniform float uCelM; uniform float uNawP; attribute float aReg; uniform float uWskId; uniform float uWskH; uniform float uReg[8]; varying float vWsk; varying float vRo; varying float vSel; attribute float aMy; uniform float uMyA[9]; uniform vec3 uMyK[9]; uniform float uMyOn; uniform float uMyW; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG;
+    attribute float aB; attribute float aN; attribute float aFa; varying float vFa; attribute float aSel; attribute float aCel; attribute float aNaw; attribute float aDo; attribute float aDoK; attribute float aDoL; uniform float uKu; uniform float uZdL[2]; uniform float uLatS[2]; uniform float uPred[12]; uniform float uMeas[12]; uniform float uSN[2]; uniform float uSNp[2]; uniform float uWys; uniform float uCelP; uniform float uCelM; uniform float uNawP; attribute float aReg; uniform float uWskId; uniform float uWskH; uniform float uReg[8]; varying float vWsk; varying float vRo; varying float vSel; attribute float aMy; uniform float uMyA[11]; uniform vec3 uMyK[11]; uniform float uMyOn; uniform float uMyW; uniform float uMyF[11]; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF;
     varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vS; varying float vSN;
     void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vec4 mvPosition = mv;
       #include <clipping_planes_vertex>
-      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vS = aB; vSel = aSel; vFa = aFa; vWsk = (aReg > 0.5 && (abs(aReg - uWskId) < 0.5 || (aReg > 6.5 && abs(uWskId - 6.0) < 0.5)) && (uWskH == 0.0 || uWskH*position.x > 0.0)) ? 1.0 : 0.0; vRo = uReg[int(aReg + 0.5)]; int my = int(aMy + 0.5); vMyA = uMyOn*uMyA[my]*((uMyW > 0.5 && abs(aMy - uMyW) > 0.5) ? 0.45 : 1.0); vMyK = uMyK[my]; vMyP = uMyOn*step(0.5, aMy); vMyG = (uMyW > 0.5 && abs(aMy - uMyW) < 0.5) ? uMyOn : 0.0;
+      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vS = aB; vSel = aSel; vFa = aFa; vWsk = (aReg > 0.5 && (abs(aReg - uWskId) < 0.5 || (aReg > 6.5 && abs(uWskId - 6.0) < 0.5)) && (uWskH == 0.0 || uWskH*position.x > 0.0)) ? 1.0 : 0.0; vRo = uReg[int(aReg + 0.5)]; int my = int(aMy + 0.5); vMyA = uMyOn*uMyA[my]*((uMyW > 0.5 && abs(aMy - uMyW) > 0.5) ? 0.45 : 1.0); vMyK = uMyK[my]; vMyP = uMyOn*step(0.5, aMy); vMyG = (uMyW > 0.5 && abs(aMy - uMyW) < 0.5) ? uMyOn : 0.0; vMyF = uMyF[my];
       int h = position.x > 0.0 ? 6 : 0; int b = aB < 0.0 ? -1 : aB < ${PASMA[0]} ? 0 : aB < ${PASMA[1]} ? 1 : aB < ${PASMA[2]} ? 2 : aB < ${PASMA[3]} ? 3 : 4;
       vPr = b < 0 ? 0.0 : uPred[h + b]; vMe = b < 0 ? 0.0 : uMeas[h + b]; vSN = aN*uSN[position.x > 0.0 ? 1 : 0];
       vPr += aNaw*uNawP + aCel*uCelP; vMe += aCel*uCelM;
       float dociera = max(aDo, aDoK*uKu); vMe = vMe*dociera + aDoL*(uZdL[position.x > 0.0 ? 1 : 0] + 0.6*uLatS[position.x > 0.0 ? 1 : 0]); vSN *= max(dociera, aDoL); vPr += 0.8*aN*uSNp[position.x > 0.0 ? 1 : 0]*max(dociera, aDoL); if (aReg > 6.5) vSN += uWys;   // measurement only where a drawn fibre arrives; the lateral tracts bring the large surprise on
       gl_Position = projectionMatrix*mv; }`,
   fragmentShader: `#include <clipping_planes_pars_fragment>
-    uniform float uKu; uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; varying float vSel; varying float vFa; varying float vWsk; varying float vRo; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG;
+    uniform float uKu; uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; varying float vSel; varying float vFa; varying float vWsk; varying float vRo; varying float vMyA; varying vec3 vMyK; varying float vMyP; varying float vMyG; varying float vMyF; uniform float uMyV; uniform float uTnij;
     varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vPr; varying float vMe; varying float vS; varying float vSN;
     float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
     void main(){
-      if (vWsk < 0.5 && vRo < 0.01 && vMyP < 0.5) {
+      if ((vWsk < 0.5 && vRo < 0.01 && vMyP < 0.5) || uTnij > 0.5) {   // a shot's blade cuts every patch
       #include <clipping_planes_fragment>
       }
       float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);
@@ -373,6 +380,7 @@ const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
       vec3 c = mix(uBase, vec3(0.86, 0.78, 0.62), 0.38*vRo); c = mix(c, vec3(0.86, 0.78, 0.62), 0.18*vMyP); c = mix(c, vMyK, clamp(vMyA, 0.0, 1.0)*0.38); c = mix(c, uBeta, clamp(pr*0.9,0.0,1.0)); c = mix(c, uGamma, clamp(me + vSN*(0.6+0.3*grain)*uWM,0.0,1.0));
       float a = (0.035 + 0.40*f + 0.34*vFa*(1.0 - f))*0.2 + 0.28*pr*0.4 + 0.45*me + 0.38*vSN*uWM + 0.36*vRo + 0.06*vMyP + 0.2*clamp(vMyA, 0.0, 1.0);   // the crowns of the gyri a little denser
       float s = clamp(vSel, 0.0, 1.0); c = mix(c, vec3(0.94, 0.75, 0.38), s*0.85); a = min(1.0, a + 0.55*s); c = mix(c, vec3(0.93, 0.76, 0.42), vWsk*0.5); a = min(1.0, a + 0.35*vWsk); c = mix(c, vec3(0.93, 0.76, 0.42), vMyG*0.5); a = min(1.0, a + 0.3*vMyG); // the selected region: a gold rim, the flow running inside it
+      if (uMyV > 0.001) { float fo = clamp(vMyF, 0.0, 1.0); c = mix(c, vec3(0.97, 0.88, 0.66), 0.42*uMyV*fo); a = a*(1.0 - 0.85*uMyV*(1.0 - fo)) + 0.5*uMyV*fo*(0.35 + 0.65*f); }   // a shot: its regions gain opacity, the rest of the glass thins to a veil
       gl_FragColor = vec4(c, a); }`
 }));
 kora.renderOrder = 2; sB.add(kora);
@@ -392,13 +400,13 @@ kora.renderOrder = 2; sB.add(kora);
   g.setIndex(I);
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U,
     vertexShader: `attribute float aD; attribute float aBd; attribute float aH; attribute float aK; attribute float aL; uniform float uPred[12]; uniform float uMeas[12];
-      uniform float uDz; uniform float uZd[2]; uniform float uZdA[2]; uniform float uZdB[2]; uniform float uWz[2]; uniform float uWc[2]; uniform float uWy[2]; varying float vWz; varying float vWc; varying float vWy; varying float vD; varying float vK; varying float vPr; varying float vMe; varying float vF;
+      uniform float uDz; uniform float uFibV; uniform float uZd[2]; uniform float uZdA[2]; uniform float uZdB[2]; uniform float uWz[2]; uniform float uWc[2]; uniform float uWy[2]; varying float vWz; varying float vWc; varying float vWy; varying float vD; varying float vK; varying float vPr; varying float vMe; varying float vF;
       varying float vL; varying float vB; varying float vZ; varying float vZa; varying float vZb;
       void main(){ vD = aD; vK = aK; vL = aL; vB = aBd; int i = int(aH + 0.5)*6 + int(aBd + 0.5); int hh = int(aH + 0.5); vZ = uZd[hh]; vZa = uZdA[hh]; vZb = uZdB[hh]; vWz = uWz[hh]; vWc = uWc[hh]; vWy = uWy[hh];
         vPr = uPred[i]; vMe = uMeas[i]; vec4 mv = modelViewMatrix*vec4(position,1.0);
-        vF = 1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z);   // the far side of the brain fades, so near and far read apart
+        vF = (1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z))*(1.0 - 0.85*uFibV);   // the far side of the brain fades, so near and far read apart; a shot's veil dims the bundles
         gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg;
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uWP; uniform float uWM; uniform float uFb; uniform float uFg; uniform float uFibV;
       varying float vD; varying float vK; varying float vPr; varying float vMe; varying float vF; varying float vL; varying float vB; varying float vZ; varying float vZa; varying float vZb; varying float vWz; varying float vWc; varying float vWy;
       float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/0.003))*exp(-u/0.025); }   // a volley at one point: rising over a few milliseconds, fading over tens
       float paczka(float d, float L, float t, float t0, float t1, float kon){ if (d < 0.0 || d > L) return 0.0; return obw(t - (t0 + (t1 - t0)*d/L)); }   // it reaches each point of L millimetres in turn
@@ -420,7 +428,7 @@ kora.renderOrder = 2; sB.add(kora);
           if (vK > 0.5 && vK < 1.5 && vZ > 0.012) up *= exp(-(vZ - 0.012)/0.004);
           if (vK > 1.5 && abs(vB - vZb) < 0.5) rv = max(rv, paczka(vD, vL, vZ, 0.023, 0.028, 0.06)); }                  // the correction from the cerebellum climbs to the cortex
         c += ((uGamma*2.6 + vec3(0.15))*up*uWM + (uBeta*2.6 + vec3(0.15))*rv*uWP)*vZa*vF;
-        gl_FragColor = vec4(c, 1.0); }` });
+        gl_FragColor = vec4(c, 1.0 - 0.94*uFibV); }` });   // a shot's veil thins the bundles' alpha as well: additive lines write full alpha into the transparent canvas
   const l = new THREE.LineSegments(g, m); l.renderOrder = 1; l.frustumCulled = false; sB.add(l); }
 
 const kula = (p, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), new THREE.MeshBasicMaterial({ color: BETA.clone(), transparent: true, opacity: 0.4, depthWrite: false, depthTest: false })); m.position.copy(p); m.renderOrder = 4; sB.add(m); return m; };
@@ -1067,7 +1075,7 @@ function tempo(tl) {                                                         // 
   let k = 1; for (const e of ZDARZ[scena]) { const x = tl - e[0], c = DOJ(e), wy = WEJ(e) - 0.004;
     const v = x < 0 ? 1 : x < wy ? 0.1 : x < c + 0.054 ? 0.02 : x < c + 0.07 ? 0.1 : x < c + 0.22 ? 0.1 + 0.9 * smooth((x - c - 0.07) / 0.15) : 1;
     k = Math.min(k, v); }
-  if (scena === 'mysl') k = Math.min(k, 1 - 0.85 * smooth((tl - 20.8) / 0.04) * (1 - smooth((tl - 21.0) / 0.04)));   // Myślenie slows where the gate opens and the rise starts, so the order reads
+  if (scena === 'mysl') k = Math.min(k, 1 - 0.85 * smooth((tl - MY.rise + 0.2) / 0.04) * (1 - smooth((tl - MY.rise) / 0.04)), 1 - 0.6 * smooth((tl - MY.rajd[0]) / 0.3) * (1 - smooth((tl - MY.rajd[1]) / 0.3)));   // slower where the gate opens and the rise starts, and while the camera rides the ripple   // Myślenie slows where the gate opens and the rise starts, so the order reads
   return k; }
 function zdarzenia(tl) {
   const e = ostatnie(tl); U.uZd.value[0] = U.uZd.value[1] = -1; U.uWz.value[0] = U.uWz.value[1] = -1; U.uZdL.value[0] = U.uZdL.value[1] = 0; PAK = null;
@@ -1156,10 +1164,10 @@ function budujPetle(buf) {
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
   for (const [n, a] of [['aS', S], ['aS2', S2], ['aSL', SL], ['aSL2', SL2], ['aG', G], ['aH', Hh], ['aPa', Pa]]) gg.setAttribute(n, new THREE.Float32BufferAttribute(a, 1)); gg.setIndex(I);
   const l = new THREE.LineSegments(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U,
-    vertexShader: `attribute float aS; attribute float aS2; attribute float aSL; attribute float aSL2; attribute float aG; attribute float aH; attribute float aPa; uniform float uZd[2]; uniform float uZdA[2]; uniform float uZdB[2]; uniform float uLatS[2]; uniform float uDz; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
+    vertexShader: `attribute float aS; attribute float aS2; attribute float aSL; attribute float aSL2; attribute float aG; attribute float aH; attribute float aPa; uniform float uZd[2]; uniform float uZdA[2]; uniform float uZdB[2]; uniform float uLatS[2]; uniform float uDz; uniform float uFibV; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
       void main(){ int hh = int(aH + 0.5); bool noga = uZdB[hh] < 1.5; vS = noga ? aS2 : aS; vSL = noga ? aSL2 : aSL; vSh = aS; vLs = uLatS[hh]; vOk = (aPa > 1.5 || (noga ? aPa < 0.5 : aPa > 0.5)) ? 1.0 : 0.0; vG = aG; vZ = uZd[hh]; vA = uZdA[hh]; vec4 mv = modelViewMatrix*vec4(position,1.0);
-        vF = 1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z); gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uWP; uniform float uWM; uniform float uT; uniform float uFg; uniform float uKu; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
+        vF = (1.0 - 0.7*smoothstep(uDz - 50.0, uDz + 60.0, -mv.z))*(1.0 - 0.85*uFibV); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uWP; uniform float uWM; uniform float uT; uniform float uFg; uniform float uKu; uniform float uFibV; varying float vS; varying float vSL; varying float vSh; varying float vLs; varying float vOk; varying float vG; varying float vZ; varying float vA; varying float vF;
       void main(){
         float t0 = vG < 0.5 ? 0.002 : vG < 1.5 ? 0.008 : vG < 2.5 ? 0.013 : 0.005, t1 = vG < 0.5 ? 0.008 : vG < 1.5 ? 0.013 : vG < 2.5 ? 0.023 : 0.025;   // into the pons, across to the cerebellum, back to the thalamus; the lateral tracts outward
         float fr = clamp((vZ - t0)/(t1 - t0), 0.0, 1.0)*vSL, kon = vG > 2.5 ? 0.06 : 0.05;
@@ -1171,7 +1179,7 @@ function budujPetle(buf) {
         if (vG > 2.5 && vS < 9.0e4) { float ub = vZ - (0.030 + 0.020*(1.0 - clamp(vS/vSL, 0.0, 1.0))); bl = ub < 0.0 ? 0.0 : 1.45*(1.0 - exp(-ub/0.003))*exp(-ub/0.025); if (ub > 0.0) pk *= exp(-ub/0.004); }
         bool back = vG > 1.5 && vG < 2.5;                                       // what comes back out of the cerebellum is the correction
         vec3 col = back ? uBeta*1.3 + vec3(0.15) : uGamma*1.1;
-        gl_FragColor = vec4((uDim*0.08 + col*pk*amp*(back ? uWP : uWM) + (uBeta*1.3 + vec3(0.15))*bl*amp*uWP + uGamma*st*0.6*uWM)*vF, 1.0); }` }));
+        gl_FragColor = vec4((uDim*0.08 + col*pk*amp*(back ? uWP : uWM) + (uBeta*1.3 + vec3(0.15))*bl*amp*uWP + uGamma*st*0.6*uWM)*vF, 1.0 - 0.94*uFibV); }` }));
   l.renderOrder = 1; l.frustumCulled = false; sB.add(l);
   dojscia(konce, aDoL); geo.attributes.aDoL.needsUpdate = true; dirty = true; LATK = konce; zlaczCS(); PETLE_W = Wl; zbudujMysl();
   { const c = srodek((i) => aN[i] > 0 && aDoL[i] > 0.3);
@@ -1196,9 +1204,9 @@ function czytajSiatki(buf, dv, q, SOLID) {   // bodies cut from the Atlas's volu
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(ps, 3)); gg.setIndex(new THREE.BufferAttribute(ix, 1)); gg.computeVertexNormals();
     const s = SKROT[kod]; sr[s + (h < 0 ? 'L' : 'R')] = c;
     const m = new THREE.Mesh(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { uKol: { value: new THREE.Color(KOL_J[s]) }, uSol: { value: SOLID.has(s) ? 1 : 0 }, uWsk: { value: 0 }, uCien: { value: 0 }, uB: { value: 0 }, uG: { value: 0 }, uD: { value: 0 }, uSel: { value: 0 }, uW: { value: 0 }, uBeta: U.uBeta, uGamma: U.uGamma, uDopa: { value: DOPA }, uWP: U.uWP, uWM: U.uWM },
+      uniforms: { uKol: { value: new THREE.Color(KOL_J[s]) }, uSol: { value: SOLID.has(s) ? 1 : 0 }, uWsk: { value: 0 }, uCien: { value: 0 }, uB: { value: 0 }, uG: { value: 0 }, uD: { value: 0 }, uSel: { value: 0 }, uW: { value: 0 }, uOp: { value: 1 }, uBeta: U.uBeta, uGamma: U.uGamma, uDopa: { value: DOPA }, uWP: U.uWP, uWM: U.uWM },
       vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
-      fragmentShader: `uniform vec3 uKol; uniform float uSol; uniform float uWsk; uniform float uCien; uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDopa; uniform float uB; uniform float uG; uniform float uD; uniform float uSel; uniform float uWP; uniform float uWM; uniform float uW;
+      fragmentShader: `uniform vec3 uKol; uniform float uSol; uniform float uWsk; uniform float uCien; uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDopa; uniform float uB; uniform float uG; uniform float uD; uniform float uSel; uniform float uWP; uniform float uWM; uniform float uW; uniform float uOp;
         varying vec3 vN; varying vec3 vV;
         void main(){ float nd = abs(dot(normalize(vN),normalize(vV))); float f = pow(1.0-nd,1.5);
           vec3 c = uKol; c = mix(c, uBeta, clamp(uB*uWP,0.,1.)*mix(0.75, 0.42, uSol)); c = mix(c, uGamma, clamp(uG*uWM,0.,1.)*mix(1.0, 0.6, uSol)); c = mix(c, uDopa, clamp(uD,0.,1.)*mix(0.85, 0.55, uSol)); c = mix(c, vec3(0.94,0.75,0.38), uSel*0.85);
@@ -1206,7 +1214,7 @@ function czytajSiatki(buf, dv, q, SOLID) {   // bodies cut from the Atlas's volu
           c = mix(c, vec3(1.0, 0.97, 0.92), clamp(uW, 0., 1.)*0.85); a = max(a, 0.7*clamp(uW, 0., 1.));   // a sharp-wave ripple, white
           c = mix(c, vec3(0.93, 0.76, 0.42), uWsk*0.5);
           vec3 k = mix(c, c*(0.5 + 0.62*nd), uSol)*(1.0 - 0.22*uCien) + vec3(1.0, 0.86, 0.55)*f*0.28*uWsk + vec3(1.0, 0.95, 0.85)*f*f*0.2*uSol;
-          gl_FragColor = vec4(k, max(mix(a*0.55, max(a, 0.95), uSol)*(1.0 - 0.15*uCien), 0.93*uWsk)); }` }));
+          gl_FragColor = vec4(k, max(mix(a*0.55, max(a, 0.95), uSol)*(1.0 - 0.15*uCien), 0.93*uWsk)*uOp); }` }));
     gg.computeBoundingSphere(); rr[s + (h < 0 ? 'L' : 'R')] = gg.boundingSphere.radius; m.material.depthWrite = SOLID.has(s);
     m.renderOrder = 2.5; m.userData = { kod, h, s }; grupa.add(m); siatki.push(m);
   }
@@ -1327,9 +1335,9 @@ function rysujKuchnie(tl, p) {
 // veil of the other scenes' regions: on this page red is the measurement and purple the dopamine, so no network wears its Atlas colour.
 // The routes run in the right hemisphere, the one the opening view faces; a fibre of the atlas carries a route where both its ends lie
 // within 13 mm of the route's two places, as the kitchen's chain, and a thin arc joins the rest.
-const MYKOD = { vis: 1, smn: 2, dan: 3, sal: 4, lim: 5, cn: 6, dmn: 7 };
+const MYKOD = { vis: 1, smn: 2, dan: 3, sal: 4, lim: 5, cn: 6, dmA: 7, dmB: 8, dmC: 9 };   // the default network in the three parts of Yeo's seventeen networks, A, B and C, as the Atlas names them
 { const aMy = new Float32Array(nv);
-  for (let i = 0; i < nv; i++) { const s = siec[i]; aMy[i] = s === 1 || s === 2 ? 1 : s === 3 || s === 4 ? 2 : s === 5 || s === 6 ? 3 : s === 7 || s === 8 ? 4 : s === 9 || s === 10 ? 5 : s >= 11 && s <= 13 ? 6 : s >= 15 && s <= 17 ? 7 : 0; }
+  for (let i = 0; i < nv; i++) { const s = siec[i]; aMy[i] = s === 1 || s === 2 ? 1 : s === 3 || s === 4 ? 2 : s === 5 || s === 6 ? 3 : s === 7 || s === 8 ? 4 : s === 9 || s === 10 ? 5 : s >= 11 && s <= 13 ? 6 : s === 15 ? 7 : s === 16 ? 8 : s === 17 ? 9 : 0; }
   geo.setAttribute('aMy', new THREE.BufferAttribute(aMy, 1)); }
 for (const c of Object.values(MYKOD)) U.uMyK.value[c].set('#efe2c4');   // a patch in play brightens toward warm light
 // a place on the cortex: the vertex of the patch nearest the patch's middle, in each hemisphere
@@ -1342,15 +1350,18 @@ const DMN_ = (i) => siec[i] >= 15 && siec[i] <= 17, AX = (i) => Math.abs(pos[i *
 MY_C = { vis: naKorze((i) => (siec[i] === 1 || siec[i] === 2) && pos[i * 3 + 1] < -80), pcc: naKorze((i) => DMN_(i) && AX(i) < 14 && pos[i * 3 + 1] > -70 && pos[i * 3 + 1] < -25 && pos[i * 3 + 2] > 5),
   mpfc: naKorze((i) => DMN_(i) && AX(i) < 14 && pos[i * 3 + 1] > 30), ang: naKorze((i) => DMN_(i) && AX(i) > 32 && pos[i * 3 + 1] < -45),
   dl: naKorze((i) => siec[i] >= 11 && siec[i] <= 13 && pos[i * 3 + 1] > 15 && AX(i) > 20), ips: naKorze((i) => (siec[i] === 5 || siec[i] === 6) && pos[i * 3 + 1] < -40),
-  acc: naKorze((i) => (siec[i] === 7 || siec[i] === 8) && AX(i) < 14 && pos[i * 3 + 1] > 0), ofc: naKorze((i) => siec[i] === 9), phg: naKorze((i) => allen[i] === 102 || allen[i] === 103) };
+  acc: naKorze((i) => (siec[i] === 7 || siec[i] === 8) && AX(i) < 14 && pos[i * 3 + 1] > 0), ofc: naKorze((i) => siec[i] === 9), phg: naKorze((i) => allen[i] === 102 || allen[i] === 103),
+  rsc: naKorze((i) => allen[i] === 100), dmpfc: naKorze((i) => siec[i] === 16 && AX(i) < 16 && pos[i * 3 + 1] > 15 && pos[i * 3 + 2] > 25),   // the retrosplenial cortex in the isthmus of the cingulate gyrus; the dorsomedial prefrontal patch of part B
+  tpj: naKorze((i) => siec[i] === 16 && AX(i) > 40 && pos[i * 3 + 1] > -68 && pos[i * 3 + 1] < -40 && pos[i * 3 + 2] > 8), ltc: naKorze((i) => siec[i] === 16 && AX(i) > 48 && pos[i * 3 + 1] > -40 && pos[i * 3 + 1] < -2 && pos[i * 3 + 2] < 2) };   // part B at the temporoparietal junction and along the lateral temporal cortex
 // the patch a point of the cortex belongs to, within 13 mm: a coarse grid over the surface
 SIATKA_KORY = new Map(); for (let i = 0; i < nv; i++) { const k = Math.floor(pos[i * 3] / 8) + ',' + Math.floor(pos[i * 3 + 1] / 8) + ',' + Math.floor(pos[i * 3 + 2] / 8); if (!SIATKA_KORY.has(k)) SIATKA_KORY.set(k, []); SIATKA_KORY.get(k).push(i); }
-  Object.assign(KOTW, { vis: MY_C.vis, smn: SMA_C, dan: MY_C.ips, cn: MY_C.dl, dmn: MY_C.pcc, sal: WYSPA_C, lim: MY_C.ofc }); }
+  Object.assign(KOTW, { vis: MY_C.vis, smn: SMA_C, dan: MY_C.ips, cn: MY_C.dl, dmA: MY_C.pcc, dmB: MY_C.ltc, dmC: MY_C.rsc, sal: WYSPA_C, lim: MY_C.ofc }); }
 function latkaPrzy(x, y, z) { const a = geo.attributes.aMy.array; let bd = 169, bc = 0; const cx = Math.floor(x / 8), cy = Math.floor(y / 8), cz = Math.floor(z / 8);
   for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (let k = -2; k <= 2; k++) { const L = SIATKA_KORY.get((cx + i) + ',' + (cy + j) + ',' + (cz + k)); if (L) for (const v of L) { const d = (pos[v * 3] - x) ** 2 + (pos[v * 3 + 1] - y) ** 2 + (pos[v * 3 + 2] - z) ** 2; if (d < bd) { bd = d; bc = a[v]; } } }
   return bc; }
 // the scene's clock: seated thinking, the wish, the plan, the decision and the rise, the first steps, the coffee (the cut in time)
-const MY = { rise: 21.0, kroki: 22.4, kawa: 27.0, pije: 27.5, kon: 35.0 };
+const PZ = 15, po = (x) => (x >= 8.5 ? x + PZ : x);   // Odpływanie myślami: the wandering runs 24 s in its shots, the rest of the loop follows 15 s later
+const MY = { rise: 36.0, kroki: 37.4, kawa: 42.0, pije: 42.5, kon: 50.0, rajd: [11.9, 13.9] };
 MY.lyk = MY.pije + PIJE.szczyt / PIJE.fps;   // the sip: the frame the recorded hand comes nearest the head
 const LOOP_M = MY.kon;
 ZDARZ.mysl = [[MY.rise + 0.05, 0, 0, 0.5, 'R', 0]];   // the rise: the leg's measurement climbs as in the other scenes, once, so the slow motion stays short
@@ -1367,7 +1378,7 @@ function pozaM(t, przew) {
   const tl = lt(t), n1 = WSTAJE.siedzi, n2 = WSTAJE.wstaje, tri = (u) => (u < 1 ? u : u < 2 ? 2 - u : u - 2), r0 = MY.rise - (przew ? 0.05 : 0);   // the prediction leads the rise
   const miesz = (a, b, w) => { for (const k of WS_K) a[k].lerp(b[k], w); return a; };
   let q, chod = null;
-  if (tl < r0 || tl >= MY.kawa) { const ts = tl < r0 ? tl : MY.kon - tl; q = wstKl(n1[0] + (n1[1] - n1[0]) * tri(3 * ts / 21)); }   // seated, the recorded sitting played forth and back; the coffee runs it toward the loop's first frame
+  if (tl < r0 || tl >= MY.kawa) { const ts = tl < r0 ? tl : MY.kon - tl; q = wstKl(n1[0] + (n1[1] - n1[0]) * tri(3 * ts / MY.rise)); }   // seated, the recorded sitting played forth and back; the coffee runs it toward the loop's first frame
   else if (tl < MY.kroki) { q = wstKl(Math.min(n2[0] + 41, n2[0] + (tl - r0) * 30)); const w = smooth((tl - (r0 + 41 / 30 - 0.25)) / 0.6); if (w > 0) q = miesz(q, stoiW(t), w); }   // the rise, as recorded (CMU 113_15)
   else { const tw = tl - MY.kroki, ph = ((tw / G) % 1 + 1) % 1; q = chodRuch(ph);   // the walk, as recorded (CMU 02_01), from the standing pose into its stride
     const w = 1 - smooth(tw / 0.6); if (w > 0) { const s = stoiW(t); for (const k of WS_K) q[k].lerp(s[k], w); }
@@ -1412,32 +1423,42 @@ function mozgM(tl, st) {
     for (let b = 0; b < 6; b++) uPred[h * 6 + b] = (BAZA_K[b] * (1 - ch) + BAZA[b] * ch) * (0.85 + 0.15 * szum(tl, b + h * 7)) + (b < 2 ? 0.45 * ra + 0.3 * reb : 0) + (h === 0 && (b === 2 || b === 3) ? 0.45 * pj : 0) + (b === 5 ? 0.2 * ra : 0);
     const mn = 0.2 + 0.2 * clamp01((st.m[nk] - ZAKRES[0]) / 3) + 0.25 * ra, mr = 0.22 + 0.2 * clamp01((st.m[rk] - ZAKRES[0]) / 3) + (h === 0 ? 0.25 * pj : 0);
     uMeas[h * 6] = clamp01(mn); uMeas[h * 6 + 1] = 0.22 + 0.2 * ra; uMeas[h * 6 + 2] = clamp01(mr); uMeas[h * 6 + 3] = clamp01(mr * 1.05); uMeas[h * 6 + 4] = 0.05; uMeas[h * 6 + 5] = clamp01(0.15 + 0.3 * Math.max(ra, pj)); }
-  return { tp: 0, obie: 0, sn: 0, sp: Math.max(bump(tl, 9.0, 0.2, 0.6), 0.7 * bump(tl, MY.lyk, 0.15, 0.5)), wr: bump(tl, 11.6, 0.3, 0.9), te: 1 };   // the wish climbs the vagus, the taste from the mouth; the blue front returns to the heart
+  return { tp: 0, obie: 0, sn: 0, sp: Math.max(bump(tl, po(9.0), 0.2, 0.6), 0.7 * bump(tl, MY.lyk, 0.15, 0.5)), wr: bump(tl, po(11.6), 0.3, 0.9), te: 1 };   // the wish climbs the vagus, the taste from the mouth; the blue front returns to the heart
 }
 // the routes: [id, from, to, how]; 'j' an arc (with a place it passes), 'cs:<bundle>:<patch>' corticostriatal fibres whose cortical end lies in the patch, 'fp' the frontoparietal cingulum
 const TRASY = [['v1hip', 'vis', 'Hip', 'j', 'phg'], ['s1pcc', 's1', 'pcc', 'fp'], ['pcchip', 'pcc', 'Hip', 'j', 'phg'], ['pccmpfc', 'pcc', 'mpfc', 'fp'],
   ['ntsins', 'nts', 'ins', 'j'], ['insacc', 'ins', 'acc', 'j'], ['insofc', 'ins', 'ofc', 'j'], ['ofcnac', 'ofc', 'shell', 'cs:0:5'], ['ofcvta', 'ofc', 'VTA', 'j'], ['vtashell', 'VTA', 'shell', 'j'],
   ['shellsnd', 'shell', 'sncD', 'j'], ['sndcore', 'sncD', 'core', 'j'], ['pccdl', 'pcc', 'dl', 'fp'], ['angdl', 'ang', 'dl', 'j'], ['dlband', 'dl', 'band', 'cs:0:6'], ['mpfcmcau', 'mpfc', 'mcau', 'cs:0:7'],
-  ['coresnx', 'core', 'sncX', 'j'], ['snxband', 'sncX', 'band', 'j'], ['bandgpi', 'band', 'GPi', 'j'], ['gpiva', 'GPi', 'VA', 'j'], ['vadl', 'VA', 'dl', 'j'], ['dlips', 'dl', 'ips', 'j'], ['v1ips', 'vis', 'ips', 'j'],
+  ['coresnx', 'core', 'sncX', 'j'], ['snxband', 'sncX', 'band', 'j'], ['bandgpi', 'band', 'GPi', 'j'], ['gpiva', 'GPi', 'VA', 'j'], ['vadl', 'VA', 'dl', 'w:TR_A_R'], ['dlips', 'dl', 'ips', 'j'], ['v1ips', 'vis', 'ips', 'j'],
   ['ipspm', 'ips', 'pm', 'j'], ['pms1', 'pm', 's1', 'j'], ['smapu', 'sma', 'Pu', 'cs:1:2'], ['pugpi', 'Pu', 'GPi', 'j'], ['gpivl', 'GPi', 'VL', 'j'], ['bandsnv', 'band', 'sncV', 'j'], ['snvlpp', 'sncV', 'lpp', 'j'],
-  ['smastn', 'sma', 'STH', 'j'], ['stngpi', 'STH', 'GPi', 'j'], ['pugpe', 'Pu', 'GPe', 'j'], ['gpestn', 'GPe', 'STH', 'j'], ['vlsma', 'VL', 'sma', 'j']];
+  ['smastn', 'sma', 'STH', 'j'], ['stngpi', 'STH', 'GPi', 'j'], ['pugpe', 'Pu', 'GPe', 'j'], ['gpestn', 'GPe', 'STH', 'j'], ['vlsma', 'VL', 'sma', 'j'],
+  ['hiprsc', 'Hip', 'rsc', 'w:C_PH_R:22'], ['rscpcc', 'rsc', 'pcc', 'w:C_PH_R'], ['mpfchip', 'mpfc', 'Hip', 'w:C_FPH_R:22', 'phg'], ['dmtpj', 'dmpfc', 'tpj', 'w:SLF1_R'], ['tpjltc', 'tpj', 'ltc', 'j'], ['ltcvis', 'ltc', 'vis', 'w:ILF_R']];   // 'w:<bundle>[:mm]' fibres of mysl_drogi.bin whose two ends lie near the two places
 const TR_I = Object.fromEntries(TRASY.map((r, i) => [r[0], i]));
 // the events: [route, start, duration, kind, amplitude, against the route]; kinds 0 red (the measurement), 1 blue (the predictions), 2 purple (dopamine),
 // 3 white (a sharp-wave ripple), 4 red gathered in theta, 5 a held blue (the pallidum holding the thalamus), 6 a steady faint red (a loop running), 7 a steady purple (dopamine at its level).
 // Every red climb gets its blue front back down the same route (Bastos et al. 2020, the page's rule).
-const EV_M = [['v1hip', 0.5, 0.9, 0, 0.8], ['s1pcc', 1.0, 0.6, 0, 0.7], ['pcchip', 1.6, 0.5, 0, 0.7]];
-for (const r of [2.0, 4.6, 7.1]) EV_M.push(['pcchip', r, 0.35, 3, 1, 1], ['pccmpfc', r + 0.35, 0.35, 3, 0.9], ['v1hip', r + 0.05, 0.6, 3, 0.5, 1], ['s1pcc', r + 0.35, 0.4, 3, 0.5, 1]);
-EV_M.push(['ntsins', 9.3, 0.4, 0, 0.9], ['insacc', 9.7, 0.35, 0, 0.8], ['insofc', 9.75, 0.4, 0, 0.9], ['ofcnac', 10.15, 0.4, 0, 0.7, 1], ['ofcvta', 10.15, 0.35, 0, 0.7], ['vtashell', 10.5, 0.3, 2, 1],
+// Odpływanie myślami: the wandering in its shots. The senses climb to the default network; the hippocampus sends a ripple through the
+// retrosplenial cortex as a place is remembered, and again as the camera rides it; the core's front carries it to the medial prefrontal cortex,
+// whose predictions return to the hippocampus as tomorrow is thought of; for another person the predictions run from the dorsomedial prefrontal
+// cortex through the temporoparietal junction and the lateral temporal cortex toward the visual cortex (CLAUDE.md, the directional predictions)
+const EV_M = [['v1hip', 0.5, 0.9, 0, 0.8], ['s1pcc', 1.0, 0.6, 0, 0.7], ['pccmpfc', 3.9, 0.9, 0, 0.55],
+  ['v1hip', 8.4, 0.6, 0, 0.6], ['hiprsc', 9.0, 0.5, 3, 1], ['rscpcc', 9.5, 0.4, 3, 0.9], ['v1hip', 9.05, 0.6, 3, 0.5, 1], ['s1pcc', 9.6, 0.4, 3, 0.5, 1],   // the red reaches the hippocampus before each ripple: the network a station
+  ['v1hip', 11.4, 0.6, 0, 0.6], ['hiprsc', 12.0, 0.9, 3, 1], ['rscpcc', 12.9, 0.8, 3, 1],
+  ['pccmpfc', 14.8, 0.9, 3, 0.9], ['mpfchip', 15.9, 0.8, 1, 0.8], ['v1hip', 16.75, 0.8, 1, 0.7, 1]];   // the core's predictions on through the hippocampus toward the visual cortex
+for (const e of [['ntsins', 9.3, 0.4, 0, 0.9], ['insacc', 9.7, 0.35, 0, 0.8], ['insofc', 9.75, 0.4, 0, 0.9], ['ofcnac', 10.15, 0.4, 0, 0.7, 1], ['ofcvta', 10.15, 0.35, 0, 0.7], ['vtashell', 10.5, 0.3, 2, 1],
   ['shellsnd', 10.85, 0.3, 0, 0.6], ['sndcore', 11.15, 0.3, 2, 0.9],
   ['v1hip', 13.0, 6.0, 4, 0.7], ['pcchip', 15.0, 0.5, 1, 0.9, 1], ['pccdl', 15.5, 0.5, 1, 0.8], ['angdl', 15.5, 0.5, 1, 0.8], ['dlband', 15.8, 0.4, 0, 0.7, 1], ['mpfcmcau', 15.8, 0.4, 0, 0.6, 1],
   ['coresnx', 16.1, 0.3, 0, 0.6], ['snxband', 16.4, 0.3, 2, 0.9], ['bandgpi', 16.5, 0.3, 0, 0.6], ['gpiva', 16.8, 4.05, 5, 0.6], ['vadl', 16.9, 0.4, 0, 0.5],
   ['dlips', 16.8, 0.5, 1, 0.8], ['v1ips', 16.8, 0.5, 0, 0.7], ['ipspm', 17.2, 0.4, 1, 0.8], ['pms1', 17.6, 0.3, 1, 0.7], ['smapu', 17.8, 0.4, 0, 0.6, 1], ['pugpi', 18.1, 0.3, 0, 0.6], ['gpivl', 18.3, 2.67, 5, 0.6],
   ['vadl', 20.85, 0.12, 0, 0.9], ['bandsnv', 20.85, 0.06, 0, 0.7], ['snvlpp', 20.86, 0.1, 2, 1], ['smastn', 20.9, 0.03, 0, 0.9], ['stngpi', 20.92, 0.03, 0, 0.8], ['pugpi', 20.93, 0.04, 0, 0.9],
   ['pugpe', 20.93, 0.03, 0, 0.6], ['gpestn', 20.95, 0.03, 0, 0.6], ['vlsma', 20.97, 0.04, 0, 1],
-  ['smapu', 22.6, 4.2, 6, 0.4, 1], ['pugpi', 22.7, 4.1, 6, 0.35], ['gpivl', 22.8, 4.0, 6, 0.35], ['vlsma', 22.9, 3.9, 6, 0.35], ['v1hip', 24.0, 0.8, 0, 0.6],
-  ['ntsins', MY.lyk + 0.1, 0.4, 0, 0.8], ['v1hip', 33.2, 0.8, 0, 0.7], ['vtashell', MY.lyk - 0.6, 2.2, 7, 0.55], ['snvlpp', MY.lyk - 0.6, 2.2, 7, 0.45]);   // the dopamine level through the sip
+  ['smapu', 22.6, 4.2, 6, 0.4, 1], ['pugpi', 22.7, 4.1, 6, 0.35], ['gpivl', 22.8, 4.0, 6, 0.35], ['vlsma', 22.9, 3.9, 6, 0.35], ['v1hip', 24.0, 0.8, 0, 0.6]]) EV_M.push([e[0], po(e[1]), ...e.slice(2)]);   // the wish, the plan, the decision, the walk and the coffee, as before, 15 s later
+EV_M.push(['ntsins', MY.lyk + 0.1, 0.4, 0, 0.8], ['vtashell', MY.lyk - 0.6, 2.2, 7, 0.55], ['snvlpp', MY.lyk - 0.6, 2.2, 7, 0.45]);   // the dopamine level through the sip
 for (const r of [MY.lyk + 0.7, MY.lyk + 1.6]) EV_M.push(['pcchip', r, 0.35, 3, 1, 1], ['pccmpfc', r + 0.35, 0.35, 3, 0.9]);
 for (const e of EV_M.slice()) if (e[3] === 0) EV_M.push([e[0], e[1] + e[2] + 0.35, Math.max(0.3, e[2] * 1.3), 1, e[4] * 0.8, e[5] ? 0 : 1, 1]);   // the return
+// a familiar face: the room's red climbs through the lateral temporal cortex and the temporoparietal junction to the dorsomedial prefrontal cortex,
+// and the changed predictions come back down the same chain toward the visual cortex, the top first
+EV_M.push(['ltcvis', 18.8, 0.5, 0, 0.7, 1], ['tpjltc', 19.3, 0.45, 0, 0.7, 1], ['dmtpj', 19.75, 0.45, 0, 0.7, 1], ['dmtpj', 20.4, 0.6, 1, 0.75, 0, 1], ['tpjltc', 20.9, 0.6, 1, 0.75, 0, 1], ['ltcvis', 21.4, 0.7, 1, 0.7, 0, 1]);
 const EV_A = TRASY.map(() => []), EV_B = TRASY.map(() => []);
 for (const e of EV_M) (e[6] ? EV_B : EV_A)[TR_I[e[0]]].push(e);
 for (const L of [...EV_A, ...EV_B]) L.sort((a, b) => a[1] - b[1]);
@@ -1450,9 +1471,15 @@ function natez(e, u, tl) {   // how strongly an event shows at u along its route
   const fr = Math.min(f, 1); let w = uu <= fr ? Math.exp(-(fr - uu) * 2.2) : uu - fr < 0.03 ? 1 - (uu - fr) / 0.03 : 0;
   if (f > 1) w *= Math.exp(-(x - e[2]) / 1.1); return e[4] * w; }
 const BIEL = new THREE.Color(1, 0.97, 0.92);
-let MYR = null, HIPD = null, myP = null, MYD = null;
+let MYR = null, HIPD = null, myP = null, MYD = null, DROGI_M = null, drP = null, bezDrog = false;
+function czytajDrogi(buf) { const dv = new DataView(buf.buffer); let q = 4; const nb = dv.getUint32(0, true), o = {};   // mysl_drogi.bin: bundles of streamlines, mm x 10
+  for (let k = 0; k < nb; k++) { const ln = buf[q]; q += 1; const name = new TextDecoder().decode(buf.slice(q, q + ln)); q += ln; const nl = dv.getUint16(q, true), np = dv.getUint32(q + 2, true); q += 6;
+    const cnt = new Uint16Array(buf.buffer.slice(q, q + nl * 2)); q += nl * 2; const pts = new Int16Array(buf.buffer.slice(q, q + np * 6)); q += np * 6; let a = 0; o[name] = [];
+    for (const c of cnt) { o[name].push(Array.from(pts.subarray(a * 3, (a + c) * 3), (v) => v / 10)); a += c; } }
+  return o; }
+const wczytajDrogi = () => drP || (drP = gz('mysl_drogi').then((buf) => { DROGI_M = czytajDrogi(buf); if (MYR && MYR.bezD) { for (const r of MYR) { sB.remove(r.l); r.l.geometry.dispose(); r.l.material.dispose(); } MYR = null; } zbudujMysl(); }, () => { drP = null; }));
 const wczytajMysl = () => myP || (myP = gz('myslenie').then((buf) => { HIPD = czytajSiatki(buf, new DataView(buf.buffer), 0, new Set(['Hip'])); HIPD.grupa.visible = false; zbudujMysl(); }).catch(() => { myP = null; }));   // a failed load is tried again on the next visit
-setTimeout(() => { if (!PETLE_W) bezPetli = true; zbudujMysl(); }, 8000);   // the cingulum's fibres wait for petle.bin; past 8 s the routes take arcs and a late file rebuilds them
+setTimeout(() => { if (!PETLE_W) bezPetli = true; if (!DROGI_M) bezDrog = true; zbudujMysl(); }, 8000);   // the cingulum's fibres wait for petle.bin; past 8 s the routes take arcs and a late file rebuilds them
 function miejsceM(k) {   // a place of the routes, in the right hemisphere
   const J = (s) => (HIPD && HIPD.sr[s + 'R']) || (KUD && KUD.sr[s + 'R']), v = (x, y, z) => new THREE.Vector3(x, y, z);
   switch (k) {
@@ -1466,7 +1493,7 @@ const lukJ = (a, b) => { const mid = a.clone().lerp(b, 0.5); mid.x *= 1.18; mid.
 let bezPetli = false;
 function zbudujMysl() {
   if (MYR && MYR.bezP && PETLE_W) { for (const r of MYR) { sB.remove(r.l); r.l.geometry.dispose(); r.l.material.dispose(); } MYR = null; }   // petle.bin came after the arcs: rebuild with its fibres
-  if (MYR || !KUD || !HIPD || !KUD.csLin || !MY_C || (!PETLE_W && !bezPetli)) return;
+  if (MYR || !KUD || !HIPD || !KUD.csLin || !MY_C || (!PETLE_W && !bezPetli) || (!DROGI_M && !bezDrog)) return;
   MYD = { sr: { ...KUD.sr, ...HIPD.sr }, siatki: [...KUD.siatki, ...HIPD.siatki] };
   MYR = TRASY.map(([id, a, b, jak, przez]) => {
     const A = miejsceM(a), B = miejsceM(b); let lin = [];
@@ -1474,26 +1501,32 @@ function zbudujMysl() {
       lin = KUD.csLin.filter((w) => w.kind === kind && w.h === 1 && latkaPrzy(w.xs[w.xs.length - 3], w.xs[w.xs.length - 2], w.xs[w.xs.length - 1]) === lat).slice(0, 10).map((w) => { const o = []; for (let i = w.xs.length - 3; i >= 0; i -= 3) o.push(new THREE.Vector3(w.xs[i], w.xs[i + 1], w.xs[i + 2])); return o; }); }
     if (jak === 'fp' && PETLE_W && A && B) lin = PETLE_W.filter((w) => w.n === 'C_FP_R').map((w) => { const p0 = new THREE.Vector3(w.xs[0], w.xs[1], w.xs[2]), p1 = new THREE.Vector3(w.xs[w.c * 3 - 3], w.xs[w.c * 3 - 2], w.xs[w.c * 3 - 1]);
       const ok = (p, q) => p.distanceTo(A) < 15 && q.distanceTo(B) < 15; if (!ok(p0, p1) && !ok(p1, p0)) return null; const o = []; for (let i = 0; i < w.c; i++) o.push(new THREE.Vector3(w.xs[i * 3], w.xs[i * 3 + 1], w.xs[i * 3 + 2])); return ok(p0, p1) ? o : o.reverse(); }).filter(Boolean).slice(0, 10);
+    if (jak.startsWith('w:') && DROGI_M && A && B) { const [, nm, mm] = jak.split(':'), tol = +(mm || 15);   // a bundle's streamlines whose two ends lie near the two places, the far end first where it runs the other way
+      lin = (DROGI_M[nm] || []).map((xs) => { const c = xs.length / 3, p0 = new THREE.Vector3(xs[0], xs[1], xs[2]), p1 = new THREE.Vector3(xs[c * 3 - 3], xs[c * 3 - 2], xs[c * 3 - 1]);
+        const ok = (p, q) => p.distanceTo(A) < tol && q.distanceTo(B) < tol; if (!ok(p0, p1) && !ok(p1, p0)) return null; const o = []; for (let i = 0; i < c; i++) o.push(new THREE.Vector3(xs[i * 3], xs[i * 3 + 1], xs[i * 3 + 2])); return ok(p0, p1) ? o : o.reverse(); }).filter(Boolean).slice(0, 10); }
     const luk = !lin.length;
     if (luk && A && B) lin = [przez && miejsceM(przez) ? [...lukB(A, miejsceM(przez), 0.06, 0), ...lukB(miejsceM(przez), B, 0.06, 0).slice(1)] : (/^[A-Z]/.test(a) && /^[A-Z]/.test(b)) || ['shell', 'core', 'sncD', 'sncX', 'sncV', 'band', 'mcau', 'lpp'].includes(a) ? lukJ(A, B) : lukB(A, B, 0.08, 0)];
     const P = [], Uu = [];
     for (const pts of lin) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1])); const L = c[c.length - 1] || 1;
       if (luk) { const S = sciezka(pts), q0 = new THREE.Vector3(), q1 = new THREE.Vector3(); for (let i = 0; i < NSEG; i++) { S.at(i / NSEG, q0); S.at((i + 1) / NSEG, q1); P.push(q0.x, q0.y, q0.z, q1.x, q1.y, q1.z); Uu.push(i / NSEG * L, (i + 1) / NSEG * L, L); } }
       else for (let i = 1; i < pts.length; i++) { P.push(pts[i - 1].x, pts[i - 1].y, pts[i - 1].z, pts[i].x, pts[i].y, pts[i].z); Uu.push(c[i - 1], c[i], L); } }
-    const l = linie(sB, P, new THREE.Color('#ffffff'), luk ? 1.8 : 1.2, 1, true); l.renderOrder = 3; l.material.depthTest = false; l.material.opacity = 0.9; l.visible = false;
+    const l = linie(sB, P, new THREE.Color('#ffffff'), luk ? 1.8 : 1.2, 1, true); l.renderOrder = 3; l.material.depthTest = false; l.material.transparent = true; l.material.opacity = 0.9; l.visible = false;
     return { id, l, U: Uu, C: new Float32Array(P.length), luk, dokad: b, skad: a };
   });
-  MYR.bezP = !PETLE_W; rozmiar(); dirty = true; }
+  MYR.bezP = !PETLE_W; MYR.bezD = !DROGI_M; rozmiar(); dirty = true; }
 // which body or patch a place lights
-const CEL_M = { vis: 'vis', s1: 'smn', pm: 'smn', sma: 'smn', ips: 'dan', acc: 'sal', ins: 'sal', ofc: 'lim', dl: 'cn', pcc: 'dmn', mpfc: 'dmn', ang: 'dmn', nts: 'MoTg', shell: 'NAC', core: 'NAC', sncD: 'SNc', sncX: 'SNc', sncV: 'SNc', band: 'CaH', mcau: 'CaH', lpp: 'Pu' };
-const TLO_M = { dmn: [[0, 0.3], [1.6, 0.55], [9, 0.5], [9.8, 0.3], [13, 0.3], [15.4, 0.5], [17, 0.35], [19, 0.25], [21, 0.1], [24, 0.15], [25, 0.3], [27, 0.25], [31, 0.45], [35, 0.3]],   // how much each network is in play beside its arrivals
+const CEL_M = { vis: 'vis', s1: 'smn', pm: 'smn', sma: 'smn', ips: 'dan', acc: 'sal', ins: 'sal', ofc: 'lim', dl: 'cn', pcc: 'dmA', mpfc: 'dmA', ang: 'dmA', rsc: 'dmC', phg: 'dmC', dmpfc: 'dmB', tpj: 'dmB', ltc: 'dmB', nts: 'MoTg', shell: 'NAC', core: 'NAC', sncD: 'SNc', sncX: 'SNc', sncV: 'SNc', band: 'CaH', mcau: 'CaH', lpp: 'Pu' };
+const TLO_M = { dmA: [[0, 0.25], [2, 0.42], [7, 0.45], [14.5, 0.42], [15.6, 0.7], [18.4, 0.45], [23, 0.55], [24, 0.5], [24.8, 0.3], [28, 0.3], [30.4, 0.5], [32, 0.35], [34, 0.25], [36, 0.1], [39, 0.15], [40, 0.3], [42, 0.25], [46, 0.45], [50, 0.25]],   // how much each network is in play beside its arrivals
+  dmC: [[0, 0.2], [2, 0.35], [8.8, 0.4], [9.4, 0.75], [14, 0.55], [16, 0.6], [18.4, 0.35], [23, 0.45], [24.8, 0.25], [28, 0.25], [30, 0.45], [36, 0.1], [42, 0.2], [50, 0.2]],
+  dmB: [[0, 0.15], [18.4, 0.15], [19.5, 0.7], [22.6, 0.5], [23.6, 0.45], [24.8, 0.2], [36, 0.08], [50, 0.15]],
   cn: [[0, 0.05], [15.5, 0.05], [16.0, 0.5], [20.9, 0.55], [21.3, 0.2], [27, 0.08], [35, 0.05]], dan: [[0, 0.05], [16.8, 0.05], [17.3, 0.55], [21, 0.6], [22.4, 0.35], [27, 0.25], [27.5, 0.08], [35, 0.05]],
   sal: [[0, 0.05], [9.6, 0.05], [9.9, 0.6], [11, 0.35], [13, 0.15], [35, 0.08]], lim: [[0, 0.05], [9.9, 0.05], [10.2, 0.6], [12, 0.3], [13, 0.12], [35, 0.08]],
   smn: [[0, 0.15], [17.2, 0.15], [17.6, 0.3], [20.9, 0.3], [21.1, 0.65], [22.4, 0.4], [27, 0.35], [27.2, 0.15], [27.5, 0.35], [31, 0.3], [33, 0.15], [35, 0.15]], vis: [[0, 0.2], [35, 0.2]] };
+for (const k of ['cn', 'dan', 'sal', 'lim', 'smn', 'vis']) TLO_M[k] = TLO_M[k].map(([a, v]) => [po(a), v]);
 const kf = (tab, x) => { if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x < tab[i][0]) { const [a0, v0] = tab[i - 1], [a1, v1] = tab[i]; return v0 + (v1 - v0) * smooth((x - a0) / (a1 - a0)); } return tab[tab.length - 1][1]; };
 // the thoughts: [from, to, drawing, network]; each in the frame its network lights
-const DYMKI = [[2.3, 4.4, 'wsp', 'dmn'], [4.9, 6.9, 'twarz', 'dmn'], [7.4, 9.4, 'jutro', 'dmn'], [10.2, 13.0, 'kubek', 'lim'], [16.0, 17.3, 'droga', 'cn'], [17.6, 20.5, 'wstanie', 'smn'],
-  [20.85, 20.97, 'teraz', 'cn'], [24.6, 26.8, 'kubek', 'dmn'], [33.9, 35.0, 'jutro', 'dmn']];
+const DYMKI = [[9.3, 11.6, 'wsp', 'dmC'], [16.2, 18.2, 'jutro', 'dmC'], [20.4, 22.8, 'twarz', 'dmB'], [po(10.2), po(13.0), 'kubek', 'lim'], [po(16.0), po(17.3), 'droga', 'cn'], [po(17.6), po(20.5), 'wstanie', 'smn'],
+  [po(20.85), po(20.97), 'teraz', 'cn'], [po(24.6), po(26.8), 'kubek', 'dmA'], [po(33.9), po(35.0), 'jutro', 'dmC']];
 const RYS = { wsp: '<path d="M13 26 L32 11 L51 26"/><path d="M18 23 V40 H46 V23"/><rect x="28" y="30" width="8" height="10"/><rect x="21" y="27" width="5" height="5"/><rect x="38" y="27" width="5" height="5"/>',
   twarz: '<circle cx="32" cy="24" r="15"/><circle cx="26.5" cy="21" r="1.3"/><circle cx="37.5" cy="21" r="1.3"/><path d="M25 29 Q32 34 39 29"/>',
   jutro: '<line x1="10" y1="33" x2="54" y2="33"/><path d="M21 33 A11 11 0 0 1 43 33"/><line x1="32" y1="11" x2="32" y2="17"/><line x1="18" y1="17" x2="21.5" y2="20.5"/><line x1="46" y1="17" x2="42.5" y2="20.5"/>',
@@ -1537,9 +1570,9 @@ function myslKlatka(M, tl, p, uT) {
   for (const id of ['PnBa', 'CbDN']) akt[id] = id === 'PnBa' ? clamp01(pulsZ(0, 0.008) + pulsZ(1, 0.008)) : clamp01(pulsZ(0, 0.013) + pulsZ(1, 0.013));
   MYA.akt = akt;
   // the routes: each segment end coloured from its route's event now and the blue front returning
-  if (MYR) for (let ri = 0; ri < MYR.length; ri++) { const r = MYR[ri], eA = biezace(EV_A[ri], tl), eB = biezace(EV_B[ri], tl), C = r.C;
+  if (MYR) for (let ri = 0; ri < MYR.length; ri++) { const r = MYR[ri], eA = biezace(EV_A[ri], tl), eB = biezace(EV_B[ri], tl), C = r.C; let mx = 0;
     for (let j = 0; j < r.U.length / 3; j++) for (let s = 0; s < 2; s++) { const d = r.U[j * 3 + s], L = r.U[j * 3 + 2], u = d / L, o = (j * 2 + s) * 3;
-      const a = natez(eA, u, tl), b = natez(eB, u, tl), dd = eA && eA[5] ? L - d : d; let R = 0.05, Gc = 0.045, Bc = 0.04;
+      const a = natez(eA, u, tl), b = natez(eB, u, tl), dd = eA && eA[5] ? L - d : d; let R = 0.05, Gc = 0.045, Bc = 0.04; mx = Math.max(mx, a, b);
       if (a > 0.003) { const k = eA[3];
         if (k === 0 || k === 4 || k === 6) { const g = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 9 - 12 * uT)), 9), v = Math.min(1.4, a * g * 1.6) * wM; R += GAMMA.r * v; Gc += GAMMA.g * v; Bc += GAMMA.b * v; }
         else if (k === 1 || k === 5) { const v = Math.min(1.2, a * (0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 26 - 3 * uT))) * 1.4) * wP; R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; }
@@ -1547,7 +1580,7 @@ function myslKlatka(M, tl, p, uT) {
         else { const v = Math.min(1.5, a) * Math.max(wP, wM); R += BIEL.r * v; Gc += BIEL.g * v; Bc += BIEL.b * v; } }
       if (b > 0.003) { const db = eB[5] ? L - d : d, v = Math.min(1.2, b * (0.5 + 0.5 * Math.sin(2 * Math.PI * (db / 26 - 3 * uT))) * 1.4) * wP; R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; }
       C[o] = R; C[o + 1] = Gc; C[o + 2] = Bc; }
-    ustawKolory(r.l, C); }
+    ustawKolory(r.l, C); r.akt = mx; }
   dymkiKlatka(tl, p); }
 // the floor and the chair: the chair while seated, the floor moving under the walk with the chair riding away on it, the mug in the right hand
 function rysujMysl(tl, p) {
@@ -1564,21 +1597,26 @@ function kubekOs(k, { c, os, bok }) {   // a mug along its axis, a handle on the
   for (let i = 0; i < 4; i++) L(P(0, i / 4 * 2 * Math.PI + 0.4), P(H, i / 4 * 2 * Math.PI + 0.4));
   const uch = [P(2.5, 0), P(3, 0, R + 2.2), P(7, 0, R + 2.2), P(7.5, 0)]; for (let i = 1; i < uch.length; i++) L(uch[i - 1], uch[i]); }
 const OPIS_M = {
-  bladzenie: 'Postać siedzi i myśli, a w modelu hipokamp co kilka sekund odsyła biały błysk fali ostrej.',
+  odplyw: 'Postać siedzi zamyślona, a w modelu obraz pokoju i nacisk krzesła wciąż płyną czerwienią do sieci domyślnej.',
+  wspomnienie: 'Postać przypomina sobie znajome miejsce, a w modelu hipokamp wysyła falę ostrą przez korę retrosplenialną do tylnej części zakrętu obręczy.',
+  jutro: 'Postać myśli o tym, co sama zrobi jutro, a w modelu fala ostra biegnie wzdłuż linii środkowej do przyśrodkowej kory przedczołowej, skąd predykcje płyną przez hipokamp ku korze wzrokowej.',
+  osoba: 'Postać wyobraża sobie twarz znajomej osoby, a w modelu obraz pokoju płynie czerwienią do grzbietowo-przyśrodkowej kory przedczołowej, skąd predykcje wracają tą samą drogą ku korze wzrokowej.',
   chec: 'W myśli pojawia się kubek kawy, a pole brzuszne nakrywki odpowiada na niego w modelu dopaminą.',
   plan: 'Postać obmyśla wstawanie i drogę do kuchni, ale w modelu predykcje postawy siedzącej wciąż płyną do mięśni.',
   decyzja: 'Postać wstaje, a „Teraz” pojawia się w modelu razem z czołem fali aktywności w korze przedczołowej.',
   kroki: 'Postać idzie do kuchni, a błękit predykcji wyprzedza w modelu słabą czerwień.',
   kawa: 'Postać siedzi z kubkiem i pije, a w modelu dopamina płynie przy łyku równo.'
 };
-const BEAT_M = (tl) => (tl < 9 ? 'bladzenie' : tl < 13 ? 'chec' : tl < 19 ? 'plan' : tl < MY.kroki ? 'decyzja' : tl < MY.kawa ? 'kroki' : 'kawa');
+const BEAT_M = (tl) => (tl < 7.5 ? 'odplyw' : tl < 14.5 ? 'wspomnienie' : tl < 18.5 ? 'jutro' : tl < po(9) ? 'osoba' : tl < po(13) ? 'chec' : tl < po(19) ? 'plan' : tl < MY.kroki ? 'decyzja' : tl < MY.kawa ? 'kroki' : 'kawa');
 const zlotoM = (tl) => { const dd = DYMKI.find((x) => tl >= x[0] + 0.1 && tl < x[1] + 0.15); if (dd) return dd[3];
-  const b = BEAT_M(tl); return b === 'plan' ? (tl < 15.0 ? 'Hip' : 'dmn') : b === 'decyzja' ? (tl < 20.97 ? 'cn' : 'smn') : { bladzenie: 'Hip', chec: 'sal', kroki: 'Pu', kawa: 'VTA' }[b]; };   // the plan's gold follows the return from the hippocampus; the decision's moves from prefrontal to motor   // in Decyzja the gold moves from the control network, with „Teraz”, to the sensorimotor network as he rises
+  const b = BEAT_M(tl); return b === 'plan' ? (tl < po(15.0) ? 'Hip' : 'dmA') : b === 'decyzja' ? (tl < po(20.97) ? 'cn' : 'smn') : { odplyw: 'dmA', wspomnienie: 'Hip', jutro: 'dmC', osoba: 'dmB', chec: 'sal', kroki: 'Pu', kawa: 'VTA' }[b]; };   // the plan's gold follows the return from the hippocampus; the decision's moves from prefrontal to motor   // in Decyzja the gold moves from the control network, with „Teraz”, to the sensorimotor network as he rises
 const STACJE_M = {
-  dmn: ['sieć domyślna', 'W modelu tu dociera to, co postać widzi i czuje, a stąd predykcje wracają przez sieć kontroli i sieć grzbietową uwagi do kory ruchowej. Kiedy nad głową pojawia się myśl, ta sieć świeci złotem.'],
+  dmA: ['sieć domyślna A', 'W modelu ta część przedstawia rdzeń sieci domyślnej. Według Andrews-Hanny i współpracowników (2010) rdzeń tworzą tylna część zakrętu obręczy i przednia przyśrodkowa kora przedczołowa, aktywne, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych.'],   // [s:andrewshanna2010-core-and-two-subsystems]
+  dmC: ['sieć domyślna C', 'W modelu ta część przedstawia podsystem przyśrodkowego płata skroniowego. Tworzą go hipokamp, kora przyhipokampowa, kora retrosplenialna, tylna część dolnego płacika ciemieniowego i brzuszno-przyśrodkowa kora przedczołowa, a jego mapa najbardziej odpowiadała mapom metaanaliz badań nad myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function]
+  dmB: ['sieć domyślna B', 'W modelu ta część przedstawia podsystem grzbietowo-przyśrodkowy. Tworzą go grzbietowo-przyśrodkowa kora przedczołowa, skrzyżowanie skroniowo-ciemieniowe, boczna kora skroniowa i biegun skroniowy, a w zestawieniu 526 metaanaliz jego mapa najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
   cn: ['sieć kontroli', 'Planowanie własnej przyszłości i planowanie przestrzenne angażowały sieć kontroli, pierwsze razem z siecią domyślną, drugie z siecią grzbietową uwagi (Spreng i in. 2010). W spoczynku sieć kontroli łączy się z pasem biegnącym przez jądro ogoniaste i skorupę (Choi, Yeo i Buckner 2012).'],   // [s:spreng2010-autobiographical-planning-dmn] [s:choi2012-frontoparietal-central-band]
   dan: ['sieć grzbietowa uwagi', 'Planowanie przestrzenne angażowało sieć grzbietową uwagi (Spreng i in. 2010). W modelu stąd predykcja wstania biegnie do kory przedruchowej.'],   // [s:spreng2010-autobiographical-planning-dmn]
-  sal: ['sieć istotności', 'Według modelu Menona i Uddin sieć istotności przełącza inne sieci wielkoskalowe (Menon i Uddin 2010). W modelu czerwień z wnętrza ciała dociera tu przez wyspę i odrywa postać od błądzenia myśli.'],   // [s:menon2010-salience-network-switching]
+  sal: ['sieć istotności', 'Według modelu Menona i Uddin sieć istotności przełącza inne sieci wielkoskalowe (Menon i Uddin 2010). W modelu czerwień z wnętrza ciała dociera tu przez wyspę i odrywa postać od zamyślenia.'],   // [s:menon2010-salience-network-switching]
   lim: ['sieć limbiczna', 'W modelu czerwień z wnętrza ciała dociera do kory oczodołowej i w myśli pojawia się kubek. Jądro półleżące zaliczono do sieci limbicznej w podziale na siedem sieci (Choi, Yeo i Buckner 2012).'],   // [s:choi2012-limbic-nucleus-accumbens]
   smn: ['sieć czuciowo-ruchowa', 'W modelu wyobrażone wstanie biegnie w korze przedruchowej i dodatkowym polu ruchowym, a w korze ruchowej trwa predykcja postawy siedzącej, dopóki hamowanie z gałki bladej jest silne.'],
   vis: ['sieć wzrokowa', 'W modelu to, co postać widzi, płynie stąd czerwienią do hipokampa.'],
@@ -1590,13 +1628,74 @@ const STACJE_M = {
   GPi: ['gałka blada, część wewnętrzna', 'Według hipotezy Minka jądra podstawy hamują konkurencyjne programy ruchowe (Mink 1996). W modelu hamowanie z gałki bladej słabnie najpierw w pętli przedczołowej, a chwilę później w ruchowej.']   // [s:mink1996-inhibit-competing-programs]
 };
 const CZESCI_M = [
-  { id: 'bladzenie', n: 'Błądzenie myśli', op: 'Postać siedzi, a nad jej głową pojawiają się myśli. U dwóch znieczulonych makaków aktywność sieci domyślnej w rezonansie magnetycznym rosła po falach ostrych hipokampa (Kaplan i in. 2016). W modelu obraz pokoju i nacisk krzesła płyną czerwienią do hipokampa, a co kilka sekund hipokamp odsyła tymi samymi drogami biały błysk fali ostrej.', a: 0.3, b: 8.8, st: 'Hip', e: OPIS_M.bladzenie },   // [s:kaplan2016-ripples-increase-dmn-selectively] [s:kaplan2016-dmn-rise-lags-ripple-onset]
-  { id: 'chec', n: 'Chęć kawy', op: 'W myśli pojawia się kubek kawy. U małp odpowiedź neuronów dopaminowych przenosi się z nagrody na jej zapowiedź (Schultz, Dayan i Montague 1997). Bioinformacja z wnętrza ciała dociera między innymi nerwem błędnym, a przetwarzają ją między innymi jądro pasma samotnego i wyspa (Khalsa i in. 2018). W modelu płynie nimi czerwień odrywająca postać od błądzenia myśli.', a: 8.8, b: 13, st: 'sal', e: OPIS_M.chec },   // [s:schultz1997-response-transfers-to-cs] [s:schultz1997-monkeys-juice-lever-light] [s:khalsa2018-afferent-pathways]
-  { id: 'plan', n: 'Plan drogi', op: 'Postać układa w myśli drogę do kuchni. U zdrowych dorosłych planowanie własnej przyszłości angażowało sieć domyślną, a przestrzenne sieć grzbietową uwagi, oba także sieć kontroli (Spreng i in. 2010).', a: 13, b: 19, st: 'cn', e: OPIS_M.plan },   // [s:spreng2010-autobiographical-planning-dmn]
-  { id: 'decyzja', n: 'Decyzja', op: 'Postać wstaje. W modelu decyzja o wstaniu i pierwszy ruch nóg to jedna operacja w dwóch miejscach kory czołowej. Chwilę później otwiera się w modelu pętla ruchowa i predykcje postawy stojącej biegną do mięśni. U myszy biegnących po bieżni z unieruchomioną głową aktywność aksonów dopaminowych w grzbietowej części prążkowia rosła średnio 100–150 ms przed przyspieszeniem na początku biegu (Howe i Dombeck 2016).', a: 19.5, b: 22.6, st: 'smn', e: OPIS_M.decyzja },   // [s:howe2016-transients-lead-locomotion-initiation]
-  { id: 'kroki', n: 'Pierwsze kroki', op: 'Postać idzie do kuchni. W modelu chód płynie pętlą nawyku przez skorupę (Alexander, DeLong i Strick 1986).', a: 22.4, b: 27, st: 'Pu', e: OPIS_M.kroki },   // [s:alexander1986-motor-loop-through-vlo]
-  { id: 'kawa', n: 'Kawa', op: 'Postać pije kawę. Fale ostre hipokampa, opisane głównie u gryzoni, pojawiają się między innymi przy jedzeniu i piciu (Buzsáki 2015). U małp nagroda zgodna z predykcją nie zmienia częstości wyładowań neuronów dopaminowych (Schultz, Dayan i Montague 1997).', a: 27, b: 35, st: 'VTA', e: OPIS_M.kawa }   // [s:buzsaki2015-spw-duration-replay-compression] [s:schultz1997-signed-error-few-aversive] [s:schultz1997-monkeys-juice-lever-light]
+  { id: 'odplyw', n: 'Zamyślenie', op: 'Postać siedzi zamyślona. W modelu obraz pokoju i nacisk krzesła wciąż płyną czerwienią do sieci domyślnej, a części tej sieci rozjaśniają się kolejno, każda razem z myślą nad głową postaci.', a: 0.3, b: 7.4, st: 'dmA', e: OPIS_M.odplyw },
+  { id: 'wspomnienie', n: 'Wspomnienie miejsca', op: 'Postać przypomina sobie znajome miejsce. U dwóch znieczulonych makaków aktywność sieci domyślnej, mierzona rezonansem magnetycznym, rosła po falach ostrych hipokampa (Kaplan i in. 2016). Mapa podsystemu przyśrodkowego płata skroniowego najbardziej odpowiadała mapom metaanaliz badań nad pamięcią epizodyczną i myśleniem o własnej przeszłości (Andrews-Hanna, Smallwood i Spreng 2014). W modelu przed każdą falą dochodzi do hipokampa czerwień z kory wzrokowej, a fala ostra biegnie przez korę retrosplenialną do tylnej części zakrętu obręczy.', a: 7.5, b: 14.4, st: 'Hip', e: OPIS_M.wspomnienie },   // [s:kaplan2016-ripples-increase-dmn-selectively] [s:kaplan2016-dmn-rise-lags-ripple-onset] [s:andrewshanna2014-subsystem-regions-and-mtl-function]
+  { id: 'jutro', n: 'Jutro', op: 'Postać myśli o tym, co sama zrobi jutro. Rdzeń sieci domyślnej był aktywny, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych, a podsystem przyśrodkowego płata skroniowego, kiedy decyzja wymagała zbudowania sceny z pamięci (Andrews-Hanna i in. 2010). W modelu predykcje płyną z przyśrodkowej kory przedczołowej przez hipokamp ku korze wzrokowej.', a: 14.5, b: 18.4, st: 'dmC', e: OPIS_M.jutro },   // [s:andrewshanna2010-core-and-two-subsystems]
+  { id: 'osoba', n: 'Znajoma twarz', op: 'Postać wyobraża sobie twarz znajomej osoby. W zestawieniu 526 metaanaliz mapa podsystemu grzbietowo-przyśrodkowego sieci domyślnej najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014). W modelu obraz pokoju płynie czerwienią przez boczną korę skroniową i skrzyżowanie skroniowo-ciemieniowe do grzbietowo-przyśrodkowej kory przedczołowej, a predykcje wracają tą samą drogą ku korze wzrokowej.', a: 18.5, b: 23.8, st: 'dmB', e: OPIS_M.osoba },   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
+  { id: 'chec', n: 'Chęć kawy', op: 'W myśli pojawia się kubek kawy. U małp odpowiedź neuronów dopaminowych przenosi się z nagrody na jej zapowiedź (Schultz, Dayan i Montague 1997). Bioinformacja z wnętrza ciała dociera między innymi nerwem błędnym, a przetwarzają ją między innymi jądro pasma samotnego i wyspa (Khalsa i in. 2018). W modelu płynie nimi czerwień odrywająca postać od zamyślenia.', a: po(8.8), b: po(13), st: 'sal', e: OPIS_M.chec },   // [s:schultz1997-response-transfers-to-cs] [s:schultz1997-monkeys-juice-lever-light] [s:khalsa2018-afferent-pathways]
+  { id: 'plan', n: 'Plan drogi', op: 'Postać układa w myśli drogę do kuchni. U zdrowych dorosłych planowanie własnej przyszłości angażowało sieć domyślną, a przestrzenne sieć grzbietową uwagi, oba także sieć kontroli (Spreng i in. 2010).', a: po(13), b: po(19), st: 'cn', e: OPIS_M.plan },   // [s:spreng2010-autobiographical-planning-dmn]
+  { id: 'decyzja', n: 'Decyzja', op: 'Postać wstaje. W modelu decyzja o wstaniu i pierwszy ruch nóg to jedna operacja w dwóch miejscach kory czołowej. Chwilę później otwiera się w modelu pętla ruchowa i predykcje postawy stojącej biegną do mięśni. U myszy biegnących po bieżni z unieruchomioną głową aktywność aksonów dopaminowych w grzbietowej części prążkowia rosła średnio 100–150 ms przed przyspieszeniem na początku biegu (Howe i Dombeck 2016).', a: po(19.5), b: po(22.6), st: 'smn', e: OPIS_M.decyzja },   // [s:howe2016-transients-lead-locomotion-initiation]
+  { id: 'kroki', n: 'Pierwsze kroki', op: 'Postać idzie do kuchni. W modelu chód płynie pętlą nawyku przez skorupę (Alexander, DeLong i Strick 1986).', a: po(22.4), b: po(27), st: 'Pu', e: OPIS_M.kroki },   // [s:alexander1986-motor-loop-through-vlo]
+  { id: 'kawa', n: 'Kawa', op: 'Postać pije kawę. Fale ostre hipokampa, opisane głównie u gryzoni, pojawiają się między innymi przy jedzeniu i piciu (Buzsáki 2015). U małp nagroda zgodna z predykcją nie zmienia częstości wyładowań neuronów dopaminowych (Schultz, Dayan i Montague 1997).', a: po(27), b: po(35), st: 'VTA', e: OPIS_M.kawa }   // [s:buzsaki2015-spw-duration-replay-compression] [s:schultz1997-signed-error-few-aversive] [s:schultz1997-monkeys-juice-lever-light]
 ];
+
+// ---------- Odpływanie myślami: the film. Each shot chooses its regions, which gain opacity while the rest of the glass thins to a veil, and its
+// camera move, a zoom, an orbit or a cut opening the brain like a moving blade; the flows run through every shot and the camera follows them
+// (his words, 2026-12-03: *Different regions can light up or gain opacity, we can modify the zooming, rotating, cuts... More cinamatic*).
+// A key: [time, target x y z, azimuth°, elevation°, distance as a share of the opening one, the x cut's lower end (0.5 shaves the left
+// hemisphere off at the midline), the z cut's lower end (0.542 lowers the top to 2 mm under the AC-PC plane), the y cut's upper end
+// (0.625 shaves the front to 6 mm before the AC), the veil, the regions in focus]. The camera's tracks run through the keys without stops
+// and without overshoot (monotone cubic Hermite, Fritsch and Carlson), so each move carries its speed into the next; the cuts, the veil and
+// the focus ease from key to key. A drag or a cut slider hands the camera to the reader, ↻ hands it back.
+const REZ = { on: false, ost: '', v: 0, fokus: () => 1 };
+const KLATKI = [
+  [0.0, [0, -22, 8], -26.6, 22, 1, 0, 0, 1, 0, ''],
+  [3.4, [0, -24, 10], -52, 20, 1, 0, 0, 1, 0.25, 'dmA dmB dmC'],
+  [7.0, [6, -16, 12], -178, 12, 0.78, 0.5, 0, 1, 0.75, 'dmA dmC'],
+  [8.3, [10, -20, 6], -172, 20, 0.72, 0.5, 0, 1, 0.8, 'dmA dmC Hip'],
+  [9.7, [26, -24, -14], -150, 55, 0.5, 0.5, 0.542, 1, 0.85, 'dmC Hip'],
+  [11.6, [27, -27, -12], -160, 50, 0.47, 0.5, 0.542, 1, 0.85, 'dmC Hip'],
+  [12.5, [22, -32, -4], -170, 34, 0.52, 0.5, 0.3, 1, 0.85, 'dmC Hip'],
+  [13.9, [6, -52, 26], -178, 18, 0.62, 0.5, 0, 1, 0.85, 'dmC dmA'],
+  [15.0, [6, -46, 24], -180, 10, 0.74, 0.5, 0, 1, 0.8, 'dmA dmC Hip'],
+  [18.0, [6, 38, 10], -180, 10, 0.74, 0.5, 0, 1, 0.8, 'dmA dmC Hip'],
+  [19.8, [40, -18, 8], -360, 18, 0.86, 0, 0, 1, 0.8, 'dmB'],
+  [22.6, [44, -22, 4], -375, 15, 0.84, 0, 0, 1, 0.8, 'dmB'],
+  [23.7, [0, -22, 8], -387, 22, 1.12, 0, 0, 1, 0.15, 'dmA dmB dmC'],
+  [24.4, [38, 4, 2], -345, 15, 0.52, 0, 0, 0.625, 0.65, 'sal lim'],
+  [25.4, [38, 2, 4], -350, 18, 0.55, 0, 0, 0.625, 0.65, 'sal lim'],
+  [27.6, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0, ''],
+  [50.0, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0, '']];
+const KL_F = KLATKI.map((k) => new Set(k[9].split(' ').filter(Boolean)));
+function herm(i, x, g) {   // monotone cubic Hermite through the keys: tangents by the weighted harmonic mean, zero where the track turns
+  const K = KLATKI, n = K.length, sl = (j) => (g(K[j + 1]) - g(K[j])) / (K[j + 1][0] - K[j][0]);
+  const tan = (j) => { if (j <= 0 || j >= n - 1) return 0; const d0 = sl(j - 1), d1 = sl(j); if (d0 * d1 <= 0) return 0; const h0 = K[j][0] - K[j - 1][0], h1 = K[j + 1][0] - K[j][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / d0 + w2 / d1); };
+  const t0 = K[i][0], h = K[i + 1][0] - t0, u = Math.min(1, Math.max(0, (x - t0) / h)), u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * g(K[i]) + (u3 - 2 * u2 + u) * h * tan(i) + (-2 * u3 + 3 * u2) * g(K[i + 1]) + (u3 - u2) * h * tan(i + 1); }
+function bezLic() { for (const id of Object.keys(lico)) { usunLico(lico[id], true); delete lico[id]; } }   // the film cuts the glass alone; the faces of the cut return when the reader takes the cuts
+function rezyserM(tl) {
+  const K = KLATKI; let i = 0; while (i < K.length - 2 && tl >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], s = reduce ? (tl >= b[0] ? 1 : 0) : smooth((tl - a[0]) / (b[0] - a[0])), ln = (j) => a[j] + (b[j] - a[j]) * s;
+  const tr = reduce ? (g) => g(a) : (g) => herm(i, tl, g);   // less motion: each shot cut to, without the flights
+  const T = new THREE.Vector3(tr((k) => k[1][0]), tr((k) => k[1][1]), tr((k) => k[1][2])), az = tr((k) => k[2]) * Math.PI / 180, el = tr((k) => k[3]) * Math.PI / 180, d = tr((k) => k[4]) * START.length() * DAL();
+  ctl.target.copy(T); camB.position.set(T.x + d * Math.cos(el) * Math.cos(az), T.y + d * Math.cos(el) * Math.sin(az), T.z + d * Math.sin(el)); camB.lookAt(T);
+  const cx = ln(5), cz = ln(6), cy = ln(7);
+  OSIE.x.t = [cx, 1]; OSIE.z.t = [cz, 1]; OSIE.y.t = [0, cy]; ustawPlaszczyzny();
+  const klucz = [cx, cz, cy].map((v) => v.toFixed(3)).join(); if (klucz !== REZ.ost) { REZ.ost = klucz; bezLic(); for (const o of Object.values(OSIE)) if (o.rys) o.rys(); }
+  U.uTnij.value = cx > 0.002 || cz > 0.002 || cy < 0.998 ? 1 : 0;
+  const v = ln(8), fokus = (id) => (KL_F[i].has(id) ? 1 - s : 0) + (KL_F[i + 1].has(id) ? s : 0);
+  U.uMyV.value = v; U.uFibV.value = v; REZ.v = v; REZ.fokus = fokus;
+  for (const [id, c] of Object.entries(MYKOD)) U.uMyF.value[c] = fokus(id);
+  const vv = Math.min(1, v / 0.7);   // the veil at full strength from 0.7 on
+  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = (1 - 0.97 * vv * (1 - fokus(mm.userData.s))) * (U.uTnij.value && !wPudle(mm.geometry.boundingSphere.center) ? 0 : 1);   // the bodies out of the shot all but vanish, and the blade takes the bodies it passes
+  if (MYR) for (const r of MYR) { const f = Math.max(fokus(CEL_M[r.skad] || r.skad), fokus(CEL_M[r.dokad] || r.dokad)); r.l.material.opacity = 0.9 * (1 - 0.95 * vv * (1 - f)) * (1 - vv * (1 - Math.min(1, (r.akt || 0) * 2.5))); } }   // a route shows in a shot while its flow runs
+function zwolnijRez(zostaw) {   // the reader takes the camera (zostaw: the cuts stay where the film left them) or the scene is left
+  REZ.on = false; REZ.ost = ''; U.uMyV.value = 0; U.uFibV.value = 0; U.uTnij.value = 0; REZ.v = 0;
+  for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = 1; if (MYR) for (const r of MYR) r.l.material.opacity = 0.9;
+  if (!zostaw) for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); }
+  lica(); dirty = true; }
+ctl.addEventListener('start', () => { if (scena === 'mysl' && REZ.on) zwolnijRez(true); });
+for (const el of document.querySelectorAll('.sym .cie')) { el.addEventListener('pointerdown', () => { if (scena === 'mysl' && REZ.on) zwolnijRez(true); }, true); el.addEventListener('keydown', () => { if (scena === 'mysl' && REZ.on) zwolnijRez(true); }, true); }
 
 // ---------- the explanations ----------
 const OPIS = {
@@ -1719,11 +1818,11 @@ const ET_ST_S = { chod: { pm: 'pmR', kor: 'korR', reka: 'rekaR', sn: 'snR', VPL:
   mysl: { MoTg: 'grR', PnBa: 'pnR', CbDN: 'cbR', CaH: 'cahR', GPe: 'gpeR', STH: 'stnR', VL: 'vlR' } };
 const etSt = (et) => !et ? null : scena === 'kuchnia' ? (ET_ST[et] || null) : scena === 'mysl' ? (STACJE_M[et] ? et : (ET_ST_S.mysl[et] || null)) : ((ET_ST_S[scena] || {})[et] || null);
 // and leads into the Atlas with its region selected: a structure of Allen's atlas by its name, a cortical patch by the gyrus the page cuts it from, the bands of the body map and the networks by their network
-const ATLAS_ET = { pm: 'obszar-zakret-czolowy-gorny', sma: 'obszar-zakret-czolowy-gorny', dl: 'obszar-zakret-czolowy-srodkowy', kor: 'siec-smn', reka: 'siec-smn', sn: 'siec-van+sn', vis: 'siec-vis', smn: 'siec-smn', dan: 'siec-dan', dmn: 'siec-dmn', cn: 'siec-cn', lim: 'siec-lim', sal: 'siec-sn' };
+const ATLAS_ET = { pm: 'obszar-zakret-czolowy-gorny', sma: 'obszar-zakret-czolowy-gorny', dl: 'obszar-zakret-czolowy-srodkowy', kor: 'siec-smn', reka: 'siec-smn', sn: 'siec-van+sn', vis: 'siec-vis', smn: 'siec-smn', dan: 'siec-dan', dmn: 'siec-dmn', dmA: 'siec-dmn', dmB: 'siec-dmn', dmC: 'siec-dmn', cn: 'siec-cn', lim: 'siec-lim', sal: 'siec-sn' };
 const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const idzDoAtlasu = (et) => { const e = RG[scena].et.find((x) => x[0] === et); location.href = '/atlas/#' + (ATLAS_ET[et] || 'obszar-' + slugAtlasu((e && e[2]) || NAZWY[KOD_S[et]] || '')); };
-const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmn', 'L', 'sieć domyślna'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
-  ['cn', 'R', 'sieć kontroli'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
+const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'sieć domyślna C'], ['dmA', 'L', 'sieć domyślna A'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
+  ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'sieć domyślna B'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
 RG.mysl = { et: ET_MY, on: [], kl: 'my' };
 const KOD_S = Object.fromEntries(Object.entries(SKROT).map(([a, b]) => [b, +a]));
 let wskazEt = null, nazwy = true;   // the columns of names, switched by the Nazwy button
@@ -1845,7 +1944,8 @@ function klatka(now) {
   const p = poza(tt), pp = poza(tt + wyprz(tt), true), dr = drogiCiala(p), st = stany(p, pp), M = mozg(tl, pamiec(tt, st)); zdarzenia(tl);
   // the rhythms run on the scene's clock, slowed in the parts with everything else
   U.uT.value = tt; U.uWP.value = W('P'); U.uWM.value = W('M'); { const ws = scena === 'wstawac'; U.uSN.value[0] = ws || M.snH === 1 ? 0 : M.sn; U.uSN.value[1] = ws || M.snH === 0 ? 0 : M.sn; U.uWys.value = ws ? M.sn : 0; U.uSNp.value[0] = M.snH === 0 ? (M.snp || 0) : 0; U.uSNp.value[1] = M.snH === 1 ? (M.snp || 0) : 0; }
-  if (!osobno) {                                                               // together: the view not dragged takes the dragged one's direction, so left stays left
+  if (scena === 'mysl' && REZ.on) rezyserM(tl);
+  if (!osobno && !(scena === 'mysl' && REZ.on)) {                             // together: the view not dragged takes the dragged one's direction, so left stays left; the film moves the brain alone
     if (prowadzi === 'F') { const d = camF.position.clone().sub(fT).normalize(), r = camB.position.distanceTo(ctl.target); camB.position.copy(ctl.target).add(d.multiplyScalar(r)); camB.lookAt(ctl.target); }
     else { const dir = camB.position.clone().sub(ctl.target).normalize();
       { const el = Math.asin(Math.max(-1, Math.min(1, dir.z))), e2 = Math.min(1.0, Math.max(0.24, el)), xy = Math.hypot(dir.x, dir.y) || 1;
@@ -1873,7 +1973,7 @@ function klatka(now) {
   // the heart and the pressure: the prediction runs from the brainstem down to the heart, the bioinformation climbs from the baroreceptors of
   // the carotid artery, and the surprise rides it while the pressure is under the prediction
   for (const k of ['vpl', 'gr', 'cu', 'pm']) for (const h of ['L', 'R']) sfery[k + h].visible = false;   // the stations are bodies and patches of cortex now, named at the sides
-  { const ws = scena === 'wstawac', myW = scena === 'mysl' && tl > 8.6 && tl < 13.6; nerw.wagus.visible = nerw.baro.visible = SERCE.visible = ws || myW; sfery.nts.visible = false;
+  { const ws = scena === 'wstawac', myW = scena === 'mysl' && tl > po(8.6) && tl < po(13.6); nerw.wagus.visible = nerw.baro.visible = SERCE.visible = ws || myW; sfery.nts.visible = false;
     if (myW) { const bije = Math.exp(-((((tl * 1.15) % 1) + 1) % 1) / 0.16);   // Myślenie: the wish climbs the vagus, and the blue front returns to the heart
       ustaw(nerw.wagus, rozbij([dr.top, p.zatoka.clone().lerp(p.serce, 0.45).add(new THREE.Vector3(3, -2, 0)), p.serce])); ustawKolory(nerw.wagus, kolory(BETA, 0.25 + 1.0 * (M.wr || 0), 0.25, 3.0, uT, false, wP));
       ustaw(nerw.baro, rozbij([p.serce.clone().add(new THREE.Vector3(1.5, -1, 5)), p.zatoka, dr.top])); ustawKolory(nerw.baro, kolory(GAMMA, 0.12 + 1.2 * (M.sp || 0), 0.0625, 12.0, uT, false, wM));
@@ -1967,6 +2067,7 @@ function klatka(now) {
   if (eWyb) wym[eWyb] = strona(wybor); if (eDot) wym[eDot] = strona(dot); if (kId && kH) wym[kId] = kH;
   if (Object.keys(wym).length) kotwice(wym);
   const ukryte = new Set();   // scene names a side name lies over this frame
+  if (scena === 'mysl' && REZ.on && REZ.v > 0.5) for (const [id] of RG.mysl.et) if (REZ.fokus(id) < 0.5) ukryte.add(id);   // a shot names only its own regions
   const wBok = (id, txt, [x, y]) => { const r = RECT.get(cB), cz = RECT.get('cz'), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760, lewa = x < x0 + r.width / 2;
     const el = tag(id, 'kol'); el.className = 'tag kol krag' + (lewa ? '' : ' pr'); if (el.textContent !== txt) { el.textContent = txt; el._sz = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; }
     const g = y0 + (waski ? 38 : 60), d = y0 + r.height - (waski ? 38 : 60), h = el._sh, zaj = (RG[scena].zaj || { L: [], R: [] })[lewa ? 'L' : 'R'].slice().sort((a, b) => a[0] - b[0]), wolne = []; let pop = g - 26;
@@ -1983,7 +2084,8 @@ function klatka(now) {
   const dyW = nazwana && !kId ? 56 : -40; // under a station's tag, never on it
   const marks = [['bL', naEkran(new THREE.Vector3(-58, -20, 58), camB, cB), 'L'], ['bR', naEkran(new THREE.Vector3(58, -20, 58), camB, cB), 'P'],
     ['fL', naEkran(p.hipL.clone().add(new THREE.Vector3(-14, 0, 0)), camF, cF), 'L'], ['fR', naEkran(p.hipR.clone().add(new THREE.Vector3(14, 0, 0)), camF, cF), 'P']];
-  for (const [id, [x, y], txt] of marks) { const el = tag(id, 'side'); el.textContent = txt; el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`; el.classList.add('on'); live.add(id); }
+  // a letter whose point falls outside its view is left out, and a shot close to the brain drops the hemisphere's letters
+  for (const [id, [x, y], txt] of marks) { const rr = RECT.get(id[0] === 'b' ? cB : cF); if ((id[0] === 'b' && scena === 'mysl' && REZ.on && REZ.v > 0.3) || x < rr.left - SR.left || x > rr.right - SR.left || y < rr.top - SR.top || y > rr.bottom - SR.top) continue; const el = tag(id, 'side'); el.textContent = txt; el.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(-50%,-50%)`; el.classList.add('on'); live.add(id); }
   if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
   for (const [id, el] of Object.entries(tagEls)) if (!live.has(id)) el.classList.remove('on');
   if (ex.textContent !== opis) ex.textContent = opis;
@@ -2004,17 +2106,19 @@ function ustawCzesc(i) { czesc = i; tc = 0; const on = i >= 0; $('seq').classLis
 $('bPlay').onclick = () => ustawGraj(!playing);
 $('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-checked', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
 $('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-checked', wolno); };
-$('bView').onclick = () => { ctl.target.copy(target); camB.position.copy(target).add(START.clone().multiplyScalar(DAL(scena))); ctl.update(); camF.position.copy(fT).add(START.clone().normalize().multiplyScalar(420)); ctlF.update(); prowadzi = 'B'; for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); } lica(); };
+$('bView').onclick = () => { ctl.target.copy(target); camB.position.copy(target).add(START.clone().multiplyScalar(DAL(scena))); ctl.update(); camF.position.copy(fT).add(START.clone().normalize().multiplyScalar(420)); ctlF.update(); prowadzi = 'B'; for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); } lica(); if (scena === 'mysl') REZ.on = true; };   // ↻ hands the camera back to the film
 $('bSeq').onclick = () => { if (czesc >= 0) { const c = CZ()[czesc]; t = c.a + (tc % (c.b - c.a)); ustawCzesc(-1); } else { ustawCzesc(0); ustawGraj(true); } };
 $('bNext').onclick = () => ustawCzesc((czesc + 1) % CZ().length);
 $('bPrev').onclick = () => ustawCzesc((czesc - 1 + CZ().length) % CZ().length);
 // a scene's cortical patches are denser than the glass; the wide network of ventral attention and salience (code 6) a lighter veil than a single area
 const DAL = () => innerWidth <= 760 ? 1.3 : 1.15;   // every scene's brain stands back so the columns of names have room
 $('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-checked', nazwy); if (!nazwy) wskazEt = null; dirty = true; };
-function ustawScene(sc) { scena = sc; wskazEt = null; RG[sc].od = performance.now(); U.uReg.value.fill(0); for (const c of RG[sc].on) U.uReg.value[c] = c === 6 ? 0.45 : 1; if (U.uReg.value[6]) U.uReg.value[7] = 0.45; wczytajRegiony(); { const d = camB.position.clone().sub(ctl.target).normalize(); camB.position.copy(ctl.target).add(d.multiplyScalar(START.length() * DAL(sc))); ctl.update(); rozmiar(); } for (const e of document.querySelectorAll('.sym-karty [data-scena]')) e.hidden = e.dataset.scena !== sc; { const b = $('kart'); if (b) b.hidden = !b.querySelector('[data-scena=' + sc + ']'); } LOOP = sc === 'kubek' ? LOOP_K : sc === 'wstawac' ? LOOP_WS : sc === 'mysl' ? LOOP_M : LOOP_W; t = 0; rysujScenariusze(); ustawCzesc(-1);
-  for (const [id, s] of [['sChod', 'chod'], ['sKubek', 'kubek'], ['sKuchnia', 'kuchnia'], ['sWstawac', 'wstawac'], ['sMysl', 'mysl']]) $(id).setAttribute('aria-pressed', sc === s);
+function ustawScene(sc) { const zMysl = scena === 'mysl' && sc !== 'mysl'; scena = sc; wskazEt = null; RG[sc].od = performance.now(); U.uReg.value.fill(0); for (const c of RG[sc].on) U.uReg.value[c] = c === 6 ? 0.45 : 1; if (U.uReg.value[6]) U.uReg.value[7] = 0.45; wczytajRegiony(); { const d = camB.position.clone().sub(ctl.target).normalize(); camB.position.copy(ctl.target).add(d.multiplyScalar(START.length() * DAL(sc))); ctl.update(); rozmiar(); } for (const e of document.querySelectorAll('.sym-karty [data-scena]')) e.hidden = e.dataset.scena !== sc; { const b = $('kart'); if (b) b.hidden = !b.querySelector('[data-scena=' + sc + ']'); } LOOP = sc === 'kubek' ? LOOP_K : sc === 'wstawac' ? LOOP_WS : sc === 'mysl' ? LOOP_M : LOOP_W; t = 0; rysujScenariusze(); ustawCzesc(-1);
+  for (const [id, s] of [['sChod', 'chod'], ['sKubek', 'kubek'], ['sKuchnia', 'kuchnia'], ['sWstawac', 'wstawac'], ['sMysl', 'mysl']]) { $(id).setAttribute('aria-pressed', sc === s); if (sc === s) menuS.nazwij($(id).textContent); }
   const chD = document.querySelector('.chip[data-c=D]'); const dop = sc === 'kuchnia' || sc === 'mysl'; if (!dop && iso === 'D') chD.click(); chD.hidden = !dop;
-  if (sc === 'kuchnia' || sc === 'mysl') wczytajKuchnie(); if (sc === 'mysl') { przygotujMy(); wczytajPetle(); wczytajMysl(); } miejsceNapisu(); dirty = true; }
+  if (sc === 'kuchnia' || sc === 'mysl') wczytajKuchnie(); if (sc === 'mysl') { przygotujMy(); wczytajPetle(); wczytajMysl(); wczytajDrogi(); REZ.on = true; } else if (REZ.on || U.uMyV.value) zwolnijRez(false);
+  if (zMysl) { ctl.target.copy(target); camB.position.copy(target).add(START.clone().multiplyScalar(DAL(sc))); camF.position.copy(fT).add(START.clone().normalize().multiplyScalar(420)); ctl.enableDamping = false; ctl.update(); ctl.enableDamping = true; ctlF.update(); prowadzi = 'B'; for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); } lica(); }   // leaving the film (a drag's damping zeroed): the opening view and the whole brain again, whoever moved the camera or the cuts
+  miejsceNapisu(); dirty = true; }
 function miejsceNapisu() { const ex = $('ex'); if (innerWidth > 760) { ex.style.minHeight = ''; return; }
   const m = document.createElement('div'); m.className = 'ex'; m.style.cssText = 'position:absolute;visibility:hidden;height:auto;min-height:0;left:0;width:' + ex.clientWidth + 'px'; ex.parentNode.appendChild(m);
   let h = 0; for (const tx of [...Object.values(scena === 'kubek' ? OPIS_K : scena === 'kuchnia' ? OPIS_KU : scena === 'wstawac' ? OPIS_W : scena === 'mysl' ? OPIS_M : OPIS), ...Object.values(OPIS_ISO)]) { m.textContent = tx; h = Math.max(h, m.offsetHeight); }
@@ -2032,7 +2136,7 @@ addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('i
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); ustawGraj(!playing); }
   if (czesc >= 0 && e.code === 'ArrowRight') $('bNext').click(); if (czesc >= 0 && e.code === 'ArrowLeft') $('bPrev').click(); });
 ustawGraj(playing); miejsceNapisu();
-window.__model = { tnij(os, a, b) { wczytajObjetosc(); OSIE[os].t = [a, b]; OSIE[os].rys(); lica(); }, wybierz, traf, get wybor() { return wybor; }, objetosc: wczytajObjetosc, scena: (x) => ustawScene(x), get stacje() { return ekranStacji; }, get stageRect() { return SR; }, idz(x) { t = x; dirty = true; }, graj: ustawGraj, czesc: ustawCzesc, poza, stany, LOOP, TD, TT, get t() { return t; }, uMeas, uPred, get kuchnia() { return KUD; } };
+window.__model = { czas(x) { t = x; tc = 0; dirty = true; }, tnij(os, a, b) { wczytajObjetosc(); OSIE[os].t = [a, b]; OSIE[os].rys(); lica(); }, wybierz, traf, get wybor() { return wybor; }, objetosc: wczytajObjetosc, scena: (x) => ustawScene(x), get stacje() { return ekranStacji; }, get stageRect() { return SR; }, idz(x) { t = x; dirty = true; }, graj: ustawGraj, czesc: ustawCzesc, poza, stany, LOOP, TD, TT, get t() { return t; }, uMeas, uPred, get kuchnia() { return KUD; } };
 rozmiar();
 if (reduce) Promise.race([Promise.all([wczytajObjetosc(), wczytajKuchnie(), wczytajPetle(), wczytajRegiony(), document.fonts ? document.fonts.ready : null]), new Promise((r) => setTimeout(r, 8000))]).then(() => requestAnimationFrame(klatka));   // for a reader who set less motion the first frame waits for the data, so nothing is painted late
 else { requestAnimationFrame(klatka); setTimeout(wczytajObjetosc, 1500); setTimeout(wczytajKuchnie, 2500); setTimeout(wczytajPetle, 3500); }
