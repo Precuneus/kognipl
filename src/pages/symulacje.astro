@@ -29,22 +29,20 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
     </div>
   </div>
   <div class="stage" id="stage">
-    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok startowy</span></button><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
+    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok startowy</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button><button id="bInterfejs" class="sw" role="switch" aria-checked="true">Interfejs<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Mózg z przezroczystą korą. Drogami płyną naraz predykcje w stronę receptorów i pomiar od receptorów. Strzałki w lewo i w prawo wskazują kolejne stacje, a Escape zwalnia wskazaną."></canvas><div class="cie cie-x" data-os="x"><span class="kon">lewa</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od lewej"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od prawej"></span></div><span class="kon">prawa</span></div><div class="cie cie-y" data-os="y"><span class="kon">tył</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od tyłu"></span><span class="gal" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od przodu"></span></div><span class="kon">przód</span></div><div class="cie cie-z" data-os="z"><span class="kon">góra</span><div class="tor"><span class="zost"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od góry"></span><span class="gal" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-label="Cięcie od dołu"></span></div><span class="kon">dół</span></div></div>
     <div class="view" id="vF"><canvas id="cF" aria-label="Postać, jej rdzeń kręgowy, nerwy rąk i nóg, zakresy stawów"></canvas></div>
+    <button id="bOsobno" class="glif ogniwo" role="switch" aria-checked="false" aria-label="Obrót osobno"><svg class="og-raz" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.4 1.4"/><path d="M14 11a5 5 0 0 0-7.07 0l-2.83 2.83a5 5 0 0 0 7.07 7.07l1.4-1.4"/></svg><svg class="og-osob" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l-2.2 2.2a3.5 3.5 0 0 1-5-5l2.2-2.2"/><path d="M14.5 9.5l2.2-2.2a3.5 3.5 0 0 1 5 5l-2.2 2.2"/><path d="M8 2.5v2.5M2.5 8h2.5M16 21.5V19M21.5 16H19"/></svg><span class="at-podpis" aria-hidden="true"></span></button>
     <svg id="link" aria-hidden="true"><circle id="lpk" r="4.5" fill="#ff5340" opacity="0"/><path id="lp" fill="none" stroke="rgba(240,192,96,.10)" stroke-width="1"/><path id="lb" fill="none" stroke="#5f8fff" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round"/><path id="lr" fill="none" stroke="#ff5340" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><g id="lead"></g></svg>
     <div id="tags"></div>
   </div>
   <div class="bar">
-    <div class="grupa czas" role="group" aria-label="Czas">
+    <div class="gracz" role="group" aria-label="Czas">
       <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl">⏸</span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
-      <button id="bSeq" class="sw" role="switch" aria-checked="false">Po kolei<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
-      <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">pokaż poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">pokaż następny scenariusz</span></button></span>
-      <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <span class="zegar" id="zegar">0:00 / 0:00</span>
+      <div class="os" id="os" role="slider" tabindex="0" aria-label="Czas animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="os-tor" id="osTor"></div><span class="os-gl" id="osGl"></span></div>
+      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
     </div>
-    <div class="grupa widok" role="group" aria-label="Widok">
-      <button id="bOsobno" class="sw" role="switch" aria-checked="false">Obrót osobno<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
-      <button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
-    </div>
+    <span class="seq" id="seq"><span id="seqN" aria-live="off"></span><button id="bSeq" class="glif" role="switch" aria-checked="false" aria-label="Powtarzaj tę część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="at-podpis" aria-hidden="true"></span></button></span>
     <div class="ex" id="ex" aria-live="polite"></div>
   </div>
 </div>
@@ -89,6 +87,44 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .pasek .chips{margin-left:auto}
 .sym .sym-tytul{flex:none;margin:0;max-width:19em;font:500 11.5px/1.3 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:#a09888}   /* the page's name in the letters of the Atlas's label */
 .sym .grupa{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* the player under the brain: the time as the viewer sees it, the parts as chapters as wide as they last on screen; the part's name and its loop under the figure */
+.sym .bar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px 12px;align-items:center}
+.sym .bar .ex{grid-column:1/-1}
+.sym .gracz{display:flex;align-items:center;gap:10px;min-width:0}
+.sym .zegar{font:500 12px/1 var(--font-b);color:var(--fg2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.4em}
+.sym .os{position:relative;flex:1;min-width:100px;height:32px;cursor:pointer;touch-action:none;border-radius:6px}
+.sym .os:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
+.sym .os-tor{position:absolute;inset:0;display:flex;gap:3px;align-items:center}
+.sym .os-tor span{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(226,200,150,.2);overflow:hidden;transition:height .15s}
+.sym .os-tor span.on{height:10px;background:rgba(226,200,150,.3)}
+.sym .os-tor span i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--candle)}
+.sym .os-gl{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--candle);box-shadow:0 0 0 3px var(--bg);pointer-events:none}
+.sym .tempo-m{position:relative}
+.sym .sw.tempo{padding:0 10px;gap:6px}
+.sym .tempo .strz,.sym .ogniwo svg,.sym #bSeq svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sym .tempo .strz{width:10px;height:6px}
+.sym .tempo-l{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;padding:4px;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:12px}
+.sym .tempo-l[hidden]{display:none}
+.sym .tempo-l button{height:30px;min-width:68px;border:0;background:transparent;border-radius:8px;font:500 12px/1 var(--font-b);color:#cfc8bb;text-align:left;padding:0 12px}
+.sym .tempo-l button[aria-pressed=true]{color:var(--candle)}
+@media (hover:hover){.sym .tempo-l button:hover{background:rgba(240,192,96,.12)}}
+.sym #bSeq svg{width:16px;height:16px}
+.sym #bSeq .at-podpis,.sym #bTempo .at-podpis{left:auto;right:0;transform:none}   /* the labels at a row's right end stay inside the screen */
+.sym #bTempo[aria-expanded=true] .at-podpis{display:none}   /* the open list replaces its label */
+.sym #bSeq[aria-checked=true]{color:var(--candle);border-color:var(--candle)}
+/* the names and the cut sliders switched in the brain view's top right corner */
+.sym .rog{position:absolute;top:6px;right:6px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sym .rog .sw{height:30px;font-size:11.5px}
+.sym .rog .at-podpis{bottom:auto;top:50%;left:auto;right:calc(100% + 8px);transform:translateY(-50%)}
+.sym #vB.bez-cie .cie{display:none}
+.sym #vB .cie-z{top:calc(50% + 30px)}   /* the vertical slider steps down from the corner's switches */
+/* rotating together or apart: a link between the two views, whole or broken */
+.sym .glif.ogniwo{position:absolute;grid-column:2;grid-row:1;left:-6px;top:50%;transform:translate(-50%,-50%);z-index:6;width:32px;min-width:32px;height:32px}
+.sym .ogniwo svg{width:17px;height:17px}
+.sym .ogniwo .og-osob,.sym .ogniwo[aria-checked=true] .og-raz{display:none}
+.sym .ogniwo[aria-checked=true] .og-osob{display:block}
+.sym .ogniwo[aria-checked=true]{color:var(--fg2);border-style:dashed}
+.sym .ogniwo .at-podpis{bottom:auto;top:calc(100% + 8px)}
 .sym button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:40px;height:36px;cursor:pointer;font-size:15px;padding:0 10px}
 @media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
@@ -123,10 +159,10 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .glif:focus-visible .at-podpis,.sym .sw:focus-visible .at-podpis,.sym .chip:focus-visible .at-podpis{opacity:1}
 .sym .pasek .at-podpis{bottom:auto;top:calc(100% + 8px)}
 .sym .widok .sw:last-child .at-podpis,.sym .chip[data-c=M] .at-podpis{left:auto;right:0;transform:none}   /* the label of the last control on a row stays inside the screen */
-#bSeq[aria-checked=false] .at-podpis::before{content:'pokaż scenariusze po kolei'}
-#bSeq[aria-checked=true] .at-podpis::before{content:'wróć do przepływu'}
-#bWolno[aria-checked=false] .at-podpis::before{content:'zwolnij dziesięć razy'}
-#bWolno[aria-checked=true] .at-podpis::before{content:'przywróć zwykłe tempo'}
+#bSeq[aria-checked=false] .at-podpis::before{content:'powtarzaj tę część'}
+#bSeq[aria-checked=true] .at-podpis::before{content:'graj dalej'}
+#bInterfejs[aria-checked=true] .at-podpis::before{content:'schowaj suwaki cięcia'}
+#bInterfejs[aria-checked=false] .at-podpis::before{content:'pokaż suwaki cięcia'}
 #bOsobno[aria-checked=false] .at-podpis::before{content:'obracaj mózg i postać osobno'}
 #bOsobno[aria-checked=true] .at-podpis::before{content:'obracaj mózg i postać razem'}
 #bNazwy[aria-checked=true] .at-podpis::before{content:'schowaj nazwy'}
@@ -137,8 +173,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .chip[aria-pressed=true] .at-podpis::before{content:'pokaż wszystkie rytmy'}
 /* the name of the scenario playing: in the flow it follows the loop, dimmer; in the parts it carries its number and the arrows */
 .sym .seq{display:flex;gap:6px;align-items:center}
-.sym .seq:not(.on) .glif{visibility:hidden}
-.sym #seqN{font-size:13px;color:var(--fg2);min-width:11em;text-align:center;white-space:nowrap}
+.sym #seqN{font-size:13px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .sym .seq.on #seqN{color:var(--fg)}
 .sym .app.laduje button{cursor:progress}
 .sym .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -170,7 +205,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .cie-x .gal,.sym .cie-y .gal{top:50%}
 .sym .cie-z .gal{left:50%}
 .sym .gal:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
-@media (max-width:760px){.sym .seq{flex-basis:100%}.sym #bPrev .at-podpis{left:0;transform:none}.sym #bNext .at-podpis{left:auto;right:0;transform:none}
+@media (max-width:760px){.sym .bar{grid-template-columns:minmax(0,1fr)}.sym .glif.ogniwo{grid-column:1;grid-row:2;left:50%;top:-6px}.sym .rog .sw{height:30px;font-size:10.5px;padding:0 8px;gap:6px}.sym #vB .cie-x{left:40%;width:min(48%,420px)}
 .sym #seqN{min-width:0;flex:1}
 .sym .stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}   /* the brain keeps the height its columns of names need while the row of scenes takes the top of the screen */
 .sym .sceny-menu{flex-basis:100%}.sym .sceny-btn{width:100%}.sym .sceny{width:100%}   /* on a phone the menu takes the row, its list as wide */
@@ -231,7 +266,7 @@ document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotow
   else if (b.id === 'bPlay') { const g = b.querySelector('.gl'), v = g.textContent !== '⏸'; g.textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); } }, true);
 
 // on a phone the scenario's line stands over the caption it names, so the time and the view stay together and no empty row parts them
-const waski = matchMedia('(max-width:760px)'), seqMiejsce = () => { const q = document.getElementById('seq'); if (waski.matches) document.getElementById('ex').before(q); else document.getElementById('bSeq').after(q); };
+const waski = matchMedia('(max-width:760px)'), seqMiejsce = () => {};   // the player's grid places the part's name on every screen
 seqMiejsce(); waski.addEventListener('change', seqMiejsce);
 
 (async () => {
@@ -1925,7 +1960,8 @@ function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB)
   sc.zaj = { L: [], R: [] };
   if (nazwy && sc.sloty) for (const kol of ['L', 'R']) { const ids = sc.sloty[kol], els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '')));
     els.forEach((el, i) => { el.classList.toggle('pr', kol === 'R'); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
-    const suma = els.reduce((a, el) => a + el._sh, 0), luz = dol - gora - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0; let yy = gora + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
+    const gK = kol === 'R' ? gora + (waski ? 30 : 24) : gora;   // the right column starts under the corner's switches
+    const suma = els.reduce((a, el) => a + el._sh, 0), luz = dol - gK - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0; let yy = gK + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
     ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], yT = yy + el._sh / 2; el._y = scena === 'mysl' && !reduce && el._y != null && el.classList.contains('on') ? el._y + (yT - el._y) * 0.18 : yT; const y = Math.round(el._y); yy += el._sh + odst;   // in the film a tag glides to its slot as names come and go if (!k) return; sc.zaj[kol].push([y - el._sh / 2, y + el._sh / 2, id]); if (ukryte.has(id)) return;
       const x = Math.round(kol === 'L' ? xl : xr);
       const tr = `translate(${x}px,${y}px) translate(${kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
@@ -1953,14 +1989,14 @@ function regionyKlatka(M, uT) { if (!REGD) return; const ku = scena === 'kuchnia
     else if (s === 'CbDN') { g = pulsZ(1 - hm, 0.013); b = 0.12 + 0.9 * pulsZ(1 - hm, 0.014); }
     u.uB.value = b; u.uG.value = g; u.uD.value = 0; u.uSel.value = wybor && wybor.kod === m.userData.kod && wybor.h === m.userData.h ? 1 : 0; } }
 let RECT = new Map(), SR = null; const TMP2 = new THREE.Vector3(), TMP3 = new THREE.Vector3();
-function czytajProstokaty() { SR = stage.getBoundingClientRect(); RECT.set(cB, cB.getBoundingClientRect()); RECT.set(cF, cF.getBoundingClientRect()); const cz = document.querySelector('.sym .cie-z'); if (cz) RECT.set('cz', cz.getBoundingClientRect()); }
+function czytajProstokaty() { SR = stage.getBoundingClientRect(); RECT.set(cB, cB.getBoundingClientRect()); RECT.set(cF, cF.getBoundingClientRect()); const cz = document.querySelector('.sym .cie-z'), bz = cz && cz.getBoundingClientRect(); if (bz && bz.width > 0) RECT.set('cz', bz); else RECT.delete('cz'); }   // a slider hidden by Interfejs leaves no box
 function naEkran(p, cam, canvas) { const v = TMP2.copy(p).project(cam), r = RECT.get(canvas); return [r.left - SR.left + (v.x + 1) / 2 * r.width, r.top - SR.top + (1 - v.y) / 2 * r.height]; }
 
 // ---------- state, clock, controls ----------
 let animacje = null; try { animacje = localStorage.getItem('kogni-animacje'); } catch (e) {}
 const reduce = animacje ? animacje === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;   // the site's Animacje switch first, as on the start page
 stage.classList.toggle('bez-ruchu', reduce);
-let wolno = false, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, tc = 0, wskazana = null, wskazanaDo = 0, iso = null;
+let predk = 1, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, tc = 0, wskazana = null, wskazanaDo = 0, iso = null;
 const ex = $('ex');
 function rozmiar() {
   for (const [r, c, cam] of [[rB, cB, camB], [rF, cF, camF]]) { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) continue;
@@ -2008,7 +2044,7 @@ const W = (c) => (iso === null || iso === c ? 1 : 0.06);
 function klatka(now) {
   requestAnimationFrame(klatka);
   const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
-  if (playing) { const k = tempo(lt(czesc >= 0 ? CZ()[czesc].a + (tc % (CZ()[czesc].b - CZ()[czesc].a)) : t)); if (czesc >= 0) tc += dt * k * (wolno ? 0.03 : 0.12) * (scena === 'wstawac' || scena === 'mysl' ? 5 : 1); else t += dt * k * (wolno ? 0.1 : 1); dirty = true; }   // 0,1×: the whole flow ten times slower
+  if (playing) { const k = tempo(lt(czesc >= 0 ? CZ()[czesc].a + (tc % (CZ()[czesc].b - CZ()[czesc].a)) : t)); if (czesc >= 0) tc += dt * k * (predk === 1 ? 0.12 : predk === 0.5 ? 0.075 : 0.03) * (scena === 'wstawac' || scena === 'mysl' ? 5 : 1); else t += dt * k * predk; dirty = true; }   // the player's speed: 1×, 0,5× or 0,1×
   if ((wskazana || wskazEt) && now > wskazanaDo) { wskazana = null; wskazEt = null; dirty = true; }
   if (ctl.update()) dirty = true; if (ctlF.update()) dirty = true; camB.updateMatrixWorld(); camF.updateMatrixWorld();   // a drag's camera too, so an anchor never trails its structure by a frame
   if (!dirty) return; dirty = false;
@@ -2165,8 +2201,7 @@ function klatka(now) {
   if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
   for (const [id, el] of Object.entries(tagEls)) if (!live.has(id)) el.classList.remove('on');
   if (ex.textContent !== opis) ex.textContent = opis;
-  if (!C) { let n = '', a0 = -Infinity; for (const c of CZ()) if (tl >= c.a && tl < c.b && c.a > a0) { a0 = c.a; n = c.n; } if (scena === 'mysl') { const c = CZ().find((x) => x.id === BEAT_M(tl)); if (c) n = c.n; }   // the film's row names the part its caption tells
-    const sN = $('seqN'); if (sN.textContent !== n) sN.textContent = n; }   // in the flow the scenario whose moment is playing is named, the latest begun where two overlap
+  graczKlatka(tl);
   rB.render(sB, camB); rF.render(sF, camF);
   if (zb > 0) { camF.position.copy(camF0); camF.lookAt(fT); camF.updateMatrixWorld(); }
 }
@@ -2179,14 +2214,44 @@ let adresy = false;
 function ustawCzesc(i) { czesc = i; tc = 0; const on = i >= 0; $('seq').classList.toggle('on', on); $('bSeq').setAttribute('aria-checked', on); $('seqN').setAttribute('aria-live', on ? 'polite' : 'off');   // in the flow the name follows the loop unannounced
   [...$('scn').children].forEach((li, j) => { const b = li.firstChild; if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   if (adresy) { const h = '#' + scena + (on ? '/' + CZ()[i].id : ''); if (location.hash !== h && !(h === '#chod' && !location.hash)) history.replaceState(null, '', h); }
-  if (on) $('seqN').textContent = `${CZ()[i].n} · ${i + 1}/${CZ().length}`; dirty = true; }
+  if (on) $('seqN').textContent = `${i + 1} / ${CZ().length} · ${CZ()[i].n}`; dirty = true; }
+// the player: the time as the viewer sees it at 1× (the scene slows in places), the parts as chapters as wide as they last on screen, a press or a drag to go anywhere
+const GR = { sc: '', loop: 0, dt: 0.02, cum: null, tot: 1, segs: [], txt: '', glx: -1 };
+GR.real = (x) => { const c = GR.cum, f = Math.min(Math.max(x, 0), LOOP) / GR.dt, i = Math.floor(f); return i >= c.length - 1 ? c[c.length - 1] : c[i] + (c[i + 1] - c[i]) * (f - i); };
+GR.scen = (r) => { const c = GR.cum; let lo = 0, hi = c.length - 1; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (c[mm] <= r) lo = mm; else hi = mm; } return Math.min(LOOP - 0.001, (lo + (r - c[lo]) / Math.max(1e-6, c[hi] - c[lo])) * GR.dt); };
+const mmss = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+function graczBuduj() { const N = Math.ceil(LOOP / GR.dt) + 1, cum = new Float32Array(N); for (let i = 1; i < N; i++) cum[i] = cum[i - 1] + GR.dt / Math.max(0.02, tempo((i - 0.5) * GR.dt));
+  GR.cum = cum; GR.tot = cum[N - 1]; GR.sc = scena; GR.loop = LOOP; GR.txt = ''; GR.glx = -1; const tor = $('osTor'), cz = CZ(); tor.textContent = ''; GR.segs = [];
+  cz.forEach((c, i) => { const a = i === 0 ? 0 : c.a, b = i + 1 < cz.length ? cz[i + 1].a : LOOP, el = document.createElement('span'); el.style.flex = Math.max(0.3, GR.real(b) - GR.real(a)).toFixed(2); el.title = c.n; el.appendChild(document.createElement('i')); tor.appendChild(el); GR.segs.push({ el, a, b, w: '' }); }); }
+const rozdzialW = (x) => { let k = 0; GR.segs.forEach((g, i) => { if (x >= g.a) k = i; }); return k; };
+const czescNazw = (x) => scena === 'mysl' ? Math.max(0, CZ().findIndex((c) => c.id === BEAT_M(x))) : rozdzialW(x);   // the film names the part its caption tells
+function graczKlatka(tl) { if (GR.sc !== scena || GR.loop !== LOOP || GR.segs.length !== CZ().length) graczBuduj();
+  const r = GR.real(tl), k = rozdzialW(tl), n = czescNazw(tl), cz = CZ(); let wk = 0;
+  GR.segs.forEach((g, i) => { const ra = GR.real(g.a), w = i < k ? 1 : i > k ? 0 : Math.min(1, Math.max(0, (r - ra) / Math.max(1e-6, GR.real(g.b) - ra))); if (i === k) wk = w; const ws = (w * 100).toFixed(1) + '%'; if (g.w !== ws) { g.el.firstChild.style.width = ws; g.w = ws; } g.el.classList.toggle('on', i === k); });
+  const g = GR.segs[k], x = g.el.offsetLeft + wk * g.el.offsetWidth; if (Math.abs(x - GR.glx) > 0.3) { $('osGl').style.left = x.toFixed(1) + 'px'; GR.glx = x; }
+  const nm = cz[n] ? `${n + 1} / ${cz.length} · ${cz[n].n}` : '', sN = $('seqN'); if (sN.textContent !== nm) sN.textContent = nm;
+  const tx = mmss(r) + ' / ' + mmss(GR.tot); if (tx !== GR.txt) { GR.txt = tx; $('zegar').textContent = tx; const os = $('os'); os.setAttribute('aria-valuenow', Math.round(r / GR.tot * 100)); os.setAttribute('aria-valuetext', mmss(r) + ' z ' + mmss(GR.tot) + (cz[n] ? ', ' + cz[n].n : '')); } }
+function graczNa(x) { if (czesc >= 0) { const i = rozdzialW(x); if (i !== czesc) ustawCzesc(i); const c = CZ()[czesc]; tc = Math.min(Math.max(0, x - c.a), c.b - c.a - 0.001); } else t = Math.floor(t / LOOP) * LOOP + x; dirty = true; }
+function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRect().left; let k = GR.segs.length - 1; for (let i = 0; i < GR.segs.length; i++) { const e = GR.segs[i].el; if (x < e.offsetLeft + e.offsetWidth + 1.5) { k = i; break; } }
+  const g = GR.segs[k], f = Math.min(1, Math.max(0, (x - g.el.offsetLeft) / g.el.offsetWidth)), ra = GR.real(g.a); graczNa(GR.scen(ra + f * (GR.real(g.b) - ra))); }
+{ const os = $('os'); let ciag = false;
+  os.addEventListener('pointerdown', (e) => { ciag = true; try { os.setPointerCapture(e.pointerId); } catch (er) {} graczIdz(e.clientX); });
+  os.addEventListener('pointermove', (e) => { if (ciag) graczIdz(e.clientX); });
+  for (const ev of ['pointerup', 'pointercancel']) os.addEventListener(ev, () => { ciag = false; });
+  os.addEventListener('keydown', (e) => { if (!GR.cum) return; const c = czesc >= 0 ? CZ()[czesc] : null, tl = c ? c.a + (tc % (c.b - c.a)) : lt(t), r = GR.real(tl); let nr = null;
+    if (e.key === 'ArrowRight') nr = r + 2; else if (e.key === 'ArrowLeft') nr = r - 2; else if (e.key === 'Home') nr = 0; else if (e.key === 'End') nr = GR.tot - 0.05;
+    else if (e.key === 'PageDown' || e.key === 'PageUp') { const L = GR.segs.length, g = GR.segs[(rozdzialW(tl) + (e.key === 'PageDown' ? 1 : -1) + L) % L]; nr = GR.real(g.a) + 0.01; }
+    if (nr === null) return; e.preventDefault(); graczNa(GR.scen(Math.min(Math.max(nr, 0), GR.tot - 0.05))); }); }
+{ const b = $('bTempo'), l = $('tempoL'), otw = (v) => { l.hidden = !v; b.setAttribute('aria-expanded', v); };   // the speed: a press opens the list above the button, a choice, Escape or a press outside closes it
+  b.onclick = () => otw(l.hidden);
+  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
+  document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
+  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
+$('bInterfejs').onclick = () => { const v = $('bInterfejs').getAttribute('aria-checked') !== 'true'; $('bInterfejs').setAttribute('aria-checked', v); $('vB').classList.toggle('bez-cie', !v); czytajProstokaty(); dirty = true; };
 $('bPlay').onclick = () => ustawGraj(!playing);
 $('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-checked', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
-$('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-checked', wolno); };
 $('bView').onclick = () => { ctl.target.copy(target); camB.position.copy(target).add(START.clone().multiplyScalar(DAL(scena))); ctl.update(); camF.position.copy(fT).add(START.clone().normalize().multiplyScalar(420)); ctlF.update(); prowadzi = 'B'; for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); } lica(); if (scena === 'mysl') REZ.on = true; };   // ↻ hands the camera back to the film
-$('bSeq').onclick = () => { if (czesc >= 0) { const c = CZ()[czesc]; t = c.a + (tc % (c.b - c.a)); ustawCzesc(-1); } else { ustawCzesc(0); ustawGraj(true); } };
-$('bNext').onclick = () => ustawCzesc((czesc + 1) % CZ().length);
-$('bPrev').onclick = () => ustawCzesc((czesc - 1 + CZ().length) % CZ().length);
+$('bSeq').onclick = () => { if (czesc >= 0) { const c = CZ()[czesc]; t = c.a + (tc % (c.b - c.a)); ustawCzesc(-1); } else { const tl = lt(t), i = czescNazw(tl); ustawCzesc(i); tc = Math.max(0, tl - CZ()[i].a); ustawGraj(true); } };   // the loop takes the part playing
 // a scene's cortical patches are denser than the glass; the wide network of ventral attention and salience (code 6) a lighter veil than a single area
 const DAL = () => innerWidth <= 760 ? 1.3 : 1.15;   // every scene's brain stands back so the columns of names have room
 $('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-checked', nazwy); if (!nazwy) wskazEt = null; dirty = true; };
@@ -2211,7 +2276,7 @@ for (const b of document.querySelectorAll('.chip')) b.onclick = () => { const c 
   for (const x of document.querySelectorAll('.chip')) { x.setAttribute('aria-pressed', iso === x.dataset.c); x.classList.toggle('dim', iso !== null && iso !== x.dataset.c); } dirty = true; };
 addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input, textarea, .cie')) return;
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); ustawGraj(!playing); }
-  if (czesc >= 0 && e.code === 'ArrowRight') $('bNext').click(); if (czesc >= 0 && e.code === 'ArrowLeft') $('bPrev').click(); });
+  if (czesc >= 0 && e.target.id !== 'os' && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')) ustawCzesc((czesc + (e.code === 'ArrowRight' ? 1 : -1) + CZ().length) % CZ().length); });
 ustawGraj(playing); miejsceNapisu();
 window.__model = { czas(x) { t = x; tc = 0; dirty = true; }, get trasyM() { return MYR && MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres')); }, gdzieM(id) { const p = MY_C && miejsceM(id); return p && [p.x, p.y, p.z].map(Math.round); }, tnij(os, a, b) { wczytajObjetosc(); OSIE[os].t = [a, b]; OSIE[os].rys(); lica(); }, wybierz, traf, get wybor() { return wybor; }, objetosc: wczytajObjetosc, scena: (x) => ustawScene(x), get stacje() { return ekranStacji; }, get stageRect() { return SR; }, idz(x) { t = x; dirty = true; }, graj: ustawGraj, czesc: ustawCzesc, poza, stany, LOOP, TD, TT, get t() { return t; }, uMeas, uPred, get kuchnia() { return KUD; } };
 rozmiar();
