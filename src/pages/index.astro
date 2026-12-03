@@ -57,6 +57,8 @@ const REG = regiony();
 const PKT_B = Buffer.from(MS.punkty, 'base64');
 const OBSZARY_D = Object.fromEntries([...new Set(Array.from({ length: PKT_B.length / 12 }, (_, i) => PKT_B[i * 12 + 11]).filter(Boolean))]
   .map((n) => [n, [REG[n - 1][0], STRONY.obszar[n] || '/atlas/#obszar-' + REG[n - 1][4]]]));
+// płat każdego obszaru, w którym leżą punkty mózgu: po nim Iskra rozbiera mózg na kawałki wydrukowanego mózgu
+const PLATY_D = Object.fromEntries(Object.keys(OBSZARY_D).map((n) => [n, REG[+n - 1][2] || '']));
 const OSNOWY = [['socjologia', '#8fa274'], ['psychologia', '#5f9a96'], ['biologia', '#6585b0'], ['fizyka', '#8577b3']];
 const KOL_OSN = Object.fromEntries(OSNOWY);
 // mnich to badacz swojej dyscypliny
@@ -101,6 +103,8 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
     <button type="button" class="roj-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
     <a class="roj-btn roj-story" href="#czesc" tabindex="-1" aria-hidden="true">Story</a>
     {/* na telefonie sieci są za małe, by trafić je palcem, więc pod mózgiem stoją ich nazwy; dotknięcie robi to samo co kliknięcie sieci (jego, 2026-11-05: *build ... the start screen on phone*) */}
+    {/* wiek mózgu (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł suwaka wieku pod mózgiem): od narodzin sieci dojrzewają od receptorów ku sieci domyślnej, a w starości słabną od dalekiego końca; spoczynek na 30 latach to mózg dorosły */}
+    <div class="roj-wiek"><span class="roj-wiek-kon" aria-hidden="true">narodziny</span><div class="roj-wiek-tor"><input type="range" min="0" max="90" step="1" value="30" aria-label="Wiek mózgu" aria-valuetext="30 lat" /><span class="roj-wiek-tag" aria-hidden="true">30 lat</span><span class="roj-wiek-podpis" aria-hidden="true">zmień wiek mózgu</span></div><span class="roj-wiek-kon" aria-hidden="true">90 lat</span></div>
     <nav class="roj-sieci-lista" aria-label="Sieci mózgu">{SIECI.map(([n, nazwa]) => <button type="button" data-n={n} style={'--c:' + KOLOR[n]}>{String(nazwa).replace(/^Sieć /, '')}</button>)}</nav>
   </section>
   <section class="roj-st lewo pierwszy" data-k="czesc" id="czesc">
@@ -183,6 +187,7 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
 </div>
 <script is:inline type="application/json" id="roj-dymki" set:html={JSON.stringify(DYMKI)}></script>
 <script is:inline type="application/json" id="roj-obszary" set:html={JSON.stringify(OBSZARY_D)}></script>
+<script is:inline type="application/json" id="roj-platy" set:html={JSON.stringify(PLATY_D)}></script>
 
 <style is:global>
 body:has(.roj){background:#000}
@@ -216,7 +221,23 @@ html.roj-blok{overscroll-behavior:none}
 body:has(.roj) .rocznik-head.roj-glowa-trzyma{position:sticky;top:0;z-index:20;transition:opacity .35s ease}
 body:has(.roj) .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
 /* na telefonie nazwy sieci spod mózgu gasną przy wejściu w historię, zanim przejadą pod przytrzymanym menu (render 2026-11-16) */
-.roj-wchodzi .roj-sieci-lista{opacity:0;pointer-events:none;transition:opacity .25s ease}
+.roj-wchodzi .roj-sieci-lista,.roj-wchodzi .roj-wiek{opacity:0;pointer-events:none;transition:opacity .25s ease}
+/* suwak wieku pod mózgiem jak suwaki Atlasu (gałka i tor z `.at-gal` i `.at-tor` w wiki.css), końce nazwane, wiek na znaczniku nad gałką,
+   a to, co robi, na znaczniku pod torem przy najechaniu i przy fokusie */
+.roj-wiek{position:absolute;left:50%;top:0;z-index:3;display:flex;align-items:center;gap:10px;width:min(380px,90vw);transform:translateX(-50%);--u:.3333}
+.roj-wiek-kon{font:400 12px/1 Inter,sans-serif;color:#8f877a;white-space:nowrap}
+.roj-wiek-tor{position:relative;flex:1 1 auto;height:46px}
+.roj-wiek input{position:absolute;left:0;right:0;bottom:4px;width:100%;margin:0;height:24px;background:none;-webkit-appearance:none;appearance:none;cursor:grab}
+.roj-wiek input:active{cursor:grabbing}
+.roj-wiek input::-webkit-slider-runnable-track{height:4px;background:rgba(160,152,136,.35);border-radius:2px}
+.roj-wiek input::-moz-range-track{height:4px;background:rgba(160,152,136,.35);border-radius:2px}
+.roj-wiek input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b,0 0 10px 2px rgba(240,192,96,.35)}
+.roj-wiek input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b,0 0 10px 2px rgba(240,192,96,.35)}
+.roj-wiek input:focus-visible{outline:2px solid #f0c060;outline-offset:4px;border-radius:4px}
+.roj-wiek-tag{position:absolute;top:0;left:calc(8px + var(--u) * (100% - 16px));transform:translateX(-50%);padding:2px 8px;font:500 12.5px/1.3 Inter,sans-serif;color:#ebe3d3;background:#16140f;border:1px solid rgba(235,227,211,.28);border-radius:7px;white-space:nowrap;pointer-events:none}
+.roj-wiek-podpis{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 Inter,sans-serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:4px 7px;pointer-events:none;opacity:0;transition:opacity .15s}
+@media (hover:hover){.roj-wiek-tor:hover .roj-wiek-podpis{opacity:1}}
+.roj-wiek-tor:focus-within .roj-wiek-podpis{opacity:1}
 /* przełącznik animacji w prawym górnym rogu, na wysokości logo; stoi na ekranie przez całą historię (jego słowo, 2026-10-22) */
 .roj-anim{position:fixed;right:calc(8vw - 10px);top:32px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.55);border:0;border-radius:15px;cursor:pointer;font-family:Inter,sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:var(--mgla)}
 .roj-anim:hover{color:var(--kosc)}
@@ -454,11 +475,12 @@ function rzutuj() {
   KS = Math.min(1, 141 / (141 * Math.abs(CP) + glebia * Math.abs(SP)));
   ZB.fill(-1e9);
   const K3 = S3 * KS;
-  const wnetrze = IS.wn > .001 || ST.mode === 'nurkuje' || ST.mode === 'latarnia', un = UNOS.A > .01 || UNOS.A < -.01;
+  const wnetrze = IS.wn > .001 || ST.mode === 'nurkuje' || ST.mode === 'latarnia' || ROZB.on, un = UNOS.A > .01 || UNOS.A < -.01;
   for (const p of P3) {
     if (p.wn && !wnetrze) continue;
     const dA = un && !p.wn && p.tu.includes(UNOS.n) ? UNOS.A : 0;
-    const sx = YC - p.Y - p.NY * dA, sy = ZC - p.Z - p.NZ * dA, sz = -p.X - p.NX * dA, sx2 = sx * CY + sz * SY, sz2 = -sx * SY + sz * CY;
+    const o = ROZB.on && p.cz >= 0 ? ROZB.off[p.cz] : O0;
+    const sx = YC - p.Y - o[1] - p.NY * dA, sy = ZC - p.Z - o[2] - p.NZ * dA, sz = -p.X - o[0] - p.NX * dA, sx2 = sx * CY + sz * SY, sz2 = -sx * SY + sz * CY;
     p.u = 120 + sx2 * K3; p.v = 90 + (sy * CP - sz2 * SP) * K3; p.d3 = sy * SP + sz2 * CP;
     if (p.wn) continue;
     const nx = -p.NY, ny = -p.NZ, nz = -p.NX, nx2 = nx * CY + nz * SY, nz2 = -nx * SY + nz * CY;
@@ -563,6 +585,15 @@ function size() {
   // (jego zrzut, 2026-11-13: limbiczna pod paskiem, pusty pas między mózgiem a nazwami)
   const lista = $('.roj-sieci-lista') as HTMLElement | null;
   if (lista) lista.style.top = MOB ? Math.round(BS.cy + BS.bw * .375 + 16 - $('.roj').offsetTop) + 'px' : '';
+  // suwak wieku stoi stałą odległość pod mózgiem, na telefonie pod nazwami sieci
+  const wiekEl = $('.roj-wiek') as HTMLElement | null;
+  if (wiekEl) {
+    // stała odległość pod mózgiem; na niskim ekranie suwak staje nad Story, choćby zachodził na dolny brzeg mózgu. Na telefonie pas pod
+    // mózgiem zajmują nazwy sieci i Story, a nad mózgiem jest puste miejsce, więc suwak stoi tam, stałą odległość nad mózgiem
+    const story = $('.roj-story') as HTMLElement | null, top0 = $('.roj').offsetTop;
+    const chce = MOB ? BS.cy - BS.bw * .375 - wiekEl.offsetHeight - 10 - top0 : BS.cy + BS.bw * .375 + 14 - top0;
+    wiekEl.style.top = Math.round(story && !MOB ? Math.min(chce, story.offsetTop - wiekEl.offsetHeight - 10) : chce) + 'px';
+  }
   // c0..c1: odcinek, na którym ekran trwa w swoim stanie; przejścia między c1 jednego a c0 następnego.
   SEC = $$('.roj-st').map((s) => {
     const lep = s.classList.contains('poziom') || s.classList.contains('lepkie') || s.classList.contains('oba'), hh = lep ? H : s.offsetHeight;
@@ -962,6 +993,8 @@ const TEMPO = .8 + .45 * DZIEN(), ZDRADZA = .3 + .4 * DZIEN(), BUDZ = ['powoli',
 // jak długo patrzy na stojący kursor, zanim przywyknie, i co ile oddycha mózg; losowane po wszystkim, co dzień losował przedtem,
 // więc reszta jej dnia zostaje ta sama
 const PATRZY = (1100 + 1500 * DZIEN()) * TEMPO, ODDECH_CO = 22000 + 14000 * DZIEN();
+// zabawy z 2026-12-03: rozbieranie mózgu i gra za jej światłem; ich wagi dzień losuje po wszystkim, co losował przedtem
+for (const [m, w] of [['rozbiera', .12], ['wskazuje', .11]] as [string, number][]) DW[m] = w * Math.exp(.7 * gaus(DZIEN));
 // przebudzenie dnia: kiedy mruga, kiedy otwiera oko, jak mocno się przeciąga, kiedy leci; „juz” znaczy, że jest na mózgu, zanim strona stanie
 const BUDZ_T: any = {
   powoli: { mrug: [1050, 1450], oko: 1600, otw: 400, ciag: 2050, sq: -.26, snop: 2200, leci: 2900 },
@@ -970,7 +1003,7 @@ const BUDZ_T: any = {
 };
 const MW: any = { ...DW }, NW: any = { ...DN };
 // długość każdej zabawy w ms, zanim tempo dnia ją rozciągnie albo skróci; wycieczka liczy się po 600 ms na sieć
-const DLUG: any = { swieci: 2600, ciagnie: 3200, stuka: 2600, bada: 3400, siada: 3000, krazy: 3600, zbiera: 3800, dmucha: 2700, nurkuje: 7600, okraza: 6400, unosi: 5600, kreci: 3600, zapala: 4400, latarnia: 7600, laczy: 3000, drzemie: 3600, kolo: 6400, lupa: 5600 };
+const DLUG: any = { rozbiera: 9600, wskazuje: 6200, swieci: 2600, ciagnie: 3200, stuka: 2600, bada: 3400, siada: 3000, krazy: 3600, zbiera: 3800, dmucha: 2700, nurkuje: 7600, okraza: 6400, unosi: 5600, kreci: 3600, zapala: 4400, latarnia: 7600, laczy: 3000, drzemie: 3600, kolo: 6400, lupa: 5600 };
 // ile stuknięć albo fal w zabawie: losowane za każdym razem z wag (jego słowa, 2026-11-18: *vary also the number of ripples. now its
 // always 4, isnt it*)
 const losIle = (w: number[]) => { let u = Math.random(); for (let i = 0; i < w.length; i++) { u -= w[i]; if (u <= 0) return i + 1; } return w.length; };
@@ -1007,21 +1040,23 @@ function zaskocz(now: number) {
   if (ST.mt > now + 750) { const u = cl((now - ST.m0) / (ST.mt - ST.m0)); ST.mt = now + 750; ST.m0 = now - u * 750 / Math.max(.05, 1 - u); }
 }
 // Oddech mózgu (jego słowa, 2026-12-03: *The networks can highlight in order of the receptor distance and in reverse*, potem *okay,
-// implement!*). Co 22 do 36 s, jak wylosuje dzień, mózg oddycha. Na wdechu światło biegnie przez sieci od receptorów ku sieci domyślnej,
-// szybko i z ostrym czołem, jak wspina się zaskoczenie; na wydechu wraca od dalekiego końca ku receptorom, wolno i szeroko, jak osiadają
-// predykcje. Sieć limbiczna nie ma miejsca w szeregu: wartość biegnie ku niej obok szeregu, więc przez cały oddech świeci słabo i zabarwia falę cieplej
-// albo chłodniej. Iskra wodzi okiem za światłem wdechu i unosi się na jego czole, kiedy dochodzi ono do sieci pod nią. Bez animacji
-// i po kliknięciu sieci mózg nie oddycha.
+// implement!*). Co 22 do 36 s, jak wylosuje dzień, mózg oddycha. Na wdechu światło biegnie przez sieci w kolejności odległości od receptorów,
+// od wzrokowej ku domyślnej; na wydechu wraca tym samym szeregiem od dalekiego końca ku receptorom, w stronę, w którą biegnie większość
+// predykcji. Żadna sieć nie jest tu źródłem błędu ani źródłem predykcji: światło pokazuje szereg i jego dwa kierunki. Sieć limbiczna nie ma
+// miejsca w szeregu: wartość biegnie ku niej obok szeregu, więc przez cały oddech świeci słabo i zabarwia falę cieplej albo chłodniej.
+// Iskra wodzi okiem za światłem wdechu i unosi się, kiedy dochodzi ono do sieci pod nią. Bez animacji i po kliknięciu sieci mózg nie oddycha.
 // szereg od receptorów, jak SIECI w nagłówku strony: VIS, SMN, DAN, VAN, SN, CN, DMN
-const ODD_LINIA = [2, 3, 4, 8, 6, 5, 7], ODD_IN = 230, ODD_EX = 520, ODD_T2 = 1900, ODD_KON = 8200;
-const ODD_CIEPLO = [255, 196, 120], ODD_CHLOD = [143, 163, 219];
+const ODD_LINIA = [2, 3, 4, 8, 6, 5, 7], ODD_IN = 300, ODD_EX = 420, ODD_T2 = 2300, ODD_KON = 8200;
+// ciepło i chłód wartości: blade, poza barwami sieci i poza złotem Iskry
+const ODD_CIEPLO = [255, 214, 172], ODD_CHLOD = [178, 206, 236];
 const ODD: any = { t0: 0, nast: 0, v: 0, n: 0, hop: false, env: new Float32Array(10), lim: 0, gx: 0, gy: 0, gw: 0, sx: 0, sy: 0, sw: 0 };
 function oddech(now: number, start: boolean) {
   if (!ODD.t0) {
     if (!ODD.nast) { if (start && ST.ph === 'bada') ODD.nast = now + 2500; return; }
-    if (now < ODD.nast || !start || CICHO || ST.ph !== 'bada' || KLv > .01) return;
-    // nie razem z wycieczką Iskry ani z siecią, która zapala się sama
-    if (ST.mode === 'wycieczka' || Math.abs((ST.zaskT || 0) - now) < 3000) { ODD.nast = now + 3000; return; }
+    if (now < ODD.nast || !start || CICHO || ST.ph !== 'bada' || (KLv > .01 && !ODD.nagroda)) return;
+    // nie razem z wycieczką Iskry, z rozbieraniem, z chowaniem ani z siecią, która zapala się sama; nagroda w grze rusza od razu
+    if (!ODD.nagroda && (['wycieczka', 'rozbiera', 'chowasie'].includes(ST.mode) || Math.abs((ST.zaskT || 0) - now) < 3000)) { ODD.nast = now + 3000; return; }
+    ODD.mocna = !!ODD.nagroda; ODD.nagroda = false;
     ODD.t0 = now; ODD.hop = false; ODD.sw = 0; ODD.v = (Math.random() < .5 ? -1 : 1) * (.35 + .65 * Math.random());
     let best = 80; ODD.n = 0;
     for (const p of P3) {
@@ -1035,15 +1070,273 @@ function oddech(now: number, start: boolean) {
   ODD_LINIA.forEach((n, i) => {
     const si = t - i * ODD_IN, se = t - ODD_T2 - (ODD_LINIA.length - 1 - i) * ODD_EX;
     // światło gaśnie szybko, więc naraz świecą mniej więcej dwie sieci i widać, w którą stronę idzie fala
-    const wd = si < 0 ? 0 : si < 80 ? si / 80 : Math.exp(-(si - 80) / 300);
-    const wy = se < 0 ? 0 : se < 450 ? sm(se / 450) : Math.exp(-(se - 450) / 600);
-    ODD.env[n] = Math.max(wd, .55 * wy);
+    const wd = si < 0 ? 0 : si < 160 ? sm(si / 160) : Math.exp(-(si - 160) / 340);
+    const wy = se < 0 ? 0 : se < 300 ? sm(se / 300) : Math.exp(-(se - 300) / 450);
+    ODD.env[n] = Math.max(wd, .75 * wy);
   });
   ODD.lim = Math.abs(ODD.v) * .5 * Math.sin(Math.PI * t / ODD_KON);
   if (!ODD.hop && ODD.n && t < ODD_T2 && ODD.env[ODD.n] > .5) { ODD.hop = true; IS.vy -= 170; IS.sq = -.3; }
   // środek światła z poprzedniej klatki: tam patrzy Iskra, póki biegnie wdech
   if (ODD.sw > 0) { ODD.gx = ODD.sx / ODD.sw; ODD.gy = ODD.sy / ODD.sw; }
   ODD.gw = ODD.sw; ODD.sx = ODD.sy = ODD.sw = 0;
+}
+// Rozbieranie mózgu (jego słowa, 2026-12-03: *we could decompose the brain and compose it again*, potem *okay, implement!* i *okay,
+// implement the changes*). Iskra rozbiera mózg w kolejności, w jakiej rozkłada się wydrukowany mózg na Dzień kognitywistyki
+// (`kolejnosc.csv` wątku): móżdżek, płaty skroniowe, potyliczne, czołowe i ciemieniowe, pod nimi hipokampy z ciałami migdałowatymi,
+// wyspy, jądra podstawy i wzgórza, każdy kawałek wzdłuż swojego kierunku. Kawałki wracają w odwrotnej kolejności, a zanim się zetkną,
+// świeci w nich sieć, która biegnie przez kilka płatów: płaty to miejsca cięcia, a sieci to to, co przez nie biegnie. Czasem zapomina
+// o jednym kawałku i wraca po niego.
+const PLATY_D: Record<string, string> = JSON.parse(($('#roj-platy') || { textContent: '{}' }).textContent || '{}');
+// k: kawałek, h: półkula (-1 lewa, 1 prawa, 0 obie), d: kierunek wysunięcia (X w prawo, Y do przodu, Z w górę), m: droga w mm, zew: płat kory
+const KAW: any[] = [
+  { k: 'mozdzek', h: 0, d: [0, -.6, -.8], m: 22 },
+  { k: 'skroniowy', h: -1, d: [-.5, 0, -.87], m: 20, zew: 1 }, { k: 'skroniowy', h: 1, d: [.45, .3, -.84], m: 20, zew: 1 },
+  { k: 'potyliczny', h: 1, d: [.55, 0, -.83], m: 20, zew: 1 }, { k: 'potyliczny', h: -1, d: [-.55, 0, -.83], m: 20, zew: 1 },
+  { k: 'czolowy', h: 1, d: [.5, .87, 0], m: 20, zew: 1 }, { k: 'ciemieniowy', h: 1, d: [.5, -.87, 0], m: 20, zew: 1 },
+  { k: 'ciemieniowy', h: -1, d: [0, -1, 0], m: 20, zew: 1 }, { k: 'czolowy', h: -1, d: [0, 1, 0], m: 20, zew: 1 },
+  { k: 'hipokamp', h: -1, d: [0, 0, -1], m: 14 }, { k: 'hipokamp', h: 1, d: [.5, -.5, -.7], m: 14 },
+  { k: 'wyspa', h: 1, d: [1, 0, 0], m: 16, zew: 1 }, { k: 'wyspa', h: -1, d: [-1, 0, 0], m: 16, zew: 1 },
+  { k: 'jadra', h: 1, d: [.7, 0, .7], m: 14 }, { k: 'jadra', h: -1, d: [-1, 0, 0], m: 14 },
+  { k: 'wzgorze', h: 1, d: [.7, 0, .7], m: 12 }, { k: 'wzgorze', h: -1, d: [0, -.6, .8], m: 12 },
+];
+const ROZB: any = { off: KAW.map(() => [0, 0, 0]), s: KAW.map(() => 0), on: false, wid: 0, sw: 0, siec: 7, zap: -1, C: KAW.map(() => [0, 0, 0]), SN: {} as Record<number, number> };
+const O0 = [0, 0, 0];
+function kawalek(p: any) {
+  const h = p.X < 0 ? -1 : 1;
+  let k = '';
+  if (p.wn) k = p.grp === 0 ? 'wzgorze' : p.grp === 1 || p.grp === 2 ? 'jadra' : 'hipokamp';
+  else {
+    const pl = PLATY_D[p.reg] || '';
+    if (pl === 'płat czołowy') k = 'czolowy'; else if (pl === 'płat ciemieniowy') k = 'ciemieniowy'; else if (pl === 'płat skroniowy') k = 'skroniowy';
+    else if (pl === 'płat potyliczny') k = 'potyliczny'; else if (pl === 'płat wyspowy') k = 'wyspa';
+    else if (!pl && p.Z < -18 && p.Y < -40) k = 'mozdzek';
+    // płat limbiczny i kora bez płata idą do płata, w którym leżą
+    else k = p.Z < -8 && p.Y > -60 ? 'skroniowy' : p.Y > -5 ? 'czolowy' : p.Y < -72 ? 'potyliczny' : 'ciemieniowy';
+  }
+  return KAW.findIndex((q) => q.k === k && (q.h === 0 || q.h === h));
+}
+// kawałek każdego punktu, środek każdego kawałka i przez ile płatów lewej półkuli biegnie każda sieć
+function rozbPrzygotuj() {
+  const sum = KAW.map(() => [0, 0, 0, 0]), ile: Record<string, number> = {}, lic: Record<number, Set<number>> = {};
+  for (const p of P3) {
+    p.cz = kawalek(p); if (p.cz < 0) continue;
+    const s = sum[p.cz]; s[0] += p.X; s[1] += p.Y; s[2] += p.Z; s[3]++;
+    if (!p.wn && p.X < 0 && p.net > 1 && KAW[p.cz].zew) { const key = p.net + ':' + p.cz; ile[key] = (ile[key] || 0) + 1; }
+  }
+  ROZB.C = sum.map((s) => (s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : [0, YC, ZC]));
+  for (const key in ile) if (ile[key] > 40) { const [n, cz] = key.split(':').map(Number); (lic[n] = lic[n] || new Set()).add(cz); }
+  for (const n in lic) ROZB.SN[+n] = lic[+n].size;
+}
+// po każdej klatce: kawałki poza zabawą wracają na miejsce; przesunięcia czyta rzutuj
+function rozbKrok() {
+  const gra = ST.zyw && ST.mode === 'rozbiera' && ST.ph === 'bada';
+  let on = false, wid = 0, nw = 0;
+  KAW.forEach((q, i) => {
+    if (!gra) ROZB.s[i] *= .86;
+    if (ROZB.s[i] < .002) ROZB.s[i] = 0;
+    const m = q.m * ROZB.s[i]; ROZB.off[i][0] = q.d[0] * m; ROZB.off[i][1] = q.d[1] * m; ROZB.off[i][2] = q.d[2] * m;
+    if (ROZB.s[i] > 0) on = true;
+    if (q.zew && q.h === -1) { wid += ROZB.s[i]; nw++; }
+  });
+  if (!gra) ROZB.sw = Math.max(0, ROZB.sw - .05);
+  ROZB.on = on; ROZB.wid = nw ? wid / nw : 0;
+}
+// miejsce tuż za kawałkiem po stronie, w którą się wysuwa: stąd Iskra go ciągnie i stąd go wpycha
+function zaKawalkiem(i: number, ext: number) {
+  const q = KAW[i], C = ROZB.C[i], m = q.m * ROZB.s[i] + ext, [pu, pv] = rzut(C[0] + q.d[0] * m, C[1] + q.d[1] * m, C[2] + q.d[2] * m);
+  return brainS({ u: pu, v: pv });
+}
+function rozbCel(now: number, u: number): any {
+  const N = KAW.length, ZDJ = .02, KR = .021, JAZ = .06, WR = .53, WKR = .019, WJAZ = .055, ZAP0 = .885, ZAPJ = .07;
+  let akt = -1, wraca = -1;
+  for (let i = 0; i < N; i++) {
+    const t0 = ZDJ + i * KR, zap = i === ROZB.zap, w0 = zap ? ZAP0 : WR + (N - 1 - i) * WKR, wj = zap ? ZAPJ : WJAZ;
+    ROZB.s[i] = sm(cl((u - t0) / JAZ)) * (1 - sm(cl((u - w0) / wj)));
+    if (u >= t0 && u < t0 + JAZ) akt = i;
+    if (u >= w0 && u < w0 + wj) wraca = i;
+  }
+  // sieć zaczyna świecić, kiedy wszystko jest rozsunięte, i gaśnie, kiedy mózg jest znowu cały
+  ROZB.sw = sm(cl((u - .4) / .06)) * (1 - sm(cl((u - .93) / .07)));
+  const r = IS.r * 1.95;
+  if (akt >= 0) {
+    const [x, y] = zaKawalkiem(akt, 14), [cx, cy] = zaKawalkiem(akt, 0);
+    return { id: 'start-rozbiera', tryb: 'lot', x, y: y - r, I: .7, ang: Math.atan2(cy - y, cx - x), len: 46, half: .35, mood: { pd: 1.25, lid: 1, joy: .6 } };
+  }
+  if (wraca >= 0) {
+    const [x, y] = zaKawalkiem(wraca, 16), [cx, cy] = zaKawalkiem(wraca, 0), zap = wraca === ROZB.zap;
+    // zapomniany kawałek: podlatuje do niego szybko i mruga, jakby sobie przypomniała
+    if (zap && !ROZB.mrug) { ROZB.mrug = 1; IS.mrug = now; IS.sq = -.3; }
+    return { id: 'start-sklada', tryb: 'lot', x, y: y - r, I: .7, ang: Math.atan2(cy - y, cx - x), len: 46, half: .35, mood: { pd: zap ? 1.5 : 1.2, lid: 1, joy: zap ? .2 : .5 } };
+  }
+  // między zdejmowaniem a składaniem wisi nad mózgiem i świeci na sieć, która spina kawałki
+  const K = CENT[ROZB.siec] || [120, 60], [kx, ky] = brainS({ u: K[0], v: K[1] }), x = BS.cx + (kx - BS.cx) * .4, y = BS.cy - BS.bw * .43;
+  return { id: 'start-rozbiera-wisi', tryb: 'lot', x, y, I: .6, ang: Math.atan2(ky - y, kx - x), len: Math.hypot(kx - x, ky - y) + 20, half: .3, mood: { pd: 1.2, lid: 1, joy: .5 } };
+}
+// Za moim światłem (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł gry w podążanie za jej światłem): Iskra trzyma snop
+// na jednej sieci i czeka, patrząc na kursor. Klik w tę sieć: podskakuje z radości i świeci na następną, dalej od receptorów; cały szereg
+// od wzrokowej do domyślnej bez pomyłki i mózg oddycha na jej znak. Klik w inną sieć kończy grę, a Iskra mruży oko.
+const WSK: any = { i: 0, cel: 0, gra: false, joy: 0 };
+function wskazCel(now: number): any {
+  const K = CENT[ST.n] || [120, 90], [ax, ay] = brainS({ u: K[0], v: K[1] });
+  const x = ax + (ax - BS.cx) * .15, y = ay - 72 + Math.sin(now / 420) * 3;
+  const mysz = MYSZ.typ === 'mouse' && now - MYSZ.t < 8000, naKursor = mysz && (now - ST.m0) % 2400 < 1700;
+  const gz = naKursor ? Math.atan2(MYSZ.y - IS.y, MYSZ.x - IS.x) : Math.atan2(ay - IS.y, ax - IS.x);
+  const joy = Math.max(0, 1 - (now - WSK.joy) / 900);
+  return { id: 'start-wskazuje', tryb: 'lot', x, y, I: .95, ang: Math.atan2(ay - y, ax - x), len: Math.hypot(ax - x, ay - y) + 26, half: .13, gaze: gz, mood: { pd: 1.3, lid: 1, joy: .3 + .7 * joy } };
+}
+// klik w sieć (mózg albo nazwa pod mózgiem): ocena w grze, ziewnięcie przy ulubionej sieci czytelnika, szeroko otwarte oko przy nowej
+const KLIK_N: Record<number, number> = {};
+function klikReakcja(n: number, now: number): boolean {
+  KLIK_N[n] = (KLIK_N[n] || 0) + 1; KL.ocena = ''; KL.ziewS = 0;
+  if (ST.mode === 'wskazuje' && ST.ph === 'bada' && LD.w > .5 && WSK.cel) {
+    if (n === WSK.cel) {
+      KL.ocena = 'tak'; WSK.i++; WSK.joy = now; IS.sq = .38;
+      if (WSK.i >= ODD_LINIA.length) { WSK.i = 0; WSK.gra = false; WSK.cel = 0; ODD.nast = now; ODD.nagroda = true; ST.mt = Math.min(ST.mt, now + 300); return true; }
+      else { WSK.gra = true; ST.n = WSK.cel = ODD_LINIA[WSK.i]; ST.m0 = now; ST.mt = now + 7000 * TEMPO; }
+    } else { KL.ocena = 'nie'; WSK.i = 0; WSK.gra = false; WSK.cel = 0; }
+  }
+  // ulubiona sieć nudzi od trzeciego kliknięcia (jego słowa, 2026-12-03, na pomysł ziewania przy ulubionej sieci czytelnika)
+  KL.ziew = !KL.ocena && KLIK_N[n] >= 3; KL.nowa = !KL.ocena && KLIK_N[n] === 1;
+  return false;
+}
+// Chowanie się (jego słowa, 2026-12-03, na pomysł zabawy w chowanego): kiedy czytelnik zaczyna obracać mózg, Iskra czasem chowa się za
+// półkulą, której on nie widzi. Znaleziona, uchyla oko do połowy, jakby spała, potem mruga i się cieszy; nieznaleziona wychodzi sama.
+const CH: any = { A: null, schowana: false, znal: 0, ost: -1e9 };
+function chowajSie(now: number) {
+  if (CICHO || LD.w < .9 || ST.ph !== 'bada' || KLv > .01 || TUG.on || now - CH.ost < 20000 || ['chowasie', 'rozbiera', 'nurkuje', 'latarnia'].includes(ST.mode) || Math.random() > .75) return;
+  let best: any = null;
+  for (const p of P3) if (!p.wn && Math.abs(p.u - 120) < 50 && Math.abs(p.v - 90) < 40 && (!best || p.d3 < best.d3)) best = p;
+  if (!best) return;
+  CH.A = [best.X + best.NX * 14, best.Y + best.NY * 14, best.Z + best.NZ * 14]; CH.schowana = false; CH.znal = 0; CH.mrug = 0; CH.ost = now;
+  ST.mode = 'chowasie'; ST.poprz = ''; ST.zdr = 0; ST.m0 = now; ST.mt = now + 14000;
+  setTimeout(kick, 14020);
+}
+function chowaCel(now: number): any {
+  const [pu, pv, pd] = rzut(CH.A[0], CH.A[1], CH.A[2]), [x, y] = brainS({ u: pu, v: pv });
+  const zakr = ZB[kubel(pu, pv)] > pd + 3 ? 1 : 0;
+  IS.zakryta += (zakr - IS.zakryta) * .18;
+  if (IS.zakryta > .7) CH.schowana = true;
+  if (CH.schowana && !CH.znal && IS.zakryta < .25) { CH.znal = now; ST.mt = Math.min(ST.mt, now + 2400); }
+  if (!CH.znal) return { id: 'start-chowa', tryb: 'lot', x, y, I: CH.schowana ? .05 : .3, ang: Math.atan2(BS.cy - y, BS.cx - x), len: 30, half: .4, mood: { pd: .9, lid: CH.schowana ? .1 : .6, joy: 0 } };
+  // znaleziona: oko uchyla się do połowy, chwilę tak zostaje, potem mrugnięcie i radość
+  const t = now - CH.znal;
+  if (t > 1300 && !CH.mrug) { CH.mrug = 1; IS.mrug = now; IS.sq = .32; }
+  const lid = t < 900 ? .1 + .35 * sm(t / 900) : t < 1300 ? .45 : 1;
+  return { id: 'start-znaleziona', tryb: 'lot', x, y, I: t < 1300 ? .1 : .5, ang: Math.atan2(BS.cy - y, BS.cx - x), len: 40, half: .4, mood: { pd: t < 1300 ? .95 : 1.35, lid, joy: t < 1300 ? 0 : .9 } };
+}
+// Snop do pociągnięcia (jego słowa, 2026-12-03, na pomysł przeciągania jej snopu): wciśnięty i przeciągnięty snop idzie za ręką jak latarka,
+// Iskra mruży oko i ciągnie w drugą stronę; puszczony wraca, a sieć, na którą wskazywał, przebiega fala. Samo kliknięcie w snop zostaje
+// kliknięciem sieci pod nim.
+const TUG: any = { on: false, arm: null, x: 0, y: 0, bx: 0, by: 0, end: -1e9, L: 0 };
+function naSnopie(x: number, y: number) {
+  if (CICHO || !(IS.bi > .15) || LD.w < .9 || ST.ph !== 'bada' || KLv > .01) return false;
+  const dx = x - IS.x, dy = y - IS.y, d = Math.hypot(dx, dy);
+  if (d < 12 || d > Math.min(IS.blen, 180)) return false;
+  let da = Math.atan2(dy, dx) - IS.bang; da = Math.abs(Math.atan2(Math.sin(da), Math.cos(da)));
+  return da < Math.max(.14, IS.bhalf * .8);
+}
+function tugCel(now: number): any {
+  const dx = TUG.x - TUG.bx, dy = TUG.y - TUG.by, d = Math.hypot(dx, dy) || 1, ciag = Math.min(34, d * .12), ka = Math.atan2(TUG.y - IS.y, TUG.x - IS.x);
+  const dtm = Math.min(50, now - (TUG.L || now)); TUG.L = now; ST.m0 += dtm; ST.mt += dtm;
+  return { id: 'start-ciagnie-snop', tryb: 'lot', x: TUG.bx - dx / d * ciag, y: TUG.by - dy / d * ciag, I: .95, ang: ka, len: Math.hypot(TUG.x - IS.x, TUG.y - IS.y) + 18, half: .12, gaze: ka, mood: { pd: 1.35, lid: .55, joy: 0 } };
+}
+function tugPusc(now: number) {
+  TUG.on = false; TUG.arm = null; TUG.end = now; TUG.L = 0; document.body.style.cursor = ''; IS.sq = .3;
+  let best: any = null, bd = 34;
+  for (const p of P3) { if (p.wn || !(p.ea > .05) || !(p.net > 1)) continue; const d = Math.hypot(p.ex - TUG.x, p.ey - TUG.y); if (d < bd) { bd = d; best = p; } }
+  if (best) STX.rip3.push({ X: best.X, Y: best.Y, Z: best.Z, n: best.net, t0: now });
+  kick();
+}
+// Tempo czytelnika (jego słowa, 2026-12-03, na pomysł, że Iskra łapie tempo ręki): szybka, nerwowa mysz denerwuje ją, więc częściej się płoszy,
+// mruży oko i krócej się bawi; wolna ręka uspokaja ją, aż zasypia na mózgu.
+let NERW = 0;
+const nerw = (now: number) => NERW * Math.exp(-(now - MYSZ.t) / 4000);
+const spokojna = (now: number) => MYSZ.typ === 'mouse' && now - MYSZ.t < 6000 && now - (MYSZ.tSzybko || 0) > 15000 && nerw(now) < .1;
+// Zaskocz mózg (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł mózgu, który przewiduje kursor): mózg przewiduje, gdzie
+// kursor będzie za 150 ms. Kursor jest wejściem wzrokowym, więc ruch, którego mózg jeszcze nie przewiduje, zapala sieć wzrokową, całą, a
+// światło gaśnie, kiedy ruch staje się przewidywalny: oczekiwany bodziec budzi w V1 do V3 słabszą odpowiedź niż nieoczekiwany, a informacji o nim jest tam więcej, nie mniej
+// [s:kok2012-expected-orientation-reduces-v1-bold] [s:kok2012-expectation-sharpens-v1-representation]; to były nieruchome kratki zapowiadane
+// tonem, więc kursor, przewidywany z ruchu ręki, rozciąga to twierdzenie i jest ilustracją. Miejsce kursora na mózgu nie gra roli, bo żaden
+// obszar nie jest tym, który przewiduje. Nagły skręt to zaskoczenie zewnętrzne: fala rusza w sieci wzrokowej i biegnie ku sieci brzusznej uwagi, która zapala się,
+// kiedy fala dochodzi; sieć istotności zostaje przy zaskoczeniu ciała (wiersz sieci w `THREADS/WWW/SUMMARY.md`). Iskra zwraca tam oko.
+const PRZ: any = { vx: 0, vy: 0, t: 0, x: 0, y: 0, kol: [] as any[], P: 0, zask: -1e9, tlum: 0, kx: 0, ky: 0 };
+function zaskoczMozg(x: number, y: number, now: number) {
+  if (CICHO || LD.w < .9 || KLv > .01 || OBROT.drag || TUG.on || !MOZG_AKT) return;
+  // źródło: widoczny punkt sieci wzrokowej najbliżej jej kotwicy; cel: widoczny punkt sieci brzusznej uwagi najbliżej jej kotwicy
+  const blisko = (n: number) => { const K = KOTW3[n]; if (!K) return null; let best: any = null, bd = 1e9; for (const p of P3) { if (p.wn || !(p.vis > .5) || !wSieci(p, n)) continue; const d = Math.hypot(p.X - K[0], p.Y - K[1], p.Z - K[2]); if (d < bd) { bd = d; best = p; } } return best; };
+  const z = blisko(2), c = blisko(8);
+  if (!z || !c) return;
+  STX.rip3.push({ X: z.X, Y: z.Y, Z: z.Z, n: 2, t0: now }, { X: c.X, Y: c.Y, Z: c.Z, n: 8, t0: now + 320 });
+  if (ST.ph === 'bada') ST.zask = { p: c, t: now + 320 };
+  PRZ.zask = now; PRZ.P *= .3; kick();
+}
+addEventListener('pointermove', (ev) => {
+  if (ev.pointerType !== 'mouse') return;
+  const n = performance.now(), x = ev.clientX, y = ev.clientY, dt = n - PRZ.t;
+  // tempo ręki: szybkość i nagłe zawrócenia
+  const v = Math.hypot(x - PRZ.x, y - PRZ.y) / Math.max(1, dt) * 1000, zawrot = dt < 200 && v > 300 && (x - PRZ.x) * PRZ.vx + (y - PRZ.y) * PRZ.vy < 0;
+  if (v > 450 && dt < 200) MYSZ.tSzybko = n;
+  if (dt < 250) NERW = nerw(n) + (Math.min(1, Math.min(1, v / 2200) * .7 + (zawrot ? .5 : 0)) - nerw(n)) * Math.min(1, dt / 900);
+  // przewidywanie: każda próba sprawdza się po 150 ms
+  if (dt > 250) { PRZ.vx = PRZ.vy = 0; PRZ.kol.length = 0; PRZ.P *= .5; }
+  else { const a = Math.min(1, dt / 90); PRZ.vx += ((x - PRZ.x) / Math.max(1, dt) * 1000 - PRZ.vx) * a; PRZ.vy += ((y - PRZ.y) / Math.max(1, dt) * 1000 - PRZ.vy) * a; }
+  while (PRZ.kol.length && n - PRZ.kol[0].t >= 150) {
+    const q = PRZ.kol.shift();
+    if (n - q.t > 260) continue;
+    const blad = Math.hypot(x - q.x, y - q.y) / (24 + .06 * q.v);
+    PRZ.P += ((blad < 1 ? 1 : 0) - PRZ.P) * .08;
+    if (blad > 2 && q.v > 220 && n - PRZ.zask > 380) zaskoczMozg(x, y, n);
+  }
+  PRZ.kol.push({ t: n, x: x + PRZ.vx * .15, y: y + PRZ.vy * .15, v: Math.hypot(PRZ.vx, PRZ.vy) });
+  PRZ.x = x; PRZ.y = y; PRZ.t = n;
+  // snop: wciśnięty na snopie i przesunięty o 6 px staje się ciągnięciem
+  if (TUG.arm && !TUG.on && Math.hypot(x - TUG.arm.x, y - TUG.arm.y) > 6) { TUG.on = true; TUG.bx = IS.x; TUG.by = IS.y; document.body.style.cursor = 'grabbing'; }
+  if (TUG.on) { TUG.x = x; TUG.y = y; kick(); }
+}, { passive: true });
+addEventListener('pointerup', () => { if (TUG.on) tugPusc(performance.now()); TUG.arm = null; });
+// Wiek mózgu (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł suwaka wieku pod mózgiem). Kora czuciowa i ruchowa zmienia się
+// głównie w pierwszej dekadzie, asocjacyjna dłużej; uwaga i sieć kontroli dojrzewają przed domyślną, a kora asocjacyjna, także paralimbiczna,
+// cienieje do wczesnych lat dwudziestych [s:sydnor2021-sensorimotor-to-association-development] [s:sydnor2021-sensory-systems-adult-like-at-birth-default-last]
+// [s:sydnor2021-association-cortex-into-early-twenties]. Źródła dają kolejność i ten koniec, mierzony grubością kory; wiek pełnej dojrzałości
+// każdej sieci poniżej rozkłada tę kolejność między dwa lata a ten koniec i jest ilustracją kolejności, nie pomiarem. U urodzonych o czasie
+// sieć domyślna dwutygodniowego dziecka jest szczątkowa, a w wieku dwóch lat ma już układ dorosłej, tylko słabszy [s:gao2009-dmn-primitive-at-two-weeks];
+// u wcześniaków w wieku terminu porodu sieci czuciowe mają układ dorosły, a domyślnej nie widać [s:fransson2007-sensory-networks-present-dmn-absent].
+// W starości sieci tracą odrębność: czuciowe równo od dwudziestki, asocjacyjne od około 50 lat szybciej
+// [s:chan2014-association-segregation-falls-faster-after-50] [s:andrewshanna2007-default-disrupted-visual-spared]; istota szara kory późno
+// dojrzewającej starzeje się szybciej i jest bardziej podatna na zanik, z przyśrodkowym płatem skroniowym jako nazwanym wyjątkiem
+// [s:douaud2014-late-developing-network-degenerates-faster] [s:tamnes2013-last-in-first-out-with-mtl-exception], więc sieci asocjacyjne
+// tracą razem, domyślna tylko trochę więcej, bez lustra dojrzewania. Sieć limbiczna (kora oczodołowo-czołowa przyśrodkowa i biegun skroniowy,
+// które Tamnes i Sydnor liczą do kory dojrzewającej późno i zmieniającej się w starości) idzie z asocjacyjnymi. Niedojrzała sieć szarzeje i przygasa.
+// [b przy narodzinach, r w wieku 2 lat, A pełna dojrzałość]
+const W_DOJR: Record<number, number[]> = { 2: [.7, .85, 10], 3: [.7, .85, 10], 4: [.35, .6, 16], 8: [.35, .6, 16], 6: [.3, .55, 17], 5: [.25, .5, 19], 7: [.1, .45, 23], 9: [.25, .5, 21] };
+// ile traci do 90 lat: czuciowe tylko równo od dwudziestki, asocjacyjne i limbiczna głównie po 50
+const W_STAR: Record<number, number[]> = { 2: [.12, 0], 3: [.14, 0], 4: [.1, .26], 8: [.1, .24], 6: [.1, .26], 5: [.1, .28], 7: [.1, .34], 9: [.1, .3] };
+const WIEK: any = { a: 30, inny: false, f: {} as Record<number, number>, t: -1e9, k: 0 };
+function wiekLicz() {
+  const a = WIEK.a; WIEK.inny = a !== 30;
+  for (const n of [...ODD_LINIA, 9]) {
+    const [b, r, A] = W_DOJR[n], [lin, asoc] = W_STAR[n];
+    const dojr = b + (r - b) * sm(cl(a / 2)) + (1 - r) * sm(cl((a - 2) / (A - 2)));
+    WIEK.f[n] = dojr * (1 - lin * cl((a - 20) / 70) - asoc * sm(cl((a - 50) / 40)));
+  }
+}
+{
+  const wiekIn = $('.roj-wiek input') as HTMLInputElement | null, wiekTag = $('.roj-wiek-tag') as HTMLElement | null;
+  const lata = (a: number) => (a === 0 ? 'noworodek' : a === 1 ? '1 rok' : a % 10 >= 2 && a % 10 <= 4 && (a % 100 < 12 || a % 100 > 14) ? a + ' lata' : a + ' lat');
+  wiekIn?.addEventListener('input', () => {
+    WIEK.a = +wiekIn.value; const t = lata(WIEK.a);
+    if (wiekTag) wiekTag.textContent = t;
+    wiekIn.setAttribute('aria-valuetext', t); wiekIn.parentElement!.style.setProperty('--u', String(WIEK.a / 90));
+    WIEK.t = performance.now(); wiekLicz(); kick();
+  });
+}
+// przed rysowaniem punktów: światło sieci wzrokowej przy ruchu kursora, którego mózg jeszcze nie przewiduje
+function klatkaNowych(now: number) {
+  // światło suwaka wieku: pełne przez 3,5 s od ostatniego ruchu suwaka, przy każdym wieku tak samo, potem gaśnie; zostaje szarość i przygaszenie
+  const od = now - WIEK.t;
+  WIEK.k = CICHO ? (WIEK.t > 0 ? .8 : 0) : od < 3500 ? 1 : od < 5000 ? 1 - (od - 3500) / 1500 : 0;
+  PRZ.tlum = MYSZ.typ === 'mouse' && now - MYSZ.t < 350 && !OBROT.drag && !TUG.on && KLv < .01 && !CICHO && MOZG_AKT ? .55 * cl(1 - PRZ.P / .85) * LD.w : 0;
+  PRZ.kx = MYSZ.x; PRZ.ky = MYSZ.y;
 }
 // punkt sieci n na mózgu ekranu startowego; blisko poprzedniego, gdy blisko > 0
 function startPkt(n: number, blisko = 0) {
@@ -1063,7 +1356,9 @@ function startTryb(now: number) {
   const zask = !!ST.nast && ns.includes(ST.nast);
   ST.n = zask ? ST.nast : +losujZ(NW, ns.map(String)) || ns[0] || SIECI_L[0];
   const tryby = zask ? ['bada', 'swieci', 'stuka', 'lupa', 'krazy', 'zapala'] : Object.keys(MW).filter((m) => m !== ST.poprz);
-  ST.mode = losujZ(MW, tryby); ST.poprz = ST.mode; ST.nast = 0;
+  WSK.gra = false; WSK.i = 0; WSK.cel = 0;
+  // spokojna ręka czytelnika usypia Iskrę: drzemka waży pięć razy więcej
+  ST.mode = losujZ(spokojna(now) ? { ...MW, drzemie: (MW.drzemie || .02) * 5 } : MW, tryby); ST.poprz = ST.mode; ST.nast = 0;
   dryf(ST.mode, ST.n);
   const wybrana = ST.mode;
   ST.m0 = now; ST.mt = now + dlugosc(ST.mode, ns.length);
@@ -1108,6 +1403,14 @@ function startTryb(now: number) {
     }
   }
   if (ST.mode === 'okraza') { ST.kat = Math.random() * Math.PI * 2; ST.okr = Math.random() < .5 ? 1 : -1; }
+  if (ST.mode === 'rozbiera') {
+    // sieć, która spina kawałki: wybrana sieć, jeśli biegnie przez trzy płaty lewej półkuli, inaczej ta, która biegnie przez najwięcej
+    let best = 7; for (const n in ROZB.SN) if ((ROZB.SN[+n] || 0) > (ROZB.SN[best] || 0)) best = +n;
+    ROZB.siec = (ROZB.SN[ST.n] || 0) >= 3 ? ST.n : best; ROZB.mrug = 0;
+    const zew = KAW.map((q, i) => (q.zew && q.h === -1 ? i : -1)).filter((i) => i >= 0);
+    ROZB.zap = Math.random() < .35 ? zew[(Math.random() * zew.length) | 0] : -1;
+  }
+  if (ST.mode === 'wskazuje') { ST.n = WSK.cel = ODD_LINIA[0]; WSK.i = 0; }
   if (ST.mode === 'zbiera') {
     // najbliższe punkty sieci wokół miejsca, z którego Iskra je zbierze
     const L = P.filter((p) => wSieci(p, ST.n) && !p.med && !p.lonly && (p.vis === undefined || p.vis > .6)).map((p) => { const [x, y] = brainS(p); return [Math.hypot(x - ST.px, y - ST.py), p]; }).sort((a: any, b: any) => a[0] - b[0]).slice(0, 22);
@@ -1137,6 +1440,8 @@ function startTryb(now: number) {
     ST.zdr = 480 + Math.random() * 420; ST.zdrK = ['cofa', 'patrzy', 'kuca'][(Math.random() * 3) | 0]; ST.zdrS = 0;
     ST.m0 += ST.zdr; ST.mt += ST.zdr; ST.krok += ST.zdr; ST.stuk += ST.zdr;
   }
+  // nerwowa ręka czytelnika skraca zabawy, które nie liczą swojego czasu same
+  if (!['stuka', 'wycieczka', 'zapala', 'rozbiera'].includes(ST.mode)) { const nv = nerw(now); if (nv > .05) ST.mt = now + (ST.mt - now) * (1 - .35 * nv); }
   ST.tx = ST.px; ST.ty = ST.py;
   if (ST.mode === 'kreci') { ST.tx = BS.cx - ST.dir * BS.bw * .47; ST.ty = BS.cy; }
   else if (ST.mode === 'kolo') [ST.tx, ST.ty] = brainS({ u: 120, v: ST.top });
@@ -1183,7 +1488,7 @@ function startIskra(now: number): any {
     if (ST.mode !== 'nurkuje' && ST.mode !== 'latarnia') IS.wn = Math.max(0, (IS.wn || 0) - .04);
     if (ST.mode !== 'latarnia') LAT.k = Math.max(0, LAT.k - .04);
     if (ST.mode !== 'unosi') { UNOS.A *= .85; UNOS.k = Math.max(0, UNOS.k - .05); }
-    if (ST.mode !== 'okraza') IS.zakryta = Math.max(0, (IS.zakryta || 0) - .06);
+    if (ST.mode !== 'okraza' && ST.mode !== 'chowasie') IS.zakryta = Math.max(0, (IS.zakryta || 0) - .06);
     STX.pull.k += (0 - STX.pull.k) * .08;
     if (ST.mode !== 'zbiera') STX.zb.k = Math.max(0, STX.zb.k - .05);
     if (ST.mode !== 'laczy') STX.nic.k = Math.max(0, STX.nic.k - .03);
@@ -1323,6 +1628,12 @@ function startIskra(now: number): any {
         if (ST.chwiej === 1) { ST.chwiej = 2; IS.sq = .4; }
         c = { id: 'start-kolo-wiruje', tryb: 'lot', x: xb + Math.sin(now / 160) * 4, y: stopa + BS.bw * .3, I: 0, ang: Math.PI / 2, len: 20, half: .3, gaze: now / 110, mood: { pd: .85, lid: .7 } };
       }
+    } else if (ST.mode === 'rozbiera') {
+      c = rozbCel(now, u);
+    } else if (ST.mode === 'wskazuje') {
+      c = wskazCel(now);
+    } else if (ST.mode === 'chowasie') {
+      c = chowaCel(now);
     } else if (ST.mode === 'lupa') {
       // Lupa (jego słowa, 2026-11-18: *apply all suggestions*, na lupę w ręku Iskry): trzyma szkło nad siecią i wodzi nim powoli; punkty pod
       // szkłem rosną, a w znaczniku pod nim stoi nazwa obszaru z Atlasu. Powiększa się tylko krąg szkła, więc reszta strony stoi, a klik
@@ -1345,16 +1656,17 @@ function startIskra(now: number): any {
       else { if (q < .8) IS.sq = Math.max(IS.sq, .3 * sm(q / .8)); else if (!ST.zdrS) { ST.zdrS = 1; IS.sq = -.32; } }
     }
     // sieć, która zapala się sama, zaskakuje ją, chyba że jest w środku mózgu, biegnie albo nim kręci
-    if (ST.zaskT && now > ST.zaskT && !['nurkuje', 'latarnia', 'kolo', 'kreci', 'unosi'].includes(ST.mode) && u > .45) zaskocz(now);
+    if (ST.zaskT && now > ST.zaskT && !['nurkuje', 'latarnia', 'kolo', 'kreci', 'unosi', 'rozbiera', 'chowasie', 'wskazuje'].includes(ST.mode) && u > .45) zaskocz(now);
     if (ST.zask && now - ST.zask.t < 900 && c) { const [zx, zy] = brainS(ST.zask.p), ka = Math.atan2(zy - IS.y, zx - IS.x); c = { ...c, ang: ka, gaze: ka, I: Math.max(.3, c.I || 0) * (1 - (IS.zakryta || 0)), mood: { pd: 1.5, lid: 1 } }; }
   }
+  if (TUG.on) { c = tugCel(now); c.y = Math.max(H * .06, c.y); return c; }
   // oddech: póki biegnie wdech, wodzi okiem za jego światłem
   if (ODD.t0 && ODD.gw > 3 && now - ODD.t0 < ODD_T2 + 1200 && c.id !== 'start-zamiar') c.gaze = Math.atan2(ODD.gy - IS.y, ODD.gx - IS.x);
   // kursor: trzyma odległość, ucieka, patrzy na niego; do stojącego podlatuje raz, ogląda go przez czas swojego dnia, mruga i przywyka,
   // a kursor, do którego przywykła, omija już tylko na odległość ręki
   const KEEP = 90, mysz = MYSZ.typ === 'mouse' && now - MYSZ.t < 8000;
   if (!mysz) ST.ciek = 0;
-  if (mysz && ST.ph !== 'spi') {
+  if (mysz && ST.ph !== 'spi' && ST.mode !== 'chowasie') {
     const cx0 = c.x, cy0 = c.y, dtm = Math.min(50, now - (ST.ciekL || now)); ST.ciekL = now;
     const dx = IS.x - MYSZ.x, dy = IS.y - MYSZ.y, d = Math.hypot(dx, dy) || 1, ka = Math.atan2(-dy, -dx);
     const tdx = c.x - MYSZ.x, tdy = c.y - MYSZ.y, td = Math.hypot(tdx, tdy) || 1, stoi = now - MYSZ.ts > 1400;
@@ -1378,7 +1690,7 @@ function startIskra(now: number): any {
         ST.m0 += dtm; ST.mt += dtm;
       }
     } else {
-      if (MYSZ.v > 1500 && d < 170 && now - MYSZ.t < 60 && now > ST.strach) { ST.strach = now + 900; IS.sq = -.3; IS.zdz = .9; }
+      if (MYSZ.v > 1500 * (1 - .4 * nerw(now)) && d < 170 && now - MYSZ.t < 60 && now > ST.strach) { ST.strach = now + 900; IS.sq = -.3; IS.zdz = .9; }
       const strach = now < ST.strach, daleko = strach ? KEEP + 90 : KEEP;
       if (d < daleko) { c.x = MYSZ.x + dx / d * (daleko + 30); c.y = MYSZ.y + dy / d * (daleko + 30); c.id = 'start-ucieka'; c.rail = false; c.I = .25; c.ang = ka; c.len = 40; c.half = .4; c.gaze = ka; c.mood = { pd: 1.35, lid: 1 }; }
       else if (td < KEEP) { c.x = MYSZ.x + tdx / td * KEEP; c.y = MYSZ.y + tdy / td * KEEP; c.rail = false; }
@@ -1387,6 +1699,8 @@ function startIskra(now: number): any {
     // kursor odpędził ją z kołowrotka: zabawa się kończy, a mózg kręci się jeszcze i zwalnia
     if (ST.mode === 'kolo' && (c.x !== cx0 || c.y !== cy0)) ST.mt = Math.min(ST.mt, now);
   }
+  // nerwowa ręka czytelnika: oko węższe, źrenica szersza
+  const nv = nerw(now); if (nv > .05) c.mood = { ...(c.mood || { pd: 1, lid: 1 }), lid: ((c.mood && c.mood.lid) ?? 1) * (1 - .22 * nv), pd: ((c.mood && c.mood.pd) ?? 1) * (1 + .15 * nv) };
   c.y = Math.max(H * .06, c.y);
   return c;
 }
@@ -1460,8 +1774,19 @@ function klikCel(now: number): any {
       KL.gx = KL.x - (d > 1 ? dx / d : 0) * zostaw; KL.gy = KL.y - 14 - (d > 1 ? dy / d : 0) * zostaw;
     }
     const wx = KL.x - IS.x, wy = KL.y - IS.y, dw = Math.hypot(wx, wy), ang = Math.atan2(wy, wx);
-    if (tt < 420) return { id: 'klik-uwaga', tryb: 'lot', x: KL.sx, y: KL.sy, I: .9, ang, len: dw + 24, half: .32 };
-    if (tt < 4200 && Math.hypot(IS.x - KL.gx, IS.y - KL.gy) > 12) return { id: 'klik', tryb: 'lot', x: KL.gx, y: KL.gy, I: .9, ang, len: dw + 24, half: .36 };
+    // ulubiona sieć czytelnika: najpierw ziewa, przeciąga się i dopiero leci; nowa sieć: oko szeroko; w grze radość albo zmrużone oko
+    const UW = KL.ziew ? 1300 : 420;
+    if (tt < UW) {
+      let mood: any;
+      if (KL.ziew) { if (!KL.ziewS && tt > 120) { KL.ziewS = 1; IS.sq = -.42; } mood = { pd: .75, lid: tt < 700 ? 1 - .9 * sm(tt / 700) : .1 + .5 * sm((tt - 700) / 600), joy: 0 }; }
+      else if (KL.ocena === 'tak') mood = { pd: 1.4, lid: 1, joy: 1 };
+      else if (KL.ocena === 'nie') mood = { pd: 1.05, lid: .45, joy: 0 };
+      else if (KL.nowa) mood = { pd: 1.6, lid: 1, joy: .45 };
+      // ziewając, opada o kilka pikseli i przygasa
+      const opad = KL.ziew ? 10 * Math.sin(Math.PI * cl(tt / UW)) : 0;
+      return { id: 'klik-uwaga', tryb: 'lot', x: KL.sx, y: KL.sy + opad, I: KL.ziew ? .3 : .9, ang, len: dw + 24, half: .32, ...(mood ? { mood } : {}) };
+    }
+    if (tt < 4200 + UW - 420 && Math.hypot(IS.x - KL.gx, IS.y - KL.gy) > 12) return { id: 'klik', tryb: 'lot', x: KL.gx, y: KL.gy, I: .9, ang, len: dw + 24, half: .36 };
     KL.doszla = true; KL.pt = 0; KL.zt = 0;
   }
   // Na miejscu bawi się wybraną siecią (jego słowo, 2026-11-02: *make it play with the selected network. pull it, cover under it,
@@ -1690,7 +2015,8 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
   // bez animacji kliknięta sieć tylko świeci, a Iskra zostaje na miejscu: nie zwraca się ku niej, nie leci i nie bawi się siecią
   // (jego słowa, 2026-11-10: *when animations are off and I click brain networks, Iskra still interacts with the clicked network.
   // Animations off should switch off all animations*)
-  if (!c && KLv > .01 && MOZG_AKT && !CICHO) c = klikCel(now);
+  // w grze za jej światłem trafiony klik zapala sieć i otwiera dymek, a Iskra od razu świeci na następną sieć
+  if (!c && KLv > .01 && MOZG_AKT && !CICHO && !(WSK.gra && ST.mode === 'wskazuje' && S.k === 'start')) c = klikCel(now);
   if (S.k !== 'czesc') { CZ.t0 = -1; CZ.lad = false; }
   if (!c) {
     if (S.k === 'start') c = startIskra(now);
@@ -2252,6 +2578,7 @@ function frame() {
   if (DYM_N && now - KL.t > KL_T - 1300) KL.t = now - (KL_T - 1300);
   { const tt = now - KL.t; KLv = !MOZG_AKT ? 0 : CICHO ? (tt < KL_T ? 1 : 0) : sm(cl(tt / 250)) * (1 - sm(cl((tt - KL_T + 1200) / 1200))); }
   oddech(now, LD.w > .5 && MOZG_AKT);
+  klatkaNowych(now);
   const dt = Math.min(.033, Math.max(0, (now - (IS.last || now)) / 1000)); IS.last = now;
   OBR = CICHO ? 0 : Math.sin(now / OBR_T * 2 * Math.PI) * OBR_KAT;
   if (!OBROT.drag && !CICHO && (Math.abs(OBROT.vy) > .001 || Math.abs(OBROT.vp) > .001)) {
@@ -2285,6 +2612,7 @@ function frame() {
   zdKrok(now, dt);
   LUPA.zyw = false; ST.zyw = false;
   const c = cel(A, B, t, lpA, lpB, now, lz);
+  rozbKrok();
   // lupa gaśnie, gdy zabawa z nią się kończy, klik przerywa ją albo strona schodzi z ekranu startowego
   if (!LUPA.zyw) LUPA.k = Math.max(0, LUPA.k - .06);
   // szkło jest w jej ręce: idzie za nią, także gdy kursor ją odpędzi
@@ -2304,13 +2632,25 @@ function frame() {
   // póki oba ekrany przejścia pokazują mózg, punkty za bliższą powierzchnią i wnętrze bez Iskry w środku się nie rysują
   const TYLKO_MOZG = mzk(A.k) && (t <= 0 || mzk(B.k));
   for (const p of P) {
-    if (TYLKO_MOZG && p.X !== undefined && (p.wn ? IS.wn < .01 : p.vis < .02) && !(ZD_W > 0 && p.zj >= 0)) { p.ea = 0; continue; }
+    if (TYLKO_MOZG && p.X !== undefined && (p.wn ? IS.wn < .01 && ROZB.wid < .01 : p.vis < .02) && !(ZD_W > 0 && p.zj >= 0)) { p.ea = 0; continue; }
     const s1 = st(A.k, p, lpA), s2 = t > 0 ? st(B.k, p, lpB) : s1, q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
     let x = s1[0] + (s2[0] - s1[0]) * q, y = s1[1] + (s2[1] - s1[1]) * q, al = s1[2] + (s2[2] - s1[2]) * q, sz = s1[4] + (s2[4] - s1[4]) * q;
     // z dyscyplin do osnów punkty nie lecą przez ekran: stoją już na niciach i tylko się rozjaśniają
     if (A.k === 'dyscypliny') al = s2[2] * t;
     const c1 = s1[3], c2 = s2[3];
     let cr = c1[0] + (c2[0] - c1[0]) * q, cg = c1[1] + (c2[1] - c1[1]) * q, cb = c1[2] + (c2[2] - c1[2]) * q, lit = 0;
+    let wiekGl = 0;
+    if (p.X !== undefined && !p.wn && LD.w > .005) {
+      // wiek: niedojrzała albo osłabiona sieć szarzeje i przygasa
+      if ((WIEK.inny || WIEK.k > .01) && p.net > 1 && WIEK.f[p.net] !== undefined) {
+        const f = WIEK.f[p.net], k = 1 - (1 - f) * LD.w, g2 = (1 - k) * .85;
+        al *= .22 + .78 * k; sz *= .75 + .25 * k; cr += (125 - cr) * g2; cg += (116 - cg) * g2; cb += (102 - cb) * g2;
+        // póki czytelnik przesuwa suwak, sieci świecą tak, jak są dojrzałe, więc widać, które już są, a które jeszcze nie
+        wiekGl = WIEK.k * LD.w * f * f; al = Math.min(1, al + .5 * wiekGl); sz *= 1 + .3 * wiekGl;
+      }
+      // ruch kursora, którego mózg jeszcze nie przewiduje: sieć wzrokowa świeci, cała, i gaśnie, kiedy ruch staje się przewidywalny
+      if (PRZ.tlum > .01 && wSieci(p, 2)) { al = Math.min(1, al + .5 * PRZ.tlum); wiekGl = Math.max(wiekGl, .8 * PRZ.tlum); }
+    }
     if (SLOWA_FORMA && p.sl) for (const [n, gi] of p.sl) {
       const sw = WS[n]; if (!sw || sw.forma <= 0) continue;
       // punkt w literze nazwy sieci: jasny przy formowaniu, w kolorze sieci, gdy iskra ciągnie słowo
@@ -2337,7 +2677,7 @@ function frame() {
       }
     }
     // GL: punkt, którego dotyka zabawa Iskry, świeci jak w jej snopie
-    let GL = 0;
+    let GL = wiekGl > .06 ? .75 * wiekGl : 0;
     if (LD.w > .005 && p.net > 1 && !p.med) {
       // ekran startowy: kawałek sieci ciągnięty przez Iskrę i fala po stuknięciu
       const pu = STX.pull;
@@ -2372,6 +2712,8 @@ function frame() {
       }
     }
     let szk = 1;
+    // rozsunięty mózg odsłania struktury pod korą: świecą złociście, póki kawałki są rozsunięte
+    if (p.wn && ROZB.wid > .01 && LD.w > .005) { const w = ROZB.wid * LD.w; al = Math.max(al, .32 * w); cr += (ZLOTO[0] - cr) * .35 * w; cg += (ZLOTO[1] - cg) * .35 * w; cb += (ZLOTO[2] - cb) * .35 * w; GL = Math.max(GL, .25 * w); }
     if (IS.wn > .01 && LD.w > .005 && p.X !== undefined) {
       if (p.wn) {
         // struktura pod korą: cała słabo, póki Iskra jest w środku, a w jej pobliżu jasno i złociście
@@ -2395,7 +2737,7 @@ function frame() {
       // albo chłód od wartości tego oddechu
       if (ODD.t0) {
         let b = ODD.env[p.net] || 0; for (const n of p.tu) { const e = ODD.env[n]; if (e > b) b = e; }
-        const k = LD.w * (1 - KLv), bl = (p.net === 9 || p.tu.includes(9) ? ODD.lim : 0) * k; b *= k;
+        const k = LD.w * (ODD.mocna ? 1 : 1 - KLv), bl = (p.net === 9 || p.tu.includes(9) ? ODD.lim : 0) * k; b *= k;
         if (b > .3) { ODD.sx += x * b; ODD.sy += y * b; ODD.sw += b; }
         const w = Math.max(b, bl);
         if (w > .02) {
@@ -2404,6 +2746,8 @@ function frame() {
           cr += (tk[0] - cr) * f; cg += (tk[1] - cg) * f; cb += (tk[2] - cb) * f;
         }
       }
+      // rozbieranie: sieć, która biegnie przez kilka płatów, świeci w rozsuniętych kawałkach, zanim się zetkną
+      if (ROZB.sw > .01 && wSieci(p, ROZB.siec)) { const w = ROZB.sw * LD.w; al = Math.min(1, al + .6 * w); sz *= 1 + .4 * w; GL = Math.max(GL, .8 * w); }
       // uniesiona sieć świeci nad resztą
       if (UNOS.k > .01 && p.tu.includes(UNOS.n)) { const k = UNOS.k * LD.w; al = Math.min(1, al + .5 * k); GL = Math.max(GL, .7 * k); }
       // latarnia: Iskra w środku mózgu świeci przez korę od wewnątrz, bliższe miejsca jaśniej
@@ -2599,6 +2943,7 @@ function frame() {
   for (const k in cs) CENT[k] = [cs[k][0] / cs[k][2], cs[k][1] / cs[k][2]];
   // środek sieci to miejsce jej nazwy (rzutuj): istotności i brzuszna uwagi dzielą plamy, więc średnia ich punktów wypadałaby między nimi
   rzutuj();
+  rozbPrzygotuj();
   size(); frame();
   document.fonts.ready.then(() => { NH = nagl.offsetHeight; przygotujSlowa(); kick(); });
 }
@@ -2664,14 +3009,16 @@ addEventListener('keydown', (ev) => {
 const naMozgu = (x: number, y: number) => LD.w > .5 && Math.abs(x - BS.cx) < BS.bw * .5 && Math.abs(y - BS.cy) < BS.bw * .4;
 function obracaj(x: number, y: number) {
   const d = OBROT.drag, now = performance.now(), dx = x - d.x, dy = y - d.y, dtm = Math.max(8, now - d.t), K = 1.6 * Math.PI / Math.max(320, BS.bw);
-  d.ruch += Math.hypot(dx, dy); if (d.ruch > 6) OBROT.przeciagnal = true;
+  d.ruch += Math.hypot(dx, dy); if (d.ruch > 6 && !OBROT.przeciagnal) { OBROT.przeciagnal = true; chowajSie(now); }
   OBROT.yaw += dx * K; OBROT.pitch = Math.max(-1.1, Math.min(1.1, OBROT.pitch - dy * K)); OBROT.tUser = now;
   OBROT.vy = CICHO ? 0 : dx * K / dtm * 1000; OBROT.vp = CICHO ? 0 : -dy * K / dtm * 1000;
   d.x = x; d.y = y; d.t = now; kick();
 }
 addEventListener('pointerdown', (ev) => {
   OBROT.przeciagnal = false;
-  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek') || !naMozgu(ev.clientX, ev.clientY)) return;
+  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek,.roj-wiek')) return;
+  if (naSnopie(ev.clientX, ev.clientY)) { TUG.arm = { x: ev.clientX, y: ev.clientY }; return; }
+  if (!naMozgu(ev.clientX, ev.clientY)) return;
   OBROT.drag = { x: ev.clientX, y: ev.clientY, t: performance.now(), ruch: 0 }; OBROT.vy = OBROT.vp = 0;
 });
 addEventListener('pointermove', (ev) => { if (OBROT.drag && ev.pointerType === 'mouse') { obracaj(ev.clientX, ev.clientY); document.body.style.cursor = OBROT.przeciagnal ? 'grabbing' : ''; } }, { passive: true });
@@ -2679,7 +3026,7 @@ addEventListener('pointerup', () => { if (OBROT.drag) { OBROT.drag = null; docum
 let TY0 = 0, TX0 = 0, TGEST = false;
 addEventListener('touchstart', (ev) => {
   TY0 = ev.touches[0].clientY; TX0 = ev.touches[0].clientX; TGEST = false;
-  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek') && naMozgu(TX0, TY0);
+  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek,.roj-wiek') && naMozgu(TX0, TY0);
 }, { passive: true });
 addEventListener('touchend', () => { if (OBROT.drag) { OBROT.drag = null; kick(); } OBROT.dotyk = false; }, { passive: true });
 addEventListener('touchmove', (ev) => {
@@ -2747,10 +3094,18 @@ addEventListener('resize', () => { ZD.ok = false; SZER_MAX = 0; ZN_X.length = 0;
 addEventListener('click', (ev) => {
   const el = ev.target as HTMLElement;
   if (OBROT.przeciagnal) { OBROT.przeciagnal = false; return; }
-  if (el.closest('a,button,.roj-dymek')) return;
-  const n = naSieci(ev.clientX, ev.clientY); if (!n) { dymekZamknij(); return; }
+  if (performance.now() - TUG.end < 300) return;
+  if (el.closest('a,button,.roj-dymek,.roj-wiek')) return;
+  let n = naSieci(ev.clientX, ev.clientY); if (!n) { dymekZamknij(); return; }
+  // w grze za jej światłem miejsce wspólne kilku sieci liczy się dla sieci, na którą Iskra świeci
+  if (ST.mode === 'wskazuje' && WSK.cel && n !== WSK.cel && NA_PKT && wSieci(NA_PKT, WSK.cel)) n = WSK.cel;
+  // ostatni trafiony klik gry: dymek się zamyka, a mózg oddycha
+  if (klikReakcja(n, performance.now())) { dymekZamknij(); kick(); return; }
+  // w grze trafiony klik zapala sieć bez dymka, więc dymek nie zasłania następnej sieci
+  const wGrze = WSK.gra && ST.mode === 'wskazuje';
   if (LD.w > .5) lubi(n); KL.n = n; KL.med = NA_MED; KL.t = performance.now(); KL.x = KL.px = ev.clientX; KL.y = KL.py = ev.clientY; KL.pt = 0;
   KL.sx = null; KL.doszla = false; KL.mrugN = KL.t + 140; kick();
+  if (wGrze) { dymekZamknij(); KL.t = performance.now(); return; }
   dymekPokaz(n, ev.clientX, ev.clientY, NA_PKT ? NA_PKT.reg : 0);
 });
 // Dymek sieci (jego słowo, 2026-10-23): po kliknięciu sieci staje przy klikniętym miejscu, jak dymek splotu na Płótnie; sieć świeci,
@@ -2801,8 +3156,10 @@ function srodekSieci(n: number) {
 }
 $$('.roj-sieci-lista button').forEach((b) => b.addEventListener('click', () => {
   const n = +(b as HTMLElement).dataset.n!, pt = srodekSieci(n); if (!pt) return;
+  if (klikReakcja(n, performance.now())) { dymekZamknij(); kick(); return; }
   if (LD.w > .5) lubi(n); KL.n = n; KL.med = false; KL.t = performance.now(); KL.x = KL.px = pt[0]; KL.y = KL.py = pt[1]; KL.pt = 0; KL.sx = null; KL.doszla = false; KL.mrugN = KL.t + 140;
-  kick(); dymekPokaz(n, pt[0], pt[1], KOTW_REG[n] || 0);
+  kick(); if (WSK.gra && ST.mode === 'wskazuje') { dymekZamknij(); KL.t = performance.now(); return; }
+  dymekPokaz(n, pt[0], pt[1], KOTW_REG[n] || 0);
 }));
 // Dymek da się chwycić i odsunąć na bok (jego słowo, 2026-11-02: *the box that opens after clicking a network... it should be possible
 // to move to the side. grab and move with the cursor*): myszą i palcem, w granicach okna; kółka biegną od klikniętego miejsca ku dymkowi.
@@ -2833,7 +3190,7 @@ DYM.addEventListener('pointercancel', puscChwyt);
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') dymekZamknij(); });
 addEventListener('scroll', () => { if (DYM_N && Math.abs(scrollY - DYM_Y) > 40) dymekZamknij(); }, { passive: true });
 addEventListener('resize', dymekZamknij);
-addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag) return; document.body.style.cursor = naSieci(ev.clientX, ev.clientY) && !(ev.target as HTMLElement).closest('a,button') ? 'pointer' : ''; }, { passive: true });
+addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag || TUG.on) return; const nad = (ev.target as HTMLElement).closest('a,button,.roj-wiek'); document.body.style.cursor = !nad && naSnopie(ev.clientX, ev.clientY) ? 'grab' : naSieci(ev.clientX, ev.clientY) && !nad ? 'pointer' : ''; }, { passive: true });
 addEventListener('pageshow', () => { PUSZCZ = 0; kick(); });
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) e.target.classList.add('in');

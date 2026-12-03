@@ -1,8 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/karta-strony.css';
+import '../styles/wiki.css';
+// Głowa frenologiczna (jego słowa, 2026-12-03: *okay, implement the changes*, na pomysł popiersia frenologa na stronie 404): na czaszce
+// stoją nazwy zdolności w polach, jak na popiersiu frenologa; Iskra stuka w każdą, nazwa pęka i spada, a pod nią świecą sieci mózgu,
+// które biegną przez wszystkie pola naraz. Zdolności i ich miejsca za popiersiem Fowlera: przód czoła, szczyt, tył głowy, nad uchem.
+const ZDOLNOSCI: [string, number, number, boolean][] = [
+  ['Życzliwość', .24, .1, true], ['Szacunek', .46, .04, true], ['Stałość', .68, .07, true], ['Ostrożność', .84, .24, false],
+  ['Miłość potomstwa', .86, .66, true], ['Waleczność', .76, .52, true], ['Skrytość', .58, .44, true], ['Dowcip', .16, .2, false],
+  ['Czas', .12, .32, false], ['Porządek', .12, .44, false], ['Język', .1, .6, true],
+];
 ---
 <Base title="Nie ma takiej strony · kogni.pl" activePage="404" description="Ten adres na kogni.pl prowadzi donikąd; dalej prowadzą Wiki i strona startowa.">
+
+{/* przełącznik animacji jak na kartach: wybór czytelnika wygrywa z ustawieniem systemu; klasa staje na html, zanim ruszy skrypt strony */}
+<script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
+<aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
 
 <div class="ostronie">
   <h1>Nie ma takiej strony</h1>
@@ -12,6 +25,186 @@ import '../styles/karta-strony.css';
     <div class="ostronie-line" aria-hidden="true"></div>
     <p class="ostronie-txt">Pojęcia czekają w <a href="/wiki/">Wiki</a>, a <a href="/">strona startowa</a> otwiera mózg i jego historię.</p>
   </div>
+
+  <figure class="fren" role="img" aria-label="Głowa z popiersia frenologa. Nazwy zdolności spadły z czaszki i odsłoniły sieci mózgu.">
+    <canvas class="fren-plotno" aria-hidden="true"></canvas>
+    {ZDOLNOSCI.map(([nazwa, x, y, waska]) => <span class={'fren-tag' + (waska ? '' : ' szeroka')} data-x={x} data-y={y} aria-hidden="true">{nazwa}</span>)}
+  </figure>
 </div>
 
 </Base>
+
+<style>
+  .fren{position:relative;width:min(560px,100%);margin:48px auto 0;aspect-ratio:1/1.3}
+  .fren-plotno{position:absolute;inset:0;width:100%;height:100%}
+  .fren-tag{position:absolute;left:0;top:0;padding:2px 8px;font:500 12.5px/1.3 Inter,sans-serif;color:#ebe3d3;background:#16140f;border:1px dashed rgba(235,227,211,.4);border-radius:7px;white-space:nowrap;transform:translate(-50%,-50%);will-change:transform}
+  .fren-tag.pol{border-style:solid;border-color:rgba(235,227,211,.28)}
+  @media (max-width:520px){.fren-tag{font-size:10.5px;padding:1px 6px}.fren-tag.szeroka{display:none}}
+</style>
+
+<script>
+  import MS from '../karty/mozg-startowy.json';
+  import { iskraKursu } from '../karty/iskra.js';
+  // przełącznik Animacje: ta sama obsługa co na kartach (strona nie ma akapitu kursu, więc iskraKursu tylko go podpina)
+  iskraKursu();
+  // Głowa frenologiczna: popiersie z polami zdolności, a pod nim mózg strony startowej z boku, w ziarnie swoich sieci. Iskra, kropka nad ı
+  // w logo, wylatuje z logo jak na kartach, stuka w nazwę, nazwa pęka na pół i obie połowy spadają na dno ryciny; każda rozjaśnia cały mózg
+  // o krok. Na końcu Iskra wraca do logo, a ziarno staje. Bez ruchu (przełącznik Animacje albo ustawienie systemu) nazwy leżą już na dnie,
+  // mózg świeci cały, a Iskra zostaje w logo.
+  const fig = document.querySelector('.fren') as HTMLElement | null;
+  if (fig) {
+    const cicho = document.documentElement.classList.contains('roj-cicho');
+    // Iskra jak na kartach: kropka `.wk-iskra` w dokumencie, wielkości kropki w logo, która znika, póki Iskra jest poza nią
+    const knot = document.querySelector('.rocznik-knot') as HTMLElement | null, isk = document.createElement('span');
+    isk.className = 'wk-iskra'; isk.setAttribute('aria-hidden', 'true'); document.body.appendChild(isk);
+    const S = knot ? Math.max(6, knot.getBoundingClientRect().width) : 7; isk.style.width = isk.style.height = S + 'px';
+    // miejsce w układzie ryciny: logo leży nad nią, więc jego współrzędne są ujemne
+    const doRyciny = (el: HTMLElement) => { const a = el.getBoundingClientRect(), f = fig.getBoundingClientRect(); return [a.left + a.width / 2 - f.left, a.top + a.height / 2 - f.top]; };
+    const postaw = () => { const f = fig.getBoundingClientRect(); isk.style.left = (f.left + scrollX + IS.x - S / 2) + 'px'; isk.style.top = (f.top + scrollY + IS.y - S / 2) + 'px'; };
+    const mrugnij = () => { isk.classList.add('mruga'); setTimeout(() => isk.classList.remove('mruga'), 150); };
+    const cv = fig.querySelector('canvas') as HTMLCanvasElement, g = cv.getContext('2d')!;
+    const tagi = Array.from(fig.querySelectorAll('.fren-tag')) as HTMLElement[];
+    const COL: Record<number, number[]> = { 2: [238, 107, 111], 3: [249, 215, 128], 4: [229, 142, 118], 5: [246, 153, 89], 6: [169, 178, 111], 7: [187, 111, 178], 8: [111, 179, 168], 9: [143, 163, 219] };
+    const i8 = (b: number) => (b << 24) >> 24;
+    // punkty bocznej powierzchni lewej półkuli, w ramce 240 na 180 jak na stronie startowej
+    const B = Uint8Array.from(atob(MS.punkty), (c) => c.charCodeAt(0)), S3 = MS.skala, YC = MS.srodek[0], ZC = MS.srodek[1];
+    const PK: any[] = [];
+    for (let o = 0; o + 12 <= B.length; o += 12) {
+      let nx = i8(B[o + 3]) / 127, ny = i8(B[o + 4]) / 127; const nz0 = 1 - Math.abs(nx) - Math.abs(ny);
+      if (nz0 < 0) { const t = nx; nx = (1 - Math.abs(ny)) * Math.sign(t || 1); ny = (1 - Math.abs(t)) * Math.sign(ny || 1); }
+      if (nx / (Math.hypot(nx, ny, nz0) || 1) > -.15) continue;
+      const wg: number[][] = [];
+      if (B[o + 7]) wg.push([B[o + 7], B[o + 8]]); if (B[o + 9]) wg.push([B[o + 9], B[o + 10]]);
+      if (!wg.length) continue;
+      const u = 120 - (i8(B[o + 1]) - YC) * S3, v = 90 - (i8(B[o + 2]) - ZC) * S3;
+      PK.push({ u, v, wg, net: wg[0][0], k: B[o + 5] / 255, r: Math.random() });
+    }
+    const losuj = (p: any) => { const tot = p.wg.reduce((s: number, w: number[]) => s + w[1], 0); let x = Math.random() * tot; for (const w of p.wg) { x -= w[1]; if (x <= 0) { p.net = w[0]; return; } } };
+    // głowa w jednostkach szerokości mózgu: przód w lewo, jak mózg strony startowej
+    // czaszka przylega do mózgu (mózg zajmuje w tych jednostkach x od 0,06 do 0,94 i y od 0,07 do 0,69), twarz pod płatem czołowym
+    const GLOWA = [[.26, 1.25], [.18, 1.0], [0, .96], [-.03, .88], [-.05, .82], [-.02, .77], [-.13, .72], [-.02, .58], [-.01, .5], [0, .3], [.12, .08], [.5, -.02], [.86, .06], [1, .3], [.99, .55], [.88, .8], [.82, 1.25]];
+    let W = 0, H = 0, D = 1, bw = 0, L = 0, T = 0;
+    const P = (x: number, y: number) => [L + x * bw, T + y * bw];
+    function rozmiar() {
+      const r = fig!.getBoundingClientRect(); W = r.width; H = r.height; D = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * D); cv.height = Math.round(H * D); bw = W / 1.25; L = .17 * bw; T = .1 * bw;
+      tagi.forEach((t) => { if (!t.classList.contains('spadl')) { const [x, y] = P(+t.dataset.x!, +t.dataset.y!); t.style.left = x + 'px'; t.style.top = y + 'px'; } });
+    }
+    function glowa() {
+      // krzywa Catmulla-Roma przez punkty profilu
+      g.beginPath(); const Q = GLOWA.map(([x, y]) => P(x, y)); g.moveTo(Q[0][0], Q[0][1]);
+      for (let i = 0; i < Q.length - 1; i++) {
+        const a = Q[Math.max(0, i - 1)], b = Q[i], c = Q[i + 1], d = Q[Math.min(Q.length - 1, i + 2)];
+        g.bezierCurveTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]);
+      }
+    }
+    // stan: które nazwy spadły (czas), połówki w locie, Iskra
+    const SP: number[] = tagi.map(() => -1), POL: any[] = [];
+    const IS: any = { x: 0, y: 0, cel: 0, t0: 0, faza: 'czeka', x0: 0, y0: 0, mrug: -1e9 };
+    const KOL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((i) => tagi[i] && getComputedStyle(tagi[i]).display !== 'none');
+    let start = 0, koniec = false;
+    function rysuj(now: number) {
+      g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+      // mózg: ziarno sieci; każda nazwa, która spadła, rozjaśnia cały mózg o krok, bo sieci biegną przez wszystkie pola naraz
+      let spad = 0; for (const i of KOL) if (SP[i] >= 0) spad += Math.min(1, (now - SP[i]) / 700);
+      const b = .26 + .5 * (KOL.length ? spad / KOL.length : 1);
+      for (const p of PK) {
+        if (!cicho && Math.random() < .012) losuj(p);
+        const [x, y] = P(p.u / 240, p.v / 240);
+        const c = COL[p.net] || [125, 116, 102];
+        g.globalAlpha = b * (.55 + .45 * p.k); g.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; g.fillRect(x - .9, y - .9, 1.8, 1.8);
+      }
+      // popiersie: zarys, ucho, oko i pola zdolności liniami przerywanymi, które bledną, kiedy nazwy spadają
+      g.globalAlpha = .55; g.strokeStyle = '#ebe3d3'; g.lineWidth = 1.2; g.setLineDash([]); glowa(); g.stroke();
+      const [ex, ey] = P(.6, .67); g.beginPath(); g.ellipse(ex, ey, .045 * bw, .075 * bw, 0, -1.9, 1.9); g.stroke();
+      const [ox, oy] = P(.07, .58); g.beginPath(); g.arc(ox, oy - .02 * bw, .035 * bw, .5, 2.6); g.stroke();
+      const spadlo = SP.filter((s) => s >= 0).length / tagi.length;
+      g.save(); glowa(); g.clip(); g.globalAlpha = .4 * (1 - .65 * spadlo); g.setLineDash([4, 4]); g.lineWidth = 1;
+      const [cx, cy] = P(.56, .62);
+      for (const r of [.3, .48]) { g.beginPath(); g.ellipse(cx, cy, r * bw * 1.15, r * bw, 0, Math.PI * 1.02, Math.PI * 1.98); g.stroke(); }
+      for (const a of [200, 228, 255, 282, 309, 336]) { const rad = a * Math.PI / 180; g.beginPath(); g.moveTo(cx + Math.cos(rad) * .18 * bw, cy + Math.sin(rad) * .16 * bw); g.lineTo(cx + Math.cos(rad) * .9 * bw, cy + Math.sin(rad) * .8 * bw); g.stroke(); }
+      g.beginPath(); { const [ax, ay] = P(-.01, .48), [bx, by] = P(.99, .5); g.moveTo(ax, ay); g.quadraticCurveTo(cx, cy - .12 * bw, bx, by); } g.stroke();
+      g.restore(); g.setLineDash([]);
+    }
+    // nazwa pęka: dwie połówki tej samej nazwy spadają na dno, każda z własnym obrotem, i tam zostają
+    function pekaj(i: number, now: number) {
+      const t = tagi[i], r = t.getBoundingClientRect(), f = fig!.getBoundingClientRect();
+      [0, 1].forEach((s) => {
+        const h = t.cloneNode(true) as HTMLElement; h.classList.add('pol');
+        h.style.clipPath = s ? 'inset(0 0 0 50%)' : 'inset(0 50% 0 0)';
+        fig!.appendChild(h);
+        POL.push({ el: h, x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2, vx: (s ? 1 : -1) * (20 + Math.random() * 40), vy: -60 - Math.random() * 40, rot: 0, vr: (s ? 1 : -1) * (60 + Math.random() * 120), dno: H - 10 - Math.random() * 16, h: r.height });
+      });
+      t.style.visibility = 'hidden'; t.classList.add('spadl'); SP[i] = now;
+    }
+    function polowki(dt: number) {
+      let ruch = false;
+      for (const q of POL) {
+        if (q.lezy && q.ustawiona) continue;
+        if (q.lezy) { q.ustawiona = true; q.el.style.left = q.x + 'px'; q.el.style.top = q.y + 'px'; q.el.style.transform = `translate(-50%,-50%) rotate(${q.rot.toFixed(1)}deg)`; q.el.style.opacity = '.55'; continue; }
+        q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
+        if (q.y > q.dno - q.h / 2) { q.y = q.dno - q.h / 2; if (Math.abs(q.vy) < 90) { q.lezy = true; q.rot = Math.round(q.rot / 180) * 180 + (q.vr > 0 ? 6 : -6); } else { q.vy *= -.3; q.vx *= .5; q.vr *= .4; } }
+        q.x = Math.max(20, Math.min(W - 20, q.x));
+        q.el.style.left = q.x + 'px'; q.el.style.top = q.y + 'px'; q.el.style.transform = `translate(-50%,-50%) rotate(${q.rot.toFixed(1)}deg)`;
+        q.el.style.opacity = q.lezy ? '.55' : '1'; ruch = true;
+      }
+      return ruch;
+    }
+    // Iskra po kolei: z logo, lot łukiem nad nazwę, stuknięcie, pęknięcie; na końcu wraca do logo
+    let nr = 0, ost = 0, stoi = false;
+    function iskra(now: number) {
+      if (IS.faza === 'czeka') {
+        if (now - start < 700) return;
+        [IS.x, IS.y] = knot ? doRyciny(knot) : P(.5, -.3); postaw(); isk.classList.add('widac'); if (knot) knot.style.visibility = 'hidden';
+        mrugnij(); setTimeout(mrugnij, 320); IS.faza = 'leci'; IS.t0 = now + 500; nastepna(now + 500); return;
+      }
+      const t = now - IS.t0;
+      if (t < 0) return;
+      if (IS.faza === 'leci') {
+        const u = Math.min(1, t / IS.T), e = u * u * (3 - 2 * u), [tx, ty] = IS.cel;
+        IS.x = IS.x0 + (tx - IS.x0) * e; IS.y = IS.y0 + (ty - IS.y0) * e - Math.sin(Math.PI * u) * .12 * bw;
+        if (u >= 1) { IS.faza = nr < KOL.length ? 'stuka' : 'dom'; IS.t0 = now; }
+      } else if (IS.faza === 'stuka') {
+        const [tx, ty] = IS.cel; IS.x = tx; IS.y = ty + Math.sin(Math.PI * Math.min(1, t / 260)) * 7;
+        if (t > 260) { pekaj(KOL[nr], now); nr++; if (nr % 4 === 0) mrugnij(); nastepna(now); }
+      } else if (IS.faza === 'dom') { isk.classList.remove('widac'); if (knot) knot.style.visibility = ''; IS.faza = 'w_logo'; stoi = true; }
+      if (IS.faza !== 'w_logo') postaw();
+    }
+    function nastepna(now: number) {
+      IS.x0 = IS.x; IS.y0 = IS.y; IS.t0 = now; IS.faza = 'leci';
+      if (nr < KOL.length) { const t = tagi[KOL[nr]], [x, y] = P(+t.dataset.x!, +t.dataset.y!); IS.cel = [x, y - t.offsetHeight / 2 - 9]; }
+      else { IS.cel = knot ? doRyciny(knot) : P(.5, -.3); koniec = true; }
+      IS.T = 420 + Math.min(1, Math.hypot(IS.cel[0] - IS.x, IS.cel[1] - IS.y) / bw) * 380;
+    }
+    let widac = false;
+    function klatka(now: number) {
+      const dt = Math.min(.033, (now - (ost || now)) / 1000); ost = now;
+      iskra(now); const lec = polowki(dt); rysuj(now);
+      // po powrocie Iskry do logo i spadnięciu połówek ziarno staje
+      if (stoi && !lec) { ost = 0; return; }
+      if (widac) requestAnimationFrame(klatka); else ost = 0;
+    }
+    rozmiar();
+    if (cicho) {
+      // bez ruchu: stan końcowy od razu
+      const now = performance.now(); start = now - 1e6;
+      KOL.forEach((i) => pekaj(i, now - 1e5)); nr = KOL.length; koniec = true;
+      // nazwy leżą obok siebie w rzędach od dna, każda pęknięta na pół z małą szczeliną
+      let kx = W * .06, rz = 0;
+      for (let j = 0; j < POL.length; j += 2) {
+        const a = POL[j], b = POL[j + 1], w = a.el.offsetWidth || 60;
+        if (kx + w + 10 > W * .94) { kx = W * .06; rz++; }
+        a.x = b.x = kx + w / 2; a.x -= 3; b.x += 3; a.y = b.y = H - 14 - a.h / 2 - rz * (a.h + 10);
+        a.rot = -4; b.rot = 5; a.lezy = b.lezy = true; kx += w + 16;
+      }
+      polowki(0); IS.faza = 'w_logo'; stoi = true; rysuj(now);
+    } else {
+      new IntersectionObserver((es) => {
+        // rusza, kiedy głowa jest przynajmniej do połowy na ekranie, więc nie gra pod krawędzią okna
+        widac = es[0].isIntersecting;
+        if (widac && !stoi) { if (!start) start = performance.now(); requestAnimationFrame(klatka); }
+      }, { threshold: .55 }).observe(fig);
+    }
+    addEventListener('resize', () => { rozmiar(); if (cicho || !widac || stoi) rysuj(performance.now()); if (IS.faza !== 'czeka' && IS.faza !== 'w_logo') postaw(); });
+  }
+</script>
