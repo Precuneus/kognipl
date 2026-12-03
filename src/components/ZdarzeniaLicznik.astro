@@ -5,20 +5,27 @@
   var kat = p.indexOf('/atlas') === 0 ? 'Atlas' : p.indexOf('/symulacje') === 0 ? 'Animacje' : null;
 
   if (kat) {
-    var ostatni = '', oczekiwany = null, czas = null;
+    var dotyk = 0, ostatni = null, oczekiwany = null, czas = null;
+    var reka = function () { dotyk = Date.now(); };
+    addEventListener('pointerdown', reka, true);
+    addEventListener('keydown', reka, true);
     var klucz = function () {
-      return (location.pathname.replace(/^\/(atlas|symulacje)\/?/, '').replace(/\/$/, '') + location.hash).replace(/^#/, '');
+      var k = (location.pathname.replace(/^\/(atlas|symulacje)\/?/, '').replace(/\/$/, '') + location.hash).replace(/^#/, '');
+      try { return decodeURIComponent(k); } catch (e) { return k; }
     };
     var zglos = function () {
       var h = klucz();
-      if (!h || h === ostatni) return;
+      if (h === ostatni) return;
       ostatni = h;
-      zdarzenie(kat, 'Wybór', decodeURIComponent(h));
+      if (h) zdarzenie(kat, 'Wybór', h);
     };
     var poZmianie = function () {
-      if (klucz() === oczekiwany) return;
-      oczekiwany = klucz();
-      clearTimeout(czas); czas = setTimeout(zglos, 1500);
+      var k = klucz();
+      if (k === oczekiwany) return;
+      oczekiwany = k;
+      clearTimeout(czas);
+      if (Date.now() - dotyk > 3000) { ostatni = k; return; }
+      czas = setTimeout(zglos, 1500);
     };
     ['replaceState', 'pushState'].forEach(function (m) {
       var org = history[m];
@@ -34,8 +41,8 @@
       czeka = false;
       var srodek = innerHeight / 2;
       document.querySelectorAll('section[data-k]').forEach(function (s) {
-        var k = s.getAttribute('data-k'), r = s.getBoundingClientRect();
-        if (k === 'start' || widziane[k] || r.top > srodek || r.bottom < srodek) return;
+        var k = s.getAttribute('data-k');
+        if (k === 'start' || widziane[k] || s.getBoundingClientRect().top > srodek) return;
         widziane[k] = true;
         zdarzenie('Story', 'Ekran', k);
       });

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import '../styles/karta-strony.css';
 ---
-<style>.zgoda-zmien{padding:0;background:none;border:0;font:inherit;color:var(--candle);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.zgoda-zmien:focus-visible{outline:1px solid var(--candle);outline-offset:3px}</style>
+<style>.zgoda-zmien{padding:0;background:none;border:0;font:inherit;color:var(--candle);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.zgoda-zmien:focus-visible{outline:1px solid var(--candle);outline-offset:3px}.zgoda-sep{margin:0 10px;color:var(--text-dim)}</style>
 <Base title="Prywatność · kogni.pl" activePage="prywatnosc" description="Jakie dane zostają po wizycie na kogni.pl: licznik odwiedzin na moim hostingu, dzienniki odwiedzin GitHuba i to, o co prosisz w przeglądarce.">
 
 <div class="ostronie">
@@ -11,11 +11,24 @@ import '../styles/karta-strony.css';
   <div class="ostronie-card">
     <p class="ostronie-lead">Strona zapisuje ciasteczka tylko za Twoją zgodą, a czcionki, skrypty i obrazy ładuje z kogni.pl i stats.kogni.pl.</p>
     <div class="ostronie-line" aria-hidden="true"></div>
-    <p class="ostronie-txt">Prowadzę ją sam. W przeglądarce zostaje Twój wybór animacji i Twoja decyzja o ciasteczku licznika, a po Twojej zgodzie także ciasteczka licznika.</p>
+    <p class="ostronie-txt">Prowadzę ją sam i jako Olgierd Borowiecki odpowiadam za dane z wizyt. Napisać do mnie możesz na <a href="mailto:olgierd.borowiecki@gmail.com">olgierd.borowiecki@gmail.com</a>.</p>
+    <p class="ostronie-txt">W przeglądarce zostaje Twój wybór animacji i Twoja decyzja o ciasteczku licznika, a po Twojej zgodzie także ciasteczka licznika.</p>
     <p class="ostronie-txt">Odwiedziny liczy program Matomo, który działa na moim hostingu w OVH, pod adresem stats.kogni.pl. Zapisuje, które strony otwierasz, skąd przychodzisz, w które linki do innych stron klikasz, z jakiego kraju (ustala go po adresie IP) oraz jakiego urządzenia i przeglądarki używasz, a Twój adres IP skraca o dwa ostatnie bajty, zanim go zapisze. W Atlasie i Animacjach zapisuje też, co zaznaczasz, a w Story, do którego ekranu dochodzisz. Za Twoją zgodą zapisuje też ciasteczka, dzięki którym rozpoznaje, że wracasz.</p>
-    <p class="ostronie-txt"><button type="button" class="zgoda-zmien" onclick="window.kogniZgodaOd && window.kogniZgodaOd()">Zmień decyzję o ciasteczku</button></p>
-    <p class="ostronie-txt">Stronę udostępnia GitHub. Dla bezpieczeństwa zapisuje adres IP każdej wizyty, jak opisuje to jego <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">oświadczenie o prywatności</a>.</p>
+    <p class="ostronie-txt">Odwiedziny liczę w swoim uzasadnionym interesie, żeby wiedzieć, czym ludzie na stronie się interesują (art. 6 ust. 1 lit. f rozporządzenia o ochronie danych osobowych, RODO), a ciasteczka licznik zapisuje tylko za Twoją zgodą (art. 6 ust. 1 lit. a RODO i art. 399 Prawa komunikacji elektronicznej). Dane każdej wizyty Matomo usuwa po sześciu miesiącach i zostawia tylko zestawienia, w których nie ma pojedynczych osób, a ciasteczka wygasają najpóźniej po trzynastu miesiącach.</p>
+    <p class="ostronie-txt"><button type="button" class="zgoda-zmien" onclick="window.kogniZgodaOd && window.kogniZgodaOd()">Zmień decyzję o ciasteczku</button><span class="zgoda-sep" aria-hidden="true">·</span><button type="button" class="zgoda-zmien" id="licznik-bez">Nie licz moich odwiedzin</button></p>
+    <p class="ostronie-txt">Możesz zapytać, jakie dane o Twoich wizytach mam, poprosić o ich sprostowanie, usunięcie albo ograniczenie i sprzeciwić się liczeniu, a skargę złożyć do Prezesa Urzędu Ochrony Danych Osobowych. Zgodę na ciasteczka możesz wycofać w każdej chwili przyciskiem powyżej, a to, co licznik zapisał wcześniej, zostaje zgodne z prawem.</p>
+    <p class="ostronie-txt">Stronę udostępnia amerykańska firma GitHub. Dla bezpieczeństwa zapisuje adres IP każdej wizyty i może go przechowywać poza Europejskim Obszarem Gospodarczym, jak opisuje to jego <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">oświadczenie o prywatności</a>.</p>
   </div>
 </div>
+
+<script is:inline>
+(function () {
+  var b = document.getElementById('licznik-bez');
+  if (!b || !window.kogniBezLicznika) return;
+  var napis = function () { b.textContent = window.kogniLicznikWylaczony() ? 'Licz znowu moje odwiedziny' : 'Nie licz moich odwiedzin'; };
+  napis();
+  b.addEventListener('click', function () { window.kogniBezLicznika(!window.kogniLicznikWylaczony()); location.reload(); });
+})();
+</script>
 
 </Base>
