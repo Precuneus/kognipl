@@ -1076,7 +1076,7 @@ function tempo(tl) {                                                         // 
   let k = 1; for (const e of ZDARZ[scena]) { const x = tl - e[0], c = DOJ(e), wy = WEJ(e) - 0.004;
     const v = x < 0 ? 1 : x < wy ? 0.1 : x < c + 0.054 ? 0.02 : x < c + 0.07 ? 0.1 : x < c + 0.22 ? 0.1 + 0.9 * smooth((x - c - 0.07) / 0.15) : 1;
     k = Math.min(k, v); }
-  if (scena === 'mysl') k = Math.min(k, 1 - 0.85 * smooth((tl - MY.rise + 0.2) / 0.04) * (1 - smooth((tl - MY.rise) / 0.04)), 1 - 0.6 * smooth((tl - MY.rajd[0]) / 0.3) * (1 - smooth((tl - MY.rajd[1]) / 0.3)));   // slower where the gate opens and the rise starts, and while the camera rides the ripple   // Myślenie slows where the gate opens and the rise starts, so the order reads
+  if (scena === 'mysl') k = Math.min(k, 0.5 + 0.5 * smooth((tl - 8.4) / 0.8), 1 - 0.85 * smooth((tl - MY.rise + 0.2) / 0.04) * (1 - smooth((tl - MY.rise) / 0.04)), 1 - 0.6 * smooth((tl - MY.rajd[0]) / 0.3) * (1 - smooth((tl - MY.rajd[1]) / 0.3)));   // the opening at half speed, so each name and region holds; slower where the gate opens and the rise starts, and while the camera rides the ripple   // Myślenie slows where the gate opens and the rise starts, so the order reads
   return k; }
 function zdarzenia(tl) {
   const e = ostatnie(tl); U.uZd.value[0] = U.uZd.value[1] = -1; U.uWz.value[0] = U.uWz.value[1] = -1; U.uZdL.value[0] = U.uZdL.value[1] = 0; PAK = null;
@@ -1474,7 +1474,7 @@ const TR_I = Object.fromEntries(TRASY.map((r, i) => [r[0], i]));
 // retrosplenial cortex as a place is remembered, and again as the camera rides it; the core's front carries it to the medial prefrontal cortex,
 // whose predictions return to the hippocampus as tomorrow is thought of; for another person the predictions run from the dorsomedial prefrontal
 // cortex through the temporoparietal junction and the lateral temporal cortex toward the visual cortex (CLAUDE.md, the directional predictions)
-const EV_M = [['v1hip', 0.5, 0.9, 0, 0.8], ['s1pcc', 1.0, 0.6, 0, 0.7], ['pccmpfc', 3.9, 0.9, 0, 0.55],
+const EV_M = [['v1hip', 0.5, 0.9, 0, 0.8], ['s1pcc', 1.0, 0.6, 0, 0.7], ['pccmpfc', 6.0, 0.9, 0, 0.55],
   ['v1hip', 8.4, 0.6, 0, 0.6], ['hiprsc', 9.0, 0.5, 3, 1], ['rscpcc', 9.5, 0.4, 3, 0.9], ['v1hip', 9.05, 0.6, 3, 0.5, 1], ['s1pcc', 9.6, 0.4, 3, 0.5, 1],   // the red reaches the hippocampus before each ripple: the network a station
   ['v1hip', 11.4, 0.6, 0, 0.6], ['hiprsc', 12.0, 0.9, 3, 1], ['rscpcc', 12.9, 0.8, 3, 1],
   ['pccmpfc', 14.8, 0.9, 3, 0.9], ['pccmpfc', 15.8, 0.55, 1, 0.85, 1], ['rscpcc', 16.3, 0.35, 1, 0.8, 1], ['hiprsc', 16.6, 0.45, 1, 0.8, 1],
@@ -1723,7 +1723,7 @@ const KLATKI = [
   [50.0, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0]];
 // the names and the light: each structure is named and lit from the moment its flow reaches it until the shot moves on, a few at a time,
 // in the order they act, so the film opens on the figure and the brain and the names arrive one by one
-const NAZ_M = [['vis', 0.7, 2.6], ['smn', 1.2, 3.0], ['dmA', 1.8, 4.8], ['dmC', 2.5, 5.2], ['dmB', 3.3, 5.6], ['pcc', 5.0, 8.6], ['mpfc', 5.3, 8.4],
+const NAZ_M = [['vis', 0.6, 3.2], ['smn', 1.4, 3.6], ['dmA', 2.4, 5.4], ['dmC', 3.4, 6.2], ['dmB', 4.4, 7.0], ['pcc', 6.0, 8.8], ['mpfc', 6.6, 8.6],
   ['Hip', 8.8, 13.4], ['phg', 9.2, 11.6], ['rsc', 11.5, 17.6], ['pcc', 12.8, 16.8], ['mpfc', 15.3, 17.4], ['Hip', 16.8, 19.0],
   ['ltc', 19.25, 22.4], ['tpj', 19.6, 22.0], ['dmpfc', 20.0, 21.8], ['vis', 21.9, 23.6],
   ['sal', 24.2, 25.5], ['lim', 24.7, 26.3], ['VTA', 25.2, 27.8], ['NAC', 25.5, 28.0], ['SNc', 26.3, 27.9],
