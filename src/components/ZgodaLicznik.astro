@@ -1,0 +1,59 @@
+<div class="zgoda" role="region" aria-label="Ciasteczko licznika odwiedzin" hidden>
+  <p class="zgoda-txt">Czy licznik odwiedzin może zapisać ciasteczko, by rozpoznać, że wracasz? <a href="/prywatnosc/">Prywatność</a></p>
+  <div class="zgoda-btn">
+    <button type="button" data-zgoda="tak">Tak</button>
+    <button type="button" data-zgoda="nie">Nie</button>
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  var box = document.querySelector('.zgoda');
+  if (!box) return;
+  var KLUCZ = 'kogni-licznik';
+  function decyzja() {
+    if (document.cookie.indexOf('mtm_cookie_consent=') > -1) return 'tak';
+    try { return localStorage.getItem(KLUCZ); } catch (e) { return null; }
+  }
+  function pokaz() { box.hidden = false; }
+  if (!decyzja()) pokaz();
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-zgoda]');
+    if (!b) return;
+    var _paq = window._paq = window._paq || [];
+    if (b.dataset.zgoda === 'tak') {
+      _paq.push(['rememberCookieConsentGiven']);
+      try { localStorage.removeItem(KLUCZ); } catch (err) {}
+    } else {
+      _paq.push(['forgetCookieConsentGiven']);
+      try { localStorage.setItem(KLUCZ, 'nie'); } catch (err) {}
+    }
+    box.hidden = true;
+  });
+  window.kogniZgodaOd = function () {
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['forgetCookieConsentGiven']);
+    try { localStorage.removeItem(KLUCZ); } catch (err) {}
+    pokaz();
+    var p = box.querySelector('button');
+    if (p) p.focus();
+  };
+})();
+</script>
+
+<style>
+  .zgoda { position: fixed; left: 24px; bottom: 24px; z-index: 30; max-width: 360px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: rgba(0, 0, 0, .78); border: 1px solid var(--border-warm); border-radius: 15px; font-family: var(--font-body); font-weight: 300; font-size: 14px; line-height: 1.5; letter-spacing: .02em; color: var(--text-primary); }
+  .zgoda[hidden] { display: none; }
+  .zgoda-txt { margin: 0; }
+  .zgoda-txt a { color: var(--candle); text-decoration: underline; text-underline-offset: 3px; }
+  .zgoda-btn { display: flex; gap: 10px; }
+  .zgoda-btn button { flex: 1; padding: 7px 12px; background: transparent; border: 1px solid var(--border-warm); border-radius: 15px; font: inherit; color: var(--text-primary); cursor: pointer; }
+  .zgoda-btn button:hover { border-color: var(--candle); color: var(--candle); }
+  .zgoda-btn button:focus-visible, .zgoda-txt a:focus-visible { outline: 1px solid var(--candle); outline-offset: 3px; }
+  @media (max-width: 720px) {
+    .zgoda { left: 12px; right: 12px; bottom: 12px; max-width: none; flex-direction: row; align-items: center; gap: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.4; }
+    .zgoda-txt { flex: 1; }
+    .zgoda-btn { flex-direction: column; gap: 6px; }
+    .zgoda-btn button { padding: 5px 16px; }
+  }
+</style>

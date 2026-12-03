@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../rocznik/rocznik.css';
 import RocznikHeader from '../components/RocznikHeader.astro';
+import ZgodaLicznik from '../components/ZgodaLicznik.astro';
 
 interface Props {
   title?: string;
@@ -55,6 +56,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
 <RocznikHeader rocznik={rocznik} current={activePage} />
 
 <slot />
+
+<ZgodaLicznik />
 
 <footer class="site-footer">
   <div class="compass-small">
