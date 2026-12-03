@@ -1542,8 +1542,8 @@ const TLO_M = { dmA: [[0, 0.25], [2, 0.42], [7, 0.45], [14.5, 0.42], [15.6, 0.7]
 for (const k of ['cn', 'dan', 'sal', 'lim', 'smn', 'vis']) TLO_M[k] = TLO_M[k].map(([a, v]) => [po(a), v]);
 const kf = (tab, x) => { if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x < tab[i][0]) { const [a0, v0] = tab[i - 1], [a1, v1] = tab[i]; return v0 + (v1 - v0) * smooth((x - a0) / (a1 - a0)); } return tab[tab.length - 1][1]; };
 // the thoughts: [from, to, drawing, network]; each in the frame its network lights
-const DYMKI = [[9.3, 11.6, 'wsp', 'dmC'], [16.2, 18.2, 'jutro', 'dmC'], [20.4, 22.8, 'twarz', 'dmB'], [po(10.2), po(13.0), 'kubek', 'lim'], [po(16.0), po(17.3), 'droga', 'cn'], [po(17.6), po(20.5), 'wstanie', 'smn'],
-  [po(20.85), po(20.97), 'teraz', 'cn'], [po(24.6), po(26.8), 'kubek', 'dmA'], [po(33.9), po(35.0), 'jutro', 'dmC']];
+const DYMKI = [[9.3, 11.6, 'wsp', 'dmC'], [16.2, 18.2, 'jutro', 'dmC'], [20.4, 22.8, 'twarz', 'dmB'], [po(10.2), po(13.0), 'kubek', 'VTA'], [po(16.0), po(17.3), 'droga', 'cn'], [po(17.6), po(20.5), 'wstanie', 'smn'],
+  [35.6, 37.2, 'teraz', 'cn'], [po(24.6), po(26.8), 'kubek', 'smn'], [po(33.9), po(35.0), 'jutro', 'dmC']];
 const RYS = { wsp: '<path d="M13 26 L32 11 L51 26"/><path d="M18 23 V40 H46 V23"/><rect x="28" y="30" width="8" height="10"/><rect x="21" y="27" width="5" height="5"/><rect x="38" y="27" width="5" height="5"/>',
   twarz: '<circle cx="32" cy="24" r="15"/><circle cx="26.5" cy="21" r="1.3"/><circle cx="37.5" cy="21" r="1.3"/><path d="M25 29 Q32 34 39 29"/>',
   jutro: '<line x1="10" y1="33" x2="54" y2="33"/><path d="M21 33 A11 11 0 0 1 43 33"/><line x1="32" y1="11" x2="32" y2="17"/><line x1="18" y1="17" x2="21.5" y2="20.5"/><line x1="46" y1="17" x2="42.5" y2="20.5"/>',
@@ -1618,17 +1618,17 @@ function kubekOs(k, { c, os, bok }) {   // a mug along its axis, a handle on the
 const OPIS_M = {
   odplyw: 'Postać siedzi zamyślona, a w modelu obraz pokoju i nacisk krzesła wciąż płyną czerwienią do sieci domyślnej.',
   wspomnienie: 'Postać przypomina sobie znajome miejsce, a w modelu hipokamp wysyła falę ostrą przez korę retrosplenialną do tylnej części zakrętu obręczy.',
-  jutro: 'Postać myśli o tym, co sama zrobi jutro, a w modelu fala ostra biegnie pęczkiem obręczy do przyśrodkowej kory przedczołowej, skąd predykcje wracają przez tylną część zakrętu obręczy i korę retrosplenialną do hipokampa.',
-  osoba: 'Postać wyobraża sobie twarz znajomej osoby, a w modelu obraz pokoju płynie czerwienią do grzbietowo-przyśrodkowej kory przedczołowej, skąd predykcje wracają tą samą drogą ku korze wzrokowej.',
+  jutro: 'Postać myśli o jutrze, a w modelu predykcje wracają z kory przedczołowej przez korę retrosplenialną do hipokampa.',
+  osoba: 'Postać wyobraża sobie znajomą twarz, a w modelu predykcje płyną z kory przedczołowej przez korę skroniową ku korze wzrokowej.',
   chec: 'W myśli pojawia się kubek kawy, a pole brzuszne nakrywki odpowiada na niego w modelu dopaminą.',
   plan: 'Postać obmyśla wstawanie i drogę do kuchni, ale w modelu predykcje postawy siedzącej wciąż płyną do mięśni.',
   decyzja: 'Postać wstaje, a „Teraz” pojawia się w modelu razem z czołem fali aktywności w korze przedczołowej.',
   kroki: 'Postać idzie do kuchni, a błękit predykcji wyprzedza w modelu słabą czerwień.',
   kawa: 'Postać siedzi z kubkiem i pije, a w modelu dopamina płynie przy łyku równo.'
 };
-const BEAT_M = (tl) => (tl < 7.5 ? 'odplyw' : tl < 14.5 ? 'wspomnienie' : tl < 18.5 ? 'jutro' : tl < po(9) ? 'osoba' : tl < po(13) ? 'chec' : tl < po(19) ? 'plan' : tl < MY.kroki ? 'decyzja' : tl < MY.kawa ? 'kroki' : 'kawa');
+const BEAT_M = (tl) => (tl < 8.9 ? 'odplyw' : tl < 15.6 ? 'wspomnienie' : tl < 19.2 ? 'jutro' : tl < 24.0 ? 'osoba' : tl < po(13) ? 'chec' : tl < MY.rise ? 'plan' : tl < MY.kroki ? 'decyzja' : tl < MY.kawa ? 'kroki' : tl < 48.4 ? 'kawa' : 'odplyw');   // each caption changes with its thought
 const zlotoM = (tl) => { const dd = DYMKI.find((x) => tl >= x[0] + 0.1 && tl < x[1] + 0.15); if (dd) return dd[3];
-  const b = BEAT_M(tl); return b === 'plan' ? (tl < po(15.0) ? 'Hip' : 'dmA') : b === 'decyzja' ? (tl < po(20.97) ? 'cn' : 'smn') : { odplyw: 'dmA', wspomnienie: 'Hip', jutro: 'dmC', osoba: 'dmB', chec: 'sal', kroki: 'Pu', kawa: 'VTA' }[b]; };   // the plan's gold follows the return from the hippocampus; the decision's moves from prefrontal to motor   // in Decyzja the gold moves from the control network, with „Teraz”, to the sensorimotor network as he rises
+  const b = BEAT_M(tl); return b === 'plan' ? (tl < 30.4 ? 'Hip' : 'cn') : b === 'decyzja' ? (tl < po(20.97) ? 'cn' : 'smn') : { odplyw: 'dmA', wspomnienie: 'Hip', jutro: 'dmC', osoba: 'dmB', chec: tl < 25.2 ? 'sal' : 'VTA', kroki: tl < po(24.6) ? 'Pu' : 'smn', kawa: 'VTA' }[b]; };   // the plan's gold follows the return from the hippocampus; the decision's moves from prefrontal to motor   // in Decyzja the gold moves from the control network, with „Teraz”, to the sensorimotor network as he rises
 const STACJE_M = {
   dmA: ['sieć domyślna A', 'W modelu ta część przedstawia rdzeń sieci domyślnej. Według Andrews-Hanny i współpracowników (2010) rdzeń tworzą tylna część zakrętu obręczy i przednia przyśrodkowa kora przedczołowa, aktywne, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych.'],   // [s:andrewshanna2010-core-and-two-subsystems]
   dmC: ['sieć domyślna C', 'W modelu ta część przedstawia podsystem przyśrodkowego płata skroniowego. Tworzą go hipokamp, kora przyhipokampowa, kora retrosplenialna, tylna część dolnego płacika ciemieniowego i brzuszno-przyśrodkowa kora przedczołowa, a jego mapa najbardziej odpowiadała mapom metaanaliz badań nad myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function]
@@ -1654,15 +1654,15 @@ const STACJE_M = {
   GPi: ['gałka blada, część wewnętrzna', 'Według hipotezy Minka jądra podstawy hamują konkurencyjne programy ruchowe (Mink 1996). W modelu hamowanie z gałki bladej słabnie najpierw w pętli przedczołowej, a chwilę później w ruchowej.']   // [s:mink1996-inhibit-competing-programs]
 };
 const CZESCI_M = [
-  { id: 'odplyw', n: 'Zamyślenie', op: 'Postać siedzi zamyślona. W modelu obraz pokoju i nacisk krzesła wciąż płyną czerwienią do sieci domyślnej, a części tej sieci rozjaśniają się kolejno, każda razem z myślą nad głową postaci.', a: 0.3, b: 7.4, st: 'dmA', e: OPIS_M.odplyw },
-  { id: 'wspomnienie', n: 'Wspomnienie miejsca', op: 'Postać przypomina sobie znajome miejsce. U dwóch znieczulonych makaków aktywność sieci domyślnej, mierzona rezonansem magnetycznym, rosła po falach ostrych hipokampa (Kaplan i in. 2016). Mapa podsystemu przyśrodkowego płata skroniowego najbardziej odpowiadała mapom metaanaliz badań nad pamięcią epizodyczną i myśleniem o własnej przeszłości (Andrews-Hanna, Smallwood i Spreng 2014). Traktografia dyfuzyjna pokazała u wszystkich 23 badanych drogi z przyśrodkowego płata skroniowego do obszaru tylnej części zakrętu obręczy i kory retrosplenialnej, zwykle do jego części retrosplenialnej (Greicius i in. 2009). W modelu przed każdą falą dochodzi do hipokampa czerwień z kory wzrokowej, a fala ostra biegnie przez korę retrosplenialną do tylnej części zakrętu obręczy.', a: 7.5, b: 14.4, st: 'Hip', e: OPIS_M.wspomnienie },   // [s:kaplan2016-ripples-increase-dmn-selectively] [s:kaplan2016-dmn-rise-lags-ripple-onset] [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:greicius2009-mtl-to-retrosplenial-tracts]
-  { id: 'jutro', n: 'Jutro', op: 'Postać myśli o tym, co sama zrobi jutro. Rdzeń sieci domyślnej był aktywny, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych, a podsystem przyśrodkowego płata skroniowego, kiedy decyzja wymagała zbudowania sceny z pamięci (Andrews-Hanna i in. 2010). Traktografia dyfuzyjna pokazała u 22 z 23 badanych pęczek obręczy między tylną częścią zakrętu obręczy a górną częścią przyśrodkowej kory przedczołowej, a drogi z górnej części kory przedczołowej do przyśrodkowego płata skroniowego nie znalazła u żadnego (Greicius i in. 2009). W modelu predykcje wracają do hipokampa pęczkiem obręczy przez tylną część zakrętu obręczy i korę retrosplenialną, a z hipokampa biegną dalej ku korze wzrokowej.', a: 14.5, b: 18.4, st: 'dmC', e: OPIS_M.jutro },   // [s:andrewshanna2010-core-and-two-subsystems] [s:greicius2009-cingulum-mpfc-to-pcc] [s:greicius2009-no-mpfc-mtl-tract]
-  { id: 'osoba', n: 'Znajoma twarz', op: 'Postać wyobraża sobie twarz znajomej osoby. W zestawieniu 526 metaanaliz mapa podsystemu grzbietowo-przyśrodkowego sieci domyślnej najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014). W modelu obraz pokoju płynie czerwienią przez boczną korę skroniową i skrzyżowanie skroniowo-ciemieniowe do grzbietowo-przyśrodkowej kory przedczołowej, a predykcje wracają tą samą drogą ku korze wzrokowej.', a: 18.5, b: 23.8, st: 'dmB', e: OPIS_M.osoba },   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
-  { id: 'chec', n: 'Chęć kawy', op: 'W myśli pojawia się kubek kawy. U małp odpowiedź neuronów dopaminowych przenosi się z nagrody na jej zapowiedź (Schultz, Dayan i Montague 1997). Bioinformacja z wnętrza ciała dociera między innymi nerwem błędnym, a przetwarzają ją między innymi jądro pasma samotnego i wyspa (Khalsa i in. 2018). W modelu płynie nimi czerwień odrywająca postać od zamyślenia.', a: po(8.8), b: po(13), st: 'sal', e: OPIS_M.chec },   // [s:schultz1997-response-transfers-to-cs] [s:schultz1997-monkeys-juice-lever-light] [s:khalsa2018-afferent-pathways]
-  { id: 'plan', n: 'Plan drogi', op: 'Postać układa w myśli drogę do kuchni. U zdrowych dorosłych planowanie własnej przyszłości angażowało sieć domyślną, a przestrzenne sieć grzbietową uwagi, oba także sieć kontroli (Spreng i in. 2010).', a: po(13), b: po(19), st: 'cn', e: OPIS_M.plan },   // [s:spreng2010-autobiographical-planning-dmn]
-  { id: 'decyzja', n: 'Decyzja', op: 'Postać wstaje. W modelu decyzja o wstaniu i pierwszy ruch nóg to jedna operacja w dwóch miejscach kory czołowej. Chwilę później otwiera się w modelu pętla ruchowa i predykcje postawy stojącej biegną do mięśni. U myszy biegnących po bieżni z unieruchomioną głową aktywność aksonów dopaminowych w grzbietowej części prążkowia rosła średnio 100–150 ms przed przyspieszeniem na początku biegu (Howe i Dombeck 2016).', a: po(19.5), b: po(22.6), st: 'smn', e: OPIS_M.decyzja },   // [s:howe2016-transients-lead-locomotion-initiation]
-  { id: 'kroki', n: 'Pierwsze kroki', op: 'Postać idzie do kuchni. W modelu chód płynie pętlą nawyku przez skorupę (Alexander, DeLong i Strick 1986).', a: po(22.4), b: po(27), st: 'Pu', e: OPIS_M.kroki },   // [s:alexander1986-motor-loop-through-vlo]
-  { id: 'kawa', n: 'Kawa', op: 'Postać pije kawę. Fale ostre hipokampa, opisane głównie u gryzoni, pojawiają się między innymi przy jedzeniu i piciu (Buzsáki 2015). U małp nagroda zgodna z predykcją nie zmienia częstości wyładowań neuronów dopaminowych (Schultz, Dayan i Montague 1997).', a: po(27), b: po(35), st: 'VTA', e: OPIS_M.kawa }   // [s:buzsaki2015-spw-duration-replay-compression] [s:schultz1997-signed-error-few-aversive] [s:schultz1997-monkeys-juice-lever-light]
+  { id: 'odplyw', n: 'Zamyślenie', op: 'Postać siedzi zamyślona. W modelu obraz pokoju i nacisk krzesła wciąż płyną czerwienią do sieci domyślnej, a części tej sieci rozjaśniają się kolejno, każda razem z myślą nad głową postaci.', a: 0, b: 8.9, st: 'dmA', e: OPIS_M.odplyw },
+  { id: 'wspomnienie', n: 'Wspomnienie miejsca', op: 'Postać przypomina sobie znajome miejsce. U dwóch znieczulonych makaków aktywność sieci domyślnej, mierzona rezonansem magnetycznym, rosła po falach ostrych hipokampa (Kaplan i in. 2016). Mapa podsystemu przyśrodkowego płata skroniowego najbardziej odpowiadała mapom metaanaliz badań nad pamięcią epizodyczną i myśleniem o własnej przeszłości (Andrews-Hanna, Smallwood i Spreng 2014). Traktografia dyfuzyjna pokazała u wszystkich 23 badanych drogi z przyśrodkowego płata skroniowego do obszaru tylnej części zakrętu obręczy i kory retrosplenialnej, zwykle do jego części retrosplenialnej (Greicius i in. 2009). W modelu przed każdą falą dochodzi do hipokampa czerwień z kory wzrokowej, a fala ostra biegnie przez korę retrosplenialną do tylnej części zakrętu obręczy.', a: 8.9, b: 15.6, st: 'Hip', e: OPIS_M.wspomnienie },   // [s:kaplan2016-ripples-increase-dmn-selectively] [s:kaplan2016-dmn-rise-lags-ripple-onset] [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:greicius2009-mtl-to-retrosplenial-tracts]
+  { id: 'jutro', n: 'Jutro', op: 'Postać myśli o tym, co sama zrobi jutro. Rdzeń sieci domyślnej był aktywny, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych, a podsystem przyśrodkowego płata skroniowego, kiedy decyzja wymagała zbudowania sceny z pamięci (Andrews-Hanna i in. 2010). Traktografia dyfuzyjna pokazała u 22 z 23 badanych pęczek obręczy między tylną częścią zakrętu obręczy a górną częścią przyśrodkowej kory przedczołowej, a drogi z górnej części kory przedczołowej do przyśrodkowego płata skroniowego nie znalazła u żadnego (Greicius i in. 2009). W modelu predykcje wracają do hipokampa pęczkiem obręczy przez tylną część zakrętu obręczy i korę retrosplenialną, a z hipokampa biegną dalej ku korze wzrokowej.', a: 15.6, b: 19.2, st: 'dmC', e: OPIS_M.jutro },   // [s:andrewshanna2010-core-and-two-subsystems] [s:greicius2009-cingulum-mpfc-to-pcc] [s:greicius2009-no-mpfc-mtl-tract]
+  { id: 'osoba', n: 'Znajoma twarz', op: 'Postać wyobraża sobie twarz znajomej osoby. W zestawieniu 526 metaanaliz mapa podsystemu grzbietowo-przyśrodkowego sieci domyślnej najbardziej odpowiadała mapom badań nad konstruowaniem innych umysłów i poznaniem społecznym (Andrews-Hanna, Smallwood i Spreng 2014). W modelu obraz pokoju płynie czerwienią przez boczną korę skroniową i skrzyżowanie skroniowo-ciemieniowe do grzbietowo-przyśrodkowej kory przedczołowej, a predykcje wracają tą samą drogą ku korze wzrokowej.', a: 19.2, b: 24.0, st: 'dmB', e: OPIS_M.osoba },   // [s:andrewshanna2014-subsystem-regions-and-mtl-function] [s:andrewshanna2014-dorsal-medial-mentalizing]
+  { id: 'chec', n: 'Chęć kawy', op: 'W myśli pojawia się kubek kawy. U małp odpowiedź neuronów dopaminowych przenosi się z nagrody na jej zapowiedź (Schultz, Dayan i Montague 1997). Bioinformacja z wnętrza ciała dociera między innymi nerwem błędnym, a przetwarzają ją między innymi jądro pasma samotnego i wyspa (Khalsa i in. 2018). W modelu płynie nimi czerwień odrywająca postać od zamyślenia.', a: 24.0, b: po(13), st: 'sal', e: OPIS_M.chec },   // [s:schultz1997-response-transfers-to-cs] [s:schultz1997-monkeys-juice-lever-light] [s:khalsa2018-afferent-pathways]
+  { id: 'plan', n: 'Plan drogi', op: 'Postać układa w myśli drogę do kuchni. U zdrowych dorosłych planowanie własnej przyszłości angażowało sieć domyślną, a przestrzenne sieć grzbietową uwagi, oba także sieć kontroli (Spreng i in. 2010).', a: po(13), b: MY.rise, st: 'cn', e: OPIS_M.plan },   // [s:spreng2010-autobiographical-planning-dmn]
+  { id: 'decyzja', n: 'Decyzja', op: 'Postać wstaje. W modelu decyzja o wstaniu i pierwszy ruch nóg to jedna operacja w dwóch miejscach kory czołowej. Chwilę później otwiera się w modelu pętla ruchowa i predykcje postawy stojącej biegną do mięśni. U myszy biegnących po bieżni z unieruchomioną głową aktywność aksonów dopaminowych w grzbietowej części prążkowia rosła średnio 100–150 ms przed przyspieszeniem na początku biegu (Howe i Dombeck 2016).', a: MY.rise, b: MY.kroki, st: 'smn', e: OPIS_M.decyzja },   // [s:howe2016-transients-lead-locomotion-initiation]
+  { id: 'kroki', n: 'Pierwsze kroki', op: 'Postać idzie do kuchni. W modelu chód płynie pętlą nawyku przez skorupę (Alexander, DeLong i Strick 1986).', a: MY.kroki, b: MY.kawa, st: 'Pu', e: OPIS_M.kroki },   // [s:alexander1986-motor-loop-through-vlo]
+  { id: 'kawa', n: 'Kawa', op: 'Postać pije kawę. Fale ostre hipokampa, opisane głównie u gryzoni, pojawiają się między innymi przy jedzeniu i piciu (Buzsáki 2015). U małp nagroda zgodna z predykcją nie zmienia częstości wyładowań neuronów dopaminowych (Schultz, Dayan i Montague 1997).', a: MY.kawa, b: 48.4, st: 'VTA', e: OPIS_M.kawa }   // [s:buzsaki2015-spw-duration-replay-compression] [s:schultz1997-signed-error-few-aversive] [s:schultz1997-monkeys-juice-lever-light]
 ];
 
 // ---------- Odpływanie myślami: the film. Each shot chooses its regions, which gain opacity while the rest of the glass thins to a veil, and its
@@ -1672,30 +1672,49 @@ const CZESCI_M = [
 // hemisphere off at the midline), the z cut's lower end (0.542 lowers the top to 2 mm under the AC-PC plane), the y cut's upper end
 // (0.625 shaves the front to 6 mm before the AC), the veil, the regions in focus]. The camera's tracks run through the keys without stops
 // and without overshoot (monotone cubic Hermite, Fritsch and Carlson), so each move carries its speed into the next; the cuts, the veil and
-// the focus ease from key to key. A drag or a cut slider hands the camera to the reader, ↻ hands it back.
-const REZ = { on: false, ost: '', v: 0, fokus: () => 1, strefa: -2 };
+// the focus follow the names (NAZ_M). A drag or a cut slider hands the camera to the reader, ↻ hands it back.
+const REZ = { on: false, ost: '', v: 0, fokus: () => 1, naz: '', strony: {}, ki: -1 };
 const REG_ATLAS = { pcc: 'obszar-zakret-obreczy-czesc-tylna', rsc: 'obszar-ciesn-zakretu-obreczy', phg: 'obszar-zakret-przyhipokampowy-czesc-tylna', mpfc: 'obszar-zakret-czolowy-gorny', vmpfc: 'obszar-zakret-prosty', dmpfc: 'obszar-zakret-czolowy-gorny', ang: 'obszar-zakret-katowy', tpj: 'obszar-zakret-nadbrzezny', ltc: 'obszar-zakret-skroniowy-srodkowy', tp: 'obszar-biegun-skroniowy' };
 const REG_ET = { pcc: 'tylna część zakrętu obręczy', rsc: 'kora retrosplenialna', phg: 'kora przyhipokampowa', Hip: 'hipokamp', mpfc: 'przednia przyśrodkowa kora przedczołowa', vmpfc: 'brzuszno-przyśrodkowa kora przedczołowa',
   dmpfc: 'grzbietowo-przyśrodkowa kora przedczołowa', ang: 'zakręt kątowy', tpj: 'skrzyżowanie skroniowo-ciemieniowe', ltc: 'boczna kora skroniowa', tp: 'biegun skroniowy' };
 const KLATKI = [
-  [0.0, [0, -22, 8], -26.6, 22, 1, 0, 0, 1, 0, ''],
-  [3.4, [0, -24, 10], -52, 20, 1, 0, 0, 1, 0.25, 'dmA dmB dmC'],
-  [7.0, [6, -16, 12], -178, 12, 0.78, 0.5, 0, 1, 0.75, 'pcc mpfc'],
-  [8.3, [10, -20, 6], -172, 20, 0.72, 0.5, 0, 1, 0.8, 'pcc rsc phg Hip'],
-  [9.7, [24, -28, -14], -168, -26, 0.5, 0.5, 0.542, 1, 0.85, 'Hip phg'],
-  [11.6, [25, -31, -12], -160, -18, 0.47, 0.5, 0.542, 1, 0.85, 'Hip phg rsc'],
-  [12.5, [20, -36, -2], -172, 6, 0.52, 0.5, 0.3, 1, 0.85, 'Hip phg rsc pcc'],
-  [13.9, [6, -46, 18], -178, 16, 0.5, 0.5, 0, 1, 0.85, 'rsc pcc'],
-  [15.0, [6, -46, 24], -180, 10, 0.74, 0.5, 0, 1, 0.8, 'pcc rsc mpfc Hip'],
-  [18.0, [6, 38, 10], -180, 10, 0.74, 0.5, 0, 1, 0.8, 'mpfc pcc rsc Hip'],
-  [19.8, [40, -18, 8], -360, 18, 0.86, 0, 0, 1, 0.8, 'dmpfc tpj ltc'],
-  [22.6, [44, -22, 4], -375, 15, 0.84, 0, 0, 1, 0.8, 'dmpfc tpj ltc'],
-  [23.7, [0, -22, 8], -387, 22, 1.12, 0, 0, 1, 0.15, 'dmA dmB dmC'],
-  [24.4, [38, 4, 2], -345, 15, 0.52, 0, 0, 0.625, 0.65, 'sal lim'],
-  [25.4, [38, 2, 4], -350, 18, 0.55, 0, 0, 0.625, 0.65, 'sal lim'],
-  [27.6, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0, ''],
-  [50.0, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0, '']];
-const KL_F = KLATKI.map((k) => new Set(k[9].split(' ').filter(Boolean)));
+  [0.0, [0, -22, 8], -26.6, 22, 1, 0, 0, 1, 0],
+  [3.4, [0, -24, 10], -52, 20, 1, 0, 0, 1, 0.25],
+  [7.0, [6, -16, 12], -178, 12, 0.78, 0.5, 0, 1, 0.75],
+  [8.3, [10, -20, 6], -172, 20, 0.72, 0.5, 0, 1, 0.8],
+  [9.7, [24, -28, -14], -168, -26, 0.5, 0.5, 0.542, 1, 0.85],
+  [11.6, [25, -31, -12], -160, -18, 0.47, 0.5, 0.542, 1, 0.85],
+  [12.5, [20, -36, -2], -172, 6, 0.52, 0.5, 0.3, 1, 0.85],
+  [13.9, [6, -46, 18], -178, 16, 0.5, 0.5, 0, 1, 0.85],
+  [15.0, [6, -46, 24], -180, 10, 0.74, 0.5, 0, 1, 0.8],
+  [18.0, [6, 38, 10], -180, 10, 0.74, 0.5, 0, 1, 0.8],
+  [19.8, [40, -18, 8], -360, 18, 0.86, 0, 0, 1, 0.8],
+  [22.6, [44, -22, 4], -375, 15, 0.84, 0, 0, 1, 0.8],
+  [23.7, [0, -22, 8], -387, 22, 1.12, 0, 0, 1, 0.15],
+  [24.4, [38, 4, 2], -345, 15, 0.52, 0, 0, 0.625, 0.65],
+  [25.4, [38, 2, 4], -350, 18, 0.55, 0, 0, 0.625, 0.65],
+  [26.0, [26, 0, -4], -351, 13, 0.58, 0, 0, 1, 0.62],   // the cut opens so the dopamine lands on the nucleus accumbens
+  [26.8, [10, -4, -8], -352, 10, 0.6, 0, 0, 1, 0.6],   // the dopamine from the ventral tegmental area into the nucleus accumbens
+  [28.8, [16, -20, -6], -356, 14, 0.7, 0, 0, 1, 0.5],   // the plan: the hippocampus gathers in theta
+  [31.0, [24, 6, 14], -336, 16, 0.8, 0, 0, 1, 0.55],   // the control network and the way
+  [33.6, [20, -2, 12], -342, 18, 0.74, 0, 0, 1, 0.55],   // the motor cortex holds the sitting posture, the pallidum holds the thalamus
+  [35.6, [20, 4, 10], -346, 14, 0.66, 0, 0, 1, 0.65],   // the decision: the basal ganglia through the glass, the prefrontal front in view
+  [37.0, [20, -12, 20], -362, 22, 0.86, 0, 0, 1, 0.45],   // the rise
+  [39.8, [16, -28, 8], -376, 16, 0.9, 0, 0, 1, 0.45],   // the walk
+  [43.0, [8, -8, -6], -372, 10, 0.62, 0, 0, 1, 0.55],   // the coffee: dopamine at the sip, the ripples after it
+  [47.6, [8, -12, -4], -380, 14, 0.68, 0, 0, 1, 0.5],
+  [50.0, [0, -22, 8], -386.6, 22, 1, 0, 0, 1, 0]];
+// the names and the light: each structure is named and lit from the moment its flow reaches it until the shot moves on, a few at a time,
+// in the order they act, so the film opens on the figure and the brain and the names arrive one by one
+const NAZ_M = [['vis', 0.7, 2.6], ['smn', 1.2, 3.0], ['dmA', 1.8, 4.8], ['dmC', 2.5, 5.2], ['dmB', 3.3, 5.6], ['pcc', 5.0, 8.6], ['mpfc', 5.3, 8.4],
+  ['Hip', 8.8, 13.4], ['phg', 9.2, 11.6], ['rsc', 11.5, 17.6], ['pcc', 12.8, 16.8], ['mpfc', 15.3, 17.4], ['Hip', 16.8, 19.0],
+  ['ltc', 19.25, 22.4], ['tpj', 19.6, 22.0], ['dmpfc', 20.0, 21.8], ['vis', 21.9, 23.6],
+  ['sal', 24.2, 25.5], ['lim', 24.7, 26.3], ['VTA', 25.2, 27.8], ['NAC', 25.5, 28.0], ['SNc', 26.3, 27.9],
+  ['smn', 28.4, 41.8], ['Hip', 28.6, 30.6], ['cn', 30.3, 36.6], ['GPi', 32.9, 35.9], ['STH', 35.7, 36.8], ['VL', 35.85, 37.9],
+  ['Pu', 37.4, 39.8], ['CbDN', 38.4, 41.6],
+  ['VTA', MY.kawa + 0.8, MY.lyk + 2.4], ['NAC', MY.lyk - 0.6, MY.lyk + 2.0], ['Hip', MY.lyk + 0.6, MY.lyk + 3.6], ['dmC', 48.4, 50.0]];
+const ALIAS_N = { VA: 'VL', MD: 'VL' };   // the thalamus under one name
+const wagaN = (id, tl) => { let w = 0; for (const n of NAZ_M) if (n[0] === id) w = Math.max(w, Math.min(smooth((tl - n[1] + 0.3) / 0.5), 1 - smooth((tl - n[2] + 0.2) / 0.5))); return w; };
 function herm(i, x, g) {   // monotone cubic Hermite through the keys: tangents by the weighted harmonic mean, zero where the track turns
   const K = KLATKI, n = K.length, sl = (j) => (g(K[j + 1]) - g(K[j])) / (K[j + 1][0] - K[j][0]);
   const tan = (j) => { if (j <= 0 || j >= n - 1) return 0; const d0 = sl(j - 1), d1 = sl(j); if (d0 * d1 <= 0) return 0; const h0 = K[j][0] - K[j - 1][0], h1 = K[j + 1][0] - K[j][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / d0 + w2 / d1); };
@@ -1712,22 +1731,23 @@ function rezyserM(tl) {
   OSIE.x.t = [cx, 1]; OSIE.z.t = [cz, 1]; OSIE.y.t = [0, cy]; ustawPlaszczyzny();
   const klucz = [cx, cz, cy].map((v) => v.toFixed(3)).join(); if (klucz !== REZ.ost) { REZ.ost = klucz; bezLic(); for (const o of Object.values(OSIE)) if (o.rys) o.rys(); }
   U.uTnij.value = cx > 0.002 || cz > 0.002 || cy < 0.998 ? 1 : 0;
-  const v = ln(8), fokus = (id) => (KL_F[i].has(id) ? 1 - s : 0) + (KL_F[i + 1].has(id) ? s : 0);
+  const v = ln(8), fokus = (id) => wagaN(ALIAS_N[id] || id, tl);
   U.uMyV.value = v; U.uFibV.value = v; REZ.v = v; REZ.fokus = fokus;
   for (const [id, c] of Object.entries(MYKOD)) U.uMyF.value[c] = fokus(id);
   for (const [id, c] of Object.entries(DRKOD)) U.uDrF.value[c] = fokus(id);
-  const ki = s < 0.5 ? i : i + 1, strefa = v > 0.2 && KL_F[ki].size ? ki : -1;   // a shot names only what it lights: the parts of a network, or a close shot's regions
-  if (strefa !== REZ.strefa) { REZ.strefa = strefa;
-    if (strefa < 0) RG.mysl.et = ET_MY;
-    else { const k = K[strefa], az = k[2] * Math.PI / 180, rx = -Math.sin(az), ry = Math.cos(az), T0 = k[1];   // the frame's right, so a name stands on the side its region does
-      RG.mysl.et = [...KL_F[strefa]].map((id) => { const e = ET_MY.find((x) => x[0] === id), nm = REG_ET[id] || (e && e[2]); if (!nm && !e) return null;
-        const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); if (!a3) return null; return [id, (a3.x - T0[0]) * rx + (a3.y - T0[1]) * ry < 0 ? 'L' : 'R', nm]; }).filter(Boolean); }
+  if (reduce && i !== REZ.ki) { REZ.ki = i; REZ.strony = {}; REZ.naz = ''; }   // with less motion each shot is cut to, so its names take their sides anew
+  const ids = NAZ_M.filter((n) => tl >= n[1] && tl < n[2]).map((n) => n[0]), kl = ids.join();   // the names of this moment
+  if (kl !== REZ.naz) { REZ.naz = kl; const r = RECT.get(cB), xc = r ? r.left - SR.left + r.width / 2 : 0;
+    for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
+    RG.mysl.et = ids.map((id) => { const e = ET_MY.find((x) => x[0] === id), nm = REG_ET[id] || (e && e[2]);
+      if (!REZ.strony[id]) { const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); REZ.strony[id] = a3 && r ? (naEkran(a3, camB, cB)[0] < xc ? 'L' : 'R') : (e ? e[1] : 'R'); }   // a name enters on the side its structure stands and keeps it
+      return nm ? [id, REZ.strony[id], nm] : [id, REZ.strony[id]]; });
     RG.mysl.sloty = null; RG.mysl.pelne = false; }
   const vv = Math.min(1, v / 0.7);   // the veil at full strength from 0.7 on
   for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = (1 - 0.9 * vv * (1 - fokus(mm.userData.s))) * (U.uTnij.value && !wPudle(mm.geometry.boundingSphere.center) ? 0 : 1);   // the bodies out of the shot all but vanish, and the blade takes the bodies it passes
   if (MYR) for (const r of MYR) { const f = Math.max(fokus(r.skad), fokus(r.dokad), fokus(CEL_M[r.skad] || r.skad), fokus(CEL_M[r.dokad] || r.dokad)); r.l.material.opacity = 0.9 * (1 - 0.95 * vv * (1 - f)) * (1 - vv * (1 - Math.min(1, (r.akt || 0) * 2.5))); } }   // a route shows in a shot while its flow runs
 function zwolnijRez(zostaw) {   // the reader takes the camera (zostaw: the cuts stay where the film left them) or the scene is left
-  REZ.on = false; REZ.ost = ''; U.uMyV.value = 0; U.uFibV.value = 0; U.uTnij.value = 0; REZ.v = 0; U.uDrF.value.fill(0); U.uDrB.value.fill(0); U.uDrG.value.fill(0); U.uDrW.value.fill(0); if (REZ.strefa !== -1) { REZ.strefa = -1; RG.mysl.et = ET_MY; RG.mysl.sloty = null; }
+  REZ.on = false; REZ.ost = ''; U.uMyV.value = 0; U.uFibV.value = 0; U.uTnij.value = 0; REZ.v = 0; U.uDrF.value.fill(0); U.uDrB.value.fill(0); U.uDrG.value.fill(0); U.uDrW.value.fill(0); if (REZ.naz !== '*') { REZ.naz = '*'; REZ.strony = {}; RG.mysl.et = ET_MY; RG.mysl.sloty = null; }
   for (const D of [MYD, REGD]) if (D) for (const mm of D.siatki) mm.material.uniforms.uOp.value = 1; if (MYR) for (const r of MYR) r.l.material.opacity = 0.9;
   if (!zostaw) for (const o of Object.values(OSIE)) { o.t = [0, 1]; if (o.rys) o.rys(); }
   lica(); dirty = true; }
@@ -1887,7 +1907,7 @@ function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB)
   if (nazwy && sc.sloty) for (const kol of ['L', 'R']) { const ids = sc.sloty[kol], els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '')));
     els.forEach((el, i) => { if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
     const suma = els.reduce((a, el) => a + el._sh, 0), luz = dol - gora - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0; let yy = gora + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
-    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i]; const y = Math.round(yy + el._sh / 2); yy += el._sh + odst; if (!k) return; sc.zaj[kol].push([y - el._sh / 2, y + el._sh / 2, id]); if (ukryte.has(id)) return;
+    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], yT = yy + el._sh / 2; el._y = scena === 'mysl' && !reduce && el._y != null && el.classList.contains('on') ? el._y + (yT - el._y) * 0.18 : yT; const y = Math.round(el._y); yy += el._sh + odst;   // in the film a tag glides to its slot as names come and go if (!k) return; sc.zaj[kol].push([y - el._sh / 2, y + el._sh / 2, id]); if (ukryte.has(id)) return;
       const x = Math.round(kol === 'L' ? xl : xr);
       const tr = `translate(${x}px,${y}px) translate(${kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
       const on = id === krag || zlote.includes(id), ww = on ? 1 : (akt[id] || 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
@@ -2044,7 +2064,7 @@ function klatka(now) {
   if (narrow || !RECT.get('cz')) $('lp').setAttribute('d', `M${Aq[0]},${Aq[1]} C${c1[0]},${c1[1]} ${c2[0]},${c2[1]} ${Bq[0]},${Bq[1]}`);
   else { const z = RECT.get('cz'), X = Math.round(z.left + z.width / 2 - SR.left), Y = Math.round(Math.min(SR.height - 8, Math.max(z.bottom - SR.top + 14, Aq[1] + 6)));   // the link passes under the top–bottom track, never across it
     $('lp').setAttribute('d', `M${Aq[0]},${Aq[1]} C${Aq[0] + 90},${Aq[1] + 30} ${X - 150},${Y} ${X},${Y} S${Bq[0] - 110},${Bq[1] + 6} ${Bq[0]},${Bq[1]}`); }
-  const dP = $('lp').getAttribute('d'), lb = $('lb'), lr = $('lr'), mUp = Math.max(uMeas[0], uMeas[6], uMeas[2], uMeas[8], M.sp || 0), wL = scena === 'mysl' && REZ.on ? 1 - Math.min(1, REZ.v / 0.6) : 1;   // a shot of the network leaves the cord's link out, its medulla off the frame
+  const dP = $('lp').getAttribute('d'), lb = $('lb'), lr = $('lr'), mUp = Math.max(uMeas[0], uMeas[6], uMeas[2], uMeas[8], M.sp || 0), wL = scena === 'mysl' && REZ.on ? 1 - smooth((REZ.v - 0.5) / 0.2) : 1;   // a shot of the network leaves the cord's link out, its medulla off the frame
   lb.setAttribute('d', dP); lr.setAttribute('d', dP);
   lb.setAttribute('stroke-dashoffset', (-uT * 84).toFixed(1)); lb.setAttribute('opacity', (Math.min(1, 0.55 + 0.4 * ((M.te || 1) - 1)) * wP * wL).toFixed(2)); $('lp').setAttribute('opacity', wL.toFixed(2));   // 3 cycles a second, toward the cord
   { const pk = $('lpk'); let f = -1, kol = '#ff5340';                    // the packet crossing from the cord to the medulla, and the revision crossing back
@@ -2126,7 +2146,8 @@ function klatka(now) {
   if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
   for (const [id, el] of Object.entries(tagEls)) if (!live.has(id)) el.classList.remove('on');
   if (ex.textContent !== opis) ex.textContent = opis;
-  if (!C) { let n = '', a0 = -Infinity; for (const c of CZ()) if (tl >= c.a && tl < c.b && c.a > a0) { a0 = c.a; n = c.n; } const sN = $('seqN'); if (sN.textContent !== n) sN.textContent = n; }   // in the flow the scenario whose moment is playing is named, the latest begun where two overlap
+  if (!C) { let n = '', a0 = -Infinity; for (const c of CZ()) if (tl >= c.a && tl < c.b && c.a > a0) { a0 = c.a; n = c.n; } if (scena === 'mysl') { const c = CZ().find((x) => x.id === BEAT_M(tl)); if (c) n = c.n; }   // the film's row names the part its caption tells
+    const sN = $('seqN'); if (sN.textContent !== n) sN.textContent = n; }   // in the flow the scenario whose moment is playing is named, the latest begun where two overlap
   rB.render(sB, camB); rF.render(sF, camF);
   if (zb > 0) { camF.position.copy(camF0); camF.lookAt(fT); camF.updateMatrixWorld(); }
 }
