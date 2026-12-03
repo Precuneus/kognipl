@@ -1,0 +1,48 @@
+<script is:inline>
+(function () {
+  var zdarzenie = function (k, a, n) { (window._paq = window._paq || []).push(['trackEvent', k, a, n]); };
+  var p = location.pathname;
+  var kat = p.indexOf('/atlas') === 0 ? 'Atlas' : p.indexOf('/symulacje') === 0 ? 'Animacje' : null;
+
+  if (kat) {
+    var ostatni = '', oczekiwany = null, czas = null;
+    var klucz = function () {
+      return (location.pathname.replace(/^\/(atlas|symulacje)\/?/, '').replace(/\/$/, '') + location.hash).replace(/^#/, '');
+    };
+    var zglos = function () {
+      var h = klucz();
+      if (!h || h === ostatni) return;
+      ostatni = h;
+      zdarzenie(kat, 'Wybór', decodeURIComponent(h));
+    };
+    var poZmianie = function () {
+      if (klucz() === oczekiwany) return;
+      oczekiwany = klucz();
+      clearTimeout(czas); czas = setTimeout(zglos, 1500);
+    };
+    ['replaceState', 'pushState'].forEach(function (m) {
+      var org = history[m];
+      history[m] = function () { var r = org.apply(this, arguments); poZmianie(); return r; };
+    });
+    addEventListener('hashchange', poZmianie);
+    poZmianie();
+  }
+
+  if (p === '/') {
+    var widziane = {}, czeka = false;
+    var sprawdz = function () {
+      czeka = false;
+      var srodek = innerHeight / 2;
+      document.querySelectorAll('section[data-k]').forEach(function (s) {
+        var k = s.getAttribute('data-k'), r = s.getBoundingClientRect();
+        if (k === 'start' || widziane[k] || r.top > srodek || r.bottom < srodek) return;
+        widziane[k] = true;
+        zdarzenie('Story', 'Ekran', k);
+      });
+    };
+    addEventListener('scroll', function () {
+      if (!czeka) { czeka = true; setTimeout(sprawdz, 400); }
+    }, { passive: true });
+  }
+})();
+</script>

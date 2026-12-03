@@ -210,7 +210,7 @@ export function graf(root) {
       if (q !== rog) c += 12;   // róg, w którym dymek już stał, wygrywa przy podobnym wyniku, żeby nie skakał
       if (c < best) { best = c; wyb = q; } });
     rog = wyb; tip.style.left = Math.max(8, rogi[wyb][0]) + 'px'; tip.style.top = Math.max(8, rogi[wyb][1]) + 'px'; };
-  const open = (i) => { location.href = G.nodes[i].u; };
+  const open = (i) => { (window._paq = window._paq || []).push(['trackEvent', 'Wiki', 'Graf', G.nodes[i].u]); location.href = G.nodes[i].u; };
   // nazwa karty działa jak jej komórka: najechanie nazywa ją i zapala jej połączenia, klik otwiera kartę, a przeciągnięcie widoku jej nie otwiera
   cardT.concat(coreT).forEach((t) => {
     t.g.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(t.i, e); });

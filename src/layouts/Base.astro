@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../rocznik/rocznik.css';
 import RocznikHeader from '../components/RocznikHeader.astro';
 import ZgodaLicznik from '../components/ZgodaLicznik.astro';
+import ZdarzeniaLicznik from '../components/ZdarzeniaLicznik.astro';
 
 interface Props {
   title?: string;
@@ -58,6 +59,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
 <slot />
 
 <ZgodaLicznik />
+<ZdarzeniaLicznik />
 
 <footer class="site-footer">
   <div class="compass-small">
