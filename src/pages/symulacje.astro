@@ -291,7 +291,7 @@ const DIM = new THREE.Color('#5d564b'), BONE = new THREE.Color('#d9d1c3');
 const smooth = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 const clamp01 = (u) => Math.min(1, Math.max(0, u));
 const bump = (t, a, rise, fall) => (t < a ? 0 : t < a + rise ? smooth((t - a) / rise) : Math.exp(-(t - a - rise) / fall));
-const WERSJA = { mysl_drogi: '20261205', kuchnia: '20261124b', regiony: '20261124b', tracts3: '20261124b', petle: '20261124b' };   // a file whose content changed takes a new address, so no browser keeps the old one
+const WERSJA = { mysl_drogi: '20261205', kuchnia: '20261124b', regiony: '20261124b', tracts3: '20261206', petle: '20261206' };   // a file whose content changed takes a new address, so no browser keeps the old one
 async function gz(name) { // the data files are gzip, served beside the page
   const r = await fetch('/images/symulacje/' + name + '.bin' + (WERSJA[name] ? '?v=' + WERSJA[name] : '')); if (!r.ok) throw new Error(name);
   return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -461,7 +461,6 @@ kora.renderOrder = 2; sB.add(kora);
       float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/0.003))*exp(-u/0.025); }   // a volley at one point: rising over a few milliseconds, fading over tens
       float paczka(float d, float L, float t, float t0, float t1, float kon){ if (d < 0.0 || d > L) return 0.0; return obw(t - (t0 + (t1 - t0)*d/L)); }   // it reaches each point of L millimetres in turn
       void main(){
-        if (vK > 0.5 && vK < 1.5 && vD > 57.0) discard;
         float b = 0.5 + 0.5*sin(6.2832*(vD/26.0 + uFb*uT));          // long, slow, toward the receptors
         float g = pow(0.5 + 0.5*sin(6.2832*(vD/9.0 - uFg*uT)), 9.0); // short separate pulses, fast, away from them
         float pr = (vK > 0.5 && vK < 1.5) ? 0.0 : vPr*uWP;             // the lemniscus climbs only
