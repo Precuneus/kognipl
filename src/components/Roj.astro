@@ -224,7 +224,6 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
     </div>
   </section>
   </Fragment>}
-  <p class="roj-podpis-mozgu">Mózg liczony z szablonu MNI ICBM152 2009c (© 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University)<!--[o:fonov2011]-->, ze strukturami z <a href="https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/">Allen Human Reference Atlas – 3D, 2020</a> (Ding i in., Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)<!--[o:ding2016_allen_hra3d]--> i 17 sieciami Yeo i in. (2011)<!--[o:Yeo_2011]--> w parcelacji Schaefera i in. (2018)<!--[o:schaefer2018]-->, w móżdżku według mapy Bucknera i in. (2011)<!--[o:buckner_2011]--> ze zbioru <a href="https://github.com/DiedrichsenLab/cerebellar_atlases">laboratorium Diedrichsena</a> (CC BY); powierzchnia przeliczona na punkty.</p>
 </main>
 <div class="roj-dymek-w" hidden>
   <span class="roj-dymek-b" aria-hidden="true"></span><span class="roj-dymek-b" aria-hidden="true"></span>
@@ -465,7 +464,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 /* kognitywistyka i solipsysta w cieniu */
 .roj-st.kogni .roj-t{max-width:min(46vw,640px)}
 .roj-cien-w{position:relative}
-.roj-cien{position:absolute;right:-150px;top:-10px;height:15vh;opacity:0;transition:opacity 2.6s ease 1s}
+.roj-cien{position:absolute;left:-150px;top:-10px;height:15vh;opacity:0;transition:opacity 2.6s ease 1s}
 .roj-st.in .roj-cien{opacity:.3}
 /* kogni.pl/wiki: kropką staje się iskra */
 .roj-st.wiki{min-height:80vh;justify-content:center;padding-left:56px}
@@ -508,7 +507,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
   .roj-slowo-osn{font-size:11px}
   .roj-st.poziom{--mh:9.5vh}
   .roj .roj-ku-plotnu{width:18vw}
-  .roj-cien{right:-4px;top:-70px;height:90px}
+  .roj-cien{left:auto;right:-4px;top:-70px;height:90px}
   .roj-st.in .roj-cien{opacity:.25}
 }
 @media (prefers-reduced-motion:reduce){.roj-t{opacity:1;transform:none;transition:none}}
@@ -2918,7 +2917,20 @@ function linieBuduj(klucz: string) {
 // do Płótna, którego już nie ma, a linie odjeżdżały w górę proste). W ostatniej piątej części ekranu pięć linii schodzi ze swoich wysokości,
 // plącze się i zaciska w węzeł po prawej; węzeł staje się złotym punktem, a z niego wychodzi jedna złota nić, która biegnie lewym
 // marginesem następnej części obok nagłówka i tekstu aż do kropki w kogni.pl/wiki.
-const wezelX = () => W * (MOB ? .62 : .7);
+const wezelX = () => W * (MOB ? .5 : .7);
+// Oś (jego słowa, 2026-12-05: *we can move the text to the right... so that the ending of the 5 lines and starting of the single line will
+// be at the middle of the text and it will end with the dot aligned also*; przedtem tekst stał po lewej, węzeł po prawej, a nić szła do
+// tekstu łukiem). Kolumna tekstu następnej części i kropka w kogni.pl/wiki stają na pionie węzła, więc pięć linii kończy się, a jedna nić
+// zaczyna nad środkiem tekstu i biegnie prosto w dół do kropki. Na telefonie tekst zajmuje szerokość ekranu, więc pion jest w jego środku.
+let OS_N = -1;
+function osWyrownaj() {
+  if (!STORY || !NIC_T) return;
+  const KX = wezelX(), wl = document.querySelector('.roj-wiki') as HTMLElement | null;
+  NIC_T.style.position = 'relative'; NIC_T.style.left = '0px';
+  if (!MOB) { const r = NIC_T.getBoundingClientRect(); NIC_T.style.left = (KX - (r.left + r.width / 2)).toFixed(1) + 'px'; }
+  if (wl) { wl.style.position = 'relative'; wl.style.left = '0px'; const q = wikiK.getBoundingClientRect(); wl.style.left = (KX - (q.left + q.width / 2)).toFixed(1) + 'px'; }
+}
+if (STORY && document.fonts) document.fonts.ready.then(() => { OS_N = -1; kick(); });
 const NIC_T = SEKCJE.kogni ? SEKCJE.kogni.querySelector('.roj-t') as HTMLElement | null : null, NIC_H = NIC_T ? NIC_T.querySelector('.roj-duze') as HTMLElement | null : null;
 function linieRysuj(klucz: string) {
   if (LIN.klucz !== klucz) linieBuduj(klucz);
@@ -2954,34 +2966,29 @@ function linieRysuj(klucz: string) {
     }
   }
   if (gd > .01 && NIC_T && NIC_H) {
-    // Złota nić (jego słowa, 2026-12-05: *make the line approaching the text from the right, it is turning too sharp now*, *make it blur
-    // behind the text to a faint glow and reconstitute itself toward the dot in kogni*; przedtem z węzła ciasnym łukiem na lewy margines
-    // i marginesem w dół). Z węzła schodzi łagodnym łukiem i dochodzi do nagłówka z prawej, poziomo; za nagłówkiem rozmywa się w słabą
-    // poświatę, która biegnie za tekstem środkiem kolumny; pod tekstem zbiera się z powrotem w nić i łukiem dochodzi do kropki w kogni.pl/wiki.
+    // Złota nić (jego słowa, 2026-12-05: *make it blur behind the text to a faint glow and reconstitute itself toward the dot in kogni*,
+    // potem oś: węzeł, środek tekstu i kropka w jednym pionie). Z węzła biegnie prosto w dół; nad nagłówkiem rozmywa się w słabą poświatę,
+    // która biegnie za tekstem środkiem kolumny; pod tekstem zbiera się z powrotem w nić i dochodzi do kropki w kogni.pl/wiki.
     const q = wikiK.getBoundingClientRect(), dx = q.left + q.width / 2, dy = q.top + q.height / 2;
     const tr = NIC_T.getBoundingClientRect(), hr = NIC_H.getBoundingClientRect();
     if (dy > -H && KY < H * 2) {
-      const hy = hr.top + hr.height * .55, ax = Math.min(W - 10, hr.right + 44), bx = hr.right - 70, cx = tr.left + tr.width * .5, tb = tr.bottom, cy = tb + 56;
-      const ZL = '#f0c060';
-      g.strokeStyle = ZL; g.lineCap = 'round'; g.lineJoin = 'round';
-      // 1. ostra nić z węzła do końca nagłówka
-      g.globalAlpha = .9 * gd; g.lineWidth = 2; g.beginPath();
-      g.moveTo(KX, KY); g.bezierCurveTo(KX, KY + (hy - KY) * .6, ax + (KX - ax) * .55, hy, ax, hy); g.stroke();
+      const cx = tr.left + tr.width * .5, h0 = hr.top - 64, h1 = hr.top + 4, tb = tr.bottom, cy = tb + 56, sr = KY + (h0 - KY) * .5;
+      g.strokeStyle = '#f0c060'; g.lineJoin = 'round';
+      // 1. ostra nić z węzła w dół, nad nagłówek
+      g.lineCap = 'round'; g.globalAlpha = .9 * gd; g.lineWidth = 2; g.beginPath();
+      g.moveTo(KX, KY); g.bezierCurveTo(KX, sr, cx, sr, cx, h0); g.stroke();
       // 2. rozmycie: nić grubieje i blednie, kiedy wchodzi za nagłówek
       g.lineCap = 'butt';
-      for (let i = 0; i < 28; i++) { const u0 = i / 28, u1 = (i + 1) / 28; g.globalAlpha = (.9 - .84 * u1) * gd; g.lineWidth = 2 + 26 * u1; g.beginPath(); g.moveTo(ax + (bx - ax) * u0, hy); g.lineTo(ax + (bx - ax) * u1 - .5, hy); g.stroke(); }
-      // 3. poświata za tekstem: trzy szerokie, blade pociągnięcia jedną drogą
+      for (let i = 0; i < 28; i++) { const u0 = i / 28, u1 = (i + 1) / 28; g.globalAlpha = (.9 - .84 * u1) * gd; g.lineWidth = 2 + 26 * u1; g.beginPath(); g.moveTo(cx, h0 + (h1 - h0) * u0); g.lineTo(cx, h0 + (h1 - h0) * u1 + .5); g.stroke(); }
+      // 3. poświata za tekstem: trzy szerokie, blade pociągnięcia środkiem kolumny
       g.lineCap = 'round';
-      for (const [sz, al] of [[58, .03], [34, .04], [16, .05]]) {
-        g.globalAlpha = al * gd; g.lineWidth = sz; g.beginPath();
-        g.moveTo(bx, hy); g.bezierCurveTo(cx, hy, cx, hy + (tb - hy) * .15, cx, hy + (tb - hy) * .3); g.lineTo(cx, tb - 30); g.stroke();
-      }
+      for (const [sz, al] of [[58, .03], [34, .04], [16, .05]]) { g.globalAlpha = al * gd; g.lineWidth = sz; g.beginPath(); g.moveTo(cx, h1); g.lineTo(cx, tb - 30); g.stroke(); }
       // 4. pod tekstem poświata zbiera się z powrotem w nić
       g.lineCap = 'butt';
       for (let i = 0; i < 28; i++) { const u0 = i / 28, u1 = (i + 1) / 28, y0 = tb - 30 + (cy - tb + 30) * u0, y1 = tb - 30 + (cy - tb + 30) * u1; g.globalAlpha = (.06 + .84 * u1) * gd; g.lineWidth = 28 - 26 * u1; g.beginPath(); g.moveTo(cx, y0); g.lineTo(cx, y1 + .5); g.stroke(); }
       // 5. ostra nić do kropki
       g.lineCap = 'round'; g.globalAlpha = .9 * gd; g.lineWidth = 2; g.beginPath();
-      g.moveTo(cx, cy); g.bezierCurveTo(cx, cy + (dy - cy) * .7, cx + (dx - cx) * .3, dy, dx, dy); g.stroke();
+      const sr2 = cy + (dy - cy) * .5; g.moveTo(cx, cy); g.bezierCurveTo(cx, sr2, dx, sr2, dx, dy); g.stroke();
     }
   }
   g.globalAlpha = 1;
@@ -3049,6 +3056,7 @@ function frame() {
   LN = lines();
   // splątanie linii: ostatnia piąta część ekranu osnów
   TGL = STORY ? sm(cl((LN.pr - .8) / .2)) : 0;
+  if (STORY && OS_N !== ROZM_N) { OS_N = ROZM_N; osWyrownaj(); }
   const now = performance.now();
   SEK = now / 1000; FAZA = md1(SEK / 2); PL = CICHO ? 0 : KF(BEAT, FAZA) - 1;
   const lpA = cl((sc - A.top) / A.h), lpB = cl((sc - B.top) / B.h);
