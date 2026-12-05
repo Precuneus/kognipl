@@ -120,9 +120,11 @@ const YN_VH = [26, 40.5, 55, 69.5, 84], MNICH_X = [17, 23, 11, 20, 14];
 // słowa osnów na różnych wysokościach nad swoją osnową: 24 px plus 0 do 10 vh, rozrzucone, a nie po kolei
 // słowa stoją przy linii swojej dyscypliny, tuż nad nią, i w jej kolorze (jego słowa, 2026-12-05: *At each discipline line and in each
 // discipline's color*; przedtem unosiły się do 10vh nad linią i były szare, póki nie oświetliła ich świeca)
-// złote zdanie stoi słowo po słowie nad liniami dyscyplin, od prawej góry do lewego dołu, i pojawia się po słowie (jego słowa, 2026-12-05:
-// *should appear word by word on the lines. from top right to bottom left*; przedtem jedną linią u góry po lewej, nad pierwszym mnichem)
-const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [74, 63.5, 53, 42.5, 32];
+// złote zdanie stoi słowo po słowie nad liniami dyscyplin, od lewej góry do prawego dołu, pojawia się po słowie i jedzie w lewo razem
+// z liniami (jego słowa, 2026-12-05: *should appear word by word on the lines*, potem *the words should be from top left to bottom right,
+// appearing on the lines and sliding to the left with the lines*; przedtem od prawej góry do lewego dołu i nieruchomo nad torem,
+// a jeszcze wcześniej jedną linią u góry po lewej)
+const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [44, 54.5, 65, 75.5, 86];  // miejsca na torze: kiedy zdanie się pojawia, tor odjechał już o 13% szerokości ekranu, więc pierwsze słowo stoi wtedy przy 31%
 const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 1.6).toFixed(1);
 // Postać w habicie z kapturem, bez twarzy, ze świecą: sam kontur, obrócona o mniej więcej 50 stopni w lewo.
 // Płomień i światło w kolorze --swiatlo.
@@ -199,8 +201,8 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka, informatyka">
     <div class="roj-lepki"><div class="roj-tor">
       {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - ' + WYS(k, j) + 'vh)'}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
+      <p class="roj-duze roj-spojrzenie" aria-label={T.spojrzenie}>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'--x:' + SPOJ_X[k] + ';top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
     </div>
-    <p class="roj-duze roj-spojrzenie" aria-label={T.spojrzenie}>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'left:' + SPOJ_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
     {GRUPY.map((g, k) => <div class="roj-mnich" data-k={k} style={'left:' + MNICH_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - var(--mh))'}><div class="roj-mnich-c plonie" set:html={postac('m' + k, g.kolor)} /><span class="roj-mnich-nazwa" style={'color:' + g.kolor}>{BADACZ[g.nazwa] || g.nazwa}</span></div>)}
     <span class="roj-ku-plotnu" aria-hidden="true"></span>
     </div>
@@ -453,7 +455,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:12.5vh}
 .roj-spojrzenie{position:absolute;inset:0;margin:0!important;z-index:1;pointer-events:none}
-.roj-spoj-w{position:absolute;white-space:nowrap;opacity:0;transition:opacity .5s ease}
+.roj-spoj-w{position:absolute;left:calc(var(--x) * var(--sx,1) * 1vw);white-space:nowrap;opacity:0;transition:opacity .5s ease}
 .roj-spojrzenie.widac .roj-spoj-w{opacity:1;transition-delay:calc(var(--i) * .38s)}
 html.roj-cicho .roj-spoj-w{transition:none}
 .roj-mnich{position:absolute;height:var(--mh);aspect-ratio:100/222;transform-origin:50% 100%;will-change:transform,opacity}
@@ -3252,7 +3254,7 @@ function frame() {
   OSN_OP = STORY ? cl(-LN.rtop / (H * .35)) : 1;
   if (osnEkran) osnEkran.style.opacity = OSN_OP < 1 ? OSN_OP.toFixed(3) : '';
   // złote zdanie pojawia się słowo po słowie, kiedy ekran osnów już stoi, i znika, kiedy czytelnik wraca do lasu
-  if (spojP) { const wid = OSN_OP > .85; if (wid !== spojP.classList.contains('widac')) spojP.classList.toggle('widac', wid); }
+  if (spojP) { const wid = OSN_OP > .5; if (wid !== spojP.classList.contains('widac')) spojP.classList.toggle('widac', wid); }
   // nazwy badaczy zapalają się pod mnichami, gdy wjeżdżają osnowy; zdanie przed osnowami nie niesie już nazw dyscyplin, które leciały
   // pod mnichów (jego zdania z 2026-12-05)
   const gD = cl((H * .75 - LN.rtop) / (H * .75));
