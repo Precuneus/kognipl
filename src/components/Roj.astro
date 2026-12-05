@@ -734,7 +734,7 @@ function wyspa(n: number, bx: number, by: number, bw: number, wy: number) {
   const C = CENT[n], dx = C[0] / 240 - .5, dy = C[1] / 180 - .5, L = Math.hypot(dx, dy) || 1;
   return [bx + (dx * bw * .14 + dx / L * bw * .08) * wy, by + (dy * bw * .14 + dy / L * bw * .06) * wy];
 }
-function st(k: string, p: any, lp: number) {
+function st(k: string, p: any, lp: number, ku = 0) {
   const net = p.net > 1; let x = 0, y = 0, a = 0, c = p.col, s = 1;
   // punkty kreski ekranu startowego są niewidoczne, dopóki nie polecą na kreskę (to robi pętla klatek)
   if (p.lonly) { [x, y] = k === 'start' ? brainS(p) : brain(p); return [x, y, 0, c, 1]; }
@@ -758,7 +758,15 @@ function st(k: string, p: any, lp: number) {
     else { x = bx + (p.sx - .5) * 120; y = by + (p.sy - .5) * 120; a = .18 * jas(p); }
   }
   // od solipsysty do osnów rój stoi rozproszony i się nie przestawia; ruch należy do tekstu i iskry
-  else if (k === 'zombie' || k === 'ja' || k === 'doswiadcza') { x = p.sx * W; y = p.sy * H; a = .2; }
+  // Od solipsysty do osnów roju nie ma (jego słowa, 2026-12-05: *do we need this scattered brain? it slows down scrollin heavily*, potem
+  // *so make them disappear and then appear when they needed as lines*; przedtem punkty mózgu rozlatywały się po całym ekranie, stały
+  // rozproszone za lasem i zlatywały się w linie). Punkty gasną tam, gdzie stoją w mózgu (ku: ekran, do którego strona zmierza),
+  // a pojawiają się od razu na swoich miejscach na liniach osnów (ekran, z którego strona wychodzi); nic nie leci przez ekran.
+  else if (k === 'zombie' || k === 'ja' || k === 'doswiadcza') {
+    if (ku) [x, y] = brain(p);
+    else { const L = LN; x = L.x0 + p.lx * (L.x1 - L.x0); y = L.y[p.ln] + (p.cr - .5) * 5; c = hex(OSN[p.ln]); s = .85; }
+    a = 0;
+  }
   // przy dyscyplinach roju nie ma (jego słowo, 2026-10-20); osnowy pojawiają się od razu uformowane
   else if (k === 'dyscypliny') { x = p.sx * W; y = p.sy * H; a = 0; }
   else {
@@ -3022,7 +3030,7 @@ function frame() {
   KUB_N = 0;
   for (const p of P) {
     if (TYLKO_MOZG && p.X !== undefined && (p.wn ? IS.wn < .01 && ROZB.wid < .01 : p.vis < .02) && !(ZD_W > 0 && p.zj >= 0)) { p.ea = 0; continue; }
-    const s1 = st(A.k, p, lpA), s2 = t > 0 ? st(B.k, p, lpB) : s1, q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
+    const s1 = st(A.k, p, lpA, 0), s2 = t > 0 ? st(B.k, p, lpB, 1) : s1, q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
     let x = s1[0] + (s2[0] - s1[0]) * q, y = s1[1] + (s2[1] - s1[1]) * q, al = s1[2] + (s2[2] - s1[2]) * q, sz = s1[4] + (s2[4] - s1[4]) * q;
     // z dyscyplin do osnów punkty nie lecą przez ekran: stoją już na niciach i tylko się rozjaśniają
     if (A.k === 'dyscypliny') al = s2[2] * t;
