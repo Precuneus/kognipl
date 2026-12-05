@@ -1988,13 +1988,15 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
         else { CZ.lad = true; IS.sq = .38; IS.sqv = 0; dip(czesc, 700); }
       }
     // na telefonie słowa przechodzą pod mózgiem, gdzie ich nie widać, więc Iskra siada na nich dopiero pod mózgiem
-    } else if (S.k === 'naglowek' && ZD.te >= ZD_F[5] && (() => { const q = siedzi.getBoundingClientRect(); return MOB ? q.top > DNO_MOZGU() && q.top < H * .9 : q.top < H * .7 && q.bottom > H * .08; })()) {
+    } else if (S.k === 'naglowek' && ZD.te >= ZD_F[5] && (() => { const q = siedzi.getBoundingClientRect(); return MOB ? q.top > DNO_MOZGU() && q.top < H * .94 : q.top < H * .94 && q.bottom > H * .06; })()) {
       // siedzi na „sieci mózgowych” i świeci na sieci mózgu obok (jego słowa, 2026-12-05: *iskra should sit on the sieci mózgowych and
-      // beam light there*)
+      // beam light there*), od wejścia zdania na ekran do jego zejścia, a snop obejmuje cały mózg (jego słowa, 2026-12-05: *sync this so
+      // that the lighting from the caly Twoj swiat... still lights the brain*; przedtem siadała dopiero w 70% wysokości ekranu, a snop
+      // brał bliższą połowę mózgu, więc mózg stał ciemny, póki zdanie szło przez dolną część ekranu)
       c = stoj(siedzi, 'siec-siedzi');
       if (c) {
-        const [bx, by, bw] = brain({ u: 120, v: 90 }), d = Math.hypot(bx - c.x, by - c.y);
-        c.I = .9; c.ang = Math.atan2(by - c.y, bx - c.x); c.len = d + bw * .35; c.half = Math.max(.12, Math.min(.5, Math.atan2(bw * .38, d))); c.gaze = c.ang;
+        const [bx, by, bw] = brain({ u: 120, v: 90 }), d = Math.hypot(bx - c.x, by - c.y), wsz = bw * (MOB ? .52 : .42);
+        c.I = .95; c.ang = Math.atan2(by - c.y, bx - c.x); c.len = d + bw * .6; c.half = Math.max(.16, Math.min(.75, Math.atan2(wsz, Math.max(1, d - bw * .3)))); c.gaze = c.ang;
       }
     } else if (S.k === 'sieci' || ((S.k === 'pytanie' || S.k === 'naglowek') && SIECI_N && ZD.te >= ZD_F[4])) {
       // przy mózgu iskra robi, co chce: ogląda sieci, siada na ich nazwach, krąży i rozgląda się; wybory losowe
