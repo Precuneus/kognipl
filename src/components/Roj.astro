@@ -124,7 +124,7 @@ const YN_VH = [26, 40.5, 55, 69.5, 84], MNICH_X = [17, 23, 11, 20, 14];
 // z liniami (jego słowa, 2026-12-05: *should appear word by word on the lines*, potem *the words should be from top left to bottom right,
 // appearing on the lines and sliding to the left with the lines*; przedtem od prawej góry do lewego dołu i nieruchomo nad torem,
 // a jeszcze wcześniej jedną linią u góry po lewej)
-const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [44, 54.5, 65, 75.5, 86];  // miejsca na torze: kiedy zdanie się pojawia, tor odjechał już o 13% szerokości ekranu, więc pierwsze słowo stoi wtedy przy 31%
+const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [40, 54, 68, 82, 96];  // miejsca na torze, co 14% szerokości ekranu (jego słowa, 2026-12-05, o większym odstępie między słowami; przedtem co 10,5%): kiedy zdanie się pojawia, tor odjechał już o 13%, więc pierwsze słowo stoi wtedy przy 27%
 const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 1.6).toFixed(1);
 // Postać w habicie z kapturem, bez twarzy, ze świecą: sam kontur, obrócona o mniej więcej 50 stopni w lewo.
 // Płomień i światło w kolorze --swiatlo.
@@ -368,7 +368,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* pytanie stoi w złocie nad solipsystą i Ockhamem, na prawo od akapitu, a zdanie o czterech badaczach jedną linią nad lasem (jego słowa,
    2026-12-05: *In the blue I marked a region where a gold text should be: Jak doświadczanie jest mierzone? then, above the forrest white
    text ... In a single line*; przedtem oba stały razem w kolumnie przy 102vw); oba pojawiają się razem z lasem */
-.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:47vw;top:21vh;width:auto;max-width:none;white-space:nowrap}
+.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:47vw;top:calc(9vh - 8px);width:auto;max-width:none;white-space:nowrap}
 .roj-st.lepkie .roj-t.roj-mierz-zd{position:absolute;left:100vw;top:9vh;width:auto;max-width:none;white-space:nowrap}
 .roj-st.lepkie .roj-t.roj-mierz,.roj-st.lepkie .roj-t.roj-mierz-zd{opacity:0;transition:opacity 1.4s ease}
 .roj-st.lepkie .roj-t.roj-mierz.widac,.roj-st.lepkie .roj-t.roj-mierz-zd.widac{opacity:1}
@@ -2067,6 +2067,7 @@ function lasRysuj(now: number): boolean {
 }
 // gdy ekran jedzie w prawo, Iskra staje na „mierzone”, póki to zdanie jest na ekranie, potem na imieniu istoty najbliżej środka ekranu
 const mierzCel = $('.roj-mierz .iskra-cel');
+const mierzZd = document.querySelector('.roj-mierz-zd') as HTMLElement | null, MZD: any = { n: -1, potrz: 0, tr: '' };
 function umyslCel(): any {
   const mr = mierzCel.getBoundingClientRect(), mx = mr.left + mr.width / 2;
   let best: HTMLElement | null = null, id = 'mierz';
@@ -3019,6 +3020,14 @@ function frame() {
   // ekran solipsysty stoi, póki Ockham tnie, potem przewijanie przesuwa go w prawo przez las, aż przeniknie go ekran osnów
   PAN = STORY ? lasKamera().p : 0;
   solTor.style.transform = PAN > 0 ? 'translateX(' + (-PAN * DROGA()).toFixed(1) + 'px)' : '';
+  // długie zdanie nad lasem wyjeżdża w lewo razem z jazdą ekranu i znika za lewym brzegiem, zanim ekran odjedzie w górę (jego słowa,
+  // 2026-12-05: *make the long text disappear at the end to the left, not up*; przedtem jego koniec zostawał na ekranie i odjeżdżał w górę)
+  if (mierzZd) {
+    // szerokość zdania zmienia się, kiedy dojdzie krój pisma, więc liczy się w każdej klatce jazdy
+    if (PAN > 0) MZD.potrz = Math.max(0, mierzZd.offsetLeft + mierzZd.offsetWidth - DROGA() + W * .04);
+    const tr = PAN > 0 && MZD.potrz > 0 ? 'translateX(' + (-PAN * MZD.potrz).toFixed(1) + 'px)' : '';
+    if (tr !== MZD.tr) { MZD.tr = tr; mierzZd.style.transform = tr; }
+  }
   // Ockhama wywołuje przewinięcie: wychodzi, kiedy czytelnik ruszy stronę na ekranie solipsysty
   if (STORY && lz > .03 && SOL.t0 && !OCK.start && !CICHO) ockStart();
   if (STORY && LASD.t0 && !LASD.petla && lasRysuj(now)) lasStart();
