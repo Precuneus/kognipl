@@ -2,8 +2,12 @@
 // który zostaje ciepłą plamą światła; mruga co jakiś czas. Na górze strony wraca do logo (jego słowo o stronie startowej: *when
 // the page is at the top, Iskra should be in the logo*). Bez ruchu (przełącznik albo ustawienie systemu) siedzi od razu przy akapicie,
 // a plama świeci od początku.
+// Od 2026-12-05 kropka jest tym samym okiem co na stronie startowej (src/iskra/oko.js; jego słowa: *I want iskra to be on other subpages
+// also*): patrzy tam, dokąd leci, przy akapicie patrzy w jego tekst i co jakiś czas rzuca okiem gdzie indziej, mruga jak oko.
 // zmienna: strona, na której karta zmienia się bez przeładowania (Atlas, 2026-11-11); funkcja zwraca wtedy odśwież(), które szuka
 // akapitu kursu od nowa po każdej zmianie karty
+import { okoWSpanie } from '../iskra/oko.js';
+
 export function iskraKursu({ zmienna = false } = {}) {
   const cicho = document.documentElement.classList.contains('roj-cicho');
   // przełącznik działa także na kartach bez akapitu kursu, gdzie rusza się tylko ziarno mózgu
@@ -26,20 +30,23 @@ export function iskraKursu({ zmienna = false } = {}) {
   const size = () => (knot ? Math.max(6, knot.getBoundingClientRect().width) : 7);
   const S = size();
   is.style.width = is.style.height = S + 'px';
+  const oko = okoWSpanie(is, cicho);
+  // w akapit patrzy w dół i w prawo, tam, gdzie pada jej światło
+  const wAkapit = () => { oko.patrz(.6 + Math.random() * .7, .85); oko.zrenica(1.12); };
 
   const docXY = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left + scrollX + r.width * fx, r.top + scrollY + r.height * fy]; };
   const home = () => (knot ? docXY(knot, 0.5, 0.5) : [scrollX + 24, 24]);
   // przy lewym górnym rogu akapitu, tuż poza plamą, jak snop padający z góry
-  const perch = () => { if (!kurs) return home(); const r = kurs.getBoundingClientRect(); return [r.left + scrollX + 2, r.top + scrollY - S * 0.9]; };
+  const perch = () => { if (!kurs) return home(); const r = kurs.getBoundingClientRect(); return [r.left + scrollX + 2, r.top + scrollY - 10]; };
   const widacAkapit = () => { if (!kurs) return false; const r = kurs.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25; };
   let pos = home();
   const place = (p) => { pos = p; is.style.left = (p[0] - S / 2) + 'px'; is.style.top = (p[1] - S / 2) + 'px'; };
 
   let blinkT = 0;
-  const blink = () => { is.classList.add('mruga'); setTimeout(() => is.classList.remove('mruga'), 150); };
+  const blink = () => oko.mrugnij();
   const blinks = () => {
     clearTimeout(blinkT);
-    const next = () => { blinkT = setTimeout(() => { if (where === 'kurs' && !flying) blink(); next(); }, 3200 + Math.random() * 4200); };
+    const next = () => { blinkT = setTimeout(() => { if (where === 'kurs' && !flying) { if (Math.random() < .55) blink(); else wAkapit(); } next(); }, 3200 + Math.random() * 4200); };
     next();
   };
 
@@ -50,7 +57,7 @@ export function iskraKursu({ zmienna = false } = {}) {
     if (kurs) kurs.classList.add('lit');
     const at = (w) => {
       where = w;
-      if (w === 'kurs') { place(perch()); is.classList.add('widac'); if (knot) knot.style.visibility = 'hidden'; }
+      if (w === 'kurs') { place(perch()); oko.patrz(.9, .85); is.classList.add('widac'); if (knot) knot.style.visibility = 'hidden'; }
       else { is.classList.remove('widac'); if (knot) knot.style.visibility = ''; }
     };
     const still = () => {
@@ -74,12 +81,14 @@ export function iskraKursu({ zmienna = false } = {}) {
     const T = Math.min(1600, Math.max(700, d * 0.55));
     const lift = Math.min(140, d * 0.18);
     const t0 = performance.now();
+    // patrzy tam, dokąd leci; daleki przeskok spojrzenia sam mruga
+    oko.patrz(Math.atan2(dy, dx), 1); oko.zrenica(1.2); oko.rozmiar(1.08);
     const step = (t) => {
       let k = Math.min(1, (t - t0) / T);
       const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       place([from[0] + dx * e, from[1] + dy * e - Math.sin(Math.PI * e) * lift]);
       if (k < 1) flying = requestAnimationFrame(step);
-      else { flying = 0; done && done(); }
+      else { flying = 0; oko.rozmiar(1); oko.przysiad(.3); done && done(); }
     };
     flying = requestAnimationFrame(step);
   };
@@ -90,7 +99,7 @@ export function iskraKursu({ zmienna = false } = {}) {
     is.classList.add('widac');
     blink();
     setTimeout(() => blink(), 320);
-    setTimeout(() => fly(perch(), () => { where = 'kurs'; if (kurs) kurs.classList.add('lit'); blinks(); }), 650);
+    setTimeout(() => fly(perch(), () => { where = 'kurs'; if (kurs) kurs.classList.add('lit'); wAkapit(); blinks(); }), 650);
   };
   const back = () => {
     where = 'lot';

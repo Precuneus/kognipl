@@ -25,10 +25,9 @@ const T = {
   // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*),
   // a odpowiedź dostała brzytwę Ockhama, którą widać w chmurze solipsysty
   zombie: ['Twoje doświadczanie jest tylko {{Twoje}}.', 'Znasz tylko swoje własne doświadczenie, a o doświadczeniu innych możesz tylko wnioskować. Inni teoretycznie mogą być filozoficznymi zombie, ale brzytwa Ockhama odrzuca taką ewentualność.'],
-  ja: ['Ale... „{{ja}}” to też Model Mentalny', 'Model „ja” zmienia się w czasie. Zmienia się płynnie (nauka, dryfowanie) i gwałtownie (szok, przeskok). „Ja” to Statek Tezeusza strukturalnie i funkcjonalnie połączonych komórek.'],
-  // jego zdania z 2026-12-05: trenowanie doświadczania, potem dyscypliny i ich Modele Mentalne
-  dysc: ['Każda {{dyscyplina}} ma swój własny zestaw Modeli Mentalnych', 'Terminy, metodologia, narzędzia poszczególnych dyscyplin starają się opisać doświadczane zjawiska.'],
-  dosw: ['{{Trenowanie}} doświadczania', 'Ucząc się perspektyw poszczególnych dyscyplin, trenujesz swoje Modele Mentalne wyjaśniające i przewidujące doświadczanie.'],
+  // jego zdania z 2026-12-05: w lesie, gdy ekran jedzie w prawo; środek historii (ekrany „ja”, „Trenowanie doświadczania” i dyscyplin) wycięty
+  // (jego słowo: *we cut the middle*)
+  mierz: ['Doświadczanie jest {{mierzone}}.', 'Socjolog, Psycholog, Biolog, Fizyk uczą się latami terminów, narzędzi, metodologii swoich dyscyplin, aby opisać i przewidzieć mechanizmy społeczne, zachowania, biologiczne i fizyczne.'],
   // złote zdanie nad mnichami na osnowach (jego słowo, 2026-12-05)
   spojrzenie: 'Każda dyscyplina ma swoje własne spojrzenie',
   // jego tekst (2026-10-20), jak go napisał
@@ -78,19 +77,32 @@ const BADACZ = { socjologia: 'socjolog', psychologia: 'psycholog', biologia: 'bi
 // w drugiej części strony nazwy dyscyplin i ich badaczy w kolorach ich osnów (jego słowo, 2026-10-21)
 const KOL_DYSC: [RegExp, number][] = [[/^socjolog/i, 0], [/^psycholog/i, 1], [/^biolog/i, 2], [/^fizy[kc]/i, 3]];
 const koloruj = (t: string) => t.replace(/(socjolog|psycholog|biolog|fizy[kc])\p{L}*/giu, (w) => { const i = KOL_DYSC.find(([r]) => r.test(w))![1]; return '<span class="roj-dysc-k" style="color:' + OSNOWY[i][1] + '">' + w + '</span>'; });
-const dysc = (t: string, lot = true) => { let k = 0; return t.replace(/\[\[([^\]]+)\]\]/g, (_, w) => { const i = k++; return '<span class="' + (lot ? 'roj-dysc' : 'roj-dysc-k') + '" data-k="' + i + '" style="color:' + OSNOWY[i][1] + '">' + w + '</span>'; }); };
 // Słowa, które oświetlają postacie: osnowy Płótna, każda grupa w swoim kolorze.
 const GRUPY = R.grupy.map((g) => ({ nazwa: g.nazwa, kolor: KOL_OSN[g.nazwa], slowa: g.osnowy.map((o) => o.nazwa) }));
 // Brzytwa Ockhama (jego słowa, 2026-12-05: *add some animation showing the razor*), w ręce Ockhama: rysunek kreską jak postacie, ostrze złote.
 const BRZYTWA = '<svg viewBox="0 0 96 34" width="96" height="34"><path d="M34 14Q37 17 33 19L7 32Q1 34 2 29Q3 27 6 26Z" fill="#000" stroke="#d6cdbd" stroke-width="1.1"/><path d="M36 12L30 13L31 18L36 21" fill="#000" stroke="#d6cdbd" stroke-width="1.1"/><path d="M36 12L86 10Q93 10 92 17L90 24L40 24Q37 24 36 21Z" fill="#000" stroke="#f0c060" stroke-width="1.2"/><path d="M40 24L90 24" stroke="#ffe2a8" stroke-width="1.6"/><circle cx="34" cy="16" r="1.7" fill="#f0c060"/></svg>';
 const CHMURA = ['mózg w naczyniu', 'matrix', 'zły demon Kartezjusza', 'sen Zhuangzi', 'inne umysły', 'filozoficzne zombie'];
-// Inne umysły (jego słowa, 2026-12-05: *the inne umysły appear as filozof, psycholog, biolog, fizyk... make multiple of them, each with its view
-// and its small beam*): po cztery postacie każdej dyscypliny, każda ze swoją świecą i małym snopem w swoją stronę; miejsca i kąty stałe
-const UM_R = [['filozof', '#d8b47a'], ['psycholog', KOL_OSN.psychologia], ['biolog', KOL_OSN.biologia], ['fizyk', KOL_OSN.fizyka]];
-const UM_K = [0, 1, 2, 3, 1, 3, 0, 2, 3, 0, 2, 1, 2, 1, 3, 0], UM_Y = [58, 84, 34, 72, 48, 88, 28, 66, 80, 42, 54, 76, 30, 62, 86, 46];
-const UM_A = [-18, 12, -30, 6, 22, -10, 28, -24, 4, 16, -6, 20, -14, 26, -22, 10], UM_S = [1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, -1, 1, -1, -1, 1];
+// Las (jego słowa, 2026-12-05: *Make them wonder, come closer and further through dark forest, add 3d depth to this with their lights and the
+// trunks of the treees. Make the lines appear as the paths through the forest. So when we scroll only 4 stay and they scroll throguht the terms*):
+// inne umysły po trzy z każdej dyscypliny błądzą między pniami, bliżej i dalej (z: 0 daleko, 1 blisko); czterech zostaje i schodzi na ścieżki
+// osnów tam, gdzie stoją mnisi. u: postęp przejazdu, przy którym istota jest na środku ekranu; c: to samo dla pnia, w szerokościach ekranu.
 const rgba = (h, a) => 'rgba(' + [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',') + ',' + a + ')';
-const UMYSLY = UM_K.map((k, i) => ({ nazwa: UM_R[k][0], kolor: UM_R[k][1], x: (3 + i * 6 + (((i * 37) % 5) - 2) * .5).toFixed(1), y: UM_Y[i], h: (7.5 + (UM_Y[i] - 26) / 62 * 6.5).toFixed(1), a: UM_A[i], prawo: UM_S[i] > 0, snop: rgba(UM_R[k][1], .28), d: (5 + ((i * 13) % 5)).toFixed(1), o: (-((i * 1.7) % 6)).toFixed(1), w: (i * .18).toFixed(2) }));
+const los = (i, k) => (((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
+const IS_R = [['filozof', '#d8b47a'], ['socjolog', KOL_OSN.socjologia], ['psycholog', KOL_OSN.psychologia], ['biolog', KOL_OSN.biologia], ['fizyk', KOL_OSN.fizyka]];
+const IS_K = [0, 1, 2, 3, 4, 2, 0, 4, 1, 3, 4, 3, 0, 2, 1];
+const IS_ZOST = [5, 7, 8, 9];
+const IS_A = [-18, 12, -30, 6, 22, -10, 28, -24, 4, 16, -6, 20, -14, 26, -22];
+const ISTOTY = IS_K.map((k, i) => ({ nazwa: IS_R[k][0], kolor: IS_R[k][1], snop: rgba(IS_R[k][1], .28), a: IS_A[i], d: (5 + ((i * 13) % 5)).toFixed(1), o: (-((i * 1.7) % 6)).toFixed(1),
+  dane: { u: +(.2 + i * .055 + (los(i, 1) - .5) * .04).toFixed(3), z: +(.3 + los(i, 2) * .62).toFixed(2), ax: +(.06 + los(i, 3) * .12).toFixed(3), fx: +(.18 + los(i, 4) * .2).toFixed(3),
+    az: +(.1 + los(i, 5) * .18).toFixed(2), fz: +(.12 + los(i, 6) * .16).toFixed(3), f1: +(los(i, 7) * 6.28).toFixed(2), f2: +(los(i, 8) * 6.28).toFixed(2),
+    m: IS_ZOST.includes(i) ? GRUPY.findIndex((g) => BADACZ[g.nazwa] === IS_R[k][0]) : -1 } }));
+const DRZEWA = [];
+for (let i = 0; DRZEWA.length < 70 && i < 300; i++) {
+  const z = +(los(i, 11) ** 1.3).toFixed(2), c = +(los(i, 12) * 5.4).toFixed(2);
+  if (.5 + c * (.5 + .7 * z) < .8) continue;  // na początku przejazdu pnie stoją dopiero na prawo od solipsysty
+  DRZEWA.push({ z, c, w: +(.9 + 5 * z * (.7 + .6 * los(i, 13))).toFixed(2) });
+}
+const LAS_D = { i: ISTOTY.map((x) => x.dane), p: DRZEWA.map((d) => ({ z: d.z, c: d.c })) };
 // osnowy: wysokość każdej nici (vh) i miejsce jej mnicha (vw)
 const YN_VH = [30, 48, 66, 84], MNICH_X = [17, 23, 11, 20];
 // słowa osnów na różnych wysokościach nad swoją osnową: 24 px plus 0 do 10 vh, rozrzucone, a nie po kolei
@@ -130,6 +142,11 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
     <nav class="roj-sieci-lista" aria-label="Sieci mózgu">{SIECI.map(([n, nazwa]) => <button type="button" data-n={n} style={'--c:' + KOLOR[n]}>{String(nazwa).replace(/^Sieć /, '')}</button>)}</nav>
   </section>
   {story && <Fragment>
+  <div class="roj-las" aria-hidden="true">
+    {DRZEWA.map((d) => <div class="roj-pien" style={'--z:' + d.z + ';--w:' + d.w + ';z-index:' + Math.round(d.z * 100)} />)}
+    {ISTOTY.map((u, i) => <div class="roj-istota" style={'--cs:' + u.snop + ';--a:' + u.a + ';--d:' + u.d + 's;--o:' + u.o + 's'}><div class="roj-istota-swiatlo"></div><div class="roj-istota-f"><div class="roj-umysl-snop"></div><div class="roj-istota-c" set:html={postac('u' + i, u.kolor)} /></div><div class="roj-umysl-nazwa"><span style={'color:' + u.kolor}>{u.nazwa}</span></div></div>)}
+  </div>
+  <script is:inline type="application/json" id="roj-las-d" set:html={JSON.stringify(LAS_D)}></script>
   <section class="roj-st lewo pierwszy" data-k="czesc" id="czesc">
     <div class="roj-t"><h1 class="roj-czesc">Doświadczanie.</h1></div>
   </section>
@@ -159,17 +176,8 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
           <svg class="roj-ock-slad" aria-hidden="true"><path /></svg>
         </div>
       </div>
-      <div class="roj-umysly" aria-hidden="true">{UMYSLY.map((u, i) => <div class="roj-umysl" style={'left:' + u.x + '%;top:calc(' + u.y + 'vh - ' + u.h + 'vh);--h:' + u.h + ';--a:' + u.a + ';--d:' + u.d + 's;--o:' + u.o + 's;--w:' + u.w + 's;--cs:' + u.snop}><div class={'roj-umysl-obr' + (u.prawo ? ' prawo' : '')}><div class="roj-umysl-snop"></div><div class="roj-umysl-c" set:html={postac('u' + i, u.kolor)} /></div><div class="roj-umysl-nazwa"><span style={'color:' + u.kolor}>{u.nazwa}</span></div></div>)}</div>
+      <div class="roj-t roj-mierz"><p class="roj-duze" set:html={md(T.mierz[0])} /><p set:html={koloruj(T.mierz[1])} /></div>
     </div></div>
-  </section>
-  <section class="roj-st lewo ciag" data-k="ja">
-    <div class="roj-t"><p class="roj-duze" set:html={md(T.ja[0])} /><p set:html={md(T.ja[1])} /></div>
-  </section>
-  <section class="roj-st srodek ciag" data-k="doswiadcza">
-    <div class="roj-t"><p class="roj-duze" set:html={md(T.dosw[0])} /><p set:html={md(T.dosw[1])} /></div>
-  </section>
-  <section class="roj-st srodek ciag" data-k="dyscypliny">
-    <div class="roj-t"><p class="roj-duze" set:html={md(T.dysc[0])} /><p set:html={dysc(T.dysc[1])} /></div>
   </section>
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka">
     <div class="roj-lepki"><div class="roj-tor">
@@ -309,10 +317,6 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj .roj-zrodlo.zloty{color:var(--zloto);text-shadow:0 0 12px rgba(240,192,96,.45)}
 /* po solipsyście tekst płynie dalej z krótszymi odstępami */
 /* odstępy między blokami od solipsysty, przy 878 px wysokości: 160, 227, 163, 186 px (jego słowo, 2026-10-19: Wiem o 60%, kolejne o 20%) */
-/* „ja” wjeżdża z dołu, gdy ekran solipsysty zjedzie w prawo do końca innych umysłów (2026-12-05) */
-.roj-st.ciag[data-k=ja]{padding-top:10vh;margin-top:0}
-.roj-st.ciag[data-k=doswiadcza]{padding-top:18.6vh;padding-bottom:0}
-.roj-st.ciag[data-k=dyscypliny]{padding-top:21.1vh;padding-bottom:22vh}
 .roj .roj-dysc,.roj .roj-dysc-k{font-weight:500}
 .roj-t{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .roj-st.in .roj-t{opacity:1;transform:none}
@@ -320,7 +324,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-t p,.roj-lista li{font-family:var(--font-body);font-size:17px;line-height:1.9;color:var(--kosc);font-weight:300}
 .roj-t > * + *{margin-top:1em}
 /* od „Jesteś człowiekiem” dalej akapity mają więcej powietrza (jego słowo, 2026-10-19, dwa razy) */
-.roj-st:is([data-k=zombie],[data-k=ja],[data-k=doswiadcza],[data-k=dyscypliny],[data-k=kogni]) .roj-t > * + *{margin-top:2.2em}
+.roj-st:is([data-k=zombie],[data-k=kogni]) .roj-t > * + *{margin-top:2.2em}
 .roj .roj-duze{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,2.7vw,40px);line-height:1.2;letter-spacing:.005em;color:var(--zloto)}
 .roj-t > .roj-duze{margin:.45em 0 .55em}
 .roj-t > .roj-duze:first-child{margin-top:0}
@@ -337,7 +341,12 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* zombie i solipsysta: ekran lepki, postać odsłania iskra */
 /* ekran solipsysty stoi, póki Ockham tnie, potem przewijanie przesuwa go w prawo przez inne umysły (jego słowa, 2026-12-05: *we start moving
    to right from this point*; przedtem jechał z przewijaniem w górę i trzymał 115vh, 2026-10-23) */
-.roj-st.lepkie{display:block;height:320vh;padding:0}
+.roj-st.lepkie{display:block;height:470vh;padding:0}
+/* osnowy zachodzą na koniec ekranu solipsysty: ich ekran staje, zanim tamten odjedzie, i przenika go przez 35vh przewijania, więc przejazd
+   w prawo trwa od lasu do końca osnów bez przewijania w górę (jego słowa, 2026-12-05: *start the scrolling right animation from below, we cut the
+   middle*) */
+.roj-st.lepkie + .roj-st.poziom{margin-top:-135vh}
+.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:110vw;top:16vh;width:min(40vw,560px);max-width:none}
 .roj-lepki{position:sticky;top:0;height:100vh;overflow:hidden}
 /* ekrany osnów i solipsysty stoją, bo przewijanie przesuwa po nich tor w bok */
 .roj-sol-tor{position:relative;height:100%;display:flex;align-items:center;padding:0 56px 0 8vw;will-change:transform}
@@ -378,14 +387,19 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-ock-brz svg{display:block;width:100%;height:100%;transform:scaleX(-1);overflow:visible}
 .roj-sol.ockham .roj-ock,.roj-sol.brzytwa .roj-ock-brz{opacity:1}
 /* inne umysły: po trzy postacie każdej dyscypliny, każda ze świecą i małym snopem w swoją stronę, który wolno się kołysze */
-.roj-umysly{position:absolute;top:0;left:calc(100% - 20vw);width:170vw;height:100%;pointer-events:none}
-.roj-umysl{position:absolute;height:calc(var(--h) * 1vh);aspect-ratio:100/222;opacity:0;transition:opacity 1.4s ease var(--w)}
-.roj-umysly.widac .roj-umysl{opacity:1}
-.roj-umysl-obr{position:relative;height:100%}
-.roj-umysl-obr.prawo{transform:scaleX(-1)}
-.roj-umysl-c{position:relative;height:100%}
+/* las: pnie od góry ekranu do ziemi na swojej głębokości, dalekie cienkie i półprzezroczyste, bliskie szerokie i pełne; boki pni łapią światło
+   świec, które są blisko (--ll z lewej, --lr z prawej); istoty stoją na ziemi swojej głębokości i są tym większe, im bliżej */
+/* mgła na wysokości ziemi: pnie stoją przed nią jak sylwetki, dalekie przepuszczają jej więcej niż bliskie */
+.roj-las{position:fixed;inset:0;pointer-events:none;opacity:0;overflow:hidden}
+.roj-las::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 130% 34% at 50% 50%,rgba(78,86,96,.17),rgba(78,86,96,.05) 55%,transparent 80%)}
+.roj-pien{position:absolute;left:0;top:0;width:calc(var(--w) * var(--ws,1) * 1vh);margin-left:calc(var(--w) * var(--ws,1) * -.5vh);height:calc((26 + 64 * var(--z)) * 1vh);background:linear-gradient(to bottom,#050403 40%,rgba(5,4,3,0) 82%),linear-gradient(90deg,rgba(255,206,145,var(--ll,0)) 0,rgba(255,206,145,calc(var(--ll,0) * .3)) 20%,#050403 46%,#050403 54%,rgba(255,206,145,calc(var(--lr,0) * .3)) 80%,rgba(255,206,145,var(--lr,0)) 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);opacity:calc(.25 + .75 * var(--z));will-change:transform}
+.roj-istota{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
+.roj-istota-f{--h:16;position:absolute;bottom:0;left:-3.6vh;height:16vh;aspect-ratio:100/222;transform-origin:50% 100%}
+.roj-istota-c{position:relative;height:100%}
+.roj-istota-swiatlo{position:absolute;left:-7vh;top:-1.4vh;width:14vh;height:2.8vh;background:radial-gradient(ellipse at center,var(--cs) 0,transparent 70%);transform-origin:50% 50%}
+.roj-istota .roj-umysl-nazwa{left:-60px;right:auto;width:120px;top:8px}
 .roj-umysl-snop{position:absolute;right:66%;top:39%;width:calc(var(--h) * 1.7vh);height:calc(var(--h) * .9vh);margin-top:calc(var(--h) * -.45vh);transform-origin:100% 50%;transform:rotate(calc(var(--a) * 1deg));clip-path:polygon(100% 50%,0 0,0 100%);background:radial-gradient(ellipse 100% 70% at 100% 50%,var(--cs),transparent 75%);pointer-events:none}
-.roj-umysly.widac .roj-umysl-snop{animation:roj-umysl-snop var(--d) ease-in-out var(--o) infinite alternate}
+.roj-las.widac .roj-umysl-snop{animation:roj-umysl-snop var(--d) ease-in-out var(--o) infinite alternate}
 @keyframes roj-umysl-snop{from{transform:rotate(calc((var(--a) - 10) * 1deg))}to{transform:rotate(calc((var(--a) + 10) * 1deg))}}
 .roj-umysl-nazwa{position:absolute;left:-120%;right:-120%;top:calc(100% + 6px);display:flex;justify-content:center;font:400 13px var(--font-body);letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 4px #000,0 0 10px #000}
 .roj-umysl-nazwa span{display:inline-block}
@@ -447,13 +461,11 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
   /* telefon: mózg trzyma górę ekranu, tekst żyje pod nim i znika, gdy wjeżdża pod mózg; nagłówek tuż za akapitem */
   .roj-st.oba{padding:0 0 30vh!important}
   .roj-st.ciag[data-k=pytanie]{padding-top:14vh!important;padding-bottom:0!important}
-  .roj-st.ciag[data-k=ja]{padding-top:10vh!important;padding-bottom:0!important;margin-top:0}
-  .roj-st.ciag[data-k=doswiadcza]{padding-top:18.6vh!important;padding-bottom:0!important}
-  .roj-st.ciag[data-k=dyscypliny]{padding-top:18.7vh!important;padding-bottom:20vh!important}
   .roj-mnich-nazwa{font-size:11px}
   .roj-st.poziom,.roj-st.lepkie{padding:0!important}
   .roj-sol-tor{padding:22vh 20px 0!important;align-items:flex-start}
-  .roj-umysly{left:100%;width:300vw}
+  .roj-st.lepkie .roj-t.roj-mierz{left:104vw;top:20vh;width:88vw}
+  .roj-las{--ws:.55}
   .roj-ock{height:11vh}
   .roj-sol{position:relative;left:auto;top:auto;transform:none;width:92vw;height:30vh;margin:3vh auto 0!important}
   .roj-sol-p{height:13vh}
@@ -484,6 +496,9 @@ html.roj-cicho .roj-t{opacity:1;transform:none;transition:none}
 // Mapy nie czyta się z canvasu, bo Safari zaszumia getImageData (ochrona przed fingerprintingiem) i psuje etykiety.
 // Ruch przy przewijaniu: każdy ekran ma swój stan, przejścia przewijają się w obie strony.
 import MS from '../karty/mozg-startowy.json';
+// Iskra: jedno oko i jedno życie w wolnych odcinkach dla całej strony (THREADS/WWW/KOGNIPL/ISKRA.md)
+import { rysujSnop, rysujOko, okoKrok } from '../iskra/oko.js';
+import { nowaWolna, wolnaKrok, ziarno } from '../iskra/wolna.js';
 const COL: Record<number, string> = { 1: '#7d7466', 2: '#ee6b6f', 3: '#f9d780', 4: '#e58e76', 5: '#f69959', 6: '#a9b26f', 7: '#bb6fb2', 8: '#6fb3a8', 9: '#8fa3db' };
 // struktury wnętrza w bladych barwach, jak przypięte bryły Atlasu; w świetle Iskry złocieją
 const KOL_WN = ['#e8d9b5', '#d6e4d9', '#ddd2ea', '#ead3d6', '#d3dcec'];
@@ -582,8 +597,8 @@ const MB = { cx: 0, cy: 0, bw: 0 };
 let LAB = 20, W = 0, H = 0, D = 1, MOB = false, SEC: any[] = [], LN: any = null, PETLA = false, AKT = 0;
 // bez ruchu: ustawienie systemu albo przełącznik na ekranie startowym (klasę stawia skrypt w znaczniku)
 const CICHO = document.documentElement.classList.contains('roj-cicho');
-// PAN: jak daleko ekran solipsysty przejechał w prawo (0 do 1); TOR_D: długość tej drogi w px
-let PAN = 0, TOR_D = 0;
+// PAN: jak daleko ekran solipsysty przejechał w prawo (0 do 1); OSN_OP: jak bardzo ekran osnów przeniknął las
+let PAN = 0, OSN_OP = 1, SNOP_A = 0;
 {
   const b = document.querySelector('.roj-anim') as HTMLButtonElement | null;
   if (b) {
@@ -648,9 +663,8 @@ function size() {
     return { k: s.dataset.k, top: s.offsetTop, h: hh, c0: s.offsetTop + hh / 2, c1: lep ? s.offsetTop + s.offsetHeight - H / 2 : s.offsetTop + hh / 2 };
   });
   NH = nagl.offsetHeight; OBA_TOP = SEKCJE.naglowek.offsetTop;
-  // droga ekranu solipsysty: aż prawy brzeg innych umysłów stanie przy prawym brzegu ekranu
-  const solT = document.querySelector('.roj-sol-tor') as HTMLElement | null, umT = document.querySelector('.roj-umysly') as HTMLElement | null;
-  TOR_D = solT && umT ? Math.max(0, umT.offsetLeft + umT.offsetWidth - solT.clientWidth) : 0;
+  // ekran, który zachodzi na następny (las nad osnowami), kończy swój stan wcześniej: przejście do następnego trwa 45% wysokości ekranu
+  for (let j = 0; j + 1 < SEC.length; j++) if (SEC[j].c1 > SEC[j + 1].c0 - H * .45) SEC[j].c1 = Math.max(SEC[j].c0, SEC[j + 1].c0 - H * .45);
 }
 function brain(p: any, sc = 1, r = 0) {
   // gdy sieci się rozchodzą (r), mózg maleje, a na szerokim ekranie przesuwa się w lewo: rozsunięte sieci mieszczą się na ekranie
@@ -689,7 +703,9 @@ function geomM() {
 function lines() {
   // tor jedzie w bok do 78% przewinięcia; resztę ekran stoi, a postacie pchają słowa do Płótna
   const r = poziom.getBoundingClientRect(), pr = cl(-r.top / (r.height - H)), pt = cl(pr / .78), off = -pt * W * 2;
-  const top = r.top > 0 ? r.top : (r.bottom < H ? r.bottom - H : 0);
+  let top = r.top > 0 ? r.top : (r.bottom < H ? r.bottom - H : 0);
+  // nad lasem: póki ekran solipsysty stoi, ścieżki składają się od razu na swoich wysokościach
+  if (STORY && r.top > 0 && zombie.getBoundingClientRect().bottom >= H - 1) top = 0;
   return { x0: off, x1: off + W * 3, y: YN.map((f) => top + f * H), off, pr, pt, top, rtop: r.top, rbot: r.bottom };
 }
 function wyspa(n: number, bx: number, by: number, bw: number, wy: number) {
@@ -1086,7 +1102,7 @@ function zaskocz(now: number) {
   if (!L.length) return;
   const p = L[(Math.random() * L.length) | 0];
   STX.rip3.push({ X: p.X, Y: p.Y, Z: p.Z, n, t0: now });
-  ST.zask = { p, t: now }; ST.nast = n; NW[n] *= 1.8; IS.sq = -.28; IS.zdz = .9;
+  ST.zask = { p, t: now }; ST.nast = n; NW[n] *= 1.8; IS.sq = -.28; IS.zdz = .9; IS.splosz = .8;
   // zabawa kończy się w 750 ms, ale od miejsca, w którym była: u się nie zmienia, więc lupa ani Iskra nie przeskakują
   if (ST.mt > now + 750) { const u = cl((now - ST.m0) / (ST.mt - ST.m0)); ST.mt = now + 750; ST.m0 = now - u * 750 / Math.max(.05, 1 - u); }
 }
@@ -1361,12 +1377,32 @@ function startPkt(n: number, blisko = 0) {
   }
   return best || [BS.cx, BS.cy];
 }
+// Postrzega patrząc (THREADS/WWW/KOGNIPL/ISKRA.md): Iskra zna tylko to, co omiótł jej snop. W każdej klatce próbka punktów mózgu mówi,
+// jaką część każdej sieci snop właśnie oświetla; sieć, która w tym czasie świeci sama (oddech mózgu), liczy się mocniej. Następną sieć
+// wybiera z tego, co widziała, więc to, co zrobi, wynika z tego, gdzie przed chwilą patrzyła, a patrzyła tam, gdzie coś robiła.
+const WIDZ: Record<number, number> = {};
+function omiata(dt: number) {
+  if (!(IS.bi > .1) || !P3.length) return;
+  const traf: any = {}, ile: any = {};
+  for (let i = 0; i < 90; i++) {
+    const p = P3[(Math.random() * P3.length) | 0];
+    if (p.wn || !(p.vis > .6) || !(p.net > 1) || p.ex === undefined) continue;
+    ile[p.net] = (ile[p.net] || 0) + 1;
+    const dx = p.ex - IS.x, dy = p.ey - IS.y; if (Math.hypot(dx, dy) > IS.blen) continue;
+    let da = Math.atan2(dy, dx) - IS.bang; da = Math.atan2(Math.sin(da), Math.cos(da)); if (Math.abs(da) > IS.bhalf) continue;
+    traf[p.net] = (traf[p.net] || 0) + 1;
+  }
+  for (const n in traf) WIDZ[+n] = Math.min(4, (WIDZ[+n] || 0) + dt * IS.bi * (traf[n] / ile[n]) * (1 + 2 * (ODD.env[+n] || 0)));
+}
 function startTryb(now: number) {
   const ns = SIECI_L.filter((n) => P.some((p) => wSieci(p, n) && !p.med));
   // sieć i zabawa z upodobań dnia, które dryfują w czasie wizyty (zabawy w trzech wymiarach ważą więcej od 2026-11-18: *make iskra
   // change/interact the brain more*); po zaskoczeniu następna zabawa bada sieć, która zapaliła się sama
   const zask = !!ST.nast && ns.includes(ST.nast);
-  ST.n = zask ? ST.nast : +losujZ(NW, ns.map(String)) || ns[0] || SIECI_L[0];
+  // postrzega patrząc: upodobania dnia ważą tyle, ile jej snop omiótł daną sieć od poprzedniej zabawy
+  const NWW: any = {}; for (const n of ns) NWW[n] = (NW[n] || 0) * (.35 + (WIDZ[n] || 0));
+  ST.n = zask ? ST.nast : +losujZ(NWW, ns.map(String)) || ns[0] || SIECI_L[0];
+  for (const n in WIDZ) WIDZ[n] *= .35;
   const tryby = zask ? ['bada', 'swieci', 'stuka', 'lupa', 'krazy', 'zapala'] : Object.keys(MW).filter((m) => m !== ST.poprz);
   WSK.gra = false; WSK.i = 0; WSK.cel = 0;
   // spokojna ręka czytelnika usypia Iskrę: drzemka waży pięć razy więcej
@@ -1739,7 +1775,10 @@ function snopKrok(now: number) {
     solSlowa.forEach((w) => { const r = w.getBoundingClientRect(); SNOP_K.push(Math.atan2(r.top + r.height / 2 - oy, r.left + r.width * .2 - ox)); });
   }
   const lo = Math.min(...SNOP_K) - .1, hi = Math.max(...SNOP_K) + .1;
-  const a = (lo + hi) / 2 + (hi - lo) / 2 * Math.sin((now - SNOP_T0) / 7000 * 6.2832 - Math.PI / 2);
+  let a = (lo + hi) / 2 + (hi - lo) / 2 * Math.sin((now - SNOP_T0) / 7000 * 6.2832 - Math.PI / 2);
+  // po cięciu świeca solipsysty świeci już tylko na „inne umysły” (jego słowa, 2026-12-05: *solipsysta should light only on the inne umysły*)
+  const iz = OCK.koniec ? solSlowa.findIndex((w) => w.classList.contains('zostaje-w')) : -1;
+  if (iz >= 0) { SNOP_A += (SNOP_K[iz] - SNOP_A) * .05; a = SNOP_A; } else SNOP_A = a;
   snop.style.transform = 'rotate(' + a.toFixed(4) + 'rad)';
   solSlowa.forEach((w, i) => {
     const lit = Math.abs(SNOP_K[i] - a) < .2;
@@ -1754,7 +1793,7 @@ function snopKrok(now: number) {
 // każde słowo, z „brzytwa Ockhama” w akapicie wychodzi franciszkanin, idzie do chmury i przecina słowa jednym ruchem brzytwy po linii środka
 // liter, omijając „inne umysły”, które zostają rozświetlone. Potem inne umysły zapalają świece.
 const ock = $('.roj-ock'), ockBrz = $('.roj-ock-brz'), ockZrodlo = $('.roj-ock-zrodlo'), ockSlad = $('.roj-ock-slad path');
-const umysly = $('.roj-umysly'), umyslyN = $$('.roj-umysl-nazwa span'), solTor = $('.roj-sol-tor');
+const solTor = $('.roj-sol-tor');
 const OCK: any = { obejrzane: new Set<HTMLElement>(), start: false, koniec: false };
 const ockWym = () => { const h = ock.offsetHeight; return [h * 100 / 222, h]; };
 const ockReka = (x: number, y: number) => { const [fw, fh] = ockWym(); return [x + .42 * fw, y + .486 * fh]; };
@@ -1827,21 +1866,93 @@ function ockKoniec(odRazu = false) {
   OCK.koniec = true;
   const z = solSlowa.find((w) => w.classList.contains('zostaje-w'));
   if (z) { z.classList.add('zostaje'); const p = ockPrzy(z), [fw] = ockWym(); ockStan(p.x + fw * .45 + 10, p.y, odRazu, true); }
-  umysly.classList.add('widac', 'plonie');
+  lasPokaz();
 }
 // bez animacji: słowa od razu przecięte, „inne umysły” rozświetlone, Ockham przy nich, inne umysły widać
 function ockOdRazu() {
   solSlowa.forEach((w) => w.classList.add(w.classList.contains('zostaje-w') ? 'zostaje' : 'ciete'));
   OCK.start = true; ockZrodlo.classList.add('lit'); sol.classList.add('ockham', 'brzytwa'); ockKoniec(true);
+  // świeca od razu na „inne umysły”
+  if (!SNOP_K.length) { const b = solP.getBoundingClientRect(), ox = b.left + b.width * .66, oy = b.top + b.height * .39; solSlowa.forEach((w) => { const r = w.getBoundingClientRect(); SNOP_K.push(Math.atan2(r.top + r.height / 2 - oy, r.left + r.width * .2 - ox)); }); }
+  const iz = solSlowa.findIndex((w) => w.classList.contains('zostaje-w')); if (iz >= 0) snop.style.transform = 'rotate(' + SNOP_K[iz].toFixed(4) + 'rad)';
 }
-// gdy ekran jedzie w prawo, Iskra staje na imieniu innego umysłu najbliżej środka ekranu
+// Las: pnie i istoty w trzech wymiarach; kamera jedzie w prawo z ekranem solipsysty, potem z torem osnów, bez szwu między nimi
+const las = $('.roj-las'), LAS = JSON.parse((document.getElementById('roj-las-d') || { textContent: '{"i":[],"p":[]}' }).textContent || '{"i":[],"p":[]}');
+const osnEkran = poziom.querySelector('.roj-lepki') as HTMLElement | null;
+const pnie = $$('.roj-pien'), istoty = $$('.roj-istota').map((el, i) => ({ el, f: el.querySelector('.roj-istota-f') as HTMLElement, sw: el.querySelector('.roj-istota-swiatlo') as HTMLElement, nz: el.querySelector('.roj-umysl-nazwa') as HTMLElement, lab: el.querySelector('.roj-umysl-nazwa span') as HTMLElement, d: LAS.i[i], op: 0 }));
+const LASD: any = { t0: 0, petla: false };
+const parz = (z: number) => .5 + .7 * z;          // dalekie przesuwają się wolniej niż bliskie
+const ziemia = (z: number) => (.26 + .64 * z) * H;  // ziemia na głębokości z: daleko wysoko, blisko nisko
+const DROGA = () => (MOB ? 3 : 2.4) * W;           // droga ekranu solipsysty w px
+function lasPokaz() { if (LASD.t0) return; LASD.t0 = performance.now(); las.classList.add('widac', 'plonie'); lasStart(); }
+function lasStart() { if (LASD.petla || CICHO) return; LASD.petla = true; requestAnimationFrame(lasKrok); }
+function lasKrok(now: number) { if (lasRysuj(now)) requestAnimationFrame(lasKrok); else LASD.petla = false; }
+// kamera: przytrzymanie, przejazd ekranu solipsysty (p), przenikanie w osnowy (c), potem tor osnów
+function lasKamera() {
+  const zr = zombie.getBoundingClientRect(), R = Math.max(1, zr.height - H), lz = cl(-zr.top / R), lzO = 1 - (.35 * H) / R;
+  const p = cl((lz - .19) / Math.max(.01, lzO - .19)), c = cl((lz - lzO) / Math.max(.01, 1 - lzO));
+  const orr = poziom.getBoundingClientRect(), pt = cl(cl(-orr.top / Math.max(1, orr.height - H)) / .78);
+  return { zr, orr, p, c, X: orr.top <= 0 ? DROGA() + pt * 2 * W : p * DROGA() };
+}
+function lasRysuj(now: number): boolean {
+  if (!STORY) return false;
+  const { zr, orr, p, c, X } = lasKamera();
+  // las widać od chwili, gdy zostają inne umysły, aż ekran osnów odjedzie w górę; nad ekranem solipsysty gaśnie
+  const wej = LASD.t0 ? (CICHO ? 1 : sm(cl((now - LASD.t0) / 1400))) : 0, op = wej * cl(1 - zr.top / (H * .3)) * cl(orr.bottom / H);
+  las.style.opacity = op.toFixed(3);
+  if (op < .003) return false;
+  const t = CICHO ? 0 : (now - LASD.t0) / 1000, D = DROGA(), mh = H * (MOB ? .11 : .15), zrodla: number[][] = [];
+  for (const s of istoty) {
+    const d = s.d;
+    // błądzenie: w bok i w głąb, każda istota swoim rytmem; idzie w stronę, w którą się porusza
+    const ph = t * d.fx + d.f1, wx = Math.sin(ph) * d.ax * W;
+    let z = Math.min(1, Math.max(.12, d.z + Math.sin(t * d.fz + d.f2) * d.az)), prawo = Math.cos(ph) > 0;
+    // ci, którzy nie zostają, odchodzą w głąb lasu i gasną, gdy ekran jedzie dalej
+    const odejdz = d.m < 0 ? sm(cl((p - .5) / .32)) : 0;
+    z *= 1 - odejdz * .75;
+    let x = W * .5 + (d.u * D - X) * parz(z) + wx, y = ziemia(z), h = H * (.04 + .12 * z);
+    // czterech zostaje: schodzą na swoje ścieżki tam, gdzie stoją mnisi osnów, i stają zwróceni w prawo
+    const mn = d.m >= 0 ? mnisi[d.m] : null;
+    if (mn) {
+      const e = sm(cl((p - .58) / .4));
+      if (e > 0) { const tx = mn.offsetLeft + mn.offsetWidth / 2, ty = YN[d.m] * H; x += (tx - x) * e; y += (ty - y) * e; h += (mh - h) * e; z += ((ty / H - .26) / .64 - z) * e; if (e > .6) prawo = true; }
+    }
+    const o = (1 - odejdz) * (1 - c), sk = h / (H * .16), bob = t ? Math.abs(Math.sin(t * 5 + d.f1)) * 1.6 * sk : 0;
+    s.op = o;
+    s.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - bob).toFixed(1) + 'px)';
+    s.el.style.opacity = o.toFixed(3); s.el.style.zIndex = String(Math.round(z * 100) + 1);
+    s.f.style.transform = 'scale(' + (prawo ? -sk : sk).toFixed(3) + ',' + sk.toFixed(3) + ')';
+    s.sw.style.transform = 'scale(' + sk.toFixed(3) + ')';
+    s.nz.style.opacity = cl((sk - .4) / .3).toFixed(2);
+    if (o > .02) zrodla.push([x, z, o]);
+  }
+  // mnisi osnów też świecą na pnie, gdy ich ekran przeniknie las
+  const oo = cl(-orr.top / (H * .35));
+  if (oo > .02) mnisi.forEach((mn) => { const r = mn.getBoundingClientRect(); zrodla.push([r.left + r.width / 2, (r.bottom / H - .26) / .64, oo * +(mn.style.opacity || 1)]); });
+  pnie.forEach((pn, i) => {
+    const d = LAS.p[i], x = W * .5 + (d.c * W - X) * parz(d.z);
+    if (x < -90 || x > W + 90) { if (pn.style.visibility !== 'hidden') pn.style.visibility = 'hidden'; return; }
+    pn.style.visibility = '';
+    let L = 0, P = 0;
+    for (const [sx, sz, so] of zrodla) { const dx = sx - x, f = so * Math.exp(-(dx * dx) / (H * H * .06) - ((sz - d.z) ** 2) / .05); if (dx < 0) L += f; else P += f; }
+    pn.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+    pn.style.setProperty('--ll', Math.min(.42, L * .5).toFixed(3)); pn.style.setProperty('--lr', Math.min(.42, P * .5).toFixed(3));
+  });
+  return !CICHO;
+}
+// gdy ekran jedzie w prawo, Iskra staje na „mierzone”, póki to zdanie jest na ekranie, potem na imieniu istoty najbliżej środka ekranu
+const mierzCel = $('.roj-mierz .iskra-cel');
 function umyslCel(): any {
-  if (!umysly.classList.contains('widac')) return null;
-  let best: HTMLElement | null = null, bd = 1e9;
-  for (const e of umyslyN) { const r = e.getBoundingClientRect(), x = r.left + r.width / 2; if (x < W * .12 || x > W * .88) continue; const d = Math.abs(x - W * .5); if (d < bd) { bd = d; best = e; } }
+  const mr = mierzCel.getBoundingClientRect(), mx = mr.left + mr.width / 2;
+  let best: HTMLElement | null = null, id = 'mierz';
+  if (mx > W * .06 && mx < W * .8) best = mierzCel;
+  else {
+    let bd = 1e9;
+    istoty.forEach((s, i) => { if (s.op < .6 || +(s.nz.style.opacity || 0) < .5) return; const r = s.lab.getBoundingClientRect(), x = r.left + r.width / 2; if (x < W * .12 || x > W * .88) return; const d = Math.abs(x - W * .5); if (d < bd) { bd = d; best = s.lab; id = 'istota' + i; } });
+  }
   if (!best) return null;
-  const rr = best.getBoundingClientRect();
-  return { id: 'umysl' + umyslyN.indexOf(best), tryb: 'stoj', x: rr.left + rr.width * .5, y: rr.top + rr.height * .2 - IS.r * 1.95, el: best, I: 0 };
+  const rr = (best as HTMLElement).getBoundingClientRect();
+  return { id, tryb: 'stoj', x: rr.left + rr.width * .5, y: rr.top + rr.height * .2 - IS.r * 1.95, el: best, I: 0 };
 }
 function snopStart() {
   if (!sol.classList.contains('plonie')) return;
@@ -2108,6 +2219,44 @@ function startSieci(now: number) {
   for (const n of SIECI_L) START[n] = CICHO ? now - 5000 : now;
   kick(); if (SIECI_Q.length) setTimeout(pokazSiec, CICHO ? 0 : 1500);
 }
+// Wolne odcinki (jego słowa, 2026-12-05: *think about how Iskra moves in reverse in story. Now it jumps abruptly. Give it more freedom,
+// more character. Make it less scripted*). Przy przewijaniu w górę miejsce, które ją prowadzi, bierze ją dopiero wtedy, kiedy ma je w zasięgu
+// jednego skoku; do tego czasu idzie do niego sama, pod prąd tekstu, ze słowa na słowo, i wybiera słowa, które omiótł jej snop. Miejsca
+// z własnym światłem albo własnym ruchem (pierwsze słowo, „sieci mózgowych”, solipsysta, łyżwy, kropka w wiki) biorą ją od razu, w obie strony.
+const WOL: any = { S: null, akap: null, last: 0, on: false };
+function slowaAkapitu(el: HTMLElement, rr: DOMRect) {
+  const out: any[] = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange(); let n: Node | null, j = 0;
+  while ((n = tw.nextNode())) {
+    const t = n.nodeValue || '', re = /\p{L}{5,}/gu; let m: RegExpExecArray | null;
+    while ((m = re.exec(t))) {
+      rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const q = rg.getBoundingClientRect();
+      if (q.width > 8 && q.height > 4) out.push({ j: j++, x: q.left - rr.left + q.width / 2, y: q.top - rr.top + q.height * .2, w: q.width });
+    }
+  }
+  return out;
+}
+function wolneSlowa() {
+  if (!WOL.akap) WOL.akap = ($$('.roj-st .roj-t p, .roj-st .roj-t h1') as HTMLElement[]).filter((el) => !el.closest('.roj-sol')).map((el, i) => ({ el, i, sl: null, w: 0 }));
+  const out: any[] = [];
+  for (const a of WOL.akap) {
+    const rr = a.el.getBoundingClientRect();
+    if (rr.bottom < 0 || rr.top > H || rr.width < 4 || rr.right < 0 || rr.left > W) continue;
+    if (!a.sl || a.w !== Math.round(rr.width)) { a.w = Math.round(rr.width); a.sl = slowaAkapitu(a.el, rr); }
+    for (const q of a.sl) out.push({ id: a.i + ':' + q.j, x: rr.left + q.x, y: rr.top + q.y, w: q.w, el: a.el });
+  }
+  return out;
+}
+function wolnaCel(c: any, now: number): any {
+  if (!STORY || CICHO || KIER > 0 || SCR || scrollY < LAND_Y() + 40) { WOL.on = false; return null; }
+  if (c.tryb !== 'stoj' || c.rail || c.slizg || c.I > 0 || c.id === 'czesc' || c.id === 'siec-siedzi') { WOL.on = false; return null; }
+  const dx = Math.abs(c.x - IS.x), dy = Math.abs(c.y - IS.y);
+  if (WOL.on ? dx < 260 && dy < 190 : dx < 380 && dy < 300) { WOL.on = false; return null; }
+  const rz = wolneSlowa();
+  if (!rz.length) { WOL.on = false; return null; }
+  if (!WOL.S) { const d = new Date(); WOL.S = nowaWolna(ziarno(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate())); }
+  const dt = WOL.on ? Math.min(.05, Math.max(0, (now - WOL.last) / 1000)) : 0; WOL.last = now; WOL.on = true;
+  return wolnaKrok(WOL.S, { x: IS.x, y: IS.y, r: IS.r }, rz, { W, H, dy: SCR_DY, kier: KIER, ku: { x: c.x, y: c.y } }, dt, now);
+}
 function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, lz: number): any {
   const r = IS.r * 1.95;
   // ekran, który prowadzi iskrę, zmienia się z zapasem: przewijanie w tę i z powrotem przy połowie przejścia nie przerzuca jej między celami
@@ -2181,6 +2330,7 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
     } else if (S.k === 'naglowek') c = ZD.te >= ZD_F[4] ? stoj(CEL.naglowek, 'naglowek') : stoj(CEL.pytanie, 'pytanie');
     else c = stoj(CEL[S.k], S.k);
   }
+  if (c) c = wolnaCel(c, now) || c;
   if (c && c.tryb === 'stoj' && !c.rail && (c.y < H * .06 || c.y > H * .94)) { c.tryb = 'lot'; c.y = Math.max(H * .06, Math.min(H * .94, c.y)); }
   if (c) {
     c.x = Math.max(14, Math.min(W - 14, c.x));
@@ -2442,27 +2592,7 @@ function dipy(dt: number) {
 // Oko iskry: pierścień to tęczówka, rdzeń to źrenica. Źrenica patrzy tam, dokąd świeci snop albo dokąd iskra leci,
 // rozszerza się z zaskoczenia i zaciekawienia; powieki przymykają się, mrugnięcie rzadkie; radość mruży oczy w łuk.
 function oko(dt: number, c: any, now: number) {
-  let ang = 0, amt = 0;
-  const v = Math.hypot(IS.vx, IS.vy);
-  if (IS.bi > .1) { ang = IS.bang; amt = 1; }
-  else if (v > 60) { ang = Math.atan2(IS.vy, IS.vx); amt = Math.min(1, v / 420); }
-  else if (c.gaze !== undefined) { ang = c.gaze; amt = .8; }
-  if (WSTECZ > .05 && IS.bi < .3) { ang = c.id === 'osnowy' ? 0 : -Math.PI / 2; amt = Math.max(amt, .9 * WSTECZ); }
-  const m = c.mood || { pd: 1, lid: 1 };
-  if (c.id === 'dom' || c.id === 'wiki') amt = 0;
-  const e = CICHO ? 1 : Math.min(1, dt * 11);
-  IS.gx += (Math.cos(ang) * amt - IS.gx) * e; IS.gy += (Math.sin(ang) * amt - IS.gy) * e;
-  // bez animacji źrenica, powieki i postawa stają od razu w stanie celu, a nie krok po kroku z każdym zdarzeniem (jego słowa,
-  // 2026-11-10: *Animations off should switch off all animations*)
-  const kr = (k: number) => (CICHO ? 1 : Math.min(1, dt * k));
-  IS.zdz *= CICHO ? 0 : Math.exp(-dt * 2.6);
-  IS.pd += ((m.pd || 1) * (1 - .12 * WSTECZ) + IS.zdz * .45 + (SK.air && c.slizg ? .3 : 0) - IS.pd) * kr(7);
-  IS.lid += ((m.lid || 1) * (1 - .14 * WSTECZ) - IS.lid) * kr(6);
-  if (!CICHO && now > IS.nast) { if (IS.nast && IS.joy < .1) IS.mrug = now; IS.nast = now + 9000 + Math.random() * 7000; }
-  IS.joy += ((m.joy || 0) * (1 - .35 * WSTECZ) * (SK.air && c.slizg ? .15 : 1) * (c.hura && !IS.kontakt ? .3 : 1) - IS.joy) * kr(9);
-  IS.lean += ((c.slizg && IS.kontakt ? Math.max(-.35, Math.min(.35, IS.vx / 700)) + SK.przech : 0) - IS.lean) * kr(8);
-  IS.mach += ((c.macha && IS.kontakt ? 1 : 0) - IS.mach) * kr(6);
-  IS.skala += ((c.skala || 1) - IS.skala) * kr(5);
+  okoKrok(IS, c, dt, now, { cicho: CICHO, wstecz: WSTECZ, wSkoku: SK.air && c.slizg, przech: SK.przech, jasno: MOZG_AKT ? Math.max(KLv, ZAPAL * .5) : 0 });
 }
 // Plecak odrzutowy Iskry na ekranie startowym: dwie dysze po przeciwnej stronie niż jej „góra”, płomień, gdy ciągnie,
 // i dwie białe smugi, które zostają w powietrzu, rozpływają się i gasną w 1,6 s.
@@ -2530,38 +2660,9 @@ function rysujLupe() {
   g2.restore();
 }
 function rysujIskre(A0: number) {
-  const r = IS.r * IS.skala, A = A0;
-  if (A < .02) return;
-  // snop światła
-  if (IS.bi > .02 && IS.blen > 4) {
-    g2.globalCompositeOperation = 'lighter'; g2.globalAlpha = 1;
-    const gr = g2.createRadialGradient(IS.x, IS.y, r, IS.x, IS.y, IS.blen);
-    gr.addColorStop(0, 'rgba(255,214,140,' + .26 * IS.bi + ')'); gr.addColorStop(.55, 'rgba(240,192,96,' + .07 * IS.bi + ')'); gr.addColorStop(1, 'rgba(240,192,96,0)');
-    g2.fillStyle = gr; g2.beginPath(); g2.moveTo(IS.x, IS.y); g2.arc(IS.x, IS.y, IS.blen, IS.bang - IS.bhalf, IS.bang + IS.bhalf); g2.closePath(); g2.fill();
-  }
-  const st = IS.kontakt ? 0 : Math.min(.22, Math.abs(IS.vy) / 3000), sx = (1 + IS.sq * .9) * (1 - st * .5), sy = (1 - IS.sq * .7) * (1 + st);
-  g2.save(); g2.globalCompositeOperation = 'source-over';
-  g2.translate(IS.x, IS.y + r * 1.95); g2.rotate(IS.lean); g2.scale(sx, sy); g2.translate(0, -r * 1.95);
-  // machanie: rączka w górę, kołysze się nad iskrą
-  if (IS.mach > .02) {
-    const ka = -1.15 + .55 * Math.sin(performance.now() / 120), L = r * 2.8 * IS.mach, x0 = Math.cos(-.75) * r * 1.75, y0 = Math.sin(-.75) * r * 1.75;
-    g2.globalAlpha = .9 * A * IS.mach; g2.strokeStyle = '#f0c060'; g2.lineWidth = r * .34; g2.lineCap = 'round';
-    g2.beginPath(); g2.moveTo(x0, y0); g2.lineTo(x0 + Math.cos(ka) * L, y0 + Math.sin(ka) * L); g2.stroke();
-    g2.fillStyle = '#f0c060'; g2.beginPath(); g2.arc(x0 + Math.cos(ka) * L, y0 + Math.sin(ka) * L, r * .42, 0, 6.283); g2.fill();
-  }
-  g2.rotate(IS.rot);
-  const gl = g2.createRadialGradient(0, 0, r * .5, 0, 0, r * 5.5);
-  gl.addColorStop(0, 'rgba(240,192,96,' + .4 * A + ')'); gl.addColorStop(1, 'rgba(240,192,96,0)');
-  g2.globalAlpha = 1; g2.fillStyle = gl; g2.beginPath(); g2.arc(0, 0, r * 5.5, 0, 6.283); g2.fill();
-  const bu = (performance.now() - IS.mrug) / 150, lid = CICHO ? 1 : Math.min(IS.lid, bu < 0 || bu > 1 ? 1 : Math.abs(1 - 2 * bu) * .92 + .08); g2.scale(1, lid);
-  if (IS.joy > .02) {
-    const R2 = r * 1.95; g2.beginPath(); g2.rect(-R2 * 2, -R2 * 2, R2 * 4, R2 * 4);
-    g2.moveTo(R2 * 1.05, R2 * (.75 + (1 - IS.joy) * 1.9)); g2.arc(0, R2 * (.75 + (1 - IS.joy) * 1.9), R2 * 1.05, 0, Math.PI * 2); g2.clip('evenodd');
-  }
-  g2.globalAlpha = .92 * A; g2.strokeStyle = '#f0c060'; g2.lineWidth = r * .36; g2.beginPath(); g2.arc(0, 0, r * 1.75, 0, 6.283); g2.stroke();
-  const pr = r * Math.max(.6, Math.min(1.4, IS.pd)), maxo = Math.max(0, r * 1.75 - r * .36 / 2 - pr - r * .12);
-  g2.globalAlpha = A; g2.fillStyle = '#f0c060'; g2.beginPath(); g2.arc(IS.gx * maxo, IS.gy * maxo, pr, 0, 6.283); g2.fill();
-  g2.restore();
+  if (A0 < .02) return;
+  rysujSnop(g2, IS, IS.r * IS.skala);
+  rysujOko(g2, IS, A0, CICHO);
 }
 // Znacznik sieci wchodzi na ekran nie wcześniej niż 1,5 s po poprzednim; pierwszy rozsuwa wszystkie sieci i formuje ich nazwy.
 let SIECI_N = 0, SIECI_T = 0;
@@ -2716,12 +2817,15 @@ function frame() {
   SCR_DY = scrollY - OSTATNI_Y;
   if (scrollY !== OSTATNI_Y) { KIER = scrollY > OSTATNI_Y ? 1 : -1; KIER_T = now; OSTATNI_Y = scrollY; }
   WSTECZ = KIER < 0 ? cl(1 - (now - KIER_T - 500) / 900) : 0;
+  // gwałtowne przewinięcie płoszy: oko kurczy się na chwilę
+  if (Math.abs(SCR_DY) > 90 && !CICHO && !SCR) IS.splosz = 1;
   // wyzwalacz: solipsysta, gdy tekst o zombie dojdzie do środka ekranu; krótki ekran lepki, potem tekst płynie dalej
   const lz = cl((scrollY - zombie.offsetTop) / Math.max(1, zombie.offsetHeight - H));
-  // ekran solipsysty stoi przez pierwszą część swojego przewijania, potem przewijanie przesuwa go w prawo przez inne umysły
-  PAN = STORY ? sm(cl((lz - .28) / .64)) : 0;
-  solTor.style.transform = PAN > 0 ? 'translateX(' + (-PAN * TOR_D).toFixed(1) + 'px)' : '';
+  // ekran solipsysty stoi, póki Ockham tnie, potem przewijanie przesuwa go w prawo przez las, aż przeniknie go ekran osnów
+  PAN = STORY ? lasKamera().p : 0;
+  solTor.style.transform = PAN > 0 ? 'translateX(' + (-PAN * DROGA()).toFixed(1) + 'px)' : '';
   if (STORY && PAN > .04 && SOL.t0 && !OCK.start && !CICHO) ockStart();
+  if (STORY && LASD.t0 && !LASD.petla && lasRysuj(now)) lasStart();
   if (scrollY >= zombie.offsetTop - H * .2 && !SOL.t0) { if (CICHO) zakonczSol(); else SOL.t0 = now; }
   solKlasy(now);
   AKT = 0;
@@ -2749,6 +2853,7 @@ function frame() {
     for (const p of P3) { if (p.wn || !(p.ea > .3) || !(p.vis > .6) || !p.reg) continue; const d = Math.hypot(p.ex - LUPA.x, p.ey - LUPA.y); if (d < b) { b = d; LUPA.reg = p.reg; } }
   }
   if (c) { krok(dt, c, now); wiazka(dt, c, now); oko(dt, c, now); }
+  if (c && LD.w > .5 && !CICHO) omiata(dt);
   const wid = !!c && !IS.dom;
   const PCH = wid && c.id !== 'dom' && c.id !== 'wiki' && (!c.rail || c.id.startsWith('start-kolo')) ? (c.id === 'start-nurkuje' ? (MOB ? 40 : 58) : MOB ? 22 : 30) : 0;
   if (knotLogo) knotLogo.style.opacity = wid ? '0' : '';
@@ -2924,6 +3029,9 @@ function frame() {
   }
   // osnowy: tor jedzie w bok; po osnowach nici zostają, jak są
   tor.style.transform = 'translateX(' + LN.off + 'px)';
+  // ekran osnów wyłania się z lasu: niewidoczny, póki nie stanie, potem przenika las, a mnisi stają tam, gdzie zeszły cztery istoty
+  OSN_OP = STORY ? cl(-LN.rtop / (H * .35)) : 1;
+  if (osnEkran) osnEkran.style.opacity = OSN_OP < 1 ? OSN_OP.toFixed(3) : '';
   // nazwy badaczy zapalają się pod mnichami, gdy wjeżdżają osnowy; zdanie przed osnowami nie niesie już nazw dyscyplin, które leciały
   // pod mnichów (jego zdania z 2026-12-05)
   const gD = cl((H * .75 - LN.rtop) / (H * .75));
@@ -2955,8 +3063,8 @@ function frame() {
     });
     g2.globalCompositeOperation = 'lighter'; g2.globalAlpha = 1;
     for (const b of wiazki) {
-      if (b.o < .02) continue; const c = hex(OSN[b.k]), gr = g2.createRadialGradient(b.x, b.y, 2, b.x, b.y, b.len);
-      gr.addColorStop(0, 'rgba(' + c + ',' + .2 * b.o + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+      if (b.o * OSN_OP < .02) continue; const c = hex(OSN[b.k]), gr = g2.createRadialGradient(b.x, b.y, 2, b.x, b.y, b.len);
+      gr.addColorStop(0, 'rgba(' + c + ',' + .2 * b.o * OSN_OP + ')'); gr.addColorStop(1, 'rgba(' + c + ',0)');
       g2.fillStyle = gr; g2.beginPath(); g2.moveTo(b.x, b.y); g2.arc(b.x, b.y, b.len, b.a - b.half, b.a + b.half); g2.closePath(); g2.fill();
     }
     slowaO.forEach((w, i) => {

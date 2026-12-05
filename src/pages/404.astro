@@ -45,6 +45,7 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
 <script>
   import MS from '../karty/mozg-startowy.json';
   import { iskraKursu } from '../karty/iskra.js';
+  import { okoWSpanie } from '../iskra/oko.js';
   // przełącznik Animacje: ta sama obsługa co na kartach (strona nie ma akapitu kursu, więc iskraKursu tylko go podpina)
   iskraKursu();
   // Głowa frenologiczna: popiersie z polami zdolności, a pod nim mózg strony startowej z boku, w ziarnie swoich sieci. Iskra, kropka nad ı
@@ -61,7 +62,10 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
     // miejsce w układzie ryciny: logo leży nad nią, więc jego współrzędne są ujemne
     const doRyciny = (el: HTMLElement) => { const a = el.getBoundingClientRect(), f = fig.getBoundingClientRect(); return [a.left + a.width / 2 - f.left, a.top + a.height / 2 - f.top]; };
     const postaw = () => { const f = fig.getBoundingClientRect(); isk.style.left = (f.left + scrollX + IS.x - S / 2) + 'px'; isk.style.top = (f.top + scrollY + IS.y - S / 2) + 'px'; };
-    const mrugnij = () => { isk.classList.add('mruga'); setTimeout(() => isk.classList.remove('mruga'), 150); };
+    // to samo oko co na stronie startowej: patrzy tam, dokąd leci, a przy stuknięciu w nazwę w dół, na nią
+    const oko = okoWSpanie(isk, cicho), mrugnij = () => oko.mrugnij();
+    let okX = 0, okY = 0;
+    const spojrz = () => { const dx = IS.x - okX, dy = IS.y - okY; okX = IS.x; okY = IS.y; if (Math.hypot(dx, dy) > .6) { oko.patrz(Math.atan2(dy, dx), 1); oko.zrenica(1.18); } else if (IS.faza !== 'leci') { oko.patrz(Math.PI / 2, .7); oko.zrenica(1.08); } };
     const cv = fig.querySelector('canvas') as HTMLCanvasElement, g = cv.getContext('2d')!;
     const tagi = Array.from(fig.querySelectorAll('.fren-tag')) as HTMLElement[];
     const COL: Record<number, number[]> = { 2: [238, 107, 111], 3: [249, 215, 128], 4: [229, 142, 118], 5: [246, 153, 89], 6: [169, 178, 111], 7: [187, 111, 178], 8: [111, 179, 168], 9: [143, 163, 219] };
@@ -168,7 +172,7 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
         const [tx, ty] = IS.cel; IS.x = tx; IS.y = ty + Math.sin(Math.PI * Math.min(1, t / 260)) * 7;
         if (t > 260) { pekaj(KOL[nr], now); nr++; if (nr % 4 === 0) mrugnij(); nastepna(now); }
       } else if (IS.faza === 'dom') { isk.classList.remove('widac'); if (knot) knot.style.visibility = ''; IS.faza = 'w_logo'; stoi = true; }
-      if (IS.faza !== 'w_logo') postaw();
+      if (IS.faza !== 'w_logo') { postaw(); spojrz(); }
     }
     function nastepna(now: number) {
       IS.x0 = IS.x; IS.y0 = IS.y; IS.t0 = now; IS.faza = 'leci';

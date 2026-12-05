@@ -311,6 +311,8 @@
 .wk-kurs .wk-p{position:relative;margin:0}
 .wk-iskra{position:absolute;z-index:30;border-radius:50%;background:#f0c060;box-shadow:0 0 0 1.5px #0e0d0b,0 0 0 2.5px rgba(240,192,96,.9),0 0 9px 3px rgba(240,192,96,.45);pointer-events:none;opacity:0;transition:transform .12s ease}
 .wk-iskra.widac{opacity:1}
+/* kropka z okiem (src/iskra/oko.js): oko rysuje płótno w środku, sama kropka nie ma już wypełnienia ani obwódki */
+.wk-iskra.wk-oko{background:none;box-shadow:none;border-radius:0}
 .wk-iskra.mruga{transform:scaleY(.15)}
 html.roj-cicho .wk-kurs::before{transition:none}
 /* bez animacji nic się nie rusza, przejścia CSS też nie (jego słowa, 2026-11-10: *Animations off should switch off all animations*) */
