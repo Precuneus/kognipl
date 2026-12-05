@@ -102,7 +102,7 @@ for (let i = 0; DRZEWA.length < 70 && i < 300; i++) {
   if (.5 + c * (.5 + .7 * z) < .8) continue;  // na początku przejazdu pnie stoją dopiero na prawo od solipsysty
   DRZEWA.push({ z, c, w: +(.9 + 5 * z * (.7 + .6 * los(i, 13))).toFixed(2) });
 }
-const LAS_D = { i: ISTOTY.map((x) => x.dane), p: DRZEWA.map((d) => ({ z: d.z, c: d.c })) };
+const LAS_D = { i: ISTOTY.map((x) => x.dane), p: DRZEWA.map((d) => ({ z: d.z, c: d.c, w: d.w })), k: GRUPY.map((g) => g.kolor) };
 // osnowy: wysokość każdej nici (vh) i miejsce jej mnicha (vw)
 const YN_VH = [30, 48, 66, 84], MNICH_X = [17, 23, 11, 20];
 // słowa osnów na różnych wysokościach nad swoją osnową: 24 px plus 0 do 10 vh, rozrzucone, a nie po kolei
@@ -341,12 +341,12 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* zombie i solipsysta: ekran lepki, postać odsłania iskra */
 /* ekran solipsysty stoi, póki Ockham tnie, potem przewijanie przesuwa go w prawo przez inne umysły (jego słowa, 2026-12-05: *we start moving
    to right from this point*; przedtem jechał z przewijaniem w górę i trzymał 115vh, 2026-10-23) */
-.roj-st.lepkie{display:block;height:470vh;padding:0}
+.roj-st.lepkie{display:block;height:375vh;padding:0}
 /* osnowy zachodzą na koniec ekranu solipsysty: ich ekran staje, zanim tamten odjedzie, i przenika go przez 35vh przewijania, więc przejazd
    w prawo trwa od lasu do końca osnów bez przewijania w górę (jego słowa, 2026-12-05: *start the scrolling right animation from below, we cut the
    middle*) */
 .roj-st.lepkie + .roj-st.poziom{margin-top:-135vh}
-.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:110vw;top:16vh;width:min(40vw,560px);max-width:none}
+.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:102vw;top:16vh;width:min(40vw,560px);max-width:none}
 .roj-lepki{position:sticky;top:0;height:100vh;overflow:hidden}
 /* ekrany osnów i solipsysty stoją, bo przewijanie przesuwa po nich tor w bok */
 .roj-sol-tor{position:relative;height:100%;display:flex;align-items:center;padding:0 56px 0 8vw;will-change:transform}
@@ -392,7 +392,9 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* mgła na wysokości ziemi: pnie stoją przed nią jak sylwetki, dalekie przepuszczają jej więcej niż bliskie */
 .roj-las{position:fixed;inset:0;pointer-events:none;opacity:0;overflow:hidden}
 .roj-las::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 130% 34% at 50% 50%,rgba(78,86,96,.17),rgba(78,86,96,.05) 55%,transparent 80%)}
-.roj-pien{position:absolute;left:0;top:0;width:calc(var(--w) * var(--ws,1) * 1vh);margin-left:calc(var(--w) * var(--ws,1) * -.5vh);height:calc((26 + 64 * var(--z)) * 1vh);background:linear-gradient(to bottom,#050403 40%,rgba(5,4,3,0) 82%),linear-gradient(90deg,rgba(255,206,145,var(--ll,0)) 0,rgba(255,206,145,calc(var(--ll,0) * .3)) 20%,#050403 46%,#050403 54%,rgba(255,206,145,calc(var(--lr,0) * .3)) 80%,rgba(255,206,145,var(--lr,0)) 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);opacity:calc(.25 + .75 * var(--z));will-change:transform}
+.roj-pien{position:absolute;left:0;top:0;width:calc(var(--w) * var(--ws,1) * 1vh);margin-left:calc(var(--w) * var(--ws,1) * -.5vh);height:calc((26 + 64 * var(--z)) * 1vh);background:linear-gradient(to bottom,#050403 40%,rgba(5,4,3,0) 82%),linear-gradient(90deg,rgba(255,206,145,var(--ll,0)) 0,rgba(255,206,145,calc(var(--ll,0) * .3)) 20%,#050403 46%,#050403 54%,rgba(255,206,145,calc(var(--lr,0) * .3)) 80%,rgba(255,206,145,var(--lr,0)) 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);opacity:calc((.25 + .75 * var(--z)) * var(--pn,1));will-change:transform}
+.roj-las::before{opacity:var(--pn,1)}
+.roj-las-sciezki{position:absolute;left:0;top:0;z-index:150;pointer-events:none}
 .roj-istota{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
 .roj-istota-f{--h:16;position:absolute;bottom:0;left:-3.6vh;height:16vh;aspect-ratio:100/222;transform-origin:50% 100%}
 .roj-istota-c{position:relative;height:100%}
@@ -464,7 +466,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
   .roj-mnich-nazwa{font-size:11px}
   .roj-st.poziom,.roj-st.lepkie{padding:0!important}
   .roj-sol-tor{padding:22vh 20px 0!important;align-items:flex-start}
-  .roj-st.lepkie .roj-t.roj-mierz{left:104vw;top:20vh;width:88vw}
+  .roj-st.lepkie .roj-t.roj-mierz{left:102vw;top:20vh;width:88vw}
   .roj-las{--ws:.55}
   .roj-ock{height:11vh}
   .roj-sol{position:relative;left:auto;top:auto;transform:none;width:92vw;height:30vh;margin:3vh auto 0!important}
@@ -1883,14 +1885,59 @@ const pnie = $$('.roj-pien'), istoty = $$('.roj-istota').map((el, i) => ({ el, f
 const LASD: any = { t0: 0, petla: false };
 const parz = (z: number) => .5 + .7 * z;          // dalekie przesuwają się wolniej niż bliskie
 const ziemia = (z: number) => (.26 + .64 * z) * H;  // ziemia na głębokości z: daleko wysoko, blisko nisko
-const DROGA = () => (MOB ? 3 : 2.4) * W;           // droga ekranu solipsysty w px
+const DROGA = () => (MOB ? 2 : 1.6) * W;           // droga ekranu solipsysty w px (jego słowa, 2026-12-05: *forrest should be shorter*; przedtem 2,4 i 3 szerokości ekranu)
+// Ścieżki przez las (jego słowa, 2026-12-05: *the lines can be lines within the forest, curved and partly obscured... and the beings
+// start walking them and after a moment they form the 4 lines as in the older part of the animation*). Cztery ścieżki w kolorach
+// dyscyplin wiją się po ziemi lasu, każda w głąb i z powrotem wokół głębokości swojej osnowy; bliższe pnie je zasłaniają. Czterech, którzy
+// zostają, wchodzi na swoje ścieżki i idzie nimi w prawo. Kiedy schodzą na miejsca mnichów, ścieżki prostują się w cztery osnowy,
+// a pnie gasną: po uformowaniu linii drzew już nie ma (jego słowa: *there should be no trees aftter the lines form*).
+const sciezki = document.createElement('canvas'); sciezki.className = 'roj-las-sciezki'; las.appendChild(sciezki);
+const gs = sciezki.getContext('2d')!;
+const SC: any = { klucz: '', w: 0, h: 0, pn: -1, ukryte: false };
+const SC_ZT = YN.map((f) => (f - .26) / .64);
+// każda ścieżka wije się wokół własnej głębokości w lesie i mieści się w nim cała, więc nigdzie nie załamuje się na jego brzegu
+const SC_C = [.2, .38, .6, .79], SC_A = [.14, .17, .17, .15];
+const scZ = (k: number, u: number) => SC_C[k] + SC_A[k] * (.74 * Math.sin(u * (6 + k * 1.1) + k * 1.9) + .26 * Math.sin(u * (13 + k * 1.7) + k * .7));
+const PN_X: number[] = [], PN_L: number[] = [], PN_P: number[] = [];
+function sciezkiRysuj(p: number, e: number, c: number, X: number, D: number, pnieW: number[][], pn: number) {
+  const w = sm(cl((p - .1) / .18)) * (1 - c);
+  const klucz = X.toFixed(1) + '|' + e.toFixed(3) + '|' + w.toFixed(3) + '|' + W + '|' + H + '|' + pn.toFixed(2);
+  if (klucz === SC.klucz) return;
+  SC.klucz = klucz;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (SC.w !== W || SC.h !== H) { SC.w = W; SC.h = H; sciezki.width = Math.round(W * dpr); sciezki.height = Math.round(H * dpr); sciezki.style.width = W + 'px'; sciezki.style.height = H + 'px'; }
+  gs.setTransform(dpr, 0, 0, dpr, 0, 0); gs.clearRect(0, 0, W, H);
+  if (w < .01 || !LAS.k) return;
+  const N = 220, u0 = (X - W) / D, u1 = (X + W) / D;
+  gs.lineCap = 'round'; gs.lineJoin = 'round';
+  for (let k = 0; k < 4; k++) {
+    const xs: number[] = [], ys: number[] = [], wid: boolean[] = [];
+    for (let i = 0; i <= N; i++) {
+      const u = u0 + (u1 - u0) * i / N, z = SC_ZT[k] + (scZ(k, u) - SC_ZT[k]) * (1 - e), x = W * .5 + (u * D - X) * parz(z);
+      let v = x > -20 && x < W + 20;
+      if (v && pn > .05) for (const t of pnieW) if (t[2] > z + .02 && Math.abs(x - t[0]) < t[1]) { v = false; break; }
+      xs.push(x); ys.push(ziemia(z)); wid.push(v);
+    }
+    for (const [lw, al] of [[6, .09], [1.4, .7]]) {
+      gs.strokeStyle = LAS.k[k]; gs.lineWidth = lw; gs.globalAlpha = al * w * (.45 + .55 * e); gs.beginPath();
+      let pen = false;
+      for (let i = 0; i <= N; i++) {
+        if (!wid[i]) { pen = false; continue; }
+        if (pen) gs.lineTo(xs[i], ys[i]); else { gs.moveTo(xs[i], ys[i]); pen = true; }
+      }
+      gs.stroke();
+    }
+  }
+}
 function lasPokaz() { if (LASD.t0) return; LASD.t0 = performance.now(); las.classList.add('widac', 'plonie'); lasStart(); }
 function lasStart() { if (LASD.petla || CICHO) return; LASD.petla = true; requestAnimationFrame(lasKrok); }
 function lasKrok(now: number) { if (lasRysuj(now)) requestAnimationFrame(lasKrok); else LASD.petla = false; }
 // kamera: przytrzymanie, przejazd ekranu solipsysty (p), przenikanie w osnowy (c), potem tor osnów
 function lasKamera() {
   const zr = zombie.getBoundingClientRect(), R = Math.max(1, zr.height - H), lz = cl(-zr.top / R), lzO = 1 - (.35 * H) / R;
-  const p = cl((lz - .19) / Math.max(.01, lzO - .19)), c = cl((lz - lzO) / Math.max(.01, 1 - lzO));
+  // ekran stoi przez pierwsze 70% wysokości okna swojego przewijania, jak przed skróceniem lasu
+  const stop = Math.min(.5, .7 * H / R);
+  const p = cl((lz - stop) / Math.max(.01, lzO - stop)), c = cl((lz - lzO) / Math.max(.01, 1 - lzO));
   const orr = poziom.getBoundingClientRect(), pt = cl(cl(-orr.top / Math.max(1, orr.height - H)) / .78);
   return { zr, orr, p, c, X: orr.top <= 0 ? DROGA() + pt * 2 * W : p * DROGA() };
 }
@@ -1899,18 +1946,23 @@ function lasRysuj(now: number): boolean {
   const { zr, orr, p, c, X } = lasKamera();
   // las widać od chwili, gdy zostają inne umysły, aż ekran osnów odjedzie w górę; nad ekranem solipsysty gaśnie
   const wej = LASD.t0 ? (CICHO ? 1 : sm(cl((now - LASD.t0) / 1400))) : 0, op = wej * cl(1 - zr.top / (H * .3)) * cl(orr.bottom / H);
-  las.style.opacity = op.toFixed(3);
-  if (op < .003) return false;
+  // kiedy ekran osnów przeniknie las do końca, lasu już nie ma i jego pętla staje (przedtem biegła przez cały ekran osnów)
+  const opS = c >= 1 ? '0' : op.toFixed(3);
+  if (las.style.opacity !== opS) las.style.opacity = opS;
+  if (op < .003 || c >= 1) return false;
   const t = CICHO ? 0 : (now - LASD.t0) / 1000, D = DROGA(), mh = H * (MOB ? .11 : .15), zrodla: number[][] = [];
   for (const s of istoty) {
     const d = s.d;
     // błądzenie: w bok i w głąb, każda istota swoim rytmem; idzie w stronę, w którą się porusza
-    const ph = t * d.fx + d.f1, wx = Math.sin(ph) * d.ax * W;
-    let z = Math.min(1, Math.max(.12, d.z + Math.sin(t * d.fz + d.f2) * d.az)), prawo = Math.cos(ph) > 0;
+    // czterech, którzy zostają, wchodzi na swoje ścieżki (wk) i idzie nimi w prawo, coraz dalej, im dalej jedzie ekran
+    const wk = d.m >= 0 ? sm(cl((p - .22) / .2)) : 0, uu = d.u + (d.m >= 0 ? .1 * cl((p - .22) / .6) : 0);
+    const ph = t * d.fx + d.f1, wx = Math.sin(ph) * d.ax * W * (1 - wk);
+    let z = Math.min(1, Math.max(.12, d.z + Math.sin(t * d.fz + d.f2) * d.az)), prawo = wk > .5 || Math.cos(ph) > 0;
+    if (wk > 0) z += (scZ(d.m, uu) - z) * wk;
     // ci, którzy nie zostają, odchodzą w głąb lasu i gasną, gdy ekran jedzie dalej
     const odejdz = d.m < 0 ? sm(cl((p - .5) / .32)) : 0;
     z *= 1 - odejdz * .75;
-    let x = W * .5 + (d.u * D - X) * parz(z) + wx, y = ziemia(z), h = H * (.04 + .12 * z);
+    let x = W * .5 + (uu * D - X) * parz(z) + wx, y = ziemia(z), h = H * (.04 + .12 * z);
     // czterech zostaje: schodzą na swoje ścieżki tam, gdzie stoją mnisi osnów, i stają zwróceni w prawo
     const mn = d.m >= 0 ? mnisi[d.m] : null;
     if (mn) {
@@ -1926,18 +1978,30 @@ function lasRysuj(now: number): boolean {
     s.nz.style.opacity = cl((sk - .4) / .3).toFixed(2);
     if (o > .02) zrodla.push([x, z, o]);
   }
-  // mnisi osnów też świecą na pnie, gdy ich ekran przeniknie las
-  const oo = cl(-orr.top / (H * .35));
-  if (oo > .02) mnisi.forEach((mn) => { const r = mn.getBoundingClientRect(); zrodla.push([r.left + r.width / 2, (r.bottom / H - .26) / .64, oo * +(mn.style.opacity || 1)]); });
-  pnie.forEach((pn, i) => {
-    const d = LAS.p[i], x = W * .5 + (d.c * W - X) * parz(d.z);
-    if (x < -90 || x > W + 90) { if (pn.style.visibility !== 'hidden') pn.style.visibility = 'hidden'; return; }
-    pn.style.visibility = '';
-    let L = 0, P = 0;
-    for (const [sx, sz, so] of zrodla) { const dx = sx - x, f = so * Math.exp(-(dx * dx) / (H * H * .06) - ((sz - d.z) ** 2) / .05); if (dx < 0) L += f; else P += f; }
-    pn.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
-    pn.style.setProperty('--ll', Math.min(.42, L * .5).toFixed(3)); pn.style.setProperty('--lr', Math.min(.42, P * .5).toFixed(3));
-  });
+  // ścieżki prostują się w osnowy razem z zejściem czterech na miejsca mnichów (e); pnie gasną w tym czasie
+  const e = sm(cl((p - .58) / .4)), pn = 1 - sm(cl((e - .3) / .6));
+  if (Math.abs(pn - SC.pn) > .004) { SC.pn = pn; las.style.setProperty('--pn', pn.toFixed(3)); }
+  const pnieW: number[][] = [];
+  if (pn < .01) { if (!SC.ukryte) { SC.ukryte = true; pnie.forEach((pn2) => { pn2.style.visibility = 'hidden'; }); } }
+  else {
+    SC.ukryte = false;
+    const ws = (MOB ? .55 : 1) * H / 200;
+    pnie.forEach((pn2, i) => {
+      const d = LAS.p[i], x = W * .5 + (d.c * W - X) * parz(d.z);
+      if (x < -90 || x > W + 90) { if (pn2.style.visibility !== 'hidden') pn2.style.visibility = 'hidden'; return; }
+      if (pn2.style.visibility) pn2.style.visibility = '';
+      pnieW.push([x, d.w * ws, d.z]);
+      let L = 0, P = 0;
+      for (const [sx, sz, so] of zrodla) { const dx = sx - x, f = so * Math.exp(-(dx * dx) / (H * H * .06) - ((sz - d.z) ** 2) / .05); if (dx < 0) L += f; else P += f; }
+      // styl pnia zmienia się tylko wtedy, kiedy zmienia się to, co widać: przesunięcie o ćwierć piksela, światło o trzy setne
+      // (przedtem każdy pień dostawał nowe tło w każdej klatce, więc przeglądarka malowała je wszystkie od nowa)
+      const xr = Math.round(x * 4) / 4, l = Math.round(Math.min(.42, L * .5) / .03) * .03, r = Math.round(Math.min(.42, P * .5) / .03) * .03;
+      if (PN_X[i] !== xr) { PN_X[i] = xr; pn2.style.transform = 'translateX(' + xr + 'px)'; }
+      if (PN_L[i] !== l) { PN_L[i] = l; pn2.style.setProperty('--ll', l.toFixed(2)); }
+      if (PN_P[i] !== r) { PN_P[i] = r; pn2.style.setProperty('--lr', r.toFixed(2)); }
+    });
+  }
+  sciezkiRysuj(p, e, c, X, D, pnieW, pn);
   return !CICHO;
 }
 // gdy ekran jedzie w prawo, Iskra staje na „mierzone”, póki to zdanie jest na ekranie, potem na imieniu istoty najbliżej środka ekranu
