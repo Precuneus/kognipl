@@ -63,8 +63,8 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 <style is:global>
 .sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
 .sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:var(--pod-naglowkiem) 0 12px;box-sizing:border-box}   /* the site's one gap under the header */
-.sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
-.sym #vB{grid-column:2;grid-row:1/3}.sym #vF{grid-column:1;grid-row:1}.sym .stage .ex{grid-column:1;grid-row:2}   /* the figure on the left with the narration under it, the brain on the right (his, 2026-12-05) */   /* the figure's window gives its lower part to the narration (his, 2026-12-04) */
+.sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
+.sym #vB{grid-column:2;grid-row:1}.sym #vF{grid-column:1;grid-row:1/3}.sym .stage .ex{grid-column:2;grid-row:2}   /* the figure in a narrow window on the left, the brain large on the right with the narration under it (his, 2026-12-05) */   /* the figure's window gives its lower part to the narration (his, 2026-12-04) */
 .sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
 .sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
 .sym #vB canvas{cursor:grab}
@@ -94,7 +94,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .sym-tytul{flex:none;margin:0;max-width:19em;font:500 11.5px/1.3 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:#a09888}   /* the page's name in the letters of the Atlas's label */
 .sym .grupa{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 /* the player under the brain: the time as the viewer sees it, the parts as chapters as wide as they last on screen; the part's name and its loop under the figure */
-.sym .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:8px 12px;align-items:center}
+.sym .bar{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 12px;align-items:center}
 .sym .gracz{display:flex;align-items:center;gap:10px;min-width:0}
 .sym .zegar{font:500 12px/1 var(--font-b);color:var(--fg2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.4em}
 .sym .os{position:relative;flex:1;min-width:100px;height:32px;cursor:pointer;touch-action:none;border-radius:6px}
@@ -2155,7 +2155,7 @@ function klatka(now) {
   // the cup: the figure's view closes in on the reaching hand from the reach to the set-down and opens again, in the direction the view
   // already has, since the scene's surprise is in the fingers; the controls keep the whole-body view, so a drag and the button work as before
   const zb = scena === 'kubek' && !mniejRuchu ? smooth((tl - 1.2) / 1.0) * (1 - smooth((tl - 5.1) / 1.0)) : 0, camF0 = camF.position.clone(), wLoz = scena === 'mysl' ? 1 - smooth((tl - 21.2) / 1.6) : 0;   // Poranek po imprezie: the view takes in the bed while the figure lies, and comes back as it sits up
-  if (wLoz > 0) { const T = fT.clone().lerp(new THREE.Vector3(-15, -70, 62), wLoz), d = camF0.clone().sub(fT); camF.position.copy(T).add(d.multiplyScalar(1 + 0.3 * wLoz)); camF.lookAt(T); camF.updateMatrixWorld(); }
+  if (wLoz > 0) { const T = fT.clone().lerp(new THREE.Vector3(8, -72, 40), wLoz), d = camF0.clone().sub(fT); camF.position.copy(T).add(d.multiplyScalar(1 + (innerWidth > 760 ? 0.8 : 0.3) * wLoz)); camF.lookAt(T); camF.updateMatrixWorld(); }
   if (zb > 0) { const T = fT.clone().lerp(new THREE.Vector3(CHWYT.x * 0.7, CHWYT.y * 0.7, 112), zb), d = camF0.clone().sub(fT); camF.position.copy(T).add(d.multiplyScalar(1 - 0.44 * zb)); camF.lookAt(T); camF.updateMatrixWorld(); }
   if (scena !== 'kuchnia') skrzydla.visible = false;
   if (scena === 'kubek') rysujStol(tl, p); else if (scena === 'kuchnia') rysujKuchnie(tl, p); else if (scena === 'wstawac') rysujKrzeslo(); else if (scena === 'mysl') rysujMysl(tl, p); else { rysujPodloge(tl); stol.visible = kubek.visible = false; } rysujPostac(p); ustawSkore(p); ustaw(cien, konczyny(pp)); cien.material.opacity = 0.3 * W('P');
