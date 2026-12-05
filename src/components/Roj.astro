@@ -150,12 +150,13 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
     <div class="roj-lepki"><div class="roj-sol-tor">
       <div class="roj-t">
         <p class="roj-duze" set:html={md(T.zombie[0])} />
-        <p set:html={md(T.zombie[1])} />
+        <p set:html={md(T.zombie[1]).replace('brzytwa Ockhama', '<span class="roj-ock-zrodlo">brzytwa Ockhama</span>')} />
         <div class="roj-sol">
-          <div class="roj-chmura">{CHMURA.map((w, i) => <span class={'c' + i + (w === 'inne umysły' ? ' zostaje-w' : '')} style={'--i:' + i}><span class="pol">{w}</span><span class="pol d" aria-hidden="true">{w}</span><span class="ciecie" aria-hidden="true"></span></span>)}</div>
+          <div class="roj-chmura">{CHMURA.map((w, i) => <span class={'c' + i + (w === 'inne umysły' ? ' zostaje-w' : '')} style={'--i:' + i}><span class="pol">{w}</span><span class="pol d" aria-hidden="true">{w}</span></span>)}</div>
           <div class="roj-sol-p"><div class="roj-sol-snop"></div><div class="roj-sol-obrot" set:html={postac('sol')} /><span class="roj-sol-nazwa">solipsysta</span></div>
           <div class="roj-ock" aria-hidden="true"><div class="roj-ock-c" set:html={OCKHAM} /><span class="roj-ock-nazwa">Ockham</span></div>
           <div class="roj-ock-brz" aria-hidden="true" set:html={BRZYTWA} />
+          <svg class="roj-ock-slad" aria-hidden="true"><path /></svg>
         </div>
       </div>
       <div class="roj-umysly" aria-hidden="true">{UMYSLY.map((u, i) => <div class="roj-umysl" style={'left:' + u.x + '%;top:calc(' + u.y + 'vh - ' + u.h + 'vh);--h:' + u.h + ';--a:' + u.a + ';--d:' + u.d + 's;--o:' + u.o + 's;--w:' + u.w + 's;--cs:' + u.snop}><div class={'roj-umysl-obr' + (u.prawo ? ' prawo' : '')}><div class="roj-umysl-snop"></div><div class="roj-umysl-c" set:html={postac('u' + i, u.kolor)} /></div><div class="roj-umysl-nazwa"><span style={'color:' + u.kolor}>{u.nazwa}</span></div></div>)}</div>
@@ -355,23 +356,27 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-chmura > span.widac{opacity:.6}
 .roj-chmura > span.widac.lit{opacity:.95;color:#ffe2a8;text-shadow:0 0 10px rgba(255,201,120,.55)}
 /* słowa po prawej solipsysty, w wachlarzu jego snopu */
-/* Ockham tnie słowo po linii środka liter: za brzytwą zostaje cięcie, połówki rozchodzą się i gasną; „inne umysły” zostają rozświetlone */
+/* Ockham tnie słowa jednym ruchem po linii środka liter: za brzytwą zostaje złoty ślad, połówki rozchodzą się i gasną; „inne umysły” zostają */
 .roj-chmura > span > span{opacity:1;font:inherit;color:inherit;transition:none}
 .roj-chmura .pol{position:relative;display:inline-block;clip-path:inset(-30% -5% 52% -5%);transition:transform 1s cubic-bezier(.2,.7,.3,1)}
 .roj-chmura .pol.d{position:absolute;left:0;top:0;clip-path:inset(48% -5% -30% -5%)}
 .roj-chmura .ciete > .pol{transform:translate(-3px,-8px) rotate(-3deg)}
 .roj-chmura .ciete > .pol.d{transform:translate(5px,11px) rotate(4deg)}
 .roj-chmura > span.ciete{opacity:0!important;transition:opacity 1s ease .8s}
-.roj-chmura .ciecie{position:absolute;left:0;top:50%;width:100%;height:1px;background:#ffe2a8;box-shadow:0 0 6px rgba(255,201,120,.8);transform:scaleX(0);transform-origin:100% 50%;opacity:0}
 .roj-chmura > span.zostaje{opacity:1!important;color:#ffe2a8;text-shadow:0 0 12px rgba(255,201,120,.7),0 0 24px rgba(255,201,120,.35)}
 /* Ockham: kontur nieco jaśniejszy od solipsysty, imię złote pod nim; idzie od słowa do słowa, brzytwa w ręce idzie z nim */
-.roj-ock{position:absolute;left:0;top:0;height:13vh;aspect-ratio:100/222;opacity:0;transition:opacity .8s ease,transform .42s cubic-bezier(.3,.7,.3,1);will-change:transform;z-index:1}
+.roj-ock{position:absolute;left:0;top:0;height:13vh;aspect-ratio:100/222;opacity:0;transform-origin:50% 100%;transition:opacity .8s ease,transform .42s cubic-bezier(.3,.7,.3,1);will-change:transform;z-index:1}
+/* „brzytwa Ockhama” w akapicie złoci się, gdy wychodzi z niej Ockham */
+.roj .roj-ock-zrodlo{transition:color .6s ease,text-shadow .6s ease}
+.roj .roj-ock-zrodlo.lit{color:var(--zloto);text-shadow:0 0 10px rgba(240,192,96,.5)}
+.roj-ock-slad{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.roj-ock-slad path{fill:none;stroke:#ffe2a8;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 3px rgba(255,201,120,.8))}
 .roj-ock-c{height:100%}
 .roj-ock .postac{--kontur:rgba(236,230,218,.62)}
 .roj-ock-nazwa{position:absolute;left:-80%;right:-80%;top:calc(100% + 4px);text-align:center;font:400 15px var(--font-display);letter-spacing:.04em;color:var(--zloto);white-space:nowrap}
 .roj-ock-brz{position:absolute;left:0;top:0;width:60px;height:21px;transform-origin:49px 14px;opacity:0;transition:opacity .8s ease,transform .42s cubic-bezier(.3,.7,.3,1);z-index:2;pointer-events:none}
 .roj-ock-brz svg{display:block;width:100%;height:100%;transform:scaleX(-1);overflow:visible}
-.roj-sol.ockham .roj-ock,.roj-sol.ockham .roj-ock-brz{opacity:1}
+.roj-sol.ockham .roj-ock,.roj-sol.brzytwa .roj-ock-brz{opacity:1}
 /* inne umysły: po trzy postacie każdej dyscypliny, każda ze świecą i małym snopem w swoją stronę, który wolno się kołysze */
 .roj-umysly{position:absolute;top:0;left:calc(100% - 20vw);width:170vw;height:100%;pointer-events:none}
 .roj-umysl{position:absolute;height:calc(var(--h) * 1vh);aspect-ratio:100/222;opacity:0;transition:opacity 1.4s ease var(--w)}
@@ -1739,19 +1744,21 @@ function snopKrok(now: number) {
   solSlowa.forEach((w, i) => {
     const lit = Math.abs(SNOP_K[i] - a) < .2;
     if (lit !== w.classList.contains('lit')) { w.classList.toggle('lit', lit); if (lit) w.classList.add('widac'); }
-    // słowo oświetlone świecą trafia do kolejki Ockhama
-    if (lit) ockDodaj(w);
+    // świeca obejrzała każde słowo: z „brzytwa Ockhama” wychodzi Ockham
+    if (lit) { OCK.obejrzane.add(w); if (OCK.obejrzane.size === solSlowa.length && !OCK.start) setTimeout(ockStart, 500); }
   });
   requestAnimationFrame(snopKrok);
 }
 // Ockham (jego słowa, 2026-12-05: *Lets personify Okham and make him use the blade on every word solipsysta is lighting. Only the word inne
-// umysły should stay*): franciszkanin z brzytwą idzie do każdego słowa, które oświetli świeca solipsysty, i przecina je po linii środka liter;
-// nad „inne umysły” brzytwa unosi się i opada, a słowo zostaje rozświetlone. Gdy zostaje samo, inne umysły zapalają swoje świece.
-const ock = $('.roj-ock'), ockBrz = $('.roj-ock-brz'), umysly = $('.roj-umysly'), umyslyN = $$('.roj-umysl-nazwa span'), solTor = $('.roj-sol-tor');
-const OCK: any = { q: [] as HTMLElement[], teraz: null, biegnie: false, byl: false, koniec: false, zrobione: new Set<HTMLElement>() };
+// umysły should stay*, potem *I want Okham to appear from this, move to the words and slide them in one go*): gdy świeca solipsysty obejrzy
+// każde słowo, z „brzytwa Ockhama” w akapicie wychodzi franciszkanin, idzie do chmury i przecina słowa jednym ruchem brzytwy po linii środka
+// liter, omijając „inne umysły”, które zostają rozświetlone. Potem inne umysły zapalają świece.
+const ock = $('.roj-ock'), ockBrz = $('.roj-ock-brz'), ockZrodlo = $('.roj-ock-zrodlo'), ockSlad = $('.roj-ock-slad path');
+const umysly = $('.roj-umysly'), umyslyN = $$('.roj-umysl-nazwa span'), solTor = $('.roj-sol-tor');
+const OCK: any = { obejrzane: new Set<HTMLElement>(), start: false, koniec: false };
 const ockWym = () => { const h = ock.offsetHeight; return [h * 100 / 222, h]; };
 const ockReka = (x: number, y: number) => { const [fw, fh] = ockWym(); return [x + .42 * fw, y + .486 * fh]; };
-const ockPx = (x: number, y: number, r: number) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r + 'deg)';
+const ockPx = (x: number, y: number, r: number) => 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg)';
 const ockSpocz = (x: number, y: number) => { const [hx, hy] = ockReka(x, y); return ockPx(hx - 49, hy - 14, -20); };
 function ockStan(x: number, y: number, odRazu = false, opuszczona = false) {
   if (odRazu) ock.style.transition = ockBrz.style.transition = 'none';
@@ -1759,50 +1766,73 @@ function ockStan(x: number, y: number, odRazu = false, opuszczona = false) {
   ock.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; ockBrz.style.transform = opuszczona ? ockPx(hx - 49, hy - 14, -72) : ockSpocz(x, y);
   if (odRazu) { void ock.offsetWidth; ock.style.transition = ockBrz.style.transition = ''; }
 }
-// miejsce Ockhama przy słowie, w układzie chmury solipsysty: ręka z brzytwą tuż za prawym końcem słowa, na wysokości środka liter
-function ockPrzy(w: HTMLElement) {
-  const sr = sol.getBoundingClientRect(), r = w.getBoundingClientRect(), [fw, fh] = ockWym(), mid = r.top + r.height / 2 - sr.top, R = r.right - sr.left;
-  return { x: R + 16 - .42 * fw, y: mid - .486 * fh, L: r.left - sr.left, R, mid };
-}
+// prostokąt elementu w układzie chmury solipsysty
+const wSol = (e: HTMLElement) => { const sr = sol.getBoundingClientRect(), r = e.getBoundingClientRect(); return { L: r.left - sr.left, R: r.right - sr.left, T: r.top - sr.top, B: r.bottom - sr.top, mid: (r.top + r.bottom) / 2 - sr.top }; };
+// miejsce Ockhama przy słowie: ręka tuż za prawym końcem słowa, na wysokości środka liter
+function ockPrzy(w: HTMLElement) { const q = wSol(w), [fw, fh] = ockWym(); return { x: q.R + 16 - .42 * fw, y: q.mid - .486 * fh }; }
 // gdy czytelnik przewija dalej, zanim Ockham skończy, kończy szybciej
-const ockTempo = () => (PAN > .02 ? .3 : 1);
+const ockTempo = () => (PAN > .02 ? .35 : 1);
 const czekaj = (ms: number) => new Promise((ok) => setTimeout(ok, ms * ockTempo()));
-async function ockTnij(w: HTMLElement) {
-  const p = ockPrzy(w);
-  if (!OCK.byl) { OCK.byl = true; ockStan(p.x, p.y, true); sol.classList.add('ockham'); await czekaj(600); }
-  else { ockStan(p.x, p.y); await czekaj(440); }
-  const sz = ockTempo(), [hx, hy] = ockReka(p.x, p.y), spocz = ockSpocz(p.x, p.y), gora = ockPx(hx - 49, hy - 30, 40);
-  if (w.classList.contains('zostaje-w')) {
-    ockBrz.animate([{ transform: spocz }, { transform: gora, offset: .3 }, { transform: gora, offset: .62 }, { transform: spocz }], { duration: 1100 * sz, easing: 'ease-in-out' });
-    await czekaj(560); w.classList.add('zostaje'); await czekaj(640);
-    return;
+// brzytwa w punkcie P toru ostrzem naprzód: punkt ostrza (20, 15) pudełka brzytwy leży w P, obrót wokół uchwytu (49, 14)
+const brzNa = (x: number, y: number, kat: number) => { const a = kat * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a); return ockPx(x - 49 - (c * -29 - sn), y - 14 - (sn * -29 + c), kat); };
+async function ockStart() {
+  if (OCK.start || OCK.koniec) return; OCK.start = true;
+  solSlowa.forEach((w) => w.classList.add('widac'));
+  const [fw, fh] = ockWym(), slowa = solSlowa.map((w) => ({ w, q: wSol(w), zost: w.classList.contains('zostaje-w') }));
+  // 1. „brzytwa Ockhama” złoci się, Ockham wyrasta z tych słów i idzie do prawego brzegu chmury, na wysokość pierwszego słowa
+  ockZrodlo.classList.add('lit');
+  const z = wSol(ockZrodlo), sx = (z.L + z.R) / 2 - fw / 2, sy = z.B - fh;
+  const maxR = Math.max(...slowa.map((o) => o.q.R)), cx = maxR + 22 - .42 * fw, cy = slowa[0].q.mid - .486 * fh;
+  const A = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) scale(.3)', B = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px) scale(1)';
+  ock.style.transition = 'none'; ock.style.transform = B; sol.classList.add('ockham'); void ock.offsetWidth; ock.style.transition = '';
+  ock.animate([{ transform: A, opacity: 0 }, { transform: A, opacity: 1, offset: .25 }, { transform: B, opacity: 1 }], { duration: 1500 * ockTempo(), easing: 'cubic-bezier(.4,0,.25,1)' });
+  ockStan(cx, cy, true); ock.style.transform = B;
+  await czekaj(1500);
+  sol.classList.add('brzytwa'); await czekaj(350);
+  // 2. jeden ruch: tor przez środki liter, słowo po słowie z góry na dół, każde w poprzek; „inne umysły” omija bokiem
+  const [hx, hy] = ockReka(cx, cy), P: number[][] = [[hx - 20, hy]];
+  const kiedy: [HTMLElement, number][] = []; let bok = 'R';
+  for (const o of slowa) {
+    const { L, R, mid } = o.q;
+    if (o.zost) { P.push(bok === 'R' ? [R + 18, mid] : [L - 18, mid]); continue; }
+    const a = bok === 'R' ? [R + 6, mid] : [L - 6, mid], b = bok === 'R' ? [L - 6, mid] : [R + 6, mid];
+    P.push(a); kiedy.push([o.w, P.length]); P.push(b); bok = bok === 'R' ? 'L' : 'R';
   }
-  const prawo = ockPx(p.R - 22, p.mid - 15, 0), lewo = ockPx(p.L - 40, p.mid - 15, 0);
-  ockBrz.animate([{ transform: spocz }, { transform: gora, offset: .24, easing: 'ease-in' }, { transform: prawo, offset: .4, easing: 'cubic-bezier(.5,0,.2,1)' }, { transform: lewo, offset: .76, easing: 'ease-out' }, { transform: spocz }], { duration: 1000 * sz });
-  (w.querySelector('.ciecie') as HTMLElement).animate([{ transform: 'scaleX(0)', opacity: .9 }, { transform: 'scaleX(1)', opacity: .9, offset: .6 }, { transform: 'scaleX(1)', opacity: 0 }], { duration: 800 * sz, delay: 400 * sz, fill: 'forwards' });
-  await czekaj(700); w.classList.add('ciete'); await czekaj(400);
-}
-function ockDodaj(w: HTMLElement) {
-  if (OCK.koniec || OCK.zrobione.has(w) || OCK.teraz === w || OCK.q.includes(w)) return;
-  OCK.q.push(w); ockBiegnij();
-}
-async function ockBiegnij() {
-  if (OCK.biegnie) return; OCK.biegnie = true;
-  while (OCK.q.length) { const w = OCK.q.shift(); OCK.teraz = w; await ockTnij(w); OCK.zrobione.add(w); OCK.teraz = null; }
-  OCK.biegnie = false;
-  if (OCK.zrobione.size >= solSlowa.length) ockKoniec();
+  const dl = [0]; for (let i = 1; i < P.length; i++) dl.push(dl[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const RAZEM = dl[dl.length - 1] || 1, T = (900 + RAZEM * .6) * ockTempo();
+  // kąt ostrza: ostrze patrzy w lewo, więc obrót to kierunek ruchu minus 180°, ciągły od punktu do punktu
+  const kat: number[] = []; let pk = -20;
+  for (let i = 0; i < P.length; i++) {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+    let k = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI - 180;
+    while (k - pk > 180) k -= 360; while (k - pk < -180) k += 360; kat.push(k); pk = k;
+  }
+  const kl = P.map((pt, i) => ({ transform: brzNa(pt[0], pt[1], kat[i]), offset: dl[i] / RAZEM * .86 + .07 }));
+  const spocz = ockSpocz(cx, cy);
+  ockBrz.animate([{ transform: spocz, offset: 0 }, ...kl, { transform: spocz, offset: 1 }], { duration: T / .86, easing: 'linear' });
+  // złoty ślad rysuje się za ostrzem i gaśnie
+  ockSlad.setAttribute('d', 'M' + P.map((pt) => pt[0].toFixed(1) + ' ' + pt[1].toFixed(1)).join(' L'));
+  ockSlad.style.strokeDasharray = String(RAZEM);
+  ockSlad.animate([{ strokeDashoffset: RAZEM, opacity: .95 }, { strokeDashoffset: 0, opacity: .95 }], { duration: T, delay: T / .86 * .07, easing: 'linear', fill: 'forwards' })
+    .finished.then(() => ockSlad.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 900, fill: 'forwards' }));
+  // słowo pęka, gdy ostrze przejdzie jego środek
+  for (const [w, i] of kiedy) setTimeout(() => w.classList.add('ciete'), (T / .86) * (((dl[i - 1] + dl[i]) / 2) / RAZEM * .86 + .07));
+  await new Promise((ok) => setTimeout(ok, T / .86));
+  slowa.forEach((o) => o.w.classList.add(o.zost ? 'zostaje' : 'ciete'));
+  await czekaj(300);
+  ockKoniec();
 }
 // zostaje samo „inne umysły”: Ockham staje przy nim z opuszczoną brzytwą, a inne umysły zapalają świece
 function ockKoniec(odRazu = false) {
   OCK.koniec = true;
   const z = solSlowa.find((w) => w.classList.contains('zostaje-w'));
-  if (z) { const p = ockPrzy(z), [fw] = ockWym(); ockStan(p.x + fw * .45 + 10, p.y, odRazu, true); }
+  if (z) { z.classList.add('zostaje'); const p = ockPrzy(z), [fw] = ockWym(); ockStan(p.x + fw * .45 + 10, p.y, odRazu, true); }
   umysly.classList.add('widac', 'plonie');
 }
 // bez animacji: słowa od razu przecięte, „inne umysły” rozświetlone, Ockham przy nich, inne umysły widać
 function ockOdRazu() {
   solSlowa.forEach((w) => w.classList.add(w.classList.contains('zostaje-w') ? 'zostaje' : 'ciete'));
-  OCK.zrobione = new Set(solSlowa); OCK.byl = true; sol.classList.add('ockham'); ockKoniec(true);
+  OCK.start = true; ockZrodlo.classList.add('lit'); sol.classList.add('ockham', 'brzytwa'); ockKoniec(true);
 }
 // gdy ekran jedzie w prawo, Iskra staje na imieniu innego umysłu najbliżej środka ekranu
 function umyslCel(): any {
@@ -2691,7 +2721,7 @@ function frame() {
   // ekran solipsysty stoi przez pierwszą część swojego przewijania, potem przewijanie przesuwa go w prawo przez inne umysły
   PAN = STORY ? sm(cl((lz - .28) / .64)) : 0;
   solTor.style.transform = PAN > 0 ? 'translateX(' + (-PAN * TOR_D).toFixed(1) + 'px)' : '';
-  if (STORY && PAN > .04 && SOL.t0 && !OCK.koniec && !CICHO) solSlowa.forEach(ockDodaj);
+  if (STORY && PAN > .04 && SOL.t0 && !OCK.start && !CICHO) ockStart();
   if (scrollY >= zombie.offsetTop - H * .2 && !SOL.t0) { if (CICHO) zakonczSol(); else SOL.t0 = now; }
   solKlasy(now);
   AKT = 0;
