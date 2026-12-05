@@ -1631,7 +1631,7 @@ const TLO_M = { dmA: [[0, 0.3], [2, 0.45], [9.5, 0.6], [10.6, 0.55], [11.4, 0.2]
 for (const k of Object.keys(TLO_M)) TLO_M[k] = TLO_M[k].map(([a, v]) => [pz(a), v]);
 const kf = (tab, x) => { if (x <= tab[0][0]) return tab[0][1]; for (let i = 1; i < tab.length; i++) if (x < tab[i][0]) { const [a0, v0] = tab[i - 1], [a1, v1] = tab[i]; return v0 + (v1 - v0) * smooth((x - a0) / (a1 - a0)); } return tab[tab.length - 1][1]; };
 // the thoughts: [from, to, drawing, network]; each in the frame its network lights
-const DYMKI = [[5.4, 9.8, 'impreza', 'Hip'], [13.8, 16.4, 'woda', 'VTA'], [16.6, 18.2, 'droga', 'cn'], [18.4, 20.4, 'wstanie', 'smn'], [20.5, 20.99, 'teraz', 'cn'], [25.6, 29.6, 'znajomi', 'dmpfc'], [42.2, 47.2, 'spacer', 'mpfc']].map((d) => [pz(d[0]), pz(d[1]), d[2], d[3]]);
+const DYMKI = [[5.4, 9.8, 'impreza', 'Hip'], [13.8, 16.4, 'woda', 'VTA'], [16.6, 18.2, 'droga', 'cn'], [18.4, 20.4, 'wstanie', 'smn'], [20.5, 20.99, 'teraz', 'cn'], [25.6, 29.6, 'znajomi', 'dmB'], [42.2, 47.2, 'spacer', 'dmA']].map((d) => [pz(d[0]), pz(d[1]), d[2], d[3]]);
 const RYS = { impreza: '<line x1="32" y1="3" x2="32" y2="12"/><circle cx="32" cy="25" r="13"/><path d="M19.6 21 H44.4 M19.6 29 H44.4 M32 12 V38 M25.5 13.8 Q20.5 25 25.5 36.2 M38.5 13.8 Q43.5 25 38.5 36.2"/><path d="M10 10 l1.8 4.2 l4.2 1.8 l-4.2 1.8 l-1.8 4.2 l-1.8 -4.2 l-4.2 -1.8 l4.2 -1.8 Z"/><path d="M54 30 l1.4 3.1 l3.1 1.4 l-3.1 1.4 l-1.4 3.1 l-1.4 -3.1 l-3.1 -1.4 l3.1 -1.4 Z"/><path d="M52 7 v6 M49 10 h6"/><path d="M9 36 v5 M6.5 38.5 h5"/>',
   woda: '<path d="M21 11 L24 40 H38 L41 11 Z"/><path d="M22.4 24 Q31 20.5 39.6 24"/><path d="M50 13 Q45.5 21 50 24 Q54.5 21 50 13 Z"/>',
   znajomi: '<circle cx="13" cy="27" r="8"/><circle cx="51" cy="27" r="8"/><circle cx="32" cy="22" r="11"/><circle cx="28" cy="20" r="1.2"/><circle cx="36" cy="20" r="1.2"/><path d="M27 26 Q32 30 37 26"/><path d="M9.5 29.5 Q13 32 16.5 29.5"/><path d="M47.5 29.5 Q51 32 54.5 29.5"/><circle cx="10.5" cy="25" r="0.9"/><circle cx="15.5" cy="25" r="0.9"/><circle cx="48.5" cy="25" r="0.9"/><circle cx="53.5" cy="25" r="0.9"/>',
@@ -1734,7 +1734,7 @@ const OPIS_M = {
 };
 const BEAT_M = (tl) => (tl < 10.5 ? 'impreza' : tl < 15.0 ? 'pragnienie' : tl < 20.86 ? 'plan' : tl < MY.kroki ? 'decyzja' : tl < pz(30.2) ? 'droga' : tl < MY.pije ? 'kubek' : tl < pz(41.0) ? 'lyk' : 'spacer');   // each caption changes with its part
 const zlotoM = (tl) => { const dd = DYMKI.find((x) => tl >= x[0] + 0.1 && tl < x[1] + 0.15); if (dd) return dd[3];
-  const b = BEAT_M(tl); return b === 'plan' ? (tl < 16.6 ? 'Hip' : 'cn') : b === 'decyzja' ? (tl < 20.97 ? 'cn' : 'smn') : { impreza: tl < 4.6 ? 'dmA' : 'Hip', pragnienie: 'sal', droga: tl < pz(24.6) ? 'Pu' : 'dmB', kubek: 'dan', lyk: tl < MY.lyk + 0.8 ? 'acc' : 'Hip', spacer: 'dmC' }[b]; };   // the gold follows what the moment is about
+  const b = BEAT_M(tl); return b === 'plan' ? (tl < 16.6 ? 'Hip' : 'cn') : b === 'decyzja' ? (tl < 20.97 ? 'cn' : 'smn') : { impreza: tl < 4.6 ? 'dmA' : 'Hip', pragnienie: 'sal', droga: tl < pz(24.6) ? 'smn' : 'dmB', kubek: 'dan', lyk: tl < MY.lyk + 0.8 ? 'sal' : 'Hip', spacer: 'dmA' }[b]; };   // the gold follows what the moment is about
 const STACJE_M = {
   dmA: ['rdzeń sieci domyślnej', 'W modelu rdzeń to część A sieci domyślnej z podziału Yeo i współpracowników na siedemnaście sieci. Według Andrews-Hanny i współpracowników (2010) rdzeń tworzą tylna część zakrętu obręczy i przednia przyśrodkowa kora przedczołowa, aktywne, kiedy badani podejmowali nacechowane emocjonalnie decyzje o sobie samych.'],   // [s:andrewshanna2010-core-and-two-subsystems]
   dmC: ['hipokampowa część sieci domyślnej', 'W modelu to część C sieci domyślnej z podziału Yeo i współpracowników na siedemnaście sieci, przedstawiająca podsystem przyśrodkowego płata skroniowego. Tworzą go hipokamp, kora przyhipokampowa, kora retrosplenialna, tylna część dolnego płacika ciemieniowego i brzuszno-przyśrodkowa kora przedczołowa, a jego mapa najbardziej odpowiadała mapom metaanaliz badań nad myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014).'],   // [s:andrewshanna2014-subsystem-regions-and-mtl-function]
@@ -1842,14 +1842,14 @@ const KLATKI = [
 for (const k of KLATKI) k[0] = pz(k[0]);
 // the names and the light: each structure is named and lit from the moment its flow reaches it until the shot moves on, a few at a time,
 // in the order they act, so the film opens on the figure and the brain and the names arrive one by one
-const NAZ_M = [['vis', 0.6, 3.0], ['smn', 1.2, 3.2], ['dmA', 2.2, 5.0], ['dmC', 3.2, 5.6], ['Hip', 4.8, 10.2], ['rsc', 5.4, 10.2], ['pcc', 5.9, 10.4], ['mpfc', 9.2, 10.6],
-  ['lt', 10.7, 12.2], ['VL', 11.1, 13.6], ['acc', 11.5, 14.6], ['sal', 11.6, 15.0], ['lim', 13.7, 15.4], ['VTA', 14.1, 16.0], ['NAC', 14.4, 16.2],
-  ['Hip', 15.4, 17.2], ['cn', 15.4, 21.6], ['dan', 16.9, 17.9], ['smn', 17.4, 30.4], ['GPi', 17.9, 20.9], ['STH', 20.7, 21.8], ['VL', 20.85, 22.9], ['Pu', 20.85, 24.8],
-  ['CbDN', 23.4, 26.0], ['ltc', 25.0, 29.6], ['tpj', 25.4, 29.4], ['dmpfc', 25.8, 29.8],
-  ['vis', 30.2, 31.6], ['dan', 30.5, 34.6], ['cn', 30.8, 33.0],
-  ['acc', 35.4, 38.8], ['sal', 35.6, 38.4],
-  ['pcc', 41.4, 47.6], ['mpfc', 41.8, 47.4], ['rsc', 42.4, 46.8], ['Hip', 42.8, 48.0], ['cn', 44.2, 46.6]].map((n) => [n[0], pz(n[1]), pz(n[2])]);
-NAZ_M.push(['VTA', MY.lyk + 0.2, MY.lyk + 1.6], ['NAC', MY.lyk + 0.3, MY.lyk + 1.6], ['Hip', MY.lyk + 0.6, MY.lyk + 2.8]);
+const NAZ_M = [['vis', 0.6, 3.0, 1], ['smn', 1.2, 3.2, 1], ['dmA', 2.2, 10.4], ['dmC', 3.2, 5.6], ['Hip', 4.8, 10.2], ['rsc', 5.4, 10.2, 1], ['pcc', 5.9, 10.4, 1], ['mpfc', 9.2, 10.6, 1],
+  ['lt', 10.7, 12.2], ['VL', 11.1, 13.6, 1], ['acc', 11.5, 14.6, 1], ['sal', 11.0, 15.0], ['lim', 13.7, 15.4, 1], ['VTA', 14.1, 16.0], ['NAC', 14.4, 16.2, 1],
+  ['Hip', 15.4, 17.2], ['cn', 15.4, 21.6], ['dan', 16.9, 17.9, 1], ['smn', 17.4, 30.4], ['GPi', 17.9, 20.9], ['STH', 20.7, 21.8, 1], ['VL', 20.85, 22.9, 1], ['Pu', 20.85, 24.8, 1],
+  ['CbDN', 23.4, 26.0, 1], ['dmB', 25.0, 29.8], ['ltc', 25.0, 29.6, 1], ['tpj', 25.4, 29.4, 1], ['dmpfc', 25.8, 29.8, 1],
+  ['vis', 30.2, 31.6, 1], ['dan', 30.5, 34.6], ['cn', 30.8, 33.0, 1],
+  ['acc', 35.4, 38.8, 1], ['sal', 35.6, 38.4],
+  ['dmA', 41.4, 47.6], ['pcc', 41.4, 47.6, 1], ['mpfc', 41.8, 47.4, 1], ['rsc', 42.4, 46.8, 1], ['Hip', 42.8, 48.0], ['cn', 44.2, 46.6, 1]].map((n) => [n[0], pz(n[1]), pz(n[2]), n[3]]);
+NAZ_M.push(['VTA', MY.lyk + 0.2, MY.lyk + 1.6, 1], ['NAC', MY.lyk + 0.3, MY.lyk + 1.6, 1], ['Hip', MY.lyk + 0.6, MY.lyk + 2.8]);
 const ALIAS_N = { VA: 'VL', MD: 'VL' };   // the thalamus under one name
 const wagaN = (id, tl) => { let w = 0; for (const n of NAZ_M) if (n[0] === id) w = Math.max(w, Math.min(smooth((tl - n[1] + 0.3) / 0.5), 1 - smooth((tl - n[2] + 0.2) / 0.5))); return w; };
 function herm(i, x, g) {   // monotone cubic Hermite through the keys: tangents by the weighted harmonic mean, zero where the track turns
@@ -1874,7 +1874,7 @@ function rezyserM(tl) {
   for (const [id, c] of Object.entries(DRKOD)) U.uDrF.value[c] = fokus(id);
   fokKory();
   if (reduce && i !== REZ.ki) { REZ.ki = i; REZ.strony = {}; REZ.naz = '*'; }   // with less motion each shot is cut to, so its names take their sides anew
-  const ids = NAZ_M.filter((n) => tl >= n[1] && tl < n[2]).map((n) => n[0]), kl = ids.join();   // the names of this moment
+  const ids = [...new Set(NAZ_M.filter((n) => !n[3] && tl >= n[1] && tl < n[2]).map((n) => n[0]))], kl = ids.join();   // the names of this moment
   if (kl !== REZ.naz) { REZ.naz = kl; const r = RECT.get(cB), xc = r ? r.left - SR.left + r.width / 2 : 0;
     for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
     RG.mysl.et = ids.map((id) => { const e = ET_MY.find((x) => x[0] === id), nm = REG_ET[id] || (e && e[2]);
@@ -2001,10 +2001,11 @@ const CZESCI = [
 const tagEls = {}; const tagBox = $('tags'), lead = $('lead'), stage = $('stage');
 function tag(id, cls) { if (!tagEls[id]) { const d = document.createElement('div'); d.className = 'tag ' + (cls || ''); tagBox.appendChild(d); tagEls[id] = d; } return tagEls[id]; }
 // a scene's regions, each named once: the left column leads to the copy of the region on the left of the screen, the right column to the one on the right
-const ET_KU = [['sma', 'L', 'dodatkowe pole ruchowe'], ['dl', 'L', 'grzbietowo-boczna kora przedczołowa'], ['pm', 'L', 'przednia kora przedruchowa'], ['MoTg', 'L'], ['PnBa', 'L'], ['VPL', 'R'], ['CbDN', 'R'], ['CaH', 'L'], ['Pu', 'L'], ['GPe', 'L'], ['GPi', 'L'], ['MD', 'R'], ['VA', 'R'], ['VL', 'R'], ['STH', 'R'], ['SNc', 'R'], ['SNr', 'R']];
-const ET_CH = [['pm', 'L', 'przednia kora przedruchowa'], ['kor', 'L', 'obszar nogi'], ['reka', 'L', 'obszar dłoni'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R'], ['PnBa', 'R'], ['CbDN', 'R'], ['MoTg', 'L']];
-const ET_WS = [['kor', 'L', 'obszar nogi'], ['wyspa', 'L', 'wyspa'], ['VPL', 'R'], ['MoTg', 'R']];
-const RG = { kuchnia: { et: ET_KU, on: [1, 2, 3], kl: 'ku' }, chod: { et: ET_CH, on: [3, 4, 5, 6], kl: 'ch' }, kubek: { et: ET_CH, on: [3, 4, 5, 6], kl: 'ch' }, wstawac: { et: ET_WS, on: [4, 7], kl: 'ws' } };
+const ET_KU = [['dl', 'L', 'grzbietowo-boczna kora przedczołowa'], ['sma', 'L', 'dodatkowe pole ruchowe'], ['CaH', 'L'], ['Pu', 'L'], ['GPi', 'L', 'gałka blada'], ['VL', 'R', 'wzgórze'], ['STH', 'R'], ['SNc', 'R', 'istota czarna']];   // Otwieranie: the cortex, the striatum, the pallidum, the thalamus, the subthalamic nucleus and the substantia nigra, one name each
+const ET_CH = [['pm', 'L', 'kora przedruchowa'], ['kor', 'L', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Chodzenie: the sensorimotor network named once, at the leg
+const ET_KB = [['pm', 'L', 'kora przedruchowa'], ['reka', 'L', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Sięganie: the same network named at the hand
+const ET_WS = [['kor', 'L', 'sieć czuciowo-ruchowa'], ['wyspa', 'L', 'wyspa'], ['VPL', 'R', 'wzgórze'], ['MoTg', 'R', 'rdzeń przedłużony']];
+const RG = { kuchnia: { et: ET_KU, on: [1, 2, 3], kl: 'ku' }, chod: { et: ET_CH, on: [3, 4, 5, 6], kl: 'ch' }, kubek: { et: ET_KB, on: [3, 4, 5, 6], kl: 'ch' }, wstawac: { et: ET_WS, on: [4, 7], kl: 'ws' } };
 const LATKA = { dl: 1, sma: 2, pm: 3, kor: 4, reka: 5, sn: 6, wyspa: 7 }, KOTW = { sma: SMA_C, dl: DLPFC_C, pm: { L: ST.pmL, R: ST.pmR }, kor: NOGA_C, reka: REKA_C, sn: WYSPA_C, wyspa: WYSPA_C };
 const ET_ST = { Pu: 'puR', CaH: 'cahR', GPi: 'gpiR', VL: 'vlR', MD: 'mdR', SNc: 'sncR', STH: 'stnR', VPL: 'vplR', pm: 'pmR', sma: 'smaR', dl: 'dlR', GPe: 'gpeR', VA: 'vaR', SNr: 'snrR', MoTg: 'cuR', PnBa: 'pnR', CbDN: 'cbR' }, ST_ET = Object.fromEntries(Object.entries(ET_ST).map(([a, b]) => [b, a]));
 // a name in the columns explains its region on hover in every scene, through the station whose text it shows (Otwieranie's names stand in ET_ST, Myślenie's networks are their own stations)
@@ -2016,9 +2017,9 @@ const etSt = (et) => !et ? null : scena === 'kuchnia' ? (ET_ST[et] || null) : sc
 // and leads into the Atlas with its region selected: a structure of Allen's atlas by its name, a cortical patch by the gyrus the page cuts it from, the bands of the body map and the networks by their network
 const ATLAS_ET = { pm: 'obszar-zakret-czolowy-gorny', sma: 'obszar-zakret-czolowy-gorny', dl: 'obszar-zakret-czolowy-srodkowy', kor: 'siec-smn', reka: 'siec-smn', sn: 'siec-van+sn', vis: 'siec-vis', smn: 'siec-smn', dan: 'siec-dan', dmn: 'siec-dmn', dmA: 'siec-dmn', dmB: 'siec-dmn', dmC: 'siec-dmn', cn: 'siec-cn', lim: 'siec-lim', sal: 'siec-sn' };
 const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const idzDoAtlasu = (et) => { const e = RG[scena].et.find((x) => x[0] === et); location.href = '/atlas/#' + (ATLAS_ET[et] || (scena === 'mysl' && REG_ATLAS[et]) || 'obszar-' + slugAtlasu((e && e[2]) || NAZWY[KOD_S[et]] || '')); };
+const idzDoAtlasu = (et) => { const e = RG[scena].et.find((x) => x[0] === et); location.href = '/atlas/#' + (ATLAS_ET[et] || (scena === 'mysl' && REG_ATLAS[et]) || 'obszar-' + slugAtlasu(NAZWY[KOD_S[et]] || (e && e[2]) || '')); };
 const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'hipokampowa część sieci domyślnej'], ['dmA', 'L', 'rdzeń sieci domyślnej'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
-  ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'czołowo-skroniowa część sieci domyślnej'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
+  ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'czołowo-skroniowa część sieci domyślnej'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R', 'gałka blada'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
 RG.mysl = { et: ET_MY, on: [], kl: 'my' };
 const KOD_S = Object.fromEntries(Object.entries(SKROT).map(([a, b]) => [b, +a]));
 let wskazEt = null, nazwy = true;   // the columns of names, switched by the Nazwy button
