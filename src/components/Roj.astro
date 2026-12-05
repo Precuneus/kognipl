@@ -27,7 +27,7 @@ const T = {
   zombie: ['Twoje doświadczanie jest tylko {{Twoje}}.', 'Znasz tylko swoje własne doświadczenie, a o doświadczeniu innych możesz tylko wnioskować. Inni teoretycznie mogą być filozoficznymi zombie, ale brzytwa Ockhama odrzuca taką ewentualność.'],
   // jego zdania z 2026-12-05: w lesie, gdy ekran jedzie w prawo; środek historii (ekrany „ja”, „Trenowanie doświadczania” i dyscyplin) wycięty
   // (jego słowo: *we cut the middle*)
-  mierz: ['Doświadczanie jest {{mierzone}}.', 'Socjolog, Psycholog, Biolog, Fizyk uczą się latami terminów, narzędzi, metodologii swoich dyscyplin, aby opisać i przewidzieć mechanizmy społeczne, zachowania, biologiczne i fizyczne.'],
+  mierz: ['Jak doświadczanie jest {{mierzone}}?', 'Socjolog, Psycholog, Biolog, Fizyk uczą się latami terminów, narzędzi, metodologii swoich dyscyplin, aby opisać i przewidzieć mechanizmy społeczne, zachowania, biologiczne i fizyczne.'],
   // złote zdanie nad mnichami na osnowach (jego słowo, 2026-12-05)
   spojrzenie: 'Każda dyscyplina ma swoje własne spojrzenie',
   // jego tekst (2026-10-20), jak go napisał
@@ -96,9 +96,14 @@ const ISTOTY = IS_K.map((k, i) => ({ nazwa: IS_R[k][0], kolor: IS_R[k][1], snop:
   dane: { u: +(.2 + i * .055 + (los(i, 1) - .5) * .04).toFixed(3), z: +(.3 + los(i, 2) * .62).toFixed(2), ax: +(.06 + los(i, 3) * .12).toFixed(3), fx: +(.18 + los(i, 4) * .2).toFixed(3),
     az: +(.1 + los(i, 5) * .18).toFixed(2), fz: +(.12 + los(i, 6) * .16).toFixed(3), f1: +(los(i, 7) * 6.28).toFixed(2), f2: +(los(i, 8) * 6.28).toFixed(2),
     m: IS_ZOST.includes(i) ? GRUPY.findIndex((g) => BADACZ[g.nazwa] === IS_R[k][0]) : -1 } }));
+// las lżejszy (jego słowa, 2026-12-05: *forrest still too heavy, reduce the number of beings and trees*; przedtem piętnaście istot
+// i siedemdziesiąt pni na 5,4 szerokości ekranu): ośmioro, czyli czterech, którzy zostają, i po jednym filozofie, socjologu, biologu
+// i fizyku, oraz dwadzieścia dwa pnie na trzech szerokościach ekranu, bo dalej kamera lasu już nie jedzie
+const IS_W_LESIE = [0, 1, 3, 4, ...IS_ZOST];
+for (let i = ISTOTY.length - 1; i >= 0; i--) if (!IS_W_LESIE.includes(i)) ISTOTY.splice(i, 1);
 const DRZEWA = [];
-for (let i = 0; DRZEWA.length < 70 && i < 300; i++) {
-  const z = +(los(i, 11) ** 1.3).toFixed(2), c = +(los(i, 12) * 5.4).toFixed(2);
+for (let i = 0; DRZEWA.length < 22 && i < 300; i++) {
+  const z = +(los(i, 11) ** 1.3).toFixed(2), c = +(los(i, 12) * 3).toFixed(2);
   if (.5 + c * (.5 + .7 * z) < .8) continue;  // na początku przejazdu pnie stoją dopiero na prawo od solipsysty
   DRZEWA.push({ z, c, w: +(.9 + 5 * z * (.7 + .6 * los(i, 13))).toFixed(2) });
 }
@@ -106,7 +111,9 @@ const LAS_D = { i: ISTOTY.map((x) => x.dane), p: DRZEWA.map((d) => ({ z: d.z, c:
 // osnowy: wysokość każdej nici (vh) i miejsce jej mnicha (vw)
 const YN_VH = [30, 48, 66, 84], MNICH_X = [17, 23, 11, 20];
 // słowa osnów na różnych wysokościach nad swoją osnową: 24 px plus 0 do 10 vh, rozrzucone, a nie po kolei
-const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 10).toFixed(1);
+// słowa stoją przy linii swojej dyscypliny, tuż nad nią, i w jej kolorze (jego słowa, 2026-12-05: *At each discipline line and in each
+// discipline's color*; przedtem unosiły się do 10vh nad linią i były szare, póki nie oświetliła ich świeca)
+const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 1.6).toFixed(1);
 // Postać w habicie z kapturem, bez twarzy, ze świecą: sam kontur, obrócona o mniej więcej 50 stopni w lewo.
 // Płomień i światło w kolorze --swiatlo.
 const SYLWETKA = 'M50 6 C62 5 73 12 76 26 C78 38 77 48 80 58 C86 80 88 120 90 160 C91 185 92 205 93 216 C75 221 45 222 21 217 C22 180 25 140 26 110 C26 90 28 70 33 56 C29 48 28 38 30 28 C32 16 40 8 50 6 Z';
@@ -176,7 +183,8 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
           <svg class="roj-ock-slad" aria-hidden="true"><path /></svg>
         </div>
       </div>
-      <div class="roj-t roj-mierz"><p class="roj-duze" set:html={md(T.mierz[0])} /><p set:html={koloruj(T.mierz[1])} /></div>
+      <div class="roj-t roj-mierz"><p class="roj-duze" set:html={md(T.mierz[0])} /></div>
+      <div class="roj-t roj-mierz-zd"><p set:html={koloruj(T.mierz[1])} /></div>
     </div></div>
   </section>
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka">
@@ -346,7 +354,14 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
    w prawo trwa od lasu do końca osnów bez przewijania w górę (jego słowa, 2026-12-05: *start the scrolling right animation from below, we cut the
    middle*) */
 .roj-st.lepkie + .roj-st.poziom{margin-top:-135vh}
-.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:102vw;top:16vh;width:min(40vw,560px);max-width:none}
+/* pytanie stoi w złocie nad solipsystą i Ockhamem, na prawo od akapitu, a zdanie o czterech badaczach jedną linią nad lasem (jego słowa,
+   2026-12-05: *In the blue I marked a region where a gold text should be: Jak doświadczanie jest mierzone? then, above the forrest white
+   text ... In a single line*; przedtem oba stały razem w kolumnie przy 102vw); oba pojawiają się razem z lasem */
+.roj-st.lepkie .roj-t.roj-mierz{position:absolute;left:47vw;top:21vh;width:auto;max-width:none;white-space:nowrap}
+.roj-st.lepkie .roj-t.roj-mierz-zd{position:absolute;left:100vw;top:9vh;width:auto;max-width:none;white-space:nowrap}
+.roj-st.lepkie .roj-t.roj-mierz,.roj-st.lepkie .roj-t.roj-mierz-zd{opacity:0;transition:opacity 1.4s ease}
+.roj-st.lepkie .roj-t.roj-mierz.widac,.roj-st.lepkie .roj-t.roj-mierz-zd.widac{opacity:1}
+html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz-zd{transition:none}
 .roj-lepki{position:sticky;top:0;height:100vh;overflow:hidden}
 /* ekrany osnów i solipsysty stoją, bo przewijanie przesuwa po nich tor w bok */
 .roj-sol-tor{position:relative;height:100%;display:flex;align-items:center;padding:0 56px 0 8vw;will-change:transform}
@@ -424,7 +439,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* osnowy: u góry tekst i postacie, na dole nici */
 .roj-st.poziom{display:block;height:440vh;padding:0}
 .roj-tor{position:absolute;top:0;left:0;height:100%;width:300vw;display:flex;will-change:transform}
-.roj-slowo-osn{position:absolute;transform:translateX(-50%);font:300 14px var(--font-body);letter-spacing:.02em;color:#cfc6b6;white-space:nowrap;opacity:0;transition:color .4s ease,text-shadow .4s ease;will-change:transform,opacity}
+.roj-slowo-osn{position:absolute;transform:translateX(-50%);font:300 14px var(--font-body);letter-spacing:.02em;color:color-mix(in srgb,var(--k) 78%,#cfc6b6);white-space:nowrap;opacity:0;transition:color .4s ease,text-shadow .4s ease;will-change:transform,opacity}
 .roj-slowo-osn.lit{color:var(--k);text-shadow:0 0 10px var(--k),0 0 20px var(--k)}
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:15vh}
@@ -466,7 +481,8 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
   .roj-mnich-nazwa{font-size:11px}
   .roj-st.poziom,.roj-st.lepkie{padding:0!important}
   .roj-sol-tor{padding:22vh 20px 0!important;align-items:flex-start}
-  .roj-st.lepkie .roj-t.roj-mierz{left:102vw;top:20vh;width:88vw}
+  .roj-st.lepkie .roj-t.roj-mierz{left:102vw;top:14vh;width:88vw;white-space:normal}
+  .roj-st.lepkie .roj-t.roj-mierz-zd{left:102vw;top:calc(14vh + 5.2em);width:88vw;white-space:normal}
   .roj-las{--ws:.55}
   .roj-ock{height:11vh}
   .roj-sol{position:relative;left:auto;top:auto;transform:none;width:92vw;height:30vh;margin:3vh auto 0!important}
@@ -1929,7 +1945,7 @@ function sciezkiRysuj(p: number, e: number, c: number, X: number, D: number, pni
     }
   }
 }
-function lasPokaz() { if (LASD.t0) return; LASD.t0 = performance.now(); las.classList.add('widac', 'plonie'); lasStart(); }
+function lasPokaz() { if (LASD.t0) return; LASD.t0 = performance.now(); las.classList.add('widac', 'plonie'); $$('.roj-mierz, .roj-mierz-zd').forEach((e) => e.classList.add('widac')); lasStart(); }
 function lasStart() { if (LASD.petla || CICHO) return; LASD.petla = true; requestAnimationFrame(lasKrok); }
 function lasKrok(now: number) { if (lasRysuj(now)) requestAnimationFrame(lasKrok); else LASD.petla = false; }
 // kamera: przytrzymanie, przejazd ekranu solipsysty (p), przenikanie w osnowy (c), potem tor osnów
@@ -3266,7 +3282,8 @@ function jedzDo(y: number) {
     if (!SCR) return;
     const u = cl((n - SCR.t0) / SCR.dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     scrollTo({ top: SCR.from + (SCR.to - SCR.from) * e, behavior: 'instant' as ScrollBehavior });
-    frame();
+    // przejazd kończy się także wtedy, kiedy rysunek klatki zawiedzie: strona nigdy nie zostaje z zajętym przewijaniem
+    try { frame(); } catch (err) { console.error(err); }
     if (u < 1) requestAnimationFrame(krok); else { SCR = null; SCR_END = n; koniec(); kick(); }
   };
   requestAnimationFrame(krok);
@@ -3374,6 +3391,10 @@ if (STORY && !WSZEDL && scrollY < 3 && !location.hash) {
   scrollTo(0, LAND_Y());
   const c = document.getElementById('czesc'); if (c) { c.setAttribute('tabindex', '-1'); c.focus({ preventScroll: true }); }
 }
+// Na stronie historii czytelnik już wszedł, jakkolwiek się na niej znalazł: po odświeżeniu w środku historii przeglądarka wraca do miejsca,
+// w którym był, więc wejście z góry się nie odbywa (jego słowa, 2026-12-05: *when I am on the story ... then scroll back to the main view
+// and want to scroll down... the page is not reactive*; przedtem po takim odświeżeniu ekran startowy zamykał się jak przed pierwszym wejściem)
+if (STORY) WSZEDL = true;
 if (STORY) storyM?.addEventListener('click', (ev) => {
   const e = ev as MouseEvent;
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
