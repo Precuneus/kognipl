@@ -19,7 +19,7 @@ const opis = 'Osoba w skanerze ogląda w goglach salę z położenia obcej osoby
 <main class="sym">
 <div class="app laduje">
   <div class="pasek" id="pasek">
-    <h1 class="sym-tytul"><span class="sr">Animacje, scena Dotykanie. </span>Model predykcji i zaskoczenia w mózgu</h1>
+    <h1 class="sr">Animacje, scena Dotykanie. Model predykcji i zaskoczenia w mózgu</h1>
     <div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Dotykanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Odpływanie myślami</a><a href="/symulacje/dotykanie/" aria-current="page">Dotykanie</a><a href="/symulacje/wkladanie/">Wkładanie</a></nav></div>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -370,18 +370,18 @@ suwaki();
 // on focus and on a first tap; a click, a second tap or Enter opens the Atlas with the region selected, as on the main page ----------
 const ST = [   // a soft hyphen where a narrow column breaks a long word, as on the main page; a span mark in a text is taken off before it shows
   ['siatkowka', 'siatkówka', 'Światło z ekranów gogli pada na pręciki i czopki, a pomiar płynie stąd nerwem wzrokowym.'],
-  ['lgn', 'ciało kolankowate boczne', 'Wzgórze, stacja wzroku. Stąd pomiar płynie promienistością wzrokową do pierwszorzędowej kory wzrokowej.'],
+  ['lgn', 'ciało kolankowate boczne', 'Jądro wzgórza, do którego dochodzi pasmo wzrokowe. Stąd zaskoczenie płynie promienistością wzrokową do pierwszorzędowej kory wzrokowej.'],
   ['rdzen', 'rdzeń kręgowy', 'Dotyk rozróżniający ze skóry brzucha i uda oraz propriocepcja nóg i dolnej części tułowia płyną w górę pęczkiem smukłym do rdzenia przedłużonego, gdzie zaczyna się wstęga przyśrodkowa.'],
   ['vpl', 'jądro brzuszne tylno-boczne wzgórza', 'Dotyk brzucha i prawego uda oraz propriocepcja dochodzą tu wstęgą przyśrodkową, a stąd płyną do kory somatosensorycznej.'],
   ['v1', 'V1', 'Pierwszorzędowa kora wzrokowa, V1. W modelu predykcje obejmują tu widok sali i zbliżającą się kulę, więc szlakiem grzbietowym do bruzdy śródciemieniowej i brzusznym ku hipokampowi płynie dalej tylko małe zaskoczenie.'],
   ['s1', 'kora somato­sensoryczna', 'Zakręt zaśrodkowy, w jego górnej części obszary tułowia i uda. Dochodzą tu dotyk i propriocepcja, a w modelu do bruzdy śródciemieniowej płynie dalej tylko ich zaskoczenie.'],
   ['ips', 'bruzda śród­ciemieniowa', 'Tu, w tylnej korze ciemieniowej, wzrok i dotyk spotykają propriocepcję. W modelu osoba widzi dotyk na ciele w rogu sali, a propriocepcja podpowiada, że leży w skanerze. Ta niezgodność to zaskoczenie, a wzrok i dotyk zgodne w czasie mają razem większą pewność niż propriocepcja, więc zaskoczenie płynie dalej. W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-head-direction-and-pcc-links]--><!--[s:guterstam2015-rsc-pcc-ego-to-allo]--> z aktywności bruzdy dało się odczytać odczuwane położenie siebie i kierunek głowy. Autorzy przypuszczają, że położenie liczy się tu względem własnego ciała, w układzie egocentrycznym.'],
   ['pmv', 'kora przed­ruchowa brzuszna', 'W modelu zaskoczenie dochodzi tu pęczkiem podłużnym górnym tylko wtedy, gdy wzrok i dotyk spotkają się w tej samej chwili. W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-fig3-ownership-pmd-pmv-ips]--> aktywność lewej kory przedruchowej brzusznej zmieniała się zgodnie z ocenianą siłą poczucia, że widziane ciało jest własne.'],
-  ['pmd', 'kora przed­ruchowa grzbietowa', 'W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-fig3-ownership-pmd-pmv-ips]--> aktywność kory przedruchowej grzbietowej była wyższa przy dotyku w tej samej chwili, który czynił widziane ciało własnym, niż przy spóźnionym.'],
-  ['pcc', 'tylna część zakrętu obręczy', 'W modelu przez nią i korę retrosplenialną zaskoczenie płynie od bruzdy śródciemieniowej do hipokampa. W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-head-direction-and-pcc-links]--> z jej aktywności dało się odczytać odczuwane położenie siebie, a osoby z dokładniejszym odczytem miały silniejszą łączność efektywną tej okolicy z bruzdą śródciemieniową, korą retrosplenialną i hipokampem.'],
+  ['pmd', 'kora przed­ruchowa grzbietowa', 'W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-fig3-ownership-pmd-pmv-ips]--> aktywność kory przedruchowej grzbietowej była wyższa przy dotyku w tej samej chwili co widziany, gdy osoby odczuwały widziane ciało jako własne, niż przy spóźnionym.'],
+  ['pcc', 'tylna część zakrętu obręczy', 'W modelu przez nią i korę retrosplenialną zaskoczenie płynie od bruzdy śródciemieniowej do hipokampa. W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-head-direction-and-pcc-links]--> z jej aktywności dało się odczytać odczuwane położenie siebie, a osoby z dokładniejszym odczytem miały silniejszą łączność efektywną tego obszaru z bruzdą śródciemieniową, korą retrosplenialną i hipokampem.'],
   ['rsc', 'kora retro­splenialna', 'W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-head-direction-and-pcc-links]--><!--[s:guterstam2015-rsc-pcc-ego-to-allo]--> z jej aktywności dało się odczytać kierunek głowy. Autorzy przypuszczają, że razem z tylną częścią zakrętu obręczy przekłada ona położenie względem ciała, z bruzdy śródciemieniowej, na położenie względem sali, w hipokampie.'],
   ['hipokamp', 'hipokamp', 'W badaniu Guterstama i in. (2015)<!--[s:guterstam2015-head-direction-and-pcc-links]--> z aktywności hipokampa dało się odczytać, w którym rogu osoba czuła siebie. W modelu zaskoczenie z niezgodności wzroku i dotyku z propriocepcją dociera tu przez korę retrosplenialną, a szlakiem brzusznym przez korę okołowęchową dochodzi małe zaskoczenie widoku sali.'],
-  ['te', 'kora skroniowa dolna', 'Szlak brzuszny. Tu widok sali staje się skanerem, ciałami i kijem z kulą.'],
+  ['te', 'kora skroniowa dolna', 'Szlak brzuszny. W modelu predykcje i pomiar dotyczą tu tego, czym są skaner, ciała i kij z kulą.'],
   ['okolowechowa', 'kora około­węchowa', 'W modelu szlak brzuszny dochodzi tu do płata skroniowego przyśrodkowego, w którym leży hipokamp.'],
 ];
 // the Atlas's region for each name: a structure by its own name, a cortical patch by the gyrus the page cuts it from, the ventral premotor patch the
@@ -560,6 +560,7 @@ cB.addEventListener('pointerup', (e) => { if (!wcis || Math.hypot(e.clientX - wc
 // the scene slows to 0.03 of real time while a touch travels and its changed predictions come back: after the seen touch, and after a late felt touch
 const tempo = (tt) => { const w = (x) => (x < 0 ? 1 : x < POWROT ? 0.03 : x < POWROT + 140 ? 0.03 + 0.97 * smooth((x - POWROT) / 140) : 1); return syn() ? w(tt) : Math.min(w(tt), tt - 1000 >= 0 ? w(tt - 1000) : 1); };
 function klatka(now) {
+  requestAnimationFrame(klatka);   // asked first, so one failed frame never ends the animation
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (play) { const sp = wolno ? 0.1 : 1; t += dt * 1000 * tempo(t) * sp; ph += dt * sp;
     if (t > koniec()) { t = T.start; nr++; dotyk++; zwrot = null; if (!seq && dotyk >= DOTYKI) ustawSc(sc + 1, true); } }
@@ -577,7 +578,6 @@ function klatka(now) {
   if (wybor) { const ew = dodatkowy.offsetWidth, x = (dodatkowy._x || 0) < WB / 2 ? 10 : XR - ew; dodatkowy.style.transform = `translate(${x}px,${HB - 30}px)`; }
   scena(t); rM.render(sR, camM); rG.render(sR, camG);
   const o2 = rogOpis || (wskazEt ? ST.find((x) => x[0] === wskazEt)[2].replace(/<!--[^>]*-->/g, '') : txt); if (o2 !== exTxt) { ex.textContent = o2; exTxt = o2; }
-  requestAnimationFrame(klatka);
 }
 requestAnimationFrame(klatka);
 gotowe = true; document.querySelector('.app').classList.remove('laduje');
