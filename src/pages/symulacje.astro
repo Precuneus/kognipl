@@ -75,7 +75,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .tag.side{padding:1px 7px;font-size:11px;color:var(--fg2);border-color:rgba(180,155,100,.35)}
 /* the regions of a scene, named in a column at each side of the brain: always there, brighter while the region is in play (--w), gold only for the one region the moment is about, so several regions in play never wear its gold */
 .sym .tag.kol{white-space:normal;max-width:132px;padding:3px 8px;font-size:11px;line-height:1.25;border-color:rgba(180,155,100,calc(.22 + .3*var(--w,0)));transition:opacity .25s,border-color .25s}
-.sym .tag.kol.pr{text-align:right}
+.sym .tag.kol.pr{text-align:right}.sym .tag.kol.gr{max-width:none;white-space:nowrap;text-align:center}   /* a name in the row along the top of the brain's window */
 .sym .tag.kol.on{opacity:calc(.6 + .4*var(--w,0));pointer-events:auto;cursor:pointer}
 .sym .tag.kol:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym .tag.kol.krag{border-color:var(--candle);color:#fff6e0}
@@ -1878,7 +1878,7 @@ function rezyserM(tl) {
   if (kl !== REZ.naz) { REZ.naz = kl; const r = RECT.get(cB), xc = r ? r.left - SR.left + r.width / 2 : 0;
     for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
     RG.mysl.et = ids.map((id) => { const e = ET_MY.find((x) => x[0] === id), nm = REG_ET[id] || (e && e[2]);
-      if (!REZ.strony[id]) { const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); REZ.strony[id] = a3 && r ? (naEkran(a3, camB, cB)[0] < xc ? 'L' : 'R') : (e ? e[1] : 'R'); }   // a name enters on the side its structure stands and keeps it
+      if (!REZ.strony[id]) { const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); REZ.strony[id] = e && e[1] === 'T' ? 'T' : a3 && r ? (naEkran(a3, camB, cB)[0] < xc ? 'L' : 'R') : (e ? e[1] : 'R'); }   // a name enters on the side its structure stands and keeps it
       return nm ? [id, REZ.strony[id], nm] : [id, REZ.strony[id]]; });
     RG.mysl.sloty = null; RG.mysl.pelne = false; }
   const vv = Math.min(1, v / 0.7);   // the veil at full strength from 0.7 on
@@ -2001,10 +2001,10 @@ const CZESCI = [
 const tagEls = {}; const tagBox = $('tags'), lead = $('lead'), stage = $('stage');
 function tag(id, cls) { if (!tagEls[id]) { const d = document.createElement('div'); d.className = 'tag ' + (cls || ''); tagBox.appendChild(d); tagEls[id] = d; } return tagEls[id]; }
 // a scene's regions, each named once: the left column leads to the copy of the region on the left of the screen, the right column to the one on the right
-const ET_KU = [['dl', 'L', 'grzbietowo-boczna kora przedczołowa'], ['sma', 'L', 'dodatkowe pole ruchowe'], ['CaH', 'L'], ['Pu', 'L'], ['GPi', 'L', 'gałka blada'], ['VL', 'R', 'wzgórze'], ['STH', 'R'], ['SNc', 'R', 'istota czarna']];   // Otwieranie: the cortex, the striatum, the pallidum, the thalamus, the subthalamic nucleus and the substantia nigra, one name each
-const ET_CH = [['pm', 'L', 'kora przedruchowa'], ['kor', 'L', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Chodzenie: the sensorimotor network named once, at the leg
-const ET_KB = [['pm', 'L', 'kora przedruchowa'], ['reka', 'L', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Sięganie: the same network named at the hand
-const ET_WS = [['kor', 'L', 'sieć czuciowo-ruchowa'], ['wyspa', 'L', 'wyspa'], ['VPL', 'R', 'wzgórze'], ['MoTg', 'R', 'rdzeń przedłużony']];
+const ET_KU = [['dl', 'L', 'grzbietowo-boczna kora przedczołowa'], ['sma', 'T', 'dodatkowe pole ruchowe'], ['CaH', 'L'], ['Pu', 'L'], ['GPi', 'L', 'gałka blada'], ['VL', 'R', 'wzgórze'], ['STH', 'R'], ['SNc', 'R', 'istota czarna']];   // Otwieranie: the cortex, the striatum, the pallidum, the thalamus, the subthalamic nucleus and the substantia nigra, one name each
+const ET_CH = [['pm', 'T', 'kora przedruchowa'], ['kor', 'T', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Chodzenie: the sensorimotor network named once, at the leg
+const ET_KB = [['pm', 'T', 'kora przedruchowa'], ['reka', 'T', 'sieć czuciowo-ruchowa'], ['sn', 'R', 'sieć brzuszna uwagi i istotności'], ['VPL', 'R', 'wzgórze'], ['CbDN', 'R', 'móżdżek'], ['MoTg', 'L', 'rdzeń przedłużony']];   // Sięganie: the same network named at the hand
+const ET_WS = [['kor', 'T', 'sieć czuciowo-ruchowa'], ['wyspa', 'L', 'wyspa'], ['VPL', 'R', 'wzgórze'], ['MoTg', 'R', 'rdzeń przedłużony']];
 const RG = { kuchnia: { et: ET_KU, on: [1, 2, 3], kl: 'ku' }, chod: { et: ET_CH, on: [3, 4, 5, 6], kl: 'ch' }, kubek: { et: ET_KB, on: [3, 4, 5, 6], kl: 'ch' }, wstawac: { et: ET_WS, on: [4, 7], kl: 'ws' } };
 const LATKA = { dl: 1, sma: 2, pm: 3, kor: 4, reka: 5, sn: 6, wyspa: 7 }, KOTW = { sma: SMA_C, dl: DLPFC_C, pm: { L: ST.pmL, R: ST.pmR }, kor: NOGA_C, reka: REKA_C, sn: WYSPA_C, wyspa: WYSPA_C };
 const ET_ST = { Pu: 'puR', CaH: 'cahR', GPi: 'gpiR', VL: 'vlR', MD: 'mdR', SNc: 'sncR', STH: 'stnR', VPL: 'vplR', pm: 'pmR', sma: 'smaR', dl: 'dlR', GPe: 'gpeR', VA: 'vaR', SNr: 'snrR', MoTg: 'cuR', PnBa: 'pnR', CbDN: 'cbR' }, ST_ET = Object.fromEntries(Object.entries(ET_ST).map(([a, b]) => [b, a]));
@@ -2018,7 +2018,7 @@ const etSt = (et) => !et ? null : scena === 'kuchnia' ? (ET_ST[et] || null) : sc
 const ATLAS_ET = { pm: 'obszar-zakret-czolowy-gorny', sma: 'obszar-zakret-czolowy-gorny', dl: 'obszar-zakret-czolowy-srodkowy', kor: 'siec-smn', reka: 'siec-smn', sn: 'siec-van+sn', vis: 'siec-vis', smn: 'siec-smn', dan: 'siec-dan', dmn: 'siec-dmn', dmA: 'siec-dmn', dmB: 'siec-dmn', dmC: 'siec-dmn', cn: 'siec-cn', lim: 'siec-lim', sal: 'siec-sn' };
 const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const idzDoAtlasu = (et) => { const e = RG[scena].et.find((x) => x[0] === et); location.href = '/atlas/#' + (ATLAS_ET[et] || (scena === 'mysl' && REG_ATLAS[et]) || 'obszar-' + slugAtlasu(NAZWY[KOD_S[et]] || (e && e[2]) || '')); };
-const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'L', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'hipokampowa część sieci domyślnej'], ['dmA', 'L', 'rdzeń sieci domyślnej'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
+const ET_MY = [['vis', 'L', 'sieć wzrokowa'], ['smn', 'T', 'sieć czuciowo-ruchowa'], ['dan', 'L', 'sieć grzbietowa uwagi'], ['dmC', 'L', 'hipokampowa część sieci domyślnej'], ['dmA', 'L', 'rdzeń sieci domyślnej'], ['Hip', 'L', 'hipokamp'], ['SNc', 'L'], ['VTA', 'L'], ['MoTg', 'L'], ['PnBa', 'L'], ['CbDN', 'L'],   // the back of the brain at the left, the front at the right, as the opening view faces
   ['cn', 'R', 'sieć kontroli'], ['dmB', 'R', 'czołowo-skroniowa część sieci domyślnej'], ['lim', 'R', 'sieć limbiczna'], ['sal', 'R', 'sieć istotności'], ['CaH', 'R'], ['Pu', 'R'], ['NAC', 'R'], ['GPe', 'R'], ['GPi', 'R', 'gałka blada'], ['STH', 'R'], ['VL', 'R', 'wzgórze']];   // the thalamus once, its VA, MD and VL under one name, so the scene names twenty regions and not twenty-two; every region a step uses keeps its name (DESIGN.md)
 RG.mysl = { et: ET_MY, on: [], kl: 'my' };
 const KOD_S = Object.fromEntries(Object.entries(SKROT).map(([a, b]) => [b, +a]));
@@ -2034,11 +2034,11 @@ function kotwice(wym) { const r = RECT.get(cB), k = {}, D = ciala(), sc = RG[sce
     for (const h of ['L', 'R']) { const p3 = a[h]; if (!p3) continue; const e = naEkran(p3, camB, cB);
       const wy = (wym && wym[id]) || (id === 'sn' || scena === 'mysl' ? 'R' : null);   // Myślenie draws its routes in the right hemisphere
       if (wy) { if (h === wy) best = { e, p3, h }; }
-      else if (!best || (kol === 'L' ? e[0] < best.e[0] : e[0] > best.e[0])) best = { e, p3, h }; }
+      else if (!best || (kol === 'T' ? e[1] < best.e[1] : kol === 'L' ? e[0] < best.e[0] : e[0] > best.e[0])) best = { e, p3, h }; }
     if (best) k[id] = best; }
   // the slots are set once the scene's bodies have loaded; a region whose body an old or failed file did not bring is left out, and the names of the rest still stand
-  if ((!sc.sloty || (pelne && !sc.pelne)) && (pelne || D || performance.now() - (sc.od || 0) > 4000)) { sc.pelne = pelne; sc.sloty = { L: [], R: [] }; for (const [id, kol] of sc.et) if (k[id]) sc.sloty[kol].push(id);
-    for (const c of ['L', 'R']) sc.sloty[c].sort((x, y) => k[x].e[1] - k[y].e[1]); }   // top to bottom as the regions stand in the opening view, fixed from then on, so the lines fan without crossing
+  if ((!sc.sloty || (pelne && !sc.pelne)) && (pelne || D || performance.now() - (sc.od || 0) > 4000)) { sc.pelne = pelne; sc.sloty = { L: [], R: [], T: [] }; for (const [id, kol] of sc.et) if (k[id]) sc.sloty[kol === 'T' && innerWidth <= 760 ? 'L' : kol].push(id);
+    for (const c of ['L', 'R']) sc.sloty[c].sort((x, y) => k[x].e[1] - k[y].e[1]); sc.sloty.T.sort((x, y) => k[x].e[0] - k[y].e[0]); }   // top to bottom as the regions stand in the opening view, fixed from then on, so the lines fan without crossing
   sc.kot = k; }
 function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB), cz = RECT.get('cz'), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760, sc = RG[scena], D = ciala(); let s = '';
   const xl = x0 + (waski ? 5 : 12), xr = (cz ? cz.left - SR.left : x0 + r.width) - (waski ? 3 : 10), gora = y0 + (waski ? 48 : 60), dol = y0 + r.height - (waski ? 48 : 60);   // on a phone the columns start under the 40 px field of the cut sliders
@@ -2055,6 +2055,16 @@ function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB)
       el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + sc.kl + id);
       const lx = kol === 'L' ? x + el._sz : x - el._sz, [ax, ay] = k.e, ex = ax.toFixed(1), ey = ay.toFixed(1), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);   // the anchor sub-pixel, so a moving one glides
       s += `<line x1="${lx}" y1="${y}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
+      s += `<circle cx="${ex}" cy="${ey}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
+  if (nazwy && sc.sloty && sc.sloty.T && sc.sloty.T.length) { const ids = sc.sloty.T, els = ids.map((id) => tag('et' + sc.kl + id, 'kol gr'));   // the top row: names side by side, centred between the corner buttons, each with its line down to its region
+    els.forEach((el, i) => { el.classList.remove('pr'); el.classList.add('gr'); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
+    const odst = 14, suma = els.reduce((a, el) => a + el._sz, 0) + odst * (ids.length - 1); let xx = x0 + r.width / 2 - suma / 2; const y = Math.round(y0 + 24);
+    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], x = Math.round(xx + el._sz / 2); xx += el._sz + odst; if (!k || ukryte.has(id)) return;
+      const tr = `translate(${x}px,${y}px) translate(-50%,-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
+      const on = id === krag || zlote.includes(id), ww = on ? 1 : Math.max(akt[id] || 0, scena === 'mysl' && REZ.on ? 0.7 : 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
+      el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + sc.kl + id);
+      const [ax, ay] = k.e, ex = ax.toFixed(1), ey = ay.toFixed(1), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1), ly = y + el._sh / 2;
+      s += `<line x1="${x}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
       s += `<circle cx="${ex}" cy="${ey}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
   for (const Dx of [D, D === REGD ? null : REGD]) if (Dx) for (const m of Dx.siatki) { const u = m.material.uniforms, t = m.userData.s === krag && (!kragH || (m.userData.h < 0 ? 'L' : 'R') === kragH); u.uWsk.value = t ? 1 : 0; u.uCien.value = krag && !t ? 1 : 0; }
   U.uWskId.value = LATKA[krag] || 0; U.uMyW.value = scena === 'mysl' ? (MYKOD[krag] || 0) : 0; U.uWskH.value = kragH === 'L' ? -1 : kragH === 'R' ? 1 : 0;
@@ -2317,7 +2327,7 @@ function graczBuduj() { const N = Math.ceil(LOOP / GR.dt) + 1, cum = new Float32
   GR.cum = cum; GR.tot = cum[N - 1]; GR.sc = scena; GR.loop = LOOP; GR.txt = ''; GR.glx = -1; const tor = $('osTor'), cz = CZ(); tor.textContent = ''; GR.segs = [];
   cz.forEach((c, i) => { const a = i === 0 ? 0 : c.a, b = i + 1 < cz.length ? cz[i + 1].a : LOOP, el = document.createElement('span'); el.style.flex = Math.max(0.3, GR.real(b) - GR.real(a)).toFixed(2); el.title = c.n; el.appendChild(document.createElement('i')); tor.appendChild(el); GR.segs.push({ el, a, b, w: '' }); }); }
 const rozdzialW = (x) => { const cz = CZ(); let k = 0; GR.segs.forEach((g, i) => { if (x >= g.a && !(i > 0 && k === i - 1 && x < cz[i - 1].b)) k = i; }); return k; };   // where two parts overlap, the label keeps the earlier one until it ends, as its narration does
-const czescNazw = (x) => scena === 'mysl' ? Math.max(0, CZ().findIndex((c) => c.id === BEAT_M(x))) : rozdzialW(x);   // the film names the part its caption tells
+const czescNazw = (x) => scena === 'mysl' ? Math.max(0, CZ().findIndex((c) => c.id === (BEAT_M(x) === 'plan' ? 'decyzja' : BEAT_M(x)))) : rozdzialW(x);   // the film names the part its caption tells
 function graczKlatka(tl) { if (GR.sc !== scena || GR.loop !== LOOP || GR.segs.length !== CZ().length) graczBuduj();
   const r = GR.real(tl), k = rozdzialW(tl), n = czescNazw(tl), cz = CZ(); let wk = 0;
   GR.segs.forEach((g, i) => { const ra = GR.real(g.a), w = i < k ? 1 : i > k ? 0 : Math.min(1, Math.max(0, (r - ra) / Math.max(1e-6, GR.real(g.b) - ra))); if (i === k) wk = w; const ws = (w * 100).toFixed(1) + '%'; if (g.w !== ws) { g.el.firstChild.style.width = ws; g.w = ws; } g.el.classList.toggle('on', i === k); });
