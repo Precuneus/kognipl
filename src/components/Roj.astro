@@ -2822,7 +2822,11 @@ function rozsun() {
   }
   for (const s of L) { s.ax = s.lx; s.ay = s.ly; }
 }
-function kick() { if (!PETLA) { PETLA = true; requestAnimationFrame(() => { PETLA = false; frame(); }); } }
+// Jedna klatka rysunku na jedną klatkę ekranu (jego słowa, 2026-12-05: *scrolling back and forth from story to the main view is somewhat
+// choppy*; przedtem przewijanie miało własną pętlę obok tej, więc w czasie przejazdu rysunek liczył się dwa razy na klatkę, a pierwszy
+// raz ze starym miejscem strony, klatkę za tekstem). W czasie przejazdu między ekranem startowym a historią klatkę rysuje sam przejazd,
+// zaraz po przesunięciu strony, więc płótno i tekst jadą razem.
+function kick() { if (!PETLA) { PETLA = true; requestAnimationFrame(() => { PETLA = false; if (!SCR) frame(); }); } }
 // telefon: dolna krawędź mózgu; tekst ekranów z mózgiem gaśnie, gdy wjeżdża nad nią, i mózg zostaje odsłonięty
 const DNO_MOZGU = () => H * .29 + MOB_DY + W * .88 * .375;
 const POD_MOZGIEM = $$('.roj-st:is([data-k=czesc],[data-k=pytanie],[data-k=naglowek]) .roj-t');
@@ -3262,7 +3266,8 @@ function jedzDo(y: number) {
     if (!SCR) return;
     const u = cl((n - SCR.t0) / SCR.dur), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     scrollTo({ top: SCR.from + (SCR.to - SCR.from) * e, behavior: 'instant' as ScrollBehavior });
-    if (u < 1) requestAnimationFrame(krok); else { SCR = null; SCR_END = n; koniec(); }
+    frame();
+    if (u < 1) requestAnimationFrame(krok); else { SCR = null; SCR_END = n; koniec(); kick(); }
   };
   requestAnimationFrame(krok);
 }
@@ -3380,7 +3385,7 @@ if (STORY) storyB.addEventListener('click', (ev) => {
   e.preventDefault(); WSZEDL = true; zaprzyj(false); logoTrzymaj(); jedzDo(LAND_Y());
 });
 let tk = false;
-addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { frame(); tk = false; }); } }, { passive: true });
+addEventListener('scroll', () => { if (!SCR) kick(); }, { passive: true });
 addEventListener('resize', () => { ZD.ok = false; SZER_MAX = 0; ZN_X.length = 0; SNOP_K.length = 0; size(); if (OCK.koniec) ockKoniec(true); frame(); });
 addEventListener('click', (ev) => {
   const el = ev.target as HTMLElement;
