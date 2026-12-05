@@ -1878,7 +1878,7 @@ function rezyserM(tl) {
   if (kl !== REZ.naz) { REZ.naz = kl; const r = RECT.get(cB), xc = r ? r.left - SR.left + r.width / 2 : 0;
     for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
     RG.mysl.et = ids.map((id) => { const e = ET_MY.find((x) => x[0] === id), nm = REG_ET[id] || (e && e[2]);
-      if (!REZ.strony[id]) { const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); REZ.strony[id] = e && e[1] === 'T' ? 'T' : a3 && r ? (naEkran(a3, camB, cB)[0] < xc ? 'L' : 'R') : (e ? e[1] : 'R'); }   // a name enters on the side its structure stands and keeps it
+      if (!REZ.strony[id]) { const a3 = (KOTW[id] && KOTW[id].R) || (MYD && MYD.sr[id + 'R']); REZ.strony[id] = a3 && r && innerWidth > 760 ? bokNaj(naEkran(a3, camB, cB), r) : a3 && r ? (naEkran(a3, camB, cB)[0] < xc ? 'L' : 'R') : (e ? e[1] : 'R'); }   // a name enters on the side its structure stands and keeps it
       return nm ? [id, REZ.strony[id], nm] : [id, REZ.strony[id]]; });
     RG.mysl.sloty = null; RG.mysl.pelne = false; }
   const vv = Math.min(1, v / 0.7);   // the veil at full strength from 0.7 on
@@ -2029,6 +2029,16 @@ function etZ(k) { if (!k) return [null, 0]; const et = RG[scena].et, ma = (id) =
   if (scena === 'kuchnia') return [ST_ET[k] || null, 0]; if (k === 'nts') return [ma('MoTg') ? 'MoTg' : null, 0];
   const m = /^(pm|kor|reka|sn|vpl|gr|cu)([LR])$/.exec(k); if (!m) return [null, 0]; const id = { vpl: 'VPL', gr: 'MoTg', cu: 'MoTg' }[m[1]] || (m[1] === 'sn' && scena === 'wstawac' ? 'wyspa' : m[1]); return ma(id) ? [id, m[2]] : [null, 0]; }
 // wym: label id -> the hemisphere its line must lead to (a station or a touched structure of one side)
+// the border of the brain's window nearest a point of the screen: left, right, top or bottom
+function rozsun(cel, roz, a0, a1, odst) {
+  for (let it = 0; it < 30; it++) { let ruch = false;
+    for (let i = 1; i < cel.length; i++) { const min = roz[i - 1] / 2 + roz[i] / 2 + odst, d = cel[i] - cel[i - 1]; if (d < min - 0.5) { const p = (min - d) / 2; cel[i - 1] -= p; cel[i] += p; ruch = true; } }
+    for (let i = 0; i < cel.length; i++) cel[i] = Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, cel[i]));
+    if (!ruch) break; }
+  for (let i = 1; i < cel.length; i++) cel[i] = Math.max(cel[i], cel[i - 1] + roz[i - 1] / 2 + roz[i] / 2 + odst);
+  for (let i = cel.length - 1; i >= 0; i--) { const mx = i === cel.length - 1 ? a1 - roz[i] / 2 : cel[i + 1] - roz[i + 1] / 2 - roz[i] / 2 - odst; if (cel[i] > mx) cel[i] = mx; }
+  return cel; }
+function bokNaj(e, r) { const x0 = r.left - SR.left, y0 = r.top - SR.top, d = { L: e[0] - x0, R: x0 + r.width - e[0], T: e[1] - y0, B: y0 + r.height - e[1] }; let b = 'L'; for (const k of ['R', 'T', 'B']) if (d[k] < d[b]) b = k; return b; }
 function kotwice(wym) { const r = RECT.get(cB), k = {}, D = ciala(), sc = RG[scena]; let pelne = true;
   for (const [id, kol] of sc.et) { const Dz = D && D.sr[id + 'L'] ? D : REGD, a = KOTW[id] || (Dz ? { L: Dz.sr[id + 'L'], R: Dz.sr[id + 'R'] } : null); if (!a || !a.L) { pelne = false; continue; } let best = null;
     for (const h of ['L', 'R']) { const p3 = a[h]; if (!p3) continue; const e = naEkran(p3, camB, cB);
@@ -2037,34 +2047,40 @@ function kotwice(wym) { const r = RECT.get(cB), k = {}, D = ciala(), sc = RG[sce
       else if (!best || (kol === 'T' ? e[1] < best.e[1] : kol === 'L' ? e[0] < best.e[0] : e[0] > best.e[0])) best = { e, p3, h }; }
     if (best) k[id] = best; }
   // the slots are set once the scene's bodies have loaded; a region whose body an old or failed file did not bring is left out, and the names of the rest still stand
-  if ((!sc.sloty || (pelne && !sc.pelne)) && (pelne || D || performance.now() - (sc.od || 0) > 4000)) { sc.pelne = pelne; sc.sloty = { L: [], R: [], T: [] }; for (const [id, kol] of sc.et) if (k[id]) sc.sloty[kol === 'T' && innerWidth <= 760 ? 'L' : kol].push(id);
-    for (const c of ['L', 'R']) sc.sloty[c].sort((x, y) => k[x].e[1] - k[y].e[1]); sc.sloty.T.sort((x, y) => k[x].e[0] - k[y].e[0]); }   // top to bottom as the regions stand in the opening view, fixed from then on, so the lines fan without crossing
+  if ((!sc.sloty || (pelne && !sc.pelne)) && (pelne || D || performance.now() - (sc.od || 0) > 4000)) { sc.pelne = pelne; sc.sloty = { L: [], R: [], T: [], B: [] }; const auto = innerWidth > 760 && scena !== 'mysl' && r;   // on a wide screen each name takes the nearest border in the opening view; the film sets a name's border as it enters; a phone keeps the two columns
+    const bok = {};
+    if (auto) { const ids2 = sc.et.map((e) => e[0]).filter((id) => k[id]), X0 = r.left - SR.left, Y0 = r.top - SR.top, B4 = ['L', 'R', 'T', 'B'], poz = (b) => b === 'T' || b === 'B';
+      const szer = (id) => 22 + 7.2 * ((sc.et.find((e) => e[0] === id)[2]) || NAZWY[KOD_S[id]] || '').length;   // a name's width, near enough before its tag exists
+      const dl = (id, b, c) => { const e = k[id].e; return b === 'L' ? Math.hypot(e[0] - X0 - 140, e[1] - c) : b === 'R' ? Math.hypot(X0 + r.width - 140 - e[0], e[1] - c) : b === 'T' ? Math.hypot(e[0] - c, e[1] - Y0 - 40) : Math.hypot(e[0] - c, Y0 + r.height - 40 - e[1]); };   // the line from a name at c along border b to its region
+      const uklad = () => { const o = {}; for (const b of B4) { const p = poz(b), L = ids2.filter((id) => bok[id] === b).sort((x, y) => k[x].e[p ? 0 : 1] - k[y].e[p ? 0 : 1]);
+        const cel = rozsun(L.map((id) => k[id].e[p ? 0 : 1]), L.map((id) => (p ? szer(id) : 30)), p ? X0 + (b === 'T' ? 84 : 12) : Y0 + 60, p ? X0 + r.width - (b === 'T' ? 170 : 12) : Y0 + r.height - 60, p ? 12 : 6); L.forEach((id, i) => { o[id] = cel[i]; }); } return o; };
+      for (const id of ids2) bok[id] = bokNaj(k[id].e, r);
+      for (let it = 0; it < 10; it++) { const o = uklad(); let naj = null;   // a name crowded far from its region moves to the border where its line would be shortest, one name a round
+        for (const id of ids2) { const teraz = dl(id, bok[id], o[id]); for (const b of B4) if (b !== bok[id]) { const zysk = teraz - dl(id, b, k[id].e[poz(b) ? 0 : 1]); if (zysk > 40 && (!naj || zysk > naj.z)) naj = { id, b, z: zysk }; } }
+        if (!naj) break; bok[naj.id] = naj.b; } }
+    for (const [id, kol] of sc.et) if (k[id]) sc.sloty[auto ? bok[id] : (kol === 'T' || kol === 'B') && innerWidth <= 760 ? 'L' : kol].push(id);
+    for (const c of ['L', 'R']) sc.sloty[c].sort((x, y) => k[x].e[1] - k[y].e[1]); for (const c of ['T', 'B']) sc.sloty[c].sort((x, y) => k[x].e[0] - k[y].e[0]); }   // top to bottom as the regions stand in the opening view, fixed from then on, so the lines fan without crossing
   sc.kot = k; }
 function kolumny(krag, kragH, zlote, ukryte, akt, live) { const r = RECT.get(cB), cz = RECT.get('cz'), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760, sc = RG[scena], D = ciala(); let s = '';
   const xl = x0 + (waski ? 5 : 12), xr = (cz ? cz.left - SR.left : x0 + r.width) - (waski ? 3 : 10), gora = y0 + (waski ? 48 : 60), dol = y0 + r.height - (waski ? 48 : 60);   // on a phone the columns start under the 40 px field of the cut sliders
   const txt = (id) => ((sc.et.find((e) => e[0] === id)[2]) || NAZWY[KOD_S[id]]).replace('niskowzg', 'nisko­wzg').replace('przedczo', 'przed­czo');   // a soft hyphen where a narrow column breaks the word
   sc.zaj = { L: [], R: [] };
-  if (nazwy && sc.sloty) for (const kol of ['L', 'R']) { const ids = waski && scena === 'kuchnia' ? sc.sloty[kol].filter((id) => !ukryte.has(id)) : sc.sloty[kol], els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '')));
-    els.forEach((el, i) => { el.classList.toggle('pr', kol === 'R'); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
+  if (nazwy && sc.sloty) for (const kol of ['L', 'R', 'T', 'B']) { const lista = sc.sloty[kol] || [], poz = kol === 'T' || kol === 'B';
+    const ids = waski && scena === 'kuchnia' ? lista.filter((id) => !ukryte.has(id)) : lista, els = ids.map((id) => tag('et' + sc.kl + id, 'kol' + (kol === 'R' ? ' pr' : '') + (poz ? ' gr' : '')));
+    els.forEach((el, i) => { el.classList.toggle('pr', kol === 'R'); el.classList.toggle('gr', poz); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz || el._bok !== kol) { el._bok = kol; el._sz = el.offsetWidth; el._sh = el.offsetHeight; el._y = null; } });
     const gK = kol === 'R' ? gora + (waski ? 30 : 24) : gora;   // the right column starts under the corner's switches
-    const suma = els.reduce((a, el) => a + el._sh, 0), luz = dol - gK - suma, odst = ids.length > 1 ? Math.max(2, Math.min(waski ? 14 : 44, luz / (ids.length - 1))) : 0; let yy = gK + Math.max(0, (luz - odst * (ids.length - 1)) / 2);   // the tags stacked by their own heights, the block centred, each slot fixed
-    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], yT = yy + el._sh / 2; el._y = scena === 'mysl' && !reduce && el._y != null && el.classList.contains('on') ? el._y + (yT - el._y) * 0.18 : yT; const y = Math.round(el._y); yy += el._sh + odst; if (!k) return; sc.zaj[kol].push([y - el._sh / 2, y + el._sh / 2, id]); if (ukryte.has(id)) return;   // in the film a tag glides to its slot as names come and go
-      const x = Math.round(kol === 'L' ? xl : xr);
-      const tr = `translate(${x}px,${y}px) translate(${kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
+    const a0 = poz ? x0 + (kol === 'T' ? 84 : 12) : gK, a1 = poz ? x0 + r.width - (kol === 'T' ? 170 : 12) : dol, odst = poz ? 12 : 6;   // the top row runs between the two corner buttons
+    // each name as near its region as the border allows: at the region's own height, or its own place along the top or the bottom, pushed apart where two would overlap
+    const roz = els.map((el) => (poz ? el._sz : el._sh)), cel = ids.map((id, i) => { const k = sc.kot[id]; return k ? Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, k.e[poz ? 0 : 1])) : (a0 + a1) / 2; });
+    rozsun(cel, roz, a0, a1, odst);
+    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i]; el._y = scena === 'mysl' && !reduce && el._y != null && el.classList.contains('on') ? el._y + (cel[i] - el._y) * 0.18 : cel[i]; const c = Math.round(el._y);   // in the film a tag glides along its border as its region and the other names move
+      if (!k) return; if (!poz) sc.zaj[kol].push([c - el._sh / 2, c + el._sh / 2, id]); if (ukryte.has(id)) return;
+      const x = poz ? c : Math.round(kol === 'L' ? xl : xr), y = poz ? Math.round(kol === 'T' ? y0 + 24 : y0 + r.height - 24) : c;
+      const tr = `translate(${x}px,${y}px) translate(${poz ? '-50%' : kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
       const on = id === krag || zlote.includes(id), ww = on ? 1 : Math.max(akt[id] || 0, scena === 'mysl' && REZ.on ? 0.7 : 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
       el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + sc.kl + id);
-      const lx = kol === 'L' ? x + el._sz : x - el._sz, [ax, ay] = k.e, ex = ax.toFixed(1), ey = ay.toFixed(1), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);   // the anchor sub-pixel, so a moving one glides
-      s += `<line x1="${lx}" y1="${y}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
-      s += `<circle cx="${ex}" cy="${ey}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
-  if (nazwy && sc.sloty && sc.sloty.T && sc.sloty.T.length) { const ids = sc.sloty.T, els = ids.map((id) => tag('et' + sc.kl + id, 'kol gr'));   // the top row: names side by side, centred between the corner buttons, each with its line down to its region
-    els.forEach((el, i) => { el.classList.remove('pr'); el.classList.add('gr'); if (!el.dataset.et) { el.dataset.et = ids[i]; el.textContent = txt(ids[i]); el.setAttribute('role', 'link'); el.tabIndex = 0; } if (!el._sz) { el._sz = el.offsetWidth; el._sh = el.offsetHeight; } });
-    const odst = 14, suma = els.reduce((a, el) => a + el._sz, 0) + odst * (ids.length - 1); let xx = x0 + r.width / 2 - suma / 2; const y = Math.round(y0 + 24);
-    ids.forEach((id, i) => { const k = sc.kot[id], el = els[i], x = Math.round(xx + el._sz / 2); xx += el._sz + odst; if (!k || ukryte.has(id)) return;
-      const tr = `translate(${x}px,${y}px) translate(-50%,-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
-      const on = id === krag || zlote.includes(id), ww = on ? 1 : Math.max(akt[id] || 0, scena === 'mysl' && REZ.on ? 0.7 : 0), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
-      el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + sc.kl + id);
-      const [ax, ay] = k.e, ex = ax.toFixed(1), ey = ay.toFixed(1), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1), ly = y + el._sh / 2;
-      s += `<line x1="${x}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
+      const lx = poz ? x : kol === 'L' ? x + el._sz : x - el._sz, ly = poz ? (kol === 'T' ? y + el._sh / 2 : y - el._sh / 2) : y, [ax, ay] = k.e, ex = ax.toFixed(1), ey = ay.toFixed(1), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);   // the anchor sub-pixel, so a moving one glides
+      s += `<line x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke="rgba(240,192,96,${al})" stroke-width="1"/>`;
       s += `<circle cx="${ex}" cy="${ey}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
   for (const Dx of [D, D === REGD ? null : REGD]) if (Dx) for (const m of Dx.siatki) { const u = m.material.uniforms, t = m.userData.s === krag && (!kragH || (m.userData.h < 0 ? 'L' : 'R') === kragH); u.uWsk.value = t ? 1 : 0; u.uCien.value = krag && !t ? 1 : 0; }
   U.uWskId.value = LATKA[krag] || 0; U.uMyW.value = scena === 'mysl' ? (MYKOD[krag] || 0) : 0; U.uWskH.value = kragH === 'L' ? -1 : kragH === 'R' ? 1 : 0;
