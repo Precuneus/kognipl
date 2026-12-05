@@ -63,8 +63,8 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 <style is:global>
 .sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
 .sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:var(--pod-naglowkiem) 0 12px;box-sizing:border-box}   /* the site's one gap under the header */
-.sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
-.sym #vB{grid-column:2;grid-row:1}.sym #vF{grid-column:1;grid-row:1/3}.sym .stage .ex{grid-column:2;grid-row:2}   /* the figure in a narrow window on the left, the brain large on the right with the narration under it (his, 2026-12-05) */   /* the figure's window gives its lower part to the narration (his, 2026-12-04) */
+.sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
+.sym #vB{grid-column:2;grid-row:2}.sym #vF{grid-column:1;grid-row:1/3}.sym .stage .ex{grid-column:2;grid-row:1}   /* the figure in a narrow window on the left, the brain large on the right with the narration above it (his, 2026-12-05) */   /* the figure's window gives its lower part to the narration (his, 2026-12-04) */
 .sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
 .sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
 .sym #vB canvas{cursor:grab}
@@ -85,7 +85,7 @@ const opis = 'W modelu predykcji i zaskoczenia postać idzie, sięga po kubek, o
 .sym .pasek{position:relative;z-index:5;justify-content:flex-start}
 .sym .pasek .chips{margin-left:auto}
 /* the scene menu and the key stand inside the windows (his, 2026-12-04): the menu in the brain's top left corner after ↻, the key as the top row of the figure's window, the thought bubble rising under it; on a phone both keep a row above the model, where the script moves them */
-@media (min-width:761px){.sym .pasek{display:none}.sym #vF .sceny-menu{position:absolute;left:8px;top:7px;z-index:6}.sym .gracz{grid-column:2;grid-row:1}.sym .seq{grid-column:1;grid-row:1}.sym .stage #vB .cie-x{left:250px;transform:none;width:min(calc(100% - 375px),380px)}
+@media (min-width:761px){.sym .pasek{display:none}.sym #vF .sceny-menu{position:absolute;left:8px;top:7px;z-index:6}.sym .gracz{grid-column:2;grid-row:1}.sym .seq{grid-column:1;grid-row:1}.sym .stage .ex-t{top:0;bottom:auto}.sym .glif.ogniwo{grid-row:1/3}.sym .stage #vB .cie-x{left:250px;transform:none;width:min(calc(100% - 375px),380px)}
 .sym #vF{container-type:inline-size}.sym #vF .chips{position:absolute;top:50px;left:8px;z-index:4;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:5px}.sym #vF .chip .rytm{display:none}   /* the key one under another, under the scene menu (his, 2026-12-05) */.sym #vF .chip{font-size:11.5px;padding:0 8px;gap:6px}.sym #vF .chip .at-podpis{bottom:auto;top:calc(100% + 8px)}}
 @container (max-width:520px){.sym #vF .chips{gap:4px}.sym #vF .chip{font-size:11px;padding:0 6px;gap:5px}}
 @container (max-width:452px){.sym #vF .chip .rytm{display:none}}   /* a window too narrow for the frequencies names the rhythms alone, as a phone does */
