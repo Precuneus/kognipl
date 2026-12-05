@@ -133,3 +133,5 @@
 .sym .sym-kart[hidden]{display:none}
 @media (max-width:760px){.sym .sym-scn li{grid-template-columns:1fr}}
 .sym .sym-karty[hidden],.sym .sym-karty [hidden]{display:none}
+/* play and pause drawn in the line of the page's other icons (his, 2026-12-05: *modify the stop button to be less ai slop*; before: the characters ⏸ and ▶, which a system draws as it likes) */
+.sym #bPlay .gl{display:grid;place-items:center}.sym #bPlay svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sym #bPlay .gl-g,.sym #bPlay.stoi .gl-p{display:none}.sym #bPlay.stoi .gl-g{display:block}

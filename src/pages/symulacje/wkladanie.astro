@@ -20,7 +20,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
 <div class="app laduje">
   <div class="pasek" id="pasek">
     <h1 class="sr">Animacje, scena Wkładanie. Model predykcji i zaskoczenia w mózgu</h1>
-    <div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Wkładanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Odpływanie myślami</a><a href="/symulacje/dotykanie/">Dotykanie</a><a href="/symulacje/wkladanie/" aria-current="page">Wkładanie</a></nav></div>
+    <div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Wkładanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Błądzenie myślami</a><a href="/symulacje/dotykanie/">Dotykanie</a><a href="/symulacje/wkladanie/" aria-current="page">Wkładanie</a></nav></div>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -33,7 +33,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
   </div>
   <div class="bar">
     <div class="grupa czas" role="group" aria-label="Czas">
-      <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl">⏸</span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
+      <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl" aria-hidden="true"><svg class="gl-p" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="gl-g" viewBox="0 0 24 24"><path d="M9 6.5l9.5 5.5-9.5 5.5z"/></svg></span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
       <button id="bSeq" class="sw" role="switch" aria-checked="false">Po kolei<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
       <span class="seq" id="seq"><button id="bPrev" class="glif" aria-label="Poprzedni scenariusz">‹<span class="at-podpis" aria-hidden="true">poprzedni scenariusz</span></button><span id="seqN" aria-live="off"></span><button id="bNext" class="glif" aria-label="Następny scenariusz">›<span class="at-podpis" aria-hidden="true">następny scenariusz</span></button></span>
       <button id="bWolno" class="sw" role="switch" aria-checked="false" aria-label="Tempo dziesięć razy wolniej">0,1×<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -82,13 +82,13 @@ document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) re
   e.stopImmediatePropagation(); kolejka.push(b);
   if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');   // the press shows at once
   else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-  else if (b.id === 'bPlay') { const g = b.querySelector('.gl'), v = g.textContent !== '⏸'; g.textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); }
+  else if (b.id === 'bPlay') { const v = b.classList.contains('stoi'); b.classList.toggle('stoi', !v); b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); }
   else if (b.closest('#scn')) for (const x of document.querySelectorAll('#scn button')) x.setAttribute('aria-current', x === b); }, true);
 const BETA = new THREE.Color('#5f8fff'), GAMMA = new THREE.Color('#ff5340'), DIM = new THREE.Color('#8a7d62'), BONE = new THREE.Color('#d9d1c3');
 const clamp01 = (u) => Math.min(1, Math.max(0, u));
 const smooth = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('bez-ruchu');
-if (RM) { const b = $('bPlay'); b.querySelector('.gl').textContent = '▶'; b.querySelector('.at-podpis').textContent = 'wznów'; b.setAttribute('aria-label', 'Odtwórz'); }   // for a reader who set less motion the model opens paused, so the button says so while the data loads
+if (RM) { const b = $('bPlay'); b.classList.add('stoi'); b.querySelector('.at-podpis').textContent = 'wznów'; b.setAttribute('aria-label', 'Odtwórz'); }   // for a reader who set less motion the model opens paused, so the button says so while the data loads
 const NAZWY = ['', ...O.obszary.map((o) => o[1])], RODZAJ = ['', ...O.obszary.map((o) => o[2])];
 async function gz(name) { // the data files are gzip, served beside the page
   const r = await fetch('/images/symulacje/' + name + '.bin'); if (!r.ok) throw new Error(name);
@@ -543,7 +543,7 @@ function chwila(t) {
 // ---------- controls ----------
 let rogOpis = null, seq = false, nr = 0, t = T.start, play = !RM, wolno = false, ph = 0, last = performance.now();
 const ex = $('ex'); let exTxt = '';
-const ustawGraj = (v) => { play = v; const b = $('bPlay'); b.querySelector('.gl').textContent = v ? '⏸' : '▶'; b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); };
+const ustawGraj = (v) => { play = v; const b = $('bPlay'); b.classList.toggle('stoi', !v); b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); };
 $('bPlay').onclick = () => ustawGraj(!play);
 $('bView').onclick = () => { camB.position.copy(target).add(START); ctl.target.copy(target); for (const os in OSIE) { OSIE[os].t = [0, 1]; OSIE[os].rys && OSIE[os].rys(); } lica(); };
 $('bWolno').onclick = () => { wolno = !wolno; $('bWolno').setAttribute('aria-checked', wolno); };
