@@ -77,6 +77,9 @@ const BADACZ = { socjologia: 'socjolog', psychologia: 'psycholog', biologia: 'bi
 // w drugiej części strony nazwy dyscyplin i ich badaczy w kolorach ich osnów (jego słowo, 2026-10-21)
 const KOL_DYSC: [RegExp, number][] = [[/^socjolog/i, 0], [/^psycholog/i, 1], [/^biolog/i, 2], [/^fizy[kc]/i, 3], [/^informaty/i, 4]];
 const koloruj = (t: string) => t.replace(/(socjolog|psycholog|biolog|fizy[kc]|informaty[kc])\p{L}*/giu, (w) => { const i = KOL_DYSC.find(([r]) => r.test(w))![1]; return '<span class="roj-dysc-k" style="color:' + OSNOWY[i][1] + '">' + w + '</span>'; });
+// w długim zdaniu nad lasem kolor mają tylko nazwy badaczy (jego słowa, 2026-12-05: *remove the color from biologiczne and fizyczne in the
+// long text*; przedtem także przymiotniki od nazw dyscyplin)
+const kolorujNazwy = (t: string) => t.replace(/(Socjolog|Psycholog|Biolog|Fizyk|Informatyk)(?!\p{L})/gu, (w) => koloruj(w));
 // Słowa, które oświetlają postacie: osnowy Płótna, każda grupa w swoim kolorze.
 const GRUPY = R.grupy.map((g) => ({ nazwa: g.nazwa, kolor: KOL_OSN[g.nazwa], slowa: g.osnowy.map((o) => o.nazwa) }));
 // informatyka: piąta dyscyplina historii (jego słowa, 2026-12-05: *we should add informatyk. in the people and as lines and as a part of
@@ -117,6 +120,9 @@ const YN_VH = [26, 40.5, 55, 69.5, 84], MNICH_X = [17, 23, 11, 20, 14];
 // słowa osnów na różnych wysokościach nad swoją osnową: 24 px plus 0 do 10 vh, rozrzucone, a nie po kolei
 // słowa stoją przy linii swojej dyscypliny, tuż nad nią, i w jej kolorze (jego słowa, 2026-12-05: *At each discipline line and in each
 // discipline's color*; przedtem unosiły się do 10vh nad linią i były szare, póki nie oświetliła ich świeca)
+// złote zdanie stoi słowo po słowie nad liniami dyscyplin, od prawej góry do lewego dołu, i pojawia się po słowie (jego słowa, 2026-12-05:
+// *should appear word by word on the lines. from top right to bottom left*; przedtem jedną linią u góry po lewej, nad pierwszym mnichem)
+const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [74, 63.5, 53, 42.5, 32];
 const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 1.6).toFixed(1);
 // Postać w habicie z kapturem, bez twarzy, ze świecą: sam kontur, obrócona o mniej więcej 50 stopni w lewo.
 // Płomień i światło w kolorze --swiatlo.
@@ -187,14 +193,14 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
         </div>
       </div>
       <div class="roj-t roj-mierz"><p class="roj-duze" set:html={md(T.mierz[0])} /></div>
-      <div class="roj-t roj-mierz-zd"><p set:html={koloruj(T.mierz[1])} /></div>
+      <div class="roj-t roj-mierz-zd"><p set:html={kolorujNazwy(T.mierz[1])} /></div>
     </div></div>
   </section>
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka, informatyka">
     <div class="roj-lepki"><div class="roj-tor">
       {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - ' + WYS(k, j) + 'vh)'}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
     </div>
-    <p class="roj-duze roj-spojrzenie">{T.spojrzenie}</p>
+    <p class="roj-duze roj-spojrzenie" aria-label={T.spojrzenie}>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'left:' + SPOJ_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
     {GRUPY.map((g, k) => <div class="roj-mnich" data-k={k} style={'left:' + MNICH_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - var(--mh))'}><div class="roj-mnich-c plonie" set:html={postac('m' + k, g.kolor)} /><span class="roj-mnich-nazwa" style={'color:' + g.kolor}>{BADACZ[g.nazwa] || g.nazwa}</span></div>)}
     <span class="roj-ku-plotnu" aria-hidden="true"></span>
     </div>
@@ -352,7 +358,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* zombie i solipsysta: ekran lepki, postać odsłania iskra */
 /* ekran solipsysty stoi, póki Ockham tnie, potem przewijanie przesuwa go w prawo przez inne umysły (jego słowa, 2026-12-05: *we start moving
    to right from this point*; przedtem jechał z przewijaniem w górę i trzymał 115vh, 2026-10-23) */
-.roj-st.lepkie{display:block;height:375vh;padding:0}
+.roj-st.lepkie{display:block;height:323vh;padding:0}
 /* osnowy zachodzą na koniec ekranu solipsysty: ich ekran staje, zanim tamten odjedzie, i przenika go przez 35vh przewijania, więc przejazd
    w prawo trwa od lasu do końca osnów bez przewijania w górę (jego słowa, 2026-12-05: *start the scrolling right animation from below, we cut the
    middle*) */
@@ -446,7 +452,10 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 .roj-slowo-osn.lit{color:var(--k);text-shadow:0 0 10px var(--k),0 0 20px var(--k)}
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:12.5vh}
-.roj-spojrzenie{position:absolute;left:8vw;top:max(76px,6vh);max-width:min(84vw,900px);margin:0;z-index:1}
+.roj-spojrzenie{position:absolute;inset:0;margin:0!important;z-index:1;pointer-events:none}
+.roj-spoj-w{position:absolute;white-space:nowrap;opacity:0;transition:opacity .5s ease}
+.roj-spojrzenie.widac .roj-spoj-w{opacity:1;transition-delay:calc(var(--i) * .38s)}
+html.roj-cicho .roj-spoj-w{transition:none}
 .roj-mnich{position:absolute;height:var(--mh);aspect-ratio:100/222;transform-origin:50% 100%;will-change:transform,opacity}
 .roj-mnich-c{height:100%;transform:scaleX(-1)}
 .roj-mnich-nazwa{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font:400 13px var(--font-body);letter-spacing:.06em;white-space:nowrap;opacity:0;text-shadow:0 0 4px #000,0 0 10px #000}
@@ -1911,6 +1920,7 @@ function ockOdRazu() {
 // Las: pnie i istoty w trzech wymiarach; kamera jedzie w prawo z ekranem solipsysty, potem z torem osnów, bez szwu między nimi
 const las = $('.roj-las'), LAS = JSON.parse((document.getElementById('roj-las-d') || { textContent: '{"i":[],"p":[]}' }).textContent || '{"i":[],"p":[]}');
 const osnEkran = poziom.querySelector('.roj-lepki') as HTMLElement | null;
+const spojP = document.querySelector('.roj-spojrzenie') as HTMLElement | null;
 const istoty = $$('.roj-istota').map((el, i) => ({ el, f: el.querySelector('.roj-istota-f') as HTMLElement, sw: el.querySelector('.roj-istota-swiatlo') as HTMLElement, nz: el.querySelector('.roj-umysl-nazwa') as HTMLElement, lab: el.querySelector('.roj-umysl-nazwa span') as HTMLElement, d: LAS.i[i], op: 0 }));
 const LASD: any = { t0: 0, petla: false };
 const parz = (z: number) => .5 + .7 * z;          // dalekie przesuwają się wolniej niż bliskie
@@ -1984,8 +1994,9 @@ function lasKrok(now: number) { if (lasRysuj(now)) requestAnimationFrame(lasKrok
 // kamera: przytrzymanie, przejazd ekranu solipsysty (p), przenikanie w osnowy (c), potem tor osnów
 function lasKamera() {
   const zr = zombie.getBoundingClientRect(), R = Math.max(1, zr.height - H), lz = cl(-zr.top / R), lzO = 1 - (.35 * H) / R;
-  // ekran stoi przez pierwsze 70% wysokości okna swojego przewijania, jak przed skróceniem lasu
-  const stop = Math.min(.5, .7 * H / R);
+  // ekran stoi przez pierwsze 18% wysokości okna swojego przewijania (jego słowa, 2026-12-05: *too long time of scrolling down before
+  // scrolling right*; przedtem 70%)
+  const stop = Math.min(.5, .18 * H / R);
   const p = cl((lz - stop) / Math.max(.01, lzO - stop)), c = cl((lz - lzO) / Math.max(.01, 1 - lzO));
   const orr = poziom.getBoundingClientRect(), pt = cl(cl(-orr.top / Math.max(1, orr.height - H)) / .78);
   return { zr, orr, p, c, X: orr.top <= 0 ? DROGA() + pt * 2 * W : p * DROGA() };
@@ -2879,7 +2890,33 @@ function rozsun() {
 // kolejność rysowania nie zmienia obrazu.
 const KUB_K = new Map<number, number[]>(), KUB_T = new Map<number, number[]>();
 let KUB_N = 0;
-const ROJ_ST: any = { cv: document.createElement('canvas'), g: null, klucz: '', pokazany: false };
+const ROJ_ST: any = { cv: document.createElement('canvas'), g: null, klucz: '', stan: '' };
+// paski linii osnów: każda linia to jej punkty narysowane raz, na szerokość całego toru i wysokość 18 px
+const LIN: any = { klucz: '', paski: [] as HTMLCanvasElement[], h: 18 };
+function linieBuduj(klucz: string) {
+  LIN.klucz = klucz; LIN.paski = [];
+  const SZ = W * 3, h = LIN.h;
+  for (let k = 0; k < YN.length; k++) {
+    const c = document.createElement('canvas'); c.width = Math.ceil(SZ * D); c.height = Math.ceil(h * D);
+    const x = c.getContext('2d')!; x.setTransform(D, 0, 0, D, 0, 0); x.globalCompositeOperation = 'lighter'; x.lineWidth = 1; x.strokeStyle = OSN[k]; x.globalAlpha = .6;
+    // osiem ścieżek na linię, żeby tam, gdzie trójkąty leżą gęsto, ich światło się sumowało
+    for (let cz = 0; cz < 8; cz++) {
+      x.beginPath(); let n = 0;
+      for (const p of P) {
+        if (p.lonly || p.wn || p.med || p.ln !== k || (n++ & 7) !== cz) continue;
+        const px = p.lx * SZ, py = h / 2 + (p.cr - .5) * 5, r = p.s * (p.net > 1 ? 2.1 : 1.6) * .85, a = p.a;
+        x.moveTo(px + r * Math.cos(a), py + r * Math.sin(a)); x.lineTo(px + r * Math.cos(a + 2.09), py + r * Math.sin(a + 2.09)); x.lineTo(px + r * Math.cos(a + 4.19), py + r * Math.sin(a + 4.19)); x.closePath();
+      }
+      x.stroke();
+    }
+    LIN.paski.push(c);
+  }
+}
+function linieRysuj(klucz: string) {
+  if (LIN.klucz !== klucz) linieBuduj(klucz);
+  g.globalAlpha = 1;
+  for (let k = 0; k < LIN.paski.length; k++) { const y = LN.y[k] - LIN.h / 2; if (y > H + 4 || y < -LIN.h - 4) continue; g.drawImage(LIN.paski[k], LN.x0, y, W * 3, LIN.h); }
+}
 ROJ_ST.g = ROJ_ST.cv.getContext('2d');
 const kubKlucz = (cr: number, cg: number, cb: number, al: number) => {
   const r5 = cr >= 255 ? 31 : cr <= 0 ? 0 : cr >> 3, g5 = cg >= 255 ? 31 : cg <= 0 ? 0 : cg >> 3, b5 = cb >= 255 ? 31 : cb <= 0 ? 0 : cb >> 3;
@@ -3018,14 +3055,21 @@ function frame() {
   // sam obraz (przedtem ponad siedemnaście tysięcy osobnych kresek na klatkę, a potem jeszcze cały obraz kładziony od nowa w każdej klatce)
   const STALY = STORY && A.k === 'zombie' && t <= 0 && !(ZD_W > 0) && LD.w <= .005 && !SLOWA_FORMA && KLv < .01;
   const staKl = W + '|' + H + '|' + D + '|' + P.length + '|' + ROZM_N;
-  const STOI = STALY && ROJ_ST.klucz === staKl && ROJ_ST.pokazany;
+  // Na osnowach i za nimi punkty stoją na swoich liniach i jadą razem z torem, więc każda linia jest jednym wąskim paskiem narysowanym raz,
+  // a klatka kładzie pięć pasków (jego słowa, 2026-12-05: *can we make the lines more efficient? they are heavy still*; przedtem wszystkie
+  // punkty roju liczyły się i rysowały jako trójkąty w każdej klatce). Płótna nikt nie dotyka, póki pokazuje to samo.
+  const naNici = (k: string) => k === 'osnowy' || k === 'kogni' || k === 'wiki';
+  const LINIE = STORY && naNici(A.k) && (t <= 0 || naNici(B.k));
+  const stan = STALY ? 'S|' + staKl : LINIE ? 'L|' + staKl + '|' + LN.x0.toFixed(1) + '|' + LN.top.toFixed(1) : '';
+  const STOI = stan !== '' && stan === ROJ_ST.stan && (!STALY || ROJ_ST.klucz === staKl);
   if (!STOI) { g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter'; g.lineWidth = 1; }
   g2.setTransform(D, 0, 0, D, 0, 0); g2.clearRect(0, 0, W, H);
   const NICI = (k: string) => k === 'osnowy' || k === 'kogni' || k === 'wiki', KROPKI = !NICI(A.k) && !NICI(B.k);
   // póki oba ekrany przejścia pokazują mózg, punkty za bliższą powierzchnią i wnętrze bez Iskry w środku się nie rysują
   const TYLKO_MOZG = mzk(A.k) && (t <= 0 || mzk(B.k));
-  if (STOI) { /* płótno już pokazuje nieruchomy rój */ }
-  else if (STALY && ROJ_ST.klucz === staKl) { g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); ROJ_ST.pokazany = true; }
+  if (STOI) { /* płótno już pokazuje to samo */ }
+  else if (STALY && ROJ_ST.klucz === staKl) { g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); ROJ_ST.stan = stan; }
+  else if (LINIE) { linieRysuj(staKl); ROJ_ST.stan = stan; }
   else {
   KUB_N = 0;
   for (const p of P) {
@@ -3187,8 +3231,8 @@ function frame() {
     if (ROJ_ST.cv.width !== cv.width || ROJ_ST.cv.height !== cv.height) { ROJ_ST.cv.width = cv.width; ROJ_ST.cv.height = cv.height; }
     const gc = ROJ_ST.g; gc.setTransform(D, 0, 0, D, 0, 0); gc.clearRect(0, 0, W, H); gc.globalCompositeOperation = 'lighter'; gc.lineWidth = 1;
     kubRysuj(gc); ROJ_ST.klucz = staKl;
-    g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); ROJ_ST.pokazany = true;
-  } else { kubRysuj(g); ROJ_ST.pokazany = false; }
+    g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); ROJ_ST.stan = stan;
+  } else { kubRysuj(g); ROJ_ST.stan = ''; }
   }
   // nazwy sieci przy sieciach, gdy litery z roju się rozejdą
   if (wS > .02) {
@@ -3207,6 +3251,8 @@ function frame() {
   // ekran osnów wyłania się z lasu: niewidoczny, póki nie stanie, potem przenika las, a mnisi stają tam, gdzie zeszły cztery istoty
   OSN_OP = STORY ? cl(-LN.rtop / (H * .35)) : 1;
   if (osnEkran) osnEkran.style.opacity = OSN_OP < 1 ? OSN_OP.toFixed(3) : '';
+  // złote zdanie pojawia się słowo po słowie, kiedy ekran osnów już stoi, i znika, kiedy czytelnik wraca do lasu
+  if (spojP) { const wid = OSN_OP > .85; if (wid !== spojP.classList.contains('widac')) spojP.classList.toggle('widac', wid); }
   // nazwy badaczy zapalają się pod mnichami, gdy wjeżdżają osnowy; zdanie przed osnowami nie niesie już nazw dyscyplin, które leciały
   // pod mnichów (jego zdania z 2026-12-05)
   const gD = cl((H * .75 - LN.rtop) / (H * .75));
