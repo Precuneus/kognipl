@@ -2919,6 +2919,7 @@ function linieBuduj(klucz: string) {
 // plącze się i zaciska w węzeł po prawej; węzeł staje się złotym punktem, a z niego wychodzi jedna złota nić, która biegnie lewym
 // marginesem następnej części obok nagłówka i tekstu aż do kropki w kogni.pl/wiki.
 const wezelX = () => W * (MOB ? .62 : .7);
+const NIC_T = SEKCJE.kogni ? SEKCJE.kogni.querySelector('.roj-t') as HTMLElement | null : null, NIC_H = NIC_T ? NIC_T.querySelector('.roj-duze') as HTMLElement | null : null;
 function linieRysuj(klucz: string) {
   if (LIN.klucz !== klucz) linieBuduj(klucz);
   const u = TGL;
@@ -2952,14 +2953,35 @@ function linieRysuj(klucz: string) {
       g.globalAlpha = gd; g.fillStyle = '#f0c060'; g.beginPath(); g.arc(KX, KY, 1 + 6 * gd, 0, 6.2832); g.fill();
     }
   }
-  if (gd > .01) {
-    // złota nić: z węzła łukiem na lewy margines, marginesem w dół i łukiem do kropki w kogni.pl/wiki
-    const q = wikiK.getBoundingClientRect(), dx = q.left + q.width / 2, dy = q.top + q.height / 2, mx = Math.max(14, W * .045);
-    const y1 = KY + H * .62, y2 = Math.max(y1, dy - H * .35);
-    if (y2 > -H && KY < H * 2) {
-      g.globalAlpha = .9 * gd; g.strokeStyle = '#f0c060'; g.lineWidth = 2; g.beginPath();
-      g.moveTo(KX, KY); g.bezierCurveTo(KX + W * .06, KY + H * .3, mx, KY + H * .25, mx, y1);
-      g.lineTo(mx, y2); g.bezierCurveTo(mx, dy, dx - W * .2, dy, dx, dy); g.stroke();
+  if (gd > .01 && NIC_T && NIC_H) {
+    // Złota nić (jego słowa, 2026-12-05: *make the line approaching the text from the right, it is turning too sharp now*, *make it blur
+    // behind the text to a faint glow and reconstitute itself toward the dot in kogni*; przedtem z węzła ciasnym łukiem na lewy margines
+    // i marginesem w dół). Z węzła schodzi łagodnym łukiem i dochodzi do nagłówka z prawej, poziomo; za nagłówkiem rozmywa się w słabą
+    // poświatę, która biegnie za tekstem środkiem kolumny; pod tekstem zbiera się z powrotem w nić i łukiem dochodzi do kropki w kogni.pl/wiki.
+    const q = wikiK.getBoundingClientRect(), dx = q.left + q.width / 2, dy = q.top + q.height / 2;
+    const tr = NIC_T.getBoundingClientRect(), hr = NIC_H.getBoundingClientRect();
+    if (dy > -H && KY < H * 2) {
+      const hy = hr.top + hr.height * .55, ax = Math.min(W - 10, hr.right + 44), bx = hr.right - 70, cx = tr.left + tr.width * .5, tb = tr.bottom, cy = tb + 56;
+      const ZL = '#f0c060';
+      g.strokeStyle = ZL; g.lineCap = 'round'; g.lineJoin = 'round';
+      // 1. ostra nić z węzła do końca nagłówka
+      g.globalAlpha = .9 * gd; g.lineWidth = 2; g.beginPath();
+      g.moveTo(KX, KY); g.bezierCurveTo(KX, KY + (hy - KY) * .6, ax + (KX - ax) * .55, hy, ax, hy); g.stroke();
+      // 2. rozmycie: nić grubieje i blednie, kiedy wchodzi za nagłówek
+      g.lineCap = 'butt';
+      for (let i = 0; i < 28; i++) { const u0 = i / 28, u1 = (i + 1) / 28; g.globalAlpha = (.9 - .84 * u1) * gd; g.lineWidth = 2 + 26 * u1; g.beginPath(); g.moveTo(ax + (bx - ax) * u0, hy); g.lineTo(ax + (bx - ax) * u1 - .5, hy); g.stroke(); }
+      // 3. poświata za tekstem: trzy szerokie, blade pociągnięcia jedną drogą
+      g.lineCap = 'round';
+      for (const [sz, al] of [[58, .03], [34, .04], [16, .05]]) {
+        g.globalAlpha = al * gd; g.lineWidth = sz; g.beginPath();
+        g.moveTo(bx, hy); g.bezierCurveTo(cx, hy, cx, hy + (tb - hy) * .15, cx, hy + (tb - hy) * .3); g.lineTo(cx, tb - 30); g.stroke();
+      }
+      // 4. pod tekstem poświata zbiera się z powrotem w nić
+      g.lineCap = 'butt';
+      for (let i = 0; i < 28; i++) { const u0 = i / 28, u1 = (i + 1) / 28, y0 = tb - 30 + (cy - tb + 30) * u0, y1 = tb - 30 + (cy - tb + 30) * u1; g.globalAlpha = (.06 + .84 * u1) * gd; g.lineWidth = 28 - 26 * u1; g.beginPath(); g.moveTo(cx, y0); g.lineTo(cx, y1 + .5); g.stroke(); }
+      // 5. ostra nić do kropki
+      g.lineCap = 'round'; g.globalAlpha = .9 * gd; g.lineWidth = 2; g.beginPath();
+      g.moveTo(cx, cy); g.bezierCurveTo(cx, cy + (dy - cy) * .7, cx + (dx - cx) * .3, dy, dx, dy); g.stroke();
     }
   }
   g.globalAlpha = 1;
