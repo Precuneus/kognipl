@@ -19,11 +19,11 @@ const T = {
   pytanie: 'Czym jest {{doświadczanie}}?',
   akt: 'Doświadczanie jest {{aktywnością}} sieci mózgowych.',
   // jego tekst pod nagłówkiem (2026-10-23), jak go napisał
-  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Widzisz te sieci obok? To ogólna mapa doświadczania ciała, świata, innych w mózgu.'],
+  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością tych {{sieci mózgowych|siedzi}}.'],
   zmiany: 'Zmiany struktury mózgu (np. degeneracje, lezje, uszkodzenia) i zmiany funkcjonowania struktur między sobą (np. substancje psychoaktywne, uzależnienia, nauka, rozwój) zmieniają doświadczanie.',
   // odpowiedź jego słowami (2026-10-23); oczywiste literówki w jego tekstach poprawiamy sami i je wymieniamy (jego słowo, 2026-10-23)
-  zombie: ['Dla Ciebie doświadczanie też się {{dzieje}}, prawda?', 'Zgaduję, że tak. Na podstawie doświadczania Twojego zachowania uznam, że doświadczanie też się dzieje z Twojej perspektywy.'],
-  wiem: ['Znam tylko moje własne {{doświadczanie}}.', 'O Twoim doświadczaniu mogę tylko wnioskować. To mój Model Mentalny, będący jednocześnie moją aktywnością biologiczną.'],
+  // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*)
+  zombie: ['Twoje doświadczanie jest tylko {{Twoje}}.', 'Chociaż ja znam tylko moje własne doświadczanie. O Twoim doświadczaniu mogę tylko wnioskować.'],
   ja: ['Ale... „{{ja}}” to też Model Mentalny', 'Model „ja” zmienia się w czasie. Zmienia się płynnie (nauka, dryfowanie) i gwałtownie (szok, przeskok). „Ja” to Statek Tezeusza strukturalnie i funkcjonalnie połączonych komórek.'],
   dysc: ['{{Doświadczanie}} dyscyplin.', 'Doświadczanie siatek pojęciowych poszczególnych dyscyplin przez: [[socjologów]], [[psychologów]], [[biologów]], [[fizyków]].'],
   dosw: ['{{Doświadczanie}}.', 'Skoro podmiot, który doświadcza, i treść doświadczania są zmienne, to zostaje samo doświadczanie. Doświadczanie Modeli Mentalnych świata, ciała, „ja”.'],
@@ -124,7 +124,7 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
   </section>
   <section class="roj-st lewo oba" data-k="naglowek">
     <div class="roj-oba"><div class="roj-t"><p class="roj-duze roj-naglowek" set:html={md(T.akt)} />
-      <div class="roj-zatrzymaj">{T.zatrzymaj.map((t, i) => <p class={i ? 'roj-duze' : undefined}>{t}</p>)}</div>
+      <div class="roj-zatrzymaj">{T.zatrzymaj.map((t, i) => <p class={i ? 'roj-duze' : undefined} set:html={md(t)} />)}</div>
       <ul class="roj-sieci">{SIECI.map(([n, nazwa]) => <li class="roj-siec" data-n={n} data-nazwa={nazwa.replace(/^Sieć\s+/, '')}><span class="roj-ukryte">{nazwa}</span></li>)}</ul>
     </div></div>
   </section>
@@ -139,9 +139,6 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
         </div>
       </div>
     </div>
-  </section>
-  <section class="roj-st lewo ciag" data-k="wiem">
-    <div class="roj-t"><p class="roj-duze" set:html={md(T.wiem[0])} /><p set:html={md(T.wiem[1])} /></div>
   </section>
   <section class="roj-st lewo ciag" data-k="ja">
     <div class="roj-t"><p class="roj-duze" set:html={md(T.ja[0])} /><p set:html={md(T.ja[1])} /></div>
@@ -279,7 +276,8 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 /* przewinięcie zawsze coś przesuwa (jego słowo, 2026-10-23: *Always when I scroll, something must move*): ekran z nagłówkiem
    nie stoi, tekst jedzie obok stojącego mózgu, a złote zdanie wjeżdża z dołu po szerokim odstępie */
 .roj-st.oba{display:block;padding:0 0 30vh}
-.roj-oba{position:relative;padding:9vh 56px 0 8vw}
+/* odstęp od akapitu o zmianach do nagłówka (jego słowo, 2026-12-05: *increase the spacing*; wcześniej 9vh) */
+.roj-oba{position:relative;padding:18vh 56px 0 8vw}
 /* zdanie z akapitu: iskra je złoci, ono rozpada się na punkty roju, które układają się w nagłówek */
 .roj .roj-naglowek{opacity:0}
 /* jego tekst pod nagłówkiem wyłania się, gdy nagłówek jest gotowy; drugi akapit złoty i z większym odstępem (jego słowo, 2026-10-23) */
@@ -289,8 +287,8 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj .roj-zrodlo.zloty{color:var(--zloto);text-shadow:0 0 12px rgba(240,192,96,.45)}
 /* po solipsyście tekst płynie dalej z krótszymi odstępami */
 /* odstępy między blokami od solipsysty, przy 878 px wysokości: 160, 227, 163, 186 px (jego słowo, 2026-10-19: Wiem o 60%, kolejne o 20%) */
-.roj-st.ciag[data-k=wiem]{padding-top:0;margin-top:-20.5vh}
-.roj-st.ciag[data-k=ja]{padding-top:25.8vh}
+/* „ja” stoi tam, gdzie stał wchłonięty ekran „Znam tylko…”, tuż pod ekranem solipsysty (2026-12-05) */
+.roj-st.ciag[data-k=ja]{padding-top:0;margin-top:-20.5vh}
 .roj-st.ciag[data-k=doswiadcza]{padding-top:18.6vh;padding-bottom:0}
 .roj-st.ciag[data-k=dyscypliny]{padding-top:21.1vh;padding-bottom:22vh}
 .roj .roj-dysc,.roj .roj-dysc-k{font-weight:500}
@@ -300,7 +298,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-t p,.roj-lista li{font-family:var(--font-body);font-size:17px;line-height:1.9;color:var(--kosc);font-weight:300}
 .roj-t > * + *{margin-top:1em}
 /* od „Jesteś człowiekiem” dalej akapity mają więcej powietrza (jego słowo, 2026-10-19, dwa razy) */
-.roj-st:is([data-k=zombie],[data-k=wiem],[data-k=ja],[data-k=doswiadcza],[data-k=dyscypliny],[data-k=kogni]) .roj-t > * + *{margin-top:2.2em}
+.roj-st:is([data-k=zombie],[data-k=ja],[data-k=doswiadcza],[data-k=dyscypliny],[data-k=kogni]) .roj-t > * + *{margin-top:2.2em}
 .roj .roj-duze{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,2.7vw,40px);line-height:1.2;letter-spacing:.005em;color:var(--zloto)}
 .roj-t > .roj-duze{margin:.45em 0 .55em}
 .roj-t > .roj-duze:first-child{margin-top:0}
@@ -394,8 +392,7 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
   /* telefon: mózg trzyma górę ekranu, tekst żyje pod nim i znika, gdy wjeżdża pod mózg; nagłówek tuż za akapitem */
   .roj-st.oba{padding:0 0 30vh!important}
   .roj-st.ciag[data-k=pytanie]{padding-top:14vh!important;padding-bottom:0!important}
-  .roj-st.ciag[data-k=wiem]{padding-top:0!important;padding-bottom:0!important;margin-top:-12vh}
-  .roj-st.ciag[data-k=ja]{padding-top:23.8vh!important;padding-bottom:0!important}
+  .roj-st.ciag[data-k=ja]{padding-top:0!important;padding-bottom:0!important;margin-top:-12vh}
   .roj-st.ciag[data-k=doswiadcza]{padding-top:18.6vh!important;padding-bottom:0!important}
   .roj-st.ciag[data-k=dyscypliny]{padding-top:18.7vh!important;padding-bottom:20vh!important}
   .roj-lot{font-size:15px}
@@ -570,7 +567,9 @@ let MN_Y = 0, MN_KROK = 0, PUSZCZ = 0, SZER_MAX = 0;
 const wikiK = $('.roj-wiki-kropka');
 const knotLogo = document.querySelector('.rocznik-knot') as HTMLElement | null;
 const CEL: Record<string, HTMLElement | null> = {};
-for (const k in SEKCJE) CEL[k] = SEKCJE[k].querySelector('.iskra-cel:not(.hura)');
+for (const k in SEKCJE) CEL[k] = SEKCJE[k].querySelector('.iskra-cel:not(.hura):not(.siedzi)');
+// „sieci mózgowych” pod nagłówkiem: Iskra siada na tych słowach i świeci na sieci mózgu (jego słowo, 2026-12-05)
+const siedzi = $('.iskra-cel.siedzi');
 const hura = $('.iskra-cel.hura');
 
 function size() {
@@ -662,7 +661,7 @@ function st(k: string, p: any, lp: number) {
     else { x = bx + (p.sx - .5) * 120; y = by + (p.sy - .5) * 120; a = .18 * jas(p); }
   }
   // od solipsysty do osnów rój stoi rozproszony i się nie przestawia; ruch należy do tekstu i iskry
-  else if (k === 'zombie' || k === 'wiem' || k === 'ja' || k === 'doswiadcza') { x = p.sx * W; y = p.sy * H; a = .2; }
+  else if (k === 'zombie' || k === 'ja' || k === 'doswiadcza') { x = p.sx * W; y = p.sy * H; a = .2; }
   // przy dyscyplinach roju nie ma (jego słowo, 2026-10-20); osnowy pojawiają się od razu uformowane
   else if (k === 'dyscypliny') { x = p.sx * W; y = p.sy * H; a = 0; }
   else {
@@ -1987,6 +1986,15 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
         const h = Math.max(40, 40 - D), A = 2 * h + 2 * Math.sqrt(h * (h + D)), B = A + D;
         if (u < 1) c = { id: 'czesc-skok', tryb: 'stoj', rail: true, x: CZ.x0 + (tx - CZ.x0) * sm(u), y: CZ.y0 - A * u + B * u * u, I: 0 };
         else { CZ.lad = true; IS.sq = .38; IS.sqv = 0; dip(czesc, 700); }
+      }
+    // na telefonie słowa przechodzą pod mózgiem, gdzie ich nie widać, więc Iskra siada na nich dopiero pod mózgiem
+    } else if (S.k === 'naglowek' && ZD.te >= ZD_F[5] && (() => { const q = siedzi.getBoundingClientRect(); return MOB ? q.top > DNO_MOZGU() && q.top < H * .9 : q.top < H * .7 && q.bottom > H * .08; })()) {
+      // siedzi na „sieci mózgowych” i świeci na sieci mózgu obok (jego słowa, 2026-12-05: *iskra should sit on the sieci mózgowych and
+      // beam light there*)
+      c = stoj(siedzi, 'siec-siedzi');
+      if (c) {
+        const [bx, by, bw] = brain({ u: 120, v: 90 }), d = Math.hypot(bx - c.x, by - c.y);
+        c.I = .9; c.ang = Math.atan2(by - c.y, bx - c.x); c.len = d + bw * .35; c.half = Math.max(.12, Math.min(.5, Math.atan2(bw * .38, d))); c.gaze = c.ang;
       }
     } else if (S.k === 'sieci' || ((S.k === 'pytanie' || S.k === 'naglowek') && SIECI_N && ZD.te >= ZD_F[4])) {
       // przy mózgu iskra robi, co chce: ogląda sieci, siada na ich nazwach, krąży i rozgląda się; wybory losowe
