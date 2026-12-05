@@ -22,11 +22,15 @@ const T = {
   zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością tych {{sieci mózgowych|siedzi}}.'],
   zmiany: 'Zmiany struktury mózgu (np. degeneracje, lezje, uszkodzenia) i zmiany funkcjonowania struktur między sobą (np. substancje psychoaktywne, uzależnienia, nauka, rozwój) zmieniają doświadczanie.',
   // odpowiedź jego słowami (2026-10-23); oczywiste literówki w jego tekstach poprawiamy sami i je wymieniamy (jego słowo, 2026-10-23)
-  // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*)
-  zombie: ['Twoje doświadczanie jest tylko {{Twoje}}.', 'Chociaż ja znam tylko moje własne doświadczanie. O Twoim doświadczaniu mogę tylko wnioskować.'],
+  // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*),
+  // a odpowiedź dostała brzytwę Ockhama, którą widać w chmurze solipsysty
+  zombie: ['Twoje doświadczanie jest tylko {{Twoje}}.', 'Znasz tylko swoje własne doświadczenie, a o doświadczeniu innych możesz tylko wnioskować. Inni teoretycznie mogą być filozoficznymi zombie, ale brzytwa Ockhama odrzuca taką ewentualność.'],
   ja: ['Ale... „{{ja}}” to też Model Mentalny', 'Model „ja” zmienia się w czasie. Zmienia się płynnie (nauka, dryfowanie) i gwałtownie (szok, przeskok). „Ja” to Statek Tezeusza strukturalnie i funkcjonalnie połączonych komórek.'],
-  dysc: ['{{Doświadczanie}} dyscyplin.', 'Doświadczanie siatek pojęciowych poszczególnych dyscyplin przez: [[socjologów]], [[psychologów]], [[biologów]], [[fizyków]].'],
-  dosw: ['{{Doświadczanie}}.', 'Skoro podmiot, który doświadcza, i treść doświadczania są zmienne, to zostaje samo doświadczanie. Doświadczanie Modeli Mentalnych świata, ciała, „ja”.'],
+  // jego zdania z 2026-12-05: trenowanie doświadczania, potem dyscypliny i ich Modele Mentalne
+  dysc: ['Każda {{dyscyplina}} ma swój własny zestaw Modeli Mentalnych', 'Terminy, metodologia, narzędzia poszczególnych dyscyplin starają się opisać doświadczane zjawiska.'],
+  dosw: ['{{Trenowanie}} doświadczania', 'Ucząc się perspektyw poszczególnych dyscyplin, trenujesz swoje Modele Mentalne wyjaśniające i przewidujące doświadczanie.'],
+  // złote zdanie nad mnichami na osnowach (jego słowo, 2026-12-05)
+  spojrzenie: 'Każda dyscyplina ma swoje własne spojrzenie',
   // jego tekst (2026-10-20), jak go napisał
   kogni: [
     '{{Interdyscyplinarne}} doświadczanie',
@@ -77,6 +81,9 @@ const koloruj = (t: string) => t.replace(/(socjolog|psycholog|biolog|fizy[kc])\p
 const dysc = (t: string, lot = true) => { let k = 0; return t.replace(/\[\[([^\]]+)\]\]/g, (_, w) => { const i = k++; return '<span class="' + (lot ? 'roj-dysc' : 'roj-dysc-k') + '" data-k="' + i + '" style="color:' + OSNOWY[i][1] + '">' + w + '</span>'; }); };
 // Słowa, które oświetlają postacie: osnowy Płótna, każda grupa w swoim kolorze.
 const GRUPY = R.grupy.map((g) => ({ nazwa: g.nazwa, kolor: KOL_OSN[g.nazwa], slowa: g.osnowy.map((o) => o.nazwa) }));
+// Brzytwa Ockhama (jego słowa, 2026-12-05: *add some animation showing the razor*): brzytwa przecina „filozoficzne zombie” w chmurze solipsysty
+// wzdłuż linii środka liter; połówki rozchodzą się i gasną. Rysunek kreską jak postacie, ostrze złote.
+const BRZYTWA = '<svg viewBox="0 0 96 34" width="96" height="34"><path d="M34 14Q37 17 33 19L7 32Q1 34 2 29Q3 27 6 26Z" fill="#000" stroke="#d6cdbd" stroke-width="1.1"/><path d="M36 12L30 13L31 18L36 21" fill="#000" stroke="#d6cdbd" stroke-width="1.1"/><path d="M36 12L86 10Q93 10 92 17L90 24L40 24Q37 24 36 21Z" fill="#000" stroke="#f0c060" stroke-width="1.2"/><path d="M40 24L90 24" stroke="#ffe2a8" stroke-width="1.6"/><circle cx="34" cy="16" r="1.7" fill="#f0c060"/></svg>';
 const CHMURA = ['mózg w naczyniu', 'matrix', 'zły demon Kartezjusza', 'sen Zhuangzi', 'problem innych umysłów', 'filozoficzne zombie'];
 // osnowy: wysokość każdej nici (vh) i miejsce jej mnicha (vw)
 const YN_VH = [30, 48, 66, 84], MNICH_X = [17, 23, 11, 20];
@@ -134,7 +141,9 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
         <p class="roj-duze" set:html={md(T.zombie[0])} />
         <p set:html={md(T.zombie[1])} />
         <div class="roj-sol">
-          <div class="roj-chmura">{CHMURA.map((w, i) => <span class={'c' + i} style={'--i:' + i}>{w}</span>)}</div>
+          <div class="roj-chmura">{CHMURA.map((w, i) => w === 'filozoficzne zombie'
+            ? <span class={'c' + i + ' zombie-w'} style={'--i:' + i}><span class="pol">{w}</span><span class="pol d" aria-hidden="true">{w}</span><span class="ciecie" aria-hidden="true"></span><span class="brzytwa" aria-hidden="true" set:html={BRZYTWA} /></span>
+            : <span class={'c' + i} style={'--i:' + i}>{w}</span>)}</div>
           <div class="roj-sol-p"><div class="roj-sol-snop"></div><div class="roj-sol-obrot" set:html={postac('sol')} /><span class="roj-sol-nazwa">solipsysta</span></div>
         </div>
       </div>
@@ -153,6 +162,7 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
     <div class="roj-lepki"><div class="roj-tor">
       {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - ' + WYS(k, j) + 'vh)'}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
     </div>
+    <p class="roj-duze roj-spojrzenie">{T.spojrzenie}</p>
     {GRUPY.map((g, k) => <div class="roj-mnich" data-k={k} style={'left:' + MNICH_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - var(--mh))'}><div class="roj-mnich-c plonie" set:html={postac('m' + k, g.kolor)} /><span class="roj-mnich-nazwa" style={'color:' + g.kolor}>{BADACZ[g.nazwa] || g.nazwa}</span></div>)}
     <span class="roj-ku-plotnu" aria-hidden="true"></span>
     </div>
@@ -173,7 +183,6 @@ const postac = (id, swiatlo = '#ffc978') => `<svg class="postac" viewBox="0 0 10
         : <span class="roj-wiki">kogn<span class="roj-wiki-i">ı<span class="roj-wiki-kropka"></span></span>.pl/wiki</span>}
     </div>
   </section>
-  <div class="roj-loty" aria-hidden="true">{OSNOWY.map(([n, c]) => <span class="roj-lot" style={'color:' + c}></span>)}</div>
   </Fragment>}
   <p class="roj-podpis-mozgu">Mózg liczony z szablonu MNI ICBM152 2009c (© 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University)<!--[o:fonov2011]-->, ze strukturami z <a href="https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/">Allen Human Reference Atlas – 3D, 2020</a> (Ding i in., Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)<!--[o:ding2016_allen_hra3d]--> i 17 sieciami Yeo i in. (2011)<!--[o:Yeo_2011]--> w parcelacji Schaefera i in. (2018)<!--[o:schaefer2018]-->, w móżdżku według mapy Bucknera i in. (2011)<!--[o:buckner_2011]--> ze zbioru <a href="https://github.com/DiedrichsenLab/cerebellar_atlases">laboratorium Diedrichsena</a> (CC BY); powierzchnia przeliczona na punkty.</p>
 </main>
@@ -334,6 +343,21 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-chmura span.widac{opacity:.6}
 .roj-chmura span.widac.lit{opacity:.95;color:#ffe2a8;text-shadow:0 0 10px rgba(255,201,120,.55)}
 /* słowa po prawej solipsysty, w wachlarzu jego snopu */
+/* brzytwa Ockhama: przechodzi przez „filozoficzne zombie” po linii środka liter, za nią zostaje cięcie, połówki słowa rozchodzą się i gasną */
+.roj-chmura .zombie-w > span{opacity:1;font:inherit;color:inherit;transition:none}
+.roj-chmura .zombie-w > .pol{position:relative;display:inline-block;clip-path:inset(-30% -5% 52% -5%);transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+.roj-chmura .zombie-w > .pol.d{position:absolute;left:0;top:0;clip-path:inset(48% -5% -30% -5%)}
+.roj-chmura .zombie-w.ciete > .pol{transform:translate(-3px,-8px) rotate(-3deg)}
+.roj-chmura .zombie-w.ciete > .pol.d{transform:translate(5px,11px) rotate(4deg)}
+.roj-chmura span.zombie-w.ciete{opacity:0!important;transition:opacity 1s ease .8s}
+.roj-chmura .zombie-w > .ciecie{position:absolute;left:0;top:50%;width:100%;height:1px;background:#ffe2a8;box-shadow:0 0 6px rgba(255,201,120,.8);transform:scaleX(0);transform-origin:0 50%;opacity:0}
+.roj-chmura .zombie-w > .brzytwa{position:absolute;left:-106px;top:calc(50% - 24px);width:96px;height:34px;opacity:0;pointer-events:none}
+.roj-chmura .zombie-w > .brzytwa svg{display:block;overflow:visible}
+.roj-chmura .zombie-w.tnie > .brzytwa{animation:roj-brzytwa 1.1s cubic-bezier(.45,0,.3,1) forwards}
+.roj-chmura .zombie-w.tnie > .ciecie{animation:roj-ciecie 1.5s ease forwards}
+@keyframes roj-brzytwa{0%{left:-106px;opacity:0}15%{opacity:1}82%{opacity:1}100%{left:calc(100% + 16px);opacity:0}}
+@keyframes roj-ciecie{0%,14%{transform:scaleX(0);opacity:.9}70%{transform:scaleX(1);opacity:.9}100%{transform:scaleX(1);opacity:0}}
+.roj-cicho .roj-chmura span.zombie-w.ciete{transition:none}
 .roj-chmura .c0{left:32%;top:8%}.roj-chmura .c1{left:46%;top:23%}.roj-chmura .c2{left:28%;top:38%}.roj-chmura .c3{left:44%;top:53%}.roj-chmura .c4{left:30%;top:68%}.roj-chmura .c5{left:42%;top:83%}
 /* postać: kontur */
 .postac{display:block;height:100%;width:auto;overflow:visible;--kontur:rgba(236,230,218,.5)}
@@ -357,10 +381,10 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
 .roj-slowo-osn.lit{color:var(--k);text-shadow:0 0 10px var(--k),0 0 20px var(--k)}
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:15vh}
+.roj-spojrzenie{position:absolute;left:8vw;top:max(76px,6vh);max-width:min(84vw,900px);margin:0;z-index:1}
 .roj-mnich{position:absolute;height:var(--mh);aspect-ratio:100/222;transform-origin:50% 100%;will-change:transform,opacity}
 .roj-mnich-c{height:100%;transform:scaleX(-1)}
 .roj-mnich-nazwa{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font:400 13px var(--font-body);letter-spacing:.06em;white-space:nowrap;opacity:0;text-shadow:0 0 4px #000,0 0 10px #000}
-.roj-lot{position:fixed;left:0;top:0;z-index:2;font:500 17px var(--font-body);white-space:nowrap;opacity:0;pointer-events:none;will-change:transform,opacity}
 .roj .roj-ku-plotnu{position:absolute;top:0;right:0;bottom:0;width:26vw;pointer-events:none}
 /* pas po prawej był drzwiami do Płótna (jego słowo, 2026-10-20); drzwi zeszły z kursami (2026-11-17: *Take off the kursy from kogni*),
    a pas zostaje pusty, bo wyznacza koniec toru łyżwiarza i miejsce, do którego postacie pchają słowa */
@@ -395,7 +419,6 @@ html.roj-cicho .roj-dymek,html.roj-cicho .roj-dymek-b{animation:none}
   .roj-st.ciag[data-k=ja]{padding-top:0!important;padding-bottom:0!important;margin-top:-12vh}
   .roj-st.ciag[data-k=doswiadcza]{padding-top:18.6vh!important;padding-bottom:0!important}
   .roj-st.ciag[data-k=dyscypliny]{padding-top:18.7vh!important;padding-bottom:20vh!important}
-  .roj-lot{font-size:15px}
   .roj-mnich-nazwa{font-size:11px}
   .roj-st.poziom,.roj-st.lepkie{padding:0!important}
   .roj-st.lepkie{padding-bottom:10vh!important}
@@ -554,8 +577,7 @@ if (!STORY && location.hash === '#czesc') location.replace('/story/doswiadczanie
 if (!STORY) for (const k of ['osnowy', 'zombie', 'naglowek', 'pytanie']) SEKCJE[k] = zaslepka();
 const poziom = SEKCJE.osnowy, zombie = SEKCJE.zombie;
 const tor = $('.roj-tor'), kuPlotnu = $('.roj-ku-plotnu');
-const dyscS = $$('.roj-dysc'), loty = $$('.roj-lot'), nazwyM = $$('.roj-mnich-nazwa');
-loty.forEach((l, k) => { l.textContent = dyscS[k].textContent; });
+const nazwyM = $$('.roj-mnich-nazwa');
 const czesc = $('.roj-czesc'), zrodlo = $('.roj-zrodlo'), nagl = $('.roj-naglowek'), zatrz = $('.roj-zatrzymaj');
 let FS_Z = 17, FS_N = 40, NAGL = false;
 const sieciEl = $$('.roj-siec');
@@ -1685,12 +1707,16 @@ function snopKrok(now: number) {
   solSlowa.forEach((w, i) => {
     const lit = Math.abs(SNOP_K[i] - a) < .2;
     if (lit !== w.classList.contains('lit')) { w.classList.toggle('lit', lit); if (lit) w.classList.add('widac'); }
+    // brzytwa tnie, gdy świeca pierwszy raz oświetli „filozoficzne zombie”
+    if (lit && w === zombieW && !BRZ) { BRZ = true; setTimeout(() => w.classList.add('tnie'), 450); setTimeout(() => w.classList.add('ciete'), 1000); }
   });
   requestAnimationFrame(snopKrok);
 }
+const zombieW = solSlowa.find((w) => w.classList.contains('zombie-w'));
+let BRZ = false;
 function snopStart() {
   if (!sol.classList.contains('plonie')) return;
-  if (CICHO) { solSlowa.forEach((w) => w.classList.add('widac', 'lit')); return; }
+  if (CICHO) { solSlowa.forEach((w) => w.classList.add('widac', 'lit')); zombieW?.classList.add('ciete'); return; }
   if (SNOP_ON || !SOL_WID) return;
   SNOP_ON = true; if (!SNOP_T0) SNOP_T0 = performance.now(); requestAnimationFrame(snopKrok);
 }
@@ -2764,19 +2790,10 @@ function frame() {
   }
   // osnowy: tor jedzie w bok; po osnowach nici zostają, jak są
   tor.style.transform = 'translateX(' + LN.off + 'px)';
-  // nazwy dyscyplin wylatują z tekstu, gdy wjeżdżają osnowy, i lądują pod swoimi mnichami
+  // nazwy badaczy zapalają się pod mnichami, gdy wjeżdżają osnowy; zdanie przed osnowami nie niesie już nazw dyscyplin, które leciały
+  // pod mnichów (jego zdania z 2026-12-05)
   const gD = cl((H * .75 - LN.rtop) / (H * .75));
-  dyscS.forEach((sp, k) => {
-    const f = sm(cl((gD - k * .08) / .76)), l = loty[k], nm = nazwyM[k], lad = sm(cl((f - .8) / .2));
-    nm.style.opacity = lad.toFixed(3); sp.style.visibility = f > 0 ? 'hidden' : '';
-    if (f <= 0 || f >= 1) { l.style.opacity = '0'; return; }
-    const a = sp.getBoundingClientRect(), b = nm.getBoundingClientRect();
-    const ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2;
-    const sk = 1 + (parseFloat(getComputedStyle(nm).fontSize) / parseFloat(getComputedStyle(sp).fontSize) - 1) * f;
-    const x = ax + (bx - ax) * f, y = ay + (by - ay) * f - Math.sin(f * Math.PI) * H * .05;
-    l.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-50%) scale(' + sk.toFixed(3) + ')';
-    l.style.opacity = (1 - lad).toFixed(3);
-  });
+  nazwyM.forEach((nm, k) => { const f = sm(cl((gD - k * .08) / .76)); nm.style.opacity = sm(cl((f - .8) / .2)).toFixed(3); });
   let zgRuch = false;
   if (LN.rtop < H && LN.rbot > 0) {
     // mnisi idą po swoich osnowach, świeca każdego świeci przed nim i oświetla słowa, które wjeżdżają na ekran;
