@@ -33,7 +33,7 @@ const T = {
   // jego tekst (2026-10-20), jak go napisał
   kogni: [
     '{{Interdyscyplinarne}} doświadczanie',
-    'Kognitywistyka łączy dyscypliny. Człowiek z zewnątrz jest opisywany przez fizykę, biologię, psychologię, socjologię i informatykę. Od wewnątrz jest doświadczanie. Doświadczają się zmysły i doświadczają się wyjaśnienia.',
+    'Kognitywistyka łączy dyscypliny. Człowiek z zewnątrz jest opisywany przez fizykę, biologię, psychologię, socjologię i informatykę, a także przez lingwistykę, antropologię i każdą inną siatkę pojęciową mierzącą doświadczanie. Od wewnątrz jest doświadczanie. Doświadczają się zmysły i doświadczają się wyjaśnienia.',
     'Weźmy na przykład wschód słońca. Stoisz na brzegu przed świtem. Niebo jaśnieje, nad horyzontem pojawia się brzeg tarczy, na twarzy czujesz ciepło. Kleopatra oglądała to z Aleksandrii dwa tysiące lat temu. W jej Egipcie wschód wyjaśniała łódź boga Ra, która wraca z nocnej podróży. Niespełna dwa wieki później w tym samym mieście oglądał to Ptolemeusz. W jego wyjaśnieniu Ziemia jest nieruchoma, a Słońce ją okrąża. Astronomowie korzystali z jego systemu przez czternaście wieków. Kopernik oglądał to z Fromborka. W jego wyjaśnieniu nieruchome jest Słońce, a obraca się Ziemia. Wyjaśnienia się zmieniały. Kleopatrze, Ptolemeuszowi i Kopernikowi rano doświadczało się jednak to samo co Tobie... słońce wschodzi. Do dziś mówisz „wschodzi”, chociaż wiesz, że to Ziemia się obraca. Dwie osoby, które mówią „fizyka”, mogą mieć na myśli wyjaśnienia o zupełnie innej głębokości. A pod każdym z nich jest to samo doświadczanie: światło, ciepło, początek dnia.',
     'Dyscypliny to wyjaśnienia przyczynowo-skutkowe dla doświadczania. Kryje się tu jednak koło: dyscypliny opierają się na doświadczaniu i wyjaśniają doświadczanie. W danej chwili jest jedno doświadczanie, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania... Fizykowi, biologowi, psychologowi, socjologowi, informatykowi... każdemu doświadczają się inne wcześniejsze doświadczania, które inaczej wyjaśniają doświadczanie wschodu słońca: fizykowi obrót Ziemi, biologowi zegar dobowy ciała, psychologowi nastrój poranka, socjologowi miasto, które zaczyna dzień, informatykowi tabela wschodów policzona na sto lat naprzód.',
     'Więc skoro doświadczają się wyjaśnienia... niech to będą interdyscyplinarne wyjaśnienia. Spróbujmy wyjaśnić doświadczanie wszystkimi dyscyplinami {{naraz|hura}}.',
@@ -2388,6 +2388,8 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
   // ekran, który prowadzi iskrę, zmienia się z zapasem: przewijanie w tę i z powrotem przy połowie przejścia nie przerzuca jej między celami
   let S = t < .5 ? A : B;
   if (A !== B && SEL_K === A.k && t < .62) S = A; else if (A !== B && SEL_K === B.k && t > .38) S = B;
+  // na linie wchodzi dopiero wtedy, kiedy są już prawie całe: póki ekran przed osnowami jeszcze trwa, prowadzi ją tamten ekran
+  if (S.k === 'osnowy' && A !== B && A.k !== 'osnowy' && t < .9) S = A;
   SEL_K = S.k;
   const stoj = (el: HTMLElement | null, id: string): any => {
     if (!el) return null; const rr = el.getBoundingClientRect();
@@ -2446,7 +2448,10 @@ function cel(A: any, B: any, t: number, lpA: number, lpB: number, now: number, l
       // łyżwy na nici biologii; na końcu toru czeka przy Płótnie i macha postaciom
       const m2 = mnisi[2], xs = m2.offsetLeft + m2.offsetWidth + 26, xe = (W - kuPlotnu.offsetWidth - 22) + (wezelX() - 40 - (W - kuPlotnu.offsetWidth - 22)) * TGL;
       const pos = Math.min(1, LN.pt * 1.3), czeka = LN.pt >= 1 ? 1 : 0, macha = LN.pr > .97 ? 1 : 0;
-      c = { id: 'osnowy', tryb: 'stoj', x: xs + pos * (xe - xs), xs, xe, y: LN.y[2] - 3 - r, I: .3, ang: 0, len: W * .22, half: .14, hop: 1e9, gaze: czeka ? -.5 : 0, czeka, slizg: 1, macha };
+      const ox = xs + pos * (xe - xs);
+      c = { id: 'osnowy', tryb: 'stoj', x: ox, xs, xe, y: liniaY(2, ox) - 3 - r, I: .3, ang: 0, len: W * .22, half: .14, hop: 1e9, gaze: czeka ? -.5 : 0, czeka, slizg: 1, macha };
+      // kiedy linie zaciskają się w węzeł i gasną, schodzi z linii i zawisa przy węźle, ze światłem na nim
+      if (TGL > .5) { const kx = wezelX(), ky = LN.top + H * .52; c = { id: 'wezel', tryb: 'lot', x: kx - 36, y: ky - 30, I: .4, ang: .7, len: 80, half: .5, gaze: .7, mood: { pd: 1.2, lid: 1 } }; }
     } else if (S.k === 'kogni' || S.k === 'wiki') {
       // nagłówek, potem radość przy „wytłumaczyć”, potem kropka w kogni.pl/wiki, gdy ta jest już na ekranie
       const hr = hura.getBoundingClientRect(), rr = wikiK.getBoundingClientRect();
@@ -2534,7 +2539,7 @@ function lyzwy(dt: number, c: any, now: number) {
   S.vb += ((dt > 0 ? (c.x - S.bx) / dt : 0) - S.vb) * Math.min(1, dt * 6); S.bx = c.x;
   S.faza += dt * (1.5 + Math.min(2.5, Math.abs(S.vb) / 300));
   const xt = Math.max(c.xs, Math.min(c.xe, c.x + amp * (c.czeka ? .9 * Math.sin(S.faza) - .5 : .5 + Math.sin(S.faza))));
-  const gy = (n: number) => c.y + LN.y[n] - LN.y[2];
+  const gy = (n: number) => liniaY(n, IS.x) - 3 - IS.r * 1.95;
   const stop = (dir: number) => { lod(IS.x + dir * 4, gy(S.nic) + IS.r * 1.95, dir); IS.vx *= .04; IS.sq = Math.max(IS.sq, .3); S.przech = -dir * .55; IS.zdz = .5; };
   const kraw = () => {
     if (IS.x < c.xs - 20) { if (!S.air && IS.vx < -260) stop(-1); IS.x = c.xs - 20; IS.vx = Math.abs(IS.vx) * .3; }
@@ -2919,6 +2924,14 @@ function linieBuduj(klucz: string) {
 // plącze się i zaciska w węzeł po prawej; węzeł staje się złotym punktem, a z niego wychodzi jedna złota nić, która biegnie lewym
 // marginesem następnej części obok nagłówka i tekstu aż do kropki w kogni.pl/wiki.
 const wezelX = () => W * (MOB ? .5 : .7);
+// Wysokość linii k w miejscu x: prosta, a przy splątaniu jej zgięcie ku węzłowi. Z tej jednej funkcji rysuje się linia i jedzie po niej
+// Iskra, więc Iskra nigdy nie jedzie tam, gdzie linii nie widać (jego słowa, 2026-12-05: *iskra cannot slide on the invisible lines, now
+// it does*; przedtem jechała po prostej wysokości linii biologii także wtedy, kiedy linia już się zgięła albo jeszcze się nie pojawiła).
+function liniaY(k: number, x: number) {
+  const y0 = LN.y[k], u = TGL; if (u <= 0) return y0;
+  const KX = wezelX(), KY = LN.top + H * .52, XS = W * .2, sv = cl((x - XS) / (KX - XS));
+  return y0 + (KY - y0) * sm(sv) * u + Math.sin(sv * 9 + k * 2.1) * H * .065 * u * Math.sin(Math.PI * sv);
+}
 // Oś (jego słowa, 2026-12-05: *we can move the text to the right... so that the ending of the 5 lines and starting of the single line will
 // be at the middle of the text and it will end with the dot aligned also*; przedtem tekst stał po lewej, węzeł po prawej, a nić szła do
 // tekstu łukiem). Kolumna tekstu następnej części i kropka w kogni.pl/wiki stają na pionie węzła, więc pięć linii kończy się, a jedna nić
@@ -2948,7 +2961,7 @@ function linieRysuj(klucz: string) {
       const y0 = LN.y[k];
       g.globalAlpha = cl(u * 4) * (1 - gd * .7); g.strokeStyle = OSN[k]; g.lineWidth = 2; g.beginPath();
       for (let x = -20, i = 0, kr = Math.max(3, W / 170); x <= xr + .1; x += kr, i++) {
-        const sv = cl((x - XS) / (KX - XS)), y = y0 + (KY - y0) * sm(sv) * u + Math.sin(sv * 9 + k * 2.1) * H * .065 * u * Math.sin(Math.PI * sv);
+        const y = liniaY(k, x);
         if (i) g.lineTo(x, y); else g.moveTo(x, y);
       }
       g.stroke();
