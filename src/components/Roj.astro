@@ -34,8 +34,9 @@ const T = {
   kogni: [
     '{{Interdyscyplinarne}} doświadczanie',
     'Kognitywistyka łączy dyscypliny. Człowiek z zewnątrz jest opisywany przez fizykę, biologię, psychologię, socjologię i informatykę. Od wewnątrz jest doświadczanie. Doświadczają się zmysły i doświadczają się wyjaśnienia.',
-    'Weźmy na przykład doświadczanie sztormu u wybrzeża Krety 2500 lat temu. Dzisiejsze doświadczania wyjaśnią nam, że doświadczania wtedy były wyjaśniane gniewem Posejdona. Doświadczanie sztormu dzisiaj wyjaśnia fizyka. Tylko jak głęboko sięga to wyjaśnienie? Jak dokładnie powstaje sztorm? Skąd nad morzem bierze się niż? Dlaczego ciepłe, wilgotne powietrze unosi się do góry? Czym jest ciśnienie, skoro powietrze to cząstki, które się zderzają? Dlaczego cząstki w ogóle się poruszają? Na każde pytanie jest drobniejsze wyjaśnienie, a każde z nich, opisane dzisiaj, wydaje się oczywiste. Dwie osoby, które mówią „fizyka”, mogą mieć na myśli wyjaśnienia o zupełnie innej głębokości. A pod każdym z nich jest to samo doświadczanie: fale, wiatr, strach.',
-    'Dyscypliny to wyjaśnienia przyczynowo-skutkowe dla doświadczania. Kryje się tu jednak koło: dyscypliny opierają się na doświadczaniu i wyjaśniają doświadczanie. W danej chwili jest jedno doświadczanie, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania... Fizykowi, biologowi, psychologowi, socjologowi... każdemu doświadczają się inne wcześniejsze doświadczania, które inaczej wyjaśniają doświadczanie sztormu: fizykowi wiatr, biologowi ciało żeglarza, psychologowi jego strach, socjologowi zachowanie załogi.',
+    'Weźmy na przykład wschód słońca. Stoisz na brzegu przed świtem. Niebo jaśnieje, nad horyzontem pojawia się brzeg tarczy, na twarzy czujesz ciepło. Kleopatra oglądała to z Aleksandrii dwa tysiące lat temu. W jej Egipcie wschód wyjaśniała łódź boga Ra, która wraca z nocnej podróży. Niespełna dwa wieki później w tym samym mieście oglądał to Ptolemeusz. W jego wyjaśnieniu Ziemia jest nieruchoma, a Słońce ją okrąża. Astronomowie korzystali z jego systemu przez czternaście wieków. Kopernik oglądał to z Fromborka. W jego wyjaśnieniu nieruchome jest Słońce, a obraca się Ziemia. Wyjaśnienia się zmieniały. Kleopatrze, Ptolemeuszowi i Kopernikowi rano doświadczało się jednak to samo co Tobie... słońce wschodzi. Do dziś mówisz „wschodzi”, chociaż wiesz, że to Ziemia się obraca.',
+    'Tylko jak głęboko sięga dzisiejsze wyjaśnienie? Dlaczego Ziemia się obraca? Dlaczego obraca się wciąż, skoro nic jej nie popycha? Czym jest bezwładność? Czym jest światło? Na każde pytanie jest drobniejsze wyjaśnienie, a każde z nich, opisane dzisiaj, wydaje się oczywiste. Dwie osoby, które mówią „fizyka”, mogą mieć na myśli wyjaśnienia o zupełnie innej głębokości. A pod każdym z nich jest to samo doświadczanie: światło, ciepło, początek dnia.',
+    'Dyscypliny to wyjaśnienia przyczynowo-skutkowe dla doświadczania. Kryje się tu jednak koło: dyscypliny opierają się na doświadczaniu i wyjaśniają doświadczanie. W danej chwili jest jedno doświadczanie, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania, wyjaśniane przez wcześniejsze doświadczania... Fizykowi, biologowi, psychologowi, socjologowi, informatykowi... każdemu doświadczają się inne wcześniejsze doświadczania, które inaczej wyjaśniają doświadczanie wschodu słońca: fizykowi obrót Ziemi, biologowi zegar dobowy ciała, psychologowi nastrój poranka, socjologowi miasto, które zaczyna dzień, informatykowi tabela wschodów policzona na sto lat naprzód.',
     'Więc skoro doświadczają się wyjaśnienia... niech to będą interdyscyplinarne wyjaśnienia. Spróbujmy wyjaśnić doświadczanie wszystkimi dyscyplinami {{naraz|hura}}.',
   ],
 };
@@ -213,7 +214,8 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
       <p set:html={koloruj(T.kogni[1])} />
       <div class="roj-cien-w"><p set:html={koloruj(T.kogni[2])} /><div class="roj-cien" set:html={postac('cien')} /></div>
       <p set:html={koloruj(T.kogni[3])} />
-      <p set:html={koloruj(md(T.kogni[4]))} />
+      <p set:html={koloruj(T.kogni[4])} />
+      <p set:html={koloruj(md(T.kogni[5]))} />
     </div>
   </section>
   <section class="roj-st wiki" data-k="wiki" aria-label="kogniwiki">
