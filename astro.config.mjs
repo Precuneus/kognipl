@@ -37,4 +37,6 @@ function wykonczenie() {
 export default defineConfig({
   site: SITE,
   integrations: [react(), wykonczenie()],
+  // jedna historia na razie: /story/ prowadzi do niej, dopóki nie stanie obok druga
+  redirects: { '/story': '/story/doswiadczanie/' },
 });

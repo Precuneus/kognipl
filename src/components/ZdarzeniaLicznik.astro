@@ -35,7 +35,8 @@
     poZmianie();
   }
 
-  if (p === '/') {
+  // jak daleko czyta się historię: na stronach historii (jego słowo, 2026-12-05), ekran startowy nad historią się nie liczy
+  if (p.indexOf('/story/') === 0) {
     var widziane = {}, czeka = false;
     var sprawdz = function () {
       czeka = false;

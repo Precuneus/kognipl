@@ -21,8 +21,9 @@ const MENU = [
   // Symulacje na prawo od Atlasu (jego słowa, 2026-11-20: *Maybe Symulacje subpage? Right to Atlas*)
   { label: 'Animacje', href: '/symulacje/', on: current === 'symulacje', here: current === 'symulacje' },
   { label: 'Wiki', href: WIKI ? '/wiki/' : '', on: current === 'wiki', here: current === 'wiki' },
-  // Story w menu (jego słowo, 2026-11-01: *Move stories to the menu on top*): historia ze strony startowej
-  { label: 'Story', href: '/#czesc', on: false, here: false },
+  // Story w menu (jego słowo, 2026-11-01: *Move stories to the menu on top*): historia na własnej stronie (jego słowo, 2026-12-05:
+  // *I think about more stories in the future so the own page would be better*)
+  { label: 'Story', href: '/story/doswiadczanie/', on: current === 'story', here: current === 'story' },
   { label: 'Kontakt', href: '/kontakt/', on: current === 'kontakt', here: current === 'kontakt' },
 ];
 const own = (NAV[rocznik] || []).map(([k, label, href]) => ({ label, href, on: current === k }));
