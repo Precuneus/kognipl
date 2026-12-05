@@ -19,7 +19,7 @@ const T = {
   pytanie: 'Czym jest {{doświadczanie}}?',
   akt: 'Doświadczanie jest {{aktywnością}} sieci mózgowych.',
   // jego tekst pod nagłówkiem (2026-10-23), jak go napisał
-  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością tych {{sieci mózgowych|siedzi}}.'],
+  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością {{sieci mózgowych|siedzi}}.'],
   zmiany: 'Zmiany struktury mózgu (np. degeneracje, lezje, uszkodzenia) i zmiany funkcjonowania struktur między sobą (np. substancje psychoaktywne, uzależnienia, nauka, rozwój) zmieniają doświadczanie.',
   // odpowiedź jego słowami (2026-10-23); oczywiste literówki w jego tekstach poprawiamy sami i je wymieniamy (jego słowo, 2026-10-23)
   // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*),
@@ -150,7 +150,6 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   </section>
   {story && <Fragment>
   <div class="roj-las" aria-hidden="true">
-    {DRZEWA.map((d) => <div class="roj-pien" style={'--z:' + d.z + ';--w:' + d.w + ';z-index:' + Math.round(d.z * 100)} />)}
     {ISTOTY.map((u, i) => <div class="roj-istota" style={'--cs:' + u.snop + ';--a:' + u.a + ';--d:' + u.d + 's;--o:' + u.o + 's'}><div class="roj-istota-swiatlo"></div><div class="roj-istota-f"><div class="roj-umysl-snop"></div><div class="roj-istota-c" set:html={postac('u' + i, u.kolor)} /></div><div class="roj-umysl-nazwa"><span style={'color:' + u.kolor}>{u.nazwa}</span></div></div>)}
   </div>
   <script is:inline type="application/json" id="roj-las-d" set:html={JSON.stringify(LAS_D)}></script>
@@ -407,9 +406,11 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 /* mgła na wysokości ziemi: pnie stoją przed nią jak sylwetki, dalekie przepuszczają jej więcej niż bliskie */
 .roj-las{position:fixed;inset:0;pointer-events:none;opacity:0;overflow:hidden}
 .roj-las::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 130% 34% at 50% 50%,rgba(78,86,96,.17),rgba(78,86,96,.05) 55%,transparent 80%)}
-.roj-pien{position:absolute;left:0;top:0;width:calc(var(--w) * var(--ws,1) * 1vh);margin-left:calc(var(--w) * var(--ws,1) * -.5vh);height:calc((26 + 64 * var(--z)) * 1vh);background:linear-gradient(to bottom,#050403 40%,rgba(5,4,3,0) 82%),linear-gradient(90deg,rgba(255,206,145,var(--ll,0)) 0,rgba(255,206,145,calc(var(--ll,0) * .3)) 20%,#050403 46%,#050403 54%,rgba(255,206,145,calc(var(--lr,0) * .3)) 80%,rgba(255,206,145,var(--lr,0)) 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);opacity:calc((.25 + .75 * var(--z)) * var(--pn,1));will-change:transform}
+/* pnie rysują się na dwóch płótnach lasu: dalsze za istotami, najbliższe przed nimi */
+.roj-las-tyl,.roj-las-przod{position:absolute;left:0;top:0;pointer-events:none}
+.roj-las-tyl{z-index:0}
+.roj-las-przod{z-index:190}
 .roj-las::before{opacity:var(--pn,1)}
-.roj-las-sciezki{position:absolute;left:0;top:0;z-index:150;pointer-events:none}
 .roj-istota{position:absolute;left:0;top:0;width:0;height:0;opacity:0;will-change:transform,opacity}
 .roj-istota-f{--h:16;position:absolute;bottom:0;left:-3.6vh;height:16vh;aspect-ratio:100/222;transform-origin:50% 100%}
 .roj-istota-c{position:relative;height:100%}
@@ -1897,7 +1898,7 @@ function ockOdRazu() {
 // Las: pnie i istoty w trzech wymiarach; kamera jedzie w prawo z ekranem solipsysty, potem z torem osnów, bez szwu między nimi
 const las = $('.roj-las'), LAS = JSON.parse((document.getElementById('roj-las-d') || { textContent: '{"i":[],"p":[]}' }).textContent || '{"i":[],"p":[]}');
 const osnEkran = poziom.querySelector('.roj-lepki') as HTMLElement | null;
-const pnie = $$('.roj-pien'), istoty = $$('.roj-istota').map((el, i) => ({ el, f: el.querySelector('.roj-istota-f') as HTMLElement, sw: el.querySelector('.roj-istota-swiatlo') as HTMLElement, nz: el.querySelector('.roj-umysl-nazwa') as HTMLElement, lab: el.querySelector('.roj-umysl-nazwa span') as HTMLElement, d: LAS.i[i], op: 0 }));
+const istoty = $$('.roj-istota').map((el, i) => ({ el, f: el.querySelector('.roj-istota-f') as HTMLElement, sw: el.querySelector('.roj-istota-swiatlo') as HTMLElement, nz: el.querySelector('.roj-umysl-nazwa') as HTMLElement, lab: el.querySelector('.roj-umysl-nazwa span') as HTMLElement, d: LAS.i[i], op: 0 }));
 const LASD: any = { t0: 0, petla: false };
 const parz = (z: number) => .5 + .7 * z;          // dalekie przesuwają się wolniej niż bliskie
 const ziemia = (z: number) => (.26 + .64 * z) * H;  // ziemia na głębokości z: daleko wysoko, blisko nisko
@@ -1907,22 +1908,41 @@ const DROGA = () => (MOB ? 2 : 1.6) * W;           // droga ekranu solipsysty w 
 // dyscyplin wiją się po ziemi lasu, każda w głąb i z powrotem wokół głębokości swojej osnowy; bliższe pnie je zasłaniają. Czterech, którzy
 // zostają, wchodzi na swoje ścieżki i idzie nimi w prawo. Kiedy schodzą na miejsca mnichów, ścieżki prostują się w cztery osnowy,
 // a pnie gasną: po uformowaniu linii drzew już nie ma (jego słowa: *there should be no trees aftter the lines form*).
-const sciezki = document.createElement('canvas'); sciezki.className = 'roj-las-sciezki'; las.appendChild(sciezki);
-const gs = sciezki.getContext('2d')!;
+// Pnie i ścieżki rysują się na dwóch płótnach lasu (jego słowa, 2026-12-05: *its way too heavy here... I think we need to rethink the trees
+// altogether*; przedtem każdy pień był osobną warstwą strony z maską i gradientem). Płótno tylne, za istotami, ma dalsze pnie i ścieżki;
+// płótno przednie, przed istotami, ma pnie najbliższe. Pień to ciemna sylwetka, która u góry wyłania się z ciemności, a przy ziemi łapie
+// na bokach światło świec.
+const lasT = document.createElement('canvas'), lasP = document.createElement('canvas');
+lasT.className = 'roj-las-tyl'; lasP.className = 'roj-las-przod'; las.prepend(lasT); las.appendChild(lasP);
+const gs = lasT.getContext('2d')!, gPrz = lasP.getContext('2d')!;
+const LC: any = { w: 0, h: 0, dpr: 1, czyste: true };
+const PN_KOL = LAS.p.map((_: any, i: number) => i).sort((a: number, b: number) => LAS.p[a].z - LAS.p[b].z);
+function lasPlotna() {
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+  if (LC.w !== W || LC.h !== H) { LC.w = W; LC.h = H; LC.dpr = dpr; for (const c of [lasT, lasP]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); c.style.width = W + 'px'; c.style.height = H + 'px'; } }
+  for (const g of [gs, gPrz]) { g.setTransform(LC.dpr, 0, 0, LC.dpr, 0, 0); g.clearRect(0, 0, W, H); }
+}
+function pienRysuj(g: CanvasRenderingContext2D, x: number, hw: number, z: number, L: number, P: number, pn: number) {
+  const gy = ziemia(z), op = (.25 + .75 * z) * pn, gr = g.createLinearGradient(0, 0, 0, gy);
+  gr.addColorStop(0, 'rgba(5,4,3,0)'); gr.addColorStop(.3, 'rgba(5,4,3,' + op.toFixed(3) + ')'); gr.addColorStop(1, 'rgba(5,4,3,' + op.toFixed(3) + ')');
+  g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(x - hw, 0, hw * 2, gy);
+  for (const [s, v] of [[-1, L], [1, P]]) {
+    if (v < .02) continue;
+    const x0 = x + s * hw, x1 = x + s * hw * .08, lg = g.createLinearGradient(x0, 0, x1, 0);
+    lg.addColorStop(0, 'rgba(255,206,145,' + (v * op).toFixed(3) + ')'); lg.addColorStop(.45, 'rgba(255,206,145,' + (v * .3 * op).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,206,145,0)');
+    g.fillStyle = lg; const xa = Math.min(x0, x1), ww = Math.abs(x1 - x0);
+    // światło rośnie ku ziemi w czterech pasach
+    for (let b = 0; b < 4; b++) { g.globalAlpha = (b + 1) / 4; const ya = gy * (.45 + .1 * b), yb = b < 3 ? gy * (.55 + .1 * b) : gy; g.fillRect(xa, ya, ww, yb - ya); }
+  }
+  g.globalAlpha = 1;
+}
 const SC: any = { klucz: '', w: 0, h: 0, pn: -1, ukryte: false };
 const SC_ZT = YN.map((f) => (f - .26) / .64);
 // każda ścieżka wije się wokół własnej głębokości w lesie i mieści się w nim cała, więc nigdzie nie załamuje się na jego brzegu
 const SC_C = [.2, .38, .6, .79], SC_A = [.14, .17, .17, .15];
 const scZ = (k: number, u: number) => SC_C[k] + SC_A[k] * (.74 * Math.sin(u * (6 + k * 1.1) + k * 1.9) + .26 * Math.sin(u * (13 + k * 1.7) + k * .7));
-const PN_X: number[] = [], PN_L: number[] = [], PN_P: number[] = [];
 function sciezkiRysuj(p: number, e: number, c: number, X: number, D: number, pnieW: number[][], pn: number) {
   const w = sm(cl((p - .1) / .18)) * (1 - c);
-  const klucz = X.toFixed(1) + '|' + e.toFixed(3) + '|' + w.toFixed(3) + '|' + W + '|' + H + '|' + pn.toFixed(2);
-  if (klucz === SC.klucz) return;
-  SC.klucz = klucz;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (SC.w !== W || SC.h !== H) { SC.w = W; SC.h = H; sciezki.width = Math.round(W * dpr); sciezki.height = Math.round(H * dpr); sciezki.style.width = W + 'px'; sciezki.style.height = H + 'px'; }
-  gs.setTransform(dpr, 0, 0, dpr, 0, 0); gs.clearRect(0, 0, W, H);
   if (w < .01 || !LAS.k) return;
   const N = 220, u0 = (X - W) / D, u1 = (X + W) / D;
   gs.lineCap = 'round'; gs.lineJoin = 'round';
@@ -1998,24 +2018,17 @@ function lasRysuj(now: number): boolean {
   const e = sm(cl((p - .58) / .4)), pn = 1 - sm(cl((e - .3) / .6));
   if (Math.abs(pn - SC.pn) > .004) { SC.pn = pn; las.style.setProperty('--pn', pn.toFixed(3)); }
   const pnieW: number[][] = [];
-  if (pn < .01) { if (!SC.ukryte) { SC.ukryte = true; pnie.forEach((pn2) => { pn2.style.visibility = 'hidden'; }); } }
-  else {
-    SC.ukryte = false;
+  lasPlotna();
+  if (pn >= .01) {
     const ws = (MOB ? .55 : 1) * H / 200;
-    pnie.forEach((pn2, i) => {
-      const d = LAS.p[i], x = W * .5 + (d.c * W - X) * parz(d.z);
-      if (x < -90 || x > W + 90) { if (pn2.style.visibility !== 'hidden') pn2.style.visibility = 'hidden'; return; }
-      if (pn2.style.visibility) pn2.style.visibility = '';
-      pnieW.push([x, d.w * ws, d.z]);
+    for (const i of PN_KOL) {
+      const d = LAS.p[i], x = W * .5 + (d.c * W - X) * parz(d.z), hw = d.w * ws;
+      if (x < -90 || x > W + 90) continue;
+      pnieW.push([x, hw, d.z]);
       let L = 0, P = 0;
       for (const [sx, sz, so] of zrodla) { const dx = sx - x, f = so * Math.exp(-(dx * dx) / (H * H * .06) - ((sz - d.z) ** 2) / .05); if (dx < 0) L += f; else P += f; }
-      // styl pnia zmienia się tylko wtedy, kiedy zmienia się to, co widać: przesunięcie o ćwierć piksela, światło o trzy setne
-      // (przedtem każdy pień dostawał nowe tło w każdej klatce, więc przeglądarka malowała je wszystkie od nowa)
-      const xr = Math.round(x * 4) / 4, l = Math.round(Math.min(.42, L * .5) / .03) * .03, r = Math.round(Math.min(.42, P * .5) / .03) * .03;
-      if (PN_X[i] !== xr) { PN_X[i] = xr; pn2.style.transform = 'translateX(' + xr + 'px)'; }
-      if (PN_L[i] !== l) { PN_L[i] = l; pn2.style.setProperty('--ll', l.toFixed(2)); }
-      if (PN_P[i] !== r) { PN_P[i] = r; pn2.style.setProperty('--lr', r.toFixed(2)); }
-    });
+      pienRysuj(d.z >= .7 ? gPrz : gs, x, hw, d.z, Math.min(.42, L * .5), Math.min(.42, P * .5), pn);
+    }
   }
   sciezkiRysuj(p, e, c, X, D, pnieW, pn);
   return !CICHO;
@@ -2838,6 +2851,44 @@ function rozsun() {
   }
   for (const s of L) { s.ax = s.lx; s.ay = s.ly; }
 }
+// Punkty roju rysują się kubełkami (jego słowa, 2026-12-05: *the site seems slower after the brain cuts to pieces*, potem *its way too heavy
+// here*; przedtem każdy punkt był osobnym ruchem pędzla z własnym kolorem, do dwudziestu tysięcy na klatkę). Punkt idzie do kubełka swojego
+// koloru i swojej jasności, po 32 stopnie na składową, a kubełek rysuje się jedną ścieżką. Trójkąty jednego koloru dzielą się na osiem
+// ścieżek, żeby tam, gdzie leżą gęsto, na liniach osnów, ich światło dalej się sumowało. Składanie „lighter” jest przemienne, więc
+// kolejność rysowania nie zmienia obrazu.
+const KUB_K = new Map<number, number[]>(), KUB_T = new Map<number, number[]>();
+let KUB_N = 0;
+const ROJ_ST: any = { cv: document.createElement('canvas'), g: null, klucz: '' };
+ROJ_ST.g = ROJ_ST.cv.getContext('2d');
+const kubKlucz = (cr: number, cg: number, cb: number, al: number) => {
+  const r5 = cr >= 255 ? 31 : cr <= 0 ? 0 : cr >> 3, g5 = cg >= 255 ? 31 : cg <= 0 ? 0 : cg >> 3, b5 = cb >= 255 ? 31 : cb <= 0 ? 0 : cb >> 3;
+  const a5 = al >= 1 ? 31 : Math.max(1, Math.round(al * 31));
+  return r5 << 15 | g5 << 10 | b5 << 5 | a5;
+};
+const kubDo = (M: Map<number, number[]>, k: number) => { let a = M.get(k); if (!a) { a = []; M.set(k, a); } return a; };
+const kubStyl = (k: number) => 'rgb(' + ((k >> 15 & 31) << 3 | 4) + ',' + ((k >> 10 & 31) << 3 | 4) + ',' + ((k >> 5 & 31) << 3 | 4) + ')';
+function kubRysuj(g: CanvasRenderingContext2D) {
+  for (const [key, a] of KUB_K) {
+    if (!a.length) continue;
+    const k = key >> 1, s = key & 1 ? 1.8 : 1.6, h = s / 2;
+    g.globalAlpha = (k & 31) / 31; g.fillStyle = kubStyl(k); g.beginPath();
+    for (let i = 0; i < a.length; i += 2) g.rect(a[i] - h, a[i + 1] - h, s, s);
+    g.fill(); a.length = 0;
+  }
+  for (const [key, a] of KUB_T) {
+    if (!a.length) continue;
+    const k = key >> 3;
+    g.globalAlpha = (k & 31) / 31; g.strokeStyle = kubStyl(k); g.beginPath();
+    for (let i = 0; i < a.length; i += 4) {
+      const x = a[i], y = a[i + 1], r = a[i + 2], ang = a[i + 3];
+      g.moveTo(x + r * Math.cos(ang), y + r * Math.sin(ang)); g.lineTo(x + r * Math.cos(ang + 2.09), y + r * Math.sin(ang + 2.09)); g.lineTo(x + r * Math.cos(ang + 4.19), y + r * Math.sin(ang + 4.19)); g.closePath();
+    }
+    g.stroke(); a.length = 0;
+  }
+  // kubełki, których dawno nikt nie używał, nie zostają na zawsze
+  if (KUB_K.size > 6000) KUB_K.clear();
+  if (KUB_T.size > 20000) KUB_T.clear();
+}
 // Jedna klatka rysunku na jedną klatkę ekranu (jego słowa, 2026-12-05: *scrolling back and forth from story to the main view is somewhat
 // choppy*; przedtem przewijanie miało własną pętlę obok tej, więc w czasie przejazdu rysunek liczył się dwa razy na klatkę, a pierwszy
 // raz ze starym miejscem strony, klatkę za tekstem). W czasie przejazdu między ekranem startowym a historią klatkę rysuje sam przejazd,
@@ -2945,6 +2996,13 @@ function frame() {
   const NICI = (k: string) => k === 'osnowy' || k === 'kogni' || k === 'wiki', KROPKI = !NICI(A.k) && !NICI(B.k);
   // póki oba ekrany przejścia pokazują mózg, punkty za bliższą powierzchnią i wnętrze bez Iskry w środku się nie rysują
   const TYLKO_MOZG = mzk(A.k) && (t <= 0 || mzk(B.k));
+  // Za lasem rój stoi rozproszony i się nie zmienia, więc nie liczy się ani nie rysuje od nowa w każdej klatce (przedtem ponad siedemnaście
+  // tysięcy osobnych kresek na klatkę).
+  const STALY = STORY && A.k === 'zombie' && t <= 0 && !(ZD_W > 0) && LD.w <= .005 && !SLOWA_FORMA && KLv < .01;
+  const staKl = W + '|' + H + '|' + D + '|' + P.length;
+  if (STALY && ROJ_ST.klucz === staKl) { g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); }
+  else {
+  KUB_N = 0;
   for (const p of P) {
     if (TYLKO_MOZG && p.X !== undefined && (p.wn ? IS.wn < .01 && ROZB.wid < .01 : p.vis < .02) && !(ZD_W > 0 && p.zj >= 0)) { p.ea = 0; continue; }
     const s1 = st(A.k, p, lpA), s2 = t > 0 ? st(B.k, p, lpB) : s1, q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
@@ -3077,7 +3135,7 @@ function frame() {
     if (al < .02 || y < -20 || y > H + 20) continue;
     let sw = 0;
     if (GL > .06) sw = GL;
-    if (wid) {
+    if (wid && !STALY) {
       // rój reaguje na iskrę: punkty w snopie jaśnieją, bliskie się rozstępują
       const dx = x - IS.x, dy = y - IS.y, d = Math.hypot(dx, dy);
       if (d < PCH && d > .01 && !(IS.wn > .05)) { const f = (PCH - d) / PCH * PCH * .7; x += dx / d * f; y += dy / d * f; }
@@ -3093,11 +3151,19 @@ function frame() {
       }
     }
     const r = p.s * (p.net > 1 ? 2.1 : 1.6) * sz, ang = p.a + q * 1.5;
-    if (lit > .4) { g.globalAlpha = al; g.fillStyle = rgb(cr, cg, cb); g.fillRect(x - .9, y - .9, 1.8, 1.8); continue; }
+    const kub = kubKlucz(cr, cg, cb, al);
+    if (lit > .4) { kubDo(KUB_K, kub << 1 | 1).push(x, y); continue; }
     // poza snopem i poza osnowami punkt jest ciemną kropką: rysuje się szybko i nie świeci
-    if (KROPKI && sw < .06 && !(KLv > .2 && wSieci(p, KL.n) && MOZG_AKT)) { g.globalAlpha = al; g.fillStyle = rgb(cr, cg, cb); g.fillRect(x - .8, y - .8, 1.6, 1.6); continue; }
-    g.globalAlpha = al; g.strokeStyle = rgb(cr, cg, cb);
-    g.beginPath(); g.moveTo(x + r * Math.cos(ang), y + r * Math.sin(ang)); g.lineTo(x + r * Math.cos(ang + 2.09), y + r * Math.sin(ang + 2.09)); g.lineTo(x + r * Math.cos(ang + 4.19), y + r * Math.sin(ang + 4.19)); g.closePath(); g.stroke();
+    if (KROPKI && sw < .06 && !(KLv > .2 && wSieci(p, KL.n) && MOZG_AKT)) { kubDo(KUB_K, kub << 1).push(x, y); continue; }
+    kubDo(KUB_T, kub << 3 | (KUB_N++ & 7)).push(x, y, r, ang);
+  }
+  if (STALY) {
+    // nieruchomy rój rysuje się raz, do pamięci, a potem każda klatka kładzie go jednym ruchem
+    if (ROJ_ST.cv.width !== cv.width || ROJ_ST.cv.height !== cv.height) { ROJ_ST.cv.width = cv.width; ROJ_ST.cv.height = cv.height; }
+    const gc = ROJ_ST.g; gc.setTransform(D, 0, 0, D, 0, 0); gc.clearRect(0, 0, W, H); gc.globalCompositeOperation = 'lighter'; gc.lineWidth = 1;
+    kubRysuj(gc); ROJ_ST.klucz = staKl;
+    g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H);
+  } else kubRysuj(g);
   }
   // nazwy sieci przy sieciach, gdy litery z roju się rozejdą
   if (wS > .02) {
