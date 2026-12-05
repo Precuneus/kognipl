@@ -29,7 +29,7 @@ const T = {
   // (jego słowo: *we cut the middle*)
   mierz: ['Jak doświadczanie jest {{mierzone}}?', 'Socjolog, Psycholog, Biolog, Fizyk, Informatyk uczą się latami terminów, narzędzi, metodologii swoich dyscyplin, aby opisać i przewidzieć mechanizmy społeczne, zachowania, biologiczne, fizyczne i obliczeniowe.'],
   // złote zdanie nad mnichami na osnowach (jego słowo, 2026-12-05)
-  spojrzenie: 'Każda dyscyplina ma swoje własne spojrzenie',
+  spojrzenie: 'Każda dyscyplina ma swoją perspektywę',
   // jego tekst (2026-10-20), jak go napisał
   kogni: [
     '{{Interdyscyplinarne}} doświadczanie',
@@ -124,7 +124,7 @@ const YN_VH = [26, 40.5, 55, 69.5, 84], MNICH_X = [17, 23, 11, 20, 14];
 // z liniami (jego słowa, 2026-12-05: *should appear word by word on the lines*, potem *the words should be from top left to bottom right,
 // appearing on the lines and sliding to the left with the lines*; przedtem od prawej góry do lewego dołu i nieruchomo nad torem,
 // a jeszcze wcześniej jedną linią u góry po lewej)
-const SPOJ = ((w) => [w[0], w[1], w.slice(2, 4).join(' '), w[4], w.slice(5).join(' ')])(T.spojrzenie.split(' ')), SPOJ_X = [40, 54, 68, 82, 96];  // miejsca na torze, co 14% szerokości ekranu (jego słowa, 2026-12-05, o większym odstępie między słowami; przedtem co 10,5%): kiedy zdanie się pojawia, tor odjechał już o 13%, więc pierwsze słowo stoi wtedy przy 27%
+const SPOJ = T.spojrzenie.split(' '), SPOJ_X = [108, 128, 148, 168, 188];  // jedno słowo nad każdą linią, co 20% szerokości ekranu; stoją na torze na prawo od pierwszego ekranu, więc wyjeżdżają zza prawej krawędzi w miarę przewijania (jego słowa, 2026-12-05: *make them emerging from right while scrolling, space the words more*; przedtem co 14% i pojawiały się po kolei w czasie)
 const WYS = (k, j) => (((j * 37 + k * 23) % 11) / 10 * 1.6).toFixed(1);
 // Postać w habicie z kapturem, bez twarzy, ze świecą: sam kontur, obrócona o mniej więcej 50 stopni w lewo.
 // Płomień i światło w kolorze --swiatlo.
@@ -455,9 +455,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:12.5vh}
 .roj-spojrzenie{position:absolute;inset:0;margin:0!important;z-index:1;pointer-events:none}
-.roj-spoj-w{position:absolute;left:calc(var(--x) * var(--sx,1) * 1vw);white-space:nowrap;opacity:0;transition:opacity .5s ease}
-.roj-spojrzenie.widac .roj-spoj-w{opacity:1;transition-delay:calc(var(--i) * .38s)}
-html.roj-cicho .roj-spoj-w{transition:none}
+.roj-spoj-w{position:absolute;left:calc(var(--x) * var(--sx,1) * 1vw);white-space:nowrap}
 .roj-mnich{position:absolute;height:var(--mh);aspect-ratio:100/222;transform-origin:50% 100%;will-change:transform,opacity}
 .roj-mnich-c{height:100%;transform:scaleX(-1)}
 .roj-mnich-nazwa{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);font:400 13px var(--font-body);letter-spacing:.06em;white-space:nowrap;opacity:0;text-shadow:0 0 4px #000,0 0 10px #000}
