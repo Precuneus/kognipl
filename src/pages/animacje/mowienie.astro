@@ -98,8 +98,8 @@ const opis = 'Postać bierze kubek z półki, słyszy pytanie, zaczyna „kuf…
 /* the film's own parts in the template: the sound's strip with the clock at the foot of the brain's window, the mouth's side view in the
    figure's window, and the bubble of the two words over the figure's head */
 .sym .mw-dz{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3}
-.sym .mw-dz canvas{width:min(300px,42vw);height:34px;display:block;border-radius:8px;background:rgba(22,20,15,.72);border:1px solid var(--line)}
-.sym .mw-ms{font:500 12px/1.25 var(--font-b);color:#efe8dc;font-variant-numeric:tabular-nums;transition:color .4s,opacity .4s;white-space:nowrap;background:rgba(22,20,15,.72);padding:2px 6px;border-radius:6px}
+.sym .mw-dz canvas{width:min(300px,42vw);height:34px;display:block;border-radius:2px;background:rgba(22,20,15,.72);border:1px solid var(--line)}
+.sym .mw-ms{font:500 12px/1.25 var(--font-b);color:#efe8dc;font-variant-numeric:tabular-nums;transition:color .4s,opacity .4s;white-space:nowrap;background:rgba(22,20,15,.72);padding:2px 6px;border-radius:2px}
 .sym .mw-ms.szary{color:#958b79}
 .sym .mw-usta{position:absolute;right:10px;top:10px;width:min(150px,40%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px}   /* the mouth's side view in the free top right corner, fixed while the views turn */
 .sym .mw-usta svg{display:block;width:100%;height:auto;overflow:visible}
@@ -108,7 +108,7 @@ const opis = 'Postać bierze kubek z półki, słyszy pytanie, zaczyna „kuf…
 .sym .mw-usta .tw{stroke:#5d564b;stroke-width:1.4}.sym .mw-usta .pod{stroke:#5d564b;stroke-width:1.2}.sym .mw-usta .zab{stroke:#8a7d62;stroke-width:1;fill:rgba(217,209,195,.15)}
 .sym .mw-usta .ar{stroke:#d9d1c3;stroke-width:1.8}.sym .mw-usta .fa{stroke:#d9d1c3;stroke-width:1.1}
 .sym .dymek{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:2}
-.sym .dymek .dk{position:absolute;left:0;top:0;min-width:96px;padding:8px 12px;border:1.5px solid var(--candle);border-radius:40px;background:var(--tag);display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12px/1.2 var(--font-b);color:#efe8dc}
+.sym .dymek .dk{position:absolute;left:0;top:0;min-width:96px;padding:8px 12px;border:1.5px solid var(--candle);border-radius:2px;background:var(--tag);display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12px/1.2 var(--font-b);color:#efe8dc}
 .sym .dymek .dk b{font-weight:600;font-size:15px}.sym .dymek .dk span{opacity:.65}
 .sym .dymek i{position:absolute;left:0;top:0;border:1.5px solid var(--candle);border-radius:50%;background:var(--tag)}
 .sym .dymek .dk1{width:12px;height:12px}.sym .dymek .dk2{width:7px;height:7px}
@@ -672,7 +672,7 @@ function rysujDzwiek(tl, sl, cz) {
     gD.strokeStyle = 'rgba(111,103,90,.6)'; gD.beginPath(); gD.moveTo(6, m); gD.lineTo(w - 6, m); gD.stroke();
     for (const [j, kol] of [[0, '#ff5340'], [1, '#5f8fff']]) { gD.strokeStyle = kol; gD.lineWidth = 1.6; gD.beginPath(); let first = true;
       for (let px = 6; px <= w - 6; px += 2) { const x = a + (px - 6) / (w - 12) * (b - a); if (x > tl) break; const v = krz(zm(x))[j]; if (first) { gD.moveTo(px, Y(v)); first = false; } else gD.lineTo(px, Y(v)); } gD.stroke(); }
-    gD.lineWidth = 1; gD.fillStyle = 'rgba(160,152,136,.9)'; gD.font = '500 9px Inter, system-ui, sans-serif'; gD.fillText(wys ? 'wysokość' : 'F1', 8, h - 4); }
+    gD.lineWidth = 1; gD.fillStyle = 'rgba(160,152,136,.9)'; gD.font = '500 9px Brygada, serif'; gD.fillText(wys ? 'wysokość' : 'F1', 8, h - 4); }
   gD.strokeStyle = 'rgba(240,192,96,.8)'; gD.beginPath(); gD.moveTo(X(tl), 2); gD.lineTo(X(tl), h - 2); gD.stroke(); }
 
 // ---------- the director ----------

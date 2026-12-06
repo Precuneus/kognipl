@@ -1,15 +1,15 @@
 /* The Animacje template, one stylesheet for every scene: the five on /animacje/ and the two on pages of their own (/animacje/wkladanie/, /animacje/mowienie/),
    so the scenes read as one page by construction. A page keeps in its own style block only what its scene alone draws. */
-.sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
+.sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:Poltawski,Georgia,serif;--font-b:Brygada,system-ui,-apple-system,sans-serif;color-scheme:dark}
 .sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:var(--pod-naglowkiem) 0 12px;box-sizing:border-box}   /* the site's one gap under the header */
 .sym .stage{position:relative;display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;min-height:0}
 .sym #vB{grid-column:2;grid-row:2}.sym #vF{grid-column:1;grid-row:1/3}.sym .stage .ex{grid-column:2;grid-row:1}   /* the figure in a narrow window on the left, the brain large on the right with the narration above it (his, 2026-12-05) */   /* the figure's window gives its lower part to the narration (his, 2026-12-04) */
-.sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:0}
+.sym .view{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:2px;overflow:hidden;min-height:0}
 .sym .view canvas{display:block;width:100%;height:100%;touch-action:none}
 .sym #vB canvas{cursor:grab}
 .sym #link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .sym #tags{position:absolute;inset:0;pointer-events:none}
-.sym .tag{position:absolute;left:0;top:0;background:var(--tag);border:1px solid rgba(240,192,96,.45);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:500;color:#efe8dc;white-space:nowrap;opacity:0;transition:opacity .25s}
+.sym .tag{position:absolute;left:0;top:0;background:var(--tag);border:1px solid rgba(240,192,96,.45);border-radius:2px;padding:3px 9px;font-size:12px;font-weight:500;color:#efe8dc;white-space:nowrap;opacity:0;transition:opacity .25s}
 .sym .tag.on{opacity:1}
 .sym .tag.side{padding:1px 7px;font-size:11px;color:var(--fg2);border-color:rgba(180,155,100,.35)}
 /* the regions of a scene, named in a column at each side of the brain: always there, brighter while the region is in play (--w), gold only for the one region the moment is about, so several regions in play never wear its gold */
@@ -30,13 +30,13 @@
 @container (max-width:452px){.sym #vF .chip .rytm{display:none}}   /* a window too narrow for the frequencies names the rhythms alone, as a phone does */
 @container (max-width:250px){.sym #vF .chips{flex-wrap:wrap;justify-content:flex-end}}
 @media (min-width:761px) and (max-width:960px){.sym #vB .sceny-btn{max-width:132px}.sym #vB .sceny-nazwa{overflow:hidden;text-overflow:ellipsis}.sym .stage #vB .cie-x{left:200px;width:calc(100% - 325px)}}   /* a narrow window shortens the scene's name, so the top slider keeps its room */
-.sym .sym-tytul{flex:none;margin:0;max-width:19em;font:500 11.5px/1.3 var(--font-b);letter-spacing:.1em;text-transform:uppercase;color:#a09888}   /* the page's name in the letters of the Atlas's label */
+.sym .sym-tytul{flex:none;margin:0;max-width:19em;font:italic 400 14px/1.3 var(--font-b);color:#a09888}   /* the page's name in the letters of the Atlas's label */
 .sym .grupa{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 /* the player under the brain: the time as the viewer sees it, the parts as chapters as wide as they last on screen; the part's name and its loop under the figure */
 .sym .bar{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 12px;align-items:center}
 .sym .gracz{display:flex;align-items:center;gap:10px;min-width:0}
 .sym .zegar{font:500 12px/1 var(--font-b);color:var(--fg2);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6.4em}
-.sym .os{position:relative;flex:1;min-width:100px;height:32px;cursor:pointer;touch-action:none;border-radius:6px}
+.sym .os{position:relative;flex:1;min-width:100px;height:32px;cursor:pointer;touch-action:none;border-radius:2px}
 .sym .os:focus-visible{outline:2px solid var(--candle);outline-offset:3px}
 .sym .os-tor{position:absolute;inset:0;display:flex;gap:3px;align-items:center}
 .sym .os-tor span{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(226,200,150,.2);overflow:hidden;transition:height .15s}
@@ -47,9 +47,9 @@
 .sym .sw.tempo{padding:0 10px;gap:6px}
 .sym .tempo .strz,.sym .ogniwo svg,.sym #bSeq svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .sym .tempo .strz{width:10px;height:6px}
-.sym .tempo-l{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;padding:4px;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:12px}
+.sym .tempo-l{position:absolute;right:0;bottom:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;padding:4px;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px}
 .sym .tempo-l[hidden]{display:none}
-.sym .tempo-l button{height:30px;min-width:68px;border:0;background:transparent;border-radius:8px;font:500 12px/1 var(--font-b);color:#cfc8bb;text-align:left;padding:0 12px}
+.sym .tempo-l button{height:30px;min-width:68px;border:0;background:transparent;border-radius:2px;font:500 12px/1 var(--font-b);color:#cfc8bb;text-align:left;padding:0 12px}
 .sym .tempo-l button[aria-pressed=true]{color:var(--candle)}
 @media (hover:hover){.sym .tempo-l button:hover{background:rgba(240,192,96,.12)}}
 .sym #bSeq svg{width:16px;height:16px}
@@ -73,28 +73,28 @@
 .sym .ogniwo[aria-checked=true] .og-osob{display:block}
 .sym .ogniwo[aria-checked=true]{color:var(--fg2);border-style:dashed}
 .sym .ogniwo .at-podpis{bottom:auto;top:calc(100% + 8px)}
-.sym button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:40px;height:36px;cursor:pointer;font-size:15px;padding:0 10px}
+.sym button{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:2px;min-width:40px;height:36px;cursor:pointer;font-size:15px;padding:0 10px}
 @media (hover:hover){.sym button:hover{border-color:rgba(240,192,96,.5)}}
 .sym button:focus-visible{outline:2px solid var(--candle);outline-offset:2px}
 .sym button[aria-pressed=true]{border-color:var(--candle)}
 /* the scenes: a button naming the scene playing opens the list of scenes under it (his, 2026-12-03: *Make a different menu for the animacje... When I click I see a list to choose from*) */
 .sym .sceny-menu{position:relative;flex:none}
-.sym .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 12px 0 16px;font:500 13px/1 var(--font-b);color:var(--candle);background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap;min-width:0}
+.sym .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;height:34px;padding:0 12px 0 16px;font:500 13px/1 var(--font-b);color:var(--candle);background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px;white-space:nowrap;min-width:0}
 .sym .sceny-btn .strz{flex:none;width:10px;height:6px;color:#cfc8bb;transition:transform .2s}
 .sym .sceny-btn[aria-expanded=true] .strz{transform:rotate(180deg)}
 @media (hover:hover){.sym .sceny-btn:hover{border-color:rgba(240,192,96,.75)}}
-.sym .sceny{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;padding:4px;box-sizing:border-box;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.sym .sceny{position:absolute;left:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;padding:4px;box-sizing:border-box;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .sym .sceny[hidden]{display:none}
-.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:10px;padding:10px 14px;height:auto;min-height:38px;min-width:0;text-align:left;white-space:nowrap}
+.sym .sceny button{font:500 13px/1 var(--font-b);color:#cfc8bb;background:none;border:0;border-radius:2px;padding:10px 14px;height:auto;min-height:38px;min-width:0;text-align:left;white-space:nowrap}
 .sym .sceny button[aria-pressed=true]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny button:hover{color:var(--candle);background:rgba(240,192,96,.08)}}
-.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:10px;padding:10px 14px;min-height:38px;box-sizing:border-box;white-space:nowrap;display:flex;align-items:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
+.sym .sceny a{font:500 13px/1 var(--font-b);color:#cfc8bb;text-decoration:none;border-radius:2px;padding:10px 14px;min-height:38px;box-sizing:border-box;white-space:nowrap;display:flex;align-items:center}   /* a scene on a page of its own is a link in the same group, read as its buttons */
 .sym .sceny a[aria-current=page]{background:rgba(240,192,96,.16);color:var(--candle)}
 @media (hover:hover){.sym .sceny a:hover{color:var(--candle)}}
 .sym .sceny a:focus-visible,.sym .sceny button:focus-visible{outline:2px solid var(--candle);outline-offset:-2px}
 .sym .app>*,.sym .pasek>*{min-width:0}   /* a row wider than the screen scrolls inside itself, never the page */
-.sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;white-space:nowrap}
-.sym .glif{width:34px;min-width:34px;padding:0;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
+.sym .glif,.sym .sw{position:relative;height:34px;font:500 12px/1 var(--font-b);color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px;white-space:nowrap}
+.sym .glif{width:34px;min-width:34px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:17px;font-weight:400}
 .sym #bPlay{font-size:13px}
 .sym #bView{position:absolute;left:10px;top:6px;z-index:4}   /* ↻ in the top left corner of the brain's view, where the Atlas keeps its own */
 .sym #bView .at-podpis{bottom:auto;top:calc(100% + 8px);left:0;transform:none}
@@ -135,7 +135,7 @@
 .sym .chip[data-c=D]{order:-1}   /* the kept place stands at the inner end of the key, so the visible chips meet the right edge of the model */
 @media (max-width:760px){.sym .chip[data-c=D]{order:0}.sym .chip .rytm{display:none}.sym .chip{padding:0 8px;gap:5px}.sym .sym-tytul{max-width:none;flex-basis:100%}.sym .pasek .chips{margin-left:0}}   /* on a phone the key names the rhythms alone, all three on one line; the caption says which is slower */
 .sym .ex{position:relative;z-index:3}   /* the narration's place under the figure; a region's longer text grows upward from it over the figure's window, so neither window moves */
-.sym .ex-t{position:absolute;left:0;right:0;bottom:0;min-height:100%;box-sizing:border-box;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:20px;line-height:1.35;color:var(--fg)}
+.sym .ex-t{position:absolute;left:0;right:0;bottom:0;min-height:100%;box-sizing:border-box;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:2px;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:20px;line-height:1.35;color:var(--fg)}
 .sym .foot{grid-column:1/-1;font-size:11px;color:#8f8678;line-height:1.5}
 .sym .err{position:absolute;inset:0;display:grid;place-items:center;color:var(--fg2);font-size:14px;padding:20px;text-align:center}
 .sym .cie{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;font:500 11px/1 var(--font-b);color:var(--fg2);letter-spacing:.04em}
@@ -161,7 +161,7 @@
 .sym .sceny-menu{flex-basis:100%}.sym .sceny-btn{width:100%}.sym .sceny{width:100%}   /* on a phone the menu takes the row, its list as wide */
 .sym .chips{justify-content:flex-start}
 .sym .cie-x,.sym .cie-y{height:40px}.sym .cie-z{width:40px}.sym #bView{left:4px;width:30px;min-width:30px;height:30px;font-size:15px}   /* a finger takes a cut slider anywhere in a 40 px field, as on the Atlas */
-.sym .ex-t{font-size:16px;padding:8px 12px;border-radius:12px}
+.sym .ex-t{font-size:16px;padding:8px 12px;border-radius:2px}
 .sym .foot{line-height:1.4}}
 @media (prefers-reduced-motion:reduce){.sym .tag,.sym .tag.kol{transition:none}}
 .sym .bez-ruchu .tag,.sym .bez-ruchu .tag.kol{transition:none}   /* the site's Animacje switch, as the system setting */
@@ -175,9 +175,9 @@
 .sym .sym-scn{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .sym .sym-scn li{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(180,155,100,.12)}
 .sym .sym-scn li:first-child{border-top:0}
-.sym .sym-scn button{height:auto;min-height:36px;padding:4px 0;border:0;background:none;text-align:left;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:var(--fg);white-space:normal;border-radius:6px}
+.sym .sym-scn button{height:auto;min-height:36px;padding:4px 0;border:0;background:none;text-align:left;font-family:var(--font-d);font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:var(--fg);white-space:normal;border-radius:2px}
 .sym .sym-scn button[aria-current=true]{color:var(--candle)}
-.sym .sym-bib{margin-top:22px}.sym .sym-bib ol{margin:0;padding-left:1.5em;display:grid;gap:7px;font:400 13.5px/1.5 var(--font-b);color:var(--fg2)}.sym .sym-bib a{color:var(--candle);overflow-wrap:anywhere}.sym .sym-bib .bib-kto{white-space:nowrap;font-size:11.5px;letter-spacing:.04em;color:#a09888;border:1px solid var(--line);border-radius:6px;padding:0 6px}   /* the film's bibliography under its descriptions (his, 2026-12-05) */
+.sym .sym-bib{margin-top:22px}.sym .sym-bib ol{margin:0;padding-left:1.5em;display:grid;gap:7px;font:400 13.5px/1.5 var(--font-b);color:var(--fg2)}.sym .sym-bib a{color:var(--candle);overflow-wrap:anywhere}.sym .sym-bib .bib-kto{white-space:nowrap;font-size:11.5px;letter-spacing:.04em;color:#a09888;border:1px solid var(--line);border-radius:2px;padding:0 6px}   /* the film's bibliography under its descriptions (his, 2026-12-05) */
 @media (hover:hover){.sym .sym-scn button:hover{color:var(--candle)}}
 .sym .sym-scn span{font-size:14px;line-height:1.5;color:var(--fg2)}
 .sym .sym-kart{margin-top:26px}

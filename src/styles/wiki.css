@@ -1,16 +1,16 @@
 /* Karta wiki i wpis zajęć: jedno pudełko, jedna kolumna (wydzielone z KartaWiki.astro, 2026-11-01). */
 /* kolumna na linii logo, jak w indeksie wiki (2026-10-22) */
 .wk{max-width:1168px;margin:0 auto;padding:var(--pod-naglowkiem) 24px 80px}
-.wk-path{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#6f685d}
+.wk-path{font-size:14px;font-style:italic;color:#6f685d}
 .wk-path a{color:var(--ink);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 .wk-path [aria-current]{color:#e2ddd4}
 .wk-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start;margin-top:28px}
 .wk-col{display:flex;flex-direction:column;gap:24px;min-width:0}
-.wk-box{--fade:#16140f;background:#16140f;border:1px solid rgba(180,155,100,.2);border-radius:16px;padding:20px 24px}
-.wk-box h2{margin:0 0 10px;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#a09888}
+.wk-box{--fade:#16140f;background:#16140f;border:0;border-radius:2px;padding:20px 24px}
+.wk-box h2{margin:0 0 10px;font-size:15px;font-weight:400;font-style:italic;color:#a09888}
 .wk-mysl{border-color:color-mix(in srgb,var(--ink) 50%,transparent);padding:26px 30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .wk-mysl h2{color:var(--ink)}
-.wk-mysl h1,.wk-mysl .wk-h1{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.12;color:#e2ddd4}
+.wk-mysl h1,.wk-mysl .wk-h1{margin:0;font-family:Poltawski,serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.12;color:#e2ddd4}
 /* tytuł karty w Atlasie jest h2 pod tytułem Atlasu, więc zrzuca krój etykiet pudełek */
 .wk-mysl .wk-h1{text-transform:none;letter-spacing:normal}
 .wk-rodziny{margin:10px 0 0;font-size:14px;color:var(--ink)}
@@ -20,8 +20,8 @@
 .wk-tu{margin:0 0 8px;font-size:14px;line-height:1.6;color:#cfc8bb}
 .wk-tu a{color:inherit;text-decoration:underline dotted 1px;text-underline-offset:4px}
 .wk-tu b{font-weight:600;letter-spacing:.04em}
-.wk-tu .at-polk{display:inline-flex;vertical-align:middle;margin-right:10px;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:1px}
-.wk-tu .at-polk button{font:500 12px/1 Inter,sans-serif;color:#cfc8bb;background:none;border:0;border-radius:999px;padding:6px 10px;min-height:24px;min-width:44px;cursor:pointer}
+.wk-tu .at-polk{display:inline-flex;vertical-align:middle;margin-right:10px;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:1px}
+.wk-tu .at-polk button{font:500 12px/1 Brygada,serif;color:#cfc8bb;background:none;border:0;border-radius:2px;padding:6px 10px;min-height:24px;min-width:44px;cursor:pointer}
 .wk-tu .at-polk button[aria-pressed="true"]{background:rgba(240,192,96,.16);color:#f0c060;cursor:default}
 .wk-tu .at-polk button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .wk-p{margin:14px 0 0;font-size:16.5px;line-height:1.75;color:#e2ddd4}
@@ -45,27 +45,28 @@
    of the page - just taking place*) */
 .at-grid{display:flex;flex-direction:column;gap:24px}
 /* powrót do karty, z której przyszedł czytelnik, w kroju ścieżki wiki, nad mózgiem; ukryty nie zajmuje miejsca */
-.at-wroc{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0 16px}
+.at-wroc{font-size:14px;font-style:italic;color:var(--ink);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0 16px}
 .at-wroc[hidden]{display:none}
 /* karta zaznaczenia pod widokami Atlasu, w szablonie karty wiki, bez odstępów strony; przy adresie z #siec-… albo #obszar-… czeka
    ukryta, aż skrypt postawi kartę zaznaczenia w miejscu przeglądu (2026-11-11) */
 /* pole szukania obszaru w kroju listy, wyniki pod nim w kroju dymka */
 .at-szukaj{position:relative}
-.at-szukaj input{box-sizing:border-box;width:250px;max-width:100%;font:500 13px/1.2 Inter,sans-serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:7px 14px;min-height:34px}
+.at-szukaj input{box-sizing:border-box;width:250px;max-width:100%;font:500 13px/1.2 Brygada,serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:7px 14px;min-height:34px}
 .at-szukaj input::placeholder{color:#8f877a}
 .at-szukaj input:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
-#at-wyniki{position:absolute;z-index:10;top:calc(100% + 6px);right:0;width:max(100%,330px);max-height:min(420px,60vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+#at-wyniki{position:absolute;z-index:10;top:calc(100% + 6px);right:0;width:max(100%,330px);max-height:min(420px,60vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:2px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 #at-wyniki[hidden]{display:none}
-#at-wyniki [role="option"]{padding:7px 10px;border-radius:8px;font-size:13.5px;line-height:1.35;color:#e2ddd4;cursor:pointer}
+#at-wyniki [role="option"]{padding:7px 10px;border-radius:2px;font-size:13.5px;line-height:1.35;color:#e2ddd4;cursor:pointer}
 #at-wyniki [role="option"]:hover,#at-wyniki .at-w-akt{background:rgba(240,192,96,.14)}
 #at-wyniki [aria-selected="true"]{color:#f0c060}
 #at-wyniki .at-w-pod{color:#a09888;font-size:12px}
 #at-wyniki .at-w-akt .at-w-pod,#at-wyniki [role="option"]:hover .at-w-pod{color:#b3ab9e}
 #at-wyniki .at-w-blok{margin:12px 4px 2px;padding:12px 6px 2px;border-top:1px solid rgba(180,155,100,.32);font-size:12px;font-weight:500;color:#cfc8bb}
-#at-wyniki .at-w-grupa{padding:10px 10px 4px;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#a09888}
+#at-wyniki .at-w-grupa{padding:10px 10px 4px;font-size:13px;font-style:italic;color:#a09888}
+#at-wyniki .at-w-grupa::first-letter{text-transform:uppercase}
 #at-wyniki .at-w-nic{padding:8px 10px;font-size:13px;color:#8f877a}
 #at-wyniki .at-w-bez{color:#a09888}
-.at-lista select{font:500 13px/1.2 Inter,sans-serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:7px 12px;min-height:34px;max-width:100%}
+.at-lista select{font:500 13px/1.2 Brygada,serif;color:#e2ddd4;background:#16140f;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:7px 12px;min-height:34px;max-width:100%}
 .at-lista select:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .at-pasek .at-lista{margin-left:auto}
 .at-lista-off{display:none}
@@ -75,12 +76,12 @@
 /* wiersz pudełka: tytuł strony w kroju etykiety pudełka (tytuł jest h1, bo to jedyny nagłówek strony nad kartą), zaznaczenie z linkami
    obok, listy i przełącznik; wiersz ma wysokość dwóch linii zaznaczenia, więc mózg nie skacze, kiedy zaznaczenie się pojawia */
 .at-pasek{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;min-height:44px}
-.at-tytul{flex:none;margin:0;font-size:11.5px;font-weight:500;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:#a09888}
+.at-tytul{flex:none;margin:0;font-size:15px;font-weight:400;font-style:italic;line-height:1.3;color:#a09888}
 .at-pasek .wk-tu{flex:1 1 auto;min-width:0;margin:0;font-size:13.5px;line-height:1.6}
 /* lista ma stałą szerokość, więc długa nazwa obszaru nie zabiera miejsca wierszowi zaznaczenia */
 @media (min-width:721px){.at-pasek .at-lista select{width:250px}}
-.at-tryb{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:999px;padding:2px}
-.at-tryb button{font:500 13px/1 Inter,sans-serif;color:#cfc8bb;background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:32px}
+.at-tryb{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:2px}
+.at-tryb button{font:500 13px/1 Brygada,serif;color:#cfc8bb;background:none;border:0;border-radius:2px;padding:8px 14px;cursor:pointer;min-height:32px}
 .at-tryb button[aria-pressed="true"]{background:rgba(240,192,96,.16);color:#f0c060}
 .at-tryb button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 /* tryb Połączenia (2026-11-18): klucz barw w wierszu zaznaczenia, biała kreska to włókna, ciepła biel to aktywność razem; we wskazaniu
@@ -120,7 +121,7 @@
    (jego słowa, 2026-11-16: *make the suwaki above, below, and to the right of the brain in 3d*): pudełko suwaka to jego tor od końca do
    końca ramki objętości na ekranie, które `mozg3d.js` (osie) mierzy w widoku startowym; tor wystaje o 10 px z każdej strony, tyle, ile
    gałka potrzebuje na końcu. Nazwa pierwszego końca stoi przed torem, nazwa drugiego z wyłącznikiem za nim */
-.at-cie{position:absolute;z-index:4;font:500 12px/1 Inter,sans-serif;color:#a09888;letter-spacing:.04em;visibility:hidden}
+.at-cie{position:absolute;z-index:4;font:500 12px/1 Brygada,serif;color:#a09888;letter-spacing:.04em;visibility:hidden}
 .at-3d-osie .at-cie{visibility:visible}
 .at-cie .at-tor{position:absolute}
 .at-cie-x,.at-cie-y{height:28px}
@@ -144,7 +145,7 @@
 .at-zostaje{position:absolute;background:#f0c060;opacity:.6;border-radius:2px;pointer-events:none}
 .at-cie-x .at-zostaje,.at-cie-y .at-zostaje{top:50%;height:4px;margin-top:-2px}
 .at-cie-z .at-zostaje{left:50%;width:4px;margin-left:-2px}
-.at-gal{position:absolute;width:16px;height:16px;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b,0 0 10px 2px rgba(240,192,96,.35);transform:translate(-50%,-50%);cursor:grab}
+.at-gal{position:absolute;width:16px;height:16px;border-radius:50%;background:#f0c060;box-shadow:0 0 0 3px #0e0d0b;transform:translate(-50%,-50%);cursor:grab}
 .at-cie-x .at-gal,.at-cie-y .at-gal{top:50%}
 .at-cie-z .at-gal{left:50%}
 .at-gal:focus-visible{outline:2px solid #f0c060;outline-offset:3px}
@@ -173,7 +174,7 @@
 /* wyłącznik za końcem suwaka, w wyglądzie przełącznika Animacje: chowa płaski przekrój swojego cięcia; cięcie w 3D i suwak zostają */
 .at-glowny .wk-widok.at-bez .wk-pole{visibility:hidden}
 /* podpis wyłącznika na wskazanie, od razu, w kroju znacznika (przegląd Atlasu 2026-11-11: bez słowa nie było wiadomo, co robi) */
-.at-podpis,.at-3d-start::after{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 Inter,sans-serif;letter-spacing:normal;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
+.at-podpis,.at-3d-start::after{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px/1 Brygada,serif;letter-spacing:normal;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
 .at-wl[aria-checked="true"] .at-podpis::before{content:'schowaj przekrój'}
 .at-wl[aria-checked="false"] .at-podpis::before{content:'pokaż przekrój'}
 /* podpis na wskazanie tylko tam, gdzie jest wskaźnik: stuknięcie zostawiało na telefonie podpis ↻ na ekranie (jego nagranie, 2026-11-13) */
@@ -182,12 +183,12 @@
 .at-cie-z .at-podpis,.at-cie-x .at-podpis{bottom:auto;top:calc(100% + 8px)}
 /* powrót do widoku startowego w rogu sceny: na komputerze w lewym dolnym, bo z prawej stoi kolumna przekrojów */
 /* ↻ w górnym rogu sceny: dolne rogi trzymają nazwy końców i wyłącznik dolnego suwaka */
-.at-3d-start{position:absolute;right:12px;top:6px;z-index:3;width:34px;height:34px;display:grid;place-items:center;font:400 19px/1 Inter,sans-serif;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;cursor:pointer;padding:0}
+.at-3d-start{position:absolute;right:12px;top:6px;z-index:3;width:34px;height:34px;display:grid;place-items:center;font:400 19px/1 Brygada,serif;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;cursor:pointer;padding:0}
 .at-3d-start::after{content:attr(data-podpis);left:auto;right:0;transform:none;bottom:auto;top:calc(100% + 8px)}
 .at-3d-start:hover{color:#f0c060}
 .at-3d-start:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .at-3d.at-3d-brak .at-3d-start{display:none}
-.at-mozdzek{position:absolute;right:54px;top:6px;z-index:3;height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;font:500 12px/1 Inter,sans-serif;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:999px;cursor:pointer}
+.at-mozdzek{position:absolute;right:54px;top:6px;z-index:3;height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;font:500 12px/1 Brygada,serif;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px;cursor:pointer}
 .at-mozdzek:hover{color:#f0c060}
 .at-mozdzek:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .at-mozdzek[aria-checked="true"] .at-wl-tor{background:rgba(240,192,96,.16)}
@@ -208,8 +209,8 @@
 /* przypięte struktury: chipy w kroju znaczników, kropka w barwie bryły; nowy obszar do przypięcia w przerywanej ramce */
 .at-przypiete{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex:0 0 100%;order:0}
 .at-przypiete[hidden],.at-glowny:has(.at-3d-brak) .at-przypiete{display:none}
-.at-pin{display:inline-flex;align-items:stretch;border:1px solid rgba(226,200,150,.45);border-radius:999px;background:rgba(14,13,11,.75)}
-.at-pin button,.at-pin-nowy{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;font:500 12.5px/1 Inter,sans-serif;color:#e2ddd4;background:none;border:0;border-radius:999px;padding:6px 6px 6px 11px;cursor:pointer}
+.at-pin{display:inline-flex;align-items:stretch;border:1px solid rgba(226,200,150,.45);border-radius:2px;background:rgba(14,13,11,.75)}
+.at-pin button,.at-pin-nowy{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;font:500 12.5px/1 Brygada,serif;color:#e2ddd4;background:none;border:0;border-radius:2px;padding:6px 6px 6px 11px;cursor:pointer}
 .at-pin .at-pin-x{padding:6px 11px 6px 4px;font-size:15px;color:#cfc8bb}
 .at-pin-pokaz i{flex:none;width:9px;height:9px;border-radius:50%}
 .at-pin-pokaz[aria-pressed="false"]{color:#8d867a}
@@ -217,7 +218,7 @@
 .at-pin-nowy{padding:6px 11px;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px dashed rgba(226,200,150,.55)}
 .at-pin button:hover,.at-pin-nowy:hover{color:#f0c060}
 .at-pin button:focus-visible,.at-pin-nowy:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
-.at-pin button::after,.at-pin-nowy::after{content:attr(data-podpis);position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Inter,sans-serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
+.at-pin button::after,.at-pin-nowy::after{content:attr(data-podpis);position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
 @media (hover:hover){.at-pin button:hover::after,.at-pin-nowy:hover::after{opacity:1}}
 .at-pin button:focus-visible::after,.at-pin-nowy:focus-visible::after{opacity:1}
 /* na komputerze w lewym górnym rogu sceny, bo z prawej stoi kolumna przekrojów; chip do przypięcia stoi zawsze na górze, w tym samym
@@ -263,7 +264,7 @@
 .wk-kody[hidden]{display:none}
 .wk-kody b{font-weight:600;letter-spacing:.04em}
 /* etykieta sieci i kod pod wskaźnikiem to jeden znacznik: 12 px w każdym widoku i na każdym ekranie (przegląd 2026-11-09) */
-.wk-kody span,.wk-kody a,.wk-nl{font:500 12px/1 Inter,sans-serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:4px 7px}
+.wk-kody span,.wk-kody a,.wk-nl{font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px}
 .wk-nl{position:absolute;z-index:1;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
 .wk-kody .wk-kod-dalej{color:#b3ab9e}
 .wk-widok figcaption{margin:4px 0 0;text-align:center;font-size:13px;color:#8f877a}
@@ -284,14 +285,14 @@
 .wk-netname{font-size:13px;color:#a09888}
 .wk-net dd{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:#e2ddd4}
 .wk-kind+.wk-kind{margin-top:14px;padding-top:14px;border-top:1px solid rgba(180,155,100,.14)}
-.wk-kind h3{margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;line-height:1.2;color:#e2ddd4}
+.wk-kind h3{margin:0 0 6px;font-family:Poltawski,serif;font-size:19px;font-weight:500;line-height:1.2;color:#e2ddd4}
 .wk-kind ul{margin:0;padding:0 0 0 18px;font-size:14.5px;line-height:1.6}
 .wk-kind li{margin-bottom:8px}
 .wk-kind li a{color:var(--ink);text-decoration:underline dotted 1px;text-underline-offset:4px}
 /* Astro zjada spację między </a> a {…}, więc odstęp czasu filmu od tytułu daje margines (przegląd 2026-11-19) */
 .wk-meta{color:#a09888;margin-left:.4em}
 .wk-chips{display:flex;flex-wrap:wrap;gap:8px}
-.wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:2px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
 .wk-do-atlasu-gora{display:none}
 @media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.wk{margin:0 20px;padding:var(--pod-naglowkiem) 0 64px;max-width:none}.wk-do-atlasu-gora{display:block;margin:14px 0 0}.wk-do-atlasu-dol{display:none}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
@@ -299,14 +300,14 @@
    na środku pod ryciną, jako wezwanie do działania (*Move the zaskoczenie button to the center bottom, make it more CTA*) */
 .wz-zywa{position:relative;width:100%}
 .wz-zywa canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
-.wz-zywa button{display:block;margin:12px auto 4px;font:600 15px var(--font-body);letter-spacing:.02em;color:#10130f;background:#6fb3a8;border:0;border-radius:999px;padding:11px 30px;cursor:pointer;box-shadow:0 0 0 5px rgba(111,179,168,.16),0 6px 22px rgba(111,179,168,.22);transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.wz-zywa button{display:block;margin:12px auto 4px;font:600 15px var(--font-body);letter-spacing:.02em;color:#10130f;background:#6fb3a8;border:0;border-radius:2px;padding:11px 30px;cursor:pointer;box-shadow:0 0 0 5px rgba(111,179,168,.16),0 6px 22px rgba(111,179,168,.22);transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
 .wz-zywa button:hover{background:#86c6bb;box-shadow:0 0 0 7px rgba(111,179,168,.22),0 8px 28px rgba(111,179,168,.3)}
 .wz-zywa button:active{transform:scale(.96)}
 .wz-zywa button:focus-visible{outline:2px solid #ebe3d3;outline-offset:3px}
 /* Akapit kursu w snopie Iskry (jego wybór A, 2026-11-09): ciepła plama, w której stoi akapit; Iskra to kropka nad ı w logo, ten sam
    rysunek co .rocznik-knot */
-.wk-kurs{position:relative;margin:14px -12px 0;padding:12px 12px 14px;border-radius:12px}
-.wk-kurs::before{content:'';position:absolute;inset:0;border-radius:12px;background:rgba(240,192,96,.075);box-shadow:inset 0 0 0 1px rgba(240,192,96,.12);opacity:0;transition:opacity 1.2s ease}
+.wk-kurs{position:relative;margin:14px -12px 0;padding:12px 12px 14px;border-radius:2px}
+.wk-kurs::before{content:'';position:absolute;inset:0;border-radius:2px;background:rgba(240,192,96,.075);box-shadow:inset 0 0 0 1px rgba(240,192,96,.12);opacity:0;transition:opacity 1.2s ease}
 .wk-kurs.lit::before{opacity:1}
 .wk-kurs .wk-p{position:relative;margin:0}
 .wk-iskra{position:absolute;z-index:30;border-radius:50%;background:#f0c060;box-shadow:0 0 0 1.5px #0e0d0b,0 0 0 2.5px rgba(240,192,96,.9),0 0 9px 3px rgba(240,192,96,.45);pointer-events:none;opacity:0;transition:transform .12s ease}
@@ -319,7 +320,7 @@ html.roj-cicho .wk-kurs::before{transition:none}
 html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none!important;transition:none!important}
 /* przełącznik animacji jak na stronie startowej, w tym samym rogu na wysokości logo; tu stoi w dokumencie, nie na ekranie, bo karta
    przewija się pod nagłówkiem, a przełącznik należy do niego */
-.wk-anim{position:absolute;right:calc(8vw - 10px);top:32px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.55);border:0;border-radius:15px;cursor:pointer;font-family:Inter,sans-serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#b3aa9b}
+.wk-anim{position:absolute;right:calc(8vw - 10px);top:32px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.55);border:0;border-radius:2px;cursor:pointer;font-family:Brygada,serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#b3aa9b}
 .wk-anim:hover{color:#ece6da}
 .wk-anim-tor,.at-wl-tor{position:relative;display:block;width:34px;height:18px;box-sizing:border-box;border:1px solid rgba(240,192,96,.55);border-radius:9px;transition:background .2s ease}
 .wk-anim-tor::after,.at-wl-tor::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#6e675c;transition:transform .2s ease,background .2s ease}
@@ -330,5 +331,5 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 /* palec trafia w 44 px: niewidoczne pole wokół przełącznika, rysunek bez zmian (audyt 2026-11-09) */
 .wk-anim::before{content:'';position:absolute;inset:-7px -4px}
 /* scena zamykająca jako przykład, głosem opowieści: krój nagłówków kursywą, lekko wcięta (jego wybór B, 2026-11-09) */
-.wk-p.wk-przyklad{margin:22px 0 0 20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.6;color:#e2ddd4}
+.wk-p.wk-przyklad{margin:22px 0 0 20px;font-family:Poltawski,serif;font-style:italic;font-size:20px;line-height:1.6;color:#e2ddd4}
 @media (max-width:720px){.wk-p.wk-przyklad{margin-left:12px;font-size:19px}}

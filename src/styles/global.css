@@ -25,8 +25,8 @@
   --accent-red: #a04030;
   --accent-red-dim: rgba(160, 64, 48, 0.15);
 
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: Poltawski, serif;
+  --font-body: Brygada, serif;
 }
 @media (max-width: 720px) { :root { --pod-naglowkiem: 28px; } }
 
@@ -34,23 +34,7 @@
 html { overflow-x: clip; }
 
 body {
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      rgba(240, 192, 96, 0.035) 0%,
-      rgba(232, 168, 76, 0.018) 30%,
-      rgba(200, 140, 60, 0.007) 60%,
-      transparent 100%
-    ) fixed no-repeat,
-    linear-gradient(to right,
-      rgba(182, 142, 92, 0.10) 0%,
-      rgba(182, 142, 92, 0.04) 8%,
-      transparent 18%,
-      transparent 82%,
-      rgba(182, 142, 92, 0.04) 92%,
-      rgba(182, 142, 92, 0.10) 100%
-    ) fixed,
-    var(--bg-deep);
+  background: var(--bg-deep);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 15px;
@@ -88,11 +72,10 @@ a { color: inherit; }
 /* === SECTION LABELS === */
 .section-label {
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--text-dim);
+  font-size: 15px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-secondary);
   text-align: center;
   margin-bottom: 10px;
 }
@@ -104,60 +87,21 @@ a { color: inherit; }
   color: var(--text-primary);
   text-align: center;
   margin-bottom: 40px;
-  letter-spacing: 1px;
 }
 
 /* === CANDLELIGHT CARD (reusable) === */
 .glow-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  border: 0;
   position: relative;
   overflow: hidden;
   transition: border-color 0.35s, background 0.35s, transform 0.35s, box-shadow 0.35s;
 }
 
-.glow-card .card-light {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  background: radial-gradient(
-    350px circle at var(--light-x, 50%) var(--light-y, 50%),
-    rgba(240, 192, 96, 0.1) 0%,
-    rgba(232, 168, 76, 0.04) 35%,
-    transparent 70%
-  );
-}
+.glow-card .card-light,
+.glow-card .card-border-glow { display: none; }
 
-.glow-card .card-border-glow {
-  position: absolute;
-  inset: -1px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  background: radial-gradient(
-    400px circle at var(--light-x, 50%) var(--light-y, 50%),
-    rgba(232, 168, 76, 0.2) 0%,
-    rgba(232, 168, 76, 0.05) 40%,
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1px;
-}
-
-.glow-card:hover {
-  border-color: var(--border-warm);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-}
-
-.glow-card:hover .card-light,
-.glow-card:hover .card-border-glow { opacity: 1; }
+.glow-card:hover { background: var(--bg-card-hover); }
 
 .glow-card-inner { position: relative; z-index: 1; }
 

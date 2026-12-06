@@ -16,7 +16,7 @@
 
 <style is:global>
   .td-w[hidden]{display:none}
-  .td{position:fixed;z-index:60;width:min(320px,calc(100vw - 24px));background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:14px;padding:16px 18px 14px;box-shadow:0 10px 34px rgba(0,0,0,.55);animation:tdIn .18s ease-out}
+  .td{position:fixed;z-index:60;width:min(320px,calc(100vw - 24px));background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:2px;padding:16px 18px 14px;box-shadow:0 10px 34px rgba(0,0,0,.55);animation:tdIn .18s ease-out}
   @keyframes tdIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   /* ustawienie ograniczenia ruchu i wyłączone Animacje: dymek pojawia się od razu, na każdej karcie, nie tylko tam, gdzie jest żywa rycina */
   @media (prefers-reduced-motion: reduce){.td{animation:none}}
@@ -26,7 +26,7 @@
   .td-t{margin:0 22px 6px 0;font-family:var(--font-display);font-size:21px;font-weight:500;line-height:1.15;color:var(--c,#f0c060)}
   .td-p{margin:0;font-size:14.5px;line-height:1.6;color:#e2ddd4}
   .td-cta{margin:12px 0 0;text-align:right}
-  .td-a{display:inline-flex;align-items:center;min-height:34px;padding:5px 15px;border-radius:999px;border:1px solid var(--c,#f0c060);color:var(--c,#f0c060);text-decoration:none;font-size:13.5px;letter-spacing:.02em}
+  .td-a{display:inline-flex;align-items:center;min-height:34px;padding:5px 15px;border-radius:2px;border:1px solid var(--c,#f0c060);color:var(--c,#f0c060);text-decoration:none;font-size:13.5px;letter-spacing:.02em}
   .td-a:hover{background:rgba(240,192,96,.08)}
 </style>
 
