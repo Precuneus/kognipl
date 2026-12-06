@@ -33,6 +33,37 @@ export function wczytajPolaczenia(url) {
   return obietnica;
 }
 
+// włókna parceli (jego słowa, 2026-12-06: *I like the preview, build it*): plik parceli z traktogramu dTOR-985 (Elias i in. 2024), dla
+// każdego partnera, którego łączą i włókna, i macierz, jego 12 najbardziej środkowych włókien po 16 punktów od parceli na zewnątrz; liczy
+// go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje się przy pierwszym zaznaczeniu parceli; partner bez pliku zostaje bez włókien.
+// Wynik: Map partner -> Float32Array (n x 16 x 3, milimetry MNI)
+const wlokien = new Map();
+export function wczytajWlokna(url, k) {
+  if (!wlokien.has(k)) {
+    wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna/' + k + '.bin')).then((b) => {
+      const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+      const m = dv.getUint16(0, true), ile = [], par = [];
+      let o = 2;
+      for (let i = 0; i < m; i++) { par.push(dv.getUint16(o, true)); ile.push(dv.getUint8(o + 2)); o += 3; }
+      const out = new Map();
+      for (let i = 0; i < m; i++) {
+        const a = new Float32Array(ile[i] * 48);
+        for (let s = 0; s < ile[i]; s++) {
+          let x = dv.getInt16(o, true), y = dv.getInt16(o + 2, true), z = dv.getInt16(o + 4, true); o += 6;
+          a[s * 48] = x / 2; a[s * 48 + 1] = y / 2; a[s * 48 + 2] = z / 2;
+          for (let p = 1; p < 16; p++) {
+            x += dv.getInt8(o); y += dv.getInt8(o + 1); z += dv.getInt8(o + 2); o += 3;
+            a[s * 48 + p * 3] = x / 2; a[s * 48 + p * 3 + 1] = y / 2; a[s * 48 + p * 3 + 2] = z / 2;
+          }
+        }
+        out.set(par[i], a);
+      }
+      return out;
+    }).catch(() => new Map()));
+  }
+  return wlokien.get(k);
+}
+
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
 export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h * 7 + v - 201);
 
@@ -58,7 +89,7 @@ export function plasterParcel(D, O, p, mm) {
 }
 
 // barwy trybu: aktywność razem z zaznaczoną parcelą od szarości do ciepłej bieli w ośmiu stopniach (przekroje i ściany cięć), partner
-// włókien w białej obwódce, jak białe łuki w 3D
+// włókien w białej obwódce, jak białe włókna w 3D
 export const RAZEM = Array.from({ length: 8 }, (_, j) => { const t = j / 7, m = (a, b) => Math.round(a + (b - a) * t); return 'rgba(' + m(226, 246) + ',' + m(221, 231) + ',' + m(212, 207) + ',' + (0.13 + 0.82 * t).toFixed(2) + ')'; });
 export const KREM = '#f6e7cf';
 export const BIALE = 'rgba(250,248,242,0.95)';

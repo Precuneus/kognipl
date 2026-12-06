@@ -10,8 +10,7 @@
 // `atlas-wybor` na siatce Atlasu).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { wczytajPolaczenia, plasterParcel, razem, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, wczytajWlokna, plasterParcel, razem, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
@@ -512,36 +511,105 @@ export async function mozg3d(el) {
   const lica = (sila) => SCIANY.forEach(([os, j]) => postawLico(os, j, sila));
   function wszystko() { koloruj(); lica(true); luki(); rysuj(); przypiete(); }
 
-  // łuki włókien: od środka zaznaczonej parceli do środka każdego partnera, wygięte ku środkowi mózgu, grubsze przy silniejszym połączeniu.
-  // Jasny łuk widać tam, gdzie tkankę zdjęło cięcie, a jego cień prześwituje przez korę, jak cień przypiętej bryły; złota kropka stoi
-  // w środku zaznaczonej parceli
+  // włókna (jego słowa, 2026-12-06: *I like the preview, build it*, o podglądzie Kiełkowania; wcześniej łuki od środka do środka, bo
+  // traktogramu w Atlasie nie było): z zaznaczonej parceli wyrastają jej włókna z traktogramu dTOR-985 (`wczytajWlokna`), najpierw do
+  // najsilniejszego partnera, i każdy partner jaśnieje, kiedy dotrą do niego jego włókna. Partner, którego macierz i traktogram nie łączą
+  // zgodnie, dostaje cienki łuk wygięty ku środkowi mózgu. Jasne włókna widać tam, gdzie tkankę zdjęło cięcie, a ich cień prześwituje
+  // przez korę, jak cień przypiętej bryły; złota kropka stoi w środku zaznaczonej parceli. Jeden czas uT w shaderze prowadzi wzrost
+  // wszystkich włókien; wzrost trwa około czterech sekund i staje, a bez animacji (ustawienie systemu albo przełącznik strony) włókna
+  // stoją od razu
   const SRODEK = new THREE.Vector3(0, -18, 8);
+  const cicho = () => {
+    if (document.documentElement.classList.contains('roj-cicho')) return true;
+    let z = null; try { z = localStorage.getItem('kogni-animacje'); } catch (e) {}
+    return z ? z === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+  };
+  const uT = { value: 0 };
+  const VL = 'attribute float aT; attribute float aA; varying float vT; varying float vA;'
+    + 'void main(){ vT = aT; vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const FL = 'uniform float uT; uniform float uO; varying float vT; varying float vA;'
+    + 'void main(){ if (vT > uT) discard; float c = clamp(1.0 - (uT - vT) / 0.25, 0.0, 1.0);'
+    + ' gl_FragColor = vec4(vec3(0.97, 0.94, 0.88) * (1.0 + 0.4 * c), min(1.0, vA * uO * (1.0 + 2.5 * c))); }';
+  const VP = 'attribute float aT; attribute float aS; uniform float uT; uniform float uPx; varying float vG;'
+    + 'void main(){ vG = clamp((uT - aT) / 0.5, 0.0, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);'
+    + ' gl_PointSize = uPx * (6.0 + 8.0 * aS); }';
+  const FP = 'varying float vG; void main(){ float r = length(gl_PointCoord - 0.5); if (r > 0.5 || vG <= 0.0) discard;'
+    + ' gl_FragColor = vec4(0.97, 0.94, 0.88, vG * 0.55 * (1.0 - 2.0 * r)); }';
+  const material = (vs, fs, u, glebia) => new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, uniforms: u, transparent: true,
+    depthTest: glebia, depthWrite: false, blending: THREE.AdditiveBlending });
   let lukiGrupa = null;
+  const wzrost = { k: -1, t0: 0, koniec: 0, petla: 0 };
   function luki() {
     if (lukiGrupa) { scene.remove(lukiGrupa); lukiGrupa.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); lukiGrupa = null; }
     const sel = stan.parcela;
-    if (stan.tryb !== 'polaczenia' || sel < 0 || !D) return;
-    const C = D.cen, a = new THREE.Vector3(C[sel * 3], C[sel * 3 + 1], C[sel * 3 + 2]), b = new THREE.Vector3(), m = new THREE.Vector3();
-    const geos = [];
-    for (const [j, w] of D.wlokna[sel]) {
-      b.set(C[j * 3], C[j * 3 + 1], C[j * 3 + 2]);
-      m.copy(a).add(b).multiplyScalar(0.5).lerp(SRODEK, 0.35);
-      const krzywa = new THREE.QuadraticBezierCurve3(a.clone(), m.clone(), b.clone());
-      geos.push(new THREE.TubeGeometry(krzywa, 24, 0.22 + 0.7 * w * w, 5, false));
-    }
-    lukiGrupa = new THREE.Group();
-    if (geos.length) {
-      const g = mergeGeometries(geos);
-      geos.forEach((x) => x.dispose());
-      const jasny = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf7f4ee, transparent: true, opacity: 0.9 }));
-      const cien = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xf7f4ee, transparent: true, opacity: 0.2, depthTest: false, depthWrite: false }));
-      cien.renderOrder = 9;
-      lukiGrupa.add(jasny, cien);
-    }
+    if (stan.tryb !== 'polaczenia' || sel < 0 || !D) { wzrost.k = -1; return; }
+    const C = D.cen, a = new THREE.Vector3(C[sel * 3], C[sel * 3 + 1], C[sel * 3 + 2]);
+    const g = new THREE.Group();
     const kropka = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12), new THREE.MeshBasicMaterial({ color: ZLOTE, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false }));
     kropka.position.copy(a); kropka.renderOrder = 11;
-    lukiGrupa.add(kropka);
-    scene.add(lukiGrupa);
+    g.add(kropka);
+    lukiGrupa = g; scene.add(g);
+    wczytajWlokna(POL_URL, sel).then((W) => { if (lukiGrupa === g) wyrosnij(g, sel, a, W); });
+  }
+  function wyrosnij(g, sel, a, W) {
+    const C = D.cen, b = new THREE.Vector3(), m = new THREE.Vector3();
+    const lista = D.wlokna[sel].slice().sort((p, q) => q[1] - p[1]);
+    const wmax = lista.length ? lista[0][1] : 1;
+    const P = [], T = [], A = [], PP = [], PT = [], PS = [];
+    let koniec = 0;
+    lista.forEach(([j, w], r) => {
+      const s = w / wmax, dl = (1 - s) * 1.7 + ((r * 37) % 10) / 40;
+      const kiedy = (i) => dl + 1.5 * (1 - Math.sqrt(1 - i / 15));
+      let L = W.get(j), alfa = 0.16 + 0.12 * s;
+      if (!L) {
+        b.set(C[j * 3], C[j * 3 + 1], C[j * 3 + 2]);
+        m.copy(a).add(b).multiplyScalar(0.5).lerp(SRODEK, 0.35);
+        const kr = new THREE.QuadraticBezierCurve3(a, m, b), q = new THREE.Vector3();
+        L = new Float32Array(48);
+        for (let i = 0; i < 16; i++) { kr.getPoint(i / 15, q); L[i * 3] = q.x; L[i * 3 + 1] = q.y; L[i * 3 + 2] = q.z; }
+        alfa = 0.1;
+      }
+      const n = L.length / 48;
+      let ex = 0, ey = 0, ez = 0;
+      for (let l = 0; l < n; l++) {
+        for (let i = 0; i < 15; i++) for (const ii of [i, i + 1]) { const o = l * 48 + ii * 3; P.push(L[o], L[o + 1], L[o + 2]); T.push(kiedy(ii)); A.push(alfa); }
+        ex += L[l * 48 + 45]; ey += L[l * 48 + 46]; ez += L[l * 48 + 47];
+      }
+      PP.push(ex / n, ey / n, ez / n); PT.push(dl + 1.5); PS.push(s);
+      koniec = Math.max(koniec, dl + 2);
+    });
+    if (P.length) {
+      const gl = new THREE.BufferGeometry();
+      gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      gl.setAttribute('aT', new THREE.Float32BufferAttribute(T, 1));
+      gl.setAttribute('aA', new THREE.Float32BufferAttribute(A, 1));
+      const jasne = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 1 } }, true));
+      const cien = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 0.5 } }, false));
+      jasne.frustumCulled = cien.frustumCulled = false; cien.renderOrder = 9;
+      const gp = new THREE.BufferGeometry();
+      gp.setAttribute('position', new THREE.Float32BufferAttribute(PP, 3));
+      gp.setAttribute('aT', new THREE.Float32BufferAttribute(PT, 1));
+      gp.setAttribute('aS', new THREE.Float32BufferAttribute(PS, 1));
+      const konce = new THREE.Points(gp, material(VP, FP, { uT, uPx: { value: renderer.getPixelRatio() } }, false));
+      konce.frustumCulled = false; konce.renderOrder = 10;
+      g.add(jasne, cien, konce);
+    }
+    // ta sama parcela po innej zmianie stanu nie rośnie od nowa
+    if (wzrost.k !== sel) { wzrost.k = sel; wzrost.t0 = performance.now(); }
+    wzrost.koniec = koniec;
+    if (cicho()) wzrost.t0 = performance.now() - (koniec + 1) * 1000;
+    rosnij();
+  }
+  function rosnij() {
+    if (wzrost.petla) return;
+    const krok = () => {
+      wzrost.petla = 0;
+      if (!lukiGrupa || wzrost.k < 0) return;
+      const t = (performance.now() - wzrost.t0) / 1000;
+      uT.value = Math.min(t, wzrost.koniec + 1); rysuj();
+      if (t < wzrost.koniec + 0.6) wzrost.petla = requestAnimationFrame(krok);
+    };
+    wzrost.petla = requestAnimationFrame(krok);
   }
 
   // przypinanie (jego notatki, 2026-11-15: *User selects any structure (midbrain, basal ganglia, thalamic nucleus) and it stays as a 3D mesh
