@@ -9,9 +9,9 @@ import { KARTY, INK } from '../../karty/data.js';
 const KARTY_SCENY = ['Predykcja', 'Zaskoczenie', 'Bioinformacja', 'Eksterocepcja', 'Propriocepcja', 'Szlak brzuszny i grzbietowy', 'Pręciki, czopki i droga wzrokowa', 'Sieć wzrokowa', 'Zespół Bálinta', 'Hipokamp'];
 const karty = KARTY_SCENY.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean);
 const SCN = [
-  { id: 'zdrowa', n: 'Zdrowa osoba', o: 'Szczelina skrzynki na listy obraca się w ciemności między próbami. Kiedy zapala się światło, prawa dłoń jeszcze w drodze ustawia kartę wzdłuż otworu i wkłada ją do skrzynki. W drugiej próbie osoba obraca kartę w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. W tym modelu zaskoczenie dotyczące nowego ustawienia szczeliny płynie z pierwszorzędowej kory wzrokowej (V1) szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa. U makaka jedna z dróg szlaku brzusznego prowadzi do hipokampa i wspiera długotrwałą pamięć przedmiotów i ich kontekstu (Kravitz i in. 2013)<!--[s:kravitz2013-ventral-to-mtl]-->.' },
-  { id: 'df', n: 'Pacjentka D.F.', o: 'Pacjentka D.F. ledwie potrafiła pokazać, jak ustawiona jest szczelina, a kartę wkładała w nią tak sprawnie jak osoby zdrowe i od samego początku ruchu prawidłowo obracała dłoń (Goodale i Milner 1992)<!--[s:goodale1992-df-slot-card-areas-18-19]--><!--[s:goodale1992-df-grip-scaling-slot-onset]-->. Jej boczny obszar potyliczny (LO) na szlaku brzusznym wydaje się funkcjonalnie zniszczony w całości (Milner i Goodale 2008)<!--[s:milner2008-df-ventral-lo-lesion]--><!--[s:milner2008-both-streams-different-ends]-->. Według tych autorów obydwa szlaki przetwarzają informację o budowie przedmiotów i o ich położeniu, ale brzuszny służy percepcji, a grzbietowy z chwili na chwilę kieruje sięganiem i chwytaniem. W tym modelu zaskoczenie dotyczące ustawienia szczeliny gaśnie na szlaku brzusznym w obszarze LO, więc D.F. nie umie pokazać, jak ustawiona jest szczelina. Model pokazuje też zaskoczenie, które płynie szlakiem grzbietowym do kory przedruchowej, skąd predykcje płyną do obszaru dłoni obracającej kartę.' },
-  { id: 'ataksja', n: 'Ataksja wzrokowa', o: 'Osoby z ataksją wzrokową po uszkodzeniu tylnej kory ciemieniowej sięgają niecelnie do widzianych przedmiotów, które bez trudu rozpoznają (Goodale i Milner 1992)<!--[s:goodale1992-optic-ataxia-orient-scale-grasp]-->. Według tych autorów osoby z ataksją źle ustawiają też dłoń względem przedmiotu, który można obracać w różne położenia. W tym modelu zaskoczenie dotyczące ustawienia szczeliny gaśnie w uszkodzonej bruździe śródciemieniowej, więc predykcje płynące do dłoni obejmują ustawienie z poprzedniej próby. W tym modelu zaskoczenie płynie szlakiem brzusznym do hipokampa. Model kończy próbę w chwili, gdy karta uderza w skrzynkę obok szczeliny.' },
+  { id: 'zdrowa', n: 'Zdrowa osoba', o: 'Szczelina skrzynki na listy obraca się w ciemności między próbami. Kiedy zapala się światło, prawa dłoń jeszcze w drodze ustawia kartę wzdłuż otworu i wkłada ją do skrzynki, a karta ociera się o brzeg szczeliny. W tym modelu zaskoczenie dotyczące nowego ustawienia szczeliny płynie z pierwszorzędowej kory wzrokowej (V1) szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa. Według teorii aktywnego wnioskowania w rdzeniu kręgowym różnica między predykcją proprioceptywną a pomiarem z wrzecion mięśniowych pobudza neuron ruchowy, jak w łuku odruchowym (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu rdzeń wyrównuje małe zaskoczenie z otarcia karty, więc to zaskoczenie gaśnie w rdzeniu. U makaka jedna z dróg szlaku brzusznego prowadzi do hipokampa i wspiera długotrwałą pamięć przedmiotów i ich kontekstu (Kravitz i in. 2013)<!--[s:kravitz2013-ventral-to-mtl]-->.' },
+  { id: 'df', n: 'Pacjentka D.F.', o: 'W pierwszej próbie D.F. wkłada kartę. W drugiej obraca ją w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. Pacjentka D.F. ledwie potrafiła pokazać, jak ustawiona jest szczelina, a kartę wkładała w nią tak sprawnie jak osoby zdrowe i od samego początku ruchu prawidłowo obracała dłoń (Goodale i Milner 1992)<!--[s:goodale1992-df-slot-card-areas-18-19]--><!--[s:goodale1992-df-grip-scaling-slot-onset]-->. Jej boczny obszar potyliczny (LO) na szlaku brzusznym wydaje się funkcjonalnie zniszczony w całości (Milner i Goodale 2008)<!--[s:milner2008-df-ventral-lo-lesion]--><!--[s:milner2008-both-streams-different-ends]-->. Według tych autorów obydwa szlaki przetwarzają informację o budowie przedmiotów i o ich położeniu, ale brzuszny służy percepcji, a grzbietowy z chwili na chwilę kieruje sięganiem i chwytaniem. W tym modelu zaskoczenie dotyczące ustawienia szczeliny gaśnie na szlaku brzusznym w obszarze LO, więc D.F. nie umie pokazać, jak ustawiona jest szczelina. Model pokazuje też zaskoczenie, które płynie szlakiem grzbietowym do kory przedruchowej, skąd predykcje płyną do obszaru dłoni obracającej kartę.' },
+  { id: 'ataksja', n: 'Ataksja wzrokowa', o: 'Osoby z ataksją wzrokową po uszkodzeniu tylnej kory ciemieniowej sięgają niecelnie do widzianych przedmiotów, które bez trudu rozpoznają (Goodale i Milner 1992)<!--[s:goodale1992-optic-ataxia-orient-scale-grasp]-->. Według tych autorów osoby z ataksją źle ustawiają też dłoń względem przedmiotu, który można obracać w różne położenia. W tym modelu zaskoczenie dotyczące ustawienia szczeliny gaśnie w uszkodzonej bruździe śródciemieniowej, więc predykcje płynące do dłoni obejmują ustawienie z poprzedniej próby. Dlatego karta uderza w skrzynkę obok szczeliny, choć w tym modelu szlakiem brzusznym zaskoczenie płynie do hipokampa. W tym modelu pomiar z receptorów dotyku i z proprioceptorów dłoni wykracza poza predykcje, więc zaskoczenie płynie przez rdzeń kręgowy i wzgórze do obszaru dłoni, a zmienione predykcje płyną z powrotem do ręki. Model zostawia kartę tam, gdzie uderzyła, ponieważ źródła sceny opisują samo niecelne sięgnięcie.' },
 ];
 // the scene's sources, each with its DOI or its address and what was studied, as the film on the main page carries them
 const BIB = [
@@ -34,7 +34,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
   <div class="pasek" id="pasek"></div>
   <div class="stage" id="stage">
     <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok startowy</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Lewa półkula z przezroczystą korą, oczy i droga wzrokowa. Z V1 zaskoczenie płynie szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa."></canvas><svg id="link" aria-hidden="true"></svg><div id="tags"></div></div>
-    <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Wkładanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Poranek po imprezie</a><a href="/symulacje/wkladanie/" aria-current="page">Wkładanie</a></nav></div><canvas id="cS" aria-label="Widok oczami osoby, skrzynka na listy ze szczeliną i prawa dłoń z kartą, w rogu ocena ustawienia szczeliny."></canvas><span class="tag on narozny" tabindex="0" data-opis="Widok oczami osoby z kartą w prawej dłoni. Między próbami szczelina skrzynki na listy obraca się w ciemności.">widok oczami osoby</span><span class="tag on narozny prawy" id="tOc" tabindex="0" data-opis="Druga próba części Zdrowa osoba i Pacjentka D.F., osobna od wkładania. Osoba obraca kartę w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. Przerywana linia pokazuje ocenę osoby, ciągła złota linia szczelinę.">ocena ustawienia, osobna próba</span>
+    <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Wkładanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/symulacje/#chod">Chodzenie</a><a href="/symulacje/#kubek">Sięganie</a><a href="/symulacje/#kuchnia">Otwieranie</a><a href="/symulacje/#wstawac">Wstawanie</a><a href="/symulacje/#mysl">Poranek po imprezie</a><a href="/symulacje/wkladanie/" aria-current="page">Wkładanie</a></nav></div><canvas id="cS" aria-label="Widok oczami osoby, skrzynka na listy ze szczeliną i prawa dłoń z kartą, w rogu ocena ustawienia szczeliny."></canvas><span class="tag on narozny" tabindex="0" data-opis="Widok oczami osoby z kartą w prawej dłoni. Między próbami szczelina skrzynki na listy obraca się w ciemności.">widok oczami osoby</span><span class="tag on narozny prawy" id="tOc" tabindex="0" data-opis="Druga próba części Pacjentka D.F., osobna od wkładania. D.F. obraca kartę w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. Przerywana linia pokazuje jej ocenę, ciągła złota linia szczelinę.">ocena ustawienia, osobna próba</span>
     <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
@@ -64,7 +64,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
   <div class="wk-chips">{karty.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.kol]}>{k.h}</a>)}</div>
   </div>
 </section>
-<div class="foot sym-zrodla">Scena biegnie w czasie rzeczywistym i zwalnia, gdy pomiar i zaskoczenie płyną przez mózg, żeby było widać ich drogę. W pierwszej próbie każdej części zwalnia bardziej, tak żeby każde zdanie nad mózgiem dało się przeczytać. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. Rytmy są pokazane wolniej, w tej samej proporcji. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii, ku obszarom bliższym receptorom, przebiegały w paśmie beta, około 14–18 Hz, a wpływy biegnące w górę w pasmach theta, około 4 Hz, oraz gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Opóźnienia odpowiedzi na szlaku brzusznym makaka rosną od 40–60 ms w V1 do 80–100 ms w przedniej korze skroniowej dolnej (Kravitz i in. 2013)<!--[s:kravitz2013-rf-size-and-complexity-grow]-->. W tym modelu zaskoczenie płynie pozostałymi drogami w tym samym tempie co szlakiem brzusznym. Powrót zmienionych predykcji tymi samymi drogami, jego kolejność i prowadzenie dłoni podczas ruchu pochodzą z modelu. Rozrzut ocen ustawienia szczeliny i odległość, w jakiej dłoń w ataksji wzrokowej sięga obok niej, są w tym modelu umowne i nie mają źródła. Ocenę ustawienia szczeliny model pokazuje w drugiej próbie części Zdrowa osoba i Pacjentka D.F., osobnej od wkładania. U zdrowej osoby przyjmuje ją jako trafną, a u D.F., jak piszą Goodale i Milner (1992)<!--[s:goodale1992-df-slot-card-areas-18-19]-->, jako odległą od ustawienia szczeliny. Dla ataksji wzrokowej źródła sceny takiego zadania nie opisują. Rysunek pokazuje lewą półkulę, do której płynie zaskoczenie z prawej połowy pola widzenia, bo w skrzyżowaniu wzrokowym włókna z nosowych połówek siatkówek przechodzą na drugą stronę (Dragoi 2026)<!--[s:dragoi2026-chiasm-contralateral-hemifield]-->. W tym modelu z tej półkuli płyną predykcje do prawej ręki wkładającej kartę. Model umieszcza zniszczoną korę LO na dolnym zakręcie potylicznym, a uszkodzenie w ataksji wzrokowej na płaciku ciemieniowym górnym i górnej części zakrętu kątowego wzdłuż bruzdy śródciemieniowej. Przerywane łuki przez tylną część zakrętu obręczy i korę retrosplenialną oraz z kory okołowęchowej do hipokampa pochodzą z modelu, bo dla tych gałęzi atlas nie podaje włókien. Kora z szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011), obszary, pasmo wzrokowe, ciało kolankowate boczne, hipokamp i promienistość wzrokowa z Allen Human Reference Atlas 3D (CC BY 4.0). Pęczek podłużny górny III i droga korowo-rdzeniowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Oczy, nerwy wzrokowe, rdzeń kręgowy, skrzynka, karta i dłoń narysowane w przybliżeniu.</div>
+<div class="foot sym-zrodla">Scena biegnie prawie w czasie rzeczywistym. Kiedy pomiar i zaskoczenie płyną przez mózg, zwalnia do około jednej czwartej, żeby było widać ich drogę. Każde zdanie nad mózgiem zostaje na ekranie tak długo, żeby dało się je przeczytać. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. Rytmy są pokazane wolniej, w tej samej proporcji. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii, ku obszarom bliższym receptorom, przebiegały w paśmie beta, około 14–18 Hz, a wpływy biegnące w górę w pasmach theta, około 4 Hz, oraz gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Opóźnienia odpowiedzi na szlaku brzusznym makaka rosną od 40–60 ms w pierwszorzędowej korze wzrokowej (V1) do 80–100 ms w przedniej korze skroniowej dolnej (Kravitz i in. 2013)<!--[s:kravitz2013-rf-size-and-complexity-grow]-->. W tym modelu zaskoczenie płynie pozostałymi drogami w tym samym tempie co szlakiem brzusznym. Powrót zmienionych predykcji tymi samymi drogami, jego kolejność i prowadzenie dłoni podczas ruchu pochodzą z modelu. Rozrzut oceny D.F. i odległość, w jakiej dłoń w ataksji wzrokowej sięga obok szczeliny, są w tym modelu umowne i nie mają źródła, tak jak opóźnienia na drodze z dłoni przez rdzeń kręgowy i wzgórze. Ocenę ustawienia szczeliny model pokazuje w drugiej próbie części Pacjentka D.F., osobnej od wkładania. Rysuje ją z dala od ustawienia szczeliny, bo według Goodale'a i Milnera (1992)<!--[s:goodale1992-df-slot-card-areas-18-19]--> D.F. ledwie potrafiła je pokazać. Rysunek pokazuje lewą półkulę, do której płynie zaskoczenie z prawej połowy pola widzenia, bo w skrzyżowaniu wzrokowym włókna z nosowych połówek siatkówek przechodzą na drugą stronę (Dragoi 2026)<!--[s:dragoi2026-chiasm-contralateral-hemifield]-->. W tym modelu z tej półkuli płyną predykcje do prawej ręki wkładającej kartę. Model umieszcza zniszczony boczny obszar potyliczny (LO) na dolnym zakręcie potylicznym, a uszkodzenie w ataksji wzrokowej na płaciku ciemieniowym górnym i górnej części zakrętu kątowego wzdłuż bruzdy śródciemieniowej. Przerywane łuki przez tylną część zakrętu obręczy i korę retrosplenialną oraz z kory okołowęchowej do hipokampa pochodzą z modelu, bo dla tych gałęzi atlas nie podaje włókien. Kora z szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011), obszary, pasmo wzrokowe, ciało kolankowate boczne, hipokamp i promienistość wzrokowa z Allen Human Reference Atlas 3D (CC BY 4.0). Pęczek podłużny górny III, droga korowo-rdzeniowa, wstęga przyśrodkowa i górna promienistość wzgórza z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Oczy, nerwy wzrokowe, rdzeń kręgowy, skrzynka, karta i dłoń narysowane w przybliżeniu.</div>
 </main>
 </Base>
 
@@ -104,12 +104,12 @@ const smooth = (u) => { u = clamp01(u); return u * u * (3 - 2 * u); };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('bez-ruchu');
 if (RM) { const b = $('bPlay'); b.classList.add('stoi'); b.querySelector('.at-podpis').textContent = 'wznów'; b.setAttribute('aria-label', 'Odtwórz'); }   // for a reader who set less motion the model opens paused, so the button says so while the data loads
 const NAZWY = ['', ...O.obszary.map((o) => o[1])], RODZAJ = ['', ...O.obszary.map((o) => o[2])];
-async function gz(name) { // the data files are gzip, served beside the page
-  const r = await fetch('/images/symulacje/' + name + '.bin'); if (!r.ok) throw new Error(name);
+async function gz(name, v) { // the data files are gzip, served beside the page; a file whose content changed takes a new address
+  const r = await fetch('/images/symulacje/' + name + '.bin' + (v ? '?v=' + v : '')); if (!r.ok) throw new Error(name);
   return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
-let pow, dat;
-try { [pow, dat] = await Promise.all([gz('powierzchnia'), gz('szlaki')]); }
+let pow, dat, tr3;
+try { [pow, dat, tr3] = await Promise.all([gz('powierzchnia'), gz('szlaki'), gz('tracts3', '20261206')]); }
 catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych. Odśwież stronę.</div>'); throw e; }
 
 // ---------- the surface, its left hemisphere, and for each vertex its route, the lesions and what each lesion cuts off ----------
@@ -126,15 +126,16 @@ const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 // ---------- the scenarios and the clock: one trial is the slot turning in the dark, the light, the flow, the reach and the post; times in ms
 // from the light; the scene runs at 0.03 of real time while the measurement travels through the brain and its changed predictions come back ----------
 const SCN = [{ id: 'zdrowa', n: 'Zdrowa osoba' }, { id: 'df', n: 'Pacjentka D.F.' }, { id: 'ataksja', n: 'Ataksja wzrokowa' }];
-const PROBY = 3;                      // trials per scenario in the flow; the second is the report of the slot's setting, a task of its own
-const T = { start: -1300, reach: 320, mt: 900, end: 2700 };
+const ILE = [1, 2, 1];                // trials a part: the healthy person and optic ataxia post the card once; D.F. posts it, then shows the slot's setting
+const T = { start: -3950, reach: 2200, mt: 900, kontakt: 3100, end: 7000 };   // ms from the light; reach, contact and end are set for each trial from its lines
 const TU = J.lmax + 10;               // the changed predictions start back once every route has arrived
 const ZW = 0.5;                       // ms of return per ms of climb: a point the red reached later is passed earlier by the front coming back
 const POWROT = TU + (J.lmax - 20) * ZW;   // the front is back at the thalamus by now
 const TR = { nerw: [4, 22], trakt: [22, 31], promien: [31, 50], slf: [J.parStart, J.pmvLat], cst: [J.handLat + 2, J.handLat + 14] };
 const U = { uT: { value: -2000 }, uPh: { value: 0 }, uSt: { value: 0 }, uRuch: { value: 0 }, uWP: { value: 1 }, uWM: { value: 1 },
-  uTu: { value: TU }, uLmax: { value: J.lmax }, uZw: { value: ZW }, uHipV: { value: J.hipVent }, uHipM: { value: J.hipMed }, uPmv: { value: J.pmvLat + 4 }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uDim: { value: DIM }, uDz: { value: 330 } };
+  uTu: { value: TU }, uLmax: { value: J.lmax }, uZw: { value: ZW }, uHipV: { value: J.hipVent }, uHipM: { value: J.hipMed }, uPmv: { value: J.pmvLat + 4 }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uDim: { value: DIM }, uDz: { value: 330 }, uUd: { value: -1e5 }, uOt: { value: -1e5 } };
 const VOLLEY = `float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/3.0))*exp(-u/25.0); }
+  float obwW(float u){ return obw(u*0.4); }
   float front(float t, float at){ return smoothstep(at - 4.0, at + 4.0, t); }`;   // a volley at one point in ms, and the changed predictions passing it
 
 // ---------- brain view ----------
@@ -201,7 +202,7 @@ kora.renderOrder = 2; sB.add(kora);
 
 // ---------- the drawn routes; the measurement climbs red from the receptors, the predictions run blue toward them ----------
 // kind 0 the optic nerves and tract, 1 the optic radiation, 2 SLF III, 3 the corticospinal fibres, 6 the branch through the cingulate, 7 the spinal
-// cord, 8 the ventral stream's step to the hippocampus; 6 and 8 are the model's arcs, drawn dashed
+// cord, 8 the ventral stream's step to the hippocampus, 9 and 10 the body's route from the cord to the hand area; 6 and 8 are the model's arcs, drawn dashed
 { const P = [], D = [], Ln = [], K = [], T0 = [], T1 = [], I = []; let base = 0;
   const add = (pts, kind, t0, t1, off) => { let tot = 0; for (let i = 1; i < pts.length; i++) tot += pts[i].distanceTo(pts[i - 1]);
     let d = 0; pts.forEach((p, i) => { if (i) { d += p.distanceTo(pts[i - 1]); I.push(base + i - 1, base + i); } const q = off ? p.clone().add(off) : p;
@@ -218,6 +219,16 @@ kora.renderOrder = 2; sB.add(kora);
   { const c = new THREE.CatmullRomCurve3(J.med.map(V)); add(c.getPoints(60), 6, J.ipsC, J.hipMed); }   // the model's arc: the atlas holds no fibre for this branch
   { const a = V(J.st.okolowechowa), b = V(J.ciala.hipokamp.c), mid = a.clone().lerp(b, 0.5).add(new THREE.Vector3(-6, 0, 5));   // the ventral stream's last step, from the perirhinal cortex to the hippocampus, an arc of the model
     add(new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(30), 8, J.stLat.okolowechowa, J.hipVent); }
+  { // the body's route from the cord to the hand area on the atlas's fibres the main page measured to end where they are named (tracts3.bin): the
+    // medial lemniscus of the arm from the medulla to VPL, kind 9, and the superior thalamic radiation of the arm and hand to the strip, kind 10
+    const tv = new DataView(tr3.buffer); let q = 4; const nb = tv.getUint32(0, true);
+    for (let k = 0; k < nb; k++) { const ln = tr3[q]; q += 1; const name = new TextDecoder().decode(tr3.slice(q, q + ln)); q += ln;
+      const nl = tv.getUint32(q, true), np = tv.getUint32(q + 4, true); q += 8; const cnt = new Uint16Array(tr3.buffer.slice(q, q + nl * 2)); q += nl * 2;
+      const ciala = tr3.slice(q, q + nl); q += nl; const pts = new Int16Array(tr3.buffer.slice(q, q + np * 6)); q += np * 6 + 64 * 6;
+      const kind = name === 'ML_L' ? 9 : name === 'TR_S_L' ? 10 : 0; if (!kind) continue; let o = 0;
+      cnt.forEach((c, li) => { const v = ciala[li] / 254;
+        if (ciala[li] !== 255 && v >= 0.25 && v < 0.62) { const W = []; for (let i = 0; i < c; i++) W.push(new THREE.Vector3(pts[(o + i) * 3] / 10, pts[(o + i) * 3 + 1] / 10, pts[(o + i) * 3 + 2] / 10)); add(W, kind, kind === 9 ? 15 : 35, kind === 9 ? 35 : 50); }
+        o += c; }); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
   for (const [n, a] of [['aD', D], ['aLn', Ln], ['aK', K], ['aT0', T0], ['aT1', T1]]) g.setAttribute(n, new THREE.Float32BufferAttribute(a, 1));
   g.setIndex(I);
@@ -226,11 +237,12 @@ kora.renderOrder = 2; sB.add(kora);
       varying float vD; varying float vLn; varying float vK; varying float vT0; varying float vT1; varying float vF;
       void main(){ vD = aD; vLn = aLn; vK = aK; vT0 = aT0; vT1 = aT1; vec4 mv = modelViewMatrix*vec4(position,1.0);
         vF = 1.0 - 0.6*smoothstep(uDz - 50.0, uDz + 70.0, -mv.z); gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uPh; uniform float uWP; uniform float uWM; uniform float uSt; uniform float uRuch; uniform float uTu; uniform float uLmax; uniform float uZw;
+    fragmentShader: `uniform vec3 uBeta; uniform vec3 uGamma; uniform vec3 uDim; uniform float uT; uniform float uPh; uniform float uWP; uniform float uWM; uniform float uSt; uniform float uRuch; uniform float uTu; uniform float uLmax; uniform float uZw; uniform float uUd; uniform float uOt;
       varying float vD; varying float vLn; varying float vK; varying float vT0; varying float vT1; varying float vF;
       ${VOLLEY}
       void main(){
-        if ((vK > 5.5 && vK < 6.5) || vK > 7.5) { if (fract(vD/5.0) > 0.55) discard; }   // an arc of the model, dashed
+        if ((vK > 5.5 && vK < 6.5) || (vK > 7.5 && vK < 8.5)) { if (fract(vD/5.0) > 0.55) discard; }   // an arc of the model, dashed
+        float zu = vD/max(vLn, 1.0);                                       // how far along the route from its start
         float at = vT0 + (vT1 - vT0)*vD/max(vLn, 1.0);
         float down = 0.5 + 0.5*sin(6.2832*(vD/26.0 + 3.0*uPh));              // predictions, long and slow, toward the receptors, 3 a second
         float up = pow(0.5 + 0.5*sin(6.2832*(vD/9.0 - 12.0*uPh)), 9.0);      // measurement, short pulses away from them, 12 a second
@@ -239,10 +251,15 @@ kora.renderOrder = 2; sB.add(kora);
           float downC = 0.5 + 0.5*sin(6.2832*(vD/26.0 - 3.0*uPh));            // the fibres start in the cortex, so down is away from their start
           float wave = obw(uT - at), trace = (uT > at && uT < uTu) ? 0.16 : 0.0;
           c += uBeta*((0.14 + 0.6*uRuch)*downC + 2.0*max(wave, trace))*uWP;
+          c += uBeta*2.0*obwW(uT - (uUd + 70.0 + 25.0*zu))*uWP;                // after the hit the changed predictions run down to the cord
+        } else if (vK > 8.5) {                                                // the body's route: the hit's surprise climbs it to the hand area
+          c += uBeta*0.16*down*uWP + uGamma*2.2*obwW(uT - (uUd + at))*uWM;
         } else if (vK > 6.5 && vK < 7.5) {                                    // the cord: the predictions arrive and meet the spindles' measurement, whose misfit climbs while the hand moves
           float downC = 0.5 + 0.5*sin(6.2832*(vD/26.0 - 3.0*uPh)), upC = pow(0.5 + 0.5*sin(6.2832*(vD/9.0 + 12.0*uPh)), 9.0);
           float wave = obw(uT - at), trace = (uT > at && uT < uTu) ? 0.16 : 0.0;
           c += uBeta*((0.14 + 0.6*uRuch)*downC + 2.0*max(wave, trace))*uWP + uGamma*(0.08 + 0.7*uRuch)*upC*uWM;
+          c += uGamma*(2.2*obwW(uT - (uUd + 15.0*(1.0 - zu))) + 1.6*obwW(uT - (uOt + 10.0*(1.0 - zu)))*smoothstep(0.35, 0.7, zu))*uWM   // the hit climbs the cord; the graze dies in it
+             + uBeta*2.0*obwW(uT - (uUd + 95.0 + 12.0*zu))*uWP;               // the changed predictions reach the hand
         } else {
           float back = uTu + (uLmax - at)*uZw;                                // the changed predictions come back down the same path, the top first
           bool wznosi = vK < 0.5;                                             // the optic nerves and tract climb only
@@ -380,7 +397,7 @@ const ST = [   // a soft hyphen where a narrow column breaks a long word, as on 
   ['hipokamp', 'hipokamp', 'Hipokamp w płacie skroniowym przyśrodkowym. W tym modelu zaskoczenie płynie tu obydwoma szlakami, brzusznym przez korę okołowęchową i grzbietowym przez korę retrosplenialną. Kravitz i in. (2011)<!--[s:kravitz2011-streams-converge-mtl]--><!--[s:kravitz2011-three-dorsal-pathways-pcc-rsc]--> upatrują w płacie skroniowym przyśrodkowym jednego z głównych miejsc spotkania obu szlaków. Według tych autorów droga ze szlaku grzbietowego biegnie tu także przez tylną część zakrętu obręczy i korę retrosplenialną.'],
   ['ips', 'bruzda śród­ciemieniowa', 'Bruzda śródciemieniowa w tylnej korze ciemieniowej, na szlaku grzbietowym. W tym modelu predykcje i zaskoczenie dotyczą tu ustawienia szczeliny względem dłoni. Uszkodzenie tylnej kory ciemieniowej, w której leży bruzda, może wywołać ataksję wzrokową (Andersen i in. 2014)<!--[s:andersen2014-optic-ataxia-unilateral-ppc]--><!--[s:andersen2014-pv1988-misreach-wrist-orientation]-->. W badaniu Perenin i Vighetta z 1988 roku, opisanym w przeglądzie Andersena i współpracowników, u większości osób ze zmianą w lewej półkuli prawa ręka sięgała niecelnie w obu połowach pola widzenia.'],
   ['pmv', 'kora przed­ruchowa', 'Brzuszna kora przedruchowa w płacie czołowym. Droga ze szlaku grzbietowego do kory przedruchowej służy według Kravitza i in. (2011)<!--[s:kravitz2011-three-dorsal-pathways-pcc-rsc]--> przede wszystkim działaniom kierowanym wzrokiem. W tym modelu zaskoczenie płynie tu pęczkiem podłużnym górnym III, a predykcje płyną stąd do obszaru dłoni.'],
-  ['dlon', 'obszar dłoni', 'Obszar dłoni w zakręcie przedśrodkowym. Według Adamsa, Shippa i Fristona (2013) z wyższych pięter kory płyną w dół predykcje proprioceptywne, a różnica między predykcją a pomiarem z wrzecion mięśniowych pobudza neuron ruchowy, który wywołuje skurcz mięśnia<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu predykcje proprioceptywne płyną stąd drogą korowo-rdzeniową do rdzenia kręgowego.'],
+  ['dlon', 'obszar dłoni', 'Obszar dłoni w zakręcie przedśrodkowym i zaśrodkowym. Według Adamsa, Shippa i Fristona (2013) z wyższych pięter kory płyną w dół predykcje proprioceptywne, a różnica między predykcją a pomiarem z wrzecion mięśniowych pobudza neuron ruchowy, który wywołuje skurcz mięśnia<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu predykcje proprioceptywne płyną stąd drogą korowo-rdzeniową do rdzenia kręgowego.'],
 ];
 // the Atlas's region for each name: a structure by its own name, a cortical patch by the gyrus the page cuts it from, the intraparietal sulcus by
 // the superior parietal lobule, where the page draws the parietal lesion
@@ -408,7 +425,9 @@ function ustawSloty() { const P = ST.map(([id]) => [id, rzut(V(J.st[id]))]); con
 const wGrze = (id, t, st, ruch) => { const [l0, k] = ST_LAT[id];
   if ((k === 'b' && st === 1) || ((k === 'g' || k === 'r') && st === 2 && ruch <= 0)) return 0;
   const l = k === 'h' ? (st === 1 ? J.hipMed : st === 2 ? J.hipVent : l0) : l0;
-  let w = t >= l && !(k === 'r' && st === 2) ? Math.exp(-(t - l) / 120) : 0; if (k === 'r' || (k === 'g' && st !== 2)) w = Math.max(w, 0.5 * ruch); return clamp01(w); };
+  let w = t >= l && !(k === 'r' && st === 2) ? Math.exp(-(t - l) / 120) : 0; if (k === 'r' || (k === 'g' && st !== 2)) w = Math.max(w, 0.5 * ruch);
+  if (id === 'dlon' && st === 2 && !trial.ocena && t > T.kontakt + 50) w = Math.max(w, Math.exp(-(t - T.kontakt - 50) / 900));   // the hit's surprise arrives
+  return clamp01(w); };
 let XR = 0;   // the right column's edge
 function kolumny(t, st, ruch) {
   if (!sloty) ustawSloty();
@@ -446,10 +465,11 @@ let sc = 0, nr = 0, trial = { th: 60, th0: 0, ph: 60, rep: 60, err: [0, 0], werr
 const rand = (a, b) => a + Math.random() * (b - a);
 function nowaProba() {
   const prev = trial.th; let th; do th = ANG[Math.floor(Math.random() * ANG.length)]; while (th === prev);
-  trial = { th, th0: prev, ph: wygodny(th), rep: th + rand(-4, 4), err: [0, 0], werr: 0, ocena: sc !== 2 && nr % PROBY === 1 };   // the report is a task of its own (Goodale and Milner 1992); optic ataxia has none in the scene's sources
+  trial = { th, th0: prev, ph: wygodny(th), rep: th + rand(-4, 4), err: [0, 0], werr: 0, ocena: sc === 1 && nr % ILE[1] === 1 };   // the report is a task of its own (Goodale and Milner 1992), shown for D.F., whose finding it is
   if (sc === 1) trial.rep = th + (Math.random() < 0.5 ? -1 : 1) * rand(35, 85);                    // D.F.: the report misses
   if (sc === 2) { const r = th * Math.PI / 180, o = (Math.random() < 0.5 ? -1 : 1) * rand(0.04, 0.06), w = rand(-0.012, 0.012);   // optic ataxia: the card lands beside the slot, across it,
     trial.err = [-Math.sin(r) * o + Math.cos(r) * w, Math.cos(r) * o + Math.sin(r) * w]; trial.ph = wygodny(prev); }               // turned to the last trial's slot: predictions the dorsal surprise did not change
+  Object.assign(T, czasProby(sc, nr % ILE[sc]));
 }
 // the reach: a minimum-jerk path, passing halfway a little after half its time and bowing outward by a tenth of its length
 const minJerk = (w) => w * w * w * (10 - 15 * w + 6 * w * w);
@@ -528,24 +548,33 @@ function rysujScene(t) {
   g.restore();
 }
 
-// ---------- the narration above the brain, and the region the moment is about: five moments a trial, each line what the person does, then what
-// the model shows ----------
-let poprz = null;   // the trial's last line, kept into the dark of the next one so it is read whole
-const TRZYMAJ = 400;   // ms of the dark the last line keeps
-function chwila(t) {
-  if (t < T.start + TRZYMAJ && poprz) return poprz;
-  if (t < 0) return ['Szczelina obraca się w ciemności. Model pokazuje predykcje, które obejmują jeszcze poprzednie ustawienie szczeliny.', null];
-  if (t < 52) return ['Zapala się światło, a szczelina ma już nowe ustawienie. Model pokazuje pomiar, który płynie z siatkówki do wzgórza, a stamtąd zaskoczenie płynące do kory wzrokowej.', t < 31 ? 'lgn' : 'v1'];
-  if (t < TU) return sc === 1 ? ['Dłoń D.F. czeka z kartą przy ciele. Model pokazuje zaskoczenie dotyczące ustawienia szczeliny, które gaśnie na szlaku brzusznym w uszkodzonym bocznym obszarze potylicznym (LO), a szlakiem grzbietowym płynie do kory przedruchowej i przez korę retrosplenialną do hipokampa.', t < 90 ? 'lo' : 'pmv']
-    : sc === 2 ? ['Dłoń czeka z kartą przy ciele. Model pokazuje zaskoczenie dotyczące ustawienia szczeliny, które gaśnie w uszkodzonej bruździe śródciemieniowej i nie płynie do kory przedruchowej, a szlakiem brzusznym płynie do kory skroniowej dolnej i hipokampa.', t < 90 ? 'ips' : 'hipokamp']
-    : ['Dłoń czeka z kartą przy ciele. Model pokazuje zaskoczenie dotyczące ustawienia szczeliny, które płynie z kory wzrokowej szlakiem grzbietowym do kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i obydwoma szlakami do hipokampa.', t < 75 ? 'ips' : t < 98 ? 'te' : 'hipokamp'];
-  if (t < T.reach) return [(trial.ocena ? 'Osoba zaraz obróci kartę przy sobie.' : 'Dłoń zaraz ruszy w stronę szczeliny.') + (sc === 2 ? ' Model pokazuje predykcje zmienione tylko na szlaku brzusznym oraz predykcje proprioceptywne płynące z obszaru dłoni do rdzenia kręgowego.' : ' Model pokazuje zmienione predykcje, które płyną z powrotem drogami zaskoczenia, oraz predykcje proprioceptywne płynące z obszaru dłoni do rdzenia kręgowego.'), t < POWROT ? 'v1' : 'dlon'];
-  if (trial.ocena) return sc === 1 ? ['D.F. obraca kartę w powietrzu, ale ledwie potrafi pokazać, jak ustawiona jest szczelina. Model pokazuje, że zaskoczenie dotyczące ustawienia szczeliny zgasło na szlaku brzusznym w obszarze LO.', 'lo']
-    : ['Osoba obraca kartę w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. Model pokazuje, jak w rdzeniu zaskoczenie z wrzecion mięśniowych pobudza neurony ruchowe nadgarstka.', 'dlon'];
-  if (sc === 1) return ['D.F. wkłada kartę w szczelinę tak sprawnie jak osoby zdrowe. Model pokazuje, jak w rdzeniu zaskoczenie z wrzecion mięśniowych pobudza neurony ruchowe, a zaskoczenie ze szlaku grzbietowego przez cały ruch aktualizuje predykcje położenia dłoni.', 'ips'];
-  if (sc === 2) return ['Osoba bez trudu rozpoznaje skrzynkę, ale dłoń sięga obok szczeliny i źle obraca kartę. Model pokazuje predykcje proprioceptywne, których zaskoczenie ze szlaku grzbietowego nie zaktualizowało.', 'ips'];
-  return ['Jeszcze przed szczeliną dłoń obraca kartę i wkłada ją w otwór. Model pokazuje, jak w rdzeniu zaskoczenie z wrzecion mięśniowych pobudza neurony ruchowe, a zaskoczenie ze szlaku grzbietowego przez cały ruch aktualizuje predykcje położenia dłoni.', 'ips'];
+// ---------- the narration above the brain, three beats a trial, each what the person does, then what the model shows; the stations' names light
+// on the brain as the flow reaches them ----------
+let poprz = null; const TRZYMAJ = 0;
+function linia(i, oc, b) {   // b 1 the dark, 2 the light to the contact, 3 the contact to the end
+  if (b === 1) return 'Szczelina obraca się w ciemności. Model pokazuje predykcje, które obejmują jeszcze poprzednie ustawienie szczeliny.';
+  if (b === 2) return i === 1 ? (oc ? 'Zapala się światło. Model pokazuje zaskoczenie, które znów gaśnie w obszarze LO.'
+      : 'Zapala się światło, a D.F. sięga do szczeliny. Model pokazuje zaskoczenie, które gaśnie w bocznym obszarze potylicznym (LO).')
+    : i === 2 ? 'Zapala się światło, a dłoń sięga do szczeliny. Model pokazuje zaskoczenie, które gaśnie w bruździe śródciemieniowej.'
+    : 'Zapala się światło, a dłoń sięga do szczeliny. Model pokazuje zaskoczenie płynące obydwoma szlakami.';
+  return i === 1 ? (oc ? 'D.F. obraca kartę w powietrzu, ale ledwie potrafi pokazać, jak ustawiona jest szczelina. Model pokazuje, że zaskoczenie ze szlaku brzusznego zgasło w obszarze LO.'
+      : 'D.F. wkłada kartę w szczelinę tak sprawnie jak osoby zdrowe. Model pokazuje predykcje położenia dłoni, które zaskoczenie ze szlaku grzbietowego zaktualizowało w drodze.')
+    : i === 2 ? 'Karta uderza w skrzynkę obok szczeliny. Model pokazuje zaskoczenie z dłoni, które płynie przez rdzeń kręgowy i wzgórze do obszaru dłoni, a potem zmienione predykcje płynące z powrotem do ręki.'
+    : 'Karta ociera się o brzeg szczeliny. Model pokazuje małe zaskoczenie, które wyrównuje rdzeń kręgowy.';
 }
+function chwila(t) {
+  const oc = trial.ocena;
+  if (t < 0) return [linia(sc, oc, 1), null];
+  if (t < T.kontakt) return [linia(sc, oc, 2), sc === 1 ? 'lo' : sc === 2 ? 'ips' : t < 70 ? 'v1' : 'ips'];
+  return [linia(sc, oc, 3), sc === 1 ? (oc ? 'lo' : 'ips') : 'dlon'];
+}
+// each trial's times in model ms, so each line stays as long as it takes to read, at least 2.4 s and 0.28 s a word: the climb runs at a quarter of
+// real speed, the reach at half, the hit's climb and return at a quarter, the rest at real speed
+const czytanie = (tx) => Math.max(2400, 280 * tx.split(/\s+/).length);
+const WSPIN = 0.25, RUCH_T = 0.5, UD_LEN = 120;
+function czasProby(i, k) { const oc = i === 1 && k === 1, b2 = czytanie(linia(i, oc, 2)), b3 = czytanie(linia(i, oc, 3));
+  const reach = POWROT + Math.max(250, b2 - POWROT / WSPIN - (oc ? 0 : T.mt / RUCH_T)), kontakt = reach + (oc ? 0 : T.mt);
+  return { reach, kontakt, end: kontakt + Math.max(1800, b3 - (i === 2 ? UD_LEN / WSPIN - UD_LEN : 0)) }; }
 
 // ---------- controls ----------
 let rogOpis = null, seq = false, t = T.start, play = !RM, ph = 0, last = performance.now(), predk = 1;
@@ -578,40 +607,24 @@ cB.addEventListener('pointerup', (e) => { if (!wcis || Math.hypot(e.clientX - wc
   const ten = tr && wybor && tr.kod === wybor.kod && tr.h === wybor.h; wybor = !tr || ten ? null : tr; zlotoBylo = undefined; lica();
   dodatkowy.textContent = wybor ? NAZWY[wybor.kod] : ''; dodatkowy._x = e.clientX - cB.getBoundingClientRect().left; });
 
-// the page's pace: the scene slows to 0.03 of real time while the measurement travels and its changed predictions come back, to 0.05 while the
-// predictions run to the cord before the hand moves, and to half while the dorsal surprise guides the moving hand
-const tempoZwykle = (tt) => (tt < 0 ? 1 : tt < POWROT ? 0.03 : tt < T.reach - 30 ? 0.05 : tt < T.reach + 60 ? 0.05 + 0.45 * smooth((tt - T.reach + 30) / 90)
-  : tt < T.reach + T.mt ? 0.5 : tt < T.reach + T.mt + 200 ? 0.5 + 0.5 * smooth((tt - T.reach - T.mt) / 200) : 1);
-// in the first trial of a part each of the five moments lasts as long as its line takes to read, at least 2.4 s and 0.28 s a word; in the report the
-// last moment does too, since its line is new; the other trials run at the page's pace
-const CHWILE = [[T.start + TRZYMAJ, 0], [0, 52], [52, TU], [TU, T.reach], [T.reach, T.end]];
-const czytanie = (tx) => Math.max(2400, 280 * tx.split(/\s+/).length);
-let TEMPA = null;
-function liczTempa() { const sc0 = sc, tr0 = trial, p0 = poprz; poprz = null;
-  TEMPA = SCN.map((_, s2) => { sc = s2; return [false, true].map((oc) => { trial = { ...tr0, ocena: oc }; return CHWILE.map(([a, b]) => (b - a) / czytanie(chwila(a + 1)[0])); }); });
-  sc = sc0; trial = tr0; poprz = p0; }
-const PROF = (s2, k) => (k % PROBY === 0 ? 0 : k % PROBY === 1 && s2 !== 2 ? 1 : 2);   // 0 the first trial, 1 the report, 2 the page's pace
-const tempo = (tt, pf = PROF(sc, nr), s2 = sc) => { if (!TEMPA) liczTempa();
-  if (pf === 0) { if (tt < T.start + TRZYMAJ) return TEMPA[s2][0][0]; for (let i = 0; i < CHWILE.length; i++) if (tt < CHWILE[i][1] || i === CHWILE.length - 1) return TEMPA[s2][0][i]; }
-  if (pf === 1 && tt >= T.reach) return TEMPA[s2][1][4];
-  return tempoZwykle(tt); };
+const tempo = (tt, i = sc, oc = trial.ocena, c = T) => (tt < 0 ? 1 : tt < POWROT ? WSPIN : tt < c.reach ? 1 : !oc && tt < c.kontakt ? RUCH_T : i === 2 && !oc && tt < c.kontakt + UD_LEN ? WSPIN : 1);
 const ruchu = (tt) => (tt < T.reach ? 0 : tt < T.reach + T.mt ? smooth((tt - T.reach) / 150) : 1 - smooth((tt - T.reach - T.mt) / 600));
 // ---------- the player of the template: the parts as chapters as wide as they last on screen, the time as the viewer sees it at 1×, a press or a drag
 // to go anywhere; a part's trials follow one another and the next part follows them, unless the part repeats ----------
 const GR = { dt: 4, segs: [], tab: {}, tot: 1, txt: '', glx: -1 };
 const mmss = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
-function graczBuduj() {   // a trial's length follows its tempo: the first of a part and the report run slower than the rest
+function graczBuduj() {   // each trial as long as its tempo makes it
   const tor = $('osTor'); tor.textContent = ''; GR.segs = []; GR.tab = {}; let acc = 0;
-  SCN.forEach((c, i) => { const C = [];
-    for (let k = 0; k < PROBY; k++) { const pf = PROF(i, k), key = i + ':' + pf;
-      if (!GR.tab[key]) { const tab = [0]; for (let T2 = T.start; T2 < T.end; T2 += GR.dt) tab.push(tab[tab.length - 1] + GR.dt / 1000 / Math.max(0.001, tempo(T2 + GR.dt / 2, pf, i))); GR.tab[key] = tab; }
-      C.push(GR.tab[key][GR.tab[key].length - 1]); }
-    const d = C.reduce((x, y) => x + y, 0), el = document.createElement('span'); el.style.flex = d.toFixed(2); el.title = c.n; el.appendChild(document.createElement('i')); tor.appendChild(el);
+  SCN.forEach((sc0, i) => { const C = [];
+    for (let k = 0; k < ILE[i]; k++) { const c = czasProby(i, k), oc = i === 1 && k === 1, tab = [0];
+      for (let T2 = T.start; T2 < c.end; T2 += GR.dt) tab.push(tab[tab.length - 1] + GR.dt / 1000 / Math.max(0.01, tempo(T2 + GR.dt / 2, i, oc, c)));
+      GR.tab[i + ':' + k] = tab; C.push(tab[tab.length - 1]); }
+    const d = C.reduce((x, y) => x + y, 0), el = document.createElement('span'); el.style.flex = d.toFixed(2); el.title = sc0.n; el.appendChild(document.createElement('i')); tor.appendChild(el);
     GR.segs.push({ el, a: acc, d, C, w: '' }); acc += d; });
   GR.tot = acc; }
-const wProbie = (i, k, T2) => { const tab = GR.tab[i + ':' + PROF(i, k)], f = Math.max(0, (T2 - T.start) / GR.dt), j = Math.floor(f); return j >= tab.length - 1 ? tab[tab.length - 1] : tab[j] + (tab[j + 1] - tab[j]) * (f - j); };
-const zProby = (i, k, r) => { const tab = GR.tab[i + ':' + PROF(i, k)]; let lo = 0, hi = tab.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tab[m] <= r) lo = m; else hi = m; } return T.start + (lo + (r - tab[lo]) / Math.max(1e-6, tab[hi] - tab[lo])) * GR.dt; };
-const wCzesci = () => { const g = GR.segs[sc], k = nr % PROBY; let r = 0; for (let j = 0; j < k; j++) r += g.C[j]; return r + wProbie(sc, k, t); };
+const wProbie = (i, k, T2) => { const tab = GR.tab[i + ':' + k], f = Math.max(0, (T2 - T.start) / GR.dt), j = Math.floor(f); return j >= tab.length - 1 ? tab[tab.length - 1] : tab[j] + (tab[j + 1] - tab[j]) * (f - j); };
+const zProby = (i, k, r) => { const tab = GR.tab[i + ':' + k]; let lo = 0, hi = tab.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (tab[m] <= r) lo = m; else hi = m; } return T.start + (lo + (r - tab[lo]) / Math.max(1e-6, tab[hi] - tab[lo])) * GR.dt; };
+const wCzesci = () => { const g = GR.segs[sc], k = nr % ILE[sc]; let r = 0; for (let j = 0; j < k; j++) r += g.C[j]; return r + wProbie(sc, k, t); };
 function graczKlatka() { if (!GR.segs.length) graczBuduj();
   const g = GR.segs[sc], rIn = wCzesci(), r = g.a + rIn;
   GR.segs.forEach((s2, i) => { const w = i < sc ? 1 : i > sc ? 0 : Math.min(1, rIn / s2.d), ws = (w * 100).toFixed(1) + '%'; if (s2.w !== ws) { s2.el.firstChild.style.width = ws; s2.w = ws; } s2.el.classList.toggle('on', i === sc); });
@@ -619,9 +632,9 @@ function graczKlatka() { if (!GR.segs.length) graczBuduj();
   const nm = `${sc + 1} / ${SCN.length} · ${SCN[sc].n}`, sN = $('seqN'); if (sN.textContent !== nm) sN.textContent = nm;
   const tx = mmss(r) + ' / ' + mmss(GR.tot); if (tx !== GR.txt) { GR.txt = tx; $('zegar').textContent = tx; const os = $('os'); os.setAttribute('aria-valuenow', Math.round(r / GR.tot * 100)); os.setAttribute('aria-valuetext', mmss(r) + ' z ' + mmss(GR.tot) + ', ' + SCN[sc].n); } }
 function graczNa(r) { r = Math.min(Math.max(r, 0), GR.tot - 0.01); let i = GR.segs.length - 1; for (let j = 0; j < GR.segs.length; j++) if (r < GR.segs[j].a + GR.segs[j].d) { i = j; break; }
-  const g = GR.segs[i]; let rr = Math.min(Math.max(0, r - g.a), g.d - 0.001), k = 0; while (k < PROBY - 1 && rr >= g.C[k]) { rr -= g.C[k]; k++; }
-  if (i !== sc) ustawSc(i); if (k !== nr % PROBY) { nr = nr - (nr % PROBY) + k; nowaProba(); }
-  t = zProby(i, k, rr); poprz = null; }
+  const g = GR.segs[i]; let rr = Math.min(Math.max(0, r - g.a), g.d - 0.001), k = 0; while (k < ILE[i] - 1 && rr >= g.C[k]) { rr -= g.C[k]; k++; }
+  if (i !== sc) ustawSc(i); if (k !== nr % ILE[i]) { nr = nr - (nr % ILE[i]) + k; nowaProba(); }
+  t = zProby(i, k, rr); }
 function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRect().left; let k = GR.segs.length - 1; for (let i = 0; i < GR.segs.length; i++) { const e = GR.segs[i].el; if (x < e.offsetLeft + e.offsetWidth + 1.5) { k = i; break; } }
   const g = GR.segs[k], f = Math.min(1, Math.max(0, (x - g.el.offsetLeft) / g.el.offsetWidth)); if (seq && k !== sc) ustawSeq(false); graczNa(g.a + f * g.d); }
 { const os = $('os'); let ciag = false;
@@ -639,19 +652,17 @@ function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRe
   $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
 function miejsceNapisu() { const ex = $('ex');   // the narration takes the height of the scene's longest line, so the windows keep their size through the scene
   const m = document.createElement('div'); m.className = 'ex-t'; m.style.cssText = 'visibility:hidden;min-height:0;bottom:auto;top:0;right:auto;width:' + ex.clientWidth + 'px'; ex.appendChild(m);
-  const sc0 = sc, tr0 = trial, p0 = poprz, teksty = new Set(); poprz = null;
-  for (let s2 = 0; s2 < SCN.length; s2++) for (const oc of [false, true]) { sc = s2; trial = { ...tr0, ocena: oc }; for (let tt = T.start; tt <= T.end; tt += 4) teksty.add(chwila(tt)[0]); }
-  sc = sc0; trial = tr0; poprz = p0;
-  let h = 0; for (const tx of teksty) { m.textContent = tx; h = Math.max(h, m.offsetHeight); }
+  let h = 0; for (let i = 0; i < SCN.length; i++) for (const oc of i === 1 ? [false, true] : [false]) for (const b of [1, 2, 3]) { m.textContent = linia(i, oc, b); h = Math.max(h, m.offsetHeight); }
   m.remove(); if (ex.style.height !== h + 'px') { ex.style.height = h + 'px'; $('stage').style.setProperty('--sym-nar', h + 'px'); rozmiar(); } }
 miejsceNapisu(); addEventListener('resize', miejsceNapisu); if (document.fonts && document.fonts.ready) document.fonts.ready.then(miejsceNapisu);
 function klatka(now) {
   requestAnimationFrame(klatka);   // asked first, so one failed frame never ends the animation
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (play) { const sp = predk; t += dt * 1000 * tempo(t) * sp; ph += dt * sp;
-    if (t > T.end) { const ost = chwila(T.end - 1); t = T.start; nr++; nowaProba(); if (!seq && nr >= PROBY) ustawSc(sc + 1); poprz = ost; } }
+    if (t > T.end) { t = T.start; nr++; nowaProba(); if (!seq && nr >= ILE[sc]) ustawSc(sc + 1); } }
   const ruch = ruchu(t) * (trial.ocena ? 0.5 : 1);   // in the report only the wrist turns
   U.uT.value = t; U.uPh.value = ph; U.uRuch.value = ruch;
+  U.uUd.value = sc === 2 && !trial.ocena ? T.kontakt : -1e5; U.uOt.value = sc === 0 ? T.kontakt + 120 : -1e5;   // the hit in optic ataxia, the graze as the healthy hand posts the card
   ctl.update(); U.uDz.value = camB.position.distanceTo(ctl.target);
   if (licaCzeka) { licaCzeka = false; licaTeraz(); }
   if (wskazEt && performance.now() > wskazDo) wskazEt = null;
@@ -663,7 +674,7 @@ function klatka(now) {
   rysujScene(t); graczKlatka();
   const o2 = rogOpis || (wskazEt ? ST.find((x) => x[0] === wskazEt)[2].replace(/<!--[^>]*-->/g, '') : txt); if (o2 !== exTxt) { exT.textContent = o2; exTxt = o2; }
 }
-window.__model = { czas(x) { t = x; poprz = null; }, graj: ustawGraj, proba(k) { nr = k; nowaProba(); }, get t() { return t; }, get J() { return J; }, get ocena() { return trial.ocena; } };   // the scene's clock for a check from outside, as the main page keeps
+window.__model = { czas(x) { t = x; }, graj: ustawGraj, proba(k) { nr = k; nowaProba(); }, get T() { return { ...T }; }, get t() { return t; }, get J() { return J; }, get ocena() { return trial.ocena; } };   // the scene's clock for a check from outside, as the main page keeps
 requestAnimationFrame(klatka);
 gotowe = true; document.querySelector('.app').classList.remove('laduje');
 for (const b of kolejka.splice(0)) { if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }   // the early marks undone, the presses made for real in their order
