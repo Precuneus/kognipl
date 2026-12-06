@@ -558,7 +558,9 @@ export async function mozg3d(el) {
     // ich włókien w traktogramie (przegląd 2026-12-06: macierz pomijała drogi, które pokazują i traktogram, i pęczek)
     const lic = W.liczba || new Map(), nmax = Math.max(1, ...lic.values());
     const wmax = Math.max(1e-6, ...D.wlokna[sel].map((x) => x[1]));
-    const lista = D.wlokna[sel].map(([j, w]) => [j, w / wmax]);
+    // para ze strukturą pod korą bez włókien z nazwanego pęczka nie dostaje łuku: macierz łączy tu to samo, co traktografia myli (drugi przegląd
+    // 2026-12-06: łuki gałki bladej biegły do kory ruchowej)
+    const lista = D.wlokna[sel].filter(([j]) => (sel < 400 && j < 400) || W.has(j)).map(([j, w]) => [j, w / wmax]);
     let dodane = 0;
     for (const j of W.keys()) if (!D.sasiad[sel].has(j)) { lista.push([j, Math.log1p(lic.get(j) || 1) / Math.log1p(nmax)]); dodane++; }
     lista.sort((p, q) => q[1] - p[1]);

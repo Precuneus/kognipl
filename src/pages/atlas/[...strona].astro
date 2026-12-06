@@ -130,8 +130,8 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
   const TYTULY = JSON.parse(mozg.dataset.tytuly || '{}');
   mozg.addEventListener('atlas-wybor', (e) => {
     const { karty: chce, nazwa, wybor } = (e as CustomEvent).detail as { karty: string[]; nazwa: string; wybor?: { typ: string } };
-    // płat nie ma własnej karty: tytuł nazywa płat; zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
-    document.title = wybor && wybor.typ === 'plat' ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
+    // płat i parcela połączeń nie mają własnej karty: tytuł nazywa je (drugi przegląd 2026-12-06: parcela jednej sieci nosiła tytuł sieci); zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
+    document.title = wybor && (wybor.typ === 'plat' || wybor.typ === 'parcela') ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
   });
   ziarno();
   ciecia(mozg);

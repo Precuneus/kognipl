@@ -66,8 +66,10 @@ export function wczytajWlokna(url, k) {
   return wlokien.get(k);
 }
 
-// partner włókien: z macierzy albo, gdy plik parceli już przyszedł, z traktogramu potwierdzonego nazwanym pęczkiem (przegląd 2026-12-06)
-export const jestWloknem = (D, a, b) => D.sasiad[a].has(b) || !!(gotowe.get(a) && gotowe.get(a).has(b));
+// partner włókien: z macierzy albo, gdy plik parceli już przyszedł, z traktogramu potwierdzonego nazwanym pęczkiem (przegląd 2026-12-06);
+// para ze strukturą pod korą tylko z pliku, bo w macierzy są te same artefakty co w traktografii (drugi przegląd 2026-12-06: łuki łączyły
+// gałkę bladą z korą ruchową i oba wzgórza ze sobą)
+export const jestWloknem = (D, a, b) => (a < 400 && b < 400 && D.sasiad[a].has(b)) || !!(gotowe.get(a) && gotowe.get(a).has(b));
 export const wloknaGotowe = (k) => gotowe.has(k);
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą

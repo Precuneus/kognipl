@@ -258,20 +258,44 @@ export async function ziarno() {
     for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0, d = (i % NX - sx) ** 2 + (t % NZ - sz) ** 2 + (((t / NZ) | 0) - sy) ** 2; if (d < bd) { bd = d; best = i; } }
     return best;
   }
-  // parcela z adresu albo przeniesiona na drugą półkulę: cięcia przechodzą przez jej pole najbliższe środka, jak obszar z listy (przegląd
-  // 2026-12-06: otwarty adres #polaczenie-… zostawiał przekroje na cięciach startowych)
-  function doParceli(k) {
-    const i = punktParceli(k), [NX, , NZ] = OBJ.wymiar, kr = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek;
-    const h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
-    if (i < 0) { if (D) wpiszCiecia({ x: D.cen[k * 3], y: D.cen[k * 3 + 1], z: D.cen[k * 3 + 2] }); return; }
-    const t = (i / NX) | 0, x = X0 + (i % NX) * kr;
-    wpiszCiecia({ x: h ? -x : x, y: Y0 + ((t / NZ) | 0) * kr, z: Z0 + (t % NZ) * kr });
+  // przekroje przez pole siatki i w półkuli h; mózg w 3D tnie się do niego tylko dla struktury pod korą, którą odsłania cięcie, a parcela kory
+  // zostaje na powierzchni (drugi przegląd 2026-12-06: cięcie do parceli kory zostawiało ją cienkim paskiem na krawędzi ściany)
+  function przezPole(i, h, glebia) {
+    const [NX, , NZ] = OBJ.wymiar, kr = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek, t = (i / NX) | 0, x0 = X0 + (i % NX) * kr;
+    const x = h ? -x0 : x0, y = Y0 + ((t / NZ) | 0) * kr, z = Z0 + (t % NZ) * kr;
+    if (glebia) { wpiszCiecia({ x, y, z }); return; }
+    ustaw('strzalkowy', x, true); ustaw('czolowy', y, true); ustaw('poziomy', z, true);
   }
-  // to samo miejsce w drugiej półkuli: parcela, którą Atlas rysuje w odbiciu tego samego pola; struktura pod korą ma swoją parę
+  // parcela z adresu: przekroje przechodzą przez jej pole najbliższe środka, jak obszar z listy (przegląd 2026-12-06: otwarty adres
+  // #polaczenie-… zostawiał przekroje na cięciach startowych)
+  function doParceli(k) {
+    const i = punktParceli(k), h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
+    if (i >= 0) przezPole(i, h, k >= 400);
+    else if (D) wpiszCiecia({ x: D.cen[k * 3], y: D.cen[k * 3 + 1], z: D.cen[k * 3 + 2] });
+  }
+  // to samo miejsce w drugiej półkuli: parcela, która zajmuje najwięcej pól odbicia parceli (drugi przegląd 2026-12-06: jedno pole najbliższe
+  // środka trafiało w pofałdowanej parceli w sąsiedni zakręt); struktura pod korą ma swoją parę
   function drugaPolkula(k) {
     if (k >= 400) return k < 407 ? k + 7 : k - 7;
-    const i = punktParceli(k), h = k < 200 ? 0 : 1;
-    if (i < 0) return -1;
+    const h = k < 200 ? 0 : 1;
+    {
+      const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, v0 = (k % 200) + 1, ch = h ? D.R : D.L, inny = h ? D.L : D.R, ile = new Map();
+      for (let j = 0; j < NV; j++) if (ch[j] === v0) { const w = inny[j]; if (w && w <= 200) ile.set(w, (ile.get(w) || 0) + 1); }
+      let w = 0, n = 0;
+      ile.forEach((c, x) => { if (c > n) { n = c; w = x; } });
+      if (w) return (h ? 0 : 200) + w - 1;
+    }
+    let i = punktParceli(k);
+    if (i < 0) {
+      // parcela, której odbicie nie sięga: pole siatki najbliższe jej środka
+      const [NX, NY, NZ] = OBJ.wymiar, kr = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek;
+      const xi = Math.round((-Math.abs(D.cen[k * 3]) - X0) / kr), yi = Math.round((D.cen[k * 3 + 1] - Y0) / kr), zi = Math.round((D.cen[k * 3 + 2] - Z0) / kr);
+      for (let r = 0; r <= 4 && i < 0; r++) for (let dy = -r; dy <= r && i < 0; dy++) for (let dz = -r; dz <= r && i < 0; dz++) for (let dx = -r; dx <= r && i < 0; dx++) {
+        const x = xi + dx, y = yi + dy, z = zi + dz, j = (y * NZ + z) * NX + x;
+        if (x >= 0 && y >= 0 && z >= 0 && x < NX && y < NY && z < NZ && (h ? D.L : D.R)[j]) i = j;
+      }
+      if (i < 0) return -1;
+    }
     const v = (h ? D.L : D.R)[i];
     return !v ? -1 : v <= 200 ? (h ? 0 : 200) + v - 1 : 400 + (h ? 0 : 7) + v - 201;
   }
@@ -661,14 +685,17 @@ export async function ziarno() {
   const tu = ATLAS ? document.querySelector('.wk-tu') : null;
   let polkulaZ = null;
   if (tu) tu.addEventListener('click', (e) => {
-    const b = e.target.closest('.at-polkula');
-    if (!b || !wybor || wybor.typ !== 'parcela') return;
+    const b = e.target.closest('.at-polk button');
+    if (!b || !wybor || wybor.typ !== 'parcela' || b.getAttribute('aria-pressed') === 'true') return;
     // drugi klik wraca do parceli, z której przyszedł: odbicie łączy kilka parcel z jedną, więc bez pamięci powrót trafiał w sąsiadkę
-    const k2 = polkulaZ && polkulaZ.do === wybor.k ? polkulaZ.z : drugaPolkula(wybor.k);
+    const zPamieci = !!(polkulaZ && polkulaZ.do === wybor.k), k2 = zPamieci ? polkulaZ.z : drugaPolkula(wybor.k);
     if (k2 < 0) return;
+    // przekroje zostają w tym samym miejscu, odbitym na drugą półkulę (drugi przegląd 2026-12-06: pole nowej parceli przesuwało je do 9 mm)
+    const i0 = zPamieci ? punktParceli(k2) : punktParceli(wybor.k), h2 = Number(b.dataset.h);
     polkulaZ = { z: wybor.k, do: k2 };
-    wybierz({ typ: 'parcela', k: k2 }); doParceli(k2);
-    const nb = tu.querySelector('.at-polkula'); if (nb && e.detail === 0) nb.focus();
+    wybierz({ typ: 'parcela', k: k2 });
+    if (i0 >= 0) przezPole(i0, h2, k2 >= 400); else doParceli(k2);
+    const nb = tu.querySelector('.at-polk button[data-h="' + h2 + '"]'); if (nb) nb.focus({ preventScroll: true });
   });
   const karty = ATLAS ? document.querySelector('.at-karty') : null;
   const przyciski = ATLAS ? [...document.querySelectorAll('.at-tryb [data-tryb]')] : [];
@@ -719,10 +746,12 @@ export async function ziarno() {
       // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart (klucz barw zszedł w przeglądzie 2026-12-06 jako legenda;
       // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
       if (!D) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
-      const kody = sieciParceli(wybor.k), polk = D.meta.parcele[wybor.k][0] ? 'prawa półkula' : 'lewa półkula';
-      // półkula przełącza zaznaczenie na to samo miejsce w drugiej półkuli i z powrotem; szukanie i widok startowy sięgają lewej (przegląd 2026-12-06)
-      const druga = drugaPolkula(wybor.k) >= 0 ? (D.meta.parcele[wybor.k][0] ? 'lewej' : 'prawej') : '';
-      tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + (druga ? '<button type="button" class="at-polkula" aria-label="' + polk + ', pokaż to miejsce w ' + druga + ' półkuli" data-podpis="pokaż w ' + druga + ' półkuli">' + polk + '</button>' : polk) + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
+      const kody = sieciParceli(wybor.k);
+      // półkula: przełącznik *lewa | prawa* na początku wiersza, w stałym miejscu, przenosi zaznaczenie na to samo miejsce w drugiej półkuli
+      // i z powrotem (drugi przegląd 2026-12-06; wcześniej słowo półkuli w środku wiersza, które przesuwało się z nazwą i wyglądało jak link)
+      if (polkulaZ && polkulaZ.do !== wybor.k) polkulaZ = null;
+      const hz = D.meta.parcele[wybor.k][0], seg = (s, h) => '<button type="button" data-h="' + h + '" aria-pressed="' + (hz === h) + '">' + s + '</button>';
+      tu.innerHTML = '<span class="at-polk" role="group" aria-label="półkula">' + seg('lewa', 0) + seg('prawa', 1) + '</span><span>' + esc(nazwaParceli(wybor.k)) + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
       const lista = [];
       kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
@@ -960,21 +989,29 @@ export async function ziarno() {
       const wez = (n) => {
         otworz(false);
         if (!n) { wybierz(null); szukaj.value = ''; return; }
-        // w Połączeniach obszar z listy zaznacza parcelę w swoim punkcie najbliższym środka (lewa półkula), a cięcia przechodzą przez ten punkt
+        // w Połączeniach obszar z listy zaznacza parcelę, która zajmuje najwięcej jego pól (lewa półkula; prawa przełącznikiem w wierszu), a
+        // przekroje przechodzą przez nią (drugi przegląd 2026-12-06; wcześniej parcela w punkcie najbliższym środka obszaru, który w zakręcie
+        // przedśrodkowym trafiał w sieć grzbietową uwagi zamiast w korę ruchową)
         if (tryb === 'polaczenia') {
-          doObszaru(n);
           zPolaczeniami().then((d) => {
-            const p = PUNKT.get(n);
-            if (!d || !p) return;
-            const [NX, NY, NZ] = OBJ.wymiar, k = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek;
-            const xi = Math.round((p[0] - X0) / k), yi = Math.round((p[1] - Y0) / k), zi = Math.round((p[2] - Z0) / k);
-            let v = 0;
-            for (let r = 0; r <= 4 && !v; r++) for (let dy = -r; dy <= r && !v; dy++) for (let dz = -r; dz <= r && !v; dz++) for (let dx = -r; dx <= r && !v; dx++) {
-              const x = xi + dx, y = yi + dy, z = zi + dz;
-              if (x >= 0 && y >= 0 && z >= 0 && x < NX && y < NY && z < NZ) v = d.L[(y * NZ + z) * NX + x];
+            if (!d || !vol) return;
+            const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, ile = new Map();
+            for (let i = 0; i < NV; i++) {
+              const a = vol[2 * NV + i];
+              if (!a || !(OBJ.A2R[a] === n || wyzej(OBJ.A2R[a], n))) continue;
+              const v = d.L[i]; if (v) ile.set(v, (ile.get(v) || 0) + 1);
             }
+            // najpierw sieć, która zajmuje najwięcej pól obszaru, potem jej największa parcela (drugi przegląd 2026-12-06: największa pojedyncza
+            // parcela zakrętu przedśrodkowego należy do sieci grzbietowej uwagi, choć obszar zajmuje głównie sieć czuciowo-ruchowa)
+            const siec = (x) => (x <= 200 ? 'n' + d.meta.parcele[x - 1][2] : 'g' + x), naSiec = new Map();
+            ile.forEach((c, x) => naSiec.set(siec(x), (naSiec.get(siec(x)) || 0) + c));
+            let gs = '', gn = 0;
+            naSiec.forEach((c, x) => { if (c > gn) { gn = c; gs = x; } });
+            let v = 0, ile0 = 0;
+            ile.forEach((c, x) => { if (siec(x) === gs && c > ile0) { ile0 = c; v = x; } });
             if (!v) return;
-            wybierz({ typ: 'parcela', k: v <= 200 ? v - 1 : 400 + v - 201 });
+            const k = v <= 200 ? v - 1 : 400 + v - 201;
+            wybierz({ typ: 'parcela', k }); doParceli(k);
             szukaj.value = nazwaWSzukaniu();
           });
           return;
