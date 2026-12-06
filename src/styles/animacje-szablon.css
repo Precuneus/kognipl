@@ -1,4 +1,4 @@
-/* The Symulacje template, one stylesheet for every scene: the five on /symulacje/ and the one on a page of its own (/symulacje/wkladanie/),
+/* The Animacje template, one stylesheet for every scene: the five on /animacje/ and the two on pages of their own (/animacje/wkladanie/, /animacje/mowienie/),
    so the scenes read as one page by construction. A page keeps in its own style block only what its scene alone draws. */
 .sym{--bg:#0e0d0b;--panel:#16140f;--line:rgba(180,155,100,.22);--fg:#e2ddd4;--fg2:#a09888;--candle:#f0c060;--beta:#5f8fff;--gamma:#ff5340;--dopa:#b98cff;--tag:#1c1a14;--font-d:'Cormorant Garamond',Georgia,serif;--font-b:Inter,system-ui,-apple-system,sans-serif;color-scheme:dark}
 .sym .app{height:calc(100svh - var(--sym-gora,64px));display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:var(--pod-naglowkiem) 0 12px;box-sizing:border-box}   /* the site's one gap under the header */

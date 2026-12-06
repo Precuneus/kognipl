@@ -2,7 +2,7 @@
 (function () {
   var zdarzenie = function (k, a, n) { (window._paq = window._paq || []).push(['trackEvent', k, a, n]); };
   var p = location.pathname;
-  var kat = p.indexOf('/atlas') === 0 ? 'Atlas' : p.indexOf('/symulacje') === 0 ? 'Animacje' : null;
+  var kat = p.indexOf('/atlas') === 0 ? 'Atlas' : p.indexOf('/animacje') === 0 ? 'Animacje' : null;
 
   if (kat) {
     var dotyk = 0, ostatni = null, oczekiwany = null, czas = null;
@@ -10,7 +10,7 @@
     addEventListener('pointerdown', reka, true);
     addEventListener('keydown', reka, true);
     var klucz = function () {
-      var k = (location.pathname.replace(/^\/(atlas|symulacje)\/?/, '').replace(/\/$/, '') + location.hash).replace(/^#/, '');
+      var k = (location.pathname.replace(/^\/(atlas|animacje)\/?/, '').replace(/\/$/, '') + location.hash).replace(/^#/, '');
       try { return decodeURIComponent(k); } catch (e) { return k; }
     };
     var zglos = function () {
