@@ -14,7 +14,7 @@ const ZMIANA = 0.1; // część ziaren losowana na nowo w każdym takcie, więc 
 const TAKT = 100; // ms
 // sieć jest w miejscu, kiedy jej udział przekracza 1/7, jak u Yeo i in. 2014 (s:yeo2014-association-multi-network-sensorimotor-isolated)
 const PROG = 1 / 7;
-import { wczytajPolaczenia, plasterParcel, razem, razemSlowa, RAZEM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, plasterParcel, razem, razemSlowa, RAZEM, BIALE } from './polaczenia.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -153,6 +153,7 @@ export async function ziarno() {
   const widoki = [];
   // tryb Połączenia: parcele i ich połączenia wczytują się przy pierwszym wejściu w tryb (`polaczenia.js`)
   const POL_URL = mozg.dataset.polaczenia || '';
+  const czekaWl = new Set();
   let D = null;
   const wybranaPar = () => (wybor && wybor.typ === 'parcela' ? wybor.k : -1);
   const sieciParceli = (k) => { const m = D && D.meta.parcele[k]; return m && m[2] ? OBJ.sieci[m[2] - 1][1] : []; };
@@ -245,6 +246,35 @@ export async function ziarno() {
   // wszystkich przekrojach i na ścianie cięcia w 3D (przegląd Atlasu 2026-11-11: kora oczodołowo-czołowa i hipokamp nie leżały
   // w żadnym przekroju, a student przesuwał trzy suwaki na ślepo); klik w przekroju cięć nie rusza, bo obszar już tam widać
   const PUNKT = new Map();
+  // pole parceli najbliższe jej środka na siatce Atlasu (indeks pola, −1 bez pól); prawa półkula z kanału prawego, jak ją rysuje odbicie
+  function punktParceli(k) {
+    if (!D || !OBJ || k < 0) return -1;
+    const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
+    const v = k < 400 ? (k % 200) + 1 : 201 + (k - 400) % 7, ch = h ? D.R : D.L;
+    let n = 0, sx = 0, sy = 0, sz = 0, best = -1, bd = Infinity;
+    for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0; sx += i % NX; sz += t % NZ; sy += (t / NZ) | 0; n++; }
+    if (!n) return -1;
+    sx /= n; sy /= n; sz /= n;
+    for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0, d = (i % NX - sx) ** 2 + (t % NZ - sz) ** 2 + (((t / NZ) | 0) - sy) ** 2; if (d < bd) { bd = d; best = i; } }
+    return best;
+  }
+  // parcela z adresu albo przeniesiona na drugą półkulę: cięcia przechodzą przez jej pole najbliższe środka, jak obszar z listy (przegląd
+  // 2026-12-06: otwarty adres #polaczenie-… zostawiał przekroje na cięciach startowych)
+  function doParceli(k) {
+    const i = punktParceli(k), [NX, , NZ] = OBJ.wymiar, kr = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek;
+    const h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
+    if (i < 0) { if (D) wpiszCiecia({ x: D.cen[k * 3], y: D.cen[k * 3 + 1], z: D.cen[k * 3 + 2] }); return; }
+    const t = (i / NX) | 0, x = X0 + (i % NX) * kr;
+    wpiszCiecia({ x: h ? -x : x, y: Y0 + ((t / NZ) | 0) * kr, z: Z0 + (t % NZ) * kr });
+  }
+  // to samo miejsce w drugiej półkuli: parcela, którą Atlas rysuje w odbiciu tego samego pola; struktura pod korą ma swoją parę
+  function drugaPolkula(k) {
+    if (k >= 400) return k < 407 ? k + 7 : k - 7;
+    const i = punktParceli(k), h = k < 200 ? 0 : 1;
+    if (i < 0) return -1;
+    const v = (h ? D.L : D.R)[i];
+    return !v ? -1 : v <= 200 ? (h ? 0 : 200) + v - 1 : 400 + (h ? 0 : 7) + v - 201;
+  }
   function doObszaru(n) {
     if (!vol || !n) return;
     if (!PUNKT.has(n)) {
@@ -472,10 +502,12 @@ export async function ziarno() {
     g.globalAlpha = 1;
     // partnerzy włókien zaznaczonej parceli: cienki biały obrys ich miejsc w przekroju (obwódka każdego ziarna zalewała przekrój bielą)
     if (tryb === 'polaczenia' && wp >= 0 && v.par) {
-      const klucz = wp + ':' + v.mm;
+      // plik włókien parceli dokłada partnerów, których macierz nie ma; przekroje rysują się od nowa, kiedy przyjdzie
+      if (!wloknaGotowe(wp) && POL_URL && !czekaWl.has(wp)) { czekaWl.add(wp); wczytajWlokna(POL_URL, wp).then(() => rysujWszystko()); }
+      const klucz = wp + ':' + v.mm + ':' + (wloknaGotowe(wp) ? 1 : 0);
       if (!v.obrys || v.obrys.klucz !== klucz) {
-        const L = v.FW * v.FH, m = new Float32Array(L), s = D.sasiad[wp];
-        for (let i = 0; i < L; i++) m[i] = v.par[i] && v.par[i] - 1 !== wp && s.has(v.par[i] - 1) ? 1 : 0;
+        const L = v.FW * v.FH, m = new Float32Array(L);
+        for (let i = 0; i < L; i++) m[i] = v.par[i] && v.par[i] - 1 !== wp && jestWloknem(D, wp, v.par[i] - 1) ? 1 : 0;
         v.obrys = { klucz, d: new Path2D(kontur(rozmyj(m, v.FW, v.FH, 1), v.FW, v.FH, 0.5, OBJ.krok)) };
       }
       g.save(); g.setTransform(v.skala, 0, 0, v.skala, 0, 0);
@@ -571,7 +603,7 @@ export async function ziarno() {
   function opisParceli(k, st) {
     const wp = wybranaPar(), kody = sieciParceli(k);
     return '<span><b>' + esc(st || nazwaParceli(k)) + '</b></span>' + kody.map((n) => '<span class="wk-kod-dalej"><b style="color:' + KOL[n] + '">' + n + '</b> ' + esc(NAZWA[n] || '') + '</span>').join('')
-      + (wp >= 0 && wp !== k && D.sasiad[wp].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
+      + (wp >= 0 && wp !== k && jestWloknem(D, wp, k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
       + (wp >= 0 && wp !== k && razemSlowa(D, wp, k) ? '<span class="wk-kod-dalej">' + razemSlowa(D, wp, k) + '</span>' : '');
   }
   const jadroPod = (v, e) => { if (!ATLAS || !v.zywy || tryb === 'polaczenia') return 0; const a = v.allen[komorka(v, e)]; return a && OBJ.RODZAJ[a] === 'gleb' && REG[OBJ.A2R[a] - 1] ? OBJ.A2R[a] : 0; };
@@ -627,6 +659,17 @@ export async function ziarno() {
 
   // --- atlas: przełącznik, zaznaczenie, panel nad tytułem, adres
   const tu = ATLAS ? document.querySelector('.wk-tu') : null;
+  let polkulaZ = null;
+  if (tu) tu.addEventListener('click', (e) => {
+    const b = e.target.closest('.at-polkula');
+    if (!b || !wybor || wybor.typ !== 'parcela') return;
+    // drugi klik wraca do parceli, z której przyszedł: odbicie łączy kilka parcel z jedną, więc bez pamięci powrót trafiał w sąsiadkę
+    const k2 = polkulaZ && polkulaZ.do === wybor.k ? polkulaZ.z : drugaPolkula(wybor.k);
+    if (k2 < 0) return;
+    polkulaZ = { z: wybor.k, do: k2 };
+    wybierz({ typ: 'parcela', k: k2 }); doParceli(k2);
+    const nb = tu.querySelector('.at-polkula'); if (nb && e.detail === 0) nb.focus();
+  });
   const karty = ATLAS ? document.querySelector('.at-karty') : null;
   const przyciski = ATLAS ? [...document.querySelectorAll('.at-tryb [data-tryb]')] : [];
   // listy wyboru klawiaturą i czytnikiem ekranu, jedna w każdym trybie: obszary w trybie Obszary (audyt Atlasu, 2026-11-10), sieci
@@ -677,7 +720,9 @@ export async function ziarno() {
       // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
       if (!D) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
       const kody = sieciParceli(wybor.k), polk = D.meta.parcele[wybor.k][0] ? 'prawa półkula' : 'lewa półkula';
-      tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + polk + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
+      // półkula przełącza zaznaczenie na to samo miejsce w drugiej półkuli i z powrotem; szukanie i widok startowy sięgają lewej (przegląd 2026-12-06)
+      const druga = drugaPolkula(wybor.k) >= 0 ? (D.meta.parcele[wybor.k][0] ? 'lewej' : 'prawej') : '';
+      tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + (druga ? '<button type="button" class="at-polkula" aria-label="' + polk + ', pokaż to miejsce w ' + druga + ' półkuli" data-podpis="pokaż w ' + druga + ' półkuli">' + polk + '</button>' : polk) + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
       const lista = [];
       kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
@@ -832,6 +877,7 @@ export async function ziarno() {
       ustawTryb(z.t); hotReg = 0;
       wybierz(z.w, true);
       if (z.w && z.w.typ === 'obszar') doObszaru(z.w.n);
+      if (z.w && z.w.typ === 'parcela') zPolaczeniami().then((d) => { if (d && wybor && wybor.typ === 'parcela' && wybor.k === z.w.k) doParceli(z.w.k); });
     };
     // link do strony Atlasu w samym Atlasie, z wiersza nad tytułem albo z listy płatów, zaznacza na miejscu bez przeładowania; link do
     // karty w wiki prowadzi do niej. Nasłuch na oknie, po dymku terminu: pierwsze stuknięcie w termin otwiera dymek i wtedy link czeka

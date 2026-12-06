@@ -10,7 +10,7 @@
 // `atlas-wybor` na siatce Atlasu).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { wczytajPolaczenia, wczytajWlokna, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
@@ -398,8 +398,8 @@ export async function mozg3d(el) {
     }
     g.setTransform(S, 0, 0, S, 0, 0); g.strokeStyle = 'rgba(226,221,212,.7)'; g.lineWidth = 1.3 / S; g.stroke(new Path2D(d));
     if (stan.tryb === 'polaczenia' && stan.parcela >= 0 && PAR) {
-      const s = D.sasiad[stan.parcela], m = new Float32Array(PAR.length);
-      for (let i = 0; i < PAR.length; i++) m[i] = PAR[i] && PAR[i] - 1 !== stan.parcela && s.has(PAR[i] - 1) ? 1 : 0;
+      const m = new Float32Array(PAR.length);
+      for (let i = 0; i < PAR.length; i++) m[i] = PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1) ? 1 : 0;
       g.strokeStyle = BIALE; g.lineWidth = 1.6 / S; g.stroke(new Path2D(kontur(m, T.W, T.H, 0.5)));
     }
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
@@ -554,12 +554,18 @@ export async function mozg3d(el) {
   }
   function wyrosnij(g, sel, a, W) {
     const C = D.cen, b = new THREE.Vector3(), m = new THREE.Vector3();
-    const lista = D.wlokna[sel].slice().sort((p, q) => q[1] - p[1]);
-    const wmax = lista.length ? lista[0][1] : 1;
+    // partnerzy z macierzy, siła z macierzy; do nich partnerzy, których macierz nie ma, a traktogram i nazwany pęczek łączą, siła z liczby
+    // ich włókien w traktogramie (przegląd 2026-12-06: macierz pomijała drogi, które pokazują i traktogram, i pęczek)
+    const lic = W.liczba || new Map(), nmax = Math.max(1, ...lic.values());
+    const wmax = Math.max(1e-6, ...D.wlokna[sel].map((x) => x[1]));
+    const lista = D.wlokna[sel].map(([j, w]) => [j, w / wmax]);
+    let dodane = 0;
+    for (const j of W.keys()) if (!D.sasiad[sel].has(j)) { lista.push([j, Math.log1p(lic.get(j) || 1) / Math.log1p(nmax)]); dodane++; }
+    lista.sort((p, q) => q[1] - p[1]);
     const P = [], T = [], A = [], DL = [], PP = [], PT = [], PS = [];
     let koniec = 0;
-    lista.forEach(([j, w], r) => {
-      const s = w / wmax, dl = (1 - s) * 1.7 + ((r * 37) % 10) / 40;
+    lista.forEach(([j, s], r) => {
+      const dl = (1 - s) * 1.7 + ((r * 37) % 10) / 40;
       const kiedy = (i) => dl + 1.5 * (1 - Math.sqrt(1 - i / 15));
       let L = W.get(j), alfa = 0.16 + 0.12 * s, luk = false;
       if (!L) {
@@ -599,6 +605,8 @@ export async function mozg3d(el) {
       konce.frustumCulled = false; konce.renderOrder = 10;
       g.add(jasne, cien, konce);
     }
+    // partnerzy spoza macierzy dostają obrys na ścianach cięć, jak w przekrojach
+    if (dodane) lica(true);
     // ta sama parcela po innej zmianie stanu nie rośnie od nowa
     if (wzrost.k !== sel) { wzrost.k = sel; wzrost.t0 = performance.now(); }
     wzrost.koniec = koniec;
@@ -775,7 +783,7 @@ export async function mozg3d(el) {
       if (!p || !D) return '';
       const k = p - 1, sel = stan.parcela, st = a && RODZAJ[a] !== 'biala' && RODZAJ[a] !== 'komora' ? NAZWY[a] : nazwaParceli(k);
       return '<span><b>' + esc(st) + '</b></span>' + sieciParceli(k).map((c) => '<span class="wk-kod-dalej"><b style="color:' + KOL[c] + '">' + c + '</b> ' + esc(NAZWA[c] || '') + '</span>').join('')
-        + (sel >= 0 && sel !== k && D.sasiad[sel].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
+        + (sel >= 0 && sel !== k && jestWloknem(D, sel, k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
         + (sel >= 0 && sel !== k && razemSlowa(D, sel, k) ? '<span class="wk-kod-dalej">' + razemSlowa(D, sel, k) + '</span>' : '');
     }
     // jądro pod korą nazywa się w każdym widoku, bo w Sieciach i Płatach nie ma sieci ani płata (2026-11-16)

@@ -34,18 +34,19 @@ export function wczytajPolaczenia(url) {
 }
 
 // włókna parceli (jego słowa, 2026-12-06: *I like the preview, build it*): plik parceli z traktogramu dTOR-985 (Elias i in. 2024), dla
-// każdego partnera, którego łączą i włókna, i macierz, jego 12 najbardziej środkowych włókien po 16 punktów od parceli na zewnątrz; liczy
-// go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje się przy pierwszym zaznaczeniu parceli; partner bez pliku zostaje bez włókien.
-// Wynik: Map partner -> Float32Array (n x 16 x 3, milimetry MNI)
-const wlokien = new Map();
+// każdego partnera, którego traktogram łączy, a potwierdza macierz albo nazwany pęczek HCP-1065, do 12 najbardziej środkowych włókien po
+// 16 punktów od parceli na zewnątrz i liczba włókien pary w traktogramie; liczy go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje
+// się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> Float32Array (n x 16 x 3, milimetry MNI), z `liczba`: Map partner -> włókna
+const wlokien = new Map(), gotowe = new Map();
 export function wczytajWlokna(url, k) {
   if (!wlokien.has(k)) {
     wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna/' + k + '.bin')).then((b) => {
       const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
-      const m = dv.getUint16(0, true), ile = [], par = [];
+      const m = dv.getUint16(0, true), ile = [], par = [], lic = new Map();
       let o = 2;
-      for (let i = 0; i < m; i++) { par.push(dv.getUint16(o, true)); ile.push(dv.getUint8(o + 2)); o += 3; }
+      for (let i = 0; i < m; i++) { par.push(dv.getUint16(o, true)); ile.push(dv.getUint8(o + 2)); lic.set(par[i], dv.getUint16(o + 3, true)); o += 5; }
       const out = new Map();
+      out.liczba = lic;
       for (let i = 0; i < m; i++) {
         const a = new Float32Array(ile[i] * 48);
         for (let s = 0; s < ile[i]; s++) {
@@ -58,11 +59,16 @@ export function wczytajWlokna(url, k) {
         }
         out.set(par[i], a);
       }
+      gotowe.set(k, out);
       return out;
     }).catch(() => new Map()));
   }
   return wlokien.get(k);
 }
+
+// partner włókien: z macierzy albo, gdy plik parceli już przyszedł, z traktogramu potwierdzonego nazwanym pęczkiem (przegląd 2026-12-06)
+export const jestWloknem = (D, a, b) => D.sasiad[a].has(b) || !!(gotowe.get(a) && gotowe.get(a).has(b));
+export const wloknaGotowe = (k) => gotowe.has(k);
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
 export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h * 7 + v - 201);
