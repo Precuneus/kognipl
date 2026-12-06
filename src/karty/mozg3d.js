@@ -10,7 +10,7 @@
 // `atlas-wybor` na siatce Atlasu).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { wczytajPolaczenia, wczytajWlokna, plasterParcel, razem, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, wczytajWlokna, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
@@ -513,8 +513,9 @@ export async function mozg3d(el) {
 
   // włókna (jego słowa, 2026-12-06: *I like the preview, build it*, o podglądzie Kiełkowania; wcześniej łuki od środka do środka, bo
   // traktogramu w Atlasie nie było): z zaznaczonej parceli wyrastają jej włókna z traktogramu dTOR-985 (`wczytajWlokna`), najpierw do
-  // najsilniejszego partnera, i każdy partner jaśnieje, kiedy dotrą do niego jego włókna. Partner, którego macierz i traktogram nie łączą
-  // zgodnie, dostaje cienki łuk wygięty ku środkowi mózgu. Jasne włókna widać tam, gdzie tkankę zdjęło cięcie, a ich cień prześwituje
+  // najsilniejszego partnera, i każdy partner jaśnieje, kiedy dotrą do niego jego włókna; silniejszy partner dostaje więcej z jego 12 włókien,
+  // od dwóch do dwunastu (przegląd 2026-12-06: po 12 do każdego partnera wzgórze zamieniało się w kłąb). Partner, którego macierz
+  // i traktogram nie łączą zgodnie, dostaje przerywany łuk wygięty ku środkowi mózgu, jak droga bez włókien w Animacjach. Jasne włókna widać tam, gdzie tkankę zdjęło cięcie, a ich cień prześwituje
   // przez korę, jak cień przypiętej bryły; złota kropka stoi w środku zaznaczonej parceli. Jeden czas uT w shaderze prowadzi wzrost
   // wszystkich włókien; wzrost trwa około czterech sekund i staje, a bez animacji (ustawienie systemu albo przełącznik strony) włókna
   // stoją od razu
@@ -525,10 +526,10 @@ export async function mozg3d(el) {
     return z ? z === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   const uT = { value: 0 };
-  const VL = 'attribute float aT; attribute float aA; varying float vT; varying float vA;'
-    + 'void main(){ vT = aT; vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
-  const FL = 'uniform float uT; uniform float uO; varying float vT; varying float vA;'
-    + 'void main(){ if (vT > uT) discard; float c = clamp(1.0 - (uT - vT) / 0.25, 0.0, 1.0);'
+  const VL = 'attribute float aT; attribute float aA; attribute float aD; varying float vT; varying float vA; varying float vD;'
+    + 'void main(){ vT = aT; vA = aA; vD = aD; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+  const FL = 'uniform float uT; uniform float uO; varying float vT; varying float vA; varying float vD;'
+    + 'void main(){ if (vT > uT || (vD >= 0.0 && mod(vD, 5.0) > 2.5)) discard; float c = clamp(1.0 - (uT - vT) / 0.25, 0.0, 1.0);'
     + ' gl_FragColor = vec4(vec3(0.97, 0.94, 0.88) * (1.0 + 0.4 * c), min(1.0, vA * uO * (1.0 + 2.5 * c))); }';
   const VP = 'attribute float aT; attribute float aS; uniform float uT; uniform float uPx; varying float vG;'
     + 'void main(){ vG = clamp((uT - aT) / 0.5, 0.0, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);'
@@ -555,24 +556,27 @@ export async function mozg3d(el) {
     const C = D.cen, b = new THREE.Vector3(), m = new THREE.Vector3();
     const lista = D.wlokna[sel].slice().sort((p, q) => q[1] - p[1]);
     const wmax = lista.length ? lista[0][1] : 1;
-    const P = [], T = [], A = [], PP = [], PT = [], PS = [];
+    const P = [], T = [], A = [], DL = [], PP = [], PT = [], PS = [];
     let koniec = 0;
     lista.forEach(([j, w], r) => {
       const s = w / wmax, dl = (1 - s) * 1.7 + ((r * 37) % 10) / 40;
       const kiedy = (i) => dl + 1.5 * (1 - Math.sqrt(1 - i / 15));
-      let L = W.get(j), alfa = 0.16 + 0.12 * s;
+      let L = W.get(j), alfa = 0.16 + 0.12 * s, luk = false;
       if (!L) {
         b.set(C[j * 3], C[j * 3 + 1], C[j * 3 + 2]);
         m.copy(a).add(b).multiplyScalar(0.5).lerp(SRODEK, 0.35);
         const kr = new THREE.QuadraticBezierCurve3(a, m, b), q = new THREE.Vector3();
         L = new Float32Array(48);
         for (let i = 0; i < 16; i++) { kr.getPoint(i / 15, q); L[i * 3] = q.x; L[i * 3 + 1] = q.y; L[i * 3 + 2] = q.z; }
-        alfa = 0.1;
+        alfa = 0.22; luk = true;
       }
-      const n = L.length / 48;
+      const n = luk ? 1 : Math.min(L.length / 48, Math.max(2, Math.round(12 * s)));
       let ex = 0, ey = 0, ez = 0;
       for (let l = 0; l < n; l++) {
-        for (let i = 0; i < 15; i++) for (const ii of [i, i + 1]) { const o = l * 48 + ii * 3; P.push(L[o], L[o + 1], L[o + 2]); T.push(kiedy(ii)); A.push(alfa); }
+        // łuk zapisuje w aD swoją długość od parceli w milimetrach, z której shader tnie kreski; włókno ma −1 i rysuje się ciągłą linią
+        const dl0 = [0];
+        for (let i = 1; i < 16; i++) { const o = l * 48 + i * 3; dl0.push(dl0[i - 1] + Math.hypot(L[o] - L[o - 3], L[o + 1] - L[o - 2], L[o + 2] - L[o - 1])); }
+        for (let i = 0; i < 15; i++) for (const ii of [i, i + 1]) { const o = l * 48 + ii * 3; P.push(L[o], L[o + 1], L[o + 2]); T.push(kiedy(ii)); A.push(alfa); DL.push(luk ? dl0[ii] : -1); }
         ex += L[l * 48 + 45]; ey += L[l * 48 + 46]; ez += L[l * 48 + 47];
       }
       PP.push(ex / n, ey / n, ez / n); PT.push(dl + 1.5); PS.push(s);
@@ -583,6 +587,7 @@ export async function mozg3d(el) {
       gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
       gl.setAttribute('aT', new THREE.Float32BufferAttribute(T, 1));
       gl.setAttribute('aA', new THREE.Float32BufferAttribute(A, 1));
+      gl.setAttribute('aD', new THREE.Float32BufferAttribute(DL, 1));
       const jasne = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 1 } }, true));
       const cien = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 0.5 } }, false));
       jasne.frustumCulled = cien.frustumCulled = false; cien.renderOrder = 9;
@@ -770,7 +775,8 @@ export async function mozg3d(el) {
       if (!p || !D) return '';
       const k = p - 1, sel = stan.parcela, st = a && RODZAJ[a] !== 'biala' && RODZAJ[a] !== 'komora' ? NAZWY[a] : nazwaParceli(k);
       return '<span><b>' + esc(st) + '</b></span>' + sieciParceli(k).map((c) => '<span class="wk-kod-dalej"><b style="color:' + KOL[c] + '">' + c + '</b> ' + esc(NAZWA[c] || '') + '</span>').join('')
-        + (sel >= 0 && sel !== k && D.sasiad[sel].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '');
+        + (sel >= 0 && sel !== k && D.sasiad[sel].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
+        + (sel >= 0 && sel !== k && razemSlowa(D, sel, k) ? '<span class="wk-kod-dalej">' + razemSlowa(D, sel, k) + '</span>' : '');
     }
     // jądro pod korą nazywa się w każdym widoku, bo w Sieciach i Płatach nie ma sieci ani płata (2026-11-16)
     const jadro = a && RODZAJ[a] === 'gleb' && A2R[a] && REG[A2R[a] - 1] ? A2R[a] : 0;

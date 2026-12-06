@@ -96,3 +96,6 @@ export const BIALE = 'rgba(250,248,242,0.95)';
 
 // jak blisko aktywność dwóch parcel idzie razem, 0..1 na skali barwy: z (ujemne zero) od 0,08 do 0,58
 export const razem = (D, a, b) => { const z = (D.fc[a * D.NP + b] / 255) * D.meta.skala_razem; return Math.max(0, Math.min(1, (z - 0.08) / 0.5)); };
+// to samo słowami we wskazaniu, na trzech stopniach skali barwy (przegląd 2026-12-06: klucz barw pod tytułem był legendą, a jasne i ciemne
+// plamy kory zostawały nieczytelne); poniżej najniższego stopnia nic
+export const razemSlowa = (D, a, b) => { const r = razem(D, a, b); return r >= 0.66 ? 'silna aktywność razem' : r >= 0.33 ? 'umiarkowana aktywność razem' : r >= 0.1 ? 'słaba aktywność razem' : ''; };

@@ -14,7 +14,7 @@ const ZMIANA = 0.1; // część ziaren losowana na nowo w każdym takcie, więc 
 const TAKT = 100; // ms
 // sieć jest w miejscu, kiedy jej udział przekracza 1/7, jak u Yeo i in. 2014 (s:yeo2014-association-multi-network-sensorimotor-isolated)
 const PROG = 1 / 7;
-import { wczytajPolaczenia, plasterParcel, razem, RAZEM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, plasterParcel, razem, razemSlowa, RAZEM, BIALE } from './polaczenia.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -571,7 +571,8 @@ export async function ziarno() {
   function opisParceli(k, st) {
     const wp = wybranaPar(), kody = sieciParceli(k);
     return '<span><b>' + esc(st || nazwaParceli(k)) + '</b></span>' + kody.map((n) => '<span class="wk-kod-dalej"><b style="color:' + KOL[n] + '">' + n + '</b> ' + esc(NAZWA[n] || '') + '</span>').join('')
-      + (wp >= 0 && wp !== k && D.sasiad[wp].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '');
+      + (wp >= 0 && wp !== k && D.sasiad[wp].has(k) ? '<span class="wk-kod-dalej wk-kod-wlokna">włókna</span>' : '')
+      + (wp >= 0 && wp !== k && razemSlowa(D, wp, k) ? '<span class="wk-kod-dalej">' + razemSlowa(D, wp, k) + '</span>' : '');
   }
   const jadroPod = (v, e) => { if (!ATLAS || !v.zywy || tryb === 'polaczenia') return 0; const a = v.allen[komorka(v, e)]; return a && OBJ.RODZAJ[a] === 'gleb' && REG[OBJ.A2R[a] - 1] ? OBJ.A2R[a] : 0; };
   function pokaz(v, e, palec) {
@@ -672,11 +673,11 @@ export async function ziarno() {
     if (!wybor) { const p = PRZEGLAD[tryb === 'platy' || tryb === 'obszary' ? 'platy' : tryb === 'sieci' ? 'sieci' : ''];
       tu.innerHTML = p ? link(p[1], esc(p[0])) : ''; if (karty) karty.hidden = true; return; }
     if (wybor.typ === 'parcela') {
-      // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart; pod nimi klucz barw. Karty jej sieci pod kartą
+      // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart (klucz barw zszedł w przeglądzie 2026-12-06 jako legenda;
+      // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
       if (!D) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
       const kody = sieciParceli(wybor.k), polk = D.meta.parcele[wybor.k][0] ? 'prawa półkula' : 'lewa półkula';
-      tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + polk + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('')
-        + '<span class="at-klucz"><i class="at-klucz-w" aria-hidden="true"></i>włókna<i class="at-klucz-r" aria-hidden="true"></i>aktywność razem</span>';
+      tu.innerHTML = '<span>' + esc(nazwaParceli(wybor.k)) + ', ' + polk + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
       const lista = [];
       kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
