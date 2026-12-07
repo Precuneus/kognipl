@@ -3,12 +3,13 @@
 // półkulę. Każde pole siatki Atlasu i każdy punkt powierzchni 3D nosi parcelę, w której leży; każda parcela ma partnerów włókien i to,
 // jak blisko jej aktywność idzie z aktywnością każdej innej. Plik liczy `polaczenia.py` w potoku rysunków Atlasu; wczytuje się raz, kiedy
 // czytelnik pierwszy raz otworzy tryb Połączenia, a przekroje i mózg w 3D biorą tę samą obietnicę.
+import { rozpakuj } from './zgodnosc.js';
 let obietnica = null;
 
 async function gz(url) {
   const r = await fetch(url);
-  if (!r.ok || !('DecompressionStream' in window)) throw new Error(url);
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if (!r.ok) throw new Error(url);
+  return rozpakuj(r);
 }
 
 export function wczytajPolaczenia(url) {

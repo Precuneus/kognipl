@@ -527,6 +527,8 @@ html.roj-cicho .roj-t{opacity:1;transform:none;transition:none}
 // Mapy nie czyta się z canvasu, bo Safari zaszumia getImageData (ochrona przed fingerprintingiem) i psuje etykiety.
 // Ruch przy przewijaniu: każdy ekran ma swój stan, przejścia przewijają się w obie strony.
 import MS from '../karty/mozg-startowy.json';
+// roundRect tam, gdzie go brakuje (Safari przed 16), zanim cokolwiek narysuje plakietkę pod lupą
+import '../karty/zgodnosc.js';
 // Iskra: jedno oko i jedno życie w wolnych odcinkach dla całej strony (THREADS/WWW/KOGNIPL/ISKRA.md)
 import { rysujSnop, rysujOko, okoKrok } from '../iskra/oko.js';
 import { nowaWolna, wolnaKrok, ziarno } from '../iskra/wolna.js';

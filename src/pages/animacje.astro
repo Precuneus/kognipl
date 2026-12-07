@@ -77,6 +77,7 @@ const opis = 'Postać idzie, sięga po kubek, otwiera szafkę, wstaje z krzesła
 <script>
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { rozpakuj } from '../karty/zgodnosc.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
@@ -113,7 +114,7 @@ const bump = (t, a, rise, fall) => (t < a ? 0 : t < a + rise ? smooth((t - a) / 
 const WERSJA = { mysl_drogi: '20261206', kuchnia: '20261124b', regiony: '20261124b', tracts3: '20261206', petle: '20261206' };   // a file whose content changed takes a new address, so no browser keeps the old one
 async function gz(name) { // the data files are gzip, served beside the page
   const r = await fetch('/images/animacje/' + name + '.bin' + (WERSJA[name] ? '?v=' + WERSJA[name] : '')); if (!r.ok) throw new Error(name);
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  return rozpakuj(r);
 }
 function sciezka(pts) {
   const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1]));
@@ -167,8 +168,10 @@ const U = { uDz: { value: 330 }, uT: { value: 0 }, uPred: { value: uPred }, uMea
 
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
-const rB = new THREE.WebGLRenderer({ canvas: cB, antialias: true, alpha: true });
-const rF = new THREE.WebGLRenderer({ canvas: cF, antialias: true, alpha: true });
+// three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
+function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+const rB = renderer(cB);
+const rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 const sB = new THREE.Scene(), sF = new THREE.Scene();
 const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);

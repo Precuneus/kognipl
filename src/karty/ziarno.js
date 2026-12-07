@@ -15,6 +15,7 @@ const TAKT = 100; // ms
 // sieć jest w miejscu, kiedy jej udział przekracza 1/7, jak u Yeo i in. 2014 (s:yeo2014-association-multi-network-sensorimotor-isolated)
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, plasterParcel, razem, razemSlowa, RAZEM, BIALE } from './polaczenia.js';
+import { rozpakuj } from './zgodnosc.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -64,8 +65,8 @@ function los(seed) {
 // Allena, sieć Yeo), w kolejności y, z, x; przekrój bierze płaszczyznę i odbija ją w linii środkowej, jak dotąd przekroje Cartera
 async function wczytajObjetosc(url) {
   const r = await fetch(url);
-  if (!r.ok || !('DecompressionStream' in window)) throw new Error('objetosc');
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if (!r.ok) throw new Error('objetosc');
+  return rozpakuj(r);
 }
 function plaster(vol, O, pole, p, mm) {
   // czołowy: stałe y, kolumny x obu półkul, wiersze z od góry; poziomy: stałe z, wiersze y od przodu; strzałkowy: stałe x (półkula

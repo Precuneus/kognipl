@@ -118,6 +118,7 @@ const opis = 'Postać bierze kubek z półki, słyszy pytanie, zaczyna „kuf…
 <script>
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { rozpakuj } from '../../karty/zgodnosc.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
@@ -146,7 +147,7 @@ const clamp01 = (u) => Math.min(1, Math.max(0, u));
 const bump = (t, a, rise, fall) => (t < a ? 0 : t < a + rise ? smooth((t - a) / rise) : Math.exp(-(t - a - rise) / fall));
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 async function gz(name) {   // the film's files and the surface it shares with the other scenes stand in /images/animacje/
-  for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin'); if (r.ok) return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); } catch (e) { /* the next folder */ } }
+  for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin'); if (r.ok) return await rozpakuj(r); } catch (e) { /* the next folder */ } }
   throw new Error(name); }
 let pow, drB, ciB;
 try { [pow, drB, ciB] = await Promise.all([gz('powierzchnia'), gz('mowienie_drogi'), gz('mowienie_ciala')]); }
@@ -190,7 +191,9 @@ const aLat = new Float32Array(nv); { const hs = (a, b, c) => { const s = Math.si
 
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
-const rB = new THREE.WebGLRenderer({ canvas: cB, antialias: true, alpha: true }), rF = new THREE.WebGLRenderer({ canvas: cF, antialias: true, alpha: true });
+// three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
+function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+const rB = renderer(cB), rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 rB.localClippingEnabled = true;
 const sB = new THREE.Scene(), sF = new THREE.Scene();

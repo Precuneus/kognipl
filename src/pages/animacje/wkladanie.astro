@@ -87,6 +87,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
 <script>
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { rozpakuj } from '../../karty/zgodnosc.js';
 import O from '../../karty/objetosc.json';
 import { menuScen } from '../../karty/sceny-menu.js';
 
@@ -112,7 +113,7 @@ if (RM) { const b = $('bPlay'); b.classList.add('stoi'); b.querySelector('.at-po
 const NAZWY = ['', ...O.obszary.map((o) => o[1])], RODZAJ = ['', ...O.obszary.map((o) => o[2])];
 async function gz(name, v) { // the data files are gzip, served beside the page; a file whose content changed takes a new address
   const r = await fetch('/images/animacje/' + name + '.bin' + (v ? '?v=' + v : '')); if (!r.ok) throw new Error(name);
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  return rozpakuj(r);
 }
 let pow, dat, tr3;
 try { [pow, dat, tr3] = await Promise.all([gz('powierzchnia'), gz('szlaki'), gz('tracts3', '20261206')]); }
@@ -145,7 +146,9 @@ const VOLLEY = `float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/3.
   float front(float t, float at){ return smoothstep(at - 4.0, at + 4.0, t); }`;   // a volley at one point in ms, and the changed predictions passing it
 
 // ---------- brain view ----------
-const cB = $('cB'), rB = new THREE.WebGLRenderer({ canvas: cB, antialias: true, alpha: true }); rB.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rB.localClippingEnabled = true;
+// three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
+function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+const cB = $('cB'), rB = renderer(cB); rB.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rB.localClippingEnabled = true;
 const sB = new THREE.Scene();
 const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);
 const target = new THREE.Vector3(-26, -36, 4), START_W = new THREE.Vector3(-282, -188, 70), START_N = new THREE.Vector3(-334, -300, 96);   // a little from behind, so the eyes stand clear of the names' left column; on a phone further back

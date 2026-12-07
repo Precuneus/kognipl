@@ -9,6 +9,7 @@
 // górnym torem w prawo, zaskoczenie dolnym w lewo, w rytmie fal na mózgu. Predykcje płyną dalej, kiedy biegnie zaskoczenie (przegląd
 // 2026-11-11: przerwa w predykcjach była twierdzeniem, którego podpis nie stawia). Sieci istotności na rycinie
 // nie ma (jego słowa, 2026-11-11: *remove istotnosci from the picture*): jej kora jest szara, a zaskoczenie nie ma stopnia przy niej.
+import { rozpakuj } from '../../../../karty/zgodnosc.js';
 const NET = [
   null,
   // barwy sieci strony (strona startowa, Atlas, karty): wzrokowa czerwona, czuciowo-ruchowa żółta (przegląd 2026-11-11: rycina miała je
@@ -31,8 +32,8 @@ const bell = (x, s) => Math.exp(-(x * x) / (2 * s * s));
 
 async function wczytaj(url) {
   const r = await fetch(url);
-  if (!r.ok || !('DecompressionStream' in window)) throw new Error(url);
-  const b = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if (!r.ok) throw new Error(url);
+  const b = await rozpakuj(r);
   const n = new DataView(b.buffer).getUint32(0, true);
   let o = 4;
   const pos = new Int16Array(b.buffer.slice(o, o + n * 6)); o += n * 6;

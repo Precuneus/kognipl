@@ -10,6 +10,7 @@
 // `atlas-wybor` na siatce Atlasu).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { rozpakuj } from './zgodnosc.js';
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
@@ -18,8 +19,8 @@ const ZLOTE = '#f0c060'; // zaznaczony obszar
 
 async function gz(url) {
   const r = await fetch(url);
-  if (!r.ok || !('DecompressionStream' in window)) throw new Error(url);
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if (!r.ok) throw new Error(url);
+  return rozpakuj(r);
 }
 // plaster objętości: siatka lewej półkuli odbita w linii środkowej, wiersze od góry (czołowy) albo od przodu (poziomy)
 function plaster(vol, O, pole, p, mm) {
