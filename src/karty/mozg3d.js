@@ -57,6 +57,13 @@ function kontur(a, W, H, prog, x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1) {
   return d;
 }
 
+// bez mózgu w 3D układ Atlasu wraca do kolumny; klasa stoi też na .at-glowny, bo Firefox do wersji 120 (na Windows 7 i 8.1 ostatni jest
+// 115 ESR) nie zna :has() i odrzuca każdą regułę, która go używa, więc układ nie może pytać o dziecko
+function brak3d(el) {
+  el.classList.add('at-3d-brak');
+  el.closest('.at-glowny')?.classList.add('at-bez-3d');
+}
+
 export async function mozg3d(el) {
   const siatka = document.querySelector('.at-grid');
   if (!el || !siatka) return;
@@ -83,9 +90,9 @@ export async function mozg3d(el) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) { el.classList.add('at-3d-brak'); return; }
+  } catch (e) { brak3d(el); return; }
   let vol, pow;
-  try { [vol, pow] = await Promise.all([gz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { el.classList.add('at-3d-brak'); return; }
+  try { [vol, pow] = await Promise.all([gz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el); return; }
 
   const dv = new DataView(pow.buffer);
   const nv0 = dv.getUint32(0, true), nf = dv.getUint32(4, true);

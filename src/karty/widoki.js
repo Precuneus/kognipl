@@ -207,7 +207,7 @@ export function zywy(p) {
     + '<div class="wk-pole"><canvas class="wk-ziarno" aria-hidden="true"></canvas>'
     + '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="wk-linie-zywe" d=""/></svg>'
     + '<div class="wk-kody" aria-hidden="true" hidden></div></div>'
-    + '<figcaption>' + PRZEKROJ[p][0] + '<span class="wk-mm">' + OS_MNI[p] + ' =<input class="wk-mm-pole" data-p="' + p + '" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Położenie ' + PRZEKROJ[p][1] + ' w milimetrach MNI, oś ' + OS_MNI[p] + '">mm</span></figcaption></figure>';
+    + '<figcaption class="wk-mm-pod">' + PRZEKROJ[p][0] + '<span class="wk-mm">' + OS_MNI[p] + ' =<input class="wk-mm-pole" data-p="' + p + '" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Położenie ' + PRZEKROJ[p][1] + ' w milimetrach MNI, oś ' + OS_MNI[p] + '">mm</span></figcaption></figure>';
 }
 // oś MNI, wzdłuż której przesuwa się przekrój: strzałkowy x (od lewej do prawej), czołowy y (od tyłu do przodu), poziomy z (od dołu do góry)
 const OS_MNI = { strzalkowy: 'x', czolowy: 'y', poziomy: 'z' };

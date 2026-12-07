@@ -10,9 +10,11 @@ interface Props {
   activePage?: string;
   rocznik?: string;
   description?: string;
+  // klasa strony na body: Firefox do wersji 120 nie zna :has(), więc strona nazywa się sama, zamiast żeby CSS pytał o jej dziecko
+  klasa?: string;
 }
 
-const { title = 'kogni.pl', activePage = '', rocznik = '', description = '' } = Astro.props;
+const { title = 'kogni.pl', activePage = '', rocznik = '', description = '', klasa } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
@@ -56,7 +58,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     })();
   </script>
 </head>
-<body>
+<body class={klasa}>
 
 <ZgodaLicznik />
 

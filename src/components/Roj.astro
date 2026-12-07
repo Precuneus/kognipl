@@ -147,7 +147,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   + `<path class="linie" d="M27 116 C46 123 70 122 89 113 M47 121 C46 142 48 160 46 184"/><circle class="linie" cx="46.8" cy="146" r="2"/><circle class="linie" cx="47" cy="166" r="2"/>`
   + `<ellipse class="twarz" cx="39" cy="36" rx="7.5" ry="12" transform="rotate(-12 39 36)"/><ellipse class="linie" cx="42" cy="108" rx="5" ry="6.5" transform="rotate(-25 42 108)"/></svg>`;
 ---
-<Base title={title} activePage={story ? 'story' : ''} description={description}>
+<Base title={title} activePage={story ? 'story' : ''} description={description} klasa="roj-strona">
 <!-- przełącznik animacji (jego słowo, 2026-10-22): wybór czytelnika wygrywa z ustawieniem systemu; klasa staje na html, zanim ruszy skrypt strony -->
 <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
 <canvas class="roj-plotno" aria-hidden="true"></canvas>
@@ -241,11 +241,11 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
 <script is:inline type="application/json" id="roj-platy" set:html={JSON.stringify(PLATY_D)}></script>
 
 <style is:global>
-body:has(.roj){background:#000}
+body.roj-strona{background:#000}
 /* przejście ze strony startowej na stronę historii i z powrotem: przeglądarka przenika jedną w drugą (jego słowo, 2026-12-05) */
 @view-transition{navigation:auto}
-body:has(.roj) .rocznik-head,body:has(.roj) .site-footer{position:relative;z-index:1}
-body:has(.roj) .site-footer::before{display:none}
+body.roj-strona .rocznik-head,body.roj-strona .site-footer{position:relative;z-index:1}
+body.roj-strona .site-footer::before{display:none}
 .roj-plotno{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .roj-plotno.roj-iskra{z-index:3}
 .roj{position:relative;z-index:1;--kosc:#ece6da;--mgla:#b3aa9b;--zloto:#f0c060}
@@ -271,8 +271,8 @@ body:has(.roj) .site-footer::before{display:none}
 html.roj-blok{overscroll-behavior:none}
 /* po kliknięciu Story nagłówek z logo i menu zostaje na górze ekranu, a znika dopiero przy przewinięciu w dół
    (jego słowo, 2026-11-02, o logo; 2026-11-16: *story should keep the menu above after clicking, it should disappear only when the page is scrolled down*) */
-body:has(.roj) .rocznik-head.roj-glowa-trzyma{position:sticky;top:0;z-index:20;transition:opacity .35s ease}
-body:has(.roj) .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
+body.roj-strona .rocznik-head.roj-glowa-trzyma{position:sticky;top:0;z-index:20;transition:opacity .35s ease}
+body.roj-strona .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
 /* na telefonie nazwy sieci spod mózgu gasną przy wejściu w historię, zanim przejadą pod przytrzymanym menu (render 2026-11-16) */
 .roj-wchodzi .roj-sieci-lista{opacity:0;pointer-events:none;transition:opacity .25s ease}
 /* przełącznik animacji w prawym górnym rogu, na wysokości logo; stoi na ekranie przez całą historię (jego słowo, 2026-10-22) */
@@ -291,8 +291,9 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 /* dymek sieci: jak dymek splotu na Płótnie, dwa kółka od klikniętego miejsca do ramki w kolorze sieci (2026-10-23) */
 .roj-dymek-w{position:fixed;inset:0;z-index:15;pointer-events:none}
 .roj-dymek-w[hidden]{display:none}
-.roj-dymek{position:absolute;width:300px;box-sizing:border-box;padding:16px 18px 14px;background:#16140f;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:2px;box-shadow:0 14px 40px rgba(0,0,0,.65);pointer-events:auto;font-family:Brygada,serif;text-align:left;animation:dymekIn .25s ease-out both}
-.roj-dymek-b{position:absolute;border-radius:50%;box-sizing:border-box;background:#16140f;border:1.5px solid color-mix(in srgb,var(--c) 75%,transparent);animation:dymekIn .25s ease-out both}
+/* przed każdym color-mix() zwykły kolor: Chrome do wersji 110 (na Windows 7 ostatni jest 109) odrzuca color-mix() i bez tego dymek zostaje bez krawędzi */
+.roj-dymek{position:absolute;width:300px;box-sizing:border-box;padding:16px 18px 14px;background:#16140f;border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:2px;box-shadow:0 14px 40px rgba(0,0,0,.65);pointer-events:auto;font-family:Brygada,serif;text-align:left;animation:dymekIn .25s ease-out both}
+.roj-dymek-b{position:absolute;border-radius:50%;box-sizing:border-box;background:#16140f;border:1.5px solid var(--c);border:1.5px solid color-mix(in srgb,var(--c) 75%,transparent);animation:dymekIn .25s ease-out both}
 .roj-dymek-kod{margin:0;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
 .roj-dymek-t{margin:2px 0 0;font-family:var(--font-display);font-weight:500;font-size:25px;line-height:1.15;color:#e2ddd4}
 .roj-dymek-p{margin:10px 0 0;font-size:13.5px;font-weight:300;line-height:1.6;color:#e2ddd4}
@@ -449,7 +450,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 /* osnowy: u góry tekst i postacie, na dole nici */
 .roj-st.poziom{display:block;height:440vh;padding:0}
 .roj-tor{position:absolute;top:0;left:0;height:100%;width:300vw;display:flex;will-change:transform}
-.roj-slowo-osn{position:absolute;transform:translateX(-50%);font:300 14px var(--font-body);letter-spacing:.02em;color:color-mix(in srgb,var(--k) 78%,#cfc6b6);white-space:nowrap;opacity:0;transition:color .4s ease,text-shadow .4s ease;will-change:transform,opacity}
+.roj-slowo-osn{position:absolute;transform:translateX(-50%);font:300 14px var(--font-body);letter-spacing:.02em;color:#cfc6b6;color:color-mix(in srgb,var(--k) 78%,#cfc6b6);white-space:nowrap;opacity:0;transition:color .4s ease,text-shadow .4s ease;will-change:transform,opacity}
 .roj-slowo-osn.lit{color:var(--k);text-shadow:0 0 10px var(--k),0 0 20px var(--k)}
 .roj-slowo-osn .zn{display:inline-block}
 .roj-st.poziom{--mh:12.5vh}
@@ -1100,7 +1101,9 @@ if (SIECI_L.length) DN[SIECI_L[(DZIEN() * SIECI_L.length) | 0]] *= 3;
 const TEMPO = .8 + .45 * DZIEN(), ZDRADZA = .3 + .4 * DZIEN(), BUDZ = ['powoli', 'zryw', 'ziewa', 'juz'][(DZIEN() * 4) | 0];
 // jak długo patrzy na stojący kursor, zanim przywyknie, i co ile oddycha mózg; losowane po wszystkim, co dzień losował przedtem,
 // więc reszta jej dnia zostaje ta sama
-const PATRZY = (1100 + 1500 * DZIEN()) * TEMPO, ODDECH_CO = 22000 + 14000 * DZIEN();
+// oddech co 40 do 54 s dnia, do tego do 6 s losu przy każdym, więc ta sama klasa nie wraca przed 40 s (jego słowa, 2026-12-07: *at least
+// 40 seconds between the same animation repeats*; przedtem co 22 do 36 s)
+const PATRZY = (1100 + 1500 * DZIEN()) * TEMPO, ODDECH_CO = 40000 + 14000 * DZIEN(), ODD_ODSTEP = 40000;
 // zabawy z 2026-12-03: rozbieranie mózgu i gra za jej światłem; ich wagi dzień losuje po wszystkim, co losował przedtem
 for (const [m, w] of [['rozbiera', .12], ['wskazuje', .11]] as [string, number][]) DW[m] = w * Math.exp(.7 * gaus(DZIEN));
 // zabawa z 2026-12-06: mózg patrzy na czytelnika jej okiem; waga losowana po wszystkim, co dzień losował przedtem
@@ -1173,7 +1176,7 @@ const ODD_KLASY: Record<string, number> = { fala: .4, nici: .35, puls: .25 }, OD
 const garb = (t: number, a: number, w: number, d: number) => (t < a ? 0 : t < a + w ? sm((t - a) / w) : Math.exp(-(t - a - w) / d));
 // ciepło i chłód wartości: blade, poza barwami sieci i poza złotem Iskry
 const ODD_CIEPLO = [255, 214, 172], ODD_CHLOD = [178, 206, 236];
-const ODD: any = { t0: 0, nast: 0, v: 0, n: 0, hop: false, env: new Float32Array(10), lim: 0, gx: 0, gy: 0, gw: 0, sx: 0, sy: 0, sw: 0 };
+const ODD: any = { t0: 0, nast: 0, kon: -1e9, v: 0, n: 0, hop: false, env: new Float32Array(10), lim: 0, gx: 0, gy: 0, gw: 0, sx: 0, sy: 0, sw: 0 };
 function oddech(now: number, start: boolean) {
   if (!ODD.t0) {
     if (!ODD.nast) { if (start && ST.ph === 'bada') ODD.nast = now + 2500; return; }
@@ -1192,7 +1195,7 @@ function oddech(now: number, start: boolean) {
     }
   }
   const t = now - ODD.t0;
-  if (t > (ODD_KON_K[ODD.kl] || ODD_KON)) { ODD.t0 = 0; ODD.env.fill(0); ODD.lim = 0; ODD.gw = 0; ODD.nast = now + ODDECH_CO * (.85 + .3 * Math.random()); return; }
+  if (t > (ODD_KON_K[ODD.kl] || ODD_KON)) { ODD.t0 = 0; ODD.env.fill(0); ODD.lim = 0; ODD.gw = 0; ODD.kon = now; ODD.nast = now + ODDECH_CO + 6000 * Math.random(); return; }
   const wa = .55 + .45 * Math.abs(ODD.v);
   if (ODD.kl === 'nici') {
     // źródła naraz, potem trzy nici, każda w swoim tempie; końce nici gasną razem
@@ -1426,7 +1429,9 @@ addEventListener('pointermove', (ev) => {
     if (n - q.t > 260) continue;
     const blad = Math.hypot(x - q.x, y - q.y) / (24 + .06 * q.v);
     PRZ.P += ((blad < 1 ? 1 : 0) - PRZ.P) * .08;
-    if (blad > 2 && q.v > 220 && n - PRZ.zask > 380) zaskoczMozg(x, y, n);
+    // fala zaskoczenia najwyżej raz na 40 s (jego słowa, 2026-12-07; przedtem co 380 ms); światło sieci wzrokowej pod nieprzewidzianym
+    // kursorem zostaje, bo idzie za kursorem, a nie biegnie jako animacja
+    if (blad > 2 && q.v > 220 && n - PRZ.zask > ODD_ODSTEP) zaskoczMozg(x, y, n);
   }
   PRZ.kol.push({ t: n, x: x + PRZ.vx * .15, y: y + PRZ.vy * .15, v: Math.hypot(PRZ.vx, PRZ.vy) });
   PRZ.x = x; PRZ.y = y; PRZ.t = n;
@@ -1699,8 +1704,9 @@ function spogladaCel(now: number, u: number): any {
     // spokój: najpierw pytanie, potem ufność, potem rozgląda się
     const tq = now - Math.max(MYSZ.ts + 1400, Z.tk + 200);
     if (tq < 1300) { s = 2.35; m = { pd: 1.15, lid: 1, joy: 0, gora: .3, dol: 0, skos: .85 }; }
-    // nici raz na każdy spoczynek kursora, a bez kursora raz na zabawę, żeby mózg nie świecił co chwilę
-    else if (!ODD.t0 && Z.odRest !== MYSZ.ts && !(Z.dtT && now >= Z.dtT && now < Z.dtT + 550)) { ODD.wymus = 'nici'; ODD.nast = now; Z.odRest = MYSZ.ts; }
+    // nici raz na każdy spoczynek kursora, a bez kursora raz na zabawę, żeby mózg nie świecił co chwilę; i nie wcześniej niż 40 s po
+    // poprzednim oddechu albo poprzednich niciach, a po nich oddech znowu czeka swoje (jego słowa, 2026-12-07)
+    else if (!ODD.t0 && now - ODD.kon >= ODD_ODSTEP && Z.odRest !== MYSZ.ts && !(Z.dtT && now >= Z.dtT && now < Z.dtT + 550)) { ODD.wymus = 'nici'; ODD.nast = now; Z.odRest = MYSZ.ts; }
     else if (ODD.t0 && ODD.kl === 'nici') {
       // Nic nie przychodzi, a mózg patrzy: biegną trzy nici z wczesnych warstw, nerw razem z siecią wzrokową, a jej twarz idzie za nimi, kiedy
       // dochodzą (jego słowo, 2026-12-07: *ok*; przedtem uśmiech i powolne mrugnięcie w ustalonej chwili, a oddech czekał na koniec zabawy).

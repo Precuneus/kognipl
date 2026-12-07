@@ -106,7 +106,7 @@ body:has(.rocznik),body:has(.sieci),body:has(.wi),body:has(.wk),body:has(.sym){b
 .sieci-svg.has-on .nl.on{opacity:1}
 .sieci-legend{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:4px 12px}
 .sieci-legend button{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;background:none;border:1px solid transparent;border-radius:2px;padding:9px 12px;color:inherit;font:inherit;cursor:pointer;transition:background .18s ease,border-color .18s ease}
-.sieci-legend button:hover,.sieci-legend button.on{background:rgba(255,255,255,0.035);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.sieci-legend button:hover,.sieci-legend button.on{background:rgba(255,255,255,0.035);border-color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
 .sieci-legend button[aria-pressed="true"]{border-color:var(--c)}
 .sieci-legend button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .sieci-sw{flex:0 0 14px;height:14px;margin-top:6px;border-radius:50%;background:var(--c)}

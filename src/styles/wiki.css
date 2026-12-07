@@ -8,7 +8,8 @@
 .wk-col{display:flex;flex-direction:column;gap:24px;min-width:0}
 .wk-box{--fade:#16140f;background:#16140f;border:0;border-radius:2px;padding:20px 24px}
 .wk-box h2{margin:0 0 10px;font-size:15px;font-weight:400;font-style:italic;color:#a09888}
-.wk-mysl{border-color:color-mix(in srgb,var(--ink) 50%,transparent);padding:26px 30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+/* przed każdym color-mix() zwykły kolor dla Chrome do wersji 110 (na Windows 7 ostatni jest 109), który color-mix() odrzuca */
+.wk-mysl{border-color:var(--ink);border-color:color-mix(in srgb,var(--ink) 50%,transparent);padding:26px 30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .wk-mysl h2{color:var(--ink)}
 .wk-mysl h1,.wk-mysl .wk-h1{margin:0;font-family:Poltawski,serif;font-style:italic;font-weight:500;font-size:44px;line-height:1.12;color:#e2ddd4}
 /* tytuł karty w Atlasie jest h2 pod tytułem Atlasu, więc zrzuca krój etykiet pudełek */
@@ -104,18 +105,20 @@
 /* na komputerze mózg w 3D leży pod wszystkim na całą szerokość strony, bez pudełka (jego słowa, 2026-11-11: *the 3d view should be to the
    entire width of the side!!! ... do not box it*), a kolumna przekrojów stoi przy prawym brzegu; mózg w widoku startowym mieści się
    w polu z lewej (`mozg3d.js`, `pole`); scena ma wysokość ekranu pod menu i wierszem tytułu */
+/* .at-bez-3d stawia `mozg3d.js`, kiedy mózgu w 3D nie ma; nie :has(.at-3d-brak), bo Firefox do wersji 120 odrzuca regułę z :has() i Atlas
+   rozjeżdżał się na Windows 7 */
 @media (min-width:1000px){
 .at-glowny .at-3d{--pas-g:0px;--pas-p:0px;--pas-d:0px;--pas-l:0px}
 .at-glowny .at-3d-pas{display:none}
-.at-glowny:not(:has(.at-3d-brak)){display:block;position:relative;height:clamp(540px,calc(100vh - 210px),800px)}
-.at-glowny:not(:has(.at-3d-brak)) .at-3d{position:absolute;inset:0;height:auto}
-.at-glowny:not(:has(.at-3d-brak)) .at-3d-scena{top:0;bottom:0;right:auto;left:calc(50% - 50vw);width:100vw}
+.at-glowny:not(.at-bez-3d){display:block;position:relative;height:clamp(540px,calc(100vh - 210px),800px)}
+.at-glowny:not(.at-bez-3d) .at-3d{position:absolute;inset:0;height:auto}
+.at-glowny:not(.at-bez-3d) .at-3d-scena{top:0;bottom:0;right:auto;left:calc(50% - 50vw);width:100vw}
 /* kolumna przepuszcza wskaźnik przez puste miejsca do mózgu pod nią */
-.at-glowny:not(:has(.at-3d-brak)) .at-kol{position:absolute;top:0;bottom:0;right:0;z-index:4;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:10px;box-sizing:border-box;width:auto;pointer-events:none}
-.at-glowny:not(:has(.at-3d-brak)) .at-blok{pointer-events:auto}
-.at-glowny:not(:has(.at-3d-brak)) .at-3d-start{left:0;right:auto}
-.at-glowny:not(:has(.at-3d-brak)) .at-3d-start::after{left:0;right:auto}
-.at-glowny:not(:has(.at-3d-brak)) .at-mozdzek{left:44px;right:auto}
+.at-glowny:not(.at-bez-3d) .at-kol{position:absolute;top:0;bottom:0;right:0;z-index:4;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:10px;box-sizing:border-box;width:auto;pointer-events:none}
+.at-glowny:not(.at-bez-3d) .at-blok{pointer-events:auto}
+.at-glowny:not(.at-bez-3d) .at-3d-start{left:0;right:auto}
+.at-glowny:not(.at-bez-3d) .at-3d-start::after{left:0;right:auto}
+.at-glowny:not(.at-bez-3d) .at-mozdzek{left:44px;right:auto}
 }
 /* suwak cięcia: tor z dwiema gałkami, mózg zostaje między nimi i ten odcinek toru świeci; końce nazwane. Suwaki stoją wokół mózgu w 3D
    (jego słowa, 2026-11-16: *make the suwaki above, below, and to the right of the brain in 3d*): pudełko suwaka to jego tor od końca do
@@ -208,7 +211,7 @@
 @media (min-width:721px) and (max-width:999px){.at-mozdzek{bottom:-36px}}
 /* przypięte struktury: chipy w kroju znaczników, kropka w barwie bryły; nowy obszar do przypięcia w przerywanej ramce */
 .at-przypiete{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex:0 0 100%;order:0}
-.at-przypiete[hidden],.at-glowny:has(.at-3d-brak) .at-przypiete{display:none}
+.at-przypiete[hidden],.at-glowny.at-bez-3d .at-przypiete{display:none}
 .at-pin{display:inline-flex;align-items:stretch;border:1px solid rgba(226,200,150,.45);border-radius:2px;background:rgba(14,13,11,.75)}
 .at-pin button,.at-pin-nowy{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;font:500 12.5px/1 Brygada,serif;color:#e2ddd4;background:none;border:0;border-radius:2px;padding:6px 6px 6px 11px;cursor:pointer}
 .at-pin .at-pin-x{padding:6px 11px 6px 4px;font-size:15px;color:#cfc8bb}
@@ -223,7 +226,7 @@
 .at-pin button:focus-visible::after,.at-pin-nowy:focus-visible::after{opacity:1}
 /* na komputerze w lewym górnym rogu sceny, bo z prawej stoi kolumna przekrojów; chip do przypięcia stoi zawsze na górze, w tym samym
    miejscu, a przypięte pod nim (render 2026-11-15) */
-@media (min-width:1000px){.at-glowny:not(:has(.at-3d-brak)) .at-przypiete{position:absolute;top:48px;left:0;z-index:3;flex-direction:column;align-items:flex-start;justify-content:flex-start}}
+@media (min-width:1000px){.at-glowny:not(.at-bez-3d) .at-przypiete{position:absolute;top:48px;left:0;z-index:3;flex-direction:column;align-items:flex-start;justify-content:flex-start}}
 .at-pin,.at-pin-nowy{max-width:100%}.at-pin .at-pin-pokaz{flex:1 1 auto;min-width:0}.at-pin .at-pin-x{flex:none}.at-pin button,.at-pin-nowy{text-align:left}
 .at-wl{position:relative;flex:none;display:inline-flex;align-items:center;background:none;border:0;padding:0;margin:0 0 0 4px;cursor:pointer}
 .at-wl::before{content:'';position:absolute;inset:-12px -5px}
@@ -269,7 +272,7 @@
 .wk-kody .wk-kod-dalej{color:#b3ab9e}
 .wk-widok figcaption{margin:4px 0 0;text-align:center;font-size:13px;color:#8f877a}
 /* współrzędna stoi pod podpisem przekroju: wąski przekrój strzałkowy nie mieści obu w jednym wierszu */
-.wk-widok figcaption:has(.wk-mm){flex-direction:column;align-items:center}
+.wk-widok figcaption.wk-mm-pod{flex-direction:column;align-items:center}
 .wk-mm{display:block;white-space:nowrap}
 .wk-mm-pole{width:2.6em;margin:0 3px;padding:0 1px;font:inherit;color:#d8cfbf;text-align:center;background:transparent;border:0;border-bottom:1px dashed #8f877a;border-radius:0}
 .wk-mm-pole:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
@@ -292,7 +295,7 @@
 /* Astro zjada spację między </a> a {…}, więc odstęp czasu filmu od tytułu daje margines (przegląd 2026-11-19) */
 .wk-meta{color:#a09888;margin-left:.4em}
 .wk-chips{display:flex;flex-wrap:wrap;gap:8px}
-.wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:2px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:2px;border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
 .wk-do-atlasu-gora{display:none}
 @media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.wk{margin:0 20px;padding:var(--pod-naglowkiem) 0 64px;max-width:none}.wk-do-atlasu-gora{display:block;margin:14px 0 0}.wk-do-atlasu-dol{display:none}.wk-mysl h1,.wk-mysl .wk-h1{font-size:34px}.wk-box{padding:18px 18px}}
