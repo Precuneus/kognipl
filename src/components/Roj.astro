@@ -1119,6 +1119,8 @@ const BUDZ_T: any = {
   ziewa: { mrug: [1200, 1800, 3000], drzy: [1900, 2900], oko: 3150, otw: 650, ciag: 3600, sq: -.38, snop: 3800, leci: 4600 },
 };
 const MW: any = { ...DW }, NW: any = { ...DN };
+// koniec każdej zabawy i zabawy, które zapalają mózg (zegar światła przy ODD)
+const ZAB_KON: Record<string, number> = {}, ZAB_SWIATLA = ['spoglada', 'wskazuje'];
 // długość każdej zabawy w ms, zanim tempo dnia ją rozciągnie albo skróci; wycieczka liczy się po 600 ms na sieć
 const DLUG: any = { rozbiera: 9600, wskazuje: 6200, swieci: 2600, ciagnie: 3200, stuka: 2600, bada: 3400, siada: 3000, krazy: 3600, zbiera: 3800, dmucha: 2700, nurkuje: 7600, okraza: 6400, unosi: 5600, kreci: 3600, zapala: 4400, latarnia: 7600, laczy: 3000, drzemie: 3600, kolo: 6400, lupa: 5600, spoglada: 8400, zawody: 11000, zmiana: 9000 };
 // ile stuknięć albo fal w zabawie: losowane za każdym razem z wag (jego słowa, 2026-11-18: *vary also the number of ripples. now its
@@ -1178,13 +1180,18 @@ const ODD_KLASY: Record<string, number> = { fala: .4, nici: .35, puls: .25 }, OD
 const garb = (t: number, a: number, w: number, d: number) => (t < a ? 0 : t < a + w ? sm((t - a) / w) : Math.exp(-(t - a - w) / d));
 // ciepło i chłód wartości: blade, poza barwami sieci i poza złotem Iskry
 const ODD_CIEPLO = [255, 214, 172], ODD_CHLOD = [178, 206, 236];
-const ODD: any = { t0: 0, nast: 0, kon: -1e9, v: 0, n: 0, hop: false, env: new Float32Array(10), lim: 0, gx: 0, gy: 0, gw: 0, sx: 0, sy: 0, sw: 0 };
+// Zegar światła (jego słowa, 2026-12-07: *why the starting animation includes the lighting of the brain networks within the first 10 seconds?
+// stop starting from this, review the probabilistic rules and redesign them*; przedtem pierwszy oddech 2,5 s po wylądowaniu Iskry, a nici
+// oka i fala zaskoczenia nie miały zegara przed pierwszym światłem). Wszystko, co mózg zapala sam, oddech w każdej klasie, nici oka i fala
+// zaskoczenia, przychodzi najwcześniej 40 s po poprzednim takim świetle, a pierwsze 40 s po otwarciu strony nic się samo nie zapala.
+// ODD.kon to koniec ostatniego światła, na starcie chwila otwarcia strony; oddech liczy swoje 40 do 60 s od niego.
+const ODD: any = { t0: 0, nast: 0, kon: performance.now(), otw: performance.now(), v: 0, n: 0, hop: false, env: new Float32Array(10), lim: 0, gx: 0, gy: 0, gw: 0, sx: 0, sy: 0, sw: 0 };
 function oddech(now: number, start: boolean) {
   if (!ODD.t0) {
-    if (!ODD.nast) { if (start && ST.ph === 'bada') ODD.nast = now + 2500; return; }
+    if (!ODD.nast) { if (start && ST.ph === 'bada') ODD.nast = Math.max(now, ODD.kon) + ODDECH_CO + 6000 * Math.random(); return; }
     if (now < ODD.nast || !start || CICHO || ST.ph !== 'bada' || (KLv > .01 && !ODD.nagroda)) return;
     // nie razem z wycieczką Iskry, z rozbieraniem, z chowaniem ani z siecią, która zapala się sama; nagroda w grze rusza od razu
-    if (!ODD.nagroda && !ODD.wymus && (['wycieczka', 'rozbiera', 'chowasie', 'spoglada', 'zawody', 'zmiana'].includes(ST.mode) || Math.abs((ST.zaskT || 0) - now) < 3000)) { ODD.nast = now + 3000; return; }
+    if (!ODD.nagroda && !ODD.wymus && (['wycieczka', 'rozbiera', 'chowasie', 'spoglada', 'zawody', 'zmiana', 'wskazuje'].includes(ST.mode) || Math.abs((ST.zaskT || 0) - now) < 3000)) { ODD.nast = now + 3000; return; }
     // nagroda w grze za jej światłem to zawsze fala, bo gra uczy szeregu
     ODD.kl = ODD.wymus || (ODD.nagroda ? 'fala' : losujZ(ODD_KLASY, Object.keys(ODD_KLASY)));
     ODD.mocna = !!ODD.nagroda; ODD.nagroda = false;
@@ -1415,6 +1422,8 @@ function zaskoczMozg(x: number, y: number, now: number) {
   STX.rip3.push({ X: z.X, Y: z.Y, Z: z.Z, n: 2, t0: now }, { X: c.X, Y: c.Y, Z: c.Z, n: 8, t0: now + 320 });
   if (ST.ph === 'bada') ST.zask = { p: c, t: now + 320 };
   PRZ.zask = now; PRZ.P *= .3; kick();
+  // fala trwa około sekundy; po niej zegar światła rusza od nowa, a oddech czeka swoje 40 do 60 s
+  ODD.kon = now + 1200; ODD.nast = Math.max(ODD.nast, ODD.kon + ODDECH_CO + 6000 * Math.random());
 }
 addEventListener('pointermove', (ev) => {
   if (ev.pointerType !== 'mouse') return;
@@ -1433,7 +1442,7 @@ addEventListener('pointermove', (ev) => {
     PRZ.P += ((blad < 1 ? 1 : 0) - PRZ.P) * .08;
     // fala zaskoczenia najwyżej raz na 40 s (jego słowa, 2026-12-07; przedtem co 380 ms); światło sieci wzrokowej pod nieprzewidzianym
     // kursorem zostaje, bo idzie za kursorem, a nie biegnie jako animacja
-    if (blad > 2 && q.v > 220 && n - PRZ.zask > ODD_ODSTEP) zaskoczMozg(x, y, n);
+    if (blad > 2 && q.v > 220 && n - PRZ.zask > ODD_ODSTEP && n - ODD.kon >= ODD_ODSTEP && !ODD.t0) zaskoczMozg(x, y, n);
   }
   PRZ.kol.push({ t: n, x: x + PRZ.vx * .15, y: y + PRZ.vy * .15, v: Math.hypot(PRZ.vx, PRZ.vy) });
   PRZ.x = x; PRZ.y = y; PRZ.t = n;
@@ -1444,7 +1453,7 @@ addEventListener('pointermove', (ev) => {
 addEventListener('pointerup', () => { if (TUG.on) tugPusc(performance.now()); TUG.arm = null; });
 // przed rysowaniem punktów: światło sieci wzrokowej przy ruchu kursora, którego mózg jeszcze nie przewiduje
 function klatkaNowych(now: number) {
-  PRZ.tlum = MYSZ.typ === 'mouse' && now - MYSZ.t < 350 && !OBROT.drag && !TUG.on && KLv < .01 && !CICHO && MOZG_AKT ? .55 * cl(1 - PRZ.P / .85) * LD.w : 0;
+  PRZ.tlum = MYSZ.typ === 'mouse' && now - MYSZ.t < 350 && !OBROT.drag && !TUG.on && KLv < .01 && !CICHO && MOZG_AKT ? .55 * cl(1 - PRZ.P / .85) * LD.w * cl((now - ODD.otw - ODD_ODSTEP) / 4000) : 0;
   PRZ.kx = MYSZ.x; PRZ.ky = MYSZ.y;
 }
 // punkt sieci n na mózgu ekranu startowego; blisko poprzedniego, gdy blisko > 0
@@ -1752,7 +1761,15 @@ function startTryb(now: number) {
   const NWW: any = {}; for (const n of ns) NWW[n] = (NW[n] || 0) * (.35 + (WIDZ[n] || 0));
   ST.n = zask ? ST.nast : +losujZ(NWW, ns.map(String)) || ns[0] || SIECI_L[0];
   for (const n in WIDZ) WIDZ[n] *= .35;
-  const tryby = zask ? ['bada', 'swieci', 'stuka', 'lupa', 'krazy', 'zapala'] : Object.keys(MW).filter((m) => m !== ST.poprz);
+  // każda zabawa wraca najwcześniej 40 s po swoim końcu, a zabawy, które zapalają mózg, oko i gra za jej światłem, przychodzą tylko wtedy,
+  // kiedy zegar światła pozwala (jego słowa, 2026-12-07, jak przy zegarze światła; przedtem odpadała tylko zabawa poprzednia, więc każda
+  // mogła wrócić po jednej innej, kilka sekund później)
+  if (ST.poprz) ZAB_KON[ST.poprz] = now;
+  const swiatlo = !ODD.t0 && now - ODD.kon >= ODD_ODSTEP;
+  const wolna = (m: string) => (MW[m] || 0) > 0 && now - (ZAB_KON[m] ?? -1e9) >= ODD_ODSTEP && (swiatlo || !ZAB_SWIATLA.includes(m));
+  let tryby = (zask ? ['bada', 'swieci', 'stuka', 'lupa', 'krazy', 'zapala'] : Object.keys(MW)).filter(wolna);
+  // gdyby odpoczywały wszystkie, wraca ta, która odpoczywa najdłużej
+  if (!tryby.length) tryby = Object.keys(MW).filter((m) => (MW[m] || 0) > 0 && !ZAB_SWIATLA.includes(m)).sort((x, y) => (ZAB_KON[x] ?? -1e9) - (ZAB_KON[y] ?? -1e9)).slice(0, 1);
   WSK.gra = false; WSK.i = 0; WSK.cel = 0;
   // spokojna ręka czytelnika usypia Iskrę: drzemka waży pięć razy więcej
   ST.mode = losujZ(spokojna(now) ? { ...MW, drzemie: (MW.drzemie || .02) * 5 } : MW, tryby); ST.poprz = ST.mode; ST.nast = 0;
@@ -1843,6 +1860,8 @@ function startTryb(now: number) {
     }
   }
   // zabawa, która ustąpiła innej (kręcenie, kołowrotek albo nurkowanie zaraz po obrocie przez czytelnika), bierze długość tej innej
+  // zabawa, na którą wybraną zamieniono, też czeka swoje 40 s; w zamian krąży albo bada, jak w każdym zastępstwie
+  if (ST.mode !== wybrana && now - (ZAB_KON[ST.mode] ?? -1e9) < ODD_ODSTEP) ST.mode = ['krazy', 'bada'].find((m) => now - (ZAB_KON[m] ?? -1e9) >= ODD_ODSTEP) || 'krazy';
   if (ST.mode !== wybrana) { if (ST.mode !== 'stuka') ST.mt = now + dlugosc(ST.mode, ns.length); ST.poprz = ST.mode; }
   if (ST.mode === 'lupa') {
     // szkło i znacznik pod nim zostają nad dolnym brzegiem mózgu, więc na telefonie nie zachodzą na nazwy sieci pod mózgiem
