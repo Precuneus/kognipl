@@ -57,7 +57,7 @@ export function rysujOko(g, I, A, cicho) {
   g.restore();
   if (wiecz) {
     g.beginPath(); g.arc(0, 0, r * 1.75 + r * .2, 0, 6.283); g.clip();
-    g.globalAlpha = .92 * A; g.strokeStyle = '#f0c060'; g.lineWidth = r * .3; g.lineCap = 'round';
+    g.globalAlpha = .92 * A; g.strokeStyle = '#f0c060'; g.lineWidth = r * .4; g.lineCap = 'round';
     if (gT > .02 || Math.abs(sk) > .02) { g.beginPath(); gorna(); g.stroke(); }
     if (gB > .02) { g.beginPath(); dolna(); g.stroke(); }
   }
@@ -71,7 +71,7 @@ export function okoKrok(I, c, dt, now, o) {
   const v = Math.hypot(I.vx, I.vy), cicho = o.cicho, WS = o.wstecz || 0;
   if (I.bi > .1) { ang = I.bang; amt = 1; }
   else if (v > 60) { ang = Math.atan2(I.vy, I.vx); amt = Math.min(1, v / 420); }
-  else if (c.gaze !== undefined) { ang = c.gaze; amt = .8; }
+  else if (c.gaze !== undefined) { ang = c.gaze; amt = c.gazeAmt ?? .8; }
   if (WS > .05 && I.bi < .3) { ang = c.id === 'osnowy' ? 0 : -Math.PI / 2; amt = Math.max(amt, .9 * WS); }
   const m = c.mood || { pd: 1, lid: 1 };
   if (c.id === 'dom' || c.id === 'wiki') amt = 0;
@@ -98,7 +98,11 @@ export function okoKrok(I, c, dt, now, o) {
   const ciek = c.skala ? 1 : 1 + .5 * Math.max(0, (m.pd || 1) - 1.05);
   const cel = (c.skala || 1) * ciek * (1 - .14 * I.splosz);
   // cel ze sprężyną (c.sprez) dochodzi do rozmiaru z przestrzeleniem i wraca, jak żywe oko, które się wybałusza albo kurczy
-  if (c.sprez && !cicho) { I.skV = (I.skV || 0) + ((cel - I.skala) * 70 - (I.skV || 0) * 9) * dt; I.skala += I.skV * dt; }
+  if (c.sprez && !cicho) {
+    // c.sprez może podać sztywność: twarde wybałuszenie (180), miękkie puszczenie (35); tłumienie zawsze to samo, z przestrzeleniem
+    const kS = typeof c.sprez === 'number' ? c.sprez : 70;
+    I.skV = (I.skV || 0) + ((cel - I.skala) * kS - (I.skV || 0) * 2 * Math.sqrt(kS) * .54) * dt; I.skala += I.skV * dt;
+  }
   else { I.skV = 0; I.skala += (cel - I.skala) * kr(5); }
 }
 
