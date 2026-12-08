@@ -1,0 +1,844 @@
+---
+// Animacje, scena Od myślenia do mówienia: obwód mowy z planu zajęć Neurokognitywistyki 9.12.2026 jako model w trzech scenariuszach,
+// cały obwód, afazja Broki i afazja Wernickego. Postać zastanawia się i mówi „telefon”; predykcje płyną od kory okołooczodołowej
+// i bieguna skroniowego dwiema gałęziami do zakrętu czołowego dolnego, dalej w stronę ust, a pęczkiem łukowatym do zakrętu
+// skroniowego górnego, gdzie spotyka je zaskoczenie własnym głosem. Silnik, trasy i obszary filmu Mówienie (mowienie.astro,
+// public/images/animacje/mowienie_*.bin). Projekt: THREADS/COURSES/01 Neurokogni/2026-12-09 Wytwarzanie mowy/
+// mowa_2026-12-09_od-myslenia-do-mowienia.md. Szablon: src/styles/animacje-szablon.css.
+import Base from '../../layouts/Base.astro';
+import '../../styles/wiki.css';
+import '../../styles/animacje-szablon.css';
+import { KARTY, INK } from '../../karty/data.js';
+const KARTY_SCENY = ['Predykcja', 'Zaskoczenie', 'Język w sieciach mózgu', 'Sieć limbiczna', 'Kora okołooczodołowa', 'Sieć czuciowo-ruchowa', 'Propriocepcja'];
+const karty = KARTY_SCENY.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean);
+// the scenarios as the list under the model names them; each description opens on what the figure does, then the studies, then the model's own step
+const SCN = [
+  { id: 'obwod', n: 'Cały obwód', o: 'Postać zastanawia się, co powie, a potem mówi „telefon”. Uddin, Yeo i Spreng piszą, że przednie płaty skroniowe razem z korą okołooczodołową bywają nazywane siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. W spójnej kognitywistyce w stronę sieci limbicznej płynie walencja, czyli przyciąganie albo odpychanie, jakie budzi w Tobie to, co możesz wybrać. Pęczek haczykowaty łączy biegun skroniowy z korą okołooczodołową (pole Brodmanna 11) i z częścią oczodołową zakrętu czołowego dolnego (pole 47) (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-links-atl-lateral-ofc]-->. Autorzy przeglądu proponują jako hipotezę, że przez ten pęczek boczna kora okołooczodołowa ukierunkowuje decyzje według wartości. Torebka ostatnia biegnie od przedniej i tylnej części zakrętu skroniowego środkowego do części trójkątnej i oczodołowej zakrętu czołowego dolnego, jak prześledzili Saur i współpracownicy u 33 osób słuchających zdań (Saur i in. 2008)<!--[s:saur2008-emc-branches-orbitalis-triangularis]-->. Według przeglądu Von Der Heide i współpracowników stymulacja lewego pęczka haczykowatego w czasie operacji nie wywoływała ogólnych zaburzeń języka, a po jego usunięciu cierpiało głównie nazywanie znanych osób (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-not-ventral-language-pathway]--><!--[s:vonderheide2013-uf-semantic-retrieval-proper-names]-->. Przezczaszkowa stymulacja magnetyczna przedniej części lewego zakrętu czołowego dolnego spowalniała u dziewięciu osób decyzje o znaczeniu słów (Gough, Nobre i Devlin 2005)<!--[s:gough2005-anterior-semantic-posterior-phonological]-->. Schwartz i współpracownicy uznają środkowy odcinek lewego zakrętu skroniowego środkowego za niezbędny do wyboru słowa, na podstawie uszkodzeń u 64 osób z afazją (Schwartz i in. 2009)<!--[s:schwartz2009-mid-mtg-lemma-selection]-->. Binder przypisuje obszarowi Wernickego, czyli tylnej części lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym, odnajdywanie głosek słowa przed artykulacją (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]--><!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-four-pathways-model]-->. Pęczek łukowaty razem z trzecią częścią pęczka podłużnego górnego łączy zakręt skroniowy górny z częścią wieczkową zakrętu czołowego dolnego i z korą przedruchową, jak prześledzili Saur i współpracownicy u 33 osób powtarzających pseudosłowa (Saur i in. 2008)<!--[s:saur2008-dorsal-reaches-premotor-only]-->. U pięciu osób powtarzających jednosylabowe słowa wpływ zakrętu skroniowego górnego na obszar Broki osiągał szczyt w pierwszych 200 ms od początku słowa, a w następnych 200 ms obszar Broki wpływał z powrotem na zakręt skroniowy górny (Flinker i in. 2015)<!--[s:flinker2015-granger-stg-broca-motor]-->. U trzech osób czytających na głos sylaby miejsca aktywne przy ruchach warg, języka, żuchwy i krtani układały się w brzusznej części zakrętu przedśrodkowego i zaśrodkowego w mapę (Bouchard i in. 2013)<!--[s:bouchard2013-vsmc-articulator-somatotopy]-->. Według Adamsa, Shippa i Fristona kora wysyła w stronę mięśni predykcje proprioceptywne (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W modelach, które streszczają Chang i współpracownicy, kora ruchowa przekazuje korze słuchowej i somatosensorycznej reprezentację zamierzonej mowy (Chang i in. 2013)<!--[s:chang2013-efference-copy-intended-speech]-->. U dziesięciu osób mówienie osłabiało odpowiedź kory słuchowej około 100 ms po dźwięku w porównaniu z odtworzonym nagraniem ich własnego głosu (Niziolek, Nagarajan i Houde 2013)<!--[s:niziolek2013-speaking-suppresses-m100]-->. W tym modelu mózgu predykcje mowy ruszają od sieci limbicznej, w której stronę płynie walencja. Od kory okołooczodołowej płyną pęczkiem haczykowatym do bieguna skroniowego. Stąd płyną dwiema gałęziami do zakrętu czołowego dolnego. Gałąź bezpośrednia, pęczek haczykowaty i torebka ostatnia razem, prowadzi do przedniej części zakrętu przerywanym łukiem, bo atlas nie podaje włókien łączących te dwa miejsca. Gałąź skroniowa prowadzi przez zakręt skroniowy środkowy do tylnej części zakrętu skroniowego górnego, a stamtąd pęczkiem łukowatym do części wieczkowej i z powrotem. Z brzusznej części zakrętu przedśrodkowego, którą rycina podpisuje jako sieć czuciowo-ruchową, predykcje płyną drogą korowo-jądrową w stronę ust, a pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha. Na zakręcie skroniowym górnym zaskoczenie własnym głosem słabnie.' },
+  { id: 'afazja-broki', n: 'Afazja Broki', o: 'Postać zastanawia się, co powie, a potem z wysiłkiem, z przerwami mówi „te… le… fon”. Obszar Broki to zwykle tylna połowa lewego zakrętu czołowego dolnego, jego część wieczkowa (pole Brodmanna 44) z częścią trójkątną (pole 45) (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-broca-area-definition-and-cases]-->. W afazji Broki zaburzone są płynność mowy, powtarzanie i gramatyka, a rozumienie pozostaje zachowane, z wyjątkiem zdań o złożonej składni (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Według Fridrikssona i współpracowników, którzy powołują się na wcześniejsze badania, po uszkodzeniu ograniczonym do obszaru Broki albo Wernickego pełna afazja pojawia się rzadko (Fridriksson i in. 2018)<!--[s:fridriksson2018-classical-areas-rarely-complete-aphasia]-->. Po zawale obszaru Broki i jego najbliższego otoczenia pojawia się według streszczenia artykułu Mohra i współpracowników mutyzm, czyli brak mowy, który szybko przechodzi w artykulację z wysiłkiem, bez trwałego zaburzenia języka (Mohr i in. 1978)<!--[s:mohr1978-broca-area-infarct-no-lasting-aphasia]-->. Trwały zespół, z długotrwałym mutyzmem, stereotypiami słownymi i agramatyzmem, towarzyszy według tego samego streszczenia znacznie większemu zawałowi wieczka z obszarem Broki, wyspą i sąsiednią tkanką. Gajardo-Vidal i współpracownicy ocenili mowę 134 osób po udarze lewego płata czołowego. Uszkodzenie pola 44 wyjaśniało gorszą mowę, dopóki model statystyczny nie uwzględnił też uszkodzenia istoty białej nad wyspą, w pobliżu przedniej części pęczka łukowatego, a wtedy przestało ją wyjaśniać (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-ba44-no-unique-effect]--><!--[s:gajardovidal2021-broca-area-no-long-term-contribution]-->. W modelu wielu zmiennych u 159 osób najsilniej ze wszystkich obszarów płynność mowy wyjaśniała część wieczkowa, a pęczki istoty białej ta analiza obejmowała tylko jako połączenia między obszarami (Fridriksson i in. 2018)<!--[s:fridriksson2018-fluency-pars-opercularis-network]-->. W tym modelu mózgu uszkodzenie obejmuje zakręt czołowy dolny i istotę białą nad wyspą. Predykcje płyną do niego obiema gałęziami i słabną w uszkodzonym miejscu, a dalej, w stronę ust, płyną słabe i przerywane, więc mowa jest wolna i urywana. Pomiar głosu płynie od ucha do jąder ślimakowych w pniu mózgu, a zaskoczenie dalej, do nieuszkodzonej tylnej części zakrętu skroniowego górnego. Rośnie tam, gdzie urywany głos różni się od predykcji.' },
+  { id: 'afazja-wernickego', n: 'Afazja Wernickego', o: 'Postać zastanawia się, co powie, a potem płynnie mówi „tefelon”. Binder nazywa obszarem Wernickego tylną część lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]-->. W afazji Wernickego zaburzone jest rozumienie, a mowa pozostaje płynna, pełna pomyłek w głoskach i w znaczeniu słów (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Pomyłka w głoskach, czyli parafazja fonemowa, to słowo z głoskami wybranymi źle albo ułożonymi w złej kolejności (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]-->, jak „tefelon” w miejsce „telefonu”. Binder łączy parafazję fonemową z zaburzeniem odnajdywania głosek, a afazję Wernickego z uszkodzeniem obszaru Wernickego razem z częścią sieci znaczeń wokół niego (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-posterior-aphasia-syndromes]-->. Robson, Sage i Lambon Ralph wyjaśniają zaburzenie rozumienia w afazji Wernickego dwoma deficytami naraz (Robson, Sage i Lambon Ralph 2012)<!--[s:robson2012-wa-acoustic-phonological-and-semantic]-->. Analizę dźwięków mowy łączą z tylną częścią zakrętu skroniowego górnego, a kontrolę znaczeń z tylną częścią zakrętu skroniowego środkowego i z zakrętem kątowym. W tym modelu mózgu uszkodzenie obejmuje tylną część zakrętu skroniowego górnego z zakrętem nadbrzeżnym, tylną część zakrętu skroniowego środkowego i zakręt kątowy. Predykcje płyną gałęzią bezpośrednią do przedniej części zakrętu czołowego dolnego jak w całym obwodzie, a gałęzią skroniową słabną w uszkodzonym miejscu. Do części wieczkowej płyną więc predykcje głosek w złej kolejności, a w stronę ust płyną bez przerw, jak w całym obwodzie. Pomiar głosu płynie od ucha do jąder ślimakowych w pniu mózgu, a zaskoczenie dalej, do uszkodzonej tylnej części zakrętu skroniowego górnego.' }
+];
+// the scene's sources, each with its DOI and what was studied, as Mówienie and Wkładanie carry them
+const BIB = [
+  ['Adams, R. A., Shipp, S. i Friston, K. J. (2013). Predictions not commands: Active inference in the motor system. Brain Structure and Function, 218(3), 611–643.', '10.1007/s00429-012-0475-5', 'teoria'],
+  ['Bastos, A. M., Usrey, W. M., Adams, R. A., Mangun, G. R., Fries, P. i Friston, K. J. (2012). Canonical microcircuits for predictive coding. Neuron, 76(4), 695–711.', '10.1016/j.neuron.2012.10.038', 'teoria'],
+  ['Bastos, A. M., Vezoli, J., Bosman, C. A., Schoffelen, J.-M., Oostenveld, R., Dowdall, J. R., De Weerd, P., Kennedy, H. i Fries, P. (2015). Visual areas exert feedforward and feedback influences through distinct frequency channels. Neuron, 85(2), 390–401.', '10.1016/j.neuron.2014.12.018', 'makaki, 2 małpy'],
+  ['Bastos, A. M., Lundqvist, M., Waite, A. S., Kopell, N. i Miller, E. K. (2020). Layer and rhythm specificity for predictive routing. Proceedings of the National Academy of Sciences, 117(49), 31459–31469.', '10.1073/pnas.2014868117', 'makaki, zapisy z warstw kory'],
+  ['Binder, J. R. (2015). The Wernicke area: Modern evidence and a reinterpretation. Neurology, 85(24), 2170–2175.', '10.1212/WNL.0000000000002219', 'przegląd'],
+  ['Bouchard, K. E., Mesgarani, N., Johnson, K. i Chang, E. F. (2013). Functional organization of human sensorimotor cortex for speech articulation. Nature, 495, 327–332.', '10.1038/nature11911', 'ludzie, elektrokortykografia, 3 osoby czytające sylaby'],
+  ['Chang, E. F., Niziolek, C. A., Knight, R. T., Nagarajan, S. S. i Houde, J. F. (2013). Human cortical sensorimotor network underlying feedback control of vocal pitch. Proceedings of the National Academy of Sciences, 110(7), 2653–2658.', '10.1073/pnas.1216827110', 'ludzie, elektrokortykografia, 7 osób z przesuniętą wysokością głosu'],
+  ['Flinker, A., Korzeniewska, A., Shestyuk, A. Y., Franaszczuk, P. J., Dronkers, N. F., Knight, R. T. i Crone, N. E. (2015). Redefining the role of Broca’s area in speech. Proceedings of the National Academy of Sciences, 112(9), 2871–2875.', '10.1073/pnas.1414491112', 'ludzie, elektrokortykografia, 7 osób powtarzających i czytających słowa'],
+  ['Fridriksson, J., den Ouden, D.-B., Hillis, A. E., Hickok, G., Rorden, C., Basilakos, A., Yourganov, G. i Bonilha, L. (2018). Anatomy of aphasia revisited. Brain, 141(3), 848–862.', '10.1093/brain/awx363', 'ludzie, mapowanie uszkodzeń u osób z afazją po udarze'],
+  ['Gajardo-Vidal, A., Lorca-Puls, D. L., PLORAS team, Warner, H., Pshdary, B., Crinion, J. T., Leff, A. P., Hope, T. M. H., Geva, S., Seghier, M. L., Green, D. W., Bowman, H. i Price, C. J. (2021). Damage to Broca’s area does not contribute to long-term speech production outcome after stroke. Brain, 144(3), 817–832.', '10.1093/brain/awaa460', 'ludzie, 134 osoby po udarze lewego płata czołowego'],
+  ['Gough, P. M., Nobre, A. C. i Devlin, J. T. (2005). Dissociating linguistic processes in the left inferior frontal cortex with transcranial magnetic stimulation. The Journal of Neuroscience, 25(35), 8010–8016.', '10.1523/JNEUROSCI.2307-05.2005', 'ludzie, TMS lewego zakrętu czołowego dolnego, 9 osób'],
+  ['Gupta, A. i Padma Srivastava, M. V. (2020). Newer paradigms in language neurobiology. Annals of Indian Academy of Neurology, 23(Suppl 2), S73–S81.', '10.4103/aian.AIAN_487_20', 'przegląd neurobiologii języka'],
+  ['Mohr, J. P., Pessin, M. S., Finkelstein, S., Funkenstein, H. H., Duncan, G. W. i Davis, K. R. (1978). Broca aphasia: Pathologic and clinical. Neurology, 28(4), 311–324.', '10.1212/WNL.28.4.311', 'ludzie, 20 przypadków zawału i zapisy sekcji, czytane ze streszczenia'],
+  ['Niziolek, C. A., Nagarajan, S. S. i Houde, J. F. (2013). What does motor efference copy represent? Evidence from speech production. The Journal of Neuroscience, 33(41), 16110–16116.', '10.1523/JNEUROSCI.2137-13.2013', 'ludzie, MEG, 10 osób wymawiających samogłoski'],
+  ['Robson, H., Sage, K. i Lambon Ralph, M. A. (2012). Wernicke’s aphasia reflects a combination of acoustic-phonological and semantic control deficits: A case-series comparison of Wernicke’s aphasia, semantic dementia and semantic aphasia. Neuropsychologia, 50(2), 266–275.', '10.1016/j.neuropsychologia.2011.11.021', 'ludzie, porównanie grup osób z afazją Wernickego, otępieniem semantycznym i afazją semantyczną'],
+  ['Saur, D., Kreher, B. W., Schnell, S., Kümmerer, D., Kellmeyer, P., Vry, M.-S., Umarova, R., Musso, M., Glauche, V., Abel, S., Huber, W., Rijntjes, M., Hennig, J. i Weiller, C. (2008). Ventral and dorsal pathways for language. Proceedings of the National Academy of Sciences, 105(46), 18035–18040.', '10.1073/pnas.0805234105', 'ludzie, fMRI i traktografia u 33 osób'],
+  ['Schwartz, M. F., Kimberg, D. Y., Walker, G. M., Faseyitan, O., Brecher, A., Dell, G. S. i Coslett, H. B. (2009). Anterior temporal involvement in semantic word retrieval: Voxel-based lesion-symptom mapping evidence from aphasia. Brain, 132(12), 3411–3427.', '10.1093/brain/awp284', 'ludzie, mapowanie uszkodzeń u 64 osób z afazją'],
+  ['Uddin, L. Q., Yeo, B. T. T. i Spreng, R. N. (2019). Towards a universal taxonomy of macro-scale functional human brain networks. Brain Topography, 32(6), 926–942.', '10.1007/s10548-019-00744-6', 'przegląd, ludzie'],
+  ['Von Der Heide, R. J., Skipper, L. M., Klobusicky, E. i Olson, I. R. (2013). Dissecting the uncinate fasciculus: Disorders, controversies and a hypothesis. Brain, 136(6), 1692–1707.', '10.1093/brain/awt094', 'przegląd anatomii i funkcji pęczka haczykowatego'],
+  ['Yeh, F.-C. (2022). Population-based tract-to-region connectome of the human brain and its hierarchical topology. Nature Communications, 13, 4933.', '10.1038/s41467-022-32595-4', 'atlas dróg z danych dyfuzyjnych 1065 osób']
+];
+const opis = 'Postać zastanawia się i mówi „telefon”. Model mózgu obok pokazuje obwód mowy od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i ust, cały albo z uszkodzeniem, z którym badania wiążą afazję Broki i afazję Wernickego.';
+---
+<Base title="Od myślenia do mówienia · Animacje · kogni.pl" activePage="animacje" description={opis}>
+<main class="sym mw">
+<h1 class="sr">Animacje, scena Od myślenia do mówienia. Model predykcji i zaskoczenia w mózgu</h1>
+<div class="app laduje">
+  <div class="pasek" id="pasek"></div>
+  <div class="stage" id="stage">
+    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok modelu</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Lewa półkula z przezroczystą korą, pień mózgu i obwód mowy. Od kory okołooczodołowej i bieguna skroniowego predykcje płyną dwiema gałęziami do zakrętu czołowego dolnego i dalej w stronę ust, a od ucha płynie pomiar i zaskoczenie."></canvas><div class="mw-dz" id="dz"><canvas id="cD" aria-hidden="true"></canvas><span class="mw-ms slowo" id="ms" aria-live="off"></span></div></div>
+    <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Od myślenia do mówienia</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/animacje/#chod">Chodzenie</a><a href="/animacje/#kubek">Sięganie</a><a href="/animacje/#kuchnia">Otwieranie</a><a href="/animacje/#wstawac">Wstawanie</a><a href="/animacje/#mysl">Poranek po imprezie</a><a href="/animacje/wkladanie/">Wkładanie</a><a href="/animacje/mowienie/">Mówienie</a><a href="/animacje/od-myslenia/" aria-current="page">Od myślenia do mówienia</a></nav></div><canvas id="cF" aria-label="Postać, która zastanawia się i mówi, a obok schemat jej ust z wargami, językiem, żuchwą i krtanią."></canvas>
+      <div class="mw-usta" aria-hidden="true"><svg id="usta" viewBox="0 0 120 106"><path class="tw" d="M10 8 C 34 0, 60 2, 70 14 L 76 30 L 86 42 L 78 45"/><path class="pod" d="M22 48 Q 46 38, 72 46"/><path class="pod" d="M22 48 Q 16 54, 18 62"/><path class="zab" d="M70 46 L 74 46 L 73 51 L 70 51 Z"/><path id="uW" class="ar" d=""/><path id="uZ" class="ar" d=""/><path id="uJ" class="ar" d=""/><path id="uL" class="ar" d=""/><path id="uK" class="ar" d=""/><path id="uF" class="fa" d=""/></svg><span class="tag">usta</span></div>
+      <div class="chips" id="chips">
+      <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+      <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
+    </div></div>
+    <div class="ex" id="ex"><div class="ex-t" id="exT" aria-live="polite"></div></div>
+    <button id="bOsobno" class="glif ogniwo" role="switch" aria-checked="false" aria-label="Obrót osobno"><svg class="og-raz" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.4 1.4"/><path d="M14 11a5 5 0 0 0-7.07 0l-2.83 2.83a5 5 0 0 0 7.07 7.07l1.4-1.4"/></svg><svg class="og-osob" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l-2.2 2.2a3.5 3.5 0 0 1-5-5l2.2-2.2"/><path d="M14.5 9.5l2.2-2.2a3.5 3.5 0 0 1 5 5l-2.2 2.2"/><path d="M8 2.5v2.5M2.5 8h2.5M16 21.5V19M21.5 16H19"/></svg><span class="at-podpis" aria-hidden="true"></span></button>
+    <svg id="link" aria-hidden="true"><path id="lUcho" fill="none" stroke="#ff5340" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" opacity="0"/><path id="lUsta" fill="none" stroke="#5f8fff" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round" opacity="0"/><g id="fale"></g><g id="lead"></g></svg>
+    <div id="tags"></div>
+  </div>
+  <div class="bar">
+    <div class="gracz" role="group" aria-label="Czas">
+      <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl" aria-hidden="true"><svg class="gl-p" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="gl-g" viewBox="0 0 24 24"><path d="M9 6.5l9.5 5.5-9.5 5.5z"/></svg></span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
+      <span class="zegar" id="zegar">0:00 / 0:00</span>
+      <div class="os" id="os" role="slider" tabindex="0" aria-label="Czas animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="os-tor" id="osTor"></div><span class="os-gl" id="osGl"></span></div>
+      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
+    </div>
+    <span class="seq" id="seq"><button id="bSeq" class="glif" role="switch" aria-checked="false" aria-label="Powtarzaj tę część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="at-podpis" aria-hidden="true"></span></button><span id="seqN" aria-live="off"></span></span>
+  </div>
+</div>
+<section aria-label="Scenariusze" class="wk-box sym-karty">
+  <h2>Scenariusze</h2>
+  <p class="sym-lead">Model mózgu na tej stronie to hipoteza o tym, jak płyną predykcje, pomiar i zaskoczenie, oparta na aktywnym wnioskowaniu, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu mózgu mówienie to predykcje płynące od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i dalej w stronę receptorów ust i ucha. Scenariusze pokazują ten obwód cały i z uszkodzeniem w miejscach, z którymi badania wiążą afazję Broki i afazję Wernickego. Zdania o modelu mózgu mówią o nim wprost, najczęściej od słów „W tym modelu mózgu” albo „Model pokazuje”, a pozostałe opisują badania i ich wyniki.</p>
+  <ol class="sym-scn" id="scn">
+    {SCN.map((c) => <li><button data-id={c.id}>{c.n}</button><span set:html={c.o} /></li>)}
+  </ol>
+  <div class="sym-bib"><h2>Bibliografia</h2><ol>{BIB.map(([ref, adr, kto]) => <li>{ref} <a href={adr.startsWith('http') ? adr : 'https://doi.org/' + adr} rel="noopener">{adr.startsWith('http') ? adr.replace(/^https:\/\//, '') : 'doi:' + adr}</a> <span class="bib-kto">{kto}</span></li>)}</ol></div>
+  <div class="sym-kart">
+  <h2>Karty</h2>
+  <div class="wk-chips">{karty.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.kol]}>{k.h}</a>)}</div>
+  </div>
+</section>
+<div class="foot sym-zrodla">Na czerwono płynie pomiar, od ucha do pierwszej stacji w pniu mózgu, a wyżej zaskoczenie. Model zwalnia, kiedy pomiar i zaskoczenie płyną przez pień mózgu i wzgórze, żeby było widać ich drogę. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii przebiegały w paśmie beta, około 14–18 Hz, a biegnące w górę w paśmie gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Rytmy są pokazane wolniej, w tej samej proporcji. W hipotezie routingu predykcyjnego (predictive routing) predykcje hamują drogi bioinformacji, na którą czekają, więc wyżej płynie zaskoczenie (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Powrót frontu zmienionych predykcji drogą zaskoczenia i kolejność tego powrotu w czasie to kroki samego modelu. Kora z szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011), obszary oraz jądra pnia mózgu i wzgórza z Allen Human Reference Atlas 3D (CC BY 4.0). Pęczki łukowaty i haczykowaty oraz droga korowo-jądrowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Każde narysowane włókno zaczyna się i kończy w miejscach, które łączy jego droga. Przerywane łuki to kroki samego modelu tam, gdzie atlas nie podaje takich włókien. Uszkodzenia w scenariuszach zaznaczają w przybliżeniu obszary nazwane w przytoczonych badaniach. Postawa postaci z CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217. Postać, ucho i usta narysowane w przybliżeniu.</div>
+</main>
+</Base>
+
+<style is:global>
+body .sym .sym-bib ol{grid-template-columns:minmax(0,1fr)}@media (max-width:760px){body .sym .sym-bib .bib-kto{white-space:normal}}   /* the entries and their study tags wrap inside a phone screen */
+/* the film's own parts in the template: the sound's strip with the clock at the foot of the brain's window, the mouth's side view in the
+   figure's window */
+.sym .mw-dz{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:10px;pointer-events:none;z-index:3}
+.sym .mw-dz canvas{width:min(300px,42vw);height:34px;display:block;border-radius:2px;background:rgba(22,20,15,.72);border:1px solid var(--line)}
+.sym .mw-ms{font:500 12px/1.25 var(--font-b);color:#efe8dc;font-variant-numeric:tabular-nums;transition:color .4s,opacity .4s;white-space:nowrap;background:rgba(22,20,15,.72);padding:2px 6px;border-radius:2px}
+.sym .mw-ms.szary{color:#958b79}
+.sym .mw-usta{position:absolute;right:10px;top:10px;width:min(150px,40%);pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px}   /* the mouth's side view in the free top right corner, fixed while the views turn */
+.sym .mw-usta svg{display:block;width:100%;height:auto;overflow:visible}
+.sym .mw-usta .tag{position:static;opacity:1;transform:none}   /* its name a tag like every other name on the page */
+.sym .mw-usta path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sym .mw-usta .tw{stroke:#5d564b;stroke-width:1.4}.sym .mw-usta .pod{stroke:#5d564b;stroke-width:1.2}.sym .mw-usta .zab{stroke:#8a7d62;stroke-width:1;fill:rgba(217,209,195,.15)}
+.sym .mw-usta .ar{stroke:#d9d1c3;stroke-width:1.8}.sym .mw-usta .fa{stroke:#d9d1c3;stroke-width:1.1}
+.sym .mw-ms.slowo{font-size:15px;font-style:italic;letter-spacing:.02em}   /* the word as it is spoken */
+@media (max-width:760px){.sym .mw-dz{left:6px;bottom:6px;gap:6px;flex-direction:column;align-items:flex-start}.sym .mw-dz canvas{width:150px;height:24px}.sym .mw-ms{font-size:10px}.sym .mw-usta{width:78px;right:4px;top:4px}.sym .mw-usta .tag{font-size:10px;padding:1px 6px}.sym .mw-ms.slowo{font-size:12px}}
+</style>
+
+<script>
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { rozpakuj } from '../../karty/zgodnosc.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import O from '../../karty/objetosc.json';
+import { menuScen } from '../../karty/sceny-menu.js';
+
+const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
+gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.ready) document.fonts.ready.then(gora);
+{ const mq = matchMedia('(max-width:760px)'), pas = document.getElementById('pasek'), me = document.querySelector('.sym .sceny-menu'), ch = document.getElementById('chips'), okF = document.getElementById('vF');   // on a phone the menu and the key keep a row above the model; wider, they stand inside the figure's window
+  const ust = () => { if (mq.matches) pas.append(me, ch); else { okF.insertBefore(me, okF.firstChild); okF.appendChild(ch); } gora(); }; ust(); mq.addEventListener('change', ust); }
+const $ = (i) => document.getElementById(i);
+// a press made before the data has loaded is kept and made once the controls are wired, as on the main page
+const kolejka = []; let gotowe = false;
+menuScen(document.querySelector('.sym .sceny-menu'));
+document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b || b.classList.contains('sceny-btn')) return;
+  e.stopImmediatePropagation(); kolejka.push(b);
+  if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
+  else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  else if (b.id === 'bPlay') { const v = b.classList.contains('stoi'); b.classList.toggle('stoi', !v); b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); }
+  else if (b.closest('#scn')) for (const x of document.querySelectorAll('#scn button')) x.setAttribute('aria-current', x === b); }, true);
+
+(async () => {
+const BETA = new THREE.Color('#5f8fff'), GAMMA = new THREE.Color('#ff5340'), BONE = new THREE.Color('#d9d1c3');
+const smooth = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+const clamp01 = (u) => Math.min(1, Math.max(0, u));
+const bump = (t, a, rise, fall) => (t < a ? 0 : t < a + rise ? smooth((t - a) / rise) : Math.exp(-(t - a - rise) / fall));
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+async function gz(name) {   // the film's files and the surface it shares with the other scenes stand in /images/animacje/
+  for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin'); if (r.ok) return await rozpakuj(r); } catch (e) { /* the next folder */ } }
+  throw new Error(name); }
+let pow, drB, ciB;
+try { [pow, drB, ciB] = await Promise.all([gz('powierzchnia'), gz('mowienie_drogi'), gz('mowienie_ciala')]); }
+catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
+function sciezka(pts) {
+  const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  const L = c[c.length - 1] || 1;
+  return { pts, L, at(s, out) { const d = clamp01(s) * L; let lo = 1, hi = c.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < d) lo = m + 1; else hi = m; }
+    const i = lo, u = (d - c[i - 1]) / ((c[i] - c[i - 1]) || 1); return (out || new THREE.Vector3()).copy(pts[i - 1]).lerp(pts[i], clamp01(u)); } };
+}
+
+
+// ---------- the surface, and the scene's places on it: the left hemisphere's patches of the circuit, and the two lesions ----------
+const dv = new DataView(pow.buffer); const nv = dv.getUint32(0, true), nf = dv.getUint32(4, true); let o = 8;
+const p16 = new Int16Array(pow.buffer.slice(o, o + nv * 6)); o += nv * 6;
+const ind = new Uint16Array(pow.buffer.slice(o, o + nf * 6)); o += nf * 6; o += nv;
+const allen = pow.slice(o, o + nv);
+const pos = new Float32Array(nv * 3); for (let i = 0; i < nv * 3; i++) pos[i] = p16[i] / 10;
+const ID = {}; O.obszary.forEach((r, i) => { ID[r[0]] = i + 1; });
+const NAZWY = ['', ...O.obszary.map((r) => r[1])];
+// one code per vertex, as the film Mówienie cuts them, kept only for the places this circuit draws: 2 the anterior temporal lobe with the
+// temporal pole, 3 the medial orbital cortex, 4 the middle temporal gyrus behind y −15, 5 the posterior superior temporal gyrus behind
+// y −20 with the planum temporale, 6 pars opercularis, 7 pars triangularis, 9 the ventral strip, 10 Heschl's gyrus, 15 the supramarginal
+// gyrus, half of the Wernicke area; the codes of the film's other places stay unused
+const MW = { vis: 1, atl: 2, mofc: 3, mtg: 4, pstg: 5, ifgop: 6, ifgtr: 7, sma: 8, pas: 9, ttg: 10, sal: 11, pstgR: 12, pasR: 13, ttgR: 14, smg: 15, smgR: 16 };
+const aMw = new Float32Array(nv), aUB = new Float32Array(nv), aUW = new Float32Array(nv);   // aUB, aUW: the lesion of each aphasia scenario, 1 inside it
+for (let i = 0; i < nv; i++) { const a = allen[i], x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], is = (...n) => n.some((k) => a === ID[k]);
+  const tylnySTG = (is('STG') && y < -20) || is('PLT'), pas = is('PrCG', 'PoCG') && z < 40;
+  let k = 0;
+  if (x < 0) { if (is('TP', 'PLP') || (is('MTG', 'ITG') && y >= -15) || (is('FuGt') && y >= -30)) k = 2; else if (is('MOrG', 'ReG')) k = 3;
+    else if (is('MTG')) k = 4; else if (tylnySTG) k = 5; else if (is('SMG')) k = 15; else if (is('IFGop')) k = 6; else if (is('IFGtr')) k = 7;
+    else if (pas) k = 9; else if (is('TTG')) k = 10;
+    // Broca's aphasia: the inferior frontal gyrus, pars opercularis and triangularis (Gajardo-Vidal et al. 2021, Fridriksson et al. 2018);
+    // Wernicke's aphasia: the posterior superior temporal gyrus with the supramarginal gyrus and the meaning network around them, the
+    // posterior middle temporal and angular gyri (Binder 2015, Robson, Sage and Lambon Ralph 2012); the edges are the design's choice
+    if (is('IFGop', 'IFGtr')) aUB[i] = 1;
+    if (tylnySTG || (is('SMG', 'AnG') && z < 34) || (is('MTG') && y < -40)) aUW[i] = 1; }
+  aMw[i] = k; }
+const NK = 17;
+// the uneven dimming of part 5: patches of the posterior superior temporal gyrus, most dimming, some barely, and one pair of neighbours answering opposite ways
+const aLat = new Float32Array(nv); { const hs = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+  for (let i = 0; i < nv; i++) { const cx = Math.floor(pos[i * 3] / 7), cy = Math.floor(pos[i * 3 + 1] / 7), cz = Math.floor(pos[i * 3 + 2] / 7), h = hs(cx, cy, cz);
+    aLat[i] = h < 0.25 ? 0.05 : h < 0.5 ? 0.45 : 0.85;
+    if (cy === -6 && cz === 0) aLat[i] = cx % 2 ? -0.7 : 0.95; } }
+
+// ---------- brain view ----------
+const cB = $('cB'), cF = $('cF');
+// three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
+function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+const rB = renderer(cB), rF = renderer(cF);
+for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+rB.localClippingEnabled = true;
+const sB = new THREE.Scene(), sF = new THREE.Scene();
+const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);
+const target = V3(-30, -14, 4), START = V3(-340, -124, 92);   // the left side, a little from behind
+camB.position.copy(target).add(START);
+const ctl = new OrbitControls(camB, cB); ctl.target.copy(target); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 140; ctl.maxDistance = 900;
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+geo.setAttribute('aMw', new THREE.BufferAttribute(aMw, 1)); geo.setAttribute('aLat', new THREE.BufferAttribute(aLat, 1));
+geo.setAttribute('aUB', new THREE.BufferAttribute(aUB, 1)); geo.setAttribute('aUW', new THREE.BufferAttribute(aUW, 1));
+geo.setIndex(new THREE.BufferAttribute(ind, 1)); geo.computeVertexNormals();
+// the folds, as the main film reads them from the surface's own shape
+{ const nor = geo.attributes.normal.array, sx = new Float32Array(nv), sy = new Float32Array(nv), sz = new Float32Array(nv), ile = new Uint16Array(nv);
+  for (let i = 0; i < ind.length; i += 3) for (let k = 0; k < 3; k++) { const a = ind[i + k], b = ind[i + (k + 1) % 3]; sx[a] += pos[b * 3]; sy[a] += pos[b * 3 + 1]; sz[a] += pos[b * 3 + 2]; ile[a]++; }
+  let fa = new Float32Array(nv);
+  for (let v = 0; v < nv; v++) { const n = ile[v] || 1; fa[v] = -((sx[v] / n - pos[v * 3]) * nor[v * 3] + (sy[v] / n - pos[v * 3 + 1]) * nor[v * 3 + 1] + (sz[v] / n - pos[v * 3 + 2]) * nor[v * 3 + 2]); }
+  for (let r = 0; r < 3; r++) { const su = new Float32Array(nv); for (let i = 0; i < ind.length; i += 3) for (let k = 0; k < 3; k++) su[ind[i + k]] += fa[ind[i + (k + 1) % 3]];
+    const nx = new Float32Array(nv); for (let v = 0; v < nv; v++) nx[v] = 0.5 * fa[v] + 0.5 * su[v] / (ile[v] || 1); fa = nx; }
+  const srt = Float32Array.from(fa).sort(), lo = srt[Math.floor(nv * 0.5)], hi = srt[Math.floor(nv * 0.97)];
+  for (let v = 0; v < nv; v++) fa[v] = clamp01((fa[v] - lo) / (hi - lo || 1));
+  geo.setAttribute('aFa', new THREE.BufferAttribute(fa, 1)); }
+geo.setAttribute('aFok', new THREE.BufferAttribute(new Float32Array(nv), 1).setUsage(THREE.DynamicDrawUsage));
+const U = { uT: { value: 0 }, uWP: { value: 1 }, uWM: { value: 1 }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uV: { value: 0 }, uTnij: { value: 0 }, uPlam: { value: 0 }, uUB: { value: 0 }, uUW: { value: 0 },
+  uMwB: { value: new Float32Array(NK) }, uMwG: { value: new Float32Array(NK) }, uZl: { value: new Float32Array(NK) } };
+const PL = { x: new THREE.Plane(V3(-1, 0, 0), 1e4), z: new THREE.Plane(V3(0, 0, 1), 1e4), y: new THREE.Plane(V3(0, -1, 0), 1e4) };   // the film's blades: the x cut's upper end, the z cut's lower end, the y cut's upper end
+// the cortex: glass whose rim and crowns catch the light, faint predictions everywhere, and each place of the film flushing with the flow that reaches it
+const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, clipping: true, clippingPlanes: [PL.x, PL.z, PL.y], uniforms: { ...U, uBase: { value: new THREE.Color('#b9a888') } },
+  vertexShader: `#include <clipping_planes_pars_vertex>
+    attribute float aFa; attribute float aMw; attribute float aFok; attribute float aLat; uniform float uMwB[${NK}]; uniform float uMwG[${NK}]; uniform float uZl[${NK}]; attribute float aUB; attribute float aUW; uniform float uUB; uniform float uUW;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vFa; varying float vFok; varying float vB; varying float vG; varying float vLat; varying float vZl; varying float vMw; varying float vUsz;
+    void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vec4 mvPosition = mv;
+      #include <clipping_planes_vertex>
+      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vFa = aFa; vFok = aFok; int k = int(aMw + 0.5); vB = uMwB[k]; vG = uMwG[k]; vZl = uZl[k]; vMw = aMw; vUsz = max(aUB*uUB, aUW*uUW);
+      vLat = (k == 5) ? aLat : 0.0;
+      gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `#include <clipping_planes_pars_fragment>
+    uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uV; uniform float uTnij; uniform float uPlam;
+    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vFa; varying float vFok; varying float vB; varying float vG; varying float vLat; varying float vZl; varying float vMw; varying float vUsz;
+    float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+    void main(){
+      #include <clipping_planes_fragment>
+      float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);
+      float beta = 0.55 + 0.45*sin(6.2832*(vP.y/52.0 + vP.z/70.0 + 3.0*uT));            // predictions everywhere, slow, toward the receptors
+      float grain = 0.55 + 0.45*hash(floor(vP*2.6) + floor(uT*12.0));
+      float b = clamp(vB, 0.0, 1.4)*uWP, g = clamp(vG*(1.0 - uPlam*vLat), 0.0, 1.6)*uWM*grain;   // the flow on the place, the red in grains; part 5 dims it patch by patch
+      b *= 1.0 - 0.8*vUsz; g *= 1.0 - 0.8*vUsz;   // a lesion weakens every flow that reaches it
+      float pr = 0.16*uWP*beta*(1.0 - 0.7*clamp(g, 0.0, 1.0));
+      vec3 c = mix(uBase, uBeta, clamp(pr*0.9, 0.0, 1.0));
+      float a = (0.035 + 0.40*f + 0.34*vFa*(1.0 - f))*0.42 + 0.28*pr*0.4;
+      float fo = smoothstep(0.34, 0.46, vFok), vv = min(1.0, uV/0.7), pl = step(0.5, vMw);
+      c = mix(c, vec3(1.0, 0.91, 0.72), 0.5*uV*fo);
+      c *= mix(1.0, 0.5 + 0.45*max(0.0, dot(normalize(vN), normalize(vec3(-0.3, 0.55, 0.78)))) + 0.15*f, uV*fo);
+      float wf = pl*mix(0.45, 0.62, fo);
+      c = mix(c, uBeta*1.15, clamp(wf*b, 0.0, 0.9)); c = mix(c, uGamma*1.1, clamp(wf*g, 0.0, 0.72));
+      a = mix(a, mix(0.9, 1.4, uTnij)*a + 0.02*f, vv*(1.0 - fo)) + uV*fo*(0.3 + 0.45*f + 0.2*max(b, 0.7*g)) + pl*0.18*max(b, 0.7*g)*(1.0 - uV*fo);
+      { float hat = step(0.5, fract((vP.y - vP.z)/2.4)); vec3 us = mix(vec3(0.30, 0.26, 0.22), vec3(0.52, 0.45, 0.37), hat); c = mix(c, us, 0.82*vUsz); a = mix(a, 0.6 + 0.25*f, vUsz); }   // the lesion: ash, hatched, nearly opaque
+      c = mix(c, vec3(0.93, 0.76, 0.42), 0.5*vZl); a = min(1.0, a + 0.3*vZl);   // the region the moment is about, a pale gold
+      gl_FragColor = vec4(c, a); }`
+}));
+kora.renderOrder = 2; sB.add(kora);
+// a shot's light spread over the mesh's neighbours, so a lit patch has a round edge
+let SAS = null; const sasiedzi = () => SAS || (SAS = (() => { const ix = geo.index.array, zb = Array.from({ length: nv }, () => new Set());
+  for (let t = 0; t < ix.length; t += 3) { const p = ix[t], q = ix[t + 1], r = ix[t + 2]; zb[p].add(q).add(r); zb[q].add(p).add(r); zb[r].add(p).add(q); }
+  const off = new Uint32Array(nv + 1); for (let i = 0; i < nv; i++) off[i + 1] = off[i] + zb[i].size; const nb = new Uint32Array(off[nv]); for (let i = 0; i < nv; i++) nb.set([...zb[i]], off[i]);
+  return { off, nb }; })());
+const FOK = { kl: '', a: new Float32Array(nv), b: new Float32Array(nv), F: new Float32Array(NK) };
+function fokKory() { const F = FOK.F, kl = Array.from(F, (x) => x.toFixed(2)).join(); if (kl === FOK.kl) return; FOK.kl = kl;
+  let a = FOK.a, b = FOK.b; for (let i = 0; i < nv; i++) a[i] = F[aMw[i] | 0] || 0;
+  const { off, nb } = sasiedzi(); for (let it = 0; it < 6; it++) { for (let i = 0; i < nv; i++) { let s = 2 * a[i], n = 2; for (let k = off[i]; k < off[i + 1]; k++) { s += a[nb[k]]; n++; } b[i] = s / n; } const c = a; a = b; b = c; }
+  const at = geo.attributes.aFok; at.array.set(a); at.needsUpdate = true; }
+
+// ---------- the deep bodies (mowienie_ciala.bin), drawn whole in front of the glass ----------
+const SKROT = { [ID.MoTg]: 'MoTg', [ID.IC]: 'IC', [ID.MG]: 'MG', [ID.PnTg]: 'PnTg', [ID.VPM]: 'VPM', [ID.DLG]: 'DLG', [ID.TTG]: 'TTG', [ID.PLT]: 'PLT', [ID.FI]: 'FI' };
+const KOL_J = { MoTg: '#c2b193', IC: '#cbbfa8', MG: '#bccaa9', PnTg: '#cbbfa8', VPM: '#cdd8bd', DLG: '#bccaa9', TTG: '#e2d2a8', PLT: '#dccb9e', FI: '#d6c49a' };
+const CIALA = (() => { const buf = ciB, dvc = new DataView(buf.buffer); let q = 0; const nm = dvc.getUint32(q, true); q += 4; const grupa = new THREE.Group(), siatki = [], sr = {};
+  for (let k = 0; k < nm; k++) {
+    const kod = buf[q], h = dvc.getInt8(q + 1), n = dvc.getUint32(q + 2, true), f = dvc.getUint32(q + 6, true); q += 10;
+    const ps16 = new Int16Array(buf.buffer.slice(q, q + n * 6)); q += n * 6;
+    const ix = n < 65536 ? new Uint16Array(buf.buffer.slice(q, q + f * 6)) : new Uint32Array(buf.buffer.slice(q, q + f * 12)); q += f * (n < 65536 ? 6 : 12);
+    const ps = new Float32Array(n * 3); const c = new THREE.Vector3(); for (let i = 0; i < n * 3; i++) ps[i] = ps16[i] / 10;
+    for (let i = 0; i < n; i++) c.add(V3(ps[i * 3], ps[i * 3 + 1], ps[i * 3 + 2])); c.divideScalar(n || 1);
+    const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(ps, 3)); gg.setIndex(new THREE.BufferAttribute(ix, 1)); gg.computeVertexNormals(); gg.computeBoundingSphere();
+    const s = SKROT[kod], id = s + (h < 0 ? 'L' : 'R'); sr[id] = c;
+    const m = new THREE.Mesh(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: true, side: THREE.DoubleSide,
+      uniforms: { uKol: { value: new THREE.Color(KOL_J[s]) }, uB: { value: 0 }, uG: { value: 0 }, uWsk: { value: 0 }, uOp: { value: 1 }, uUsz: { value: 0 }, uBeta: U.uBeta, uGamma: U.uGamma, uWP: U.uWP, uWM: U.uWM },
+      vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
+      fragmentShader: `uniform vec3 uKol; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uB; uniform float uG; uniform float uWP; uniform float uWM; uniform float uWsk; uniform float uOp; uniform float uUsz;
+        varying vec3 vN; varying vec3 vV;
+        void main(){ float nd = abs(dot(normalize(vN),normalize(vV))); float f = pow(1.0-nd,1.5);
+          vec3 c = uKol; c = mix(c, uBeta, clamp(uB*uWP,0.,1.)*0.42); c = mix(c, uGamma, clamp(uG*uWM,0.,1.)*0.6); c = mix(c, vec3(0.93, 0.76, 0.42), uWsk*0.5); c = mix(c, vec3(0.42, 0.37, 0.31), uUsz*0.8);
+          vec3 k = c*(0.5 + 0.62*nd) + vec3(1.0, 0.95, 0.85)*f*f*0.2 + vec3(1.0, 0.86, 0.55)*f*0.28*uWsk;
+          gl_FragColor = vec4(k, 0.95*uOp); }` }));
+    m.renderOrder = 2.5; m.userData = { s, h, id }; grupa.add(m); siatki.push(m); }
+  { const cz = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)), new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false, depthWrite: false, depthTest: false }));
+    cz.renderOrder = 2.4; cz.frustumCulled = false; cz.onBeforeRender = (r) => r.clearDepth(); grupa.add(cz); }   // the depth is cleared before the bodies, so nothing hides them
+  sB.add(grupa); return { grupa, siatki, sr }; })();
+
+// ---------- the routes' streamlines (mowienie_drogi.bin) ----------
+const DR = (() => { const buf = drB, d = new DataView(buf.buffer); let q = 4; const nb = d.getUint32(0, true), out = {};
+  for (let k = 0; k < nb; k++) { const ln = buf[q]; q += 1; const name = new TextDecoder().decode(buf.slice(q, q + ln)); q += ln; const nl = d.getUint16(q, true), np = d.getUint32(q + 2, true); q += 6;
+    const cnt = new Uint16Array(buf.buffer.slice(q, q + nl * 2)); q += nl * 2; const pts = new Int16Array(buf.buffer.slice(q, q + np * 6)); q += np * 6; let a = 0; out[name] = [];
+    for (const c of cnt) { const L = []; for (let i = a; i < a + c; i++) L.push(V3(pts[i * 3] / 10, pts[i * 3 + 1] / 10, pts[i * 3 + 2] / 10)); out[name].push(L); a += c; } }
+  return out; })();
+
+// ---------- the places a route joins ----------
+const blisko = (kod, p, ar) => { let b = null, bd = 1e9; for (let i = 0; i < nv; i++) if (aMw[i] === kod && (!ar || ar.includes(allen[i]))) { const d = (pos[i * 3] - p.x) ** 2 + (pos[i * 3 + 1] - p.y) ** 2 + (pos[i * 3 + 2] - p.z) ** 2; if (d < bd) { bd = d; b = i; } } return b === null ? p.clone() : V3(pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]); };
+const J = CIALA.sr;
+const MIEJSCA = {
+  vis: blisko(1, V3(-10, -95, 4)), atl: blisko(2, V3(-44, 10, -30)), tp: blisko(2, V3(-36, 18, -32), [ID.TP]), mofc: blisko(3, V3(-12, 32, -26)), mtg: blisko(4, V3(-62, -24, -14)),
+  pstg: blisko(5, V3(-64, -32, 8)), smg: blisko(15, V3(-58, -40, 32)), ifgop: blisko(6, V3(-56, 14, 14)), ifgprz: blisko(7, V3(-52, 34, -4)), sma: blisko(8, V3(-6, 12, 62)),
+  pas: blisko(9, V3(-58, -6, 24), [ID.PrCG]), pasN: blisko(9, V3(-57, -9, 36), [ID.PrCG]), pocg: blisko(9, V3(-60, -18, 24), [ID.PoCG]), ins: blisko(11, V3(-40, 12, -6), [ID.SIG]), acc: blisko(11, V3(-4, 22, 30), [ID.CgGr]),
+  ttg: J.TTGL.clone(), cn: V3(-8, -40, -44), ic: J.ICL.clone(), mg: J.MGL.clone(), lgn: J.DLGL.clone(), vpm: J.VPML.clone(), pnR: J.PnTgR.clone().add(V3(2, 0, 2)), bs: V3(-5, -37, -38),
+  ucho: V3(-40, -34, -38), usta: V3(24, -22, -34), oko: DR.oko ? DR.oko[0][0].clone() : V3(-32, 52, -36),
+  pstgR: blisko(12, V3(64, -32, 8)), smgR: blisko(16, V3(58, -40, 32)), pasR: blisko(13, V3(58, -6, 24), [ID.PrCG]), ttgR: J.TTGR.clone(), cnR: V3(8, -40, -44), icR: J.ICR.clone(), mgR: J.MGR.clone(), uchoR: V3(40, -34, -38) };
+// what a place lights: its patch of cortex (a code) and its body
+const CEL = { vis: ['vis'], atl: ['atl'], tp: ['atl'], mofc: ['mofc'], mtg: ['mtg'], pstg: ['pstg', 'PLTL'], smg: ['smg'], ifgop: ['ifgop'], ifgprz: ['ifgtr'], sma: ['sma'], pas: ['pas'], pocg: ['pas'],
+  ins: ['sal', 'FIL'], acc: ['sal'], ttg: ['ttg', 'TTGL'], cn: ['MoTgL'], ic: ['ICL'], mg: ['MGL'], lgn: ['DLGL'], vpm: ['VPML'], pnR: ['PnTgR'], bs: ['PnTgL', 'MoTgL'], oko: ['oko'],
+  pstgR: ['pstgR', 'PLTR'], smgR: ['smgR'], pasR: ['pasR'], ttgR: ['ttgR', 'TTGR'], cnR: ['MoTgR'], icR: ['ICR'], mgR: ['MGR'] };
+
+// ---------- the routes: [id, from, to, how]; 'w' the route's own streamlines in mowienie_drogi.bin, each ending in both its places;
+// 'j' the model's dashed arc, where no fibre set passes the measure. The circuit of the class plan: the uncinate between the orbital
+// cortex and the temporal pole; the direct branch to the front of the inferior frontal gyrus, the uncinate and the extreme capsule as one
+// set; the temporal branch through the middle temporal gyrus and the posterior superior temporal gyrus over the arcuate to pars
+// opercularis; on to the ventral strip and down the corticobulbar route; the prediction sent ahead along the arcuate; the voice back
+// through the ear ----------
+const TRASY = [['ucho_cn', 'ucho', 'cn', 'j'], ['cn_ic', 'cn', 'ic', 'j'], ['ic_mg', 'ic', 'mg', 'j'], ['ar', 'mg', 'ttg', 'j'], ['ttg_pstg', 'ttg', 'pstg', 'j'],
+  ['uf_tp', 'tp', 'mofc', 'w'], ['uf_ifg', 'atl', 'ifgprz', 'w'], ['atl_mtg', 'atl', 'mtg', 'j'], ['mtg_pstg', 'mtg', 'pstg', 'j'], ['af_wi', 'pstg', 'ifgop', 'w'],
+  ['op_pas', 'ifgop', 'pas', 'j'], ['af_vw', 'pas', 'pstg', 'w'], ['cbt', 'pas', 'bs', 'j']];
+const TR_I = Object.fromEntries(TRASY.map((r, i) => [r[0], i]));
+// mowa_drogi.py writes a route's streamlines only where a named HCP-1065 bundle passes the both-ends measure with a course that holds, or, where
+// none does, a dTOR-985 set that does; the frontal branch's 611 dTOR streamlines run back to y −44 behind the temporal lobe and stay out, so it keeps its arc
+function lukB(a, b, wyp, dz) { const mid = a.clone().lerp(b, 0.5), sr = V3(-20, -20, 10); mid.add(mid.clone().sub(sr).multiplyScalar(wyp)); mid.z += dz; const pts = [];
+  for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push(a.clone().multiplyScalar((1 - u) ** 2).add(mid.clone().multiplyScalar(2 * u * (1 - u))).add(b.clone().multiplyScalar(u * u))); } return pts; }
+const mats = [];
+function linie(scene, pts, color, width, opacity, vc) {
+  const g = new LineSegmentsGeometry(); g.setPositions(pts.length ? pts : [0, 0, 0, 0, 0, 0]);
+  const m = new LineMaterial({ color, linewidth: width, transparent: true, opacity, depthWrite: false, vertexColors: !!vc }); mats.push([m, scene === sB ? cB : cF]);
+  const l = new LineSegments2(g, m); l.renderOrder = 1; l.frustumCulled = false; scene.add(l); return l; }
+function ustaw(l, arr) { const g = l.geometry, ib = g.attributes.instanceStart && g.attributes.instanceStart.data;
+  if (ib && ib.array.length === arr.length) { ib.array.set(arr); ib.needsUpdate = true; } else g.setPositions(arr.length ? arr : [0, 0, 0, 0, 0, 0]); }
+function ustawKolory(l, arr) { const g = l.geometry, cb = g.attributes.instanceColorStart && g.attributes.instanceColorStart.data;
+  if (cb && cb.array.length === arr.length) { cb.array.set(arr); cb.needsUpdate = true; } else g.setColors(new Float32Array(arr)); }
+const NSEG = 22;
+const rng = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const wiazka = (src, n, r) => Array.from({ length: n }, () => { const o2 = V3((rng() - 0.5) * r, (rng() - 0.5) * r, (rng() - 0.5) * r); return src.map((p, i) => p.clone().add(o2.clone().multiplyScalar(Math.sin(Math.PI * Math.min(1, i / Math.max(1, src.length - 1)))))); });
+const MYR = TRASY.map(([id, a, b, jak]) => {
+  const A = MIEJSCA[a], B = MIEJSCA[b]; let lin = [];
+  if (jak !== 'p' && DR[id]) lin = DR[id];   // the file decides: a route the packer wrote is drawn on its fibres, any other on its arc
+  else if (jak === 'p' && id === 'nerw' && DR.nerwL) { const tr = DR.trakt[0].slice(1); lin = [...wiazka([...DR.nerwL[0], ...tr], 6, 1.4), ...wiazka([...DR.nerwR[0], ...tr], 6, 1.4)]; }
+  else if (jak === 'p' && id === 'promien' && DR.promien) lin = wiazka(DR.promien[0], 14, 4.0);
+  const luk = !lin.length;
+  if (luk) lin = [lukB(A, B, a.startsWith('ucho') || a === 'usta' ? 0.02 : 0.08, a === 'cn' || a === 'ic' || a === 'cnR' || a === 'icR' ? 0 : 2)];
+  const P = [], Uu = [];
+  for (const pts of lin) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1])); const L = c[c.length - 1] || 1;
+    if (luk) { const S = sciezka(pts), q0 = new THREE.Vector3(), q1 = new THREE.Vector3(); for (let i = 0; i < NSEG; i++) { if (i % 3 === 2) continue;   // an arc is dashed: the model's own step
+      S.at(i / NSEG, q0); S.at((i + 1) / NSEG, q1); P.push(q0.x, q0.y, q0.z, q1.x, q1.y, q1.z); Uu.push(i / NSEG * L, (i + 1) / NSEG * L, L); } }
+    else for (let i = 1; i < pts.length; i++) { P.push(pts[i - 1].x, pts[i - 1].y, pts[i - 1].z, pts[i].x, pts[i].y, pts[i].z); Uu.push(c[i - 1], c[i], L); } }
+  const l = linie(sB, P, new THREE.Color('#ffffff'), luk ? 1.8 : 1.3, 1, true); l.renderOrder = 3; l.material.depthTest = false; l.material.transparent = true; l.material.opacity = 0.9;
+  return { id, l, U: Uu, C: new Float32Array(P.length), luk, skad: a, dokad: b, akt: 0 }; });
+// the white matter above the insula near the front of the arcuate fasciculus, where Gajardo-Vidal and colleagues place the lasting effect;
+// its centre read off the arcuate's and the corticobulbar fibres where they pass over the insula, its size the design's choice
+const AAF = V3(-39, 5, 20), AAF_R = 11;
+for (const r of MYR) { const n = r.U.length / 3, P = r.l.geometry.attributes.instanceStart.data.array, us = new Float32Array(n * 2);
+  for (let j = 0; j < n; j++) for (let s2 = 0; s2 < 2; s2++) { const o = j * 6 + s2 * 3, d = Math.hypot(P[o] - AAF.x, P[o + 1] - AAF.y, P[o + 2] - AAF.z); us[j * 2 + s2] = 1 - smooth((d - AAF_R + 3) / 6); }
+  r.Usz = us; let lo = 2, hi = -1; for (let j = 0; j < n; j++) if (us[j * 2] > 0.5 && us[j * 2 + 1] > 0.5) { const u = r.U[j * 3] / r.U[j * 3 + 2]; lo = Math.min(lo, u); hi = Math.max(hi, u); }
+  if (hi >= 0) { r.lesF = lo; r.lesR = 1 - hi; } }   // where a flow enters the damaged white matter, from either end; past it the flow stays weak
+const ognisko = (() => { const s = []; for (const r of MYR) { if (r.luk) continue; const P = r.l.geometry.attributes.instanceStart.data.array;
+    for (let j = 0; j < r.U.length / 3; j++) if (r.Usz[j * 2] > 0.5 && r.Usz[j * 2 + 1] > 0.5) for (let q = 0; q < 6; q++) s.push(P[j * 6 + q]); }
+  const l = linie(sB, s, new THREE.Color('#9c8b73'), 1.6, 0.75); l.renderOrder = 3.1; l.material.depthTest = false; l.visible = false; return l; })();   // the damaged fibres, ash
+
+// ---------- the model's loop, in seconds on screen; no study gives the times of thinking and speaking, so the clock shows the spoken word ----------
+// [route, start, duration, kind, amplitude, against the route, on the return list]; kinds 0 red (the measurement from the receptor to the first
+// station, the surprise above it), 1 blue (the predictions), 5 a held faint blue. Every red climb gets its blue front back down the same route,
+// as listy writes it (Bastos et al. 2020, the page's rule); the order in time is the model's own.
+const ucho = (t0, a) => [['ucho_cn', t0, 0.07, 0, a], ['cn_ic', t0 + 0.06, 0.07, 0, a], ['ic_mg', t0 + 0.12, 0.08, 0, a], ['ar', t0 + 0.2, 0.16, 0, a], ['ttg_pstg', t0 + 0.38, 0.8, 0, a]];
+// Myśl: predictions along the uncinate from the orbital cortex to the temporal pole, against the route's own order
+const MYSL = [['uf_tp', 0.3, 1.5, 1, 0.9, 1], ['uf_tp', 1.9, 1.5, 1, 0.75, 1], ['uf_tp', 3.4, 1.0, 1, 0.6, 1]];
+// Dwie gałęzie: the direct branch and the temporal one start together; the arcuate up to pars opercularis and back to the posterior superior
+// temporal gyrus, as Flinker's influence ran there and back; Mowa: on to the strip, down toward the mouth, the prediction sent ahead along the
+// arcuate, held faint while it waits, and the voice back through the ear
+const EV_O = [...MYSL,
+  ['uf_ifg', 4.2, 1.8, 1, 0.9], ['atl_mtg', 4.2, 1.1, 1, 0.85], ['mtg_pstg', 5.4, 1.0, 1, 0.85], ['af_wi', 6.6, 1.3, 1, 0.95], ['af_wi', 8.3, 1.2, 1, 0.8, 1], ['uf_ifg', 6.0, 4.6, 5, 0.32, 0, 1],
+  ['op_pas', 10.4, 1.0, 1, 0.95], ['af_vw', 11.2, 1.0, 1, 0.9], ['cbt', 11.4, 0.7, 1, 0.95], ['af_vw', 12.2, 3.4, 5, 0.42, 0, 1], ...ucho(12.33, 0.6)];
+// Afazja Broki: the same predictions reach the damaged gyrus and the damaged white matter, which weaken them; toward the mouth they leave weak
+// and broken, three times, and the voice returns in three pieces to the undamaged posterior superior temporal gyrus
+const EV_B = [...MYSL,
+  ['uf_ifg', 4.2, 1.8, 1, 0.9], ['atl_mtg', 4.2, 1.1, 1, 0.85], ['mtg_pstg', 5.4, 1.0, 1, 0.85], ['af_wi', 6.6, 1.3, 1, 0.9], ['af_wi', 8.3, 1.2, 1, 0.35, 1],
+  ['op_pas', 10.4, 0.7, 1, 0.45], ['cbt', 10.9, 0.6, 1, 0.55], ['af_vw', 10.9, 1.0, 1, 0.4], ['op_pas', 12.0, 0.7, 1, 0.4], ['cbt', 12.4, 0.6, 1, 0.5],
+  ['op_pas', 13.3, 0.7, 1, 0.4], ['cbt', 13.7, 0.6, 1, 0.5], ...ucho(11.53, 0.75), ...ucho(12.93, 0.75), ...ucho(14.23, 0.8)];
+// Afazja Wernickego: the direct branch as in the whole circuit; the temporal one weakens in the damaged posterior temporal lobe, the arcuate
+// leaves it weak; toward the mouth the predictions leave as fluently as in the whole circuit, and the voice returns to the damaged place
+const EV_W = [...MYSL,
+  ['uf_ifg', 4.2, 1.8, 1, 0.9], ['atl_mtg', 4.2, 1.1, 1, 0.85], ['mtg_pstg', 5.4, 1.0, 1, 0.85], ['af_wi', 6.6, 1.3, 1, 0.5], ['af_wi', 8.3, 1.2, 1, 0.3, 1], ['uf_ifg', 6.0, 4.6, 5, 0.4, 0, 1],
+  ['op_pas', 10.4, 1.0, 1, 0.95], ['af_vw', 11.2, 1.0, 1, 0.9], ['cbt', 11.4, 0.7, 1, 0.95], ['af_vw', 12.2, 3.4, 5, 0.42, 0, 1], ...ucho(12.33, 0.9)];
+const listy = (EV) => { const A = TRASY.map(() => []), B = TRASY.map(() => []);   // a red climb with no front written for it gets one 0.35 s after it lands
+  const ev = EV.slice(); for (const e of EV) if (e[3] === 0 && e[0] !== 'nerw' && !EV.some((x) => x[0] === e[0] && x[6] && x[3] === 1 && x[1] > e[1] && x[1] < e[1] + e[2] + 2.2)) ev.push([e[0], e[1] + e[2] + 0.35, Math.max(0.3, e[2] * 1.3), 1, e[4] * 0.8, e[5] ? 0 : 1, 1]);
+  for (const e of ev) (e[6] ? B : A)[TR_I[e[0]]].push(e); for (const L of [...A, ...B]) L.sort((a, b) => a[1] - b[1]); return { A, B, ev }; };
+const LS = { o: listy(EV_O), b: listy(EV_B), w: listy(EV_W) };
+const biezace = (L, tl) => { let b = null; for (const e of L) if (e[1] <= tl) b = e; return b; };
+function natez(e, u, tl) {   // how strongly an event shows at u along its route now
+  if (!e) return 0; const k = e[3], uu = e[5] ? 1 - u : u, x = tl - e[1], f = x / e[2];
+  if (k === 5) { const w = smooth(x / 0.3) * (1 - smooth((x - e[2]) / 0.3)); return e[4] * w * 0.6; }
+  if (f < 0) return 0;
+  const fr = Math.min(f, 1); let w = uu <= fr ? Math.exp(-(fr - uu) * 2.2) : uu - fr < 0.03 ? 1 - (uu - fr) / 0.03 : 0;
+  if (f > 1) w *= Math.exp(-(x - e[2]) / 1.1); return e[4] * w; }
+// how much each place is in play beside the arrivals: [time, blue, red]
+const TLO_O = { mofc: [[0, 0.1, 0], [0.3, 0.55, 0], [4.2, 0.5, 0], [5.8, 0.12, 0], [18, 0.1, 0]], atl: [[0, 0.1, 0], [1.2, 0.1, 0], [2.0, 0.6, 0], [5.6, 0.55, 0], [7.0, 0.15, 0], [18, 0.1, 0]],
+  mtg: [[0, 0, 0], [5.1, 0, 0], [5.4, 0.6, 0], [7.4, 0.4, 0], [9.0, 0.1, 0], [18, 0, 0]], pstg: [[0, 0, 0], [6.2, 0, 0], [6.5, 0.55, 0], [12.2, 0.55, 0], [12.9, 0.5, 0], [15.5, 0.3, 0], [18, 0, 0]],
+  ifgtr: [[0, 0, 0], [5.8, 0, 0], [6.2, 0.7, 0], [10.2, 0.5, 0], [11.6, 0.1, 0], [18, 0, 0]], ifgop: [[0, 0, 0], [7.7, 0, 0], [8.0, 0.75, 0], [10.8, 0.7, 0], [12.2, 0.15, 0], [18, 0, 0]],
+  pas: [[0, 0.05, 0], [11.0, 0.05, 0], [11.4, 0.75, 0], [13.8, 0.6, 0], [15.2, 0.1, 0], [18, 0.05, 0]] };
+const TLO_B = { ...TLO_O, pas: [[0, 0.05, 0], [10.8, 0.05, 0], [11.2, 0.4, 0], [11.9, 0.15, 0], [12.6, 0.4, 0], [13.2, 0.15, 0], [13.9, 0.45, 0], [14.8, 0.4, 0], [15.6, 0.1, 0], [18, 0.05, 0]] };
+const TLO_W = { ...TLO_O, ifgop: [[0, 0, 0], [7.7, 0, 0], [8.0, 0.45, 0], [10.8, 0.5, 0], [12.2, 0.15, 0], [18, 0, 0]] };
+const kf3 = (tab, x, j) => { if (!tab) return 0; if (x <= tab[0][0]) return tab[0][j]; for (let i = 1; i < tab.length; i++) if (x < tab[i][0]) { const a = tab[i - 1], b = tab[i]; return a[j] + (b[j] - a[j]) * smooth((x - a[0]) / (b[0] - a[0])); } return tab[tab.length - 1][j]; };
+
+// ---------- the camera: [time, target x y z, azimuth°, elevation°, distance as a share of the opening one, x cut's upper end in mm (999 none),
+// z cut's lower end in mm (−999 none), the veil]; the tracks run through the keys without stops or overshoot (monotone cubic Hermite) ----------
+const KL_O = [
+  [0.0, [-30, 8, -18], 170, -24, 0.8, 999, -999, 0.8],   // from the front and a little below: the temporal pole and the orbital cortex
+  [3.4, [-30, 6, -16], 176, -20, 0.78, 999, -999, 0.85],
+  [5.0, [-42, -4, 4], 190, 10, 0.8, 999, -999, 0.8],   // the left side, both branches in view
+  [9.8, [-44, -8, 8], 194, 14, 0.76, 999, -999, 0.85],
+  [11.4, [-40, -10, 4], 192, 10, 0.8, 999, -999, 0.85],
+  [15.4, [-44, -16, 2], 192, 8, 0.76, 999, -999, 0.85],
+  [18.0, [-30, 8, -18], 170, -24, 0.8, 999, -999, 0.8]];
+// the names and the light: [id, from, to, 1 = lit without a name]; at most three named at once, the networks first
+const NAZ_O = [['mofc', -1, 4.2], ['atl', -1, 4.8], ['mtg', 4.4, 9.8], ['pstg', 5.6, 17.4], ['ifg', 5.8, 11.0], ['ifgtr', 5.8, 8.0, 1], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
+  ['MoTgL', 12.3, 12.9, 1], ['ICL', 12.4, 13.0, 1], ['MGL', 12.5, 13.1, 1], ['PnTgL', 11.8, 12.6, 1], ['mofc', 17.4, 19], ['atl', 17.4, 19]];
+// in the aphasias the damaged place keeps its name through the loop
+const NAZ_B = [['mofc', -1, 4.2], ['atl', -1, 4.8], ['ifg', -1, 19], ['mtg', 4.4, 9.8], ['pstg', 5.6, 16.6], ['pas', 10.8, 16.6], ['ttg', 11.4, 15.4, 1],
+  ['MoTgL', 11.4, 14.8, 1], ['ICL', 11.5, 14.9, 1], ['MGL', 11.6, 15.0, 1], ['PnTgL', 11.2, 14.4, 1], ['mofc', 17.6, 19], ['atl', 17.6, 19]];
+const NAZ_W = [['mofc', -1, 4.0], ['atl', -1, 4.8], ['pstg', -1, 19], ['mtg', 4.9, 9.8], ['ifg', 5.8, 11.0], ['ifgtr', 5.8, 8.0, 1], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
+  ['MoTgL', 12.3, 12.9, 1], ['ICL', 12.4, 13.0, 1], ['MGL', 12.5, 13.1, 1], ['PnTgL', 11.8, 12.6, 1], ['mofc', 17.6, 19], ['atl', 17.6, 19]];
+const NAZWA = { atl: 'biegun skroniowy', mofc: 'kora okołooczodołowa', mtg: 'zakręt skroniowy środkowy', pstg: 'zakręt skroniowy górny', ifg: 'zakręt czołowy dolny',
+  pas: 'sieć czuciowo-ruchowa', ttg: 'zakręt skroniowy poprzeczny' };
+const KOTW = { atl: 'tp', mofc: 'mofc', mtg: 'mtg', pstg: 'pstg', ifg: 'ifgop', pas: 'pasN', ttg: 'ttg' };   // the point a name's line leads to; the strip's sits above the damaged white matter of Broca's aphasia, so its line never lands on the lesion
+const KODY = { atl: [2], mofc: [3], mtg: [4], pstg: [5], ifg: [6, 7], ifgtr: [7], pas: [9], ttg: [10] };   // the patches a name lights
+const CIALA_N = { pstg: ['PLTL'], ttg: ['TTGL'] };
+// a name explains its region on hover in one line, and leads into the Atlas
+const STACJE = {
+  atl: 'W tym modelu z bieguna skroniowego predykcje płyną dwiema gałęziami do zakrętu czołowego dolnego.',
+  mofc: 'W tym modelu z kory okołooczodołowej predykcje płyną pęczkiem haczykowatym do bieguna skroniowego.',
+  mtg: 'W tym modelu przez zakręt skroniowy środkowy predykcje słowa płyną gałęzią skroniową do zakrętu skroniowego górnego.',
+  pstg: 'W tym modelu przez tylną część zakrętu skroniowego górnego płyną predykcje głosek słowa, a zaskoczenie własnym głosem spotyka tu predykcję, która dotarła przed głosem.',
+  ifg: 'W tym modelu do zakrętu czołowego dolnego płyną predykcje obiema gałęziami, a z jego części wieczkowej dalej w stronę ust.',
+  pas: 'W tym modelu z brzusznej części zakrętu przedśrodkowego predykcje płyną drogą korowo-jądrową w stronę mięśni ust i krtani oraz pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha.',
+  ttg: 'W tym modelu do zakrętu skroniowego poprzecznego dociera zaskoczenie własnym głosem, które płynie od jąder ślimakowych przez pień mózgu i wzgórze.' };
+const STACJE_USZ = { b: { ifg: 'W tym modelu zakręt czołowy dolny i istota biała nad wyspą są uszkodzone, więc płynące tu predykcje słabną.' }, w: { pstg: 'W tym modelu tylna część płata skroniowego jest uszkodzona, więc płynące tu predykcje głosek słabną.' } };
+const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const ATLAS = { atl: 'obszar-' + slugAtlasu(NAZWY[ID.TP]), mofc: 'obszar-' + slugAtlasu(NAZWY[ID.MOrG]), mtg: 'obszar-' + slugAtlasu(NAZWY[ID.MTG]), pstg: 'obszar-' + slugAtlasu(NAZWY[ID.STG]),
+  ifg: 'obszar-' + slugAtlasu(NAZWY[ID.IFGop]), pas: 'siec-smn', ttg: 'obszar-' + slugAtlasu(NAZWY[ID.TTG]) };
+const doAtlasu = (id) => { if (ATLAS[id]) location.href = '/atlas/#' + ATLAS[id]; };
+
+// ---------- the parts, the captions ----------
+// a caption holds at most two sentences: what the figure does, then what the model shows
+const CZ_O = [
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Postać zastanawia się, co powie. Model pokazuje predykcje płynące pęczkiem haczykowatym od kory okołooczodołowej do bieguna skroniowego.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Postać szuka słowa. Model pokazuje predykcje płynące z bieguna skroniowego dwiema gałęziami do zakrętu czołowego dolnego, gałęzią skroniową przez zakręt skroniowy górny, a pęczkiem łukowatym tam i z powrotem.' },
+  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: 'Postać mówi „telefon” i słyszy siebie. Model pokazuje predykcje płynące w stronę ust i do zakrętu skroniowego górnego, gdzie zaskoczenie jej głosem słabnie.' }];
+const CZ_B = [
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Postać zastanawia się, co powie. Model pokazuje predykcje płynące od kory okołooczodołowej do bieguna skroniowego jak w całym obwodzie i uszkodzenie w płacie czołowym.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Postać szuka słowa. Model pokazuje predykcje, które płyną obiema gałęziami do zakrętu czołowego dolnego i słabną w uszkodzonym zakręcie oraz w istocie białej nad wyspą.' },
+  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: 'Postać z wysiłkiem mówi „te… le… fon”. Model pokazuje słabe, przerywane predykcje płynące w stronę ust i zaskoczenie jej głosem w nieuszkodzonym zakręcie skroniowym górnym.' }];
+const CZ_W = [
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Postać zastanawia się, co powie. Model pokazuje predykcje płynące od kory okołooczodołowej do bieguna skroniowego jak w całym obwodzie i uszkodzenie w tylnej części płata skroniowego.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Postać szuka słowa. Model pokazuje predykcje płynące obiema gałęziami do zakrętu czołowego dolnego, a na gałęzi skroniowej słabnące w uszkodzonym zakręcie skroniowym górnym.' },
+  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: 'Postać płynnie mówi „tefelon”. Model pokazuje predykcje głosek w złej kolejności płynące w stronę ust i zaskoczenie jej głosem płynące do uszkodzonego zakrętu.' }];
+const CZS = { o: CZ_O, b: CZ_B, w: CZ_W };
+// the gold: the region the moment is about
+const ZLOTO = { o: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.6 ? 'mtg' : tl < 7.6 ? 'pstg' : tl < 10.6 ? 'ifg' : tl < 12.4 ? 'pas' : tl < 13.0 ? 'ttg' : tl < 16.4 ? 'pstg' : tl < 17.4 ? null : 'mofc',
+  b: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.6 ? 'mtg' : tl < 6.6 ? 'pstg' : tl < 11.0 ? 'ifg' : tl < 13.6 ? 'pas' : tl < 16.2 ? 'pstg' : tl < 17.4 ? 'ifg' : 'mofc',
+  w: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.4 ? 'mtg' : tl < 8.6 ? 'pstg' : tl < 10.6 ? 'ifg' : tl < 12.4 ? 'pas' : tl < 16.4 ? 'pstg' : tl < 17.4 ? null : 'mofc' };
+
+// ---------- the figure: standing, it thinks with its head a little down and to the side, then lifts it and speaks ----------
+// standing sway from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), trial 13_09, retargeted onto the figure as on the main page
+const RUCH = {"kolej":["P","hipR","hipL","knR","knL","anR","anL","toeR","toeL","heelR","heelL","shC","shR","shL","elR","elL","haR","haL","neck","head"],"stoi":{"n":120,"fps":15,"d":[0.2,-1.2,90.0,16.4,0.1,90.3,-15.9,-2.5,89.7,18.8,0.2,48.7,-29.9,2.7,50.8,23.0,-9.6,8.3,-42.6,-0.5,11.1,23.0,9.7,1.6,-42.6,19.2,5.5,23.0,-16.1,1.7,-42.6,-6.6,4.2,0.8,-0.6,139.1,22.9,-1.0,138.8,-21.2,-0.3,139.3,28.5,-1.3,107.7,-33.0,17.2,115.8,35.6,13.8,89.2,-32.8,39.6,126.5,1.0,-0.1,147.9,2.4,4.9,160.3,0.1,-1.1,90.0,16.3,0.1,90.3,-16.1,-2.3,89.8,18.7,0.3,48.7,-30.1,3.1,50.9,22.9,-9.6,8.3,-42.9,0.1,11.2,22.9,9.7,1.5,-42.9,19.8,5.6,22.9,-16.1,1.7,-42.9,-6.0,4.2,0.8,-0.6,139.1,22.8,-1.5,138.7,-21.1,0.4,139.4,28.5,-1.8,107.6,-32.5,19.5,116.9,35.9,12.9,89.1,-32.2,42.5,126.0,1.0,-0.0,147.9,2.6,4.9,160.3,-0.0,-1.0,90.0,16.2,-0.0,90.3,-16.2,-2.0,89.7,18.6,0.5,48.7,-30.2,3.6,50.9,22.9,-9.6,8.3,-43.0,0.7,11.2,22.9,9.7,1.5,-43.0,20.4,5.7,22.9,-16.1,1.8,-43.0,-5.4,4.2,0.8,-0.6,139.0,22.8,-2.0,138.7,-21.1,0.9,139.4,28.3,-2.2,107.5,-32.1,20.9,117.6,36.1,12.1,88.9,-31.1,44.5,125.3,1.0,-0.0,147.9,2.8,4.8,160.3,-0.1,-0.8,90.0,16.1,0.0,90.3,-16.3,-1.7,89.7,18.6,0.4,48.7,-30.1,4.1,50.8,22.9,-9.7,8.4,-42.9,1.3,11.1,22.9,9.6,1.5,-42.9,21.1,5.6,22.9,-16.2,1.9,-42.9,-4.7,4.1,0.8,-0.5,139.0,22.7,-2.3,138.7,-21.1,1.3,139.4,28.0,-2.8,107.5,-31.7,21.6,117.7,35.9,11.5,88.7,-29.9,45.3,124.9,1.0,0.0,147.9,2.9,4.9,160.3,-0.3,-0.7,90.0,16.0,-0.0,90.2,-16.5,-1.4,89.7,18.5,0.7,48.6,-30.4,4.7,51.0,23.0,-9.6,8.4,-43.4,2.2,11.3,23.0,9.7,1.5,-43.4,21.9,5.8,23.0,-16.1,1.8,-43.4,-3.9,4.3,0.7,-0.4,139.0,22.6,-2.6,138.6,-21.2,1.7,139.4,27.6,-3.1,107.4,-31.5,21.5,117.1,36.0,10.8,88.5,-28.9,44.9,124.9,0.9,0.1,147.9,3.0,4.8,160.3,-0.3,-0.5,90.0,15.9,0.0,90.2,-16.5,-1.0,89.7,18.5,0.7,48.6,-30.3,5.4,50.9,23.1,-9.6,8.4,-43.3,3.2,11.2,23.1,9.6,1.5,-43.3,23.0,5.9,23.1,-16.2,1.8,-43.3,-2.8,4.2,0.7,-0.4,139.0,22.6,-2.7,138.6,-21.2,1.9,139.4,27.4,-3.5,107.3,-31.5,21.0,116.4,35.8,10.1,88.4,-27.8,44.0,125.2,0.9,0.1,147.9,3.0,4.8,160.3,-0.3,-0.4,89.9,15.9,-0.0,90.1,-16.5,-0.7,89.7,18.5,0.7,48.6,-30.3,5.7,50.9,23.1,-9.7,8.3,-43.3,3.5,11.2,23.1,9.6,1.4,-43.3,23.2,5.8,23.1,-16.2,1.8,-43.3,-2.5,4.2,0.7,-0.3,138.9,22.6,-2.7,138.5,-21.2,2.0,139.4,27.2,-3.6,107.3,-31.9,20.2,115.8,35.8,9.7,88.2,-26.7,42.5,125.4,0.9,0.1,147.8,3.0,4.8,160.2,-0.3,-0.2,89.9,16.0,0.1,90.2,-16.5,-0.6,89.7,18.6,0.7,48.6,-30.2,6.0,50.9,23.2,-9.6,8.3,-43.2,4.0,11.2,23.2,9.7,1.4,-43.2,23.8,5.9,23.2,-16.2,1.8,-43.2,-2.0,4.1,0.7,-0.3,139.0,22.6,-2.6,138.5,-21.2,2.0,139.4,27.1,-3.8,107.3,-32.5,19.3,115.4,35.9,9.4,88.2,-25.6,40.7,125.9,0.9,0.1,147.8,2.9,4.9,160.3,-0.2,-0.1,89.9,16.0,0.3,90.2,-16.4,-0.5,89.6,18.6,0.8,48.6,-30.1,5.9,50.8,23.2,-9.6,8.4,-43.0,3.9,11.1,23.2,9.7,1.5,-43.0,23.6,5.7,23.2,-16.2,1.9,-43.0,-2.1,4.0,0.6,-0.2,139.0,22.5,-2.3,138.6,-21.3,1.9,139.3,27.2,-3.7,107.4,-33.0,18.4,115.0,35.9,9.4,88.1,-24.5,38.4,127.2,0.8,0.3,147.8,2.8,5.0,160.3,-0.1,-0.1,89.9,16.1,0.6,90.2,-16.4,-0.7,89.6,18.6,0.7,48.7,-30.0,5.5,50.7,23.1,-9.7,8.4,-42.8,3.2,11.0,23.1,9.6,1.5,-42.8,23.0,5.6,23.1,-16.3,1.9,-42.8,-2.8,4.0,0.6,-0.1,139.0,22.5,-1.9,138.6,-21.4,1.7,139.3,27.4,-3.4,107.4,-33.5,17.8,114.9,36.1,9.6,88.2,-23.3,35.5,129.0,0.7,0.3,147.8,2.6,5.2,160.3,-0.2,-0.0,89.9,16.0,0.7,90.2,-16.4,-0.8,89.6,18.6,0.9,48.6,-30.3,5.3,50.9,23.1,-9.5,8.3,-43.3,3.0,11.2,23.1,9.8,1.4,-43.3,22.8,5.8,23.1,-16.1,1.8,-43.3,-3.0,4.1,0.5,-0.1,138.9,22.5,-1.6,138.6,-21.5,1.3,139.3,27.7,-3.0,107.5,-34.0,17.6,115.2,36.5,10.0,88.3,-22.0,32.3,131.3,0.7,0.3,147.8,2.4,5.2,160.2,-0.2,-0.2,89.9,16.0,0.6,90.1,-16.5,-0.9,89.7,18.6,0.8,48.6,-30.4,5.2,50.9,23.1,-9.5,8.3,-43.5,3.0,11.3,23.1,9.8,1.5,-43.5,22.7,5.9,23.1,-16.1,1.7,-43.5,-3.0,4.2,0.5,-0.3,138.9,22.5,-1.5,138.6,-21.5,1.0,139.3,28.1,-2.8,107.5,-34.3,18.0,115.9,36.8,10.6,88.5,-20.9,29.0,133.6,0.7,0.2,147.8,2.3,5.2,160.2,-0.2,-0.3,89.9,16.0,0.5,90.1,-16.4,-1.1,89.6,18.6,0.9,48.6,-30.4,5.1,50.9,23.2,-9.5,8.3,-43.4,2.8,11.2,23.2,9.8,1.4,-43.4,22.6,5.9,23.2,-16.0,1.8,-43.4,-3.2,4.2,0.5,-0.3,138.9,22.5,-1.4,138.6,-21.5,0.8,139.3,28.4,-2.5,107.5,-34.5,19.0,117.0,36.8,11.4,88.8,-20.0,26.2,135.8,0.7,0.1,147.8,2.1,5.2,160.2,-0.2,-0.3,89.9,16.0,0.5,90.1,-16.4,-1.2,89.7,18.6,0.9,48.5,-30.5,5.0,51.0,23.2,-9.5,8.3,-43.6,2.8,11.3,23.2,9.9,1.5,-43.6,22.6,6.0,23.2,-16.0,1.7,-43.6,-3.2,4.2,0.6,-0.4,138.9,22.6,-1.4,138.5,-21.4,0.5,139.3,28.6,-2.3,107.5,-34.3,20.2,118.2,37.0,12.1,89.1,-19.3,23.6,137.6,0.8,-0.0,147.8,2.2,5.1,160.2,-0.2,-0.3,89.9,16.0,0.6,90.0,-16.4,-1.3,89.7,18.5,1.1,48.5,-30.7,4.8,51.1,23.2,-9.5,8.3,-43.8,2.5,11.4,23.2,9.9,1.5,-43.8,22.3,6.2,23.2,-15.9,1.7,-43.8,-3.5,4.4,0.8,-0.7,138.9,22.8,-1.6,138.4,-21.1,0.2,139.4,28.9,-2.1,107.4,-33.6,21.3,119.4,37.0,12.6,89.1,-18.6,21.1,139.1,1.1,-0.3,147.8,2.5,4.9,160.2,-0.2,-0.3,89.9,16.0,0.7,90.0,-16.4,-1.4,89.7,18.5,1.0,48.5,-30.6,4.7,51.1,23.0,-9.5,8.2,-43.8,2.3,11.4,23.0,9.9,1.5,-43.8,22.1,6.2,23.0,-16.0,1.6,-43.8,-3.7,4.4,1.0,-0.8,138.9,23.0,-1.7,138.4,-21.0,0.1,139.4,28.8,-1.9,107.3,-33.1,22.4,120.6,36.7,13.0,89.1,-18.1,19.3,140.2,1.2,-0.5,147.8,2.6,4.7,160.2,-0.1,-0.3,89.9,16.1,0.7,90.0,-16.3,-1.4,89.7,18.5,1.1,48.5,-30.6,4.7,51.1,23.0,-9.4,8.2,-43.8,2.5,11.5,23.0,10.0,1.5,-43.8,22.3,6.3,23.0,-15.9,1.6,-43.8,-3.5,4.4,1.1,-1.1,138.9,23.1,-1.9,138.3,-20.9,-0.2,139.5,28.7,-1.9,107.2,-32.7,23.2,121.9,36.5,13.2,89.0,-17.7,18.2,141.0,1.4,-0.7,147.8,2.8,4.3,160.2,-0.0,-0.5,89.9,16.2,0.6,90.0,-16.2,-1.5,89.7,18.5,1.2,48.4,-30.5,4.6,51.1,23.1,-9.4,8.2,-43.7,2.3,11.5,23.1,10.0,1.6,-43.7,22.1,6.3,23.1,-15.9,1.6,-43.7,-3.6,4.4,1.4,-1.3,138.9,23.4,-2.2,138.2,-20.6,-0.5,139.6,28.8,-2.2,107.1,-32.9,23.9,123.7,36.2,13.0,88.9,-17.5,17.6,142.1,1.7,-1.0,147.8,3.3,3.9,160.2,0.0,-0.5,89.9,16.2,0.7,90.0,-16.1,-1.7,89.8,18.6,1.3,48.4,-30.6,4.7,51.2,23.1,-9.3,8.3,-43.8,2.6,11.6,23.1,10.0,1.6,-43.8,22.4,6.6,23.1,-15.8,1.6,-43.8,-3.3,4.5,1.7,-1.6,138.9,23.7,-2.6,138.2,-20.3,-0.7,139.7,28.8,-2.6,107.0,-33.1,24.8,125.9,36.2,12.4,88.6,-17.1,17.4,143.4,2.0,-1.4,147.8,3.6,3.4,160.3,0.2,-0.6,89.9,16.4,0.6,90.0,-16.0,-1.8,89.8,18.6,1.3,48.4,-30.4,4.5,51.2,23.1,-9.3,8.3,-43.6,2.3,11.6,23.1,10.1,1.7,-43.6,22.2,6.6,23.1,-15.8,1.6,-43.6,-3.6,4.5,1.9,-1.7,138.9,23.9,-2.7,138.1,-20.0,-0.7,139.7,28.9,-2.9,106.9,-33.3,25.7,128.5,36.3,11.9,88.4,-16.8,17.2,145.0,2.3,-1.4,147.8,4.0,3.1,160.3,0.2,-0.6,89.9,16.4,0.6,90.0,-15.9,-1.9,89.8,18.6,1.3,48.4,-30.4,4.4,51.2,23.1,-9.4,8.2,-43.6,2.2,11.6,23.1,10.0,1.7,-43.6,22.1,6.6,23.1,-15.8,1.6,-43.6,-3.7,4.5,2.1,-1.7,138.9,24.1,-2.8,138.1,-19.9,-0.7,139.8,29.0,-3.2,106.8,-33.6,26.5,131.2,36.6,11.2,88.1,-16.5,17.4,146.8,2.4,-1.5,147.8,4.2,2.6,160.4,0.3,-0.6,89.9,16.5,0.5,90.0,-15.9,-1.8,89.8,18.7,1.3,48.4,-30.3,4.6,51.3,23.1,-9.3,8.2,-43.6,2.5,11.7,23.1,10.1,1.6,-43.6,22.3,6.6,23.1,-15.8,1.6,-43.6,-3.4,4.5,2.2,-1.9,138.9,24.1,-3.0,138.0,-19.8,-0.7,139.8,29.1,-3.5,106.8,-34.1,26.9,134.0,36.9,10.6,87.9,-16.6,17.2,148.8,2.5,-1.6,147.8,4.5,2.3,160.4,0.4,-0.6,89.9,16.6,0.4,90.1,-15.8,-1.7,89.7,18.8,1.2,48.5,-30.1,4.8,51.2,23.1,-9.4,8.3,-43.2,2.8,11.5,23.1,9.9,1.6,-43.2,22.6,6.5,23.1,-15.9,1.7,-43.2,-3.1,4.4,2.2,-2.0,138.9,24.2,-3.3,138.0,-19.8,-0.8,139.8,29.2,-4.1,106.8,-34.5,27.0,136.8,37.3,9.6,87.8,-16.8,16.8,150.9,2.6,-1.8,147.8,4.6,2.1,160.4,0.3,-0.6,89.9,16.5,0.3,90.0,-15.9,-1.6,89.8,18.8,1.3,48.4,-30.3,5.0,51.3,23.2,-9.4,8.2,-43.6,3.0,11.7,23.2,9.9,1.5,-43.6,22.8,6.6,23.2,-15.9,1.6,-43.6,-2.9,4.6,2.2,-2.2,138.9,24.2,-3.5,138.0,-19.7,-0.9,139.8,29.3,-4.5,106.8,-34.8,26.9,139.6,37.7,8.9,87.7,-16.9,15.8,152.8,2.6,-2.0,147.8,4.6,2.0,160.4,0.2,-0.6,89.9,16.4,0.3,89.9,-16.0,-1.5,89.9,18.7,1.5,48.3,-30.5,5.0,51.4,23.2,-9.4,8.1,-44.1,2.8,11.9,23.2,9.9,1.4,-44.1,22.7,6.7,23.2,-15.9,1.5,-44.1,-3.1,4.7,2.2,-2.2,138.8,24.1,-3.5,137.9,-19.8,-0.9,139.8,29.3,-4.7,106.7,-34.9,26.7,141.9,38.1,8.5,87.7,-17.1,14.8,154.4,2.6,-2.1,147.7,4.6,1.9,160.4,0.1,-0.5,89.9,16.4,0.4,89.8,-16.1,-1.4,89.9,18.6,1.6,48.3,-30.6,5.1,51.4,23.2,-9.4,8.2,-44.2,3.0,11.9,23.2,10.0,1.5,-44.2,22.8,6.8,23.2,-15.9,1.6,-44.2,-3.0,4.8,2.1,-2.2,138.8,24.1,-3.4,137.9,-19.8,-0.9,139.8,29.3,-4.7,106.8,-35.1,26.5,143.8,38.2,8.4,87.6,-17.3,13.8,155.6,2.5,-2.0,147.7,4.5,2.0,160.4,0.1,-0.4,89.8,16.3,0.5,89.9,-16.1,-1.3,89.8,18.6,1.6,48.3,-30.6,5.1,51.3,23.2,-9.4,8.2,-44.1,2.8,11.8,23.2,10.0,1.5,-44.1,22.7,6.6,23.2,-15.9,1.6,-44.1,-3.1,4.7,2.0,-2.1,138.8,24.0,-3.4,137.9,-19.9,-0.8,139.7,29.2,-4.7,106.8,-35.2,26.3,145.3,38.0,8.5,87.7,-17.6,13.0,156.5,2.4,-1.9,147.7,4.4,2.0,160.4,-0.0,-0.3,89.8,16.2,0.5,89.8,-16.2,-1.2,89.9,18.5,1.7,48.2,-30.9,5.1,51.4,23.1,-9.4,8.2,-44.5,2.8,11.9,23.1,10.0,1.4,-44.5,22.6,6.7,23.1,-15.9,1.6,-44.5,-3.1,4.8,1.9,-1.9,138.8,23.9,-3.1,137.9,-20.1,-0.7,139.7,29.0,-4.5,106.7,-35.3,26.2,146.4,37.7,9.1,87.8,-17.8,12.4,157.3,2.3,-1.7,147.7,4.5,2.4,160.3,-0.1,-0.2,89.8,16.1,0.7,89.7,-16.3,-1.1,89.9,18.5,1.9,48.1,-31.1,5.3,51.6,23.2,-9.3,8.1,-45.0,3.1,12.1,23.2,10.0,1.4,-45.0,22.9,7.0,23.2,-15.8,1.5,-45.0,-2.9,5.0,1.8,-2.0,138.8,23.8,-3.2,137.9,-20.1,-0.7,139.7,28.9,-4.5,106.7,-35.4,25.9,147.4,37.4,9.5,88.0,-18.1,11.7,158.0,2.2,-1.8,147.7,4.3,2.3,160.3,-0.0,-0.0,89.8,16.2,0.8,89.8,-16.3,-0.8,89.9,18.5,1.9,48.2,-30.9,5.6,51.4,23.2,-9.3,8.2,-44.5,3.3,11.9,23.2,10.0,1.4,-44.5,23.2,6.8,23.2,-15.9,1.6,-44.5,-2.6,4.8,1.8,-1.8,138.8,23.7,-3.1,137.9,-20.2,-0.6,139.7,29.0,-4.1,106.8,-35.5,25.7,148.1,37.4,9.9,88.1,-18.3,11.2,158.5,2.1,-1.7,147.7,4.2,2.2,160.3,-0.0,0.1,89.8,16.2,0.9,89.8,-16.3,-0.6,89.9,18.6,1.8,48.2,-30.9,5.8,51.4,23.2,-9.4,8.2,-44.6,3.7,12.0,23.2,10.0,1.4,-44.6,23.5,6.8,23.2,-15.9,1.6,-44.6,-2.2,4.9,1.7,-1.7,138.8,23.7,-2.8,138.0,-20.3,-0.5,139.6,29.0,-3.9,106.8,-35.8,25.5,148.7,37.1,10.5,88.3,-18.4,10.9,158.8,2.1,-1.5,147.7,4.1,2.4,160.3,-0.0,0.3,89.8,16.2,1.1,89.8,-16.2,-0.5,89.8,18.6,1.8,48.2,-30.7,5.9,51.3,23.1,-9.4,8.2,-44.3,3.6,11.8,23.1,9.9,1.4,-44.3,23.4,6.6,23.1,-15.9,1.6,-44.3,-2.3,4.7,1.6,-1.6,138.8,23.6,-2.6,138.0,-20.4,-0.5,139.6,29.1,-3.6,106.9,-36.0,25.3,149.1,37.1,10.7,88.3,-18.5,10.6,159.0,1.9,-1.5,147.7,3.9,2.6,160.3,0.0,0.4,89.8,16.2,1.2,89.8,-16.2,-0.4,89.8,18.6,1.8,48.2,-30.7,5.8,51.2,23.1,-9.4,8.2,-44.1,3.5,11.7,23.1,9.9,1.4,-44.1,23.3,6.4,23.1,-15.9,1.6,-44.1,-2.4,4.6,1.6,-1.5,138.8,23.5,-2.5,138.1,-20.4,-0.6,139.5,29.2,-3.3,106.9,-36.1,25.2,149.1,37.4,11.0,88.4,-18.7,10.4,159.0,1.9,-1.4,147.7,3.8,2.7,160.3,-0.1,0.5,89.8,16.1,1.4,89.7,-16.3,-0.4,89.8,18.5,2.2,48.1,-31.0,5.9,51.4,23.1,-9.3,8.2,-44.7,3.6,12.0,23.1,10.1,1.3,-44.7,23.4,6.8,23.1,-15.8,1.6,-44.7,-2.4,4.9,1.5,-1.4,138.8,23.5,-2.2,138.0,-20.4,-0.5,139.5,29.3,-2.9,106.9,-36.2,25.1,149.1,37.5,11.4,88.4,-18.9,10.4,159.1,1.9,-1.3,147.6,3.8,2.9,160.3,-0.1,0.6,89.8,16.1,1.6,89.7,-16.3,-0.4,89.8,18.5,2.2,48.1,-31.0,5.9,51.3,23.1,-9.3,8.2,-44.6,3.5,11.9,23.1,10.0,1.4,-44.6,23.3,6.7,23.1,-15.8,1.6,-44.6,-2.4,4.8,1.5,-1.3,138.7,23.5,-2.1,138.0,-20.5,-0.6,139.5,29.3,-2.9,106.9,-36.4,25.0,149.0,37.4,11.6,88.5,-19.1,10.4,159.0,1.8,-1.2,147.6,3.7,2.9,160.3,-0.1,0.6,89.8,16.2,1.6,89.7,-16.3,-0.4,89.8,18.5,2.1,48.1,-30.9,5.8,51.3,23.1,-9.3,8.2,-44.5,3.4,11.8,23.1,10.0,1.3,-44.5,23.2,6.6,23.1,-15.8,1.6,-44.5,-2.6,4.7,1.5,-1.2,138.7,23.4,-1.9,138.0,-20.5,-0.6,139.4,29.3,-2.7,107.0,-36.5,25.0,148.9,37.3,11.8,88.5,-19.2,10.4,159.0,1.7,-1.1,147.6,3.7,3.0,160.3,0.0,0.6,89.7,16.2,1.6,89.8,-16.2,-0.4,89.7,18.6,2.0,48.2,-30.7,5.7,51.2,23.1,-9.4,8.2,-44.1,3.2,11.6,23.1,10.0,1.4,-44.1,23.0,6.4,23.1,-15.9,1.6,-44.1,-2.7,4.6,1.4,-1.1,138.7,23.4,-1.7,138.1,-20.6,-0.5,139.4,29.2,-2.5,107.0,-36.6,25.2,148.5,37.3,11.9,88.5,-19.3,10.6,158.7,1.7,-1.0,147.6,3.5,3.1,160.3,-0.1,0.6,89.8,16.2,1.6,89.7,-16.3,-0.4,89.8,18.5,2.2,48.1,-31.0,5.7,51.3,23.1,-9.3,8.2,-44.6,3.3,11.9,23.1,10.1,1.4,-44.6,23.1,6.7,23.1,-15.8,1.6,-44.6,-2.7,4.8,1.4,-1.0,138.8,23.4,-1.6,138.1,-20.6,-0.5,139.4,29.2,-2.5,107.0,-36.8,25.4,147.7,37.2,11.9,88.4,-19.3,11.1,158.1,1.7,-0.9,147.6,3.5,3.1,160.3,-0.0,0.5,89.8,16.1,1.6,89.7,-16.2,-0.6,89.8,18.5,2.2,48.1,-31.0,5.5,51.3,23.1,-9.2,8.2,-44.5,3.0,11.8,23.1,10.1,1.4,-44.5,22.8,6.6,23.1,-15.7,1.6,-44.5,-3.0,4.8,1.3,-0.9,138.8,23.3,-1.5,138.1,-20.6,-0.4,139.4,29.1,-2.4,107.0,-37.1,25.9,145.8,36.9,12.1,88.5,-19.6,12.2,156.9,1.6,-0.7,147.7,3.5,3.4,160.3,-0.1,0.4,89.8,16.1,1.6,89.8,-16.3,-0.8,89.8,18.5,2.1,48.2,-31.0,5.3,51.4,23.1,-9.2,8.2,-44.6,2.7,11.9,23.1,10.1,1.4,-44.6,22.6,6.7,23.1,-15.7,1.6,-44.6,-3.2,4.8,1.3,-0.7,138.8,23.3,-1.3,138.2,-20.7,-0.1,139.5,28.9,-2.3,107.1,-37.2,26.6,143.2,36.5,12.3,88.5,-19.7,13.7,155.2,1.6,-0.4,147.7,3.2,3.7,160.4,-0.0,0.1,89.8,16.1,1.3,89.8,-16.2,-1.1,89.9,18.5,2.0,48.2,-30.9,4.8,51.3,23.1,-9.2,8.2,-44.5,2.1,11.8,23.1,10.1,1.4,-44.5,21.9,6.6,23.1,-15.7,1.6,-44.5,-3.9,4.8,1.2,-0.7,138.9,23.2,-1.1,138.3,-20.8,-0.2,139.4,28.8,-2.5,107.2,-37.6,26.6,140.2,36.1,12.1,88.6,-19.9,14.9,153.2,1.4,-0.3,147.8,2.9,4.2,160.3,-0.0,-0.1,89.8,16.2,1.2,89.9,-16.2,-1.4,89.8,18.4,1.9,48.3,-30.8,4.3,51.3,23.1,-9.2,8.2,-44.2,1.4,11.8,23.1,10.1,1.5,-44.2,21.2,6.4,23.1,-15.7,1.6,-44.2,-4.6,4.7,1.1,-0.4,138.9,23.1,-0.8,138.4,-20.9,0.0,139.4,28.8,-2.4,107.3,-37.7,26.7,137.1,36.1,12.1,88.6,-20.0,16.0,150.8,1.3,-0.0,147.8,2.5,4.9,160.2,0.0,-0.3,89.9,16.2,1.1,89.9,-16.1,-1.6,89.8,18.4,1.7,48.3,-30.7,3.9,51.2,23.0,-9.3,8.2,-44.0,0.8,11.6,23.0,10.1,1.6,-44.0,20.6,6.2,23.0,-15.7,1.6,-44.0,-5.2,4.6,0.9,-0.3,138.9,22.9,-0.8,138.5,-21.1,0.2,139.3,28.8,-2.4,107.5,-37.9,26.4,134.0,36.5,11.8,88.6,-20.1,16.6,148.3,1.1,0.2,147.8,2.2,5.4,160.1,0.1,-0.4,89.9,16.2,1.0,89.9,-16.1,-1.8,89.8,18.5,1.6,48.3,-30.7,3.7,51.2,23.1,-9.3,8.2,-44.1,0.6,11.7,23.1,10.1,1.6,-44.1,20.4,6.3,23.1,-15.8,1.6,-44.1,-5.4,4.7,0.9,-0.2,138.9,22.9,-0.6,138.6,-21.1,0.3,139.3,29.0,-2.2,107.6,-37.7,25.9,131.0,37.0,11.7,88.6,-20.2,16.9,146.1,1.0,0.3,147.8,2.0,5.8,160.1,0.1,-0.4,89.9,16.3,0.9,90.0,-16.0,-1.7,89.8,18.5,1.6,48.4,-30.5,3.9,51.2,23.1,-9.3,8.3,-43.8,1.0,11.6,23.1,10.1,1.6,-43.8,20.7,6.2,23.1,-15.8,1.6,-43.8,-5.0,4.6,0.8,-0.2,138.9,22.8,-0.7,138.7,-21.3,0.3,139.2,29.0,-2.3,107.7,-37.7,24.9,128.1,37.4,11.5,88.8,-20.4,16.7,143.9,0.9,0.3,147.8,1.6,6.1,160.0,0.2,-0.4,89.9,16.4,0.9,90.0,-16.0,-1.7,89.8,18.6,1.5,48.4,-30.3,4.1,51.1,23.1,-9.4,8.3,-43.4,1.2,11.5,23.1,10.0,1.6,-43.4,21.0,6.1,23.1,-15.8,1.7,-43.4,-4.8,4.4,0.8,-0.1,138.9,22.8,-0.7,138.7,-21.3,0.5,139.2,29.1,-2.4,107.8,-37.6,23.6,125.1,37.5,11.4,88.9,-20.5,16.9,141.8,0.9,0.4,147.8,1.8,6.1,160.0,0.2,-0.2,89.9,16.4,1.1,90.1,-16.0,-1.5,89.8,18.6,1.4,48.5,-30.3,4.3,51.1,23.0,-9.4,8.3,-43.3,1.6,11.4,23.0,10.0,1.7,-43.3,21.4,6.1,23.0,-15.8,1.7,-43.3,-4.4,4.4,0.8,0.1,139.0,22.8,-0.6,138.7,-21.2,0.8,139.2,29.1,-2.3,107.8,-37.2,21.8,121.8,37.6,11.5,89.0,-20.4,17.2,139.5,0.9,0.6,147.8,1.8,6.1,160.1,0.2,-0.3,89.9,16.4,0.8,90.0,-15.9,-1.5,89.8,18.7,1.3,48.4,-30.3,4.3,51.1,23.1,-9.4,8.3,-43.5,1.6,11.5,23.1,9.9,1.6,-43.5,21.4,6.2,23.1,-15.9,1.7,-43.5,-4.4,4.5,0.7,0.0,138.9,22.7,-0.7,138.7,-21.3,0.7,139.1,28.9,-2.4,107.8,-36.6,19.2,118.6,37.4,11.3,89.0,-20.2,17.3,137.1,0.8,0.5,147.8,1.8,5.9,160.1,0.2,-0.3,89.9,16.4,0.8,90.0,-16.0,-1.5,89.8,18.7,1.4,48.4,-30.3,4.3,51.1,23.2,-9.4,8.3,-43.5,1.6,11.5,23.2,10.0,1.6,-43.5,21.4,6.2,23.2,-15.9,1.6,-43.5,-4.4,4.5,0.6,0.1,138.9,22.6,-0.6,138.8,-21.4,0.8,139.1,28.5,-2.3,107.8,-35.8,16.5,115.7,36.8,11.4,88.8,-19.9,17.4,134.7,0.7,0.6,147.8,1.6,6.0,160.1,0.2,-0.2,89.9,16.4,1.0,89.9,-16.0,-1.4,89.8,18.6,1.6,48.4,-30.5,4.4,51.2,23.2,-9.4,8.2,-43.7,1.7,11.6,23.2,10.0,1.6,-43.7,21.5,6.3,23.2,-15.8,1.6,-43.7,-4.3,4.6,0.6,0.1,138.9,22.6,-0.5,138.8,-21.5,0.6,139.1,28.3,-2.3,107.7,-35.2,14.2,114.1,36.4,11.5,88.7,-19.6,17.5,133.0,0.6,0.6,147.8,1.5,5.9,160.1,0.2,-0.1,89.8,16.4,1.2,90.0,-16.0,-1.4,89.7,18.6,1.6,48.4,-30.4,4.4,51.1,23.1,-9.4,8.3,-43.5,1.7,11.5,23.1,10.0,1.6,-43.5,21.5,6.1,23.1,-15.8,1.7,-43.5,-4.3,4.4,0.4,-0.0,138.9,22.5,-0.3,138.8,-21.6,0.2,139.0,28.0,-2.0,107.7,-34.9,12.1,112.9,36.0,11.8,88.6,-19.7,17.4,131.8,0.5,0.4,147.8,1.3,5.6,160.2,0.2,-0.1,89.9,16.4,1.3,90.0,-16.0,-1.4,89.7,18.6,1.6,48.4,-30.4,4.4,51.0,23.1,-9.3,8.3,-43.4,1.7,11.4,23.1,10.1,1.6,-43.4,21.5,6.1,23.1,-15.8,1.7,-43.4,-4.3,4.4,0.4,-0.1,138.9,22.4,0.0,138.8,-21.6,-0.3,139.0,27.9,-1.7,107.7,-34.8,10.8,112.5,35.7,12.2,88.7,-19.8,17.5,131.1,0.4,0.3,147.8,1.2,5.4,160.2,0.2,-0.0,89.9,16.3,1.5,90.1,-16.0,-1.5,89.7,18.6,1.5,48.5,-30.3,4.2,51.0,23.0,-9.3,8.3,-43.2,1.5,11.3,23.0,10.0,1.7,-43.2,21.3,6.0,23.0,-15.8,1.7,-43.2,-4.5,4.2,0.3,-0.2,138.9,22.4,0.3,138.8,-21.7,-0.7,139.0,27.8,-1.2,107.7,-35.0,9.8,112.3,35.5,12.8,88.7,-20.0,17.3,130.7,0.4,0.2,147.8,1.0,5.4,160.2,0.1,-0.1,89.8,16.3,1.5,90.0,-16.0,-1.7,89.7,18.6,1.6,48.4,-30.4,3.8,51.0,23.0,-9.3,8.3,-43.4,0.9,11.3,23.0,10.1,1.7,-43.4,20.7,6.0,23.0,-15.8,1.7,-43.4,-5.1,4.3,0.4,-0.3,138.9,22.4,0.4,138.8,-21.6,-0.9,139.0,27.9,-0.8,107.7,-35.1,9.5,112.3,35.6,13.3,88.8,-20.1,17.1,130.6,0.4,0.2,147.8,1.2,5.3,160.2,0.1,-0.2,89.8,16.3,1.5,90.0,-16.0,-1.8,89.7,18.5,1.5,48.4,-30.4,3.7,51.0,23.0,-9.3,8.3,-43.4,0.8,11.3,23.0,10.1,1.7,-43.4,20.6,6.0,23.0,-15.8,1.7,-43.4,-5.2,4.3,0.4,-0.3,138.9,22.4,0.3,138.8,-21.6,-1.0,139.0,28.0,-0.6,107.7,-35.2,9.5,112.5,35.5,13.9,89.0,-20.2,17.2,130.8,0.4,0.1,147.8,1.2,5.3,160.2,0.0,-0.2,89.8,16.2,1.5,89.9,-16.1,-1.8,89.7,18.5,1.7,48.4,-30.7,3.8,51.1,23.0,-9.2,8.2,-43.9,1.0,11.6,23.0,10.2,1.7,-43.9,20.7,6.3,23.0,-15.7,1.6,-43.9,-5.0,4.5,0.5,-0.5,138.9,22.5,0.1,138.7,-21.5,-1.0,139.1,28.1,-0.6,107.6,-35.2,9.9,112.7,35.6,14.3,89.2,-20.3,17.2,131.2,0.5,-0.1,147.8,1.2,5.3,160.1,0.1,-0.2,89.8,16.2,1.4,90.0,-16.1,-1.8,89.7,18.5,1.6,48.4,-30.6,3.9,51.1,23.0,-9.3,8.3,-43.7,1.0,11.5,23.0,10.1,1.7,-43.7,20.8,6.2,23.0,-15.7,1.6,-43.7,-4.9,4.4,0.5,-0.5,138.9,22.5,-0.1,138.7,-21.5,-1.0,139.1,28.2,-0.7,107.6,-35.1,10.4,113.0,35.5,14.5,89.4,-20.3,17.3,131.7,0.6,-0.2,147.8,1.3,5.2,160.1,0.1,-0.2,89.9,16.3,1.4,90.0,-16.1,-1.7,89.7,18.5,1.4,48.4,-30.5,3.9,51.0,23.0,-9.4,8.3,-43.5,1.2,11.4,23.0,10.1,1.7,-43.5,21.0,6.1,23.0,-15.8,1.6,-43.5,-4.8,4.3,0.6,-0.6,138.9,22.6,-0.2,138.7,-21.4,-1.0,139.1,28.2,-0.7,107.6,-35.2,11.3,113.4,35.5,14.5,89.4,-20.4,17.2,132.4,0.7,-0.2,147.8,1.4,5.1,160.2,0.1,-0.1,89.9,16.3,1.5,90.0,-16.0,-1.7,89.7,18.5,1.5,48.5,-30.4,4.1,51.0,23.0,-9.3,8.3,-43.4,1.4,11.4,23.0,10.1,1.7,-43.4,21.2,6.2,23.0,-15.8,1.7,-43.4,-4.5,4.3,0.6,-0.7,138.9,22.6,-0.3,138.7,-21.4,-1.0,139.1,28.2,-0.8,107.6,-35.2,12.6,114.2,35.5,14.3,89.3,-20.4,17.0,133.6,0.7,-0.3,147.8,1.4,4.9,160.2,0.1,-0.1,89.9,16.3,1.5,90.0,-16.1,-1.7,89.7,18.5,1.7,48.4,-30.6,4.2,51.1,23.1,-9.2,8.3,-43.7,1.6,11.5,23.1,10.1,1.7,-43.7,21.4,6.4,23.1,-15.7,1.7,-43.7,-4.4,4.4,0.7,-0.8,138.9,22.7,-0.5,138.6,-21.3,-1.2,139.2,28.3,-0.9,107.5,-35.2,14.2,115.3,35.8,13.9,89.0,-20.5,16.6,135.2,0.8,-0.5,147.8,1.5,4.7,160.2,0.1,-0.1,89.9,16.3,1.5,90.0,-16.0,-1.7,89.7,18.5,1.7,48.4,-30.6,4.3,51.2,23.1,-9.2,8.3,-43.7,1.8,11.5,23.1,10.2,1.7,-43.7,21.6,6.4,23.1,-15.7,1.7,-43.7,-4.2,4.4,0.8,-1.0,138.9,22.8,-0.7,138.6,-21.2,-1.3,139.2,28.4,-1.2,107.5,-35.1,16.1,116.8,36.0,13.4,88.8,-20.6,16.2,136.9,0.9,-0.7,147.8,1.7,4.5,160.2,0.2,-0.0,89.9,16.3,1.6,90.0,-16.0,-1.7,89.7,18.5,1.7,48.4,-30.5,4.2,51.1,23.0,-9.3,8.3,-43.6,1.7,11.5,23.0,10.1,1.8,-43.6,21.5,6.4,23.0,-15.7,1.7,-43.6,-4.3,4.4,0.9,-1.0,138.9,22.9,-0.7,138.6,-21.1,-1.3,139.2,28.4,-1.1,107.5,-35.3,18.1,118.6,36.2,13.1,88.7,-20.7,15.7,138.5,1.0,-0.7,147.8,1.7,4.6,160.2,0.3,-0.0,89.9,16.4,1.5,90.0,-15.9,-1.5,89.7,18.6,1.7,48.4,-30.3,4.4,51.1,23.0,-9.2,8.3,-43.4,1.8,11.4,23.0,10.2,1.7,-43.4,21.6,6.2,23.0,-15.7,1.7,-43.4,-4.2,4.3,1.0,-0.9,138.9,23.0,-0.7,138.6,-21.0,-1.0,139.2,28.6,-1.3,107.4,-35.4,19.9,120.4,36.4,12.8,88.6,-20.6,15.7,139.9,1.2,-0.6,147.8,1.8,4.7,160.2,0.3,-0.0,89.9,16.5,1.4,90.1,-15.8,-1.5,89.6,18.7,1.6,48.5,-30.1,4.5,51.0,23.1,-9.3,8.3,-43.0,2.0,11.3,23.1,10.1,1.7,-43.0,21.8,6.1,23.1,-15.7,1.7,-43.0,-3.9,4.2,1.1,-0.9,138.9,23.1,-0.8,138.6,-20.9,-1.0,139.2,28.6,-1.5,107.4,-35.8,21.0,122.0,36.7,12.6,88.6,-20.7,15.5,141.0,1.2,-0.6,147.8,2.0,4.6,160.2,0.3,-0.0,89.9,16.5,1.4,90.0,-15.9,-1.4,89.7,18.7,1.6,48.4,-30.2,4.7,51.0,23.1,-9.3,8.3,-43.2,2.3,11.4,23.1,10.1,1.7,-43.2,22.1,6.2,23.1,-15.8,1.7,-43.2,-3.7,4.3,1.1,-1.0,138.9,23.1,-1.1,138.5,-20.9,-1.0,139.3,28.7,-1.6,107.4,-36.3,22.0,123.9,36.9,12.3,88.5,-20.7,15.7,142.2,1.3,-0.7,147.8,2.1,4.5,160.2,0.3,0.0,89.9,16.5,1.3,90.0,-15.9,-1.3,89.7,18.7,1.6,48.4,-30.3,4.8,51.1,23.1,-9.4,8.3,-43.4,2.5,11.4,23.1,10.0,1.6,-43.4,22.3,6.3,23.1,-15.8,1.7,-43.4,-3.5,4.3,1.2,-1.2,138.9,23.2,-1.4,138.5,-20.8,-1.0,139.3,28.8,-2.0,107.4,-36.8,22.8,125.9,37.2,12.0,88.7,-20.8,15.9,143.6,1.3,-0.9,147.8,2.3,4.1,160.2,0.2,0.1,89.8,16.4,1.4,90.0,-15.9,-1.3,89.7,18.7,1.7,48.4,-30.3,4.9,51.1,23.1,-9.3,8.3,-43.4,2.6,11.5,23.1,10.0,1.6,-43.4,22.4,6.3,23.1,-15.8,1.7,-43.4,-3.4,4.4,1.2,-1.2,138.9,23.2,-1.4,138.4,-20.8,-0.9,139.3,28.9,-1.9,107.3,-37.4,23.8,128.6,37.6,12.0,88.7,-20.9,16.3,145.6,1.4,-0.9,147.8,2.3,4.0,160.2,0.2,0.1,89.8,16.3,1.5,89.9,-16.0,-1.2,89.8,18.6,1.9,48.3,-30.6,4.9,51.2,23.1,-9.2,8.3,-43.9,2.6,11.6,23.1,10.1,1.6,-43.9,22.4,6.6,23.1,-15.7,1.7,-43.9,-3.3,4.5,1.2,-1.3,138.9,23.2,-1.4,138.4,-20.8,-1.1,139.3,29.0,-2.0,107.3,-37.7,24.3,131.3,37.6,12.0,88.7,-21.0,16.2,147.7,1.4,-1.1,147.8,2.3,3.8,160.3,0.1,0.2,89.8,16.3,1.6,89.9,-16.1,-1.1,89.7,18.5,2.0,48.3,-30.7,5.0,51.2,23.1,-9.3,8.3,-44.0,2.6,11.7,23.1,10.1,1.7,-44.0,22.4,6.5,23.1,-15.7,1.6,-44.0,-3.4,4.5,1.2,-1.3,138.8,23.2,-1.5,138.3,-20.8,-1.2,139.3,29.1,-1.8,107.3,-37.9,24.8,133.7,38.0,12.1,88.7,-21.2,16.0,149.7,1.4,-1.2,147.7,2.4,3.6,160.3,0.1,0.2,89.8,16.3,1.5,89.9,-16.1,-1.0,89.8,18.5,1.9,48.3,-30.7,5.2,51.2,23.1,-9.3,8.3,-44.1,2.8,11.7,23.1,10.1,1.6,-44.1,22.7,6.6,23.1,-15.8,1.6,-44.1,-3.1,4.6,1.3,-1.4,138.8,23.3,-1.6,138.3,-20.7,-1.2,139.4,29.2,-1.9,107.2,-38.0,25.0,135.2,37.8,12.3,88.8,-21.2,15.6,151.0,1.5,-1.3,147.7,2.6,3.4,160.3,0.0,0.3,89.8,16.2,1.6,89.8,-16.2,-0.9,89.8,18.5,2.0,48.3,-30.8,5.3,51.2,23.1,-9.2,8.2,-44.1,2.9,11.7,23.1,10.1,1.5,-44.1,22.7,6.6,23.1,-15.7,1.6,-44.1,-3.1,4.6,1.3,-1.4,138.8,23.3,-1.6,138.2,-20.7,-1.2,139.4,29.0,-1.7,107.1,-38.1,25.0,135.9,37.8,12.7,88.9,-21.2,15.5,151.4,1.6,-1.2,147.7,2.7,3.4,160.3,0.0,0.4,89.8,16.2,1.6,89.8,-16.2,-0.9,89.8,18.5,2.1,48.2,-30.8,5.3,51.3,23.1,-9.3,8.3,-44.2,2.9,11.7,23.1,10.1,1.6,-44.2,22.8,6.6,23.1,-15.7,1.6,-44.2,-3.0,4.6,1.3,-1.4,138.8,23.3,-1.6,138.2,-20.7,-1.2,139.4,28.9,-1.6,107.1,-38.3,24.8,135.9,37.8,12.9,89.0,-21.1,15.7,151.3,1.5,-1.2,147.7,2.7,3.3,160.3,0.0,0.3,89.8,16.2,1.6,89.9,-16.1,-1.0,89.7,18.5,2.0,48.3,-30.7,5.3,51.2,23.1,-9.3,8.3,-44.0,3.0,11.7,23.1,10.1,1.6,-44.0,22.8,6.6,23.1,-15.7,1.6,-44.0,-3.0,4.5,1.3,-1.4,138.8,23.3,-1.5,138.2,-20.7,-1.2,139.4,29.0,-1.5,107.1,-38.4,24.7,135.8,37.4,13.2,89.0,-21.1,15.7,151.1,1.5,-1.2,147.7,2.7,3.2,160.3,-0.0,0.2,89.8,16.2,1.5,89.8,-16.2,-1.1,89.8,18.4,2.1,48.2,-31.0,5.1,51.4,23.1,-9.2,8.2,-44.6,2.7,11.9,23.1,10.2,1.6,-44.6,22.6,6.9,23.1,-15.7,1.6,-44.6,-3.2,4.8,1.3,-1.4,138.8,23.3,-1.5,138.2,-20.7,-1.3,139.4,29.0,-1.5,107.1,-38.4,24.6,135.8,37.2,13.2,88.9,-21.2,15.7,151.2,1.5,-1.2,147.7,2.6,3.3,160.3,0.1,0.1,89.8,16.3,1.5,89.8,-16.1,-1.2,89.8,18.5,2.0,48.2,-30.8,5.0,51.3,23.1,-9.3,8.2,-44.2,2.6,11.8,23.1,10.1,1.6,-44.2,22.4,6.7,23.1,-15.7,1.6,-44.2,-3.4,4.7,1.3,-1.4,138.8,23.3,-1.4,138.3,-20.7,-1.3,139.4,29.0,-1.7,107.2,-38.6,24.6,135.9,37.3,13.0,88.9,-21.4,15.5,151.4,1.5,-1.2,147.7,2.6,3.3,160.3,0.2,0.1,89.8,16.4,1.4,89.9,-15.9,-1.3,89.7,18.6,1.8,48.3,-30.4,4.7,51.1,23.1,-9.4,8.3,-43.7,2.2,11.6,23.1,10.0,1.6,-43.7,22.0,6.4,23.1,-15.8,1.6,-43.7,-3.8,4.5,1.3,-1.4,138.8,23.3,-1.4,138.4,-20.7,-1.3,139.3,29.2,-1.9,107.3,-38.7,24.5,136.3,37.7,12.5,88.9,-21.6,15.3,151.7,1.5,-1.2,147.7,2.6,3.4,160.3,0.2,0.1,89.8,16.4,1.5,89.9,-15.9,-1.3,89.8,18.6,1.8,48.3,-30.5,4.7,51.2,23.1,-9.3,8.3,-43.8,2.2,11.6,23.1,10.1,1.7,-43.8,22.0,6.5,23.1,-15.8,1.6,-43.8,-3.8,4.5,1.3,-1.3,138.9,23.3,-1.3,138.4,-20.7,-1.2,139.3,29.4,-1.8,107.4,-38.7,24.6,136.7,38.1,12.3,88.9,-21.6,15.1,152.0,1.5,-1.1,147.8,2.5,3.5,160.4,0.2,0.1,89.8,16.4,1.6,89.9,-16.0,-1.3,89.8,18.5,1.9,48.3,-30.6,4.7,51.3,23.1,-9.3,8.3,-44.0,2.2,11.7,23.1,10.1,1.7,-44.0,22.0,6.6,23.1,-15.7,1.6,-44.0,-3.7,4.6,1.3,-1.2,138.9,23.3,-1.2,138.4,-20.7,-1.2,139.4,29.4,-1.8,107.4,-38.6,24.7,136.7,38.2,12.3,88.9,-21.6,15.2,152.0,1.5,-1.0,147.8,2.5,3.5,160.4,0.2,0.1,89.9,16.3,1.6,89.9,-16.0,-1.3,89.9,18.5,2.1,48.3,-30.7,4.8,51.4,23.1,-9.2,8.3,-44.2,2.2,11.8,23.1,10.2,1.7,-44.2,22.1,6.7,23.1,-15.7,1.6,-44.2,-3.7,4.7,1.2,-1.3,138.9,23.3,-1.3,138.4,-20.8,-1.3,139.4,29.4,-1.9,107.4,-38.7,24.6,136.3,38.3,12.2,89.0,-21.6,15.2,151.7,1.4,-1.1,147.8,2.4,3.6,160.4,0.2,0.1,89.9,16.4,1.5,89.9,-16.0,-1.3,89.9,18.6,2.0,48.3,-30.6,4.8,51.4,23.1,-9.2,8.3,-44.0,2.3,11.8,23.1,10.2,1.7,-44.0,22.1,6.7,23.1,-15.6,1.7,-44.0,-3.7,4.7,1.3,-1.2,138.9,23.3,-1.2,138.4,-20.8,-1.2,139.4,29.4,-1.9,107.4,-38.7,24.6,135.6,38.0,12.4,89.0,-21.5,15.4,151.0,1.4,-1.0,147.8,2.4,3.7,160.4,0.3,0.0,89.9,16.5,1.5,89.9,-15.9,-1.4,89.9,18.5,2.0,48.3,-30.6,4.4,51.3,23.1,-9.2,8.3,-43.9,1.8,11.8,23.1,10.2,1.7,-43.9,21.6,6.6,23.1,-15.6,1.6,-43.9,-4.2,4.7,1.2,-1.2,138.9,23.2,-1.2,138.5,-20.8,-1.2,139.3,29.4,-1.7,107.5,-38.8,24.5,135.0,38.1,12.5,89.1,-21.6,15.4,150.4,1.4,-1.0,147.8,2.3,3.8,160.4,0.4,-0.1,89.9,16.5,1.4,90.0,-15.8,-1.6,89.8,18.6,1.7,48.4,-30.4,4.2,51.2,23.1,-9.3,8.3,-43.6,1.5,11.7,23.1,10.1,1.8,-43.6,21.3,6.4,23.1,-15.7,1.6,-43.6,-4.5,4.6,1.1,-1.2,138.9,23.1,-1.2,138.6,-20.9,-1.3,139.3,29.3,-1.8,107.6,-38.9,24.3,134.7,37.9,12.4,89.2,-21.6,15.3,150.0,1.3,-1.0,147.8,2.2,3.8,160.4,0.4,-0.1,89.9,16.6,1.4,90.0,-15.8,-1.7,89.8,18.6,1.7,48.4,-30.3,4.1,51.2,23.1,-9.3,8.3,-43.4,1.3,11.6,23.1,10.1,1.9,-43.4,21.1,6.3,23.1,-15.7,1.6,-43.4,-4.7,4.5,1.1,-1.2,139.0,23.1,-1.1,138.6,-20.9,-1.3,139.3,29.3,-1.7,107.6,-38.9,24.3,134.9,37.8,12.4,89.1,-21.8,15.3,150.3,1.2,-0.9,147.8,2.1,3.9,160.4,0.4,-0.2,89.9,16.5,1.4,90.0,-15.8,-1.8,89.8,18.5,1.8,48.4,-30.4,3.9,51.2,23.1,-9.3,8.3,-43.6,1.1,11.7,23.1,10.2,1.8,-43.6,20.9,6.4,23.1,-15.7,1.6,-43.6,-4.9,4.6,1.0,-1.2,138.9,23.0,-1.1,138.6,-21.0,-1.3,139.2,29.3,-1.9,107.6,-38.9,24.5,135.5,37.7,12.3,89.1,-21.8,15.1,150.9,1.2,-0.9,147.8,2.0,3.9,160.3,0.4,-0.2,89.9,16.5,1.4,90.0,-15.8,-1.7,89.8,18.6,1.7,48.4,-30.4,4.0,51.2,23.1,-9.3,8.3,-43.6,1.2,11.6,23.1,10.2,1.8,-43.6,21.0,6.3,23.1,-15.7,1.6,-43.6,-4.7,4.5,1.0,-1.3,138.9,23.0,-1.2,138.6,-21.0,-1.4,139.2,29.3,-1.9,107.6,-39.0,24.5,136.1,37.9,12.2,89.1,-21.9,14.9,151.4,1.1,-1.0,147.8,2.1,3.7,160.3,0.2,-0.1,89.8,16.4,1.4,89.9,-15.9,-1.6,89.8,18.6,1.8,48.3,-30.5,4.4,51.2,23.1,-9.3,8.2,-43.8,1.8,11.6,23.1,10.2,1.7,-43.8,21.6,6.5,23.1,-15.7,1.6,-43.8,-4.1,4.5,1.0,-1.2,138.9,23.0,-1.1,138.5,-21.0,-1.2,139.2,29.4,-1.7,107.6,-39.0,24.7,136.8,38.0,12.4,89.1,-21.9,14.9,151.8,1.1,-0.9,147.8,2.1,3.7,160.3,0.2,-0.1,89.8,16.3,1.4,89.8,-16.0,-1.6,89.8,18.5,1.9,48.3,-30.7,4.4,51.3,23.1,-9.2,8.2,-44.1,1.9,11.8,23.1,10.2,1.7,-44.1,21.7,6.6,23.1,-15.6,1.5,-44.1,-4.1,4.7,0.9,-1.4,138.8,22.9,-1.3,138.5,-21.1,-1.5,139.2,29.3,-1.9,107.5,-39.0,24.5,137.4,38.1,12.3,89.1,-21.9,14.3,152.2,1.1,-1.2,147.7,2.0,3.4,160.3,0.2,0.1,89.8,16.3,1.6,89.9,-16.0,-1.5,89.7,18.4,1.9,48.3,-30.6,4.4,51.2,23.0,-9.2,8.3,-43.8,1.8,11.6,23.0,10.2,1.8,-43.8,21.6,6.5,23.0,-15.6,1.6,-43.8,-4.1,4.5,1.0,-1.4,138.9,23.0,-1.3,138.5,-21.1,-1.5,139.2,29.3,-1.6,107.5,-39.0,24.5,138.2,37.9,12.6,89.1,-21.8,13.9,152.6,1.1,-1.2,147.7,2.0,3.4,160.3,0.2,0.2,89.8,16.4,1.7,89.9,-16.0,-1.4,89.8,18.4,1.9,48.3,-30.6,4.6,51.2,23.0,-9.2,8.3,-43.9,2.2,11.7,23.0,10.2,1.8,-43.9,22.0,6.6,23.0,-15.6,1.6,-43.9,-3.7,4.5,1.0,-1.6,138.9,23.1,-1.6,138.5,-21.0,-1.7,139.2,29.3,-1.7,107.5,-38.9,24.4,138.6,38.1,12.6,89.2,-21.7,13.6,152.8,1.2,-1.5,147.7,2.2,3.1,160.4,0.2,0.3,89.8,16.3,1.8,89.9,-16.0,-1.2,89.8,18.4,2.1,48.3,-30.7,5.0,51.3,23.1,-9.2,8.3,-44.1,2.8,11.8,23.1,10.2,1.8,-44.1,22.7,6.8,23.1,-15.6,1.6,-44.1,-3.1,4.6,1.2,-1.8,138.8,23.2,-1.8,138.4,-20.8,-1.8,139.3,29.3,-1.7,107.4,-39.0,24.0,138.8,37.9,12.9,89.2,-21.6,13.4,152.9,1.3,-1.7,147.7,2.4,2.9,160.3,0.1,0.4,89.8,16.3,1.9,89.8,-16.1,-1.1,89.8,18.4,2.2,48.2,-30.9,5.3,51.4,23.0,-9.1,8.2,-44.4,3.2,11.9,23.0,10.3,1.7,-44.4,23.1,7.0,23.0,-15.5,1.6,-44.4,-2.6,4.7,1.3,-1.9,138.8,23.3,-1.9,138.3,-20.7,-1.9,139.3,29.3,-1.8,107.2,-39.2,23.7,139.6,37.8,13.0,89.2,-21.5,12.9,153.2,1.5,-1.9,147.7,2.5,2.6,160.3,0.1,0.5,89.8,16.2,2.0,89.8,-16.1,-1.0,89.8,18.4,2.3,48.2,-30.9,5.4,51.4,23.0,-9.1,8.2,-44.4,3.3,11.9,23.0,10.3,1.7,-44.4,23.2,7.0,23.0,-15.6,1.6,-44.4,-2.6,4.7,1.4,-2.0,138.8,23.4,-1.8,138.2,-20.6,-2.2,139.4,29.4,-1.9,107.1,-39.2,23.2,141.3,37.7,12.8,88.9,-21.3,11.8,154.2,1.6,-2.0,147.7,2.7,2.3,160.4,0.0,0.6,89.8,16.2,2.2,89.8,-16.2,-1.0,89.8,18.3,2.4,48.2,-31.1,5.5,51.4,23.0,-9.1,8.2,-44.6,3.5,11.9,23.0,10.3,1.6,-44.6,23.4,7.1,23.0,-15.5,1.6,-44.6,-2.3,4.7,1.5,-2.3,138.7,23.5,-1.9,138.1,-20.5,-2.7,139.4,29.5,-1.8,107.0,-39.2,22.5,143.2,38.0,12.6,88.6,-21.0,10.6,155.1,1.8,-2.4,147.6,2.7,1.8,160.3,-0.1,0.8,89.8,16.0,2.5,89.7,-16.3,-0.9,89.8,18.2,2.7,48.1,-31.4,5.8,51.6,23.0,-9.0,8.2,-45.2,4.0,12.2,23.0,10.4,1.6,-45.2,23.9,7.5,23.0,-15.4,1.5,-45.2,-1.8,4.9,1.6,-2.6,138.7,23.6,-2.0,137.9,-20.3,-3.2,139.4,29.6,-1.8,106.9,-39.4,21.4,145.4,38.2,12.4,88.4,-20.5,9.2,156.0,2.0,-2.8,147.5,3.1,1.0,160.4,-0.1,0.9,89.7,16.0,2.6,89.6,-16.3,-0.8,89.8,18.2,2.7,48.0,-31.5,5.8,51.6,23.0,-9.0,8.2,-45.3,3.9,12.2,23.0,10.4,1.6,-45.3,23.9,7.5,23.0,-15.4,1.5,-45.3,-1.8,4.9,1.7,-2.7,138.6,23.7,-2.0,137.8,-20.3,-3.4,139.4,29.6,-1.7,106.8,-39.4,20.4,147.4,38.3,12.4,88.3,-20.2,8.0,156.9,2.1,-2.9,147.5,3.4,0.6,160.4,-0.2,1.0,89.7,16.0,2.7,89.6,-16.3,-0.8,89.8,18.2,2.7,48.0,-31.5,5.9,51.6,23.0,-9.0,8.2,-45.3,4.2,12.2,23.0,10.5,1.7,-45.3,24.1,7.6,23.0,-15.4,1.5,-45.3,-1.6,4.9,1.8,-2.9,138.6,23.8,-2.1,137.8,-20.2,-3.8,139.4,29.6,-1.6,106.7,-39.5,19.2,149.4,38.1,12.6,88.2,-20.0,6.3,157.8,2.2,-3.2,147.5,3.6,0.3,160.3,-0.2,1.0,89.7,15.9,2.8,89.6,-16.4,-0.8,89.8,18.1,2.8,48.0,-31.6,5.9,51.7,23.0,-8.9,8.2,-45.4,4.2,12.2,23.0,10.5,1.6,-45.4,24.2,7.7,23.0,-15.3,1.5,-45.4,-1.5,5.0,1.9,-3.1,138.6,23.9,-2.1,137.7,-20.1,-4.1,139.4,29.7,-1.4,106.6,-39.3,18.1,151.1,38.1,12.9,88.2,-19.5,5.0,158.4,2.3,-3.4,147.4,3.8,-0.3,160.4,-0.3,1.0,89.7,15.8,2.8,89.5,-16.5,-0.8,89.9,18.0,2.8,47.9,-31.9,5.9,51.8,23.0,-8.9,8.1,-45.9,4.2,12.4,23.0,10.5,1.7,-45.9,24.2,7.9,23.0,-15.3,1.4,-45.9,-1.5,5.1,2.0,-3.4,138.5,24.0,-2.3,137.6,-19.9,-4.4,139.5,29.7,-1.2,106.5,-39.2,17.1,152.4,38.1,13.5,88.2,-19.1,4.0,158.8,2.4,-3.7,147.4,4.2,-0.9,160.4,-0.5,0.9,89.7,15.7,2.8,89.4,-16.6,-0.9,90.0,17.8,3.0,47.8,-32.3,5.9,52.0,22.9,-8.8,8.1,-46.5,4.2,12.7,22.9,10.7,1.7,-46.5,24.2,8.3,22.9,-15.2,1.3,-46.5,-1.5,5.4,2.2,-3.6,138.5,24.1,-2.5,137.4,-19.8,-4.7,139.6,29.8,-1.1,106.3,-39.2,16.3,153.2,38.0,13.9,88.3,-19.0,3.1,159.0,2.6,-4.0,147.4,4.4,-1.6,160.4,-0.5,0.8,89.7,15.6,2.7,89.4,-16.6,-1.0,90.0,17.8,3.0,47.8,-32.3,5.7,52.0,22.9,-8.9,8.0,-46.5,3.9,12.7,22.9,10.6,1.7,-46.5,23.9,8.2,22.9,-15.2,1.3,-46.5,-1.8,5.4,2.2,-3.9,138.4,24.2,-2.7,137.3,-19.8,-5.0,139.5,29.8,-1.1,106.3,-39.1,15.3,154.1,37.7,14.2,88.4,-18.9,1.8,159.3,2.7,-4.3,147.3,4.5,-2.2,160.3,-0.5,0.9,89.7,15.7,2.8,89.5,-16.6,-1.0,89.9,17.8,2.8,47.9,-32.1,5.5,51.8,22.9,-9.0,8.1,-46.1,3.6,12.5,22.9,10.5,1.8,-46.1,23.6,7.9,22.9,-15.3,1.3,-46.1,-2.1,5.2,2.3,-4.3,138.4,24.3,-2.9,137.3,-19.6,-5.7,139.5,29.9,-1.2,106.2,-38.5,14.2,155.2,37.8,14.2,88.4,-18.3,0.4,159.4,2.8,-4.8,147.3,4.7,-3.1,160.3,-0.5,1.0,89.7,15.6,3.1,89.6,-16.6,-1.1,89.9,17.9,2.6,48.0,-32.0,5.4,51.7,22.9,-9.0,8.1,-45.9,3.6,12.3,22.9,10.5,1.9,-45.9,23.6,7.8,22.9,-15.3,1.4,-45.9,-2.1,5.0,2.4,-4.8,138.4,24.3,-3.2,137.3,-19.6,-6.3,139.5,29.9,-1.1,106.2,-38.1,13.1,156.2,38.3,14.0,88.4,-17.9,-0.9,159.5,2.8,-5.3,147.2,4.7,-4.3,160.3,-0.5,1.1,89.7,15.6,3.1,89.6,-16.6,-1.0,89.9,17.8,2.7,48.0,-32.1,5.7,51.8,22.9,-9.0,8.2,-45.9,3.9,12.3,22.9,10.5,1.9,-45.9,23.9,7.9,22.9,-15.3,1.5,-45.9,-1.7,5.0,2.5,-5.0,138.3,24.4,-3.5,137.2,-19.5,-6.5,139.5,30.0,-0.8,106.2,-37.8,12.0,157.5,39.2,13.7,88.2,-17.6,-2.3,159.7,3.0,-5.6,147.2,5.0,-4.8,160.3,-0.6,1.1,89.7,15.5,3.1,89.6,-16.7,-0.8,89.9,17.8,2.8,48.0,-32.2,5.8,51.8,22.9,-9.0,8.2,-46.2,4.0,12.4,22.9,10.5,1.9,-46.2,24.0,8.0,22.9,-15.3,1.5,-46.2,-1.7,5.1,2.6,-5.0,138.3,24.5,-3.5,137.1,-19.4,-6.5,139.5,30.0,-0.6,106.1,-37.3,11.3,158.6,39.4,14.0,88.3,-17.4,-3.6,159.9,3.1,-5.7,147.2,5.2,-4.7,160.2,-0.8,1.0,89.7,15.4,3.0,89.4,-16.9,-0.9,90.0,17.6,3.0,47.8,-32.6,5.7,52.0,22.9,-8.9,8.1,-46.9,3.8,12.7,22.9,10.6,1.9,-46.9,23.8,8.3,22.9,-15.3,1.4,-46.9,-1.9,5.5,2.6,-5.0,138.3,24.5,-3.5,137.0,-19.3,-6.5,139.6,30.0,-0.5,106.0,-37.1,10.7,159.3,39.1,14.4,88.4,-17.4,-4.5,159.9,3.2,-5.6,147.1,5.3,-4.8,160.2,-0.7,1.0,89.7,15.4,2.9,89.5,-16.9,-1.0,90.0,17.6,2.9,47.9,-32.6,5.4,52.0,22.9,-9.0,8.1,-46.7,3.5,12.6,22.9,10.6,1.9,-46.7,23.4,8.1,22.9,-15.3,1.4,-46.7,-2.3,5.4,2.6,-4.8,138.3,24.5,-3.2,137.0,-19.3,-6.3,139.7,29.9,-0.3,106.0,-37.0,10.9,159.5,38.7,14.9,88.4,-17.6,-4.6,159.9,3.2,-5.4,147.2,5.6,-4.1,160.2,-0.7,0.9,89.8,15.4,2.9,89.5,-16.8,-1.1,90.0,17.7,2.7,47.9,-32.6,5.1,52.0,22.9,-9.0,8.1,-46.7,2.9,12.7,22.9,10.5,1.9,-46.7,22.9,8.1,22.9,-15.3,1.3,-46.7,-2.8,5.5,2.6,-4.5,138.4,24.5,-2.8,137.1,-19.3,-6.1,139.7,29.9,0.0,106.1,-37.0,11.4,159.2,38.5,15.3,88.5,-17.7,-4.2,159.9,3.1,-5.0,147.3,5.6,-3.5,160.2,-0.5,0.7,89.8,15.6,2.8,89.7,-16.6,-1.3,89.9,17.8,2.4,48.1,-31.9,4.7,51.6,22.9,-9.1,8.2,-45.7,2.3,12.2,22.9,10.4,1.9,-45.7,22.2,7.4,22.9,-15.4,1.5,-45.7,-3.6,5.0,2.5,-4.2,138.5,24.4,-2.5,137.3,-19.4,-5.9,139.7,29.9,-0.0,106.3,-37.3,11.7,158.8,38.0,15.7,88.8,-17.9,-3.6,159.9,3.0,-4.6,147.4,5.0,-3.2,160.4,-0.4,0.7,89.8,15.7,2.7,89.7,-16.5,-1.4,89.8,17.9,2.3,48.1,-31.7,4.4,51.5,22.9,-9.1,8.2,-45.3,1.9,12.0,22.9,10.4,1.9,-45.3,21.8,7.1,22.9,-15.5,1.5,-45.3,-4.0,4.9,2.4,-3.8,138.6,24.4,-1.9,137.5,-19.5,-5.6,139.7,30.0,0.0,106.4,-37.6,12.3,158.4,37.9,15.6,88.8,-17.9,-2.8,159.9,2.9,-4.1,147.4,4.7,-2.5,160.5,-0.3,0.6,89.8,15.8,2.4,89.7,-16.5,-1.3,89.9,18.0,2.2,48.1,-31.7,4.4,51.5,23.0,-9.1,8.1,-45.4,1.7,12.1,23.0,10.3,1.7,-45.4,21.5,7.1,23.0,-15.5,1.4,-45.4,-4.3,5.0,2.4,-3.3,138.6,24.3,-1.5,137.5,-19.5,-5.1,139.7,30.2,0.0,106.5,-37.7,12.9,158.2,38.4,15.1,88.6,-18.1,-2.1,160.0,2.8,-3.5,147.5,4.7,-1.7,160.5,-0.3,0.5,89.8,15.9,2.3,89.8,-16.4,-1.3,89.9,18.1,1.9,48.2,-31.5,4.3,51.4,23.0,-9.2,8.2,-45.0,1.4,12.0,23.0,10.2,1.7,-45.0,21.3,6.8,23.0,-15.6,1.5,-45.0,-4.5,4.9,2.3,-2.8,138.7,24.2,-1.1,137.6,-19.6,-4.4,139.7,30.3,0.0,106.6,-37.7,13.8,158.1,39.0,14.6,88.5,-18.3,-1.4,160.1,2.7,-2.9,147.6,4.5,-0.9,160.6,-0.2,0.5,89.8,16.0,2.2,89.8,-16.3,-1.2,89.8,18.2,1.7,48.3,-31.2,4.2,51.3,22.9,-9.3,8.2,-44.6,1.2,11.8,22.9,10.1,1.7,-44.6,21.0,6.5,22.9,-15.7,1.5,-44.6,-4.8,4.7,2.2,-2.3,138.8,24.1,-0.9,137.8,-19.8,-3.8,139.7,30.5,-0.1,106.8,-37.7,15.0,157.7,39.4,14.0,88.5,-18.5,-0.5,159.9,2.6,-2.4,147.6,4.4,-0.3,160.6,-0.3,0.5,89.8,15.9,2.1,89.7,-16.4,-1.2,90.0,18.1,1.9,48.1,-31.6,4.3,51.6,22.9,-9.3,8.1,-45.3,1.3,12.2,22.9,10.1,1.6,-45.3,21.1,6.9,22.9,-15.7,1.5,-45.3,-4.7,5.1,2.1,-1.9,138.8,24.1,-0.7,137.8,-19.9,-3.1,139.8,30.5,-0.5,106.8,-37.8,16.4,157.1,39.8,13.6,88.5,-18.8,0.6,159.7,2.5,-1.9,147.7,4.3,0.3,160.6,-0.3,0.4,89.9,15.8,1.9,89.7,-16.5,-1.1,90.1,18.1,2.0,48.1,-31.8,4.4,51.8,23.0,-9.2,8.1,-45.7,1.6,12.4,23.0,10.2,1.6,-45.7,21.4,7.2,23.0,-15.7,1.5,-45.7,-4.4,5.4,2.1,-1.5,138.9,24.0,-0.4,137.8,-19.9,-2.5,139.9,30.5,-0.7,106.9,-38.2,18.0,155.5,39.4,13.5,88.6,-19.3,2.3,159.2,2.5,-1.4,147.7,4.3,1.1,160.7,-0.2,0.2,89.9,15.9,1.6,89.8,-16.4,-1.2,90.1,18.1,2.0,48.2,-31.5,4.4,51.7,22.9,-9.3,8.2,-45.4,1.5,12.4,22.9,10.1,1.6,-45.4,21.3,7.1,22.9,-15.8,1.6,-45.4,-4.4,5.3,2.0,-1.4,138.9,24.0,-0.4,137.9,-20.0,-2.3,139.9,30.2,-1.4,107.0,-39.1,19.6,152.2,38.9,13.0,88.7,-20.1,4.5,157.4,2.4,-1.2,147.8,4.3,1.7,160.6,-0.3,-0.3,90.0,15.9,1.1,89.6,-16.5,-1.6,90.3,18.0,2.3,48.1,-31.9,4.3,52.0,22.9,-9.2,8.1,-46.1,1.6,12.8,22.9,10.2,1.6,-46.1,21.4,7.7,22.9,-15.6,1.5,-46.1,-4.3,5.7,1.7,-0.9,139.0,23.7,0.2,138.1,-20.2,-1.9,139.9,29.8,-1.6,107.1,-40.4,21.2,147.5,37.6,12.9,88.5,-21.3,7.3,155.1,2.1,-0.5,147.8,3.8,2.7,160.6,-0.1,-0.8,90.0,16.1,0.6,89.8,-16.3,-2.3,90.2,18.1,1.9,48.2,-31.5,3.6,51.9,23.0,-9.2,8.2,-45.5,0.8,12.6,23.0,10.2,1.7,-45.5,20.6,7.4,23.0,-15.6,1.5,-45.5,-5.2,5.5,1.6,-0.7,139.0,23.6,0.7,138.3,-20.3,-2.2,139.8,29.6,-1.9,107.3,-41.4,21.3,142.2,36.5,12.7,88.5,-22.2,9.2,152.2,1.9,-0.3,147.9,3.2,3.4,160.7,0.2,-1.5,90.0,16.3,0.2,89.9,-16.0,-3.1,90.2,18.2,1.5,48.3,-31.1,2.3,51.8,23.0,-9.1,8.1,-44.9,-0.9,12.4,23.0,10.3,1.8,-44.9,18.9,7.1,23.0,-15.5,1.4,-44.9,-6.9,5.3,1.5,-0.6,139.1,23.4,1.2,138.5,-20.5,-2.4,139.7,29.3,-2.1,107.6,-41.8,20.7,136.9,35.9,12.3,88.5,-22.8,10.4,149.1,1.7,-0.0,147.9,2.7,4.2,160.6,0.5,-2.0,90.1,16.6,-0.1,90.0,-15.6,-4.0,90.2,18.3,1.4,48.4,-30.8,1.0,51.7,23.0,-9.1,8.2,-44.3,-2.4,12.3,23.0,10.4,2.0,-44.3,17.3,6.9,23.0,-15.4,1.4,-44.3,-8.5,5.3,1.4,-0.6,139.1,23.3,1.6,138.6,-20.5,-2.8,139.6,29.4,-1.7,107.7,-41.6,19.4,131.9,36.0,12.1,88.3,-23.2,10.9,146.2,1.5,0.1,148.0,2.3,5.2,160.3,0.7,-2.5,90.1,16.8,-0.3,90.0,-15.4,-4.8,90.2,18.4,1.2,48.5,-30.5,0.1,51.7,23.0,-9.1,8.2,-43.9,-3.5,12.2,23.0,10.4,2.0,-43.9,16.3,6.9,23.0,-15.4,1.4,-43.9,-9.5,5.2,1.5,-0.8,139.1,23.3,1.8,138.7,-20.4,-3.5,139.6,29.4,-1.1,107.8,-41.0,17.1,127.2,36.3,12.3,88.1,-23.3,11.0,143.5,1.5,-0.1,148.0,1.9,5.8,160.1]}};
+const RK = {}; RUCH.kolej.forEach((k, i) => (RK[k] = i));
+function klatkaRuchu(D, i0, i1, w) { const out = {}; const n = RUCH.kolej.length;
+  for (const k of RUCH.kolej) { const a = (i0 * n + RK[k]) * 3, b = (i1 * n + RK[k]) * 3; out[k] = V3(D[a] + (D[b] - D[a]) * w, D[a + 1] + (D[b + 1] - D[a + 1]) * w, D[a + 2] + (D[b + 2] - D[a + 2]) * w); }
+  return out; }
+const stoiRuch = (t) => { const n = RUCH.stoi.n, L = 2 * n - 2; let x = ((t * RUCH.stoi.fps) % L + L) % L; if (x > n - 1) x = L - x; const i0 = Math.min(n - 2, Math.floor(x)); return klatkaRuchu(RUCH.stoi.d, i0, i0 + 1, x - i0); };
+const H = 170, Dm = { hip: 0.530 * H, knee: 0.285 * H, ank: 0.039 * H, sh: 0.818 * H, hipW: 0.191 * H / 2, shW: 0.259 * H / 2, up: 0.186 * H, fore: 0.146 * H, foot: 0.152 * H, headR: 0.065 * H };
+const thigh = Dm.hip - Dm.knee, shank = Dm.knee - Dm.ank;
+function ik(hp, an, a, b) { const d = Math.min(an.distanceTo(hp), a + b - 0.01), u = an.clone().sub(hp).normalize(); const ca = (a * a + d * d - b * b) / (2 * a * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca));
+  const f = V3(0, 1, 0); const p = f.sub(u.clone().multiplyScalar(f.dot(u))).normalize(); return hp.clone().add(u.multiplyScalar(a * ca)).add(p.multiplyScalar(a * sa)); }
+function ikR(sh, ha, a, b, pole) { const d = Math.min(ha.distanceTo(sh), a + b - 0.01), u = ha.clone().sub(sh).normalize();
+  const ca = (a * a + d * d - b * b) / (2 * a * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca)), pv = pole.clone().sub(sh), q = pv.sub(u.clone().multiplyScalar(pv.dot(u))).normalize();
+  return sh.clone().add(u.multiplyScalar(a * ca)).add(q.multiplyScalar(a * sa)); }
+function dlon3(el, ha, side, a) {
+  const d = ha.clone().sub(el).normalize(), med = V3(side === 'R' ? -1 : 1, 0, 0), n = med.clone().sub(d.clone().multiplyScalar(d.dot(med)));
+  if (n.lengthSq() < 1e-4) n.set(0, 1, 0); n.normalize();
+  const tt = side === 'R' ? d.clone().cross(n) : n.clone().cross(d), th = 0.08 + (1 - a) * 1.0, L = [];
+  const kier = (an) => d.clone().multiplyScalar(Math.cos(an)).add(n.clone().multiplyScalar(Math.sin(an)));
+  for (const [o2, l1, l2] of [[2.6, 4.2, 3.6], [0.9, 4.6, 4.0], [-0.9, 4.3, 3.7], [-2.5, 3.5, 3.0]]) {
+    const k = ha.clone().add(d.clone().multiplyScalar(8.5)).add(tt.clone().multiplyScalar(o2)), j = k.clone().add(kier(th).multiplyScalar(l1)), e = j.clone().add(kier(2 * th).multiplyScalar(l2));
+    L.push([ha.clone().add(tt.clone().multiplyScalar(o2 * 0.5)), k], [k, j], [j, e]); }
+  const tb = ha.clone().add(d.clone().multiplyScalar(2)).add(tt.clone().multiplyScalar(2.8));
+  const td = d.clone().multiplyScalar(0.6).add(tt.clone().multiplyScalar(0.55 * a + 0.1)).add(n.clone().multiplyScalar(0.35 + 0.5 * (1 - a))).normalize();
+  const t1 = tb.clone().add(td.clone().multiplyScalar(4.5)), t2 = t1.clone().add(td.clone().add(n.clone().multiplyScalar(0.5 * (1 - a))).normalize().multiplyScalar(3.5));
+  L.push([ha, tb], [tb, t1], [t1, t2]); return { L }; }
+function pozaMw(tl) {
+  const q = stoiRuch(2 + 1.2 * Math.sin(2 * Math.PI * tl / LOOP)), p = {};   // the recorded standing sway, slowed and closing on itself over the loop
+  for (const k of ['P', 'hipR', 'hipL', 'shC', 'shR', 'shL', 'neck']) p[k] = q[k];
+  const stopa = (x) => { const an = V3(x, x > 0 ? 1 : -1, Dm.ank); return { an, toe: an.clone().add(V3(0, Dm.foot * 0.75, -Dm.ank)), heel: an.clone().add(V3(0, -Dm.foot * 0.25, -Dm.ank)) }; };
+  for (const [s, x] of [['R', 17.5], ['L', -17.5]]) { const f = stopa(x); p['an' + s] = f.an; p['toe' + s] = f.toe; p['heel' + s] = f.heel; p['kn' + s] = ik(p['hip' + s], f.an, thigh, shank); }
+  const rest = (s) => { const x = s === 'R' ? 1 : -1, sh = p['sh' + s]; return sh.clone().add(V3(-x * 3.5, 6, -(Dm.up + Dm.fore) + 2)); };
+  const rR = rest('R'), rL = rest('L');
+  p.elR = ikR(p.shR, rR, Dm.up, Dm.fore, p.shR.clone().add(V3(5, -6, -40))); p.haR = p.elR.clone().add(rR.clone().sub(p.elR).normalize().multiplyScalar(Dm.fore));
+  p.elL = ikR(p.shL, rL, Dm.up, Dm.fore, p.shL.clone().add(V3(-5, -6, -40))); p.haL = p.elL.clone().add(rL.clone().sub(p.elL).normalize().multiplyScalar(Dm.fore));
+  // the head: a little down and to its left while it thinks, up again as it looks for the word
+  const gora = p.neck.clone().sub(p.shC).normalize(), prawo = p.shR.clone().sub(p.shL).normalize(), przod = gora.clone().cross(prawo).normalize();
+  const mysli = 0.32 * okn(tl, 0.5, 4.6, 0.9), kier = gora.clone().lerp(przod.clone().multiplyScalar(0.55).add(gora.clone().multiplyScalar(0.5)).sub(prawo.clone().multiplyScalar(0.35)).normalize(), mysli).normalize();
+  p.head = p.neck.clone().add(kier.multiplyScalar(Dm.headR + 2));
+  p.dlR = dlon3(p.elR, p.haR, 'R', 0.35); p.dlL = dlon3(p.elL, p.haL, 'L', 0.35);
+  p.uchoL = p.head.clone().sub(prawo.clone().multiplyScalar(Dm.headR)); p.uchoR = p.head.clone().add(prawo.clone().multiplyScalar(Dm.headR));
+  const twarz = p.head.clone().sub(p.neck).normalize().lerp(przod, 0.7).normalize();   // the face turns with the head
+  p.usta = p.head.clone().add(twarz.clone().multiplyScalar(Dm.headR * 0.95)).add(gora.clone().multiplyScalar(-Dm.headR * 0.45));
+  p.oko = p.head.clone().add(twarz.clone().multiplyScalar(Dm.headR * 0.9)).add(gora.clone().multiplyScalar(Dm.headR * 0.15)).sub(prawo.clone().multiplyScalar(Dm.headR * 0.35));
+  p.prawo = prawo; p.gora = gora; return p; }
+
+// ---------- figure view ----------
+const camF = new THREE.PerspectiveCamera(30, 1, 10, 4000); camF.up.set(0, 0, 1);
+const fT = V3(4, 16, 100), DIR_F = V3(-0.72, 0.62, 0.3).normalize();   // the figure from its front left, so its face, its left ear and the mug stand in view
+camF.position.copy(fT).add(DIR_F.clone().multiplyScalar(470));
+const ctlF = new OrbitControls(camF, cF); ctlF.target.copy(fT); ctlF.enableDamping = true; ctlF.enablePan = false; ctlF.minDistance = 200; ctlF.maxDistance = 800; ctlF.minPolarAngle = 0.57; ctlF.maxPolarAngle = 1.4;
+let osobno = false, prowadzi = 'B';
+ctl.addEventListener('start', () => { prowadzi = 'B'; }); ctlF.addEventListener('start', () => { prowadzi = 'F'; });
+const ustawF = () => { ctlF.enabled = !matchMedia('(max-width:760px)').matches || osobno; cF.style.touchAction = ctlF.enabled ? 'none' : 'pan-y'; };
+ustawF(); addEventListener('resize', ustawF);
+const podloga = linie(sF, [], new THREE.Color('#2a261f'), 1, 0.9);
+const cialo = linie(sF, [], BONE.clone(), 2.2, 0.95);
+{ const s = []; for (let i = -6; i <= 6; i++) { const x = i * 13; s.push(x, -110, 0, x, 190, 0); } for (let k = 0; k < 12; k++) { const y = -110 + k * 25; s.push(-82, y, 0, 82, y, 0); } ustaw(podloga, s); }
+const SKORA = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uBase: { value: new THREE.Color('#cdbf9f') } },
+  vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }',
+  fragmentShader: 'uniform vec3 uBase; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2); gl_FragColor = vec4(uBase, 0.05 + 0.55*f); }' });
+const SKORA_KAW = [['hipR', 'knR', 7.6, 5.2], ['knR', 'anR', 5.0, 3.3], ['hipL', 'knL', 7.6, 5.2], ['knL', 'anL', 5.0, 3.3], ['heelR', 'toeR', 3.4, 2.4], ['heelL', 'toeL', 3.4, 2.4],
+  ['shR', 'elR', 4.6, 3.6], ['elR', 'haR', 3.6, 2.6], ['shL', 'elL', 4.6, 3.6], ['elL', 'haL', 3.6, 2.6], ['shC', 'neck', 5.6, 5.0]].map(([a, b, ra, rb]) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rb, ra, 1, 18, 1, true), SKORA); m.renderOrder = -1; m.frustumCulled = false; sF.add(m); return { a, b, ra, rb, m }; });
+const SKORA_GLOWA = new THREE.Mesh(new THREE.SphereGeometry(Dm.headR, 24, 16), SKORA); SKORA_GLOWA.renderOrder = -1; sF.add(SKORA_GLOWA);
+const SKORA_TULOW = (() => { const pr = [[0.5, -0.2], [0.66, -0.1], [0.69, 0.05], [0.6, 0.35], [0.66, 0.55], [0.8, 0.75], [0.98, 0.92], [0.8, 1.03], [0.35, 1.1]].map(([r, y]) => new THREE.Vector2(r, y));
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pr, 28), SKORA); m.matrixAutoUpdate = false; m.renderOrder = -1; m.frustumCulled = false; sF.add(m); return m; })();
+const OSY = V3(0, 1, 0);
+function ustawSkore(p) {
+  for (const k of SKORA_KAW) { const a = p[k.a].clone(), b = p[k.b].clone(), st = k.a.startsWith('heel'); if (st) { a.z += 2.4; b.z += 1.7; }
+    const d = b.clone().sub(a); d.normalize(); const a2 = a.clone().sub(d.clone().multiplyScalar(st ? 0 : k.ra * 0.4)), b2 = b.clone().add(d.clone().multiplyScalar(st ? 0 : k.rb * 0.4));
+    k.m.position.copy(a2).lerp(b2, 0.5); k.m.quaternion.setFromUnitVectors(OSY, d); k.m.scale.set(1, a2.distanceTo(b2), 1); }
+  SKORA_GLOWA.position.copy(p.head);
+  const Y = p.shC.clone().sub(p.P), L = Y.length(); Y.normalize(); const X = p.shR.clone().sub(p.shL); X.sub(Y.clone().multiplyScalar(X.dot(Y))).normalize(); const Z = X.clone().cross(Y);
+  SKORA_TULOW.matrix.makeBasis(X.multiplyScalar(24), Y.multiplyScalar(L), Z.multiplyScalar(11)).setPosition(p.P); SKORA_TULOW.matrixWorldNeedsUpdate = true; }
+function rysujPostac(p) { const s = [], L = (a, b) => s.push(a.x, a.y, a.z, b.x, b.y, b.z);
+  L(p.hipR, p.knR); L(p.knR, p.anR); L(p.heelR, p.toeR); L(p.anR, p.heelR); L(p.hipL, p.knL); L(p.knL, p.anL); L(p.heelL, p.toeL); L(p.anL, p.heelL);
+  L(p.shR, p.elR); L(p.elR, p.haR); L(p.shL, p.elL); L(p.elL, p.haL); for (const h of [p.dlR, p.dlL]) for (const [a, b] of h.L) L(a, b);
+  L(p.hipR, p.hipL); L(p.P, p.shC); L(p.shR, p.shL); L(p.shC, p.neck);
+  const N = 28; for (const [ax, ay] of [[1, 2], [0, 2]]) for (let i = 0; i < N; i++) { const a0 = i / N * 2 * Math.PI, a1 = (i + 1) / N * 2 * Math.PI, q0 = [0, 0, 0], q1 = [0, 0, 0];
+    q0[ax] = Math.cos(a0) * Dm.headR; q0[ay] = Math.sin(a0) * Dm.headR; q1[ax] = Math.cos(a1) * Dm.headR; q1[ay] = Math.sin(a1) * Dm.headR;
+    s.push(p.head.x + q0[0], p.head.y + q0[1], p.head.z + q0[2], p.head.x + q1[0], p.head.y + q1[1], p.head.z + q1[2]); }
+  ustaw(cialo, s); }
+
+// ---------- the mouth's side view: lips, tongue, jaw and larynx, schematic; each sound of the word sets its articulators (the design's choice) ----------
+const okn = (tl, a, b, r = 0.15) => smooth((tl - a) / r) * (1 - smooth((tl - b) / r));
+// the sounds each scenario speaks, [sound, from, to] in seconds on screen: telefon whole, te… le… fon with effort and breaks, tefelon fluently
+const GLOSKI = { o: [['t', 12.30, 12.36], ['e', 12.36, 12.62], ['l', 12.62, 12.78], ['e', 12.78, 13.0], ['f', 13.0, 13.18], ['o', 13.18, 13.48], ['n', 13.48, 13.62]],
+  b: [['t', 11.50, 11.56], ['e', 11.56, 11.92], ['…', 11.92, 12.9], ['l', 12.90, 13.08], ['e', 13.08, 13.40], ['…', 13.40, 14.2], ['f', 14.20, 14.44], ['o', 14.44, 14.78], ['n', 14.78, 14.98]],
+  w: [['t', 12.30, 12.36], ['e', 12.36, 12.58], ['f', 12.58, 12.76], ['e', 12.76, 12.98], ['l', 12.98, 13.12], ['o', 13.12, 13.42], ['n', 13.42, 13.56]] };
+const ART = { t: { tip: 1 }, e: { szcz: 0.35, dz: 1 }, l: { tip: 0.9, szcz: 0.15, dz: 1 }, f: { f: 1, szcz: 0.1 }, o: { zaokr: 1, szcz: 0.5, dz: 1 }, n: { tip: 1, szcz: 0.1, dz: 1 } };
+function artykulacja(tl) {   // 0..1 per articulator: jaw open, lips closed, lips rounded, lower lip to the teeth, tongue's back raised, tongue's tip raised, voicing
+  const o2 = { szcz: 0, zam: 0, zaokr: 0, f: 0, k: 0, tip: 0, dz: 0 };
+  for (const [g, a, b] of GLOSKI[tryb]) { const P = ART[g]; if (!P) continue; const w = okn(tl, a - 0.03, b + 0.03, 0.05); if (w <= 0) continue; for (const k in P) o2[k] = Math.max(o2[k], P[k] * w); }
+  return o2; }
+function rysujUsta(tl, pr) {
+  const a = artykulacja(tl), th = a.szcz * 0.2, piv = [22, 40], rot = ([x, y]) => { const dx = x - piv[0], dy = y - piv[1]; return [piv[0] + dx * Math.cos(th) - dy * Math.sin(th), piv[1] + dx * Math.sin(th) + dy * Math.cos(th)]; };
+  const P = (pt) => pt.map((v) => v.toFixed(1)).join(' ');
+  const wx = 79 + 4 * a.zaokr, uy = 49 + 2 * a.zam;   // the upper lip comes forward when rounded and down to meet the lower one when closed
+  $('uW').setAttribute('d', `M76 45 Q ${wx + 2} ${uy - 3}, ${wx} ${uy} Q ${wx - 3} ${uy + 1.5}, 74 ${uy}`);
+  const lw = rot([wx - a.f * 5, 57 - a.zam * 6.5 - a.f * 4]), lz = rot([72, 54]), b0 = rot([22, 70]), b1 = rot([66, 66]);   // the lower lip with the jaw, or up to the teeth for f
+  $('uZ').setAttribute('d', `M${P(lz)} Q ${P(rot([wx + 1, 55 - a.zam * 3]))}, ${P(lw)} Q ${P(rot([wx - 6, 63]))}, ${P(rot([70, 62]))}`);
+  $('uJ').setAttribute('d', `M${P(rot([20, 46]))} L ${P(b0)} Q ${P(rot([46, 76]))}, ${P(b1)} L ${P(rot([71, 60]))}`);
+  const kk = a.k;   // the tongue: its back up against the soft palate for k
+  $('uL').setAttribute('d', `M${P(rot([26, 66]))} Q ${P(rot([34, 54 - kk * 9]))}, ${P(rot([44, 54 - kk * 4]))} Q ${P(rot([58, 54 + a.szcz * 2 - a.tip * 3]))}, ${P(rot([68 - a.tip, 58 - a.tip * 9]))}`);   // the tip up to the ridge behind the teeth for t, l and n
+  const v = a.dz, dr = v > 0.05 ? Math.sin(tl * 180) * 1.6 * v : 0;   // the vocal folds in the larynx, vibrating while voiced
+  $('uK').setAttribute('d', `M30 74 L 30 104 M42 74 L 42 104 M30 88 Q 36 ${(88 + dr).toFixed(1)}, 42 88`);
+  $('uF').setAttribute('d', v > 0.05 ? `M47 84 q 3 -3 0 -6 M51 85 q 5 -5 0 -10` : '');
+  const kol = (w) => { const c = new THREE.Color('#d9d1c3').lerp(BETA, clamp01(w)); return '#' + c.getHexString(); };   // an articulator tints blue while its predictions arrive
+  $('uW').style.stroke = kol(pr.usta); $('uZ').style.stroke = kol(pr.usta); $('uL').style.stroke = kol(pr.jezyk); $('uJ').style.stroke = kol(pr.zuchwa); $('uK').style.stroke = kol(pr.krtan);
+  $('uF').style.opacity = v.toFixed(2); }
+
+// ---------- the sound under the brain: the waveform of the word, and the word as it is spoken ----------
+const cD = $('cD'), gD = cD.getContext('2d');
+const DZW_K = { t: [2, 0.7], e: [1, 0.85], l: [1, 0.55], f: [3, 0.45], o: [1, 0.95], n: [1, 0.5] };   // [kind: 1 voiced, 2 a burst, 3 frication, amplitude]
+const DZW = {}; for (const m of 'obw') DZW[m] = GLOSKI[m].filter((g) => DZW_K[g[0]]).map(([g, a, b]) => [a, b, DZW_K[g[0]][0], DZW_K[g[0]][1] * (m === 'b' ? 0.85 : 1)]);
+const SLOWO_KON = { o: 16.6, b: 16.6, w: 16.6 };
+const slowoTxt = (tl) => { const G = GLOSKI[tryb]; if (tl < G[0][1] || tl > SLOWO_KON[tryb]) return ''; let s = ''; for (const [g, a] of G) if (tl >= a) s += g === '…' ? '… ' : g; return s; };
+const dzwiek = (x) => { let a = 0, k = -1; for (const d of DZW[tryb]) if (x >= d[0] && x < d[1]) { const w = Math.min(1, (x - d[0]) / 0.25, (d[1] - x) / 0.25); const v = d[3] * (d[2] === 2 ? 1 : Math.max(0.15, w)); if (v > a) { a = v; k = d[2]; } } return [a, k]; };
+const hz = (x) => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+function rysujDzwiek(tl, cz) {
+  const w = cD.clientWidth, h = cD.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w) return;
+  if (cD.width !== Math.round(w * dpr)) { cD.width = Math.round(w * dpr); cD.height = Math.round(h * dpr); }
+  gD.setTransform(dpr, 0, 0, dpr, 0, 0); gD.clearRect(0, 0, w, h);
+  const a = cz.a, b = cz.b, X = (x) => 6 + (x - a) / (b - a) * (w - 12), m = h / 2;
+  for (let px = 6; px < w - 6; px += 1.5) { const x = a + (px - 6) / (w - 12) * (b - a), [amp, k] = dzwiek(x); if (amp <= 0) continue;
+      const v = amp * (k === 3 ? 0.4 + 0.6 * hz(px) : k === 2 ? 1 : 0.55 + 0.45 * Math.abs(Math.sin(px * 0.9))) * (m - 3);
+    gD.strokeStyle = x <= tl ? 'rgba(239,232,220,.95)' : 'rgba(111,103,90,.55)'; gD.beginPath(); gD.moveTo(px, m - v); gD.lineTo(px, m + v); gD.stroke(); }
+  gD.strokeStyle = 'rgba(240,192,96,.8)'; gD.beginPath(); gD.moveTo(X(tl), 2); gD.lineTo(X(tl), h - 2); gD.stroke(); }
+
+// ---------- the director ----------
+const REZ = { on: true, ost: '', v: 0, strony: {} };
+const DOL_RDZ = CIALA.siatki.filter((m) => m.userData.s === 'MoTg').map((m) => { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; return V3((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, b.min.z); });   // the medulla's lowest points
+let LOOP = 18, tryb = 'o';
+const KL = () => KL_O, NAZ = () => (tryb === 'b' ? NAZ_B : tryb === 'w' ? NAZ_W : NAZ_O), CZ = () => CZS[tryb], TLO = () => (tryb === 'b' ? TLO_B : tryb === 'w' ? TLO_W : TLO_O);
+const DAL = () => (innerWidth <= 760 ? 1.3 : 1.12);
+const wagaN = (id, tl) => { let w = 0; for (const n of NAZ()) if (n[0] === id) w = Math.max(w, Math.min(smooth((tl - n[1] + 0.3) / 0.5), 1 - smooth((tl - n[2] + 0.2) / 0.5))); return w; };
+function herm(K, i, x, g) {   // monotone cubic Hermite through the keys
+  const n = K.length, sl = (j) => (g(K[j + 1]) - g(K[j])) / (K[j + 1][0] - K[j][0]);
+  const tan = (j) => { if (j <= 0 || j >= n - 1) return 0; const d0 = sl(j - 1), d1 = sl(j); if (d0 * d1 <= 0) return 0; const h0 = K[j][0] - K[j - 1][0], h1 = K[j + 1][0] - K[j][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / d0 + w2 / d1); };
+  const t0 = K[i][0], h = K[i + 1][0] - t0, u = Math.min(1, Math.max(0, (x - t0) / h)), u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * g(K[i]) + (u3 - 2 * u2 + u) * h * tan(i) + (-2 * u3 + 3 * u2) * g(K[i + 1]) + (u3 - u2) * h * tan(i + 1); }
+function rezyser(tl) {
+  const K = KL(); let i = 0; while (i < K.length - 2 && tl >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], s = reduce ? (tl >= b[0] ? 1 : 0) : smooth((tl - a[0]) / (b[0] - a[0])), ln = (j) => a[j] + (b[j] - a[j]) * s;
+  const tr = reduce ? (g) => g(a) : (g) => herm(K, i, tl, g);
+  const T = V3(tr((k) => k[1][0]), tr((k) => k[1][1]), tr((k) => k[1][2])), az = tr((k) => k[2]) * Math.PI / 180, el = tr((k) => k[3]) * Math.PI / 180, d = tr((k) => k[4]) * START.length() * DAL();
+  ctl.target.copy(T); camB.position.set(T.x + d * Math.cos(el) * Math.cos(az), T.y + d * Math.cos(el) * Math.sin(az), T.z + d * Math.sin(el)); camB.lookAt(T); camB.updateMatrixWorld();
+  // the blade moves like a blade: the x cut's upper end slides from the right edge to the midline as the camera turns to the medial wall
+  const xa = a[5] > 900 ? 80 : a[5], xb = b[5] > 900 ? 80 : b[5], xc = xa + (xb - xa) * s;
+  PL.x.constant = xc >= 79.5 ? 1e4 : xc; PL.z.constant = 1e4; PL.y.constant = 1e4;
+  U.uTnij.value = xc < 79.5 ? 1 : 0; REZ.xc = xc;
+  // the drawn brain with the medulla stays above the sound's strip at every size: where the medulla's lowest point would fall below the strip's top, the view pans down by as much
+  if (SR && RECT.get('dz')) for (let it = 0; it < 2; it++) { const r = RECT.get(cB), lim = RECT.get('dz').top - SR.top - 8; let e = -1e9; for (const P of DOL_RDZ) e = Math.max(e, naEkran(P, camB, cB)[1]);
+    if (e <= lim) break; const wpp = 2 * camB.position.distanceTo(ctl.target) * Math.tan(camB.fov * Math.PI / 360) / r.height, sh = V3(0, 1, 0).applyQuaternion(camB.quaternion).multiplyScalar(-(e - lim) * wpp);
+    camB.position.add(sh); ctl.target.add(sh); camB.lookAt(ctl.target); camB.updateMatrixWorld(); }
+  REZ.v = ln(7); }
+function zwolnij() { REZ.on = false; PL.x.constant = 1e4; U.uTnij.value = 0; REZ.xc = 80; REZ.v = 0; dirty = true; }
+ctl.addEventListener('start', () => { if (REZ.on) zwolnij(); });
+
+// ---------- tags, columns, links ----------
+const tagEls = {}; const tagBox = $('tags'), lead = $('lead'), stage = $('stage');
+function tag(id, cls) { if (!tagEls[id]) { const d = document.createElement('div'); d.className = 'tag ' + (cls || ''); tagBox.appendChild(d); tagEls[id] = d; } return tagEls[id]; }
+let RECT = new Map(), SR = null; const TMP2 = new THREE.Vector3();
+let rectStare = true, klNr = 0; addEventListener('scroll', () => { rectStare = true; }, { passive: true }); addEventListener('resize', () => { rectStare = true; });
+function czytajProstokaty() { SR = stage.getBoundingClientRect(); RECT.set(cB, cB.getBoundingClientRect()); RECT.set(cF, cF.getBoundingClientRect()); RECT.set('usta', $('usta').getBoundingClientRect()); RECT.set('dz', $('dz').getBoundingClientRect()); }
+function naEkran(p, cam, canvas) { const v = TMP2.copy(p).project(cam), r = RECT.get(canvas); return [r.left - SR.left + (v.x + 1) / 2 * r.width, r.top - SR.top + (1 - v.y) / 2 * r.height]; }
+function rozsun(cel, roz, a0, a1, odst) {
+  for (let it = 0; it < 30; it++) { let ruch = false;
+    for (let i = 1; i < cel.length; i++) { const min = roz[i - 1] / 2 + roz[i] / 2 + odst, d = cel[i] - cel[i - 1]; if (d < min - 0.5) { const p = (min - d) / 2; cel[i - 1] -= p; cel[i] += p; ruch = true; } }
+    for (let i = 0; i < cel.length; i++) cel[i] = Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, cel[i]));
+    if (!ruch) break; }
+  return cel; }
+function bokNaj(e, r) { const x0 = r.left - SR.left, y0 = r.top - SR.top, d = { L: e[0] - x0, R: x0 + r.width - e[0], T: e[1] - y0, B: y0 + r.height - e[1] }; let b = 'L'; for (const k of ['R', 'T']) if (d[k] < d[b]) b = k; return b; }   // the bottom border holds the sound's strip
+let nazwy = true, wskazEt = null, wskazDo = 0;
+// a name enters at the border nearest its region and keeps it; along a border each name stands at its region's own place, glides as the others come and go
+function kolumny(tl, zloto, akt) { const r = RECT.get(cB), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760; let s = '';
+  const ids = [...new Set(NAZ().filter((n) => !n[3] && tl >= n[1] - 0.3 && tl < n[2] + 0.4).map((n) => n[0]))];
+  if (wskazEt && !ids.includes(wskazEt)) ids.push(wskazEt);
+  for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
+  const kot = {}; for (const id of ids) { const e = naEkran(MIEJSCA[KOTW[id]], camB, cB); kot[id] = e; if (!REZ.strony[id]) REZ.strony[id] = waski ? (e[0] < x0 + r.width / 2 ? 'L' : 'R') : bokNaj(e, r); }
+  const live = new Set();
+  if (nazwy) for (const kol of ['L', 'R', 'T']) { const poz = kol === 'T', L = ids.filter((id) => REZ.strony[id] === kol).sort((a, b) => kot[a][poz ? 0 : 1] - kot[b][poz ? 0 : 1]);
+    const els = L.map((id) => { const el = tag('et' + id, 'kol'); if (!el.dataset.et) { el.dataset.et = id; el.textContent = NAZWA[id]; el.setAttribute('role', 'link'); el.tabIndex = 0; }
+      el.classList.toggle('pr', kol === 'R'); el.classList.toggle('gr', poz); if (!el._sz || el._bok !== kol || !(klNr % 30)) { el._bok = kol; el._sz = el.offsetWidth; el._sh = el.offsetHeight; } return el; });
+    const a0 = poz ? x0 + 50 : y0 + (waski ? 48 : 60), a1 = poz ? x0 + r.width - 120 : y0 + r.height - (waski ? 48 : 64), odst = poz ? 12 : 6;
+    const roz = els.map((el) => (poz ? el._sz : el._sh)), cel = L.map((id, i) => Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, kot[id][poz ? 0 : 1])));
+    rozsun(cel, roz, a0, a1, odst);
+    L.forEach((id, i) => { const el = els[i]; el._y = !reduce && playing && el._y != null && el.classList.contains('on') ? el._y + (cel[i] - el._y) * 0.18 : cel[i]; const c = Math.round(el._y);
+      const x = poz ? c : Math.round(kol === 'L' ? x0 + (waski ? 5 : 12) : x0 + r.width - (waski ? 3 : 10)), y = poz ? Math.round(y0 + 24) : c;
+      const tr = `translate(${x}px,${y}px) translate(${poz ? '-50%' : kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
+      const on = id === zloto || id === wskazEt, ww = on ? 1 : Math.max(akt[id] || 0, 0.7 * wagaN(id, tl)), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
+      el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + id);
+      const lx = poz ? x : kol === 'L' ? x + el._sz : x - el._sz, ly = poz ? y + el._sh / 2 : y, ax = Math.min(x0 + r.width - 4, Math.max(x0 + 4, kot[id][0])), ay = Math.min(y0 + r.height - 4, Math.max(y0 + 4, kot[id][1])), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);
+      s += `<line x1="${lx}" y1="${ly}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="rgba(240,192,96,${al})" stroke-width="1"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
+  for (const [id, el] of Object.entries(tagEls)) if (id.startsWith('et') && !live.has(id)) el.classList.remove('on');
+  return s; }
+// ---------- state, clock, controls ----------
+let animacje = null; try { animacje = localStorage.getItem('kogni-animacje'); } catch (e) { /* none */ }
+const reduce = animacje ? animacje === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
+stage.classList.toggle('bez-ruchu', reduce);
+let predk = 1, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, iso = null;
+const lt = (x) => ((x % LOOP) + LOOP) % LOOP;
+const W = (c) => (iso === null || iso === c ? 1 : 0.06);
+function rozmiar() {
+  for (const [r, c, cam] of [[rB, cB, camB], [rF, cF, camF]]) { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) continue; r.setSize(w, h, false); cam.aspect = w / h;
+    if (cam === camF && innerWidth > 760) cam.setViewOffset(w, h, Math.round(w * 0.05), -Math.round(h * 0.07), w, h); else cam.clearViewOffset();   // the figure a little left of its window's middle and lower, so the mouth's side view keeps the top right corner
+    cam.updateProjectionMatrix(); }
+  for (const [m, c] of mats) m.resolution.set(c.clientWidth, c.clientHeight);
+  for (const e of Object.values(tagEls)) e._sz = 0; rectStare = true; dirty = true; }
+new ResizeObserver(rozmiar).observe(stage); new ResizeObserver(rozmiar).observe(cF);
+ctl.addEventListener('change', () => { dirty = true; }); ctlF.addEventListener('change', () => { dirty = true; });
+// the pace: the model slows while the measurement climbs through the brainstem, so the volley can be followed
+const WOLNO = { o: [[12.3, 12.75, 0.3]], b: [[11.5, 11.95, 0.3], [12.9, 13.35, 0.3], [14.2, 14.65, 0.3]], w: [[12.3, 12.75, 0.3]] };
+const tempo = (tl) => { let k = 1; for (const [a, b, v] of WOLNO[tryb]) k = Math.min(k, 1 - (1 - v) * smooth((tl - a + 0.12) / 0.12) * (1 - smooth((tl - b) / 0.12))); return k; };
+const MYA = { akt: {} };
+const UZYTE = new Set(['TTGL', 'PLTL', 'MoTgL', 'ICL', 'MGL', 'PnTgL']);   // the bodies the circuit draws; the film's others stay out
+function klatkaFilmu(tl, uT) {
+  const ls = LS[tryb], wP = W('P'), wM = W('M'), bod = {};
+  const dodaj = (k, kanal, v) => { if (!k || v <= 0) return; const o3 = bod[k] || (bod[k] = [0, 0]); o3[kanal] = Math.max(o3[kanal], v); };
+  const dodajM = (miejsce, kanal, v) => { for (const k of CEL[miejsce] || []) dodaj(k, kanal, v); };
+  for (const e of ls.ev) { const r = TRASY[TR_I[e[0]]], cel = e[5] ? r[1] : r[2], z = e[5] ? r[2] : r[1], k = e[3], a = e[1] + e[2];
+    if (k === 5) { if (tl >= e[1] && tl <= a) { const v = e[4] * 0.6 * smooth((tl - e[1]) / 0.3); dodajM(cel, 0, v); dodajM(z, 0, 0.6 * v); } continue; }
+    if (k === 0 && tl >= e[1] && tl < e[1] + 1.5) dodajM(z, 1, 0.7 * bump(tl, e[1], 0.06, 0.6) * e[4]);   // the place a red leaves lights as it sets off: the supramarginal gyrus only where SLF III starts
+    if (tl < a - 0.02 || tl > a + 3) continue; dodajM(cel, k === 0 ? 1 : 0, bump(tl, a, 0.06, 1.0) * e[4]); }
+  for (const [k, tab] of Object.entries(TLO())) { dodaj(k, 0, kf3(tab, tl, 1)); dodaj(k, 1, kf3(tab, tl, 2)); }
+  const akt = {};
+  for (const [k, c] of Object.entries(MW)) { const b = bod[k] || [0, 0]; U.uMwB.value[c] = b[0]; U.uMwG.value[c] = b[1]; akt[k] = clamp01(0.8 * Math.max(b[0], b[1])); }
+  akt.ifg = Math.max(akt.ifgop || 0, akt.ifgtr || 0);
+  // the focus: a name's patches and bodies, at the strength the schedule gives
+  const F = FOK.F; F.fill(0); const fokC = {};
+  for (const n of NAZ()) { const w = wagaN(n[0], tl); if (w <= 0) continue; for (const c of KODY[n[0]] || []) F[c] = Math.max(F[c], w); for (const b of CIALA_N[n[0]] || []) fokC[b] = Math.max(fokC[b] || 0, w); if (/^[A-Z]/.test(n[0]) || n[0] === 'oko') fokC[n[0]] = Math.max(fokC[n[0]] || 0, w); }
+  if (!REZ.on) F.fill(0.5);
+  fokKory();
+  for (const m of CIALA.siatki) { const u = m.material.uniforms, id = m.userData.id, b = bod[id] || [0, 0]; if (!UZYTE.has(id)) { m.visible = false; continue; }
+    u.uB.value = 0.1 + b[0]; u.uG.value = b[1]; const w = Math.max(fokC[id] || 0, clamp01(2 * Math.max(b[0] * 0.7, b[1])));
+    const op = REZ.on ? smooth(w * 1.6) : 0.6; u.uOp.value = op; m.visible = op > 0.01 && (REZ.xc === undefined || REZ.xc > 70 || m.geometry.boundingSphere.center.x < REZ.xc + 2); akt[id] = w;   // a body the shot does not use leaves it, since a faint voxel mesh reads as stripes
+    u.uUsz.value = tryb === 'w' && id === 'PLTL' ? 1 : 0; }
+  MYA.akt = akt;
+  // the routes: each segment end coloured from its route's event now and the blue front returning
+  const uszW = tryb === 'b';   // the damaged white matter of Broca's aphasia weakens the flows through it
+  for (let ri = 0; ri < MYR.length; ri++) { const r = MYR[ri], eA = biezace(ls.A[ri], tl), eB = biezace(ls.B[ri], tl), C = r.C; let mx = 0;
+    for (let j = 0; j < r.U.length / 3; j++) for (let s2 = 0; s2 < 2; s2++) { const d = r.U[j * 3 + s2], L = r.U[j * 3 + 2], u = d / L, oo = (j * 2 + s2) * 3;
+      const us = uszW ? r.Usz[j * 2 + s2] : 0, tl2 = 1 - 0.85 * us, za = (e) => (uszW && e && r.lesF !== undefined && (e[5] ? 1 - u : u) >= (e[5] ? r.lesR : r.lesF) ? 0.2 : 1),
+        a = natez(eA, u, tl) * Math.min(tl2, za(eA)), b = natez(eB, u, tl) * Math.min(tl2, za(eB)), dd = eA && eA[5] ? L - d : d; let R = 0.13, Gc = 0.11, Bc = 0.09; mx = Math.max(mx, a, b);
+      if (a > 0.003) { const k = eA[3];
+        if (k === 0) { const g = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 9 - 12 * uT)), 9), v = Math.min(2.0, a * g * 2.6) * wM; R += GAMMA.r * v; Gc += GAMMA.g * v; Bc += GAMMA.b * v; }
+        else { const v = Math.min(2.0, a * (0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 26 - 3 * uT))) * 2.0) * wP; R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; } }
+      if (b > 0.003) { const db = eB[5] ? L - d : d, v = Math.min(2.0, b * (0.5 + 0.5 * Math.sin(2 * Math.PI * (db / 26 - 3 * uT))) * 2.0) * wP * (1 - 0.8 * clamp01(a * 2)); R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; }   // where the red runs high the blue dims
+      C[oo] = R; C[oo + 1] = Gc; C[oo + 2] = Bc; }
+    ustawKolory(r.l, C); r.akt = mx; const lw = (r.luk ? 1.8 : 1.3) * (1 + 0.9 * Math.min(1, mx));   // a strength of 1 reaches the full width, so a weakened flow stays thinner if (Math.abs(r.l.material.linewidth - lw) > 0.05) r.l.material.linewidth = lw;
+    const vv = REZ.on ? Math.min(1, REZ.v / 0.7) : 0, prawa = MIEJSCA[r.skad].x > 0 || MIEJSCA[r.dokad].x > 0;
+    r.l.material.opacity = 0.9 * Math.min(1, (REZ.on ? 0.04 : 0.25) + mx * 1.05) * (1 - 0.6 * vv * (1 - Math.min(1, mx * 3)));
+    r.l.visible = !(REZ.on && REZ.xc < 70 && prawa); }
+  return bod; }
+const cz0 = (tl) => { const cz = CZ(); let k = 0; cz.forEach((c, i) => { if (tl >= c.a) k = i; }); return k; };
+const ex = $('ex');
+let ekranStacji = {}, wskazana = null;
+function klatka(now) {
+  requestAnimationFrame(klatka);
+  const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (!widac) return;   // a reader of the cards under the film pays for no frame
+  if (playing) { const C0 = czesc >= 0 ? CZ()[czesc] : null, tl0 = lt(t); t += dt * tempo(tl0) * predk; if (C0 && (lt(t) >= C0.b || lt(t) < C0.a)) t = C0.a; dirty = true; }
+  if (wskazEt && now > wskazDo) { wskazEt = null; dirty = true; }
+  if (ctl.update()) dirty = true; if (ctlF.update()) dirty = true;
+  if (!dirty) return; dirty = false;
+  if (rectStare || !(klNr++ % 30)) { czytajProstokaty(); rectStare = false; }
+  const tl = lt(t), cz = CZ()[cz0(tl)];
+  U.uT.value = tl; U.uWP.value = W('P'); U.uWM.value = W('M');
+  if (REZ.on) rezyser(tl);
+  U.uV.value = REZ.on ? REZ.v : 0;
+  if (!osobno && !REZ.on) {   // together: the view not dragged takes the dragged one's direction, so left stays left; the film moves the brain alone
+    if (prowadzi === 'F') { const d = camF.position.clone().sub(fT).normalize(), r = camB.position.distanceTo(ctl.target); camB.position.copy(ctl.target).add(d.multiplyScalar(r)); camB.lookAt(ctl.target); }
+    else { const dir = camB.position.clone().sub(ctl.target).normalize(), r = camF.position.distanceTo(fT); camF.position.copy(fT).add(dir.multiplyScalar(r)); camF.lookAt(fT); } }
+  camB.updateMatrixWorld(); camF.updateMatrixWorld();
+  const p = pozaMw(tl); rysujPostac(p); ustawSkore(p);
+  const bod = klatkaFilmu(tl, tl);
+  // the gold: the region the moment is about, or the one a name under the pointer explains
+  const zloto = wskazEt || ZLOTO[tryb](tl);
+  U.uZl.value.fill(0); if (zloto) for (const c of KODY[zloto] || []) U.uZl.value[c] = 0.5 * (REZ.on ? Math.max(wagaN(zloto, tl), wskazEt ? 1 : 0) : 1);
+  for (const m of CIALA.siatki) m.material.uniforms.uWsk.value = zloto && (CIALA_N[zloto] || []).includes(m.userData.id) ? 0.5 : 0;
+  let lines = kolumny(tl, zloto, MYA.akt);
+  // the links between the windows: the voice into the ear and on to the cochlear nuclei, the predictions from the brainstem to the mouth
+  const ev = (id, u) => { const ri = TR_I[id]; return Math.max(natez(biezace(LS[tryb].A[ri], tl), u, tl), 0); }, evB = (id) => { const ri = TR_I[id]; let m = 0; for (const e of [biezace(LS[tryb].A[ri], tl), biezace(LS[tryb].B[ri], tl)]) if (e && e[3] !== 0) m = Math.max(m, natez(e, 0.5, tl)); return m; };
+  const ucho = p.uchoL, uB = MIEJSCA.ucho;
+  const sciez = (A, B, wyg) => { const mx = (A[0] + B[0]) / 2, my = Math.max(A[1], B[1]) + wyg; return `M${A[0].toFixed(1)},${A[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`; };
+  const glos = Math.max(ev('ucho_cn', 0.02), ev('ucho_cn', 0.3));
+  { const A = naEkran(ucho, camF, cF), B = naEkran(uB, camB, cB), l = $('lUcho'); l.setAttribute('d', sciez(A, B, 40)); l.setAttribute('opacity', (Math.min(1, 1.6 * glos) * W('M')).toFixed(2)); l.setAttribute('stroke-dashoffset', (-tl * 84).toFixed(1)); }
+  const ru = RECT.get('usta'), krtE = [ru.left - SR.left + ru.width * 0.3, ru.top - SR.top + ru.height * 0.75];
+  const cbtB = Math.max(evB('cbt'), ev('cbt', 0.9));
+  { const A = naEkran(MIEJSCA.bs, camB, cB), l = $('lUsta'); l.setAttribute('d', sciez(A, krtE, 60)); l.setAttribute('opacity', (Math.min(1, 1.5 * cbtB) * W('P')).toFixed(2)); l.setAttribute('stroke-dashoffset', (tl * 84).toFixed(1)); }
+  // the sound in the figure's window, from the mouth to the ear while the figure speaks
+  { let f = ''; const [ex2, ey] = naEkran(ucho, camF, cF), zr = naEkran(p.usta, camF, cF), mowi = dzwiek(tl)[0] > 0;
+    if (mowi) for (let k = 0; k < 3; k++) { const u = ((tl * 0.9 + k / 3) % 1), x = zr[0] + (ex2 - zr[0]) * u, y = zr[1] + (ey - zr[1]) * u, rr = 7 + 9 * u, al = (0.85 * Math.sin(Math.PI * u)).toFixed(2), kier = Math.atan2(ey - zr[1], ex2 - zr[0]);
+      const a0 = kier - 0.9, a1 = kier + 0.9; f += `<path d="M${(x + rr * Math.cos(a0)).toFixed(1)},${(y + rr * Math.sin(a0)).toFixed(1)} A${rr.toFixed(1)},${rr.toFixed(1)} 0 0 1 ${(x + rr * Math.cos(a1)).toFixed(1)},${(y + rr * Math.sin(a1)).toFixed(1)}" stroke="rgba(239,232,220,${al})" stroke-width="1.6" fill="none"/>`; }
+    if ($('fale').dataset.f !== f) { $('fale').innerHTML = f; $('fale').dataset.f = f; } }
+  // the mouth: each articulator tints blue while the predictions from the strip arrive, the lips and the tongue before the jaw and the larynx
+  const dz = artykulacja(tl).dz, pr = { usta: cbtB, jezyk: cbtB, zuchwa: Math.max(0.25 * cbtB, 0.8 * dz), krtan: Math.max(0.25 * cbtB, 0.8 * dz) };   // the lips and the tongue take the predictions first, the jaw and the larynx with the vowel
+  rysujUsta(tl, pr);
+  rysujDzwiek(tl, cz);
+  { const sw = slowoTxt(tl), el = $('ms'); if (el.textContent !== sw) el.textContent = sw; el.style.visibility = sw ? 'visible' : 'hidden'; }   // the word as it is spoken
+  let opis = cz.e; if (wskazEt) { const s2 = (STACJE_USZ[tryb] || {})[wskazEt] || STACJE[wskazEt]; if (s2) opis = s2; }
+  if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
+  { const et = $('exT'); if (et.textContent !== opis) et.textContent = opis; }
+  graczKlatka(tl);
+  rB.render(sB, camB); rF.render(sF, camF); }
+// a name explains its region on hover, on focus and on a first tap; a click, a second tap or Enter opens the Atlas
+stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const te = e.target.closest && e.target.closest('.tag.kol'), et = te ? te.dataset.et : null; if (et !== wskazEt && (et || wskazDo === Infinity)) { wskazEt = et; wskazDo = et ? Infinity : 0; dirty = true; } });
+stage.addEventListener('pointerleave', () => { if (wskazEt) { wskazEt = null; dirty = true; } });
+let downAt = null;
+stage.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; }, true);
+stage.addEventListener('pointerup', (e) => { if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return; const te = e.target.closest && e.target.closest('.tag.kol'); if (!te) return;
+  const et = te.dataset.et; if (e.pointerType === 'mouse' || (wskazEt === et && wskazDo !== Infinity)) { doAtlasu(et); return; } wskazEt = et; wskazDo = performance.now() + 6000; dirty = true; }, true);
+tagBox.addEventListener('focusin', (e) => { const te = e.target.closest('.tag.kol'); if (te) { wskazEt = te.dataset.et; wskazDo = Infinity; dirty = true; } });
+tagBox.addEventListener('focusout', () => { wskazEt = null; dirty = true; });
+tagBox.addEventListener('keydown', (e) => { const te = e.target.closest('.tag.kol'); if (te && e.key === 'Enter') doAtlasu(te.dataset.et); });
+let widac = true; new IntersectionObserver(([e]) => { widac = e.isIntersecting; if (widac) dirty = true; }).observe(stage);
+function ustawGraj(v) { playing = v; const b = $('bPlay'); b.classList.toggle('stoi', !v); b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); dirty = true; }
+// the player: the time as the viewer sees it at 1×, the parts as chapters as wide as they last on screen, a press or a drag to go anywhere
+const GR = { tryb: '', dt: 0.02, cum: null, tot: 1, segs: [], txt: '', glx: -1 };
+GR.real = (x) => { const c = GR.cum, f = Math.min(Math.max(x, 0), LOOP) / GR.dt, i = Math.floor(f); return i >= c.length - 1 ? c[c.length - 1] : c[i] + (c[i + 1] - c[i]) * (f - i); };
+GR.scen = (r) => { const c = GR.cum; let lo = 0, hi = c.length - 1; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (c[mm] <= r) lo = mm; else hi = mm; } return Math.min(LOOP - 0.001, (lo + (r - c[lo]) / Math.max(1e-6, c[hi] - c[lo])) * GR.dt); };
+const mmss = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+function graczBuduj() { const N = Math.ceil(LOOP / GR.dt) + 1, cum = new Float32Array(N); for (let i = 1; i < N; i++) cum[i] = cum[i - 1] + GR.dt / Math.max(0.02, tempo((i - 0.5) * GR.dt));
+  GR.cum = cum; GR.tot = cum[N - 1]; GR.tryb = tryb; GR.txt = ''; GR.glx = -1; const tor = $('osTor'), cz = CZ(); tor.textContent = ''; GR.segs = [];
+  cz.forEach((c, i) => { const el = document.createElement('span'); el.style.flex = Math.max(0.3, GR.real(c.b) - GR.real(c.a)).toFixed(2); el.title = c.n; el.appendChild(document.createElement('i')); tor.appendChild(el); GR.segs.push({ el, a: c.a, b: c.b, w: '' }); }); }
+function graczKlatka(tl) { if (GR.tryb !== tryb) graczBuduj();
+  const r = GR.real(tl), k = cz0(tl), cz = CZ(); let wk = 0;
+  GR.segs.forEach((g, i) => { const ra = GR.real(g.a), w = i < k ? 1 : i > k ? 0 : Math.min(1, Math.max(0, (r - ra) / Math.max(1e-6, GR.real(g.b) - ra))); if (i === k) wk = w; const ws = (w * 100).toFixed(1) + '%'; if (g.w !== ws) { g.el.firstChild.style.width = ws; g.w = ws; } g.el.classList.toggle('on', i === k); });
+  const g = GR.segs[k], x = g.el.offsetLeft + wk * g.el.offsetWidth; if (Math.abs(x - GR.glx) > 0.3) { $('osGl').style.left = x.toFixed(1) + 'px'; GR.glx = x; }
+  const nm = `${k + 1} / ${cz.length} · ${cz[k].n}`, sN = $('seqN'); if (sN.textContent !== nm) sN.textContent = nm;
+  const tx = mmss(r) + ' / ' + mmss(GR.tot); if (tx !== GR.txt) { GR.txt = tx; $('zegar').textContent = tx; const os = $('os'); os.setAttribute('aria-valuenow', Math.round(r / GR.tot * 100)); os.setAttribute('aria-valuetext', mmss(r) + ' z ' + mmss(GR.tot) + ', ' + cz[k].n); } }
+function graczNa(x) { t = x; if (czesc >= 0) { const i = cz0(x); if (i !== czesc) ustawCzesc(i, true); } REZ.on = true; dirty = true; }
+function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRect().left; let k = GR.segs.length - 1; for (let i = 0; i < GR.segs.length; i++) { const e = GR.segs[i].el; if (x < e.offsetLeft + e.offsetWidth + 1.5) { k = i; break; } }
+  const g = GR.segs[k], f = Math.min(1, Math.max(0, (x - g.el.offsetLeft) / g.el.offsetWidth)), ra = GR.real(g.a); graczNa(GR.scen(ra + f * (GR.real(g.b) - ra))); }
+{ const os = $('os'); let ciag = false;
+  os.addEventListener('pointerdown', (e) => { ciag = true; try { os.setPointerCapture(e.pointerId); } catch (er) { /* none */ } graczIdz(e.clientX); });
+  os.addEventListener('pointermove', (e) => { if (ciag) graczIdz(e.clientX); });
+  for (const evn of ['pointerup', 'pointercancel']) os.addEventListener(evn, () => { ciag = false; });
+  os.addEventListener('keydown', (e) => { if (!GR.cum) return; const r = GR.real(lt(t)); let nr = null;
+    if (e.key === 'ArrowRight') nr = r + 2; else if (e.key === 'ArrowLeft') nr = r - 2; else if (e.key === 'Home') nr = 0; else if (e.key === 'End') nr = GR.tot - 0.05;
+    else if (e.key === 'PageDown' || e.key === 'PageUp') { const L = GR.segs.length, g = GR.segs[(cz0(lt(t)) + (e.key === 'PageDown' ? 1 : -1) + L) % L]; nr = GR.real(g.a) + 0.01; }
+    if (nr === null) return; e.preventDefault(); graczNa(GR.scen(Math.min(Math.max(nr, 0), GR.tot - 0.05))); }); }
+{ const b = $('bTempo'), l = $('tempoL'), otw = (v) => { l.hidden = !v; b.setAttribute('aria-expanded', v); };
+  b.onclick = () => otw(l.hidden);
+  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
+  document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
+  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
+// the scenarios: a press sets one, plays it from its start and takes its address; the whole circuit has none
+const TRYB_ID = { o: 'obwod', b: 'afazja-broki', w: 'afazja-wernickego' }, ID_TRYB = { obwod: 'o', 'afazja-broki': 'b', 'afazja-wernickego': 'w' };
+function ustawTryb(m) { if (tryb === m) return; tryb = m; t = 0; REZ.strony = {}; REZ.on = true; U.uUB.value = m === 'b' ? 1 : 0; U.uUW.value = m === 'w' ? 1 : 0; ognisko.visible = m === 'b'; graczBuduj(); dirty = true; }
+let adresy = false;
+function znaczScn() { for (const b of document.querySelectorAll('#scn button')) { if (b.dataset.id === TRYB_ID[tryb]) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
+  if (adresy) { const h = tryb === 'o' ? '' : '#' + TRYB_ID[tryb]; if (location.hash !== h && (h || location.hash)) history.replaceState(null, '', h || location.pathname); } }
+function ustawCzesc(i, cicho) { czesc = i; const on = i >= 0; $('seq').classList.toggle('on', on); $('bSeq').setAttribute('aria-checked', on); $('seqN').setAttribute('aria-live', on ? 'polite' : 'off');
+  if (!cicho && on) t = CZ()[i].a;
+  znaczScn(); dirty = true; }
+for (const b of document.querySelectorAll('#scn button')) b.onclick = () => { const m = ID_TRYB[b.dataset.id]; if (tryb === m) t = 0; ustawTryb(m); ustawCzesc(-1);   // a press plays its scenario from the start, the one playing too
+  ustawGraj(true); stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
+const zAdresu = () => { ustawTryb(ID_TRYB[location.hash.slice(1)] || 'o'); ustawCzesc(-1); };
+addEventListener('hashchange', zAdresu);
+$('bPlay').onclick = () => ustawGraj(!playing);
+$('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-checked', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
+$('bView').onclick = () => { camF.position.copy(fT).add(DIR_F.clone().multiplyScalar(470)); ctlF.update(); prowadzi = 'B'; REZ.on = true; dirty = true; };   // ↻ hands the camera back to the model
+$('bSeq').onclick = () => { if (czesc >= 0) ustawCzesc(-1); else { ustawCzesc(cz0(lt(t)), true); ustawGraj(true); } };
+$('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-checked', nazwy); if (!nazwy) wskazEt = null; for (const [id, el] of Object.entries(tagEls)) if (id.startsWith('et') && !nazwy) el.classList.remove('on'); lead.innerHTML = ''; lead.dataset.l = ''; dirty = true; };
+for (const b of document.querySelectorAll('.chip')) b.onclick = () => { const c = b.dataset.c; iso = iso === c ? null : c;
+  for (const x of document.querySelectorAll('.chip')) { x.setAttribute('aria-pressed', iso === x.dataset.c); x.classList.toggle('dim', iso !== null && iso !== x.dataset.c); } dirty = true; };
+addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); ustawGraj(!playing); } });
+function miejsceNapisu() { const m = document.createElement('div'); m.className = 'ex-t'; m.style.cssText = 'visibility:hidden;min-height:0;bottom:auto;top:0;right:auto;width:' + ex.clientWidth + 'px'; ex.appendChild(m);   // the narration keeps the height of the scene's longest caption
+  let h = 0; for (const c of [...CZ_O, ...CZ_B, ...CZ_W]) { m.textContent = c.e; h = Math.max(h, m.offsetHeight); } m.remove();
+  if (ex.style.height !== h + 'px') { ex.style.height = h + 'px'; stage.style.setProperty('--sym-nar', h + 'px'); rozmiar(); } }
+addEventListener('resize', miejsceNapisu); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { miejsceNapisu(); for (const e of Object.values(tagEls)) e._sz = 0; dirty = true; });   // the tags are measured again in the page's font
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => { for (const e of Object.values(tagEls)) e._sz = 0; dirty = true; });   // a face that arrives after the first names were measured
+window.__model = { czas(x) { t = x; dirty = true; }, tryb(m) { ustawTryb(m); znaczScn(); }, graj: ustawGraj, get t() { return t; }, get trasy() { return MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres ' + (r.U.length / 3))); }, miejsca: MIEJSCA };
+graczBuduj(); zAdresu(); adresy = true; ustawGraj(playing); miejsceNapisu(); rozmiar();
+requestAnimationFrame(klatka);
+gotowe = true; document.querySelector('.sym .app').classList.remove('laduje');
+for (const b of kolejka.splice(0)) { if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }
+})();
+</script>
