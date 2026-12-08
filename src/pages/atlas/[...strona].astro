@@ -97,6 +97,9 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
             <button type="button" class="at-3d-start" aria-label="Widok startowy" data-podpis="widok startowy">↻</button>
             {/* móżdżek do schowania, bo zasłania brzuszną stronę kresomózgowia (jego słowa, 2026-11-19); wyłącznik obok ↻, na komputerze w rzędzie nad sceną */}
             <button type="button" class="at-mozdzek" role="switch" aria-checked="true">móżdżek<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+            {/* suwaki i przekroje do schowania, obok móżdżku (jego słowa, 2026-12-08: *add a button to remove the interface and przekroje, next to
+                the one for removing the mozdzek*); cięcia zostają, jak stały */}
+            <button type="button" class="at-interfejs" role="switch" aria-checked="true" aria-label="Suwaki i przekroje">interfejs<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             <Fragment set:html={ciecie('x') + ciecie('z') + ciecie('y')} />
             <div class="wk-kody at-3d-nazwa" aria-hidden="true" hidden></div>
           </div>

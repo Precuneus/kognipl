@@ -236,6 +236,14 @@ export async function mozg3d(el) {
     if (typeof rysuj === 'function') rysuj();
   }
   if (przyciskMozdzek) przyciskMozdzek.addEventListener('click', () => mozdzek(przyciskMozdzek.getAttribute('aria-checked') !== 'true'));
+  // wyłącznik interfejsu chowa suwaki i przekroje; cięcia mózgu w 3D zostają
+  const przyciskUi = el.querySelector('.at-interfejs');
+  if (przyciskUi) przyciskUi.addEventListener('click', () => {
+    const widac = przyciskUi.getAttribute('aria-checked') !== 'true';
+    przyciskUi.setAttribute('aria-checked', String(widac));
+    const gl = el.closest('.at-glowny');
+    (gl || el).classList.toggle('at-bez-ui', !widac);
+  });
 
   const kol = new THREE.Color(), kol2 = new THREE.Color(), ciem = new THREE.Color(CIEMNY), szary = new THREE.Color(SZARY), zloto = new THREE.Color(ZLOTE), blade = new THREE.Color(ZLOTE).lerp(new THREE.Color(SZARY), 0.55), jasny = new THREE.Color('#bdb5a6');
   // sieci punktu, kiedy świeci któraś z nich: miejsce, które świecąca sieć dzieli z inną, świeci kolorem każdej swojej sieci, jak
@@ -645,8 +653,10 @@ export async function mozg3d(el) {
   // na komputerze chipy stoją w rzędzie nad sceną, między móżdżkiem a kolumną przekrojów; gdy schodzą do drugiego wiersza, scena schodzi z nimi
   if (pinBox) {
     const gl = pinBox.closest('.at-glowny'), kol = gl.querySelector('.at-kol');
+    const ui = el.querySelector('.at-interfejs');
     const rzad = () => {
       if (getComputedStyle(pinBox).position !== 'absolute') { gl.style.removeProperty('--rzad'); return; }
+      if (ui) gl.style.setProperty('--pin-l', (ui.offsetLeft + ui.offsetWidth + 12) + 'px');
       gl.style.setProperty('--kol-w', (kol ? kol.offsetWidth + 16 : 200) + 'px');
       gl.style.setProperty('--rzad', (Math.max(34, pinBox.hidden ? 0 : pinBox.offsetHeight) + 10) + 'px');
     };
