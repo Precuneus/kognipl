@@ -212,7 +212,6 @@ export function zywy(p) {
 // oś MNI, wzdłuż której przesuwa się przekrój: strzałkowy x (od lewej do prawej), czołowy y (od tyłu do przodu), poziomy z (od dołu do góry)
 const OS_MNI = { strzalkowy: 'x', czolowy: 'y', poziomy: 'z' };
 // położenie płaskiego przekroju: ukryte pole, które czyta `ziarno.js`; ustawiają je suwaki cięć (`ciecia.js`) i obszar wybrany z listy
-const NAZWA_CIECIA = { czolowy: 'czołowy', poziomy: 'poziomy', strzalkowy: 'strzałkowy' };
 export function suwak(p) {
   const [lo, hi] = ZAKRES[p];
   return '<input type="range" class="at-suwak" data-p="' + p + '" min="' + lo.toFixed(1) + '" max="' + hi.toFixed(1) + '" step="0.5" value="' + CIECIE[p] + '" tabindex="-1" aria-hidden="true">';
@@ -230,15 +229,15 @@ export const OSIE = {
   z: { koniec: ['góra', 'dół'], zakres: RAMA.z, przy: 'poziomy', stoi: 'czolowy', ciecie: ['od góry', 'od dołu'], wymiar: 'wysokości' },
   y: { koniec: ['przód', 'tył'], zakres: RAMA.y, przy: 'czolowy', stoi: 'strzalkowy', ciecie: ['od przodu', 'od tyłu'], wymiar: 'długości' },
 };
-// pudełko suwaka to jego tor; nazwa pierwszego końca stoi przed nim, nazwa drugiego z wyłącznikiem za nim (`mozg3d.js` kładzie je na mózgu)
+// pudełko suwaka to jego tor; nazwa pierwszego końca stoi przed nim, nazwa drugiego za nim (`mozg3d.js` kładzie je na mózgu); przekroje
+// nie mają wyłączników (jego słowa, 2026-12-08: *we do not need the on/off toggles for the slices*)
 export function ciecie(os) {
   const o = OSIE[os], [a, b] = o.koniec, pion = os === 'z';
   const gal = (i) => '<span class="at-gal" role="slider" tabindex="0" data-i="' + i + '" aria-orientation="' + (pion ? 'vertical' : 'horizontal') + '" aria-label="Cięcie ' + o.ciecie[i] + '"></span>';
   return '<div class="at-cie at-cie-' + os + '" data-os="' + os + '" data-lo="' + o.zakres[0] + '" data-hi="' + o.zakres[1] + '" data-plaster="' + o.przy + '" data-domysl="' + CIECIE[o.przy] + '" data-wymiar="' + o.wymiar + '">'
     + '<div class="at-tor"><span class="at-zostaje" aria-hidden="true"></span>' + gal(0) + gal(1) + '</div>'
     + '<span class="at-koniec at-koniec-a" aria-hidden="true">' + a + '</span>'
-    + '<span class="at-za"><span class="at-koniec" aria-hidden="true">' + b + '</span>'
-    + '<button type="button" class="at-wl" data-p="' + o.przy + '" role="switch" aria-checked="true" aria-label="Płaski przekrój ' + NAZWA_CIECIA[o.przy] + '"><span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></span></div>';
+    + '<span class="at-za"><span class="at-koniec" aria-hidden="true">' + b + '</span></span></div>';
 }
 // dane obszarów dla skryptów Atlasu: struktura Allena ma w objętości numer swojego wpisu, JAK wskazuje jej grupę
 export function regionyAtlasu(REG) {

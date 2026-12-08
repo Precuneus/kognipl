@@ -642,6 +642,18 @@ export async function mozg3d(el) {
   const PIN_KOL = ['#e8d8b0', '#9fd0e0', '#e6a58c', '#b9d48c', '#c9a8e0', '#e8b8d0', '#8fd6b8', '#d8b878'];
   const piny = [];
   const pinBox = el.closest('.at-glowny') ? el.closest('.at-glowny').querySelector('.at-przypiete') : null;
+  // na komputerze chipy stoją w rzędzie nad sceną, między móżdżkiem a kolumną przekrojów; gdy schodzą do drugiego wiersza, scena schodzi z nimi
+  if (pinBox) {
+    const gl = pinBox.closest('.at-glowny'), kol = gl.querySelector('.at-kol');
+    const rzad = () => {
+      if (getComputedStyle(pinBox).position !== 'absolute') { gl.style.removeProperty('--rzad'); return; }
+      gl.style.setProperty('--kol-w', (kol ? kol.offsetWidth + 16 : 200) + 'px');
+      gl.style.setProperty('--rzad', (Math.max(34, pinBox.hidden ? 0 : pinBox.offsetHeight) + 10) + 'px');
+    };
+    new ResizeObserver(rzad).observe(pinBox);
+    if (kol) new ResizeObserver(rzad).observe(kol);
+    rzad();
+  }
   function bryla(n) {
     // pola obszaru n i jego części na każdym szczeblu, lewa półkula odbita w linii środkowej jak w przekrojach
     const NV = NX * NY * NZ, f = 2 * NV, ok = new Uint8Array(256);
@@ -940,13 +952,13 @@ export async function mozg3d(el) {
     const yD = Math.min(D + 8, H - wys - 6 - nad), yG = Math.max(6 + nad, G - 8 - wys);
     // tor lewa–prawa tak długi jak tor przód–tył (jego słowa, 2026-11-19: *we want to expand the left-right suwak to the length of the
     // przod-tyl one*): oba tory biorą jeden przedział, końce mózgu na osi przód–tył, przycięty nazwami końców obu torów
-    const zaY = cy.querySelector('.at-za').offsetWidth + 14, zaX = cx.querySelector('.at-za').offsetWidth + 14;
+    const zaY = nad ? 10 : cy.querySelector('.at-za').offsetWidth + 14, zaX = nad ? 10 : cx.querySelector('.at-za').offsetWidth + 14;
     const naY = nad ? 10 : cy.querySelector('.at-koniec-a').offsetWidth + 14, naX = nad ? 10 : cx.querySelector('.at-koniec-a').offsetWidth + 14;
     let t0 = Math.min(ekr(0, yh, zs)[0], ekr(0, yl, zs)[0]), t1 = Math.max(ekr(0, yh, zs)[0], ekr(0, yl, zs)[0]);
     if (t1 - t0 < 160) { const sr = (t0 + t1) / 2; t0 = sr - 80; t1 = sr + 80; }
     t0 = Math.max(lewo + Math.max(naY, naX), t0); t1 = Math.min(prawo - Math.max(zaY, zaX), t1);
     for (const [c, y] of [[cy, yD], [cx, yG]]) { c.style.left = ox + t0 + 'px'; c.style.width = Math.max(48, t1 - t0) + 'px'; c.style.top = oy + y + 'px'; }
-    // pionowy stoi tuż za tyłem mózgu; z nazwą dołu i wyłącznikiem pod nią kończy się nad dolnym suwakiem
+    // pionowy stoi tuż za tyłem mózgu; z nazwą dołu pod nim kończy się nad dolnym suwakiem
     const za = cz.querySelector('.at-za').offsetHeight - 12, szer = 34 + cz.querySelector('.at-koniec-a').offsetWidth;
     const gora = Math.max(yG + wys + 18, ekr(0, ys, zh)[1]), dol = Math.min(ekr(0, ys, zl)[1], yD - 10 - za);
     cz.style.left = ox + Math.min(prawo - Math.max(szer, za ? 64 : 0), P + 16) + 'px';

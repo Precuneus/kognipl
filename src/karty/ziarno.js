@@ -1068,16 +1068,6 @@ export async function ziarno() {
     if (ostatni && ostatni.palec && !e.target.closest('.wk-pole')) schowaj(ostatni.v);
   });
 
-  // wyłącznik za końcem suwaka chowa płaski przekrój tego cięcia (jego słowa, 2026-11-11: *these 2d views should disappear, not the part
-  // of the 3d view. I want to zoom to the brain and do not have these 3 x 2d images obscuring the view*); w miejscu przekroju widać
-  // mózg w 3D pod nim, a cięcie i jego suwak działają dalej
-  mozg.querySelectorAll('.at-wl').forEach((b) => b.addEventListener('click', () => {
-    const wl = b.getAttribute('aria-checked') !== 'true';
-    b.setAttribute('aria-checked', String(wl));
-    const f = mozg.querySelector('.wk-zywy.wk-widok-' + b.dataset.p);
-    if (f) f.classList.toggle('at-bez', !wl);
-  }));
-
   if (stoi) return;
   let widac = true;
   // timer stoi, kiedy żaden widok nie jest na ekranie
