@@ -66,7 +66,7 @@ const opis = 'Postać zastanawia się i mówi „telefon”. Model mózgu obok p
       <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl" aria-hidden="true"><svg class="gl-p" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="gl-g" viewBox="0 0 24 24"><path d="M9 6.5l9.5 5.5-9.5 5.5z"/></svg></span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
       <span class="zegar" id="zegar">0:00 / 0:00</span>
       <div class="os" id="os" role="slider" tabindex="0" aria-label="Czas animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="os-tor" id="osTor"></div><span class="os-gl" id="osGl"></span></div>
-      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">0,5×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="false">1×</button><button type="button" data-v="0.5" aria-pressed="true">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
+      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
     </div>
     <span class="seq" id="seq"><button id="bSeq" class="glif" role="switch" aria-checked="false" aria-label="Powtarzaj tę część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="at-podpis" aria-hidden="true"></span></button><span id="seqN" aria-live="off"></span></span>
   </div>
@@ -661,7 +661,8 @@ function kolumny(tl, zloto, akt) { const r = RECT.get(cB), x0 = r.left - SR.left
 let animacje = null; try { animacje = localStorage.getItem('kogni-animacje'); } catch (e) { /* none */ }
 const reduce = animacje ? animacje === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
 stage.classList.toggle('bez-ruchu', reduce);
-let predk = 0.5, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, iso = null;
+const BAZA = 0.5;   // 1× is half the timeline's own pace (his, 2026-12-09)
+let predk = BAZA, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, iso = null;
 const lt = (x) => ((x % LOOP) + LOOP) % LOOP;
 const W = (c) => (iso === null || iso === c ? 1 : 0.06);
 function rozmiar() {
@@ -804,7 +805,7 @@ function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRe
     if (nr === null) return; e.preventDefault(); graczNa(GR.scen(Math.min(Math.max(nr, 0), GR.tot - 0.05))); }); }
 { const b = $('bTempo'), l = $('tempoL'), otw = (v) => { l.hidden = !v; b.setAttribute('aria-expanded', v); };
   b.onclick = () => otw(l.hidden);
-  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
+  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = BAZA * +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
   $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
 // the scenarios: a press sets one, plays it from its start and takes its address; the whole circuit has none
