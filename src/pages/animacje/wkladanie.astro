@@ -53,7 +53,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową wkładaj
       <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl" aria-hidden="true"><svg class="gl-p" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="gl-g" viewBox="0 0 24 24"><path d="M9 6.5l9.5 5.5-9.5 5.5z"/></svg></span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
       <span class="zegar" id="zegar">0:00 / 0:00</span>
       <div class="os" id="os" role="slider" tabindex="0" aria-label="Czas animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="os-tor" id="osTor"></div><span class="os-gl" id="osGl"></span></div>
-      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
+      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span><button id="bPelny" class="glif" type="button" aria-pressed="false" aria-label="Pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pe-wejdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
     <span class="seq" id="seq"><button id="bSeq" class="glif" role="switch" aria-checked="false" aria-label="Powtarzaj tę część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="at-podpis" aria-hidden="true"></span></button><span id="seqN" aria-live="off"></span></span>
   </div>
@@ -90,6 +90,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { rozpakuj } from '../../karty/zgodnosc.js';
 import O from '../../karty/objetosc.json';
 import { menuScen } from '../../karty/sceny-menu.js';
+import { pelnyEkran } from '../../karty/pelny-ekran.js';
 
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
 gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.ready) document.fonts.ready.then(gora);
@@ -99,7 +100,8 @@ const $ = (i) => document.getElementById(i);
 // a press made before the data has loaded is kept and made once the controls are wired, as on the main page, so no press is lost while the page looks ready
 const kolejka = []; let gotowe = false;
 menuScen(document.querySelector('.sym .sceny-menu'));   // the scene menu opens at once, before the data
-document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b || b.classList.contains('sceny-btn')) return;
+pelnyEkran(document.getElementById('bPelny'), document.querySelector('.sym .app'));   // full screen answers at once, before the data
+document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym button'); if (!b || b.classList.contains('sceny-btn') || b.id === 'bPelny') return;   // the scene menu and full screen answer at once, the browser granting full screen only to a press
   e.stopImmediatePropagation(); kolejka.push(b);
   if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');   // the press shows at once
   else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
@@ -702,7 +704,7 @@ function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRe
   b.onclick = () => otw(l.hidden);
   l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
-  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
+  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); otw(false); b.focus(); } }); }
 function miejsceNapisu() { const ex = $('ex');   // the narration takes the height of the scene's longest line, so the windows keep their size through the scene
   const m = document.createElement('div'); m.className = 'ex-t'; m.style.cssText = 'visibility:hidden;min-height:0;bottom:auto;top:0;right:auto;width:' + ex.clientWidth + 'px'; ex.appendChild(m);
   let h = 0; for (let i = 0; i < SCN.length; i++) for (const oc of i === 1 ? [false, true] : [false]) for (const b of [1, 2, 3]) { m.textContent = linia(i, oc, b); h = Math.max(h, m.offsetHeight); }

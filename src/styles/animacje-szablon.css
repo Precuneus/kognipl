@@ -55,6 +55,28 @@
 .sym #bSeq svg{width:16px;height:16px}
 /* play and pause drawn in the line of the page's other icons (his, 2026-12-05: *modify the stop button to be less ai slop*; before: the characters ⏸ and ▶, which a system draws as it likes) */
 .sym #bPlay .gl{display:grid;place-items:center}.sym #bPlay svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sym #bPlay .gl-g,.sym #bPlay.stoi .gl-p{display:none}.sym #bPlay.stoi .gl-g{display:block}
+/* full screen (his, 2026-12-13: *we also need a fullscreen window for animations similarily as we have for the atlas*), in the Atlas's sign and
+   words: the button at the player's right end, where a film player keeps it, and the whole film on the screen, both windows, the narration and
+   the player, the windows taking what the screen gives; `src/karty/pelny-ekran.js` switches it */
+.sym #bPelny svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sym #bPelny .pe-wroc,.sym #bPelny[aria-pressed=true] .pe-wejdz{display:none}
+.sym #bPelny[aria-pressed=true] .pe-wroc{display:inline}
+.sym #bPelny .at-podpis{left:auto;right:0;transform:none}
+#bPelny[aria-pressed=false] .at-podpis::before{content:'otwórz pełny ekran'}
+#bPelny[aria-pressed=true] .at-podpis::before{content:'zamknij pełny ekran'}
+.sym .app.sym-pelny{--sym-gora:0px;--pod-naglowkiem:12px;height:100%;background:var(--bg);padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.sym .app.sym-nakladka{position:fixed;inset:0;z-index:1000}
+html.sym-bez-przewijania,html.sym-bez-przewijania body{overflow:hidden}
+/* on a phone the film keeps the page's proportions on the screen less the row of scenes and the player (`--sym-bar`, measured on entry), the
+   player holds the bottom edge, so it and its way out stay on the screen, and the narration's last lines scroll under it as they reach under
+   the first screen on the page */
+/* a phone on its side gets the two windows on a screen under 500 px tall: the narration takes the phone's size of type, and the list of scenes
+   scrolls inside the figure's window, whose edge would cut its last scenes */
+@media (min-width:761px) and (max-height:500px){.sym .app.sym-pelny .ex-t{font-size:16px;padding:8px 12px}}
+@media (min-width:761px){.sym .app.sym-pelny #vF .sceny{max-height:calc(100svh - 120px);overflow-y:auto}}
+@media (max-width:760px){.sym .app.sym-pelny{display:block;padding-bottom:0}.sym .app.sym-pelny > .stage{margin:10px 0}
+.sym .app.sym-pelny .stage{--sym-ekran:calc(100svh - var(--sym-pasek,84px) - var(--sym-bar,76px) - 28px - max(12px,env(safe-area-inset-top,0px)) - max(12px,env(safe-area-inset-bottom,0px)))}
+.sym .app.sym-pelny .bar{position:sticky;bottom:0;z-index:7;background:var(--bg);padding:8px 0 max(12px,env(safe-area-inset-bottom,0px))}}
 
 .sym #bTempo .at-podpis{left:auto;right:0;transform:none}
 .sym #bSeq .at-podpis{left:0;transform:none}   /* the labels at a row's right end stay inside the screen */

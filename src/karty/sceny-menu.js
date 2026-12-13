@@ -10,7 +10,7 @@ export function menuScen(root) {
   btn.addEventListener('click', () => otworz(lista.hidden, true));
   lista.addEventListener('click', (e) => { if (e.target.closest('button, a')) { otworz(false); btn.focus({ preventScroll: true }); } });   // the focus returns to the button, never to a hidden item
   root.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lista.hidden) { otworz(false); btn.focus(); return; }
+    if (e.key === 'Escape' && !lista.hidden) { e.preventDefault(); otworz(false); btn.focus(); return; }
     if (lista.hidden || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
     e.preventDefault(); const it = pozycje(), i = it.indexOf(document.activeElement), d = e.key === 'ArrowDown' ? 1 : -1;
     it[(i < 0 ? 0 : i + d + it.length) % it.length].focus();

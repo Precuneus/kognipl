@@ -40,7 +40,7 @@ const opis = 'Postać idzie, sięga po kubek, otwiera szafkę, wstaje z krzesła
       <button id="bPlay" class="glif" aria-label="Pauza"><span class="gl" aria-hidden="true"><svg class="gl-p" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="gl-g" viewBox="0 0 24 24"><path d="M9 6.5l9.5 5.5-9.5 5.5z"/></svg></span><span class="at-podpis" aria-hidden="true">wstrzymaj</span></button>
       <span class="zegar" id="zegar">0:00 / 0:00</span>
       <div class="os" id="os" role="slider" tabindex="0" aria-label="Czas animacji" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="os-tor" id="osTor"></div><span class="os-gl" id="osGl"></span></div>
-      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span>
+      <span class="tempo-m" id="tempoM"><button id="bTempo" class="sw tempo" aria-haspopup="true" aria-expanded="false" aria-label="Tempo">1×<svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg><span class="at-podpis" aria-hidden="true">zmień tempo</span></button><span class="tempo-l" id="tempoL" hidden><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="0.5" aria-pressed="false">0,5×</button><button type="button" data-v="0.1" aria-pressed="false">0,1×</button></span></span><button id="bPelny" class="glif" type="button" aria-pressed="false" aria-label="Pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pe-wejdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg><span class="at-podpis" aria-hidden="true"></span></button>
     </div>
     <span class="seq" id="seq"><button id="bSeq" class="glif" role="switch" aria-checked="false" aria-label="Powtarzaj tę część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg><span class="at-podpis" aria-hidden="true"></span></button><span id="seqN" aria-live="off"></span></span>
   </div>
@@ -82,6 +82,7 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { menuScen } from '../karty/sceny-menu.js';
+import { pelnyEkran } from '../karty/pelny-ekran.js';
 
 // the model fills the screen under the site's header, whatever height the header takes
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
@@ -92,7 +93,8 @@ gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.r
 // a press made before the model's data has loaded is kept and applied once the buttons are wired, so no press is lost while the page looks ready
 const kolejka = []; let gotowe = false;
 const menuS = menuScen(document.querySelector('.sym .sceny-menu'));   // the scene menu opens at once, before the data
-document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym .app button'); if (!b || b.classList.contains('sceny-btn')) return;
+pelnyEkran(document.getElementById('bPelny'), document.querySelector('.sym .app'));   // full screen answers at once, before the data
+document.querySelector('.sym .app').addEventListener('click', (e) => { if (gotowe) return; const b = e.target.closest && e.target.closest('.sym .app button'); if (!b || b.classList.contains('sceny-btn') || b.id === 'bPelny') return;   // the scene menu and full screen answer at once, the browser granting full screen only to a press
   e.stopImmediatePropagation(); kolejka.push(b); if (b.classList.contains('sc')) { menuS.zamknij(); menuS.nazwij(b.textContent); }
   if (b.classList.contains('sc')) for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);   // the press shows at once
   else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true');
@@ -2106,7 +2108,7 @@ let downAt = null;
 cB.addEventListener('keydown', (e) => { const ks = Object.keys(ekranStacji); if (!ks.length) return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); const i = ks.indexOf(wskazana), d = e.key === 'ArrowRight' ? 1 : -1;
     wskazana = ks[(i < 0 ? (d > 0 ? 0 : ks.length - 1) : i + d + ks.length) % ks.length]; wskazanaDo = Infinity; dirty = true; }
-  if (e.key === 'Escape' && wskazana) { wskazana = null; dirty = true; } });
+  if (e.key === 'Escape' && wskazana) { e.preventDefault(); wskazana = null; dirty = true; } });
 cB.addEventListener('blur', () => { if (wskazana) { wskazana = null; dirty = true; } });
 stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return;
   { const te = e.target.closest && e.target.closest('.tag.kol'), et = te ? te.dataset.et : null; if (et !== wskazEt) { wskazEt = et; dirty = true; }   // a label under the pointer rings its region
@@ -2368,7 +2370,7 @@ function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRe
   b.onclick = () => otw(l.hidden);
   l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
-  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { otw(false); b.focus(); } }); }
+  $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); otw(false); b.focus(); } }); }
 $('bInterfejs').onclick = () => { const v = $('bInterfejs').getAttribute('aria-checked') !== 'true'; $('bInterfejs').setAttribute('aria-checked', v); $('vB').classList.toggle('bez-cie', !v); czytajProstokaty(); dirty = true; };
 $('bPlay').onclick = () => ustawGraj(!playing);
 $('bOsobno').onclick = () => { osobno = !osobno; $('bOsobno').setAttribute('aria-checked', osobno); ustawF(); prowadzi = 'B'; dirty = true; };
