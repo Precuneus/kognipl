@@ -224,6 +224,35 @@ export async function mozg3d(el) {
   const KOMORY_PNIA = ['komora czwarta', 'kanał środkowy rdzenia przedłużonego'].map((n) => REG.findIndex((r) => r[0] === n) + 1).filter(Boolean);
   const wPniuLico = (a) => wPniu(a) || (!!a && KOMORY_PNIA.includes(A2R[a]));
   const MASKA = [0, 1, 2, 7];
+  // okruchy: kawałek powierzchni krótszy niż 100 trójkątów, który wyłącznik odciął od większej całości albo który bierze punkty czapy,
+  // schodzi ze stanu; małe kawałki całej powierzchni (ściany komór i inne) zostają, jak stoją w stanie 0 (przegląd 2026-12-13: bez pnia
+  // i móżdżku pod międzymózgowiem wisiały odłamki)
+  const korzen = (par, i) => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+  const skladowe = (t) => {
+    const par = new Int32Array(nv); for (let i = 0; i < nv; i++) par[i] = i;
+    for (let f = 0; f < t.length; f += 3) { const a = korzen(par, t[f]), b = korzen(par, t[f + 1]), c = korzen(par, t[f + 2]); par[b] = a; par[korzen(par, c)] = a; }
+    const ile = new Int32Array(nv);
+    for (let f = 0; f < t.length; f += 3) ile[korzen(par, t[f])]++;
+    return { par, ile };
+  };
+  const BAZA = skladowe(ind);
+  function bezOkruchow(t) {
+    const { par, ile } = skladowe(t), okruch = new Uint8Array(nv), sprawdzony = new Uint8Array(nv);
+    for (let f = 0; f < t.length; f += 3) {
+      const r = korzen(par, t[f]);
+      if (sprawdzony[r]) continue;
+      sprawdzony[r] = 1;
+      if (ile[r] >= 100) continue;
+      let v = -1;
+      for (let g = f; g < t.length && v < 0; g += 3) if (korzen(par, t[g]) === r) for (let k = 0; k < 3; k++) if (t[g + k] >= nv0) { v = -2; break; }
+      if (v === -2) { okruch[r] = 1; continue; }
+      const rb = korzen(BAZA.par, t[f]);
+      if (BAZA.ile[rb] !== ile[r]) okruch[r] = 1;
+    }
+    const z = [];
+    for (let f = 0; f < t.length; f += 3) if (!okruch[korzen(par, t[f])]) z.push(t[f], t[f + 1], t[f + 2]);
+    return new Uint32Array(z);
+  }
   const schowany = (i, s) => (i < nv0 ? (bity0 ? (bity0[i] & MASKA[s]) > 0 : ((s & 1) && wMozdzku(allen[i])) || ((s & 2) && wPniu(allen[i]))) : wlasc[i] !== s);
   const korIdx = [new THREE.BufferAttribute(ind, 1)];
   for (let s = 1; s < 4; s++) {
@@ -231,7 +260,7 @@ export async function mozg3d(el) {
     for (let f = 0; f < ind.length; f += 3) if (!schowany(ind[f], s) && !schowany(ind[f + 1], s) && !schowany(ind[f + 2], s)) t.push(ind[f], ind[f + 1], ind[f + 2]);
     const cz = s === 1 ? capI : (CZ.find((c) => c.stan === s) || {}).tri || [];
     for (let f = 0; f < cz.length; f++) t.push(cz[f]);
-    korIdx.push(new THREE.BufferAttribute(new Uint32Array(t), 1));
+    korIdx.push(new THREE.BufferAttribute(bezOkruchow(t), 1));
   }
   // normalne punktów każdej czapy liczone na powierzchni jej stanu, reszta na całej
   const nrmW = new Float32Array(nv * 3);
@@ -264,7 +293,9 @@ export async function mozg3d(el) {
   scene.add(new THREE.Points(gg, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, clippingPlanes: plaszczyzny, clipIntersection: false })));
   const ziaIdx = [0, 1, 2, 3].map((s) => {
     const z = [];
-    for (let j = 0; j < ng; j++) if (s === 0 ? j * KROK < nv0 : !schowany(j * KROK, s)) z.push(j);
+    // ziarno tylko na punktach, które trójkąty stanu biorą, więc okruch nie zostawia po sobie kropek
+    const uz = new Uint8Array(nv); if (s) { const t = korIdx[s].array; for (let f = 0; f < t.length; f++) uz[t[f]] = 1; }
+    for (let j = 0; j < ng; j++) if (s === 0 ? j * KROK < nv0 : uz[j * KROK]) z.push(j);
     return new THREE.BufferAttribute(new Uint32Array(z), 1);
   });
   gg.setIndex(ziaIdx[0]);
@@ -281,9 +312,6 @@ export async function mozg3d(el) {
   }
   if (przyciskMozdzek) przyciskMozdzek.addEventListener('click', () => schowaj(bezMozdzku, !bezPnia));
   if (przyciskPien) przyciskPien.addEventListener('click', () => schowaj(!bezMozdzku, bezPnia));
-  // stały widok: wyłącznik czyta `ziarno.js` przy wyborze z listy
-  const przyciskStaly = el.querySelector('.at-staly');
-  if (przyciskStaly) przyciskStaly.addEventListener('click', () => przyciskStaly.setAttribute('aria-checked', String(przyciskStaly.getAttribute('aria-checked') !== 'true')));
   // wyłącznik interfejsu chowa suwaki i przekroje; cięcia mózgu w 3D zostają
   const przyciskUi = el.querySelector('.at-interfejs');
   if (przyciskUi) przyciskUi.addEventListener('click', () => {
@@ -293,6 +321,7 @@ export async function mozg3d(el) {
     (gl || el).classList.toggle('at-bez-ui', !widac);
   });
 
+  let poPelnym = () => {};
   // pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu przez
   // Fullscreen API, a gdzie go nie ma albo odmawia (iPhone), nakładka na całe okno; ten sam przycisk i Esc wracają
   const przyciskPelny = el.querySelector('.at-pelny-ekran'), blokAtlasu = el.closest('.at-widoki');
@@ -308,11 +337,36 @@ export async function mozg3d(el) {
       if (!tak) return;
       for (let w = blokAtlasu; w && w !== document.body; w = w.parentElement) for (const b of w.parentElement.children) if (b !== w && !b.inert && b.tagName !== 'SCRIPT') { b.inert = true; uspione.push(b); }
     };
+    // przyciski widoku idą w pełnym ekranie do rzędu u góry, w pasek, i wracają na swoje miejsca po wyjściu (jego słowa, 2026-12-13: *In the
+    // fullscreen, set every interface button to a single row at the top*)
+    const rzadGora = blokAtlasu.querySelector('.at-przyciski');
+    // chipy przypiętych struktur idą z nimi, na końcu rzędu (przegląd 2026-12-13: *every interface button*)
+    const PRZ = ['.at-3d-start', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-pelny-ekran', '.at-staly'].map((q) => el.querySelector(q)).concat(blokAtlasu.querySelector('.at-przypiete')).filter(Boolean);
+    const domy = PRZ.map((b) => [b.parentNode, b.nextSibling]);
+    const przenies = (tak) => {
+      if (!rzadGora || tak === !rzadGora.hidden) return;
+      const fokus = PRZ.includes(document.activeElement) ? document.activeElement : null;
+      // poniżej 1000 px pełny ekran stoi w rzędzie pierwszy, także w kolejności klawiatury (audyt 2026-12-13)
+      if (tak) { PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); }
+      else for (let i = PRZ.length - 1; i >= 0; i--) domy[i][0].insertBefore(PRZ[i], domy[i][1]);
+      rzadGora.hidden = !tak;
+      if (fokus) fokus.focus({ preventScroll: true });
+      poPelnym(); przewin();
+    };
+    // rząd szerszy od ekranu przewija się, a znak, że dalej coś stoi, gaśnie na jego końcu
+    const przewin = () => {
+      if (!rzadGora || rzadGora.hidden) return;
+      const za = rzadGora.scrollWidth > rzadGora.clientWidth + 1;
+      rzadGora.classList.toggle('at-przewija', za);
+      rzadGora.classList.toggle('at-dalej', za && rzadGora.scrollLeft + rzadGora.clientWidth < rzadGora.scrollWidth - 4);
+    };
+    if (rzadGora) { rzadGora.addEventListener('scroll', przewin, { passive: true }); new ResizeObserver(przewin).observe(rzadGora); }
     const pokaz = (tak) => {
+      przenies(tak);
       blokAtlasu.classList.toggle('at-pelny', tak); blokAtlasu.classList.toggle('at-nakladka', tak && nakladka);
       document.documentElement.classList.toggle('at-bez-przewijania', tak && nakladka);
       przyciskPelny.setAttribute('aria-pressed', String(tak));
-      przyciskPelny.dataset.podpis = tak ? 'zamknij pełny ekran' : 'pełny ekran';
+      przyciskPelny.dataset.podpis = tak ? 'zamknij pełny ekran' : 'otwórz pełny ekran';
       uspij(tak);
     };
     const naNakladke = (tak) => { clearTimeout(czeka); nakladka = tak; pokaz(tak); };
@@ -772,12 +826,16 @@ export async function mozg3d(el) {
     const gl = pinBox.closest('.at-glowny'), kol = gl.querySelector('.at-kol');
     const ui = el.querySelector('.at-interfejs'), st = el.querySelector('.at-staly');
     const rzad = () => {
+      // w pełnym ekranie przyciski i chipy stoją w rzędzie w pasku, więc scena idzie zaraz pod pasek
+      if (gl.closest('.at-pelny')) { gl.style.setProperty('--rzad', '0px'); return; }
       if (getComputedStyle(pinBox).position !== 'absolute') { gl.style.removeProperty('--rzad'); return; }
+
       // pełny ekran stoi 10 px za interfejsem, stały widok za nim, chipy na końcu
       if (ui) { const l = ui.offsetLeft + ui.offsetWidth + 10; gl.style.setProperty('--pe-l', l + 'px'); gl.style.setProperty('--pin-l', (st ? st.offsetLeft + st.offsetWidth + 12 : l + 46) + 'px'); }
       gl.style.setProperty('--kol-w', (kol ? kol.offsetWidth + 16 : 200) + 'px');
       gl.style.setProperty('--rzad', (Math.max(34, pinBox.hidden ? 0 : pinBox.offsetHeight) + 10) + 'px');
     };
+    poPelnym = rzad;
     new ResizeObserver(rzad).observe(pinBox);
     if (kol) new ResizeObserver(rzad).observe(kol);
     rzad();
@@ -878,7 +936,7 @@ export async function mozg3d(el) {
     for (const p of piny) { const c = barwaPinu(p); p.m.material.color.set(c); p.m.material.emissive.set(c); p.cien.material.color.set(c); }
     const n = stan.obszar;
     let h = '';
-    if (n && REG[n - 1] && !piny.some((p) => p.n === n)) h += '<button type="button" class="at-pin-nowy" data-n="' + n + '" data-podpis="pokaż w całości, bez cięcia">+ ' + esc(REG[n - 1][0]) + '</button>';
+    if (n && REG[n - 1] && !piny.some((p) => p.n === n)) h += '<button type="button" class="at-pin-nowy" data-n="' + n + '" data-podpis="pokaż bez cięcia">+ ' + esc(REG[n - 1][0]) + ' w całości</button>';
     for (const p of piny) {
       const nz = esc(REG[p.n - 1][0]);
       h += '<span class="at-pin"><button type="button" class="at-pin-pokaz" data-n="' + p.n + '" aria-pressed="' + p.widac + '" data-podpis="' + (p.widac ? 'schowaj' : 'pokaż') + '"><i style="background:' + barwaPinu(p) + '"></i>' + nz + '</button>'

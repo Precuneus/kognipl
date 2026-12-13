@@ -81,10 +81,21 @@
 .at-pasek .wk-tu{flex:1 1 auto;min-width:0;margin:0;font-size:13.5px;line-height:1.6}
 /* lista ma stałą szerokość, więc długa nazwa obszaru nie zabiera miejsca wierszowi zaznaczenia */
 @media (min-width:721px){.at-pasek .at-lista select{width:250px}}
-.at-tryb{display:inline-flex;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:2px}
-.at-tryb button{font:500 13px/1 Brygada,serif;color:#cfc8bb;background:none;border:0;border-radius:2px;padding:8px 14px;cursor:pointer;min-height:32px}
-.at-tryb button[aria-pressed="true"]{background:rgba(240,192,96,.16);color:#f0c060}
-.at-tryb button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+/* tryby w menu rozwijanym (2026-12-13), w kroju i zachowaniu menu scen Animacji (`animacje-szablon.css`, `sceny-menu.js`); przycisk ma stałą
+   szerokość, więc nie zmienia miejsca z trybem (design: *a control holds its place*), a na telefonie bierze wiersz */
+.at-tryb{position:relative;flex:none}
+.at-tryb .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:150px;height:34px;padding:0 12px 0 16px;font:500 13px/1 Brygada,serif;color:#f0c060;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px;white-space:nowrap;min-width:0;cursor:pointer}
+.at-tryb .sceny-btn .strz{flex:none;width:10px;height:6px;color:#cfc8bb;transition:transform .2s}
+.at-tryb .sceny-btn[aria-expanded=true] .strz{transform:rotate(180deg)}
+@media (hover:hover){.at-tryb .sceny-btn:hover{border-color:rgba(240,192,96,.75)}}
+.at-tryb .sceny-btn:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.at-tryb .sceny{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;padding:4px;box-sizing:border-box;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.at-tryb .sceny[hidden]{display:none}
+.at-tryb .sceny button{font:500 13px/1 Brygada,serif;color:#cfc8bb;background:none;border:0;border-radius:2px;padding:10px 14px;min-height:38px;text-align:left;white-space:nowrap;cursor:pointer}
+.at-tryb .sceny button[aria-pressed="true"]{background:rgba(240,192,96,.16);color:#f0c060}
+@media (hover:hover){.at-tryb .sceny button:hover{color:#f0c060;background:rgba(240,192,96,.08)}}
+.at-tryb .sceny button:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+@media (max-width:720px){.at-tryb{flex:0 0 100%}.at-tryb .sceny-btn{width:100%}.at-tryb .sceny{left:0;right:auto;width:100%}}
 /* tryb Połączenia (2026-11-18): klucz barw w wierszu zaznaczenia, biała kreska to włókna, ciepła biel to aktywność razem; we wskazaniu
    partner włókien zaznaczonej parceli */
 .wk-kody .wk-kod-wlokna{color:#f7f4ee}
@@ -211,11 +222,32 @@
 html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 @media (min-width:1000px){.at-widoki.at-pelny .at-glowny:not(.at-bez-3d){flex:1 1 auto;height:auto;min-height:540px}}
 .at-widoki.at-pelny > .at-pasek{flex-shrink:0}
+/* w pełnym ekranie przyciski widoku stoją w jednym rzędzie w pasku u góry (2026-12-13): za tytułem, w kolejności z rzędu nad sceną,
+   10 px od siebie; podpisy schodzą pod przycisk; poniżej 1000 px rząd bierze własny wiersz nad paskiem i przewija się w bok, gdy brakuje
+   miejsca, a pełny ekran stoi w nim pierwszy, bo na telefonie nie ma Esc, którym by z niego wyjść */
+.at-przyciski{display:flex;align-items:center;gap:10px;flex:none}
+.at-przyciski[hidden]{display:none}
+.at-widoki.at-pelny .at-przyciski > *{position:relative;inset:auto;transform:none;flex:none;height:34px}
+.at-widoki.at-pelny .at-przyciski .at-podpis,.at-widoki.at-pelny .at-przyciski > ::after{top:calc(100% + 8px);bottom:auto}
+.at-widoki.at-pelny .at-przyciski .at-pelny-ekran{width:34px}
+.at-widoki.at-pelny .at-przyciski{flex:0 1 auto;min-width:0;padding:2px}
+.at-widoki.at-pelny .at-pasek .wk-tu{min-width:160px}
+.at-widoki.at-pelny .at-przyciski .at-przypiete{position:static;flex:none;flex-wrap:nowrap;justify-content:flex-start;margin:0;gap:6px}
+/* rząd za szeroki na ekran przewija się w bok, a jego prawy brzeg gaśnie, póki dalej coś stoi (przegląd 2026-12-13: na telefonie
+   *interfejs* i *stały widok* stały poza ekranem bez znaku, że są) */
+.at-widoki.at-pelny .at-przyciski.at-przewija{overflow-x:auto;scrollbar-width:thin}
+.at-widoki.at-pelny .at-przyciski.at-przewija.at-dalej{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+/* poniżej 1500 px pasek nie mieści rzędu obok tytułu, zaznaczenia, listy i menu trybów, więc rząd bierze własny wiersz u góry (przegląd
+   2026-12-13: przy 1024 px zaznaczenie miało 0 px, a menu trybów wyszło za ekran) */
+@media (max-width:1499px){.at-widoki.at-pelny .at-pasek{flex-wrap:wrap}.at-widoki.at-pelny .at-przyciski{order:-1;flex:0 0 100%}}
+@media (max-width:999px){.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete,.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-kol{margin-top:14px}.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
 @media (max-width:999px){.at-widoki.at-pelny{padding:12px 20px 24px}.at-widoki.at-pelny > .at-glowny{flex-shrink:0}}
 /* wyłącznik pnia ma stałą szerokość, bo poniżej 1000 px stoi w środku rzędu trzech, a sąsiedzi liczą od niej swoje miejsca */
-.at-glowny{--pien-w:88px;--staly-w:136px}
+.at-widoki{--pien-w:88px;--staly-w:136px}
 .at-pien{width:var(--pien-w);box-sizing:border-box;justify-content:space-between}
 .at-staly{width:var(--staly-w);box-sizing:border-box;justify-content:space-between}
+/* w Sieciach i Płatach nie ma listy, z której wybór ruszałby widok, więc stały widok trzyma miejsce niewidoczny (przegląd 2026-12-13) */
+.at-staly[data-bez-listy]{visibility:hidden}
 .at-mozdzek,.at-pien,.at-interfejs,.at-staly{position:absolute;right:54px;top:6px;z-index:3;height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 12px;font:500 12px/1 Brygada,serif;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px;cursor:pointer}
 .at-mozdzek:hover,.at-pien:hover,.at-interfejs:hover,.at-staly:hover{color:#f0c060}
 .at-mozdzek:focus-visible,.at-pien:focus-visible,.at-interfejs:focus-visible,.at-staly:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
@@ -241,13 +273,13 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 /* pień w środku, móżdżek z lewej, interfejs z prawej (2026-12-12) */
 @media (max-width:999px){.at-mozdzek,.at-pien,.at-interfejs{top:auto;bottom:0;right:auto;left:calc(50% - var(--pien-w) / 2 - 6px);transform:translateX(-100%);height:30px}.at-pien{left:50%;transform:translateX(-50%)}.at-interfejs{left:calc(50% + var(--pien-w) / 2 + 6px);transform:none}.at-mozdzek .at-podpis,.at-pien .at-podpis,.at-interfejs .at-podpis{top:auto;bottom:calc(100% + 8px)}}
 /* na telefonie pole dotyku dolnego toru (40 px) sięgało o 1 px w pigułkę (audyt 2026-11-19), a nazwa *tył* stała tuż nad pigułką interfejsu */
-@media (max-width:720px){.at-mozdzek,.at-pien,.at-interfejs{bottom:-10px}}
+@media (max-width:720px){.at-mozdzek,.at-pien,.at-interfejs{bottom:-14px}.at-interfejs .at-podpis{left:auto;right:0;transform:none}}
 /* poniżej 1000 px pełny ekran i stały widok stoją w drugim rzędzie pod wyłącznikami, pośrodku: obok ↻ pełny ekran wchodził na *prawa* (render 2026-12-13) */
 @media (max-width:999px){.at-pelny-ekran,.at-staly{top:auto;right:auto;height:30px;bottom:-38px}.at-pelny-ekran{width:30px;left:calc(50% - (38px + var(--staly-w)) / 2)}.at-staly{left:calc(50% - (38px + var(--staly-w)) / 2 + 38px)}.at-pelny-ekran::after{top:auto;bottom:calc(100% + 8px);right:auto;left:0}.at-staly .at-podpis{top:auto;bottom:calc(100% + 8px)}}
-@media (max-width:720px){.at-pelny-ekran,.at-staly{bottom:-48px}}
+@media (max-width:720px){.at-pelny-ekran,.at-staly{bottom:-52px}}
 /* chipy przypiętych struktur i kolumna przekrojów zaczynają się pod oboma rzędami wyłączników (render 2026-12-13: pierwszy rząd zasłaniał
    chip *+ obszar*, a drugi wszedł na niego) */
-@media (max-width:720px){.at-glowny:not(.at-bez-3d) .at-przypiete,.at-glowny:not(.at-bez-3d) .at-kol{margin-top:var(--pod-rzedami,48px)}.at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
+@media (max-width:720px){.at-glowny:not(.at-bez-3d) .at-przypiete,.at-glowny:not(.at-bez-3d) .at-kol{margin-top:var(--pod-rzedami,52px)}.at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
 /* od 721 px nazwy końców stoją przy torze, a dolny tor schodzi do brzegu sceny, więc wyłącznik stoi pod sceną */
 @media (min-width:721px) and (max-width:999px){.at-mozdzek,.at-pien,.at-interfejs{bottom:-36px}.at-pelny-ekran,.at-staly{bottom:-74px}}
 /* tam kolumna przekrojów zaczyna się pod dwoma rzędami wyłączników, bo trzeci zasłaniał wierzch przekroju poziomego (render 2026-12-13) */
@@ -264,7 +296,7 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 .at-pin-nowy{padding:6px 11px;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px dashed rgba(226,200,150,.55)}
 .at-pin button:hover,.at-pin-nowy:hover{color:#f0c060}
 .at-pin button:focus-visible,.at-pin-nowy:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
-.at-pin button::after,.at-pin-nowy::after{content:attr(data-podpis);position:absolute;bottom:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
+.at-pin button::after,.at-pin-nowy::after{content:attr(data-podpis);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
 @media (hover:hover){.at-pin button:hover::after,.at-pin-nowy:hover::after{opacity:1}}
 .at-pin button:focus-visible::after,.at-pin-nowy:focus-visible::after{opacity:1}
 /* na komputerze w rzędzie nad sceną, za ↻, móżdżkiem i interfejsem (--pin-l mierzy `mozg3d.js`), do kolumny przekrojów;

@@ -65,6 +65,9 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
       <section aria-label="Atlas Mózgu" class="at-widoki">
         <div class="at-pasek">
           <h1 class="at-tytul">Atlas Mózgu</h1>
+          {/* w pełnym ekranie przyciski widoku stoją tu, w jednym rzędzie u góry (jego słowa, 2026-12-13: *In the fullscreen, set every
+              interface button to a single row at the top*); `mozg3d.js` przenosi je przy wejściu i odnosi przy wyjściu */}
+          <div class="at-przyciski" role="group" aria-label="Widok" hidden></div>
           <p class="wk-tu" aria-live="polite"></p>
           {/* przełącznik stoi w miejscu w obu stanach (design: *a control holds its place*) */}
           <label class="at-lista" data-tryb="sieci"><span class="sr-only">Sieć</span><select><option value="">wybierz sieć</option><option value="wiele" hidden></option>{sieciListy.map((n) => <option value={n}>{n} · {NETN[n]}</option>)}</select></label>
@@ -79,7 +82,9 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
             <input id="at-szukaj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="at-wyniki" autocomplete="off" spellcheck="false" placeholder="szukaj obszaru" data-lista={JSON.stringify(grupy)} />
             <ul id="at-wyniki" role="listbox" aria-label="Obszary" hidden></ul>
           </div>
-          <div class="at-tryb" role="group" aria-label="Co zaznacza klik"><button type="button" data-tryb="sieci" aria-pressed="true">Sieci</button><button type="button" data-tryb="platy" aria-pressed="false">Płaty</button><button type="button" data-tryb="obszary" aria-pressed="false">Obszary</button><button type="button" data-tryb="polaczenia" aria-pressed="false">Połączenia</button></div>
+          {/* tryby w menu rozwijanym (jego słowa, 2026-12-13: *make the sieci, polaczenia, platy etc a dropdown menu*), jak menu scen Animacji:
+              przycisk nazywa tryb złotem z ▾, lista trybów pod nim */}
+          <div class="at-tryb sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="at-tryby"><span class="sr-only">Tryb </span><span class="sceny-nazwa">Sieci</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" id="at-tryby" role="group" aria-label="Co zaznacza klik" hidden><button type="button" data-tryb="sieci" aria-pressed="true">Sieci</button><button type="button" data-tryb="platy" aria-pressed="false">Płaty</button><button type="button" data-tryb="obszary" aria-pressed="false">Obszary</button><button type="button" data-tryb="polaczenia" aria-pressed="false">Połączenia</button></div></div>
         </div>
         {/* mózg w 3D jest ryciną centralną (jego słowa, 2026-11-11: *make the brain with the sliders central. We want to have this as a central
             figure... and... somehow show the slices relative to this brain*, potem *can we make C and possible to rotate?*) */}
@@ -104,7 +109,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
             <button type="button" class="at-interfejs" role="switch" aria-checked="true" aria-label="Suwaki i przekroje">interfejs<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             {/* pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu,
                 pasek z listą i scena, na całym ekranie; ten sam przycisk i Esc go zamykają */}
-            <button type="button" class="at-pelny-ekran" aria-pressed="false" aria-label="Pełny ekran" data-podpis="pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-pe-wyjdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="at-pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+            <button type="button" class="at-pelny-ekran" aria-pressed="false" aria-label="Pełny ekran" data-podpis="otwórz pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-pe-wyjdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="at-pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
             {/* widok trzymany przy wyborze z listy (jego słowa, 2026-12-12: *We want a button where choosing a different structure at the list
                 will not change the view. something like keep the view fixed*): włączony, wybór z listy zapala obszar, a kamera, cięcia i
                 przekroje zostają */}
@@ -135,6 +140,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
   import { ziarno } from '../../karty/ziarno.js';
   import { mozg3d } from '../../karty/mozg3d.js';
   import { ciecia } from '../../karty/ciecia.js';
+  import { menuScen } from '../../karty/sceny-menu.js';
   // Atlas nie ma kart (2026-12-01): zaznaczenie zmienia tytuł strony na nazwę zaznaczenia, a karta stoi w wiki, do której prowadzi link
   // w zaznaczeniu nad widokami
   const mozg = document.querySelector<HTMLElement>('.at-grid')!;
@@ -145,6 +151,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
     // płat i parcela połączeń nie mają własnej karty: tytuł nazywa je (drugi przegląd 2026-12-06: parcela jednej sieci nosiła tytuł sieci); zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
     document.title = wybor && (wybor.typ === 'plat' || wybor.typ === 'parcela') ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
   });
+  menuScen(document.querySelector('.at-tryb'));   // menu trybów otwiera się od razu, przed danymi
   ziarno();
   ciecia(mozg);
   mozg3d(document.querySelector<HTMLElement>('.at-3d')!);

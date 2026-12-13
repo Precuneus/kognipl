@@ -303,6 +303,16 @@ export async function ziarno() {
   // wyłącznik *stały widok* (jego słowa, 2026-12-12: *choosing a different structure at the list will not change the view*): włączony,
   // wybór z listy zapala obszar, a cięcia, przekroje i kamera zostają (`mozg3d.js` przełącza go)
   const stalyWidok = () => { const b = document.querySelector('.at-staly'); return !!b && b.getAttribute('aria-checked') === 'true'; };
+  // wyłączony, sprowadza widok do bieżącego zaznaczenia, bo wybór, który zapalił się przy stałym widoku, nie ruszył cięć (przegląd
+  // 2026-12-13: po wyłączeniu nic się nie działo, aż do ponownego wyboru z listy)
+  const przyciskStaly = ATLAS ? document.querySelector('.at-staly') : null;
+  if (przyciskStaly) przyciskStaly.addEventListener('click', () => {
+    const tak = przyciskStaly.getAttribute('aria-checked') !== 'true';
+    przyciskStaly.setAttribute('aria-checked', String(tak));
+    if (tak || !wybor) return;
+    if (wybor.typ === 'obszar') doObszaru(wybor.n);
+    else if (wybor.typ === 'parcela') doParceli(wybor.k);
+  });
   function doObszaru(n) {
     if (!vol || !n) return;
     if (!PUNKT.has(n)) {
@@ -818,6 +828,11 @@ export async function ziarno() {
   function ustawTryb(t) {
     tryb = t;
     przyciski.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tryb === t)));
+    // stały widok działa tylko przy liście obszarów (Obszary, Połączenia)
+    const stT = document.querySelector('.at-staly'); if (stT) stT.toggleAttribute('data-bez-listy', t !== 'obszary' && t !== 'polaczenia');
+    // menu trybów nazywa tryb na swoim przycisku (2026-12-13)
+    const nzT = document.querySelector('.at-tryb .sceny-nazwa'), pT = przyciski.find((b) => b.dataset.tryb === t);
+    if (nzT && pT) nzT.textContent = pT.textContent;
     mozg.classList.toggle('at-obszary', t !== 'sieci');
     // w Połączeniach w miejscu listy stoi szukanie obszaru: wybrany obszar zaznacza parcelę w swoim środku
     listy.forEach((l) => l.classList.toggle('at-lista-off', !l.dataset.tryb.split(' ').includes(t)));
