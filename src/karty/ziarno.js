@@ -300,6 +300,9 @@ export async function ziarno() {
     const v = (h ? D.L : D.R)[i];
     return !v ? -1 : v <= 200 ? (h ? 0 : 200) + v - 1 : 400 + (h ? 0 : 7) + v - 201;
   }
+  // wyłącznik *stały widok* (jego słowa, 2026-12-12: *choosing a different structure at the list will not change the view*): włączony,
+  // wybór z listy zapala obszar, a cięcia, przekroje i kamera zostają (`mozg3d.js` przełącza go)
+  const stalyWidok = () => { const b = document.querySelector('.at-staly'); return !!b && b.getAttribute('aria-checked') === 'true'; };
   function doObszaru(n) {
     if (!vol || !n) return;
     if (!PUNKT.has(n)) {
@@ -1012,7 +1015,7 @@ export async function ziarno() {
             ile.forEach((c, x) => { if (siec(x) === gs && c > ile0) { ile0 = c; v = x; } });
             if (!v) return;
             const k = v <= 200 ? v - 1 : 400 + v - 201;
-            wybierz({ typ: 'parcela', k }); doParceli(k);
+            wybierz({ typ: 'parcela', k }); if (!stalyWidok()) doParceli(k);
             szukaj.value = nazwaWSzukaniu();
           });
           return;
@@ -1021,7 +1024,7 @@ export async function ziarno() {
         hotReg = 0;
         wybierz({ typ: 'obszar', n });
         szukaj.value = REG[n - 1][0];
-        doObszaru(n);
+        if (!stalyWidok()) doObszaru(n);
       };
       szukaj.addEventListener('focus', () => { szukaj.select(); pokazWyniki(); });
       // po wyborze fokus zostaje w polu, więc klik w pole otwiera listę jeszcze raz
@@ -1033,7 +1036,7 @@ export async function ziarno() {
           e.preventDefault();
           const el = wyniki.querySelectorAll('[role="option"]'), o = el[aktywny] || (szukaj.value.trim() ? el[0] : null);
           if (o) wez(Number(o.dataset.n));
-        } else if (e.key === 'Escape') { otworz(false); szukaj.value = nazwaWSzukaniu(); }
+        } else if (e.key === 'Escape') { e.preventDefault(); otworz(false); szukaj.value = nazwaWSzukaniu(); }
       });
       // klik w wynik nie zabiera fokusu polu, więc lista nie znika przed wyborem
       wyniki.addEventListener('mousedown', (e) => e.preventDefault());

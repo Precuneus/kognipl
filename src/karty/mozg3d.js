@@ -113,14 +113,36 @@ export async function mozg3d(el) {
     capI = new Uint16Array(pow.buffer.slice(o, o + nt * 6)); o += nt * 6;
     yeoC = pow.slice(o, o + nc); o += nc;
     allenC = pow.slice(o, o + nc); o += nc;
-    blisko = new Uint16Array(pow.buffer.slice(o, o + nc * 2));
+    blisko = new Uint16Array(pow.buffer.slice(o, o + nc * 2)); o += nc * 2;
   }
-  const nv = nv0 + nc;
-  const yeo = new Uint8Array(nv), allen = new Uint8Array(nv);
-  yeo.set(yeo0); yeo.set(yeoC, nv0); allen.set(allen0); allen.set(allenC, nv0);
+  // czapy pnia (jego słowa, 2026-12-12: *it should have a button to remove pien mozgu also*): sekcja 'CZP2' z `pien.py`, czapa bez pnia
+  // (stan 2) i bez pnia i móżdżku (stan 3), których trójkąty biorą punkty starej powierzchni na szwie albo własne; za nimi bity każdego
+  // punktu starej powierzchni: 1 kora i jądra móżdżku, 2 pień, 4 istota biała móżdżku, schowana dopiero z pniem
+  const CZ = []; let bity0 = null;
+  if (pow.length >= o + 8 && pow[o] === 67 && pow[o + 1] === 90 && pow[o + 2] === 80 && pow[o + 3] === 50) {
+    const ile = dv.getUint32(o + 4, true); o += 8;
+    for (let c = 0; c < ile; c++) {
+      const stan = dv.getUint32(o, true), n = dv.getUint32(o + 4, true), t = dv.getUint32(o + 8, true); o += 12;
+      const p = new Int16Array(pow.buffer.slice(o, o + n * 6)); o += n * 6;
+      const tri = new Uint32Array(pow.buffer.slice(o, o + t * 12)); o += t * 12;
+      const y = pow.slice(o, o + n); o += n;
+      const a = pow.slice(o, o + n); o += n;
+      const b = new Uint16Array(pow.buffer.slice(o, o + n * 2)); o += n * 2;
+      CZ.push({ stan, n, p, tri, y, a, b });
+    }
+    bity0 = pow.slice(o, o + nv0);
+  }
+  const nv = nv0 + nc + CZ.reduce((s, c) => s + c.n, 0);
+  const yeo = new Uint8Array(nv), allen = new Uint8Array(nv), bliskoW = new Uint16Array(nv - nv0), wlasc = new Uint8Array(nv);
+  yeo.set(yeo0); yeo.set(yeoC, nv0); allen.set(allen0); allen.set(allenC, nv0); bliskoW.set(blisko); wlasc.fill(1, nv0, nv0 + nc);
   const pos = new Float32Array(nv * 3);
   for (let i = 0; i < nv0 * 3; i++) pos[i] = pos16[i] / 10;
   for (let i = 0; i < nc * 3; i++) pos[nv0 * 3 + i] = posC[i] / 10;
+  for (let c = 0, b = nv0 + nc; c < CZ.length; b += CZ[c].n, c++) {
+    const z = CZ[c];
+    yeo.set(z.y, b); allen.set(z.a, b); bliskoW.set(z.b, b - nv0); wlasc.fill(z.stan, b, b + z.n);
+    for (let i = 0; i < z.n * 3; i++) pos[b * 3 + i] = z.p[i] / 10;
+  }
 
   const scena = el.querySelector('.at-3d-scena');
   const scene = new THREE.Scene();
@@ -147,7 +169,7 @@ export async function mozg3d(el) {
   let tKlik = 0, tNazwa = 0;
   // widok startowy to też cały mózg: ↻ i dwuklik zdejmują cięcia (`ciecia.js`, zdarzenie `atlas-start`; przegląd 2026-11-16: po
   // cięciach ↻ wracał tylko kamerą, a mózg zostawał pocięty)
-  const odNowa = () => { clearTimeout(tKlik); controls.reset(); zamknij(); mozdzek(true); siatka.dispatchEvent(new CustomEvent('atlas-start')); };
+  const odNowa = () => { clearTimeout(tKlik); controls.reset(); zamknij(); schowaj(true, true); siatka.dispatchEvent(new CustomEvent('atlas-start')); };
   renderer.domElement.addEventListener('dblclick', odNowa);
   const przyciskStart = el.querySelector('.at-3d-start');
   if (przyciskStart) przyciskStart.addEventListener('click', () => odNowa());
@@ -169,7 +191,7 @@ export async function mozg3d(el) {
     wczytajPolaczenia(POL_URL).then((d) => {
       if (D) return;
       D = d; vpar = new Int16Array(nv);
-      for (let i = 0; i < nv; i++) vpar[i] = indeks(D.wierz[i < nv0 ? i : blisko[i - nv0]], pos[i * 3] < 0 ? 0 : 1);
+      for (let i = 0; i < nv; i++) vpar[i] = indeks(D.wierz[i < nv0 ? i : bliskoW[i - nv0]], pos[i * 3] < 0 ? 0 : 1);
       wszystko();
     }).catch(() => {});
   }
@@ -189,19 +211,38 @@ export async function mozg3d(el) {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   // móżdżek do schowania (jego słowa, 2026-11-19: *we want to add a button to remove the cerebellum, as it covers the ventral part of
   // the cerebrum*): powierzchnia i jej ziarno bez trójkątów i punktów móżdżku, grupy Allena CB z częściami, a na ich miejscu czapa;
-  // pień z konarami zostaje; widok startowy to cały mózg, więc ↻ móżdżek przywraca
+  // pień z konarami zostaje; widok startowy to cały mózg, więc ↻ przywraca móżdżek i pień
   const CB = REG.findIndex((r) => r[0] === 'móżdżek') + 1;
   const wMozdzku = (a) => { const r = a ? A2R[a] : 0; return !!CB && !!r && (r === CB || wyzej(r, CB)); };
-  const indBez = [];
-  for (let f = 0; f < ind.length; f += 3) if (!wMozdzku(allen[ind[f]]) && !wMozdzku(allen[ind[f + 1]]) && !wMozdzku(allen[ind[f + 2]])) indBez.push(ind[f], ind[f + 1], ind[f + 2]);
-  for (let f = 0; f < capI.length; f++) indBez.push(capI[f]);
-  // normalne punktów czapy liczone na powierzchni bez móżdżku, reszta na całej
-  geo.setIndex(new THREE.BufferAttribute(new Uint16Array(indBez), 1));
+  // pień do schowania tak samo (jego słowa, 2026-12-12): śródmózgowie z częściami, most, rdzeń przedłużony, oliwka i trzy konary móżdżku,
+  // jak grupa *pień mózgu* listy obszarów; wyłączniki się łączą, więc powierzchnia ma cztery stany: 0 cała, 1 bez móżdżku, 2 bez pnia,
+  // 3 bez obu, każdy z punktami starej powierzchni poza schowanymi i ze swoją czapą
+  const PIEN = ['śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki', 'konar górny móżdżku', 'konar środkowy móżdżku', 'konar dolny móżdżku'].map((n) => REG.findIndex((r) => r[0] === n) + 1).filter(Boolean);
+  const wPniu = (a) => { const r = a ? A2R[a] : 0; return !!r && PIEN.some((g) => r === g || wyzej(r, g)); };
+  // komora czwarta i kanał rdzenia leżą w pniu, więc na ścianach cięć schodzą z nim (render 2026-12-13: bez pnia i móżdżku jej obrys wisiał
+  // pod międzymózgowiem)
+  const KOMORY_PNIA = ['komora czwarta', 'kanał środkowy rdzenia przedłużonego'].map((n) => REG.findIndex((r) => r[0] === n) + 1).filter(Boolean);
+  const wPniuLico = (a) => wPniu(a) || (!!a && KOMORY_PNIA.includes(A2R[a]));
+  const MASKA = [0, 1, 2, 7];
+  const schowany = (i, s) => (i < nv0 ? (bity0 ? (bity0[i] & MASKA[s]) > 0 : ((s & 1) && wMozdzku(allen[i])) || ((s & 2) && wPniu(allen[i]))) : wlasc[i] !== s);
+  const korIdx = [new THREE.BufferAttribute(ind, 1)];
+  for (let s = 1; s < 4; s++) {
+    const t = [];
+    for (let f = 0; f < ind.length; f += 3) if (!schowany(ind[f], s) && !schowany(ind[f + 1], s) && !schowany(ind[f + 2], s)) t.push(ind[f], ind[f + 1], ind[f + 2]);
+    const cz = s === 1 ? capI : (CZ.find((c) => c.stan === s) || {}).tri || [];
+    for (let f = 0; f < cz.length; f++) t.push(cz[f]);
+    korIdx.push(new THREE.BufferAttribute(new Uint32Array(t), 1));
+  }
+  // normalne punktów każdej czapy liczone na powierzchni jej stanu, reszta na całej
+  const nrmW = new Float32Array(nv * 3);
+  for (let s = 1; s < 4; s++) {
+    geo.setIndex(korIdx[s]); geo.computeVertexNormals();
+    const n = geo.getAttribute('normal').array;
+    for (let i = nv0; i < nv; i++) if (wlasc[i] === s) { nrmW[i * 3] = n[i * 3]; nrmW[i * 3 + 1] = n[i * 3 + 1]; nrmW[i * 3 + 2] = n[i * 3 + 2]; }
+  }
+  geo.setIndex(korIdx[0]);
   geo.computeVertexNormals();
-  const nrmC = geo.getAttribute('normal').array.slice(nv0 * 3);
-  geo.setIndex(new THREE.BufferAttribute(ind, 1));
-  geo.computeVertexNormals();
-  geo.getAttribute('normal').array.set(nrmC, nv0 * 3);
+  geo.getAttribute('normal').array.set(nrmW.subarray(nv0 * 3), nv0 * 3);
   const vc = new Float32Array(nv * 3);
   geo.setAttribute('color', new THREE.BufferAttribute(vc, 3));
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, clippingPlanes: plaszczyzny, clipIntersection: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -221,21 +262,28 @@ export async function mozg3d(el) {
   gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
   gg.setAttribute('color', new THREE.BufferAttribute(gc, 3));
   scene.add(new THREE.Points(gg, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, clippingPlanes: plaszczyzny, clipIntersection: false })));
-  const ziarnoCale = [], ziarnoBez = [];
-  for (let j = 0; j < ng; j++) { if (j * KROK < nv0) ziarnoCale.push(j); if (!wMozdzku(allen[j * KROK])) ziarnoBez.push(j); }
-  const korIdx = [geo.getIndex(), new THREE.BufferAttribute(new Uint16Array(indBez), 1)];
-  const ziaIdx = [new THREE.BufferAttribute(new Uint32Array(ziarnoCale), 1), new THREE.BufferAttribute(new Uint32Array(ziarnoBez), 1)];
+  const ziaIdx = [0, 1, 2, 3].map((s) => {
+    const z = [];
+    for (let j = 0; j < ng; j++) if (s === 0 ? j * KROK < nv0 : !schowany(j * KROK, s)) z.push(j);
+    return new THREE.BufferAttribute(new Uint32Array(z), 1);
+  });
   gg.setIndex(ziaIdx[0]);
-  const przyciskMozdzek = el.querySelector('.at-mozdzek');
-  let bezMozdzku = false;
-  function mozdzek(widac) {
-    const zmiana = bezMozdzku === widac; bezMozdzku = !widac;
-    geo.setIndex(korIdx[widac ? 0 : 1]); gg.setIndex(ziaIdx[widac ? 0 : 1]);
-    if (przyciskMozdzek) przyciskMozdzek.setAttribute('aria-checked', String(widac));
+  const przyciskMozdzek = el.querySelector('.at-mozdzek'), przyciskPien = el.querySelector('.at-pien');
+  let bezMozdzku = false, bezPnia = false;
+  function schowaj(mozd, pien) {
+    const zmiana = bezMozdzku !== !mozd || bezPnia !== !pien; bezMozdzku = !mozd; bezPnia = !pien;
+    const s = (bezMozdzku ? 1 : 0) | (bezPnia ? 2 : 0);
+    geo.setIndex(korIdx[s]); gg.setIndex(ziaIdx[s]);
+    if (przyciskMozdzek) przyciskMozdzek.setAttribute('aria-checked', String(mozd));
+    if (przyciskPien) przyciskPien.setAttribute('aria-checked', String(pien));
     if (zmiana && typeof lica === 'function') lica(true);
     if (typeof rysuj === 'function') rysuj();
   }
-  if (przyciskMozdzek) przyciskMozdzek.addEventListener('click', () => mozdzek(przyciskMozdzek.getAttribute('aria-checked') !== 'true'));
+  if (przyciskMozdzek) przyciskMozdzek.addEventListener('click', () => schowaj(bezMozdzku, !bezPnia));
+  if (przyciskPien) przyciskPien.addEventListener('click', () => schowaj(!bezMozdzku, bezPnia));
+  // stały widok: wyłącznik czyta `ziarno.js` przy wyborze z listy
+  const przyciskStaly = el.querySelector('.at-staly');
+  if (przyciskStaly) przyciskStaly.addEventListener('click', () => przyciskStaly.setAttribute('aria-checked', String(przyciskStaly.getAttribute('aria-checked') !== 'true')));
   // wyłącznik interfejsu chowa suwaki i przekroje; cięcia mózgu w 3D zostają
   const przyciskUi = el.querySelector('.at-interfejs');
   if (przyciskUi) przyciskUi.addEventListener('click', () => {
@@ -244,6 +292,41 @@ export async function mozg3d(el) {
     const gl = el.closest('.at-glowny');
     (gl || el).classList.toggle('at-bez-ui', !widac);
   });
+
+  // pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu przez
+  // Fullscreen API, a gdzie go nie ma albo odmawia (iPhone), nakładka na całe okno; ten sam przycisk i Esc wracają
+  const przyciskPelny = el.querySelector('.at-pelny-ekran'), blokAtlasu = el.closest('.at-widoki');
+  if (przyciskPelny && blokAtlasu) {
+    const wejdz = blokAtlasu.requestFullscreen || blokAtlasu.webkitRequestFullscreen;
+    const wyjdz = document.exitFullscreen || document.webkitExitFullscreen;
+    const naEkranie = () => (document.fullscreenElement || document.webkitFullscreenElement) === blokAtlasu;
+    let nakladka = false, czeka = 0, uspione = [];
+    // reszta strony jest w tym czasie bezwładna, więc Tab i czytnik ekranu zostają w bloku (audyt 2026-12-13: Tab schodził w 28 elementów
+    // pod nakładką); stan mówi samo aria-pressed, nazwa przycisku zostaje jedna
+    const uspij = (tak) => {
+      uspione.forEach((e) => { e.inert = false; }); uspione = [];
+      if (!tak) return;
+      for (let w = blokAtlasu; w && w !== document.body; w = w.parentElement) for (const b of w.parentElement.children) if (b !== w && !b.inert && b.tagName !== 'SCRIPT') { b.inert = true; uspione.push(b); }
+    };
+    const pokaz = (tak) => {
+      blokAtlasu.classList.toggle('at-pelny', tak); blokAtlasu.classList.toggle('at-nakladka', tak && nakladka);
+      document.documentElement.classList.toggle('at-bez-przewijania', tak && nakladka);
+      przyciskPelny.setAttribute('aria-pressed', String(tak));
+      przyciskPelny.dataset.podpis = tak ? 'zamknij pełny ekran' : 'pełny ekran';
+      uspij(tak);
+    };
+    const naNakladke = (tak) => { clearTimeout(czeka); nakladka = tak; pokaz(tak); };
+    przyciskPelny.addEventListener('click', () => {
+      if (blokAtlasu.classList.contains('at-pelny')) { if (nakladka) naNakladke(false); else if (wyjdz) wyjdz.call(document); return; }
+      if (!wejdz) { naNakladke(true); return; }
+      // przeglądarka osadzona, która na prośbę nie odpowiada wcale, dostaje nakładkę po pół sekundy (audyt 2026-12-13)
+      czeka = setTimeout(() => { if (!naEkranie()) naNakladke(true); }, 500);
+      try { const p = wejdz.call(blokAtlasu); if (p && p.catch) p.catch(() => naNakladke(true)); } catch (e) { naNakladke(true); }
+    });
+    const zmiana = () => { if (naEkranie()) clearTimeout(czeka); if (!nakladka) pokaz(naEkranie()); };
+    document.addEventListener('fullscreenchange', zmiana); document.addEventListener('webkitfullscreenchange', zmiana);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nakladka && !e.defaultPrevented) naNakladke(false); });
+  }
 
   const kol = new THREE.Color(), kol2 = new THREE.Color(), ciem = new THREE.Color(CIEMNY), szary = new THREE.Color(SZARY), zloto = new THREE.Color(ZLOTE), blade = new THREE.Color(ZLOTE).lerp(new THREE.Color(SZARY), 0.55), jasny = new THREE.Color('#bdb5a6');
   // sieci punktu, kiedy świeci któraś z nich: miejsce, które świecąca sieć dzieli z inną, świeci kolorem każdej swojej sieci, jak
@@ -319,7 +402,8 @@ export async function mozg3d(el) {
       }
     }
     MASKA_HWM = new Uint8Array(NV);
-    for (let i = 0; i < NV; i++) if (kto[i] === 1 && vol[fA + i] === HWM) MASKA_HWM[i] = 1;
+    // 1 istota biała móżdżku, 2 istota biała pnia
+    for (let i = 0; i < NV; i++) if (kto[i] && vol[fA + i] === HWM) MASKA_HWM[i] = kto[i];
     return MASKA_HWM;
   }
   function obraz(p, mm, id) {
@@ -328,17 +412,50 @@ export async function mozg3d(el) {
     // ściany cięć idą za wyłącznikiem móżdżku (audyt 2026-11-19: po cięciu od tyłu ściana rysowała plaster móżdżku z całej objętości, a
     // wskaźnik nazywał na niej część boczną półkuli): pola grupy CB i przylegająca do nich tkanka bez etykiety znikają z obrazu i ze
     // wskazania; płaskie przekroje zostają całe, bo móżdżek niczego w nich nie zasłania
-    if (bezMozdzku) {
+    // ściany idą też za wyłącznikiem pnia (2026-12-12), tym samym sposobem
+    if (bezMozdzku || bezPnia) {
       const kolejka = [];
       const zgas = (i) => { T.v[i] = 0; B.v[i] = 0; A.v[i] = 0; Y.v[i] = 0; if (PAR) PAR[i] = 0; kolejka.push(i); };
       const M = plaster(bialaMozdzku(), O, 0, p, mm).v;
-      for (let i = 0; i < T.v.length; i++) if (wMozdzku(A.v[i]) || M[i]) zgas(i);
+      for (let i = 0; i < T.v.length; i++) if ((bezMozdzku && (wMozdzku(A.v[i]) || M[i] === 1)) || (bezPnia && (wPniuLico(A.v[i]) || M[i] === 2))) zgas(i);
+      // drobiny tkanki i istoty białej bez etykiety, które płyn odcina od schowanych pól, schodzą do czterech pól od nich (render 2026-12-13:
+      // ich obrysy wisiały na ścianie pod międzymózgowiem)
+      const zg = new Uint8Array(T.v.length);
+      for (const i of kolejka) zg[i] = 1;
+      for (const i of kolejka.slice()) {
+        const x = i % T.W, y = (i / T.W) | 0;
+        for (let dy = -4; dy <= 4; dy++) for (let dx = Math.abs(dy) - 4; dx <= 4 - Math.abs(dy); dx++) {
+          const xx = x + dx, yy = y + dy, n = yy * T.W + xx;
+          if (xx >= 0 && yy >= 0 && xx < T.W && yy < T.H && !zg[n] && !A.v[n] && (T.v[n] || B.v[n])) { zg[n] = 1; zgas(n); }
+        }
+      }
       while (kolejka.length) {
         const i = kolejka.pop(), x = i % T.W, y = (i / T.W) | 0;
+        zg[i] = 1;
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
           const xx = x + dx, yy = y + dy, n = yy * T.W + xx;
           if (xx >= 0 && yy >= 0 && xx < T.W && yy < T.H && !A.v[n] && T.v[n] > 127) zgas(n);
         }
+      }
+      // kawałek rysowanej tkanki krótszy niż 25 pól, odcięty od reszty i leżący do sześciu pól od schowanych, schodzi z nimi; struktura,
+      // która zostaje, jest częścią większej całości (ciało suteczkowate przy podwzgórzu)
+      const W = T.W, H = T.H, blisko6 = new Uint8Array(W * H), kaw = new Int32Array(W * H).fill(-1), stos = [];
+      for (let i = 0; i < W * H; i++) if (zg[i]) { const x = i % W, y = (i / W) | 0; for (let dy = -6; dy <= 6; dy++) for (let dx = -6; dx <= 6; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) blisko6[yy * W + xx] = 1; } }
+      const rys = (i) => T.v[i] > 127 || B.v[i] > 127 || A.v[i] > 0;
+      for (let s = 0; s < W * H; s++) {
+        if (kaw[s] >= 0 || !blisko6[s] || !rys(s)) continue;
+        const czl = [s]; kaw[s] = s; stos.push(s); let duzy = false;
+        while (stos.length) {
+          const i = stos.pop(), x = i % W, y = (i / W) | 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const xx = x + dx, yy = y + dy, n = yy * W + xx;
+            if (xx < 0 || yy < 0 || xx >= W || yy >= H || kaw[n] >= 0 || !rys(n)) continue;
+            kaw[n] = s; stos.push(n);
+            if (!duzy) czl.push(n);
+            if (czl.length >= 25 || !blisko6[n]) duzy = true;
+          }
+        }
+        if (!duzy) for (const i of czl) { T.v[i] = 0; B.v[i] = 0; A.v[i] = 0; Y.v[i] = 0; if (PAR) PAR[i] = 0; }
       }
     }
     plastry[id] = { T, B, A, Y, PAR };
@@ -653,10 +770,11 @@ export async function mozg3d(el) {
   // na komputerze chipy stoją w rzędzie nad sceną, między móżdżkiem a kolumną przekrojów; gdy schodzą do drugiego wiersza, scena schodzi z nimi
   if (pinBox) {
     const gl = pinBox.closest('.at-glowny'), kol = gl.querySelector('.at-kol');
-    const ui = el.querySelector('.at-interfejs');
+    const ui = el.querySelector('.at-interfejs'), st = el.querySelector('.at-staly');
     const rzad = () => {
       if (getComputedStyle(pinBox).position !== 'absolute') { gl.style.removeProperty('--rzad'); return; }
-      if (ui) gl.style.setProperty('--pin-l', (ui.offsetLeft + ui.offsetWidth + 12) + 'px');
+      // pełny ekran stoi 10 px za interfejsem, stały widok za nim, chipy na końcu
+      if (ui) { const l = ui.offsetLeft + ui.offsetWidth + 10; gl.style.setProperty('--pe-l', l + 'px'); gl.style.setProperty('--pin-l', (st ? st.offsetLeft + st.offsetWidth + 12 : l + 46) + 'px'); }
       gl.style.setProperty('--kol-w', (kol ? kol.offsetWidth + 16 : 200) + 'px');
       gl.style.setProperty('--rzad', (Math.max(34, pinBox.hidden ? 0 : pinBox.offsetHeight) + 10) + 'px');
     };
@@ -751,14 +869,19 @@ export async function mozg3d(el) {
     scene.remove(p.m, p.cien); p.m.geometry.dispose(); p.m.material.dispose(); p.cien.material.dispose();
     piny.splice(i, 1);
   }
+  // zaznaczona struktura, przypięta, stoi w całości złotem zaznaczenia, a po zaznaczeniu innej wraca do swojej barwy (jego słowa,
+  // 2026-12-12: *We want the option to mark a structure and keep it collored in its entirety. So that its 3d model wont be cut*; przed
+  // tym przypięta bryła zaznaczenia nosiła bladą barwę, a chip mówił tylko *przypnij w 3D*)
+  const barwaPinu = (p) => (p.n === stan.obszar ? ZLOTE : p.kolor);
   function przypiete() {
     if (!pinBox) return;
+    for (const p of piny) { const c = barwaPinu(p); p.m.material.color.set(c); p.m.material.emissive.set(c); p.cien.material.color.set(c); }
     const n = stan.obszar;
     let h = '';
-    if (n && REG[n - 1] && !piny.some((p) => p.n === n)) h += '<button type="button" class="at-pin-nowy" data-n="' + n + '" data-podpis="przypnij w 3D">+ ' + esc(REG[n - 1][0]) + '</button>';
+    if (n && REG[n - 1] && !piny.some((p) => p.n === n)) h += '<button type="button" class="at-pin-nowy" data-n="' + n + '" data-podpis="pokaż w całości, bez cięcia">+ ' + esc(REG[n - 1][0]) + '</button>';
     for (const p of piny) {
       const nz = esc(REG[p.n - 1][0]);
-      h += '<span class="at-pin"><button type="button" class="at-pin-pokaz" data-n="' + p.n + '" aria-pressed="' + p.widac + '" data-podpis="' + (p.widac ? 'schowaj' : 'pokaż') + '"><i style="background:' + p.kolor + '"></i>' + nz + '</button>'
+      h += '<span class="at-pin"><button type="button" class="at-pin-pokaz" data-n="' + p.n + '" aria-pressed="' + p.widac + '" data-podpis="' + (p.widac ? 'schowaj' : 'pokaż') + '"><i style="background:' + barwaPinu(p) + '"></i>' + nz + '</button>'
         + '<button type="button" class="at-pin-x" data-n="' + p.n + '" aria-label="Odepnij: ' + nz + '" data-podpis="odepnij">×</button></span>';
     }
     pinBox.innerHTML = h;

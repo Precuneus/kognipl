@@ -97,9 +97,18 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
             <button type="button" class="at-3d-start" aria-label="Widok startowy" data-podpis="widok startowy">↻</button>
             {/* móżdżek do schowania, bo zasłania brzuszną stronę kresomózgowia (jego słowa, 2026-11-19); wyłącznik obok ↻, na komputerze w rzędzie nad sceną */}
             <button type="button" class="at-mozdzek" role="switch" aria-checked="true">móżdżek<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+            {/* pień do schowania obok móżdżku (jego słowa, 2026-12-12: *it should have a button to remove pien mozgu also*); oba wyłączniki się łączą */}
+            <button type="button" class="at-pien" role="switch" aria-checked="true" aria-label="Pień mózgu">pień<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             {/* suwaki i przekroje do schowania, obok móżdżku (jego słowa, 2026-12-08: *add a button to remove the interface and przekroje, next to
                 the one for removing the mozdzek*); cięcia zostają, jak stały */}
             <button type="button" class="at-interfejs" role="switch" aria-checked="true" aria-label="Suwaki i przekroje">interfejs<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+            {/* pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu,
+                pasek z listą i scena, na całym ekranie; ten sam przycisk i Esc go zamykają */}
+            <button type="button" class="at-pelny-ekran" aria-pressed="false" aria-label="Pełny ekran" data-podpis="pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-pe-wyjdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="at-pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+            {/* widok trzymany przy wyborze z listy (jego słowa, 2026-12-12: *We want a button where choosing a different structure at the list
+                will not change the view. something like keep the view fixed*): włączony, wybór z listy zapala obszar, a kamera, cięcia i
+                przekroje zostają */}
+            <button type="button" class="at-staly" role="switch" aria-checked="false" aria-label="Stały widok przy wyborze z listy">stały widok<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             <Fragment set:html={ciecie('x') + ciecie('z') + ciecie('y')} />
             <div class="wk-kody at-3d-nazwa" aria-hidden="true" hidden></div>
           </div>
