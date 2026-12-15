@@ -81,8 +81,11 @@ export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h 
 export function plasterParcel(D, O, p, mm) {
   const [NX, NY, NZ] = O.wymiar, k = O.krok;
   const idx = (os, n, v) => Math.max(0, Math.min(n - 1, Math.round((v - O.poczatek[os]) / k)));
+  // kolumna linii środkowej (x = 0) to szczelina między półkulami, z tkanką na co trzecim polu, więc cięcie przy x = 0 pokazuje
+  // przyśrodkową powierzchnię półkuli, kolumnę obok (zgłoszenie Filipa Romańczuka, 2026-12-15: przy x = 0 *środek mózgu jest
+  // niewidzialny (widać wnętrze modelu)*)
   if (p === 'strzalkowy') {
-    const xi = idx(0, NX, -Math.abs(mm)), W = NY, H = NZ, out = new Uint16Array(W * H), h = mm > 0 ? 1 : 0, ch = h ? D.R : D.L;
+    const xi = Math.min(NX - 2, idx(0, NX, -Math.abs(mm))), W = NY, H = NZ, out = new Uint16Array(W * H), h = mm > 0 ? 1 : 0, ch = h ? D.R : D.L;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) out[r * W + c] = indeks(ch[((NY - 1 - c) * NZ + (NZ - 1 - r)) * NX + xi], h) + 1;
     return { W, H, v: out };
   }
