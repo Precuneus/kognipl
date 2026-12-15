@@ -530,6 +530,19 @@ export async function mozg3d(el) {
       const x = i % T.W, y = (i / T.W) | 0;
       for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < T.W && yy < T.H) K[yy * T.W + xx] = 1; }
     }
+    // płyn zamknięty w przekroju, którego nie sięga pole spoza mózgu, też zamyka ścianę, w swoim kształcie (przegląd 2026-12-15: przy x = −30
+    // płyn rogu skroniowego bez etykiety komory zostawiał dziurę do wnętrza modelu)
+    {
+      const W = T.W, H = T.H, zew = new Uint8Array(W * H), st = [];
+      const pusty = (i) => T.v[i] <= 127 && RODZAJ[A.v[i]] !== 'komora' && !K[i];
+      for (let x = 0; x < W; x++) for (const y of [0, H - 1]) { const i = y * W + x; if (!zew[i] && pusty(i)) { zew[i] = 1; st.push(i); } }
+      for (let y = 0; y < H; y++) for (const x of [0, W - 1]) { const i = y * W + x; if (!zew[i] && pusty(i)) { zew[i] = 1; st.push(i); } }
+      while (st.length) {
+        const i = st.pop(), x = i % W, y = (i / W) | 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy, n = yy * W + xx; if (xx >= 0 && yy >= 0 && xx < W && yy < H && !zew[n] && pusty(n)) { zew[n] = 1; st.push(n); } }
+      }
+      for (let i = 0; i < W * H; i++) if (!zew[i] && pusty(i)) K[i] = 1;
+    }
     plastry[id].K = K;
     // ramka ściany obejmuje tkankę przekroju, a nie całą ramkę objętości (przegląd 2026-11-16: przy 1920 px złota ramka szła przez
     // przekrój w kolumnie i urywała się na dole sceny); tkanka to pole ze strukturą Allena albo siecią, z polem zapasu z każdej strony

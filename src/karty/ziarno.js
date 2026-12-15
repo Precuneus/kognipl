@@ -203,7 +203,8 @@ export async function ziarno() {
   }
   // współrzędne MNI przekrojów: liczba w podpisie przekroju, którą można wpisać, i adres ?x=…&y=…&z=…, który je zapamiętuje
   // liczby całe, jak współrzędne szczytów w artykułach
-  const naMM = (mm) => String(Math.round(mm)).replace('-', '\u2212');
+  // zaokrąglone od zera w obie strony, bo Math.round dawał 1,5 → 2 i −1,5 → −1 (przegląd 2026-12-15)
+  const naMM = (mm) => String(Math.sign(mm) * Math.round(Math.abs(mm)) || 0).replace('-', '\u2212');
   const zMM = (s) => Number(String(s).trim().replace(/\u2212|\u2013/g, '-').replace(',', '.'));
   const OS_P = { x: 'strzalkowy', y: 'czolowy', z: 'poziomy' };
   const ciecieMM = (p) => { const s = mozg.querySelector('.at-suwak[data-p="' + p + '"]'); return s ? Number(s.value) : 0; };
@@ -219,8 +220,11 @@ export async function ziarno() {
       for (const os in OS_P) {
         const s = mozg.querySelector('.at-suwak[data-p="' + OS_P[os] + '"]');
         if (!s) continue;
-        if (Number(s.value) !== Number(s.defaultValue)) wlasne = true;
-        q.set(os, String(Math.round(Number(s.value))));
+        // adres i pole czytają to samo położenie, przekroju, a nie suwaka, którego siatka stoi 0,2 mm obok (przegląd 2026-12-15: ?x=-1.5
+        // dawało w polu −2, a w adresie -1)
+        const mm = zywe[OS_P[os]] ? zywe[OS_P[os]].mm : Number(s.value);
+        if (Math.abs(mm - Number(s.defaultValue)) > 0.25) wlasne = true;
+        q.set(os, naMM(mm).replace('\u2212', '-'));
       }
       // cięcia startowe nie trafiają do adresu
       if (!wlasne) for (const os in OS_P) q.delete(os);
@@ -911,7 +915,9 @@ export async function ziarno() {
         if (mo) { const n = REG.findIndex((r) => r[4] === mo[1]) + 1; if (n) return { w: { typ: 'obszar', n }, t: 'obszary' }; }
         return { w: null, t: 'sieci' };
       }
-      if (sciezka === STRONY.sieci) return { w: null, t: 'sieci' };
+      // #obszary na stronie /atlas/ też otwiera Obszary, a adres() przenosi je na stronę Płaty mózgu (przegląd 2026-12-15: wpisany adres
+      // /atlas/#obszary otwierał Sieci)
+      if (sciezka === STRONY.sieci) return { w: null, t: h === '#obszary' ? 'obszary' : 'sieci' };
       if (STRONY.platy && sciezka === STRONY.platy) {
         const mp = /^#plat-([a-z]+)$/.exec(h), p = mp ? PLATY.find((x) => platAdres(x) === mp[1]) : '';
         if (p) return { w: { typ: 'plat', p }, t: 'platy' };
