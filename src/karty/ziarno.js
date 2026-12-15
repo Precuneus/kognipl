@@ -73,9 +73,9 @@ function plaster(vol, O, pole, p, mm) {
   // prawa to odbicie lewej), kolumny y od przodu, wiersze z od góry
   const [NX, NY, NZ] = O.wymiar, NV = NX * NY * NZ, f = pole * NV, k = O.krok;
   const idx = (os, n, v) => Math.max(0, Math.min(n - 1, Math.round((v - O.poczatek[os]) / k)));
-  // kolumna linii środkowej (x = 0) to szczelina między półkulami, z tkanką na co trzecim polu, więc cięcie przy x = 0 pokazuje
-  // przyśrodkową powierzchnię półkuli, kolumnę obok (zgłoszenie Filipa Romańczuka, 2026-12-15: przy x = 0 *środek mózgu jest
-  // niewidzialny (widać wnętrze modelu)*)
+  // kolumna linii środkowej (x = 0) to szczelina między półkulami, ze strukturą Allena na mniej niż jednej trzeciej pól kolumny obok,
+  // więc cięcie przy |x| ≤ 0,75 mm pokazuje przyśrodkową powierzchnię półkuli, kolumnę x = −1,5 mm (zgłoszenie Filipa Romańczuka,
+  // 2026-12-15: przy x = 0 *środek mózgu jest niewidzialny (widać wnętrze modelu)*)
   if (p === 'strzalkowy') {
     const xi = Math.min(NX - 2, idx(0, NX, -Math.abs(mm))), W = NY, H = NZ, out = new Uint8Array(W * H);
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) out[r * W + c] = vol[f + ((NY - 1 - c) * NZ + (NZ - 1 - r)) * NX + xi];
@@ -259,7 +259,8 @@ export async function ziarno() {
     for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0; sx += i % NX; sz += t % NZ; sy += (t / NZ) | 0; n++; }
     if (!n) return -1;
     sx /= n; sy /= n; sz /= n;
-    for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0, d = (i % NX - sx) ** 2 + (t % NZ - sz) ** 2 + (((t / NZ) | 0) - sy) ** 2; if (d < bd) { bd = d; best = i; } }
+    // pole w kolumnie linii środkowej przegrywa z każdym innym, bo przekrój strzałkowy jej nie rysuje (przegląd 2026-12-15)
+    for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0, d = (i % NX === NX - 1 ? 1e6 : 0) + (i % NX - sx) ** 2 + (t % NZ - sz) ** 2 + (((t / NZ) | 0) - sy) ** 2; if (d < bd) { bd = d; best = i; } }
     return best;
   }
   // przekroje przez pole siatki i w półkuli h; mózg w 3D tnie się do niego tylko dla struktury pod korą, którą odsłania cięcie, a parcela kory
@@ -334,7 +335,7 @@ export async function ziarno() {
       if (c) {
         let bd = Infinity;
         for (let j = 0; j < pola.length; j += 3) {
-          const d = (pola[j] - sx / c) ** 2 + (pola[j + 1] - sy / c) ** 2 + (pola[j + 2] - sz / c) ** 2;
+          const d = (pola[j] === NX - 1 ? 1e6 : 0) + (pola[j] - sx / c) ** 2 + (pola[j + 1] - sy / c) ** 2 + (pola[j + 2] - sz / c) ** 2;
           if (d < bd) { bd = d; p = [X0 + pola[j] * k, Y0 + pola[j + 1] * k, Z0 + pola[j + 2] * k]; }
         }
       }

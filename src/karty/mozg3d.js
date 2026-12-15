@@ -28,9 +28,9 @@ function plaster(vol, O, pole, p, mm) {
   // prawa to odbicie lewej), kolumny y od przodu, wiersze z od góry
   const [NX, NY, NZ] = O.wymiar, NV = NX * NY * NZ, f = pole * NV, k = O.krok;
   const idx = (os, n, v) => Math.max(0, Math.min(n - 1, Math.round((v - O.poczatek[os]) / k)));
-  // kolumna linii środkowej (x = 0) to szczelina między półkulami, z tkanką na co trzecim polu, więc cięcie przy x = 0 pokazuje
-  // przyśrodkową powierzchnię półkuli, kolumnę obok (zgłoszenie Filipa Romańczuka, 2026-12-15: przy x = 0 *środek mózgu jest
-  // niewidzialny (widać wnętrze modelu)*)
+  // kolumna linii środkowej (x = 0) to szczelina między półkulami, ze strukturą Allena na mniej niż jednej trzeciej pól kolumny obok,
+  // więc cięcie przy |x| ≤ 0,75 mm pokazuje przyśrodkową powierzchnię półkuli, kolumnę x = −1,5 mm (zgłoszenie Filipa Romańczuka,
+  // 2026-12-15: przy x = 0 *środek mózgu jest niewidzialny (widać wnętrze modelu)*)
   if (p === 'strzalkowy') {
     const xi = Math.min(NX - 2, idx(0, NX, -Math.abs(mm))), W = NY, H = NZ, out = new Uint8Array(W * H);
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) out[r * W + c] = vol[f + ((NY - 1 - c) * NZ + (NZ - 1 - r)) * NX + xi];
@@ -465,7 +465,8 @@ export async function mozg3d(el) {
   }
   function obraz(p, mm, id) {
     const T = plaster(vol, O, 0, p, mm), B = plaster(vol, O, 1, p, mm), A = plaster(vol, O, 2, p, mm), Y = plaster(vol, O, 3, p, mm);
-    const PAR = D ? plasterParcel(D, O, p, mm).v.slice() : null;
+    // ściana przy linii środkowej bierze parcele półkuli, którą cięcie zostawia: cięcie od lewej zostawia prawą (przegląd 2026-12-15)
+    const PAR = D ? plasterParcel(D, O, p, mm, id === 'x0' ? 1 : id === 'x1' ? 0 : undefined).v.slice() : null;
     // ściany cięć idą za wyłącznikiem móżdżku (audyt 2026-11-19: po cięciu od tyłu ściana rysowała plaster móżdżku z całej objętości, a
     // wskaźnik nazywał na niej część boczną półkuli): pola grupy CB i przylegająca do nich tkanka bez etykiety znikają z obrazu i ze
     // wskazania; płaskie przekroje zostają całe, bo móżdżek niczego w nich nie zasłania

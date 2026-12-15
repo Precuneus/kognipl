@@ -78,14 +78,14 @@ export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h 
 
 // plaster parcel: jak plaster objętości, z prawą półkulą z kanału prawego (Atlas rysuje prawą półkulę jako odbicie lewej, a parcele
 // prawej półkuli to parcele prawej półkuli w miejscach tego odbicia); wartość to indeks w macierzy + 1, 0 bez parceli
-export function plasterParcel(D, O, p, mm) {
+export function plasterParcel(D, O, p, mm, strona) {
   const [NX, NY, NZ] = O.wymiar, k = O.krok;
   const idx = (os, n, v) => Math.max(0, Math.min(n - 1, Math.round((v - O.poczatek[os]) / k)));
-  // kolumna linii środkowej (x = 0) to szczelina między półkulami, z tkanką na co trzecim polu, więc cięcie przy x = 0 pokazuje
-  // przyśrodkową powierzchnię półkuli, kolumnę obok (zgłoszenie Filipa Romańczuka, 2026-12-15: przy x = 0 *środek mózgu jest
-  // niewidzialny (widać wnętrze modelu)*)
+  // kolumna linii środkowej (x = 0) to szczelina między półkulami, ze strukturą Allena na mniej niż jednej trzeciej pól kolumny obok,
+  // więc cięcie przy |x| ≤ 0,75 mm pokazuje przyśrodkową powierzchnię półkuli, kolumnę x = −1,5 mm (zgłoszenie Filipa Romańczuka,
+  // 2026-12-15: przy x = 0 *środek mózgu jest niewidzialny (widać wnętrze modelu)*)
   if (p === 'strzalkowy') {
-    const xi = Math.min(NX - 2, idx(0, NX, -Math.abs(mm))), W = NY, H = NZ, out = new Uint16Array(W * H), h = mm > 0 ? 1 : 0, ch = h ? D.R : D.L;
+    const xi = Math.min(NX - 2, idx(0, NX, -Math.abs(mm))), W = NY, H = NZ, out = new Uint16Array(W * H), h = strona !== undefined && Math.abs(mm) <= 0.75 ? strona : mm > 0 ? 1 : 0, ch = h ? D.R : D.L;
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) out[r * W + c] = indeks(ch[((NY - 1 - c) * NZ + (NZ - 1 - r)) * NX + xi], h) + 1;
     return { W, H, v: out };
   }
