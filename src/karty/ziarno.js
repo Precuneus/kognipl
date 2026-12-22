@@ -16,6 +16,7 @@ const TAKT = 100; // ms
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, plasterParcel, razem, razemSlowa, RAZEM, BIALE } from './polaczenia.js';
 import { rozpakuj } from './zgodnosc.js';
+import { jestWidokiem, wczytajTkanke, ramaTkanki, obrazTkanki, gladka } from './tkanka.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -155,6 +156,22 @@ export async function ziarno() {
   const hot = new Set();
   let tryb = 'sieci', wybor = null, hotReg = 0, hotPlat = '', hotPar = -1;
   const widoki = [];
+  // widok (jego słowa, 2026-12-22: *default / anatomical / mri*): '' to rysunek Atlasu, `anatomia` i `mri` podkładają pod te same cięcia
+  // tkankę albo skan (`tkanka.js`). Tryb mówi, co zaznacza klik, a widok, na czym: w obu nowych widokach stoi sam obraz, a zaznaczenie
+  // i wskazane miejsce mają obrys, więc tkanka pod nim zostaje widoczna
+  let widok = '';
+  // przełącznik widoku odpowiada od pierwszej chwili: klik przed wczytaniem objętości czeka na nią (audyt 2026-12-22)
+  const guzikiWidoku = [...document.querySelectorAll('.at-widok button')];
+  const PODPISY = new Map(guzikiWidoku.map((b) => [b, b.dataset.podpis])), wAdresie = new URLSearchParams(location.search).get('widok') || '';
+  let chceWidok = jestWidokiem(wAdresie) ? wAdresie : '', zmienWidok = null, tBledu = 0;
+  const wcisnij = (w, czeka) => guzikiWidoku.forEach((b) => { const ten = b.dataset.widok === w; b.setAttribute('aria-pressed', String(ten)); if (ten && czeka) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); });
+  if (chceWidok) wcisnij(chceWidok, true);
+  guzikiWidoku.forEach((b) => {
+    let t = 0;
+    b.addEventListener('click', () => { if (b.dataset.widok === chceWidok) return; if (zmienWidok) zmienWidok(b.dataset.widok); else { chceWidok = b.dataset.widok; wcisnij(chceWidok, true); } });
+    // palec nie ma wskazania, więc stuknięcie pokazuje na chwilę, co to za obraz
+    b.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') return; guzikiWidoku.forEach((x) => x.classList.remove('at-pokaz')); b.classList.add('at-pokaz'); clearTimeout(t); t = setTimeout(() => b.classList.remove('at-pokaz'), 2600); });
+  });
   // tryb Połączenia: parcele i ich połączenia wczytują się przy pierwszym wejściu w tryb (`polaczenia.js`)
   const POL_URL = mozg.dataset.polaczenia || '';
   const czekaWl = new Set();
@@ -198,7 +215,7 @@ export async function ziarno() {
     requestAnimationFrame(() => {
       const m = czeka[p]; delete czeka[p];
       if (Math.abs(m - v.mm) < 0.01) return;
-      plastry(v, m); uloz(v); wspolnota(v); tagi(); rysuj(v);
+      plastry(v, m); uloz(v); wspolnota(v); tagi(); podloz(v); rysuj(v);
     });
   }
   // współrzędne MNI przekrojów: liczba w podpisie przekroju, którą można wpisać, i adres ?x=…&y=…&z=…, który je zapamiętuje
@@ -503,9 +520,47 @@ export async function ziarno() {
     wspolnota(v);
   }
 
+  // obraz tkanki pod przekrojem: własne płótno, bo skan sięga poza ramkę mózgu, po czaszkę
+  function podloz(v) {
+    if (!widok) { if (v.tk) v.tk.hidden = true; return; }
+    const ram = ramaTkanki(widok, v.zywy, OBJ), r = v.pole.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width) return;
+    if (!v.tk) { v.tk = document.createElement('canvas'); v.tk.className = 'wk-tkanka'; v.tk.setAttribute('aria-hidden', 'true'); v.pole.prepend(v.tk); }
+    v.tk.hidden = false;
+    ['left', 'top', 'width', 'height'].forEach((q, i) => { v.tk.style[q] = (ram[i] / (i % 2 ? v.VH : v.VW) * 100).toFixed(3) + '%'; });
+    const W = Math.round(ram[2] / v.VW * r.width * dpr), H = Math.round(ram[3] / v.VH * r.height * dpr);
+    const o = obrazTkanki(widok, v.zywy, v.mm, v.zywy, () => podloz(v));
+    if (!o || v.tkKlucz === o.klucz + W) return;
+    v.tkKlucz = o.klucz + W;
+    if (v.tk.width !== W || v.tk.height !== H) { v.tk.width = W; v.tk.height = H; }
+    const g = v.tk.getContext('2d');
+    g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(o.im, 0, 0, W, H);
+  }
+  // obrysy w widokach tkanki: zaznaczenie i wskazane miejsce w swojej barwie, na ciemnej obwódce, bo złoto na jasnej istocie białej ginęło
+  function obrysy(v, g) {
+    const L = v.FW * v.FH, px = Math.min(2, devicePixelRatio || 1) / v.skala, wp = wybranaPar(), co = [];
+    const reg = (n, kol) => { if (n) co.push(['r' + n, (i) => wprost(v.reg.v[i], n), kol]); };
+    const siec = (kod, kol) => { const n = NETS.indexOf(kod); if (n >= 0 && n < N) co.push(['s' + n, (i) => v.kora[i] > 0 && (v.lab[i] === n + 1 || v.rdzen[n][i] > 0.4), kol]); };
+    if (tryb === 'polaczenia') { if (v.par) { if (wp >= 0) co.push(['p' + wp, (i) => v.par[i] - 1 === wp, ZLOTE]); else if (hotPar >= 0) co.push(['p' + hotPar, (i) => v.par[i] - 1 === hotPar, BIALE]); } }
+    else if (tryb === 'platy') for (const p of new Set([hotPlat, wybor && wybor.typ === 'plat' ? wybor.p : ''])) { if (p) { const j = PLATY.indexOf(p) + 1; co.push(['l' + j, (i) => v.pl[i] === j, PLAT_KOL[p]]); } }
+    else if (tryb === 'obszary') { const n = wybor && wybor.typ === 'obszar' ? wybor.n : 0; if (hotReg !== n) reg(hotReg, BIALE); reg(n, ZLOTE); }
+    else new Set([...(wybor ? LIT : []), ...hot]).forEach((kod) => siec(kod, KOL[kod]));
+    if (v.obrysyMm !== v.mm) { v.obrysyMm = v.mm; v.obrysyM = new Map(); }
+    g.save(); g.setTransform(v.skala, 0, 0, v.skala, 0, 0); g.lineJoin = g.lineCap = 'round';
+    for (const [klucz, jest, kol] of co) {
+      if (!v.obrysyM.has(klucz)) { const f = gladka(jest, v.FW, v.FH); v.obrysyM.set(klucz, f ? new Path2D(kontur(f, v.FW, v.FH, 0.5, OBJ.krok)) : null); }
+      const d = v.obrysyM.get(klucz);
+      if (!d) continue;
+      g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 3.4 * px; g.stroke(d);
+      g.strokeStyle = kol; g.lineWidth = 1.5 * px; g.stroke(d);
+    }
+    g.restore();
+  }
+
   function rysuj(v) {
     const g = v.cv.getContext('2d');
     g.clearRect(0, 0, v.cv.width, v.cv.height);
+    if (widok) { obrysy(v, g); partnerzy(v, g); return; }
     const rr = PROMIEN * Math.min(2, devicePixelRatio || 1);
     const wybranyReg = wybor && wybor.typ === 'obszar' ? wybor.n : 0, wybranyPlat = wybor && wybor.typ === 'plat' ? wybor.p : '';
     const grupy = new Map(), wp = wybranaPar();
@@ -546,6 +601,10 @@ export async function ziarno() {
       g.fill();
     }
     g.globalAlpha = 1;
+    partnerzy(v, g);
+  }
+  function partnerzy(v, g) {
+    const wp = wybranaPar();
     // partnerzy włókien zaznaczonej parceli: cienki biały obrys ich miejsc w przekroju (obwódka każdego ziarna zalewała przekrój bielą)
     if (tryb === 'polaczenia' && wp >= 0 && v.par) {
       // plik włókien parceli dokłada partnerów, których macierz nie ma; przekroje rysują się od nowa, kiedy przyjdzie
@@ -755,7 +814,8 @@ export async function ziarno() {
     const wp = wybor && wybor.typ === 'plat' ? wybor.p : '';
     mozg.querySelectorAll('.wk-nl').forEach((t) => {
       const plat = t.classList.contains('wk-nl-plat');
-      t.style.display = (plat ? tryb === 'platy' && (!wp || t.dataset.k === wp) : tryb === 'sieci' && LIT.has(t.dataset.k)) ? '' : 'none';
+      // na tkance znacznik nazywa tylko zaznaczenie, bo bez niego żadna sieć ani płat nie ma tam barwy
+      t.style.display = (!widok || wybor) && (plat ? tryb === 'platy' && (!wp || t.dataset.k === wp) : tryb === 'sieci' && LIT.has(t.dataset.k)) ? '' : 'none';
     });
   }
   function panel() {
@@ -1074,9 +1134,49 @@ export async function ziarno() {
   }
   rysujWszystko();
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => { widoki.forEach((v) => { uloz(v); if (v.zywy) etykietyPrzekroju(v); }); tagi(); rysujWszystko(); });
+    const ro = new ResizeObserver(() => { widoki.forEach((v) => { uloz(v); if (v.zywy) etykietyPrzekroju(v); podloz(v); }); tagi(); rysujWszystko(); });
     widoki.forEach((v) => ro.observe(v.pole));
   }
+  // przełącznik widoku: cięcia i zaznaczenie zostają, zmienia się obraz pod nimi; adres niesie widok, więc link otwiera to samo.
+  // Cały mózg nie ma ściany, na której obraz mógłby stanąć, więc wejście w widok bez żadnego cięcia otwiera go w miejscu przekroju
+  // strzałkowego, a powrót do rysunku zamyka go, jeśli nikt tego cięcia nie ruszył
+  let otwarte = '';
+  const pudlo = () => JSON.stringify(mozg.__pudlo || null);
+  const bezBledu = () => { clearTimeout(tBledu); PODPISY.forEach((p, b) => { if (b.dataset.podpis !== p) { b.dataset.podpis = p; b.classList.remove('at-pokaz'); } }); };
+  function otworz() {
+    const P = mozg.__pudlo;
+    if (!P || Object.values(P.tnie).flat().some(Boolean)) return;
+    doPunktu(ciecieMM('strzalkowy'), ciecieMM('czolowy'), ciecieMM('poziomy'));
+    otwarte = pudlo();
+  }
+  // ↻ i dwuklik zdejmują cięcia, a widok tkanki otwiera mózg z powrotem w miejscu startowym
+  mozg.addEventListener('atlas-start', () => setTimeout(() => { if (widok) otworz(); }, 0));
+  async function ustawWidok(w, bezAdresu) {
+    if (!vol) return;
+    chceWidok = w;
+    wcisnij(w, true);
+    if (w) {
+      try { await wczytajTkanke(w); } catch (e) {
+        if (chceWidok !== w) return;
+        const b = guzikiWidoku.find((x) => x.dataset.widok === w);
+        ustawWidok(widok);
+        if (b) { bezBledu(); b.dataset.podpis = 'obraz się nie wczytał, spróbuj jeszcze raz'; b.classList.add('at-pokaz'); tBledu = setTimeout(bezBledu, 4000); }
+        return;
+      }
+    }
+    if (chceWidok !== w) return;
+    wcisnij(w, false);
+    bezBledu();
+    widok = w;
+    if (w) mozg.dataset.widok = w; else delete mozg.dataset.widok;
+    if (!bezAdresu) { const q = new URLSearchParams(location.search); if (w) q.set('widok', w); else q.delete('widok'); const n = q.toString(); history.replaceState(history.state, '', location.pathname + (n ? '?' + n : '') + location.hash); }
+    if (w) otworz();
+    else if (otwarte) { if (otwarte === pudlo()) mozg.dispatchEvent(new CustomEvent('atlas-zamknij')); otwarte = ''; }
+    widoki.forEach(podloz); tagi(); rysujWszystko();
+    mozg.dispatchEvent(new CustomEvent('atlas-widok'));
+  }
+  zmienWidok = ustawWidok;
+  if (chceWidok || wAdresie) ustawWidok(chceWidok, chceWidok === wAdresie);
 
   let palec = false;
   widoki.forEach((v) => {
@@ -1106,7 +1206,7 @@ export async function ziarno() {
   }
   const r3 = los(11);
   setInterval(() => {
-    if (!widac || document.hidden || tryb !== 'sieci') return; // w trybie obszarów kolor ziarna nie zależy od sieci, więc płótno stoi
+    if (!widac || document.hidden || widok || tryb !== 'sieci') return; // w trybie obszarów kolor ziarna nie zależy od sieci, więc płótno stoi
     for (const v of widoki) for (const z of v.ziarna) if (z.k && r3() < ZMIANA) losuj(v, z, r3);
     if (ostatni && !ostatni.palec) {
       // lista pod nieruchomym wskaźnikiem nadąża za wagami; po stuknięciu stoi

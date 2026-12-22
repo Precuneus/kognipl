@@ -11,11 +11,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { rozpakuj } from './zgodnosc.js';
+import { ramaTkanki, obrazTkanki, gladka } from './tkanka.js';
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
 const ZLOTE = '#f0c060'; // zaznaczony obszar
+const TKANKOWY = { anatomia: '#6b5a5b', mri: '#56534e' }; // powierzchnia w widokach Anatomia i MRI
 
 async function gz(url) {
   const r = await fetch(url);
@@ -293,7 +295,8 @@ export async function mozg3d(el) {
   const gg = new THREE.BufferGeometry();
   gg.setAttribute('position', new THREE.BufferAttribute(gp, 3));
   gg.setAttribute('color', new THREE.BufferAttribute(gc, 3));
-  scene.add(new THREE.Points(gg, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, clippingPlanes: plaszczyzny, clipIntersection: false })));
+  const ziarnaP = new THREE.Points(gg, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, clippingPlanes: plaszczyzny, clipIntersection: false }));
+  scene.add(ziarnaP);
   const ziaIdx = [0, 1, 2, 3].map((s) => {
     const z = [];
     // ziarno tylko na punktach, które trójkąty stanu biorą, więc okruch nie zostawia po sobie kropek
@@ -344,7 +347,7 @@ export async function mozg3d(el) {
     // fullscreen, set every interface button to a single row at the top*)
     const rzadGora = blokAtlasu.querySelector('.at-przyciski');
     // chipy przypiętych struktur idą z nimi, na końcu rzędu (przegląd 2026-12-13: *every interface button*)
-    const PRZ = ['.at-3d-start', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-pelny-ekran', '.at-staly'].map((q) => el.querySelector(q)).concat(blokAtlasu.querySelector('.at-przypiete')).filter(Boolean);
+    const PRZ = ['.at-widok', '.at-3d-start', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-pelny-ekran', '.at-staly'].map((q) => el.querySelector(q)).concat(blokAtlasu.querySelector('.at-przypiete')).filter(Boolean);
     const domy = PRZ.map((b) => [b.parentNode, b.nextSibling]);
     const przenies = (tak) => {
       if (!rzadGora || tak === !rzadGora.hidden) return;
@@ -388,10 +391,12 @@ export async function mozg3d(el) {
   const kol = new THREE.Color(), kol2 = new THREE.Color(), ciem = new THREE.Color(CIEMNY), szary = new THREE.Color(SZARY), zloto = new THREE.Color(ZLOTE), blade = new THREE.Color(ZLOTE).lerp(new THREE.Color(SZARY), 0.55), jasny = new THREE.Color('#bdb5a6');
   // sieci punktu, kiedy świeci któraś z nich: miejsce, które świecąca sieć dzieli z inną, świeci kolorem każdej swojej sieci, jak
   // ziarno na rysunkach
-  const swieci = (y) => (y && FAM[y - 1].some((k) => stan.lit.has(k)) ? FAM[y - 1] : []);
+  // w widokach Anatomia i MRI barwę ma tylko zaznaczenie, a reszta powierzchni jest jednolita, bo obraz stoi na ścianach cięć
+  const swieci = (y) => (widok() && !stan.zaz ? [] : y && FAM[y - 1].some((k) => stan.lit.has(k)) ? FAM[y - 1] : []);
   const krem = new THREE.Color(KREM);
   function koloruj() {
-    const pol = stan.tryb === 'polaczenia', sel = stan.parcela;
+    const pol = stan.tryb === 'polaczenia', sel = stan.parcela, tk = widok();
+    ciem.set(tk ? TKANKOWY[tk] : CIEMNY); ziarnaP.visible = !tk;
     for (let i = 0; i < nv; i++) {
       if (pol) {
         // parcela zaznaczona złotem, reszta w ciepłej bieli tym jaśniejszej, im bliżej jej aktywność idzie z zaznaczoną; bez zaznaczenia
@@ -402,7 +407,7 @@ export async function mozg3d(el) {
         else kol.copy(p === stan.hotPar ? szary : ciem);
       } else if (stan.tryb === 'platy') {
         const p = platPola(allen[i]), hp = stan.hot && REG[stan.hot - 1] ? REG[stan.hot - 1][2] : '';
-        if (p && (!stan.plat || p === stan.plat || p === hp)) kol.set(PLAT_KOL[p]).lerp(ciem, 0.55); else kol.copy(ciem);
+        if (p && ((!stan.plat && !tk) || p === stan.plat || p === hp)) kol.set(PLAT_KOL[p]).lerp(ciem, 0.55); else kol.copy(ciem);
       } else if (stan.tryb === 'obszary') {
         const zaz = stan.obszar && trafia(A2R[allen[i]], stan.obszar);
         if (zaz) kol.copy(zloto).lerp(ciem, wprost(A2R[allen[i]], stan.obszar) ? 0.45 : 0.78); else if (stan.hot && trafia(A2R[allen[i]], stan.hot)) kol.copy(szary).lerp(ciem, 0.35); else kol.copy(ciem);
@@ -463,6 +468,7 @@ export async function mozg3d(el) {
     for (let i = 0; i < NV; i++) if (kto[i] && vol[fA + i] === HWM) MASKA_HWM[i] = kto[i];
     return MASKA_HWM;
   }
+  const widok = () => siatka.dataset.widok || '';
   function obraz(p, mm, id) {
     const T = plaster(vol, O, 0, p, mm), B = plaster(vol, O, 1, p, mm), A = plaster(vol, O, 2, p, mm), Y = plaster(vol, O, 3, p, mm);
     // ściana przy linii środkowej bierze parcele półkuli, którą cięcie zostawia: cięcie od lewej zostawia prawą (przegląd 2026-12-15)
@@ -549,6 +555,8 @@ export async function mozg3d(el) {
     let c0 = T.W, c1 = -1, r0 = T.H, r1 = -1;
     for (let i = 0; i < T.v.length; i++) if (A.v[i] || Y.v[i]) { const x = i % T.W, y = (i / T.W) | 0; if (x < c0) c0 = x; if (x > c1) c1 = x; if (y < r0) r0 = y; if (y > r1) r1 = y; }
     plastry[id].bb = c1 < 0 ? null : [Math.max(0, c0 - 1) / T.W, Math.min(T.W, c1 + 2) / T.W, 1 - Math.min(T.H, r1 + 2) / T.H, 1 - Math.max(0, r0 - 1) / T.H];
+    const tk = widok();
+    if (tk) { polozTkanke(g, tk, { T, A, Y, B, PAR, K }, p, mm, id); return tekstura(cv); }
     for (let i = 0; i < T.v.length; i++) {
       const kom = T.v[i] <= 127 && (RODZAJ[A.v[i]] === 'komora' || K[i]);
       if (T.v[i] > 127 || kom) { g.fillStyle = kom ? '#100e0b' : '#1b1813'; g.fillRect((i % T.W) * S, Math.floor(i / T.W) * S, S + 1, S + 1); }
@@ -606,8 +614,56 @@ export async function mozg3d(el) {
       for (let i = 0; i < PAR.length; i++) m[i] = PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1) ? 1 : 0;
       g.strokeStyle = BIALE; g.lineWidth = 1.6 / S; g.stroke(new Path2D(kontur(m, T.W, T.H, 0.5)));
     }
-    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
-    return tx;
+    return tekstura(cv);
+  }
+  const tekstura = (cv) => { const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; };
+  // ściana cięcia w widokach Anatomia i MRI: obraz tkanki przycięty do mózgu, na nim obrys zaznaczenia, jak w płaskich przekrojach. Skan
+  // idzie po brzeg mózgu, bez czaszki; mózg z BigBrain ma własne zakręty, więc dostaje 3 mm zapasu, chyba że móżdżek albo pień są schowane
+  function polozTkanke(g, tk, { T, A, Y, B, PAR, K }, p, mm, id) {
+    const S = 8, W = T.W, H = T.H, mk = S / k;
+    // brzeg mózgu liczony cztery razy gęściej niż pole objętości, bo w jej polach co 1,5 mm szedł schodkami; ciemne tło zamyka ścianę tam,
+    // gdzie obraz ma bruzdę albo komorę
+    const zapas = tk === 'anatomia' && !bezMozdzku && !bezPnia ? 2 : 0, R = 4, w4 = W * R, h4 = H * R, pelne = new Uint8Array(W * H), pol = new Float32Array(W * H);
+    for (let i = 0; i < pelne.length; i++) if (T.v[i] > 127 || K[i] || RODZAJ[A.v[i]] === 'komora') {
+      const x = i % W, y = (i / W) | 0;
+      for (let dy = -zapas; dy <= zapas; dy++) for (let dx = -zapas; dx <= zapas; dx++) { const xx = x + dx, yy = y + dy; if (dx * dx + dy * dy <= zapas * zapas + 1 && xx >= 0 && yy >= 0 && xx < W && yy < H) pelne[yy * W + xx] = 1; }
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) { s += pelne[yy * W + xx]; n++; } } pol[y * W + x] = s / n; }
+    const m = document.createElement('canvas'); m.width = w4; m.height = h4;
+    const mg = m.getContext('2d'), im = mg.createImageData(w4, h4);
+    for (let y = 0; y < h4; y++) for (let x = 0; x < w4; x++) {
+      const u = Math.max(0, Math.min(W - 1.001, (x + 0.5) / R - 0.5)), v = Math.max(0, Math.min(H - 1.001, (y + 0.5) / R - 0.5)), a = u | 0, b = v | 0, fu = u - a, fv = v - b, j = b * W + a, i = (y * w4 + x) * 4;
+      const f = (pol[j] * (1 - fu) + pol[j + 1] * fu) * (1 - fv) + (pol[j + W] * (1 - fu) + pol[j + W + 1] * fu) * fv;
+      im.data[i] = 18; im.data[i + 1] = 16; im.data[i + 2] = 12; im.data[i + 3] = Math.max(0, Math.min(255, (f - 0.42) * 1600));
+    }
+    mg.putImageData(im, 0, 0);
+    g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, W * S, H * S);
+    const o = obrazTkanki(tk, p, mm, id, () => { if (widok() === tk) { postawLico(id[0], Number(id[1]), true); rysuj(); } }, id === 'x0');
+    if (o) {
+      const warstwa = document.createElement('canvas'); warstwa.width = W * S; warstwa.height = H * S;
+      const h = warstwa.getContext('2d'), ram = ramaTkanki(tk, p, O);
+      h.imageSmoothingQuality = 'high'; h.drawImage(o.im, ram[0] * mk, ram[1] * mk, ram[2] * mk, ram[3] * mk);
+      h.globalCompositeOperation = 'destination-in'; h.drawImage(m, 0, 0, W * S, H * S);
+      g.drawImage(warstwa, 0, 0);
+    }
+    const co = [], kora = (i) => B.v[i] < 128 && RODZAJ[A.v[i]] === 'kora';
+    if (stan.tryb === 'polaczenia') { if (PAR && stan.parcela >= 0) co.push([(i) => PAR[i] - 1 === stan.parcela, ZLOTE]); }
+    else if (stan.tryb === 'platy') { if (stan.plat) co.push([(i) => kora(i) && platPola(A.v[i]) === stan.plat, PLAT_KOL[stan.plat]]); }
+    else if (stan.tryb === 'obszary') { if (stan.obszar) co.push([(i) => T.v[i] > 127 && RODZAJ[A.v[i]] !== 'komora' && wprost(A2R[A.v[i]], stan.obszar), ZLOTE]); }
+    else if (stan.zaz) stan.lit.forEach((kod) => co.push([(i) => kora(i) && Y.v[i] && FAM[Y.v[i] - 1].includes(kod), KOL[kod]]));
+    g.save(); g.setTransform(S, 0, 0, S, 0, 0); g.lineJoin = g.lineCap = 'round';
+    for (const [jest, kolor] of co) {
+      const f = gladka(jest, W, H);
+      if (!f) continue;
+      const d = new Path2D(kontur(f, W, H, 0.5));
+      g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / S; g.stroke(d);
+      g.strokeStyle = kolor; g.lineWidth = 2.6 / S; g.stroke(d);
+    }
+    if (stan.tryb === 'polaczenia' && stan.parcela >= 0 && PAR) {
+      const f = gladka((i) => PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1), W, H);
+      if (f) { g.strokeStyle = BIALE; g.lineWidth = 1.6 / S; g.stroke(new Path2D(kontur(f, W, H, 0.5))); }
+    }
+    g.restore();
   }
   // ściana cięcia: przekrój w miejscu gałki, na szerokość tego, co z mózgu zostało na dwóch pozostałych osiach; obraz ściany liczy się
   // na nowo tylko wtedy, kiedy jej gałka się ruszyła albo zmieniło się zaznaczenie, a ruch innej osi przycina tylko jej ramę
@@ -685,7 +741,8 @@ export async function mozg3d(el) {
     const g = gl ? gl.getBoundingClientRect() : rs, kr = kol ? kol.getBoundingClientRect() : null;
     // pas nad mózgiem, pod nim i z prawej trzyma suwaki cięć, a lewy brzeg zostawia miejsce na ↻ i nazwę przodu
     const prawo = kr && kr.width ? rs.right - kr.left + 28 + 84 : rs.right - g.right;
-    return [56, Math.max(0, prawo), 60, Math.max(0, g.left - rs.left + 56)];
+    // 74 px u góry, bo nad torem lewa–prawa stoi przełącznik widoku (2026-12-22)
+    return [74, Math.max(0, prawo), 60, Math.max(0, g.left - rs.left + 56)];
   };
   // poniżej 1000 px mózg wypełnia ramkę między pasami suwaków: kamera mierzy obrys powierzchni na ekranie i odsuwa się, aż zajmie pole
   // bez 4% marginesu (jego słowa, 2026-11-13: *too small on the vertical view*). Mózg obraca się w miejscu (jego słowa, 2026-11-19: *the
@@ -978,13 +1035,14 @@ export async function mozg3d(el) {
   const zStanu = (d) => {
     if (!d) return;
     stan.tryb = d.tryb || stan.tryb;
-    stan.lit = new Set(d.lit || []);
+    stan.lit = new Set(d.lit || []); stan.zaz = !!d.wybor;
     stan.obszar = d.wybor && d.wybor.typ === 'obszar' ? d.wybor.n : 0;
     stan.plat = d.wybor && d.wybor.typ === 'plat' ? d.wybor.p : '';
     stan.parcela = d.wybor && d.wybor.typ === 'parcela' ? d.wybor.k : -1;
     if (stan.tryb === 'polaczenia') zPolaczeniami();
   };
   zStanu(siatka.__stan);
+  siatka.addEventListener('atlas-widok', () => { zamknij(); wszystko(); });
   siatka.addEventListener('atlas-wybor', (e) => {
     // inny widok albo zdjęte zaznaczenie chowa nazwę części, bo nazywała coś, czego już nie ma (przegląd 2026-11-11)
     const byl = stan.tryb;

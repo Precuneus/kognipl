@@ -51,9 +51,11 @@ export function ciecia(siatka) {
     const vb = o.fig.viewBox.baseVal, W = vb.width, H = vb.height;
     const [c0, c1, l0, l1] = o.linie.children;
     // miejsce na przekroju: z w dół od góry ramki, x od lewej, y od przodu; każda gałka zaciemnia odcinek od swojego końca toru do siebie
+    // skan w widoku MRI sięga po czaszkę, 14 mm za ramkę, więc cień odciętej części też
+    const Z = siatka.dataset.widok === 'mri' ? 14 : 0;
     const m = o.os === 'z' ? (v) => Math.max(0, Math.min(H, zTop - v)) : (v) => Math.max(0, Math.min(W, o.os === 'x' ? v - x0 : yTop - v));
     const E = [m(o.a), m(o.b)], P = [m(mm(o, o.t[0])), m(mm(o, o.t[1]))], tnie = [o.t[0] > 0.0005, o.t[1] < 0.9995];
-    [c0, c1].forEach((c, i) => { const u = Math.min(E[i], P[i]), d = Math.abs(E[i] - P[i]); if (o.os === 'z') ust(c, 0, u, W, d); else ust(c, u, 0, d, H); });
+    [c0, c1].forEach((c, i) => { const zew = tnie[i] ? Z : 0, u = Math.min(E[i], P[i]) - (E[i] < P[i] ? zew : 0), d = Math.abs(E[i] - P[i]) + zew; if (o.os === 'z') ust(c, -Z, u, W + 2 * Z, d); else ust(c, u, -Z, d, H + 2 * Z); });
     [l0, l1].forEach((l, i) => { if (o.os === 'z') lin(l, 0, P[i], W, P[i], tnie[i]); else lin(l, P[i], 0, P[i], H, tnie[i]); });
   }
   const ust = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', Math.max(0, w)); r.setAttribute('height', Math.max(0, h)); };
@@ -156,6 +158,13 @@ export function ciecia(siatka) {
     if (OS.y) { OS.y.t = [0, 1]; rysuj(OS.y); }
     oglos();
   });
+  // powrót z widoku tkanki do rysunku zamyka cięcie, które widok otworzył, a przekroje zostają w swoich miejscach (audyt 2026-12-22: wracały
+  // na miejsca startowe i mijały zaznaczony obszar)
+  siatka.addEventListener('atlas-zamknij', () => {
+    const o = OS.x;
+    if (!o) return;
+    o.t = [0, 1]; rysuj(o); oglos();
+  });
   // widok startowy (↻, dwuklik) to cały mózg: cięcia wracają na końce torów, a przekroje na miejsca startowe
   siatka.addEventListener('atlas-start', () => {
     for (const os in OS) {
@@ -193,5 +202,6 @@ export function ciecia(siatka) {
   };
   skaluj();
   new ResizeObserver(skaluj).observe(glowny);
+  siatka.addEventListener('atlas-widok', () => { for (const os in OS) linie(OS[os]); });
   oglos();
 }
