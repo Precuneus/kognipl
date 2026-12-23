@@ -2,7 +2,7 @@
 tytuł: Predykcja
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'W spójnej kognitywistyce predykcja zachodzi w każdej komórce mózgu, więc dotyczy wszystkich sieci naraz.'
 ryciny:

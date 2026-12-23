@@ -2,7 +2,7 @@
 tytuł: Wzmocnienie błędu predykcyjnego
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'W kodowaniu predykcyjnym wzmocnienie dotyczy komórek w obszarach kory, a acetylocholina, kandydatka na jego regulator, dociera do kory z jąder przodomózgowia podstawnego (Feldman i Friston 2010)<!--[s:feldman2010-acetylcholine-basal-forebrain]-->. W spójnej kognitywistyce predykcja zachodzi w każdej komórce, więc wzmocnienie błędu predykcyjnego dotyczy wszystkich sieci naraz.'
 ryciny: []

@@ -55,7 +55,7 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     (function() {
       var bez = false;
       try { bez = localStorage.getItem('kogni-licznik') === 'bez'; } catch (e) {}
-      if (bez) return;
+      if (bez || !/(^|\.)kogni\.pl$/.test(location.hostname)) return;   // podgląd na innym adresie nie jest odwiedziną
       var u = 'https://stats.kogni.pl/';
       _paq.push(['requireCookieConsent']);
       _paq.push(['setCustomUrl', location.origin + location.pathname]);

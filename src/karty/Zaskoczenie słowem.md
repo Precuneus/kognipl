@@ -3,7 +3,7 @@ tytuł: Zaskoczenie słowem
 dyscyplina: psychologia
 rodziny:
 - '[[Rozumienie i czytanie]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: VAN
   powód: 'Lektor w pociągu zapowiada inną stację, niż się spodziewasz, i podnosisz głowę znad książki. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie otoczenia oraz położenia i ruchu ciała, dociera aż do sieci brzusznej uwagi. Według Corbetty i Shulmana sieć ta, obejmująca korę skroniowo-ciemieniową i dolną korę czołową, głównie prawej półkuli, wykrywa bodźce ważne dla zachowania, zwłaszcza niespodziewane (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]-->.'

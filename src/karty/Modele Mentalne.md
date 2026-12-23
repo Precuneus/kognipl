@@ -2,7 +2,7 @@
 tytuł: Modele Mentalne
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'Modele Mentalne kształtują się w każdej sieci mózgu, od sieci wzrokowej po sieć domyślną.'
 ryciny: []

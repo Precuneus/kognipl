@@ -3,7 +3,7 @@ tytuł: Zaskoczenie
 tytuł_strony: "Zaskoczenie i błąd predykcyjny"
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: VAN
   powód: 'Coś nagle przerywa Twój plan. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie otoczenia oraz położenia i ruchu ciała, dociera aż do sieci brzusznej uwagi, a aktywność tej sieci to prawdopodobnie predykcja skutków błędu predykcyjnego dla Twojego planu.'

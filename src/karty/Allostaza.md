@@ -2,7 +2,7 @@
 tytuł: Allostaza
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 - '[[Interocepcja]]'
 - '[[Fizjologia i zdrowie ciała]]'
 sieci:

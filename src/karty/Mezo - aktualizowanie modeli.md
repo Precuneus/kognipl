@@ -5,7 +5,7 @@ rodziny:
 - '[[Umysły innych]]'
 - '[[Uczenie ze wzmocnieniem]]'
 - '[[Wprawa i ekspertyza]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: VAN
   powód: 'Coś niespodziewanego przerywa Twój plan. To aktywność sieci brzusznej uwagi, czyli skrzyżowania skroniowo-ciemieniowego i dolnej kory czołowej. Według Corbetty i Shulmana ta sieć działa jak bezpiecznik. Przerywa bieżący wybór sieci grzbietowej uwagi, gdy wykryje bodziec istotny, zwłaszcza wyrazisty albo niespodziewany (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]--><!--[s:corbetta2002-circuit-breaker-proposal]-->. W spójnej kognitywistyce ta aktywność to prawdopodobnie predykcja skutków tego, co przerwało Twój plan.'

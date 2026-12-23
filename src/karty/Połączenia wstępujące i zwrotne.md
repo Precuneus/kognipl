@@ -3,7 +3,7 @@ tytuł: Połączenia wstępujące i zwrotne
 dyscyplina: biologia
 rodziny:
 - '[[Anatomia mózgu]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'Połączenia wstępujące i zwrotne łączą obszary kory w każdej sieci, więc dotyczą wszystkich sieci naraz. Regułę ich warstw Markov i współpracownicy podsumowują dla obszarów wzrokowych makaka blisko pierwszorzędowej kory wzrokowej (V1) (Markov i in. 2014)<!--[s:markov2014-supragranular-ff-infragranular-fb]-->.'
 obszary:

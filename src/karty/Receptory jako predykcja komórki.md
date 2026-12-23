@@ -4,7 +4,7 @@ dyscyplina: biologia
 rodziny:
 - '[[Plastyczność i połączenia]]'
 - '[[Przekaźnictwo synaptyczne]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'Zjawisko dotyczy błony pojedynczej komórki, więc własny zestaw receptorów ma każdy neuron w każdej sieci mózgu.'
 ryciny: []

@@ -28,11 +28,12 @@ const { karta = false } = Astro.props;
 .sz-pudlo{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:100%;box-sizing:border-box;padding:6px;background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:2px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 .sz-pudlo[hidden],.sz ul[hidden],.sz-nic[hidden]{display:none}
 .sz{--sz-dol:0px}html.zgoda-widoczna .sz{--sz-dol:var(--zgoda-h,0px)}   /* lista kończy się nad pytaniem o ciasteczko, dopóki ono stoi */
-.sz ul{margin:0;padding:0;list-style:none;max-height:max(104px,min(508px,calc(100svh - 230px - var(--sz-dol))));overflow:auto;overscroll-behavior:contain}
+.sz ul{margin:0;padding:0;list-style:none;max-height:max(104px,min(536px,calc(100svh - 230px - var(--sz-dol))));overflow:auto;overscroll-behavior:contain}
 .sz [role="option"]{display:block;padding:7px 10px 8px;border-radius:2px;text-decoration:none;color:#e2ddd4}
 .sz [aria-selected="true"]{background:rgba(240,192,96,.17);outline:1px solid rgba(240,192,96,.6);outline-offset:-1px}
 .sz [aria-selected="true"] .sz-n{color:#f0c060}
 .sz-n{display:block;font-size:15px;line-height:1.35}
+.sz-dalej{margin-top:7px;padding-top:7px;border-top:1px solid rgba(180,155,100,.25)}
 .sz-z{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1px;font-size:12.5px;line-height:1.45;color:#a09888}
 .sz [aria-selected="true"] .sz-z{color:#b9b1a3}
 .sz-z b{font-weight:500;color:#e2ddd4}
@@ -56,5 +57,7 @@ const { karta = false } = Astro.props;
   .sz-karta:focus-within input::placeholder{color:#a09888}
   .sz-karta .sz-pudlo{top:44px;left:0;right:0;width:100%}
   .sz ul{max-height:max(104px,min(408px,56svh,calc(100svh - 200px - var(--sz-dol))))}
+  /* nad krajobrazem lista zostawia pod sobą miejsce na karty, które zapaliła */
+  .sz-graf ul{max-height:max(104px,min(300px,34svh))}
 }
 </style>

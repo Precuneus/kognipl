@@ -3,7 +3,7 @@ tytuł: Dopaminowy błąd predykcji nagrody
 dyscyplina: psychologia
 rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: SN
   powód: 'Chce Ci się pić, ale łyk soku nie przynosi ulgi, jaką obejmowała Twoja predykcja, więc zaczyna Cię to niepokoić. W spójnej kognitywistyce to aktywność sieci istotności. Neurony dopaminowe leżą w śródmózgowiu (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->, a według Uddin, Yeo i Sprenga do sieci istotności należą też obszary podkorowe, w tym istota czarna i pole brzuszne nakrywki śródmózgowia (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'

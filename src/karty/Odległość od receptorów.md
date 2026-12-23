@@ -4,7 +4,7 @@ dyscyplina: biologia
 rodziny:
 - '[[Anatomia mózgu]]'
 - '[[Sieci wielkoskalowe]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: VIS
   powód: 'Patrzysz na litery, a bioinformacja z Twoich czopków dociera do pierwszorzędowej kory wzrokowej (V1) po czterech synapsach chemicznych, na komórce dwubiegunowej, na komórce zwojowej, w ciele kolankowatym bocznym wzgórza i w samej V1 (Lam i Ayoub 2025; Chapelle 2025)<!--[s:lam2025-bipolar-link-glutamate]--><!--[s:chapelle2025-rgc-lgn-v1]-->, a V1 należy do rdzenia sieci wzrokowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->.'

@@ -4,7 +4,7 @@ dyscyplina: biologia
 rodziny:
 - '[[Przekaźnictwo synaptyczne]]'
 - '[[Plastyczność i połączenia]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'Zjawisko dotyczy pojedynczej komórki, a regulacja w dół receptorów sprzężonych z białkiem G przebiega w jej wnętrzu, od wciągania receptorów do pęcherzyków po ich rozkład w lizosomach (Rajagopal i Shenoy 2018)<!--[s:rajagopal2018-desensitization-downregulation]-->, więc może zachodzić w neuronach każdej sieci mózgu.'
 ryciny: []

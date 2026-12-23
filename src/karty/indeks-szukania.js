@@ -4,6 +4,7 @@
 import { KARTY, card, segs } from './data.js';
 import { regiony, ALIASY } from './widoki.js';
 import { SLOWA } from './slowa.js';
+import { PIERWSZE, PYTANIA_KART } from './pytania.js';
 
 const plaski = (t) => segs(t).map((s) => s.t).join('');
 const tekstKarty = (k) => k.body.map((b) => plaski(b.t || (b.tab ? b.tab.t : ''))).join(' ') + ' ' + k.nets.map((n) => plaski(n[1])).join(' ');
@@ -35,11 +36,8 @@ const atlas = regiony().filter((r) => !r[1]).map((r) => ({ h: r[0].charAt(0).toU
 export const INDEKS_SZUKANIA = karty.concat(atlas);
 export const TEKSTY = Object.fromEntries(KARTY.map((k) => [k.url, tekstKarty(k).replace(/\s+/g, ' ').trim()]));
 
-// puste pole podsuwa pytania; każde prowadzi do karty, która na nie odpowiada
-export const PYTANIA = [
-  ['Czy mam wolną wolę?', 'Eksperyment Libeta'],
-  ['Skąd wiem, co czujesz?', 'Konstruowanie innych umysłów'],
-  ['Czy sztuczna inteligencja może być świadoma?', 'Świadomość'],
-  ['Gdzie w mózgu jest pamięć?', 'Hipokamp'],
-  ['Czy widzę wszystko, na co patrzę?', 'Ślepota z nieuwagi'],
-].map(([p, h]) => { const k = card(h); return k ? [p, k.h, k.url] : null; }).filter(Boolean);
+// puste pole podsuwa pytania, a przewijanie listy następne; każde prowadzi do karty, która na nie odpowiada (pytania.js)
+Object.keys(PYTANIA_KART).forEach((h) => { if (!card(h)) console.warn('pytania.js: nie ma karty „' + h + '”'); });
+const zKarta = ([p, h]) => { const k = card(h); return k ? [p, k.h, k.url] : null; };
+export const PYTANIA = PIERWSZE.concat(Object.entries(PYTANIA_KART).flatMap(([h, ps]) => ps.map((p) => [p, h]))).map(zKarta).filter(Boolean);
+export const ILE_PIERWSZYCH = PIERWSZE.length;

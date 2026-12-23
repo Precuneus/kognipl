@@ -1,15 +1,36 @@
 ---
-// Wiki otwiera się grafem swoich kart (jego słowo, 2026-12-01: *The first page on the wiki should be a graph, we will design it*);
+// Wiki otwiera się krajobrazem swoich kart (jego słowa, 2026-12-01: *The first page on the wiki should be a graph, we will design it*, 2026-12-23:
+// *i like the direction*, na krajobraz według odległości od receptorów, zamiast pierścienia rodzin);
 // indeks kart stoi pod nim, nic więcej (2026-12-01). Dane liczy graf.js przy budowaniu, z samych kart.
 import { GRAF } from '../karty/graf.js';
 import SzukajWiki from './SzukajWiki.astro';
 ---
 <section class="gw">
   <SzukajWiki />
-  <svg class="gw-svg" role="img" aria-label="Mapa kart wiki"></svg>
+  <div class="gw-rama">
+    <svg class="gw-tlo" aria-hidden="true">
+      <defs>
+        <linearGradient id="gw-fiz" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8577b3" stop-opacity="0" /><stop offset="1" stop-color="#8577b3" stop-opacity=".16" /></linearGradient>
+        <linearGradient id="gw-soc" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8fa274" stop-opacity="0" /><stop offset="1" stop-color="#8fa274" stop-opacity=".13" /></linearGradient>
+        <linearGradient id="gw-bio" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6585b0" stop-opacity="0" /><stop offset="1" stop-color="#6585b0" stop-opacity=".16" /></linearGradient>
+        <linearGradient id="gw-obrys" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0c060" stop-opacity=".26" /><stop offset="1" stop-color="#f0c060" stop-opacity="0" /></linearGradient>
+        <linearGradient id="gw-lad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5f9a96" stop-opacity=".06" /><stop offset="1" stop-color="#5f9a96" stop-opacity="0" /></linearGradient>
+        <clipPath id="gw-okno"><path /></clipPath>
+      </defs>
+    </svg>
+    <svg class="gw-svg" role="group" aria-label="Krajobraz kart wiki według odległości od receptorów. Te same karty wymienia indeks pod nim."></svg>
+  </div>
   <div class="gw-tip" hidden></div>
   <div class="gw-nazwa" hidden aria-hidden="true"></div>
+  <div class="td gw-td" role="dialog" aria-label="Karta" hidden>
+    <button type="button" class="td-x" aria-label="Zamknij">×</button>
+    <p class="td-t"></p>
+    <p class="td-p"></p>
+    <p class="gw-lacz" hidden></p>
+    <p class="td-cta"><a class="td-a" href="#">Otwórz kartę</a></p>
+  </div>
   <div class="gw-ster">
+    <button type="button" class="gw-b gw-cala" data-z="cala" aria-label="Cały krajobraz">↻</button>
     <button type="button" class="gw-b" data-z="in" aria-label="Przybliż">+</button>
     <button type="button" class="gw-b" data-z="out" aria-label="Oddal">−</button>
   </div>
@@ -27,35 +48,55 @@ import SzukajWiki from './SzukajWiki.astro';
 /* graf zajmuje cały pierwszy ekran pod nagłówkiem, od brzegu do brzegu (design: use the whole space) */
 /* odstęp od menu, którego litery schodzą poniżej jego pudełka */
 .gw{position:relative;width:100%;height:calc(100svh - 120px);min-height:520px;max-height:1100px;margin:var(--pod-naglowkiem) 0 8px;overflow:hidden}
-.gw-svg{display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gw-rama{position:relative;width:100%;height:100%}
+.gw-svg,.gw-tlo{display:block;width:100%;height:100%}
+/* krainy wyłaniają się z ciemności strony, bez krawędzi */
+.gw-tlo{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 90px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(180deg,transparent,#000 90px,#000 calc(100% - 46px),transparent)}
+.gw-svg{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gw.gw-blisko .gw-svg{touch-action:none;cursor:grab}
-.gw-l{fill:none;stroke:#e2ddd4;stroke-width:.7;vector-effect:non-scaling-stroke}
-.gw-l.on{stroke:#f0c060;stroke-opacity:.8 !important;stroke-width:1.2}
-.gw-fl{fill:none;stroke:#cbb88f;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.gw-hull{stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;cursor:zoom-in}
-.gw-n{cursor:pointer;transition:opacity .15s}.gw-hit{fill:transparent}.gw-wyp{fill-opacity:.7}.gw-nc .gw-wyp{fill-opacity:.5}
-.gw-dim .gw-n{opacity:.16}.gw-dim .gw-n.on{opacity:1}.gw-dim .gw-fl{opacity:.15}.gw-dim .gw-hull{opacity:.3}
+/* ląd: przerywany obrys jak przy każdej nazwanej strukturze (design), od strony światła receptory, a od strony tkanki otwarty, bo Modele
+   Mentalne to predykcje wielu komórek naraz */
+.gw-lad{fill:url(#gw-lad);stroke:url(#gw-obrys);stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.gw-rec{fill:#e2c896;fill-opacity:.62}
+.gw-droga,.gw-dop,.gw-nurt,.gw-grot,.gw-fala{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.gw-droga{stroke:#f0c060;stroke-opacity:.34;stroke-width:1.4}.gw-dop{stroke:#f0c060;stroke-opacity:.2;stroke-width:1.1}.gw-grot{stroke:#f0c060;stroke-opacity:.85;stroke-width:1.6}
+/* nurt nigdy nie ustaje i nie idzie paczkami: gęsty, równy ruch po całej drodze */
+.gw-nurt{stroke:#f0c060;stroke-opacity:.62;stroke-width:2.2;stroke-dasharray:.1 9}.gw-nurt.gw-cienki{stroke-opacity:.34;stroke-width:1.7}
+/* światło: cienkie nitki od całego brzegu ekranu, każda do swojego receptora */
+.gw-fala{stroke-width:1;stroke-opacity:.26}
+.gw-zywe .gw-nurt{animation:gw-nurt 1.5s linear infinite}.gw-zywe .gw-fala{animation:gw-fala 1.8s linear infinite}
+@keyframes gw-nurt{to{stroke-dashoffset:-18.2}}
+@keyframes gw-fala{to{transform:translateX(22px)}}
+.gw-zywe .gw-fala.gw-wgore{animation-name:gw-falaw}@keyframes gw-falaw{to{transform:translateY(-22px)}}
+.gw-dim~.gw-tlo,.gw-dim .gw-tlo{opacity:.5}.gw-tlo{transition:opacity .2s}
+.gw-l{fill:none;stroke:#cbb88f;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.gw-l.on{stroke:#f0c060;stroke-opacity:.6 !important;stroke-width:1.1}.gw-l.gw-ta{stroke-opacity:1 !important;stroke-width:2.4}
+.gw-hull{fill-opacity:.13;stroke-opacity:0;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;cursor:zoom-in}
+.gw-n{cursor:pointer;transition:opacity .15s}.gw-hit{fill:transparent}.gw-wyp{fill-opacity:.7}
+.gw-dim .gw-n{opacity:.2}.gw-dim .gw-n.on{opacity:1}.gw-dim .gw-hull{fill-opacity:.05}
 /* etykieta jak w całym serwisie, ta sama co nazwy na mózgu Atlasu (.wk-nl): Brygada 12 px, ciepła biel na ciemnym, zaokrąglonym polu z cienką ciepłą ramką; rdzeń większy */
-.gw-tag{pointer-events:none}a.gw-tag{pointer-events:all;cursor:pointer}a.gw-tag:hover rect,a.gw-tag:focus-visible rect{stroke:#f0c060}a.gw-tag:focus{outline:none}.gw-tag rect{fill:rgba(14,13,11,.9);stroke:rgba(226,200,150,.45);stroke-width:1}
+.gw-tag{pointer-events:none}a.gw-tag{pointer-events:all;cursor:pointer}a.gw-tag:hover rect{stroke:#f0c060}a.gw-tag:focus-visible rect{stroke:#f0c060;stroke-width:2.5}a.gw-tag:focus{outline:none}.gw-tag rect{fill:rgba(14,13,11,.9);stroke:rgba(226,200,150,.45);stroke-width:1}
 .gw-tag text{fill:#e2ddd4;font-family:Brygada,serif;font-weight:500;font-size:12px}
 /* nazwa rodziny nazywa tkankę, nie kartę: przerywana ramka jak przy każdej nazwanej strukturze (design), więc nie czyta się jak nazwa karty (jego słowa, 2026-12-01: *on the graph its "bol i placebo", while on the card its just efekt placebo*) */
 .gw-fam{pointer-events:all;cursor:zoom-in}.gw-fam rect{stroke-dasharray:3 2}.gw-fam.on rect{stroke:#f0c060}
-/* nitka od nazwy rodziny do jej tkanki: daleka etykieta dostaje cienką linię (design) */
-.gw-lead line{stroke:rgba(203,184,143,.42);stroke-width:.8}.gw-lead line.on{stroke:#f0c060}
-.gw-dim .gw-hull.on{opacity:1;fill-opacity:.22 !important;stroke-opacity:.7 !important}.gw-dim .gw-fl.on{opacity:1;stroke:#f0c060}
-/* karta wskazana na liście szukania */
-.gw-tag.gw-wsk rect{stroke:#f0c060}
-.gw-core text{font-size:13.5px}
-/* nitka od nazwy rdzenia albo dyscypliny, która stoi dalej od swojej komórki: jaśniejsza od połączeń, żeby nie czytała się jak jedno z nich */
-.gw-lead line.gw-lh{stroke:rgba(235,227,211,.62);stroke-width:1}
+.gw-dim .gw-hull.on{fill-opacity:.24;stroke-opacity:.7}
+@media (max-width:1359px){.gw-tag text{font-size:11px}.gw-kam text{font-size:11.5px}}
+.gw-smycz{stroke:#cbb88f;stroke-opacity:.6;stroke-width:.9}
+/* znaki mapy: kraina w barwie swojej dyscypliny, pojęcie rdzenia w złocie; w cieniu, gdy świeci karta */
+.gw-core text{font-size:13.5px;fill:#f0c060}.gw-core rect{stroke:rgba(240,192,96,.75)}
+.gw-dys text{font-size:13.5px}.gw-dys rect{stroke-opacity:.9}
+/* nazwa w cieniu gaśnie razem z tłem, więc linia pod nią jej nie przekreśla */
+.gw-tag.gw-cien rect{stroke-opacity:.16;fill:#0e0d0b;fill-opacity:1}.gw-tag.gw-cien text{fill-opacity:.36}.gw-nit{pointer-events:all;cursor:zoom-in}.gw-tag.gw-wsk rect{stroke:#f0c060;stroke-width:1.6}
 .gw-tip{position:absolute;z-index:2;max-width:320px;padding:9px 12px;background:rgba(18,17,13,.95);border:1px solid rgba(180,155,100,.35);border-radius:2px;font-size:13px;line-height:1.5;color:#ebe3d3;pointer-events:none}
-.gw-tip b{display:block;font-weight:500;margin-bottom:3px}.gw-tip span{color:#b9b1a3}
+.gw-tip b{display:block;font-weight:500;margin-bottom:3px}.gw-tip span{color:#cfc7b8}.gw-tip i{font-style:normal;color:#f0c060}.gw-tip.gw-zd{border-color:rgba(240,192,96,.55)}.gw-tip.gw-zd span{color:#ebe3d3}
+/* dymek karty przy kursorze, w wyglądzie dymka terminu */
+.td.gw-td{position:absolute;z-index:5}.td.gw-td[hidden],.gw-lacz[hidden]{display:none}.gw-lacz{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(180,155,100,.25);font-size:13.5px;line-height:1.55;color:#cfc7b8}.gw-lacz i{font-style:normal;color:#f0c060}
 .gw-nazwa{position:absolute;z-index:3;padding:4px 9px;background:rgba(18,17,13,.95);border:1px solid rgba(180,155,100,.45);border-radius:2px;font-size:13px;font-weight:500;line-height:1.3;color:#ebe3d3;white-space:nowrap;pointer-events:none}
 .gw-ster{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px}
 .gw-b{width:36px;height:36px;border-radius:2px;border:1px solid rgba(180,155,100,.35);background:rgba(18,17,13,.85);color:#ebe3d3;font:400 20px/1 var(--font-body);cursor:pointer}
-.gw-b:hover{border-color:#f0c060}.gw-b:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.gw-b:hover{border-color:#f0c060}.gw-ster{pointer-events:none}.gw-b{pointer-events:auto}.gw-cala{visibility:hidden;font-size:17px}.gw-blisko .gw-cala{visibility:visible}.gw-b:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 /* węziej niż 900 px pole szukania stoi w wierszu nad grafem, a pudełko rośnie o ten wiersz */
-@media (max-width:899px){.gw{display:flex;flex-direction:column;height:calc(100svh - 70px)}.gw-svg{flex:1;min-height:0}}
+@media (max-width:899px){.gw{display:flex;flex-direction:column;height:calc(100svh - 70px);overflow:clip}.gw-rama{order:2}.gw-ster{order:3}.gw-ster{position:sticky;align-self:flex-end;right:auto;bottom:16px;margin:-44px 16px 8px 0}.gw-b[data-z=in],.gw-b[data-z=out]{display:none}.gw-rama{flex:1;min-height:0}}
 /* na telefonie pudełko ma proporcje stojącego grafu, bez pustych pasów nad nim i pod nim */
-@media (max-width:720px){.gw{height:calc(min(78svh,136vw) + 50px);min-height:470px;margin-top:var(--pod-naglowkiem)}.gw-ster{right:12px;bottom:12px}.gw-core text{font-size:12px}}
+@media (max-width:720px){.gw{height:calc(350vw + 80px);max-height:1500px;margin-top:var(--pod-naglowkiem)}.gw-tag text{font-size:11.5px}.gw-core text,.gw-dys text{font-size:12px}}
 </style>

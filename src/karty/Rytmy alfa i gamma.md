@@ -3,7 +3,7 @@ tytuł: Rytmy alfa i gamma
 dyscyplina: biologia
 rodziny:
 - '[[Rytmy i fale]]'
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 - '[[Sygnał elektryczny]]'
 sieci: []
 bez_sieci: 'Rytmy alfa i gamma mierzy się w każdej sieci, a kierunek wpływów w tych pasmach badano między innymi w obszarach wzrokowych. W siedmiu z nich u człowieka w paśmie gamma przeważają wpływy biegnące połączeniami wstępującymi, a w paśmie alfa i beta wpływy biegnące połączeniami zwrotnymi (Michalareas i in. 2016)<!--[s:michalareas2016-human-meg-gamma-ff-alphabeta-fb]-->.'

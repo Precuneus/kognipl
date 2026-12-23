@@ -13,7 +13,7 @@ export function getStaticPaths() {
   return WIKI_ON ? [{ params: { indeks: undefined } }] : [];
 }
 ---
-<Base title="Wiki · kogni.pl" activePage="wiki" description="Wiki kogni.pl pokazuje graf kart kognitywistyki i ich połączeń, a pod nim indeks kart według dyscyplin i rodzin.">
+<Base title="Wiki · kogni.pl" activePage="wiki" description="Wiki kogni.pl to krajobraz kart kognitywistyki, od światła i receptorów po emocje, pamięć i umysły innych, a pod nim indeks kart według dyscyplin i rodzin.">
   <h1 class="sr-only">Wiki kogni.pl</h1>
   {WIKI_ON && <GrafWiki />}
   <div class="wi">

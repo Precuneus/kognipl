@@ -2,7 +2,7 @@
 tytuł: Kodowanie predykcyjne
 dyscyplina: biologia
 rodziny:
-- '[[Predykcja]]'
+- '[[Predykcja i aktualizacja]]'
 sieci: []
 bez_sieci: 'W spójnej kognitywistyce predykcja zachodzi w każdej komórce mózgu, więc dotyczy wszystkich sieci naraz. Rao i Ballard opisali swój model dla kory wzrokowej (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]-->.'
 ryciny: []
