@@ -22,7 +22,7 @@ rekordy:
 - exurb1a_then-next-comes_o1OsDWT_DUc
 stan: gotowa
 ---
-Przestrzeń możliwości (ang. possibility space) to wszystko, co w danej chwili może się wydarzyć. Obejmuje działania, które możesz podjąć, oraz ich możliwe skutki. W [[Kognitywistyka|spójnej kognitywistyce]] jej ściany wyznaczają ciało, otoczenie i inni ludzie, a prawdopodobieństwo każdej możliwości wewnątrz ścian nadają [[Predykcja|predykcje]] Twoich [[Modele Mentalne|Modeli Mentalnych]].
+Przestrzeń możliwości (ang. possibility space) to wszystko, co w danej chwili może się wydarzyć. Obejmuje [[Afordancje|działania, które możesz podjąć]], oraz ich możliwe skutki. W [[Kognitywistyka|spójnej kognitywistyce]] jej ściany wyznaczają ciało, otoczenie i inni ludzie, a prawdopodobieństwo każdej możliwości wewnątrz ścian nadają [[Predykcja|predykcje]] Twoich [[Modele Mentalne|Modeli Mentalnych]].
 
 Wyobraź sobie dziecko w pokoju. Samo eksploruje pokój, zagląda do szuflad i wspina się na krzesło. Z rodzeństwem rozrabia i psoci. Kiedy w pokoju jest rodzic, to on wyznacza ściany. Ten sam pokój ma więc inną przestrzeń możliwości zależnie od tego, kto w nim jest.
 
