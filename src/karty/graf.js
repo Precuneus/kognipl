@@ -10,7 +10,7 @@
 // ku niej (tendencies.md, Priors given a place). Karta bez sieci stoi pośród kart, z którymi się łączy.
 // Liczone przy każdym budowaniu z samych kart, nic nie jest wpisywane ręcznie (2026-12-01: *should be always synced with the graph*); piksele
 // liczy przeglądarka (graf-klient.js), żeby krajobraz wypełniał każdy ekran.
-import { KARTY, card, BASE, INK, GRUPY, RDZEN, NETN, INDEX, netCard, rodzinaG } from './data.js';
+import { KARTY, card, BASE, INK, GRUPY, RDZEN, NETN, netCard, rodzinaG } from './data.js';
 
 // u: odległość od receptorów, od 0 do 1; v: ku czemu, od zaskoczenia (−1) do wartości (1). Kolejność sieci wzdłuż u jak w oddechu
 // mózgu na stronie głównej (Roj.astro, ODD_LINIA)
@@ -40,17 +40,14 @@ nodes.forEach((n) => { const ps = n.k.nets.map((x) => SIECI[x[0]]).filter(Boolea
 const ruchome = nodes.filter((n) => !n.stale && n.rola !== 'rdzen');
 for (let it = 0; it < 80; it++) { const nowe = ruchome.map((n) => { const ps = sasiedzi[n.i].map((j) => nodes[j]).filter((m) => m.rola !== 'rdzen').map((m) => m.p); return ps.length ? sr(ps) : [0.5, 0]; }); ruchome.forEach((n, i) => { n.p = nowe[i]; }); }
 
-// rodzina karty w krajobrazie to jej pierwsza rodzina; dyscyplina rodziny (dyscypliny.json) mówi, w której krainie stoi
+// rodzina karty w krajobrazie to jej pierwsza rodzina; kraina rodziny (krainy.json) mówi, gdzie rodzina stoi
 const famMap = new Map();
 nodes.forEach((n) => { if (n.rola !== 'karta') return; if (!famMap.has(n.fam)) famMap.set(n.fam, []); famMap.get(n.fam).push(n); });
 const fams = [...famMap.entries()].map(([f, ms]) => ({ f, g: rodzinaG(f) ?? ms[0].k.g, ms: ms.sort((a, b) => a.p[0] - b.p[0] || a.k.h.localeCompare(b.k.h, 'pl')), p: sr(ms.map((m) => m.p)) }))
   .sort((a, b) => b.ms.length - a.ms.length || a.f.localeCompare(b.f, 'pl'));
 
-// kraina nosi nazwę karty swojej dyscypliny, a gdy krainy mają własne nazwy (GRUPY), nazwę krainy, która prowadzi do swojej części indeksu
-const krainy = GRUPY.map((n, g) => (nodes.some((m) => m.rola === 'dyscyplina' && m.k.g === g) ? null : { n: n.charAt(0).toUpperCase() + n.slice(1), id: INDEX[g].id }));
-
 export const GRAF = {
-  krainy, base: BASE, ink: INK, sieci: SIECI, bramy: BRAMY,
+  base: BASE, ink: INK, sieci: SIECI, bramy: BRAMY,
   nodes: nodes.map((n) => ({ h: n.k.h, u: n.k.url, id: n.k.id, d: n.k.def, g: n.k.g, r: n.rola, kod: kodKarty.get(n.k), p: n.p.map(r3), deg: n.deg })),
   links,
   // m: karty, które w rodzinie stoją; w: wszystkie jej karty, także te, dla których jest drugą rodziną, jak w indeksie;

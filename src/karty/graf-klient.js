@@ -33,7 +33,7 @@ export function graf(root) {
   // nazwa karty jest linkiem do jej karty (jego słowo, 2026-12-01: *the click on the name should also move to a given wiki card*); nazwa rodziny przybliża
   const tag = (text, cls, href) => { const g = el(href ? 'a' : 'g', href ? { class: 'gw-tag ' + cls, href } : { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
     if (href) g.setAttribute('aria-label', text); const o = { g, r, t, text }; pisz(o, false); return o; };
-  const zmierzWszystkie = () => { const W = [...T, ...F, ...KR, nitW].filter(Boolean), b = W.map((o) => o.t.getBBox()); W.forEach((o, i) => mierz(o, b[i])); };
+  const zmierzWszystkie = () => { const W = [...T, ...F, nitW].filter(Boolean), b = W.map((o) => o.t.getBBox()); W.forEach((o, i) => mierz(o, b[i])); };
   // długa nazwa w dwóch równych wierszach, kiedy na ekranie brakuje szerokości
   const pisz = (o, dwa) => { const kr = !!o.krotki && svg.clientWidth < 600; if (o.dwa === dwa && o.kr === kr) return; o.dwa = dwa; o.kr = kr; o.t.textContent = ''; const nap = kr ? o.krotki : o.text, s = nap.split(' '); let k = 0, bd = 99; if (dwa && nap.length > 13) for (let i = 1; i < s.length; i++) { const d = Math.abs(s.slice(0, i).join(' ').length - s.slice(i).join(' ').length); if (d < bd && s[i - 1].length > 1) { bd = d; k = i; } }
     if (!k) { o.t.setAttribute('dy', '.35em'); o.t.textContent = nap; } else { o.t.removeAttribute('dy'); [s.slice(0, k), s.slice(k)].forEach((w, i) => { el('tspan', { x: 0, dy: i ? '1.15em' : '-.25em' }, o.t).textContent = w.join(' '); }); } };
@@ -41,8 +41,6 @@ export function graf(root) {
   const T = N.map((n, i) => { const t = Object.assign(tag(n.h, rdzen(n) ? 'gw-core' : dysc(n) ? 'gw-dys' : n.r === 'siec' || n.r === 'brama' ? 'gw-kam' : 'gw-card', n.u), { i }); if (dysc(n)) t.r.style.stroke = INK[n.g]; if (n.r === 'siec') t.krotki = n.h.slice(5); return t; });
   const F = G.fams.map((x, i) => (x.m.length > 1 ? Object.assign(tag(x.f, 'gw-fam'), { i, fam: 1 }) : null));
   const iW = G.fams.findIndex((x) => x.f === 'Wybór i wartość'), nitW = iW >= 0 ? Object.assign(tag('Wartość', 'gw-core gw-nit'), { i: -1 }) : null;
-  // nazwa krainy bez karty: stoi tam, gdzie stałaby karta jej dyscypliny, i prowadzi do swojej części indeksu
-  const KR = (G.krainy || []).map((k, g) => { if (!k) return null; const t = Object.assign(tag(k.n, 'gw-dys', '#' + k.id), { i: -1, kr: g }); t.r.style.stroke = INK[g]; return t; }).filter(Boolean);
   const wgStopnia = N.map((n, i) => i).filter((i) => !staly(N[i])).sort((a, b) => N[b].deg - N[a].deg);
 
   // ---------- układ w pikselach ----------
@@ -76,7 +74,6 @@ export function graf(root) {
       Kognitywistyka: pion ? [VW / 2, 13] : [(lad[0] + lad[2]) / 2, szeroko ? 22 : 14], 'Modele Mentalne': pion ? M([1.01, 0.6]) : [(lad[0] + lad[2]) / 2, lad[1] + 2],
       Bioinformacja: M(pion ? [0.012, 1.08] : [-0.035, -0.3]), 'Zaskoczenie': M([0.335, -0.41]), 'Odległość od receptorów': M([0.8, 0]), Predykcja: M([0.5, 0.15]),
       Fizyka: pion ? [M([0, -0.62])[0] + 46, fiz[3] - 12] : [(fiz[0] + fiz[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Psychologia: pion ? [lad[0] + 46, lad[1] + 26] : M([0.12, -0.9]), Socjologia: pion ? [soc[0] + 44, soc[1] + 12] : [(soc[0] + soc[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Biologia: pion ? [(ziemia[0] + ziemia[2]) / 2, ziemia[1] + 12] : [ziemia[0] + 44, ziemia[1] + 16] };
-    KR.forEach((t) => { const p = ZN[['Socjologia', 'Psychologia', 'Biologia', 'Fizyka'][t.kr]]; t.px = zakres(t.w / 2 + 4, p[0], VW - t.w / 2 - 4); t.py = p[1]; });
     N.forEach((n) => { if (!znak(n)) { if (n.r === 'siec' || n.r === 'brama') { n.x = n.mx[0]; n.y = n.mx[1]; } return; } const p = ZN[n.h] || n.mx, t = T[N.indexOf(n)]; n.x = zakres(t.w / 2 + 4, p[0], VW - t.w / 2 - 4); n.y = p[1]; });
 
     // nici: trzy bramy schodzą się we wczesnych warstwach, a z nich wychodzą trzy nici, które się splatają, każda ku swojej sieci i przed nią
@@ -145,7 +142,6 @@ export function graf(root) {
   // etykiety stałych znaków: nazwa drogi i krainy stoi na swoim miejscu, nazwa sieci i bramy obok komórki
   const sx = (x) => x * Z.k + Z.x, sy = (y) => y * Z.k + Z.y;
   function stale(placed, k) { const out = []; if (nitW) { const [x, y] = L.M([0.4, 0.545]); nitW.x = sx(x); nitW.y = sy(y); nitW.ok = nitW.x > 0 && nitW.x < VW && nitW.y > 0 && nitW.y < VH && !placed.some((q) => zderza(q, nitW, 0)); if (nitW.ok) out.push(nitW); }
-    KR.forEach((t) => { t.x = sx(t.px); t.y = sy(t.py); t.ok = t.x > 0 && t.x < VW && t.y > 0 && t.y < VH && !out.concat(placed).some((q) => zderza(q, t, 0)); if (t.ok) out.push(t); });
     const rk = Math.sqrt(k); const kom = N.filter((n) => duza(n)).map((n) => ({ x: sx(n.x), y: sy(n.y), w: 14 * rk, h: 14 * rk, n }));
     N.map((n, i) => i).filter((i) => znak(N[i])).forEach((i) => { const n = N[i], t = T[i]; t.x = sx(n.x); t.y = sy(n.y); t.ok = t.x > 0 && t.x < VW && t.y > 0 && t.y < VH && !out.concat(placed).some((q) => zderza(q, t, 0)); if (t.ok) out.push(t); });
     N.map((n, i) => i).filter((i) => duza(N[i])).forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y), r = 11 * rk; t.ok = false; if (X < 0 || X > VW || Y < 0 || Y > VH) return;
@@ -199,7 +195,7 @@ export function graf(root) {
     if (rodz >= 0) { nazwij(G.fams[rodz].w, -1, rodz); return; }
     if (szuk && (szuk.lista.length || szuk.akt >= 0)) { nazwij((szuk.akt >= 0 ? [szuk.akt] : []).concat(szuk.lista.filter((i) => i !== szuk.akt)), szuk.akt); return; }
     T.forEach((t) => t.g.classList.toggle('gw-wsk', lit >= 0 && t.i === lit)); kadr = k + '|' + Z.x + '|' + Z.y;
-    const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); [nitW, ...KR].forEach((t) => t && pokaz(t, t.ok && !(wciecie && t.x - t.w / 2 < wciecie)));
+    const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie));
     const far = k < 2.1, proba = (t, X, Y, warianty) => { for (const [dx, dy] of warianty) { t.x = X + dx; t.y = Y + dy; if (wKadrze(t) && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return true; } } pokaz(t, false); return false; };
     // z daleka nazwa rodziny pod jej tkanką, z bliska nad nią jak nagłówek; rodzina nazwana jak jedna z jej kart zostawia z bliska słowo karcie
     G.fams.forEach((x, i) => { const t = F[i]; if (!t) return; const X = sx(x.poz.x), Y = sy(x.poz.y), r = x.poz.r * k;
@@ -226,7 +222,7 @@ export function graf(root) {
         t.x = zakres(wciecie + t.w / 2 + 4, X + dx * (dy ? 1 : m), VW - t.w / 2 - 4); t.y = Y + dy * m; if (!wKadrze(t) || placed.some((q) => q.i !== i && zderza(q, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
       pokaz(t, false); });
     N.forEach((n, i) => { if (staly(n) && !wsrod.has(i)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie) && !placed.some((q) => q !== T[i] && zderza(q, T[i], 1)), true); });
-    [nitW, ...KR].forEach((t) => t && pokaz(t, t.ok && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1)), true));
+    if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie) && !placed.some((q) => zderza(q, nitW, 1)), true);
     T.forEach((t) => t.g.classList.toggle('gw-wsk', t.i === gl)); }
 
   // ---------- szukanie w wiki ----------
