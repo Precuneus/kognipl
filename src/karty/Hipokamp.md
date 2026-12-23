@@ -26,6 +26,8 @@ materiały:
   url: https://doi.org/10.1037/a0033650
 - tytuł: 'Ben-Yakov i Henson 2018: The hippocampal film editor: sensitivity and specificity to event boundaries in continuous experience'
   url: https://doi.org/10.1523/JNEUROSCI.0524-18.2018
+- tytuł: 'Benoit i Schacter 2015: Specifying the core network supporting episodic simulation and episodic memory by activation likelihood estimation'
+  url: https://doi.org/10.1016/j.neuropsychologia.2015.06.034
 rekordy:
 - buzsaki_2013
 - andrews_hanna_et_al_2014
@@ -34,6 +36,8 @@ rekordy:
 stan: gotowa
 ---
 Hipokamp (ang. hippocampus) to wydłużona, zakrzywiona struktura przyśrodkowego płata skroniowego, kluczowa dla pamięci epizodycznej i nawigacji w przestrzeni (Strange i in. 2014)<!--[s:strange2014-mtl-curved-episodic-navigation]-->. Pamięć epizodyczna (ang. episodic memory) to według Endla Tulvinga pamiętanie osobiście przeżytych zdarzeń (Tulving 1985)<!--[s:tulving1985-episodic-memory-autonoetic]-->.
+
+Masz dwa hipokampy, po jednym w każdej półkuli, po wewnętrznej stronie płata skroniowego. Oba są aktywne, kiedy przypominasz sobie zdarzenia ze swojego życia, a także kiedy wyobrażasz sobie takie, które dopiero mogą nastąpić (Benoit i Schacter 2015)<!--[s:benoit2015-core-network-joint-engagement]-->. Funkcje hipokampa badacze opisują różnie. Squire kładzie nacisk na pamięć faktów i zdarzeń, O'Keefe i Nadel na mapę otoczenia, a Maguire i Mullally na budowanie spójnych przestrzennie scen (Squire 2004; O'Keefe i Nadel 1978; Maguire i Mullally 2013)<!--[s:squire2004-memory-systems-declarative]--><!--[s:okeefe1978-cognitive-map-in-hippocampus]--><!--[s:maguire2013-scene-construction-theory]-->.
 
 W atlasie mózgu człowieka z Instytutu Allena hipokamp należy do płata limbicznego i dzieli się na głowę, trzon i ogon (ang. head, body, tail) (Ding i in. 2016)<!--[s:ding2016-gyral-lobes-limbic-lobe]--><!--[s:ding2016-neocortex-six-divisions]-->. W podziale kory według budowy komórek ten atlas zalicza hipokamp do kory starej (ang. archicortex), osobno od kory nowej (ang. neocortex). Na przekroju hipokamp tworzą zakręt zębaty (ang. dentate gyrus) i pola rogu Amona (łac. cornu Ammonis, CA) od CA1 do CA4, a w badaniach obrazowych człowieka zalicza się do niego zwykle też podkładkę (ang. subiculum) (Poppenk i in. 2013; Strange i in. 2014)<!--[s:poppenk2013-head-body-tail-subfields]--><!--[s:strange2014-mtl-curved-episodic-navigation]--><!--[s:strange2014-anterior-amygdala-posterior-rsc-uncus]-->. Według Strange'a i współpracowników przednia część hipokampa leży blisko ciała migdałowatego, a tylna blisko kory zaśródkowej (ang. retrosplenial cortex). U naczelnych przedni koniec hipokampa zagina się do przodu i do środka w hak (ang. uncus).
 
