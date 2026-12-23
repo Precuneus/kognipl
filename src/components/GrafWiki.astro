@@ -90,7 +90,10 @@ import SzukajWiki from './SzukajWiki.astro';
 .gw-tip{position:absolute;z-index:2;max-width:320px;padding:9px 12px;background:rgba(18,17,13,.95);border:1px solid rgba(180,155,100,.35);border-radius:2px;font-size:13px;line-height:1.5;color:#ebe3d3;pointer-events:none}
 .gw-tip b{display:block;font-weight:500;margin-bottom:3px}.gw-tip span{color:#cfc7b8}.gw-tip i{font-style:normal;color:#f0c060}.gw-tip.gw-zd{border-color:rgba(240,192,96,.55)}.gw-tip.gw-zd span{color:#ebe3d3}
 /* dymek karty przy kursorze, w wyglądzie dymka terminu */
-.td.gw-td{position:absolute;z-index:5}.td.gw-td[hidden],.gw-lacz[hidden]{display:none}.gw-lacz{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(180,155,100,.25);font-size:13.5px;line-height:1.55;color:#cfc7b8}.gw-lacz i{font-style:normal;color:#f0c060}
+.td.gw-td{position:absolute;z-index:5;width:min(248px,calc(100vw - 24px));padding:11px 13px 11px}
+.gw-td .td-t{font-size:17px;margin:0 20px 4px 0}.gw-td .td-p{font-size:13px;line-height:1.5}.gw-td .td-cta{margin-top:9px}.gw-td .td-a{min-height:30px;padding:3px 12px;font-size:12.5px}.gw-td .td-x{top:3px;right:5px;font-size:18px}
+@media (pointer:coarse){.td.gw-td{width:min(270px,calc(100vw - 24px))}.gw-td .td-a{min-height:40px;padding:5px 16px;font-size:13.5px}.gw-td .td-x{padding:8px;top:0;right:2px}}
+.td.gw-td[hidden],.gw-lacz[hidden]{display:none}.gw-lacz{margin:10px 0 0;padding-top:8px;border-top:1px solid rgba(180,155,100,.25);font-size:12.5px;line-height:1.5;color:#cfc7b8}.gw-lacz i{font-style:normal;color:#f0c060}
 .gw-nazwa{position:absolute;z-index:3;padding:4px 9px;background:rgba(18,17,13,.95);border:1px solid rgba(180,155,100,.45);border-radius:2px;font-size:13px;font-weight:500;line-height:1.3;color:#ebe3d3;white-space:nowrap;pointer-events:none}
 .gw-ster{position:absolute;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px}
 .gw-b{width:36px;height:36px;border-radius:2px;border:1px solid rgba(180,155,100,.35);background:rgba(18,17,13,.85);color:#ebe3d3;font:400 20px/1 var(--font-body);cursor:pointer}

@@ -213,7 +213,7 @@ export function graf(root) {
   // wskazana karta i jej sąsiedzi, albo karty znalezione w szukaniu, dostają nazwy, a reszta nazw gaśnie; znaki mapy zostają w cieniu
   let kadr = '';
   function nazwij(kol, gl, ro = -1) {
-    const placed = kon().concat(dolListy ? [{ x: VW / 2, y: dolListy / 2 - 500, w: VW, h: dolListy + 1000 }] : []), wsrod = new Set(kol), tu = Z.k + '|' + Z.x + '|' + Z.y, stala = tu === kadr, gdzie = (t) => (t && t.widac && stala ? [t.x, t.y] : null); kadr = tu;
+    const placed = kon().concat(dolListy ? [{ x: VW / 2, y: dolListy / 2 - 500, w: VW, h: dolListy + 1000 }] : []).concat(podDymkiem ? [podDymkiem] : []), wsrod = new Set(kol), tu = Z.k + '|' + Z.x + '|' + Z.y, stala = tu === kadr, gdzie = (t) => (t && t.widac && stala ? [t.x, t.y] : null); kadr = tu;
     const byly = new Map(kol.map((i) => [i, gdzie(T[i])])), bylaR = ro >= 0 ? gdzie(F[ro]) : null;   // nazwa pod kursorem zostaje na swoim miejscu, a inne widoczne zostają, jeśli mogą
     F.forEach((t) => t && pokaz(t, false)); wgStopnia.forEach((i) => pokaz(T[i], false));
     const st = stale(placed.slice(), Z.k); if (ro >= 0 && F[ro]) { const t = F[ro], q = G.fams[ro].poz, X = sx(q.x), Y = sy(q.y), rr = q.r * Z.k; if (bylaR) { [t.x, t.y] = bylaR; placed.push(t); pokaz(t, true); } else for (const dy of [-(rr + 3 + t.h / 2), rr + 3 + t.h / 2]) { t.x = zakres(t.w / 2 + 2, X, VW - t.w / 2 - 2); t.y = Y + dy; if (wKadrze(t)) { placed.push(t); pokaz(t, true); break; } } }
@@ -221,7 +221,7 @@ export function graf(root) {
     N.forEach((n, i) => { if (znak(n) && wsrod.has(i) && T[i].ok) { placed.push(T[i]); pokaz(T[i], true); } });
     if (gl >= 0 && !znak(N[gl]) && byly.get(gl)) { const t = T[gl]; [t.x, t.y] = byly.get(gl); placed.push(t); pokaz(t, true); }
     kol.forEach((i) => { const n = N[i], t = T[i]; if (znak(n) || (i === gl && byly.get(i))) return; const X = sx(n.x), Y = sy(n.y), r = (n.R || 12) * Math.sqrt(Z.k); if (X < wciecie || X > VW || Y < 0 || Y > VH) { pokaz(t, false); return; }
-      const byla = byly.get(i) || (staly(n) && t.ok ? [t.x, t.y] : null); if (byla) { [t.x, t.y] = byla; if (wKadrze(t) && !placed.some((q) => q.i !== i && zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return; } }
+      const byla = byly.get(i) || (staly(n) && t.ok ? [t.x, t.y] : null); if (byla) { [t.x, t.y] = byla; if (wKadrze(t) && !placed.some((q) => q.i !== i && zderza(q, t, 1))) { placed.push(t); pokaz(t, true); smycz(t, X, Y); return; } }
       for (const m of [1, 1.8, 2.7]) for (const [dx, dy] of [[0, r + 12], [0, -(r + 12)], [r + 8 + t.w / 2, 0], [-(r + 8 + t.w / 2), 0], [t.w * 0.45, r + 14], [-t.w * 0.45, r + 14], [t.w * 0.45, -(r + 14)], [-t.w * 0.45, -(r + 14)]]) {
         t.x = zakres(wciecie + t.w / 2 + 4, X + dx * (dy ? 1 : m), VW - t.w / 2 - 4); t.y = Y + dy * m; if (!wKadrze(t) || placed.some((q) => q.i !== i && zderza(q, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
       pokaz(t, false); });
@@ -232,7 +232,7 @@ export function graf(root) {
   // ---------- szukanie w wiki ----------
   // znalezione karty świecą ze swoimi nazwami i z połączeniami między sobą, wskazana na liście ze wszystkimi swoimi połączeniami; na szerokim
   // ekranie krajobraz odsuwa się od listy, a po zamknięciu wraca na miejsce
-  let szuk = null, wciecie = 0, dolListy = 0, odsuniety = false, lit = -1, rodz = -1, jedzie = false, klaw = false, pin = -1, typ = 'mouse', cel = null, pudloListy = null;
+  let szuk = null, wciecie = 0, dolListy = 0, odsuniety = false, lit = -1, rodz = -1, jedzie = false, klaw = false, pin = -1, podDymkiem = null, typ = 'mouse', cel = null, pudloListy = null;
   const poAdresie = new Map(N.map((n, i) => [n.u, i]));
   const zapalone = (s, nitka) => { circ.forEach((c, j) => c && c.classList.toggle('on', s.has(j))); lp.forEach((p) => p.classList.toggle('on', nitka(p))); };
   const zapalZnalezione = () => { const s = new Set(szuk.lista), a = szuk.akt; if (a >= 0) nb[a].forEach((j) => s.add(j)); root.classList.toggle('gw-dim', szuk.lista.length > 0 || a >= 0);
@@ -278,7 +278,7 @@ export function graf(root) {
   // najechanie zapala kartę i jej sąsiadów z nazwami; przejście na sąsiada pokazuje zdanie, które łączy obie karty, a światło zostaje przy
   // pierwszej. Kliknięcie otwiera przy kursorze dymek z opisem i przyciskiem do karty (jego słowa, 2026-12-23: *clicking on a term should open
   // a bubble next to the cursor, opening a card should be in the bubble*); drugie kliknięcie w to samo, kliknięcie obok, × i Esc go zamykają
-  let druga = -1, tZap = 0, tGas = 0, nitki = null;
+  let druga = -1, tZap = 0, tGas = 0, tDym = 0, nitki = null;
   const td = root.querySelector('.gw-td'), tdA = td.querySelector('.td-a'), tdL = td.querySelector('.gw-lacz');
   const wezNitki = () => (nitki = nitki || fetch('/wiki/nitki.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { nitki = null; return null; }));
   const dymek = (tytul, tresc) => { tip.textContent = ''; const b = document.createElement('b'); b.textContent = tytul; tip.appendChild(b); if (tresc) { const s = document.createElement('span'); if (typeof tresc === 'string') s.textContent = tresc; else zlote(s, tresc); tip.appendChild(s); } tip.classList.toggle('gw-zd', druga >= 0); tip.hidden = false; place(); };
@@ -287,15 +287,24 @@ export function graf(root) {
   const zdanieMiedzy = (D, a, j) => D && ((D[N[a].id] || {})[N[j].id] || (D[N[j].id] || {})[N[a].id]);
   const czesci = (z) => { const m = /^([^\u0001]*)\u0001([^\u0002]*)\u0002([\s\S]*)$/.exec(z); return m ? [[m[1]], [m[2], 1], [m[3]]] : [[z]]; };
   const zlote = (e, cz) => { e.textContent = ''; cz.forEach(([t, zl]) => { if (!zl) { e.append(t); return; } const i = document.createElement('i'); i.textContent = t; e.appendChild(i); }); };
-  const zamknijDymek = () => { pin = -1; td.hidden = true; };
+  const krotko = (s) => { const m = /^(?:[^.!?]|[.!?](?!\s+[„A-ZĄĆĘŁŃÓŚŹŻ]|$))+[.!?]/.exec(s); return m && m[0].length >= 60 ? m[0] : s; };
+  const zamknijDymek = () => { clearTimeout(tDym); pin = -1; podDymkiem = null; td.hidden = true; };
+  // mysz schodzi z karty i z dymka: dymek znika po chwili, która wystarcza, żeby dojść do przycisku (jego słowa, 2026-12-24: *remove the bubble
+  // after hovering*); światło gaśnie potem jak po każdym najechaniu
+  const odchodzi = (ms) => { if (pin < 0 || klaw) return; clearTimeout(tDym); tDym = setTimeout(() => { zamknijDymek(); if (druga < 0) { clearTimeout(tGas); tGas = setTimeout(hide, 250); } }, ms); };
   // dymek ma wygląd dymka terminu z kart (TerminDymek.astro); na dotyku, gdzie nie ma najechania, niesie też zdanie łączące z kartą zapaloną przed nim
-  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = n.d || ''; tdA.href = n.u; tdL.hidden = true; td.hidden = false; nazwa.hidden = true;
+  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = krotko(n.d || ''); tdA.href = n.u; tdL.hidden = true; td.hidden = false; nazwa.hidden = true;
     const ustaw = () => { const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top, [g, d] = okno(), w = td.offsetWidth, h = td.offsetHeight, on = [i].concat(nb[i]).filter((j) => !rdzen(N[j])), X = sx(n.x), Y = sy(n.y);
-      // z czterech miejsc przy kursorze to, w którym dymek zakrywa najmniej zapalonych kart, ich nazw i nitek
-      let best = null, bc = Infinity; [[x + 16, y + 14], [x - 16 - w, y + 14], [x + 16, y - 14 - h], [x - 16 - w, y - 14 - h]].forEach(([l0, t0], q) => { const l = zakres(8, l0, Math.max(8, VW - w - 8)), t = zakres(g + 8, t0, Math.max(g + 8, d - h - 8)), w1 = (a, b) => a > l - 4 && a < l + w + 4 && b > t - 4 && b < t + h + 4;
-        let c = q * 2 + (Math.abs(l - l0) + Math.abs(t - t0)) * 0.6 + (w1(x, y) ? 60 : 0); on.forEach((j) => { const a = sx(N[j].x), b = sy(N[j].y); if (w1(a, b)) c += 7; for (const u of [0.25, 0.5, 0.75]) if (w1(X + (a - X) * u, Y + (b - Y) * u)) c += 1; if (T[j].widac && w1(T[j].x, T[j].y)) c += j === i ? 40 : 6; });
-        kon().forEach((k) => { if (Math.abs(l + w / 2 - k.x) * 2 < w + k.w && Math.abs(t + h / 2 - k.y) * 2 < h + k.h) c += 80; }); if (c < bc) { bc = c; best = [l, t]; } });
-      td.style.left = best[0] + 'px'; td.style.top = nad + best[1] + 'px'; };
+      // miejsce przy kursorze, w którym dymek nie zakrywa zapalonych kart ani ich nazw; gdy tuż obok wszystko zajęte, odsuwa się o krok
+      const pokrywa = (l, t, o, m = 5) => Math.max(0, Math.min(l + w + m, o.x + o.w / 2) - Math.max(l - m, o.x - o.w / 2)) * Math.max(0, Math.min(t + h + m, o.y + o.h / 2) - Math.max(t - m, o.y - o.h / 2));
+      const nazwy = [...new Set([i, ...on, ...nb[i]])].map((j) => T[j]).filter((o) => o.widac), kom = on.filter((j) => circ[j]).map((j) => ({ x: sx(N[j].x), y: sy(N[j].y), w: 14, h: 14 })), stale_ = kon();
+      let best = null, bc = Infinity; const gora = [y + 14, y - 14 - h, y - h / 2, y - 14, y + 14 - h, y + 46, y - 46 - h, y + 90, y - 90 - h];
+      for (const odst of [16, 40, 70, 105, 145, 190, 240, 300]) for (const strona of [1, -1]) gora.forEach((t0, q) => { const l0 = strona > 0 ? x + odst : x - odst - w, l = zakres(8, l0, Math.max(8, VW - w - 8)), t = zakres(g + 8, t0, Math.max(g + 8, d - h - 8));
+        let c = odst * 0.12 + q * 1.5 + (strona < 0 ? 1 : 0) + (Math.abs(l - l0) + Math.abs(t - t0)) * 0.3 + (x > l - 5 && x < l + w + 5 && y > t - 5 && y < t + h + 5 ? 90 : 0); if (c >= bc) return;
+        nazwy.forEach((o) => { const p = pokrywa(l, t, o); if (p) c += (o === T[i] ? 400 : znak(N[o.i]) ? 70 : 16) + (30 * p) / (o.w * o.h); }); kom.forEach((o) => { if (pokrywa(l, t, o, 2)) c += 30; }); stale_.forEach((o) => { if (pokrywa(l, t, o)) c += 90; });
+        let nit = 0; on.forEach((j) => { for (const u of [0.2, 0.4, 0.6, 0.8]) { const a = X + (sx(N[j].x) - X) * u, b = Y + (sy(N[j].y) - Y) * u; if (a > l && a < l + w && b > t && b < t + h) nit++; } }); c += (16 * nit) / (on.length * 4); if (c < bc) { bc = c; best = [l, t]; } });
+      td.style.left = best[0] + 'px'; td.style.top = nad + best[1] + 'px';
+      podDymkiem = { x: best[0] + w / 2, y: best[1] + h / 2, w, h }; draw(); };   // nazwa, którą dymek by zakrył, szuka innego miejsca
     ustaw(); if (zKlawisza) tdA.focus({ preventScroll: true });
     if (zKarty >= 0) wezNitki().then((D) => { const z = pin === i && zdanieMiedzy(D, zKarty, i); if (!z) return; zlote(tdL, czesci(z)); tdL.hidden = false; ustaw(); }); };
   const zgasRodz = () => { if (rodz < 0) return; hulls[rodz].classList.remove('on'); if (F[rodz]) F[rodz].g.classList.remove('on'); rodz = -1; };
@@ -305,8 +314,8 @@ export function graf(root) {
   const hide = () => { clearTimeout(tZap); clearTimeout(tGas); const bylo = lit >= 0 || root.classList.contains('gw-dim'); zamknijDymek(); zgasRodz(); lit = -1; klaw = false; bezZdania(); root.classList.remove('gw-dim'); zapalone(new Set(), () => false); tip.hidden = true; nazwa.hidden = true; if (szuk) zapalZnalezione(); if (bylo) draw(); };
   const zdanie = (j) => { if (druga === j) return; bezZdania(); druga = j; const a = lit; lp.forEach((p) => p.classList.toggle('gw-ta', (p._a === a && p._b === j) || (p._a === j && p._b === a)));
     wezNitki().then((D) => { if (lit !== a || druga !== j) return; const z = zdanieMiedzy(D, a, j); if (z) dymek(N[a].h + ' i ' + N[j].h, czesci(z)); else dymek(N[j].h, N[j].d); }); };
-  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (lit === i) { bezZdania(); tip.hidden = true; return; } if (pin >= 0 && !nb[pin].includes(i)) return; if (lit >= 0 && nb[lit].includes(i)) { zdanie(i); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : 170); };
-  const wyjdz = () => { clearTimeout(tZap); nazwa.hidden = true; clearTimeout(tGas); if (pin >= 0) tGas = setTimeout(() => { bezZdania(); tip.hidden = true; }, 700); else if (lit >= 0 || rodz >= 0) tGas = setTimeout(hide, 700); };   // otwarty dymek trzyma światło
+  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (pin >= 0) { if (pin === i) clearTimeout(tDym); else odchodzi(450); } if (lit === i) { bezZdania(); tip.hidden = true; return; } if (pin >= 0 && !nb[pin].includes(i)) { tZap = setTimeout(() => { zamknijDymek(); show(i); }, 600); return; } if (lit >= 0 && nb[lit].includes(i)) { zdanie(i); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : 170); };
+  const wyjdz = () => { clearTimeout(tZap); nazwa.hidden = true; clearTimeout(tGas); if (pin >= 0) { odchodzi(650); if (druga >= 0) tGas = setTimeout(() => { bezZdania(); tip.hidden = true; }, 700); } else if (lit >= 0 || rodz >= 0) tGas = setTimeout(hide, 700); };   // otwarty dymek zostawia światło, dopóki sam nie zniknie
   // nazwa karty przy kursorze nad jej komórką, obok dymku w rogu (jego słowo, 2026-12-02: *keep it but add also a label with the name at the cursor's position*);
   // zapalona karta ma nazwę obok siebie, więc przy kursorze stoi tylko nazwa, której na mapie nie widać
   const przyKursorze = (e, i, slowa) => { if (!e || e.clientX === undefined || (!slowa && T[i].widac)) { nazwa.hidden = true; return; } if (slowa || nazwa._i !== i) { nazwa.textContent = slowa || N[i].h; nazwa._i = i; } nazwa.hidden = false;
@@ -347,7 +356,8 @@ export function graf(root) {
   });
   td.querySelector('.td-x').addEventListener('click', () => { const i = pin, k = klaw; hide(); if (k && i >= 0) T[i].g.focus(); });
   tdA.addEventListener('click', () => { if (pin >= 0) licz(pin); });
-  td.addEventListener('pointerenter', () => clearTimeout(tGas));
+  td.addEventListener('pointerenter', () => { clearTimeout(tGas); clearTimeout(tDym); clearTimeout(tZap); });
+  td.addEventListener('pointerleave', (e) => { if (!dotyk(e)) odchodzi(350); });
   td.addEventListener('focusout', (e) => { if (klaw && e.relatedTarget && !td.contains(e.relatedTarget)) hide(); });
   // klik w rodzinę ją przybliża; na dotyku pierwsze stuknięcie zapala jej karty, drugie przybliża
   const klikR = (e, i) => { e.stopPropagation(); if (moved) return; if (dotyk(e) && rodz !== i && Z.k < 2.1) { showRodz(i); return; } hide(); focus(i); };
