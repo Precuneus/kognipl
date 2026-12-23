@@ -12,6 +12,22 @@ materiały:
   url: https://doi.org/10.1016/j.tics.2020.11.006
 - tytuł: 'Benoit i Schacter 2015: Specifying the core network supporting episodic simulation and episodic memory by activation likelihood estimation'
   url: https://doi.org/10.1016/j.neuropsychologia.2015.06.034
+- tytuł: 'Place 1956: Is consciousness a brain process?'
+  url: https://doi.org/10.1111/j.2044-8295.1956.tb00560.x
+- tytuł: 'Chalmers 1995: Facing up to the problem of consciousness'
+  url: https://consc.net/papers/facing.html
+- tytuł: 'Albantakis i in. 2023: Integrated information theory (IIT) 4.0: formulating the properties of phenomenal existence in physical terms'
+  url: https://doi.org/10.1371/journal.pcbi.1011465
+- tytuł: 'Brown, Lau i LeDoux 2019: Understanding the higher-order approach to consciousness'
+  url: https://doi.org/10.1016/j.tics.2019.06.009
+- tytuł: 'Sarasso i in. 2015: Consciousness and complexity during unresponsiveness induced by propofol, xenon, and ketamine'
+  url: https://doi.org/10.1016/j.cub.2015.10.014
+- tytuł: 'Bodien i in. 2024: Cognitive motor dissociation in disorders of consciousness'
+  url: https://doi.org/10.1056/NEJMoa2400645
+- tytuł: 'Casali i in. 2013: A theoretically based index of consciousness independent of sensory processing and behavior'
+  url: https://doi.org/10.1126/scitranslmed.3006294
+- tytuł: 'Andrews, Birch i Sebo 2024: The New York Declaration on Animal Consciousness'
+  url: https://sites.google.com/nyu.edu/nydeclaration/declaration
 stan: gotowa
 ---
 Świadomość (ang. consciousness) to w [[Kognitywistyka|spójnej kognitywistyce]] wszystko, co w tej chwili jest dla Ciebie obecne, tak jak to przeżywasz. Dla osoby, która siedzi obok, obecne jest co innego, tak jak jej „tutaj” to inne miejsce niż Twoje. Swoje doświadczanie znasz [[Jak to jest być nietoperzem|od środka]]. O jej doświadczaniu dowiadujesz się z tego, co mówi i robi, albo z [[Ukryta świadomość|pomiaru aktywności jej mózgu]].
@@ -20,4 +36,20 @@ stan: gotowa
 
 Kto pyta, gdzie w mózgu jest świadomość, szuka jednego miejsca. W spójnej kognitywistyce doświadczanie to aktywność żywego ciała, od pojedynczej komórki po [[Sieci wielkoskalowe|sieci mózgu]]. Można więc pytać, która aktywność to które doświadczanie. Inne obszary mózgu są aktywne, kiedy patrzysz na czyjąś twarz (Pitcher i Ungerleider 2021)<!--[s:pitcher2021-mt-proposal-ffa-ventral]-->, a inne, kiedy wspominasz wczorajszy dzień (Benoit i Schacter 2015)<!--[s:benoit2015-core-network-joint-engagement]-->.
 
+W 1956 roku Ullin Place nazwał zdanie „świadomość to proces w mózgu” rozsądną hipotezą naukową (Place 1956)<!--[s:place1956-consciousness-brain-process]-->. Porównał je do zdania, że błyskawica to ruch ładunków elektrycznych. Spójna kognitywistyka zaczyna podobnie, od założenia, że doświadczanie i aktywność żywego ciała to jeden proces. Znasz go od środka, a inni mierzą go z zewnątrz. Zgodnie z brzytwą Ockhama jeden proces wystarczy, dopóki nic nie wymaga drugiego.
+
+Według Davida Chalmersa najtrudniejsze pytanie zostaje nawet po wyjaśnieniu wszystkich funkcji poznawczych (Chalmers 1995)<!--[s:chalmers1995-hard-problem-experience]-->. Nauka może wyjaśnić, jak mózg odróżnia bodźce, kieruje uwagą i steruje zachowaniem. Te problemy Chalmers nazywa łatwymi, choć daje na nie badaczkom i badaczom sto albo dwieście lat. Trudny problem świadomości (ang. hard problem of consciousness) to pytanie, dlaczego temu wszystkiemu towarzyszy przeżywanie. Słowo „towarzyszy” zakłada jednak dwa procesy. W spójnej kognitywistyce jest jeden, więc trudny problem zamienia się w pytanie, które już znasz. Która aktywność to które doświadczanie?
+
+Inne teorie pytają, jaki musi być układ, żeby mógł być świadomy. Teoria zintegrowanej informacji (ang. integrated information theory) wychodzi od własności samego przeżywania i pyta, jak musi być zbudowany układ fizyczny, który je ma (Albantakis i in. 2023)<!--[s:albantakis2023-axioms-as-substrate-postulates]-->. Teoretycznie można tak zbadać każdy układ, także nieożywiony. Według teorii wyższego rzędu (ang. higher-order theories) samo przetworzenie bodźca nie wystarcza (Brown, Lau i LeDoux 2019)<!--[s:brown2019-hot-higher-order-required]-->. Mózg musi jeszcze w jakiś sposób monitorować własny stan.
+
+Osoba, która nie reaguje, może być świadoma. Pod wpływem ketaminy, leku znieczulającego, ochotnicy nie reagowali na polecenia, ale po przebudzeniu opowiadali [[Anestezja ogólna|długie, żywe sny]] (Sarasso i in. 2015)<!--[s:sarasso2015-ketamine-dreams-complexity]-->. W innym badaniu 241 osób z zaburzeniami świadomości nie reagowało na polecenia żadnym ruchem. [[Ukryta świadomość|Aktywność mózgu]] co czwartej z nich pokazywała jednak, że wykonuje zadanie (Bodien i in. 2024)<!--[s:bodien2024-cmd-one-in-four]-->. Badacze szukają więc miary, która obejdzie się bez ruchu i bez słów. Adenauer Casali i współpracownicy pobudzali korę impulsem magnetycznym i mierzyli złożoność jej odpowiedzi. Ta miara odróżniała u każdej osoby z osobna czuwanie od snu poza fazą REM (ang. rapid eye movement) i od znieczulenia propofolem, ksenonem albo midazolamem (Casali i in. 2013)<!--[s:casali2013-pci-indexes-consciousness-level]-->.
+
+Czy zwierzęta są świadome? W nowojorskiej deklaracji z 2024 roku badaczki i badacze napisali, że są mocne naukowe podstawy, żeby przypisywać świadomość ptakom i ssakom innym niż człowiek (Andrews, Birch i Sebo 2024)<!--[s:nydeclaration2024-mammals-birds-vertebrates]-->. U wszystkich kręgowców i u wielu bezkręgowców, na przykład ośmiornic, krabów i owadów, uznali ją za co najmniej realnie możliwą. Doświadczanie zaczyna się w spójnej kognitywistyce jeszcze wcześniej, od pojedynczej komórki. Komórka żyje, więc jedne substancje ją przyciągają, a inne odpychają. Ma dzięki temu własną perspektywę i w tym ujęciu już doświadcza.
+
 Nie wiadomo, czy [[Sztuczna inteligencja|sztuczna inteligencja]] może być świadoma. O osobie, która siedzi obok, też nie masz pewności. Zakładasz, że jest świadoma, bo ma żywe ciało podobne do Twojego i zachowuje się podobnie do Ciebie. Model językowy nauczył się mówić z ludzkich tekstów, więc jego „czuję” [[Test Turinga|niewiele mówi o tym, czy coś przeżywa]]. Dostatecznie złożona sztuczna sieć neuronowa być może mogłaby być świadoma. Trudno jednak powiedzieć, jaka złożoność wystarcza, jaką informację taka sieć musiałaby przetwarzać i w jaki sposób. Zostaje pytanie, które [[Jak to jest być nietoperzem|Nagel zadał o nietoperza]]. Jak to jest być sztuczną siecią neuronową?
+
+> [!kurs]
+> Badania opisują świadomość przez [[Raport jako pomiar|raport]], reakcję na polecenia i pomiar aktywności mózgu. Ta sama aktywność od środka to doświadczanie, a świadoma jest ta jego część, która jest w danej chwili obecna. Reszta trwa w oparciu o [[Modele Mentalne|Modele Mentalne]], których [[Predykcja|predykcje]] obejmują oddech, chód i stałe dźwięki otoczenia. Kiedy [[Bioinformacja|bioinformacja]] z receptorów różni się od predykcji, [[Zaskoczenie|zaskoczenie]] aktualizuje Modele Mentalne, a to, co dotąd trwało w tle, może stać się obecne.
+
+> [!przykład]
+> Siedzisz wieczorem w kuchni i czytasz książkę. Nagle robi się cicho. To lodówka się wyłączyła. Buczała przez cały rozdział, ale dopiero teraz to wiesz. Predykcje Twoich [[Modele Mentalne|Modeli Mentalnych]] kuchni obejmowały ten dźwięk, więc trwał w tle razem z oddechem i językiem w ustach. Zaskoczyła Cię dopiero cisza. „Słyszysz?”, pytasz osobę po drugiej stronie stołu. „Nic nie słyszę”, odpowiada znad telefonu.
