@@ -1,6 +1,6 @@
 ---
 tytuł: Szlak brzuszny i grzbietowy
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
 - '[[Kora wzrokowa i szlaki]]'
 - '[[Zaburzenia widzenia]]'

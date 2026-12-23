@@ -1,8 +1,8 @@
 ---
 tytuł: Poznanie ucieleśnione
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
-- '[[Nauka jako zbiorowość]]'
+- '[[Ujęcia poznania]]'
 - '[[Schemat ciała i narzędzia]]'
 sieci: []
 bez_sieci: 'Poznanie ucieleśnione to ujęcie, według którego możliwości percepcyjne i ruchowe ciała kształtują poznanie.'
@@ -27,7 +27,7 @@ W obrębie pierwszego E Gallagher odróżnia, za Adrianem Alsmithem i Frédériq
 Margaret Wilson rozdziela [[Poznanie 4E|twierdzenia literatury o poznaniu ucieleśnionym]] i ocenia każde z nich osobno (Wilson 2002)<!--[s:wilson2002-six-claims-distinguished]-->. Twierdzenie, że poznanie oderwane od bieżącej sytuacji (ang. off-line cognition) opiera się na mechanizmach ciała, było według niej najrzadziej omawiane w tej literaturze, a może być najlepiej udokumentowane i najmocniejsze z rozdzielonych przez nią twierdzeń.
 
 > [!kurs]
-> Badania opisują poznanie ucieleśnione przez aktywność, którą kształtują możliwości percepcyjne i ruchowe ciała. Ta sama aktywność od środka to doświadczanie w oparciu o [[Modele Mentalne|Modele Mentalne]], których [[Predykcja|predykcje]] obejmują ciało. W tej aktywności predykcja zachodzi w każdej komórce, a [[Zaskoczenie|zaskoczenie]] powstaje wszędzie tam, gdzie docierająca [[Bioinformacja|bioinformacja]] różni się od predykcji. Zaskoczenie aktualizuje Model Mentalny. Predykcje Modeli Mentalnych obejmują ciało także w poznaniu oderwanym od bieżącej sytuacji, jak na przykład w twierdzeniu Wilson, że takie poznanie opiera się na mechanizmach ciała.
+> Badania opisują poznanie ucieleśnione przez aktywność, którą kształtują możliwości percepcyjne i ruchowe ciała. Ta sama aktywność od środka to doświadczanie [[Modele Mentalne|Modeli Mentalnych]], których [[Predykcja|predykcje]] obejmują ciało. W tej aktywności predykcja zachodzi w każdej komórce, a [[Zaskoczenie|zaskoczenie]] powstaje wszędzie tam, gdzie docierająca [[Bioinformacja|bioinformacja]] różni się od predykcji. Zaskoczenie aktualizuje Model Mentalny. Predykcje Modeli Mentalnych obejmują ciało także w poznaniu oderwanym od bieżącej sytuacji, jak na przykład w twierdzeniu Wilson, że takie poznanie opiera się na mechanizmach ciała.
 
 > [!przykład]
 > W sklepie liczysz w pamięci, ile produktów z listy masz już w koszyku, a palce na uchwycie wózka same zginają się przy każdym. Twoje [[Modele Mentalne|Modele Mentalne]] liczenia kształtowały się razem z palcami od pierwszej klasy, więc ich predykcje wciąż obejmują ruch dłoni. Polegasz na nich i nie patrzysz na rękę. Ktoś obok upuszcza słoik, a Ty odruchowo zaciskasz dłoń. Gdy wracasz do liczenia, palce nie zgadzają się z tym, co pamiętasz, a zaskoczenie aktualizuje Modele Mentalne liczenia. Liczysz od nowa, tym razem stukając palcem w uchwyt.

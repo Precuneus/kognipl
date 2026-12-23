@@ -1,6 +1,6 @@
 ---
 tytuł: Kora wzrokowa osób niewidomych od urodzenia
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
 - '[[Kora wzrokowa i szlaki]]'
 - '[[Inne zmysły]]'

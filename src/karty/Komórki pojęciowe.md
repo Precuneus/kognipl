@@ -1,7 +1,8 @@
 ---
 tytuł: Komórki pojęciowe
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Anatomia mózgu]]'
 - '[[Przestrzenie pojęć]]'
 - '[[Systemy pamięci]]'
 sieci:

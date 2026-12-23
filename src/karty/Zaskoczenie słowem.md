@@ -3,6 +3,7 @@ tytuł: Zaskoczenie słowem
 dyscyplina: psychologia
 rodziny:
 - '[[Rozumienie i czytanie]]'
+- '[[Predykcja]]'
 sieci:
 - kod: VAN
   powód: 'Lektor w pociągu zapowiada inną stację, niż się spodziewasz, i podnosisz głowę znad książki. W spójnej kognitywistyce zaskoczenie, w którym przeważa bioinformacja z otoczenia oraz z położenia i ruchu ciała, biegnie w stronę sieci brzusznej uwagi. Według Corbetty i Shulmana sieć ta, obejmująca korę skroniowo-ciemieniową i dolną korę czołową, głównie prawej półkuli, wykrywa bodźce ważne dla zachowania, zwłaszcza niespodziewane (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]-->.'

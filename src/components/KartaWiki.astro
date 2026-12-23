@@ -5,6 +5,8 @@ import { GRUPY, BASE, INK, NETN, segs, netCard, card, backlinks, slugify, INDEKS
 import { KOLOR } from '../karty/mozg.js';
 import '../styles/wiki.css';
 import TerminDymek from './TerminDymek.astro';
+import SzukajWiki from './SzukajWiki.astro';
+import Usmiech from './Usmiech.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
@@ -29,6 +31,7 @@ const CAPT = {
 const ZYWE = {
   mozg: 'W spójnej kognitywistyce sieci mózgu leżą według odległości od receptorów. Najbliżej leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Złota fala to predykcje, które zachodzą w każdej sieci i płyną w stronę receptorów. Na rysunku fala przebiega przez kolejne sieci w stronę receptorów. Zaskoczenie biegnie w drugą stronę, a każde kolejne kliknięcie „zaskoczenie” sięga o sieć wyżej. Przeciągnij mózg w bok, a zobaczysz jego przyśrodkową ścianę.',
 };
+ZYWE.usmiech = 'Widzisz uśmiech Oli. Naciśnij dyscyplinę, a zobaczysz, co wyjaśnia w tym doświadczaniu.';
 const unmark = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
 const FIGKEY = { rp: 'isRp', eeg: 'isEeg', przyciski: 'isPrzyciski', karty: 'isKarty', neuron: 'isNeuron' };
 const svgOf = (name) => {
@@ -44,6 +47,8 @@ const items = blocksOut.map((b) => b.fig ? (ZYWE[b.fig] ? { zywa: b.fig, fig: 'z
 const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journals|\.pdf|pubmed|ncbi/.test(u) ? 1 : 2));
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
+// karta, do której prowadzi większość wiki, pokazuje najpierw te karty, do których sama prowadzi, a resztę po rozwinięciu
+const bliskie = k.d === 'wiki' && back.length > 80 ? back.filter((b) => k.body.some((x) => (x.t || '').includes('[[' + b.stem + '|'))) : back, dalsze = back.filter((b) => !bliskie.includes(b));
 // karta z akapitem kursu dostaje Iskrę i przełącznik animacji ze strony startowej (jego słowa, 2026-11-09: *if we add iskra, we need to
 // add on/off animation there also*)
 const kurs = items.some((b) => b.kurs);
@@ -64,12 +69,15 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
   {ruch && <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>}
   {ruch && <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>}
   <article class="wk" style={'--ink:' + ink + ';--base:' + base}>
+  <div class="wk-gora">
   <nav aria-label="Ścieżka" class="wk-path">
     {/* ścieżka: dyscyplina nazwana wprost, link do jej karty; karta samej dyscypliny i karty całej wiki stoją pod Wiki (2026-11-24) */}
     {k.d === 'wiki' || k.d.toLowerCase() === k.h.toLowerCase()
       ? <Fragment><a href={INDEKS}>Wiki</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>
       : <Fragment><a href={dyscyplinaUrl(k.g)} style={'color:' + INK[k.g]}>{group}</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>}
   </nav>
+  <SzukajWiki karta />
+  </div>
   <div class="wk-grid wk-grid-karta">
     <div class="wk-col wk-lewa">
       <section aria-label="Termin" class="wk-box wk-mysl">
@@ -94,7 +102,8 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
         ) : (
           <p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
         )) : (
-          b.zywa ? <figure class="wk-fig"><div class="wz-zywa" data-zywa={b.zywa}><canvas role="img" aria-label={b.cap}></canvas><button type="button">zaskoczenie</button></div><figcaption>{b.cap}</figcaption></figure>
+          b.zywa === 'usmiech' ? <Usmiech cap={b.cap} />
+          : b.zywa ? <figure class="wk-fig"><div class="wz-zywa" data-zywa={b.zywa}><canvas role="img" aria-label={b.cap}></canvas><button type="button">zaskoczenie</button></div><figcaption>{b.cap}</figcaption></figure>
           : <figure class="wk-fig"><Fragment set:html={b.fig} /><figcaption>{b.cap}</figcaption></figure>
         ))}
         {/* karta dyscypliny prowadzi do swojej części indeksu, która zbiera wszystkie jej karty (przegląd 2026-11-25) */}
@@ -135,7 +144,8 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
       {back.length > 0 && (
         <section aria-label="Linkują tutaj" class="wk-box">
           <h2>Linkują tutaj</h2>
-          <div class="wk-chips">{back.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div>
+          <div class="wk-chips">{bliskie.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div>
+          {dalsze.length > 0 && <details class="wk-reszta"><summary>pozostałe karty</summary><div class="wk-chips">{dalsze.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div></details>}
         </section>
       )}
     </div>

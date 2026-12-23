@@ -1,7 +1,8 @@
 ---
 tytuł: Jod a inteligencja
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Rozwój mózgu]]'
 - '[[Inteligencja]]'
 sieci: []
 bez_sieci: 'Jod działa przez tarczycę, która przy jego niedoborze produkuje za mało hormonów, a ich niedobór w ciąży i niemowlęctwie może upośledzić rozwój układu nerwowego dziecka (Zimmermann 2009)<!--[s:zimmermann2009-thyroid-hormone-neurodevelopment]-->. Ten rozwój obejmuje cały mózg, więc niedobór jodu dotyczy wszystkich sieci naraz.'

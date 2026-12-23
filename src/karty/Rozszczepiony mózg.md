@@ -3,6 +3,7 @@ tytuł: Rozszczepiony mózg
 dyscyplina: psychologia
 rodziny:
 - '[[Mózg języka]]'
+- '[[Rozszczepiony mózg]]'
 sieci: []
 bez_sieci: 'Przecięcie ciała modzelowatego rozdziela korę obu półkul, więc dotyczy wszystkich sieci naraz.'
 obszary:

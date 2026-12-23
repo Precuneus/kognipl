@@ -1,8 +1,8 @@
 ---
 tytuł: Poznanie enaktywne
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
-- '[[Nauka jako zbiorowość]]'
+- '[[Ujęcia poznania]]'
 sieci: []
 bez_sieci: 'Poznanie enaktywne to ujęcie, które opisuje poznanie jako działanie organizmu w świecie.'
 ryciny: []

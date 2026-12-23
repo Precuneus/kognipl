@@ -1,0 +1,60 @@
+---
+// Pole szukania w wiki (jego słowo, 2026-12-23: *we need a search bar for wiki*): nad grafem i w wierszu ścieżki każdej karty, bo z Google
+// trafia się od razu na kartę. Wygląd i klawisze jak w polu „szukaj obszaru” Atlasu. Na telefonie pole karty jest lupą, która po
+// dotknięciu otwiera się na cały wiersz.
+interface Props { karta?: boolean }
+const { karta = false } = Astro.props;
+---
+<div class:list={['sz', karta ? 'sz-karta' : 'sz-graf']} role="search">
+  <label class="sr-only" for="sz-pole">Szukaj w wiki</label>
+  <input id="sz-pole" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sz-wyniki" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="szukaj w wiki" />
+  <div class="sz-pudlo" hidden>
+    <p class="sz-nic" hidden></p>
+    <ul id="sz-wyniki" role="listbox" aria-label="Karty wiki"></ul>
+  </div>
+  <p class="sr-only" role="status"></p>
+</div>
+
+<script>
+  import { szukajWiki } from '../karty/szukaj-klient.js';
+  document.querySelectorAll('.sz').forEach(szukajWiki);
+</script>
+
+<style is:global>
+.sz{position:relative}
+.sz input{box-sizing:border-box;width:100%;font:500 14px/1.2 Brygada,serif;color:#e2ddd4;background:#16140f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b9b1a3' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6'/%3E%3Cpath d='M10.3 10.3 14 14'/%3E%3C/svg%3E") no-repeat 11px 50%;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:9px 14px 9px 36px;min-height:38px}
+.sz input::placeholder{color:#a09888;opacity:1}
+.sz input:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.sz-pudlo{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:100%;box-sizing:border-box;padding:6px;background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:2px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.sz-pudlo[hidden],.sz ul[hidden],.sz-nic[hidden]{display:none}
+.sz{--sz-dol:0px}html.zgoda-widoczna .sz{--sz-dol:var(--zgoda-h,0px)}   /* lista kończy się nad pytaniem o ciasteczko, dopóki ono stoi */
+.sz ul{margin:0;padding:0;list-style:none;max-height:max(104px,min(508px,calc(100svh - 230px - var(--sz-dol))));overflow:auto;overscroll-behavior:contain}
+.sz [role="option"]{display:block;padding:7px 10px 8px;border-radius:2px;text-decoration:none;color:#e2ddd4}
+.sz [aria-selected="true"]{background:rgba(240,192,96,.17);outline:1px solid rgba(240,192,96,.6);outline-offset:-1px}
+.sz [aria-selected="true"] .sz-n{color:#f0c060}
+.sz-n{display:block;font-size:15px;line-height:1.35}
+.sz-z{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1px;font-size:12.5px;line-height:1.45;color:#a09888}
+.sz [aria-selected="true"] .sz-z{color:#b9b1a3}
+.sz-z b{font-weight:500;color:#e2ddd4}
+.sz-nic a{color:#f0c060}
+.sz-nic{margin:0;padding:8px 10px;font-size:13.5px;line-height:1.45;color:#b9b1a3}
+/* nad grafem: na szerokim ekranie w lewym górnym rogu, na linii logo, a graf odsuwa się od listy; węziej w wierszu nad grafem */
+.sz-graf{position:absolute;z-index:4;top:4px;left:max(24px,calc((100% - 1168px)/2 + 24px));width:340px}
+@media (max-width:899px){.sz-graf{position:relative;left:auto;top:auto;flex:none;width:auto;max-width:420px;margin:4px 20px 12px}}
+/* na karcie: na prawym końcu wiersza ścieżki, w szerokości prawej kolumny */
+.wk-gora{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.sz-karta{flex:none;width:380px;margin:-8px 0}
+@media (max-width:980px){.sz-karta{width:260px}.sz-karta .sz-pudlo{left:auto;right:0;width:360px}}
+@media (max-width:720px){
+  .sz input{font-size:16px}
+  .wk-gora{position:relative;align-items:flex-start;gap:12px}
+  .sz-karta{position:static;width:44px;height:44px;margin:-12px -10px -12px 0}
+  .sz-karta input{width:44px;height:44px;padding:0;border-color:transparent;background-color:transparent;background-position:50% 50%;color:transparent;cursor:pointer}
+  .sz-karta input::placeholder{color:transparent}
+  .sz-karta:focus-within input{position:absolute;z-index:21;top:-8px;left:0;right:0;width:100%;padding:9px 14px 9px 36px;border-color:rgba(226,200,150,.45);background-color:#16140f;background-position:11px 50%;color:#e2ddd4;cursor:text}
+  .wk-gora:has(.sz:focus-within) .wk-path{visibility:hidden}
+  .sz-karta:focus-within input::placeholder{color:#a09888}
+  .sz-karta .sz-pudlo{top:44px;left:0;right:0;width:100%}
+  .sz ul{max-height:max(104px,min(408px,56svh,calc(100svh - 200px - var(--sz-dol))))}
+}
+</style>

@@ -413,6 +413,7 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 /* Astro zjada spację między </a> a {…}, więc odstęp czasu filmu od tytułu daje margines (przegląd 2026-11-19) */
 .wk-meta{color:#a09888;margin-left:.4em}
 .wk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wk-reszta summary{margin:14px 0 12px;font-size:14px;color:#cfc8bb;cursor:pointer}.wk-reszta summary:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .wk-chip{display:inline-flex;align-items:center;text-decoration:none;font-size:13px;min-height:36px;padding:6px 14px;border-radius:2px;border:1px solid var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
 .wk-do-atlasu-gora{display:none}
 @media (max-width:960px){.wk-grid{grid-template-columns:minmax(0,1fr)}}

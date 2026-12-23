@@ -2,6 +2,7 @@
 tytuł: Fretki z przekierowanym wzrokiem
 dyscyplina: biologia
 rodziny:
+- '[[Plastyczność i połączenia]]'
 - '[[Kora wzrokowa i szlaki]]'
 sieci: []
 bez_sieci: 'Przebudowę badano we wzgórzu słuchowym i w pierwszorzędowej korze słuchowej (A1) rozwijającej się fretki, w skali jednego obszaru kory zwierzęcia, poza wielkoskalowymi sieciami ludzkiego mózgu.'

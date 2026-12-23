@@ -1,8 +1,8 @@
 ---
 tytuł: Poznanie 4E
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
-- '[[Nauka jako zbiorowość]]'
+- '[[Ujęcia poznania]]'
 - '[[Schemat ciała i narzędzia]]'
 sieci: []
 bez_sieci: 'Poznanie 4E to ujęcie, które opisuje poznanie organizmu w jego ciele, otoczeniu, działaniu i narzędziach.'

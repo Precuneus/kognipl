@@ -1,10 +1,11 @@
 ---
 tytuł: 'Mezo: aktualizowanie modeli'
-dyscyplina: biologia
+dyscyplina: psychologia
 rodziny:
-- '[[Predykcja]]'
 - '[[Umysły innych]]'
 - '[[Uczenie ze wzmocnieniem]]'
+- '[[Wprawa i ekspertyza]]'
+- '[[Predykcja]]'
 sieci:
 - kod: VAN
   powód: 'Coś niespodziewanego przerywa Twój plan. To aktywność skrzyżowania skroniowo-ciemieniowego i dolnej kory czołowej, sieci wykrywającej bodźce istotne, zwłaszcza wyraziste albo niespodziewane, którą Corbetta i Shulman opisali jako bezpiecznik dla sieci grzbietowej uwagi (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]--><!--[s:corbetta2002-circuit-breaker-proposal]-->. W spójnej kognitywistyce ta aktywność to prawdopodobnie predykcja skutków tego, co przerwało Twój plan.'

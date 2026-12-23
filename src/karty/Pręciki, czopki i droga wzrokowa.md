@@ -1,7 +1,8 @@
 ---
 tytuł: Pręciki, czopki i droga wzrokowa
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Budowa i elektryka neuronu]]'
 - '[[Oko i barwa]]'
 - '[[Kora wzrokowa i szlaki]]'
 - '[[Światło]]'

@@ -1,6 +1,6 @@
 ---
 tytuł: Empatia poznawcza i afektywna
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
 - '[[Umysły innych]]'
 - '[[Więź i przywiązanie]]'

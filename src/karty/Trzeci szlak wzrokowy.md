@@ -1,6 +1,6 @@
 ---
 tytuł: Trzeci szlak wzrokowy
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
 - '[[Kora wzrokowa i szlaki]]'
 - '[[Zaburzenia widzenia]]'

@@ -1,0 +1,41 @@
+---
+// Rycina żywa karty Kognitywistyka (usmiech.js): nazwy dyscyplin stoją przy tym, co wyjaśniają, i są przyciskami.
+interface Props { cap: string }
+const { cap } = Astro.props;
+---
+<figure class="wk-fig us-fig">
+  <div class="us">
+    <canvas role="img" aria-label="Ola i Ty pod lampą, twarzą w twarz. Światło lampy odbija się od twarzy Oli i wpada do Twojego oka, w Twojej głowie zaczyna się droga wzrokowa, spotykają się Wasze spojrzenia i oboje się uśmiechacie."></canvas>
+    <button type="button" data-d="fizyka" aria-pressed="false" style="--c:#b4aada">Fizyka</button>
+    <button type="button" data-d="socjologia" aria-pressed="false" style="--c:#b3c39b">Socjologia</button>
+    <button type="button" data-d="psychologia" aria-pressed="false" style="--c:#8fc4bf">Psychologia</button>
+    <button type="button" data-d="biologia" aria-pressed="false" style="--c:#9fb7da">Biologia</button>
+    <span class="us-imie us-ola">Ola</span><span class="us-imie us-ty">Ty</span>
+  </div>
+  <figcaption>{cap}</figcaption>
+</figure>
+<script>
+  // skrypt ryciny wczytuje tylko karta, która ją ma
+  const us = document.querySelectorAll('.us');
+  if (us.length) import('../karty/usmiech.js').then((m) => us.forEach(m.usmiech));
+</script>
+<style is:inline>
+.us{position:relative;width:100%}
+.us canvas{display:block;width:100%;aspect-ratio:692/352}
+.us button,.us-imie{position:absolute;transform:translate(-50%,-50%);font:500 13px/1.2 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:5px 9px}
+.us button{cursor:pointer;border-color:var(--c);padding-left:22px}
+.us button::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);box-sizing:border-box;border:1.5px solid var(--c)}
+.us button[aria-pressed="true"]::before{background:var(--c)}
+.us button::after{content:"";position:absolute;inset:-9px -4px}
+.us button:hover,.us button[aria-pressed="true"]{color:var(--c)}
+.us button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.us [data-d="fizyka"]{left:61%;top:8%}.us [data-d="socjologia"]{left:50%;top:36%}.us [data-d="psychologia"]{left:37%;top:8%}.us [data-d="biologia"]{left:91%;top:63%}
+.us-imie{pointer-events:none;border-style:dashed;transition:color .3s,border-color .3s}.us-ola{left:22%;top:88%}.us-ty{left:78%;top:88%}
+.us[data-szkla="psychologia"] .us-imie{color:#8fc4bf;border-color:#8fc4bf}.us[data-szkla="fizyka"] .us-ty{color:#b4aada;border-color:#b4aada}.us[data-szkla="biologia"] .us-ty{color:#9fb7da;border-color:#9fb7da}.us[data-szkla="socjologia"] .us-imie{color:#b3c39b;border-color:#b3c39b}
+/* zdanie wskazanej dyscypliny zostaje jasne, reszta akapitu przygasa */
+.wk-p[data-szkla] .us-z{transition:opacity .3s}
+/* na telefonie akapit leży pod krawędzią ekranu, więc tam nie przygasa */
+@media (min-width:561px){.wk-p[data-szkla]:not([data-szkla=""]){color:rgba(226,221,212,.58)}.wk-p[data-szkla]:not([data-szkla=""]) .us-z:not(.on) a{opacity:.74}}
+.wk-p[data-szkla] .us-z.on{color:#e2ddd4}
+@media (max-width:560px){.us canvas{aspect-ratio:692/456}.us button,.us-imie{font-size:12px;padding:4px 7px}.us button{padding-left:19px}.us button::before{left:7px}.us [data-d="fizyka"]{left:70%;top:5%}.us [data-d="psychologia"]{left:25%;top:5%}.us [data-d="socjologia"]{top:86%}.us [data-d="biologia"]{left:87%;top:73%}.us-imie{top:90%}}
+</style>

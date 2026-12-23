@@ -1,7 +1,8 @@
 ---
 tytuł: Komórki miejsca i komórki siatki
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Anatomia mózgu]]'
 - '[[Mapy przestrzeni]]'
 sieci:
 - kod: DMN

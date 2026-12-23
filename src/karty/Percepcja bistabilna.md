@@ -2,8 +2,8 @@
 tytuł: Percepcja bistabilna
 dyscyplina: psychologia
 rodziny:
-- '[[Kora wzrokowa i szlaki]]'
 - '[[Uwaga]]'
+- '[[Kora wzrokowa i szlaki]]'
 sieci:
 - kod: VIS
   powód: 'Patrzysz na sześcian, którego przednia ścianka nagle przeskakuje do tyłu. W spójnej kognitywistyce to aktywność sieci wzrokowej. Według spekulatywnej hipotezy Leopolda i Logothetisa przeskokom percepcji towarzyszy reorganizacja aktywności w całej korze wzrokowej, którą uruchamiają wyższe, w większości pozazmysłowe ośrodki mózgu (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->.'

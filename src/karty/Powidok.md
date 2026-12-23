@@ -1,6 +1,6 @@
 ---
 tytuł: Powidok
-dyscyplina: biologia
+dyscyplina: psychologia
 rodziny:
 - '[[Oko i barwa]]'
 sieci:

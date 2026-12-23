@@ -3,6 +3,7 @@ tytuł: Łączność funkcjonalna
 dyscyplina: biologia
 rodziny:
 - '[[Sieci wielkoskalowe]]'
+- '[[Sygnał hemodynamiczny i magnetyczny]]'
 sieci: []
 bez_sieci: 'Badacze mierzą łączność funkcjonalną między dowolnymi dwoma obszarami kory, więc dotyczy ona wszystkich sieci naraz. Biswal i współpracownicy zmierzyli ją w obszarach kory ruchowej i somatosensorycznej aktywnych przy ruchu dłoni (Biswal i in. 1995)<!--[s:biswal1995-resting-motor-correlation]-->.'
 ryciny: []

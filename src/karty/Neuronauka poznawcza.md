@@ -1,8 +1,7 @@
 ---
 tytuł: Neuronauka poznawcza
 dyscyplina: biologia
-rodziny:
-- '[[Rozdzielczość pomiaru]]'
+rodziny: []
 sieci: []
 bez_sieci: 'Neuronauka poznawcza to dziedzina nauki, więc sieci mózgu znajdziesz na kartach, do których prowadzi.'
 ryciny: []

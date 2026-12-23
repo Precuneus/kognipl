@@ -4,6 +4,7 @@ tytuł_strony: "Chiński pokój, eksperyment myślowy Searle'a"
 dyscyplina: psychologia
 rodziny:
 - '[[Rozumienie i czytanie]]'
+- '[[Modele językowe]]'
 sieci: []
 bez_sieci: 'Chiński pokój to eksperyment myślowy z filozofii umysłu, który pyta, czy wykonanie programu w dowolnym podłożu wystarcza do rozumienia, więc nie mierzy aktywności żadnej sieci mózgu.'
 ryciny: []

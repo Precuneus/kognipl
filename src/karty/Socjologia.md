@@ -9,6 +9,6 @@ materiały: []
 rekordy: []
 stan: gotowa
 ---
-Socjologia (ang. sociology) to w [[Kognitywistyka|spójnej kognitywistyce]] dyscyplina, grupa wyjaśnień doświadczania innych ludzi i wspólnot. Sięga od umysłu społecznego przez kulturę po sztucznych agentów.
+Socjologia (ang. sociology) to w [[Kognitywistyka|spójnej kognitywistyce]] dyscyplina, grupa wyjaśnień tego, jak doświadczamy siebie nawzajem i żyjemy we wspólnotach. Sięga od spotkania dwóch osób przez kulturę po sztucznych agentów.
 
-Z dziedzin kognitywistyki mieszczą się w niej [[Sztuczna inteligencja|sztuczna inteligencja (AI)]] i [[Antropologia|antropologia]]. Na kogni.pl do socjologii należą między innymi karty [[Konstruowanie innych umysłów]], [[Dylemat dwóch przycisków]], [[Problem gapowicza]] i [[Agenci AI]].
+Z dziedzin kognitywistyki mieszczą się w niej [[Sztuczna inteligencja|sztuczna inteligencja (AI)]] i [[Antropologia|antropologia]]. Na kogni.pl do socjologii należą między innymi karty [[Wspólna intencjonalność]], [[Dylemat dwóch przycisków]], [[Problem gapowicza]] i [[Agenci AI]].

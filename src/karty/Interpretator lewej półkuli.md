@@ -3,6 +3,7 @@ tytuł: Interpretator lewej półkuli
 dyscyplina: psychologia
 rodziny:
 - '[[Mózg języka]]'
+- '[[Rozszczepiony mózg]]'
 sieci: []
 bez_sieci: 'Gazzaniga opisuje interpretator jako proces lewej półkuli (Gazzaniga 2000)<!--[s:gazzaniga2000-chicken-claw-shovel]-->, a do poczucia siebie, które według niego ten proces składa w całość, przyczyniają się rozproszone sieci obu półkul (Gazzaniga 2005)<!--[s:gazzaniga2005-interpreter-story-self]-->.'
 ryciny: []

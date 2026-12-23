@@ -3,6 +3,7 @@ tytuł: Dopaminowe zaskoczenie nagrodą
 dyscyplina: psychologia
 rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
+- '[[Predykcja]]'
 sieci:
 - kod: SN
   powód: 'Chce Ci się pić, a łyk soku przynosi ciału więcej ulgi, niż obejmowała Twoja predykcja. W spójnej kognitywistyce to aktywność sieci istotności. Neurony dopaminowe leżą w śródmózgowiu (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->, a według Uddin, Yeo i Sprenga do sieci istotności należą też obszary podkorowe, w tym istota czarna i pole brzuszne nakrywki śródmózgowia (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'

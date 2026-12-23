@@ -1,8 +1,8 @@
 ---
 tytuł: Podejście obliczeniowe
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
-- '[[Nauka jako zbiorowość]]'
+- '[[Ujęcia poznania]]'
 sieci: []
 bez_sieci: 'Podejście obliczeniowe to program badawczy, który opisuje poznanie językiem reprezentacji i procedur obliczeniowych.'
 ryciny: []
@@ -23,7 +23,7 @@ rekordy:
 - thompson_2007
 stan: gotowa
 ---
-Podejście obliczeniowe (ang. computational approach) to program badawczy [[Kognitywistyka|kognitywistyki]], który wychodzi od jej głównej hipotezy, hipotezy obliczeniowej. Według tej hipotezy myślenie najlepiej rozumieć w kategoriach struktur reprezentacji w umyśle i działających na nich procedur obliczeniowych (Thagard 2023)<!--[s:thagard2023-central-hypothesis]--><!--[s:thagard2023-three-way-analogy]-->. Według Thagarda większość badań przyjmuje, że reprezentacje umysłowe przypominają struktury danych w komputerze, a procedury obliczeniowe algorytmy. Kognitywistyka posługuje się przy tym, jak pisze Thagard, analogią między umysłem, mózgiem i komputerem, w której każdy z nich podsuwa nowe pomysły o pozostałych. Różne komputery i sposoby programowania podsuwają więc różne obrazy działania umysłu. Hasłem rewolucji poznawczej, z której narodziła się kognitywistyka, było „poznanie to obliczanie” (Núñez i in. 2019)<!--[s:nunez2019-integration-not-materialized]-->.
+Podejście obliczeniowe (ang. computational approach) to program badawczy [[Kognitywistyka|kognitywistyki]], który wychodzi od jej głównej hipotezy, hipotezy obliczeniowej. Według tej hipotezy myślenie najlepiej rozumieć w kategoriach struktur reprezentacji w umyśle i działających na nich procedur obliczeniowych (Thagard 2023)<!--[s:thagard2023-central-hypothesis]--><!--[s:thagard2023-three-way-analogy]-->. Według Thagarda większość badań przyjmuje, że reprezentacje umysłowe przypominają struktury danych w komputerze, a procedury obliczeniowe algorytmy. Kognitywistyka posługuje się przy tym, jak pisze Thagard, analogią między umysłem, mózgiem i komputerem, w której każdy z nich podsuwa nowe pomysły o pozostałych. Różne komputery i sposoby programowania podsuwają więc różne obrazy działania umysłu. Hasłem [[Rewolucja poznawcza|rewolucji poznawczej]], z której narodziła się kognitywistyka, było „poznanie to obliczanie” (Núñez i in. 2019)<!--[s:nunez2019-integration-not-materialized]-->.
 
 Podejście obliczeniowe wyjaśniło wiele aspektów rozwiązywania problemów, uczenia się i używania języka przez ludzi, ale część krytyków filozoficznych uważa je za gruntownie chybione (Thagard 2023)<!--[s:thagard2023-computational-approach-record]--><!--[s:thagard2023-critique-challenges]-->. John Searle w eksperymencie myślowym [[Chiński pokój|chińskiego pokoju]] pyta, czy wykonanie programu wystarcza do rozumienia. Według niego same operacje na formie symboli mają tylko składnię, a brakuje im semantyki, czyli znaczenia (Searle 1980)<!--[s:searle1980-syntax-no-semantics]-->. Do wyzwań, które wymienia Thagard, należy rola ciała w myśleniu i działaniu. [[Poznanie ucieleśnione]] przyjęło, że poznanie jest z natury zakorzenione w cechach ciała (Núñez i in. 2019)<!--[s:nunez2019-hard-core-challenges]-->.
 

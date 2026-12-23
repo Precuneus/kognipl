@@ -1,7 +1,8 @@
 ---
 tytuł: Obszar wzrokowy słów
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Anatomia mózgu]]'
 - '[[Rozumienie i czytanie]]'
 - '[[Mózg języka]]'
 sieci:

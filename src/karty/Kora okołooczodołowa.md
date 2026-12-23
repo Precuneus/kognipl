@@ -1,7 +1,8 @@
 ---
 tytuł: Kora okołooczodołowa
-dyscyplina: psychologia
+dyscyplina: biologia
 rodziny:
+- '[[Anatomia mózgu]]'
 - '[[Wybór i wartość]]'
 sieci:
 - kod: LIM

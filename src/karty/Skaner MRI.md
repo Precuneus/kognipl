@@ -4,6 +4,7 @@ dyscyplina: fizyka
 rodziny:
 - '[[Sygnał hemodynamiczny i magnetyczny]]'
 - '[[Elektryczność i fale elektromagnetyczne]]'
+- '[[Rozdzielczość pomiaru]]'
 sieci: []
 bez_sieci: 'Cewka skanera MRI odbiera sygnał radiowy z całej głowy, więc fMRI obejmuje wszystkie sieci, część obszarów słabiej.'
 ryciny: []

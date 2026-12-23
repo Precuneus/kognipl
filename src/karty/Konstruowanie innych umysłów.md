@@ -1,6 +1,6 @@
 ---
 tytuł: Konstruowanie innych umysłów
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
 - '[[Umysły innych]]'
 sieci:

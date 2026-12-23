@@ -4,7 +4,6 @@ dyscyplina: psychologia
 rodziny:
 - '[[Sterowanie ruchem]]'
 - '[[Wprawa i ekspertyza]]'
-- '[[Rozwój dziecka]]'
 sieci:
 - kod: SMN
   powód: 'Celujesz i ruszasz w samą porę. W spójnej kognitywistyce to aktywność kory ruchowej i somatosensorycznej po obu stronach bruzdy środkowej, rdzenia sieci czuciowo-ruchowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->.'

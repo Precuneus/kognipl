@@ -1,8 +1,8 @@
 ---
 tytuł: Poznanie osadzone
-dyscyplina: socjologia
+dyscyplina: psychologia
 rodziny:
-- '[[Nauka jako zbiorowość]]'
+- '[[Ujęcia poznania]]'
 sieci: []
 bez_sieci: 'Poznanie osadzone to ujęcie, które opisuje poznanie organizmu usytuowanego w otoczeniu.'
 ryciny: []
@@ -25,7 +25,7 @@ Według Clarka i Chalmersa działania epistemiczne zmieniają świat tak, by wsp
 Od przenoszenia wysiłku na otoczenie Wilson oddziela mocniejsze twierdzenie niektórych autorów, że poznanie rozkłada się na całą sytuację, obejmującą umysł, ciało i otoczenie (Wilson 2002)<!--[s:wilson2002-claim4-distributed-system]--><!--[s:wilson2002-six-claims-distinguished]-->. To twierdzenie budzi jej głębokie wątpliwości. Clark i Chalmers, autorzy tezy o [[Umysł rozszerzony|umyśle rozszerzonym]], twierdzą z kolei, że organizm połączony z zewnętrznym elementem dwustronną interakcją tworzy system sprzężony, który można uznać za system poznawczy (Clark i Chalmers 1998)<!--[s:clark1998-coupled-system]-->.
 
 > [!kurs]
-> Badania opisują poznanie osadzone przez aktywność, w której otoczenie przejmuje część wysiłku poznawczego, od kalendarza po przycisk obrotu w grze. Ta sama aktywność od środka to doświadczanie oparte na [[Modele Mentalne|Modelach Mentalnych]], których [[Predykcja|predykcje]] obejmują także otoczenie. Modele Mentalne kształtują się razem z ułożeniem tego otoczenia, jak na przykład u graczy Tetrisa, którzy obracają klocek przyciskiem, żeby sprawdzić, czy pasuje.
+> Badania opisują poznanie osadzone przez aktywność, w której otoczenie przejmuje część wysiłku poznawczego, od kalendarza po przycisk obrotu w grze. Ta sama aktywność od środka to doświadczanie [[Modele Mentalne|Modeli Mentalnych]], których [[Predykcja|predykcje]] obejmują także otoczenie. Modele Mentalne kształtują się razem z ułożeniem tego otoczenia, jak na przykład u graczy Tetrisa, którzy obracają klocek przyciskiem, żeby sprawdzić, czy pasuje.
 
 > [!przykład]
 > Gotujesz według przepisu i ustawiasz słoiki z przyprawami w rzędzie, w kolejności, w jakiej wsypiesz je do garnka. Każdy użyty słoik odsuwasz na bok. Twoje [[Modele Mentalne|Modele Mentalne]] gotowania kształtowały się przy takich rzędach na wielu kolacjach, więc ich predykcje obejmują słoiki na blacie. Telefon dzwoni w połowie sosu. Po rozmowie spoglądasz na blat i polegasz na tym, co pokazuje rząd. Czosnek już jest w garnku, a papryka jeszcze czeka.

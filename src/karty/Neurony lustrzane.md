@@ -3,6 +3,7 @@ tytuł: Neurony lustrzane
 tytuł_strony: "Neurony lustrzane a empatia"
 dyscyplina: biologia
 rodziny:
+- '[[Anatomia mózgu]]'
 - '[[Umysły innych]]'
 - '[[Współpraca i konflikt]]'
 sieci:

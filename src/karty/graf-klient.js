@@ -74,6 +74,7 @@ export function graf(root) {
     famPaths.forEach((p) => { p.style.strokeOpacity = fo * Math.min(0.55, 0.07 + 0.08 * p._c); });
     hulls.forEach((h) => { h.style.fillOpacity = Math.max(0.025, 0.09 - (k - 1) * 0.03); h.style.strokeOpacity = Math.max(0.06, 0.28 - (k - 1) * 0.09); });
     const placed = [{ sx: VW - 38, sy: VH - 62, w: 60, h: 100 }];   // miejsce przycisków + i −
+    if (VW >= 900) placed.push({ sx: Math.max(24, (VW - 1168) / 2 + 24) + 170, sy: 24, w: 344, h: 46 });   // i pola szukania
     // komórki rdzenia i dyscyplin są przeszkodą dla każdej nazwy, więc żadna etykieta ich nie zakrywa
     coreT.forEach((t) => { const n = G.nodes[t.i], rr = n.r * s0 * Math.sqrt(k); placed.push({ sx: sx(n.x, n.y), sy: sy(n.x, n.y), w: rr * 1.6, h: rr * 1.6, kom: 1 }); });
     // rdzeń od najczęściej linkowanej karty, potem dyscypliny; etykieta, która zachodzi na postawioną, ustępuje
@@ -87,7 +88,7 @@ export function graf(root) {
       // a potem Sztuczna inteligencja przykrywała Zaskoczenie)
       const ax = rr + 8 + t.w / 2, ay = rr + 13, oc = Math.abs(ux) > 0.5 ? [Math.sign(ux), 0] : [0, Math.sign(uy || 1)];
       const kand = [];
-      for (const m of [1, 1.8, 2.7, 3.6, 4.5]) { const q = Math.max(1, m * 0.6); kand.push([oc[0] * ax * m, oc[1] * ay * m], [0, ay * m], [0, -ay * m], [ax * m, 0], [-ax * m, 0], [ax * q, ay * m], [-ax * q, ay * m], [ax * q, -ay * m], [-ax * q, -ay * m]); }
+      for (const m of rot ? [1, 1.8, 2.7, 3.6, 4.5, 5.6, 6.8] : [1, 1.8, 2.7, 3.6, 4.5]) { const q = Math.max(1, m * 0.6); if (rot && m > 1) kand.push([ax * 0.5, ay * m], [-ax * 0.5, ay * m], [ax * 0.5, -ay * m], [-ax * 0.5, -ay * m]); kand.push([oc[0] * ax * m, oc[1] * ay * m], [0, ay * m], [0, -ay * m], [ax * m, 0], [-ax * m, 0], [ax * q, ay * m], [-ax * q, ay * m], [ax * q, -ay * m], [-ax * q, -ay * m]); }
       const wKadrze = () => t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2;
       const ov = (a) => Math.max(0, Math.min(a.sx + a.w / 2, t.sx + t.w / 2) - Math.max(a.sx - a.w / 2, t.sx - t.w / 2) + 3)
         * Math.max(0, Math.min(a.sy + a.h / 2, t.sy + t.h / 2) - Math.max(a.sy - a.h / 2, t.sy - t.h / 2) + 2);
@@ -120,7 +121,8 @@ export function graf(root) {
         famT.forEach((t) => { t.sx = cx_(t, t.sx); t.sy = Math.max(t.h / 2 + 4, Math.min(VH - t.h / 2 - 4, t.sy)); });
         if (!mv) break; }
       famT.slice().sort((a, c) => G.fams[c.i].n - G.fams[a.i].n).forEach((t) => {
-        const ok = !placed.some((p) => over(p, t)); if (ok) placed.push(t); put(t, t.sx, t.sy, ok);
+        const ok = !placed.some((p) => over(p, t)) && !(wciecie && t.sx - t.w / 2 < wciecie);   // nazwa nie wchodzi pod listę szukania
+        if (ok) placed.push(t); put(t, t.sx, t.sy, ok);
         const nx = t.side ? t.sx - t.side * t.w / 2 : t.sx, ny = t.side ? t.sy : t.sy - t.vs * t.h / 2;
         t.line.setAttribute('x1', t.ex); t.line.setAttribute('y1', t.ey); t.line.setAttribute('x2', nx); t.line.setAttribute('y2', ny); t.line.style.display = ok ? '' : 'none'; });
     } else {
@@ -137,9 +139,38 @@ export function graf(root) {
       for (const [dx, dy] of [[0, rr + 11], [0, -(rr + 11)], [rr + 6 + t.w / 2, 0], [-(rr + 6 + t.w / 2), 0]]) {
         t.sx = cx_(t, X + dx); t.sy = Y + dy; if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } }
       t.g.style.display = 'none'; });
+    if (szuk) nazwijZnalezione();
     root.classList.toggle('gw-blisko', k > 1.01);
     if (lit >= 0 && !tip.hidden) place();   // przy przybliżeniu dymek idzie za swoją komórką
   }
+
+  // szukanie w wiki (jego słowo, 2026-12-23: *we need a search bar for wiki*): znalezione karty świecą ze swoimi nazwami i z połączeniami między
+  // sobą, wskazana na liście ze wszystkimi swoimi połączeniami, reszta przygasa razem z nazwami rodzin; na szerokim ekranie graf
+  // odsuwa się od listy, a po zamknięciu wraca na miejsce
+  let szuk = null, wciecie = 0, odsuniety = false;
+  const poAdresie = new Map(G.nodes.map((n, i) => [n.u, i]));
+  const zapalZnalezione = () => { const s = new Set(szuk.lista), a = szuk.akt; if (a >= 0) nb[a].forEach((j) => s.add(j));
+    root.classList.toggle('gw-dim', szuk.lista.length > 0 || a >= 0);
+    circ.forEach((c, j) => c.classList.toggle('on', s.has(j))); lp.forEach((p) => p.classList.toggle('on', a >= 0 ? p._a === a || p._b === a : szuk.zbior.has(p._a) && szuk.zbior.has(p._b))); };
+  function nazwijZnalezione() { const placed = [{ sx: VW - 38, sy: VH - 62, w: 60, h: 100 }], pusto = !szuk.lista.length && szuk.akt < 0; if (pusto) return;
+    famT.forEach((t) => { t.g.style.display = 'none'; t.line.style.display = 'none'; });
+    cardT.concat(coreT).forEach((t) => { t.g.style.display = 'none'; if (t.line) t.line.style.display = 'none'; t.g.classList.toggle('gw-wsk', t.i === szuk.akt); });
+    const kol = (szuk.akt >= 0 ? [szuk.akt] : []).concat(szuk.lista.filter((i) => i !== szuk.akt));
+    kol.forEach((i) => { const n = G.nodes[i], rr = n.r * s0 * Math.sqrt(Z.k); placed.push({ sx: sx(n.x, n.y), sy: sy(n.x, n.y), w: rr * 1.4, h: rr * 1.4 }); });
+    kol.forEach((i) => { const t = cardT.concat(coreT).find((x) => x.i === i); if (!t) return; const n = G.nodes[i], X = sx(n.x, n.y), Y = sy(n.x, n.y), rr = n.r * s0 * Math.sqrt(Z.k);
+      if (X < wciecie || X > VW || Y < 0 || Y > VH) return;
+      for (const m of [1, 1.9, 2.8]) for (const [dx, dy] of [[0, rr + 13], [0, -(rr + 13)], [rr + 8 + t.w / 2, 0], [-(rr + 8 + t.w / 2), 0]]) {
+        t.sx = Math.max(wciecie + t.w / 2 + 4, Math.min(VW - t.w / 2 - 4, X + dx * (dy ? 1 : m))); t.sy = Y + dy * m;
+        if (t.sy - t.h / 2 > 2 && t.sy + t.h / 2 < VH - 2 && !placed.some((p) => over(p, t))) { placed.push(t); put(t, t.sx, t.sy, true); return; } } }); }
+  const obokListy = (now) => { if (!wciecie) return; const RW = (rot ? G.H : G.W) * s0, wolne = VW - wciecie - 50, k = Math.min(1, wolne / RW), to = { k, x: wciecie + wolne / 2 + 10 - k * VW / 2, y: (VH - k * VH) / 2 };
+    odsuniety = true; if (now) { Z = to; draw(); } else go(to); };
+  let pudloListy = null;
+  const zmierz = () => { const r = root.getBoundingClientRect(), l = pudloListy.getBoundingClientRect(); wciecie = VW >= 900 ? l.right - r.left + 16 : 0; };
+  const szukanie = {
+    miejsce(pudlo) { szuk = szuk || { lista: [], zbior: new Set(), akt: -1 }; pudloListy = pudlo; zmierz(); if (wciecie) obokListy(false); else draw(); },
+    swiec(adresy, akt) { const l = adresy.map((u) => poAdresie.get(u)).filter((i) => i !== undefined), a = poAdresie.has(akt) ? poAdresie.get(akt) : -1; szuk = { lista: l, zbior: new Set(l), akt: a }; if (lit < 0) zapalZnalezione(); draw(); },
+    zgas() { szuk = null; wciecie = 0; cardT.concat(coreT).forEach((t) => t.g.classList.remove('gw-wsk')); hide(); if (odsuniety) { odsuniety = false; home(); } else draw(); },
+  };
 
   // przejście do widoku: krótki ruch, a przy wyłączonych animacjach od razu
   let anim = 0;
@@ -187,7 +218,7 @@ export function graf(root) {
     const n = G.nodes[i]; tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = n.h; tip.appendChild(b);
     if (n.d) { const s2 = document.createElement('span'); s2.textContent = n.d; tip.appendChild(s2); }
     tip.hidden = false; place(); };
-  const hide = () => { lit = -1; root.classList.remove('gw-dim'); circ.forEach((c) => c.classList.remove('on')); lp.forEach((p) => p.classList.remove('on')); tip.hidden = true; nazwa.hidden = true; };
+  const hide = () => { lit = -1; root.classList.remove('gw-dim'); circ.forEach((c) => c.classList.remove('on')); lp.forEach((p) => p.classList.remove('on')); tip.hidden = true; nazwa.hidden = true; if (szuk) zapalZnalezione(); };
   // nazwa karty przy kursorze nad jej komórką, obok dymku w rogu (jego słowo, 2026-12-02: *keep it but add also a label with the name at the cursor's position*);
   // nad nazwą karty jej nie ma, bo nazwa stoi już pod kursorem; pod kursorem i na prawo, a przy krawędzi grafu nad nim albo na lewo
   const przyKursorze = (e, i) => { if (!e || e.clientX === undefined) { nazwa.hidden = true; return; } if (nazwa._i !== i) { nazwa.textContent = G.nodes[i].h; nazwa._i = i; } nazwa.hidden = false;
@@ -200,16 +231,18 @@ export function graf(root) {
     const pts = G.nodes.map((m) => [sx(m.x, m.y), sy(m.x, m.y)]), on = new Set(nb[lit]), litP = [];
     on.forEach((j) => { for (let u = 0.12; u < 1; u += 0.12) litP.push([X + (pts[j][0] - X) * u, Y + (pts[j][1] - Y) * u]); litP.push(pts[j]); });
     const tags = cardT.concat(coreT).map((t) => [t, t.i === lit || on.has(t.i) ? 40 : 8]).concat(famT.map((t) => [t, 8])).filter(([t]) => t.g.style.display !== 'none' && t.sx !== undefined);
-    const rogi = [[8, 8], [VW - w - 8, 8], [8, VH - h - 8]];   // prawy dolny róg zajmują przyciski + i −
+    const rogi = [[8, VW >= 900 ? 48 : 8], [VW - w - 8, 8], [8, VH - h - 8]];   // prawy dolny róg zajmują przyciski + i −, a lewy górny pole szukania
     let best = Infinity, wyb = 0;
     rogi.forEach(([l, t], q) => { l = Math.max(8, l); t = Math.max(8, t); const r = l + w, b = t + h, inR = (p) => p[0] > l - 4 && p[0] < r + 4 && p[1] > t - 4 && p[1] < b + 4;
       let c = X > l - rr - 6 && X < r + rr + 6 && Y > t - rr - 6 && Y < b + rr + 6 ? 1000 : 0;   // komórka zostaje odsłonięta
       litP.forEach((p) => { if (inR(p)) c += 40; });
       tags.forEach(([g, wg]) => { const ox = Math.min(r, g.sx + g.w / 2) - Math.max(l, g.sx - g.w / 2), oy = Math.min(b, g.sy + g.h / 2) - Math.max(t, g.sy - g.h / 2); if (ox > 0 && oy > 0) c += wg * ox * oy / (g.w * g.h); });
       pts.forEach((p, j) => { if (j !== lit && !on.has(j) && inR(p)) c += 1; });
+      if (wciecie && l < wciecie) c += 5000;   // pod listą szukania dymek by zniknął
       if (q !== rog) c += 12;   // róg, w którym dymek już stał, wygrywa przy podobnym wyniku, żeby nie skakał
       if (c < best) { best = c; wyb = q; } });
-    rog = wyb; tip.style.left = Math.max(8, rogi[wyb][0]) + 'px'; tip.style.top = Math.max(8, rogi[wyb][1]) + 'px'; };
+    rog = wyb; const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top;   // wiersz pola szukania nad grafem
+    tip.style.left = Math.max(8, rogi[wyb][0]) + 'px'; tip.style.top = Math.max(8, rogi[wyb][1]) + nad + 'px'; };
   const open = (i) => { (window._paq = window._paq || []).push(['trackEvent', 'Wiki', 'Graf', G.nodes[i].u]); location.href = G.nodes[i].u; };
   // nazwa karty działa jak jej komórka: najechanie nazywa ją i zapala jej połączenia, klik otwiera kartę, a przeciągnięcie widoku jej nie otwiera
   cardT.concat(coreT).forEach((t) => {
@@ -229,11 +262,12 @@ export function graf(root) {
       hulls[t.i].classList.add('on'); circ.forEach((c, j) => c.classList.toggle('on', G.nodes[j].f[0] === f));
       famPaths.forEach((p) => p.classList.toggle('on', p._p === t.i || p._q === t.i)); });
     t.g.addEventListener('pointerleave', () => { t.g.classList.remove('on'); t.line.classList.remove('on'); hulls[t.i].classList.remove('on'); famPaths.forEach((p) => p.classList.remove('on')); hide(); }); });
-  svg.addEventListener('click', () => { if (moved) return; touchLit = -1; hide(); if (Z.k > 1.01) home(); });
+  svg.addEventListener('click', () => { if (moved) return; touchLit = -1; if (szuk) { root.dispatchEvent(new CustomEvent('graf-pusty')); return; } hide(); if (Z.k > 1.01) home(); });
   root.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { if (b.dataset.z === 'in') zoomAt(1.8, VW / 2, VH / 2); else if (Z.k / 1.8 <= 1.05) home(); else zoomAt(1 / 1.8, VW / 2, VH / 2); }));
   // Esc oddala także wtedy, gdy przybliżenie przyszło z kliknięcia, a fokus został na stronie
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && Z.k > 1.01) home(); });
 
   fit(); draw();
-  new ResizeObserver(() => { fit(); draw(); }).observe(svg);
+  new ResizeObserver(() => { fit(); if (szuk && pudloListy) { zmierz(); if (wciecie) { obokListy(true); return; } if (odsuniety) { odsuniety = false; Z = { k: 1, x: 0, y: 0 }; } } draw(); }).observe(svg);
+  return szukanie;
 }

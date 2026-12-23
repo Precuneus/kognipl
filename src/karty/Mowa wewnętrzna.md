@@ -4,6 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Język a myślenie]]'
 - '[[Mózg języka]]'
+- '[[Rozwój dziecka]]'
 sieci:
 - kod: DMN
   powód: 'Mówisz do siebie w myślach, co zrobisz jutro. W spójnej kognitywistyce to aktywność sieci domyślnej („Ja, przeszłość i przyszłość, inni ludzie.”). Według Uddin, Yeo i Sprenga do obszarów tej sieci spoza jej rdzenia należy dolny zakręt czołowy (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-includes-ifg]-->, aktywny przy bezgłośnym wypowiadaniu zdań (McGuire i in. 1996, za: Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-inner-speech-left-ifg]-->. Braga i współpracownicy znaleźli u poszczególnych osób w lewym dolnym zakręcie czołowym obszary sieci językowej przeplecione z obszarami jednej z dwóch sieci domyślnych, które autorzy wyodrębniają u każdej osoby (Braga i in. 2020)<!--[s:braga2020-dnb-lang-interdigitated-ifg]-->.'
