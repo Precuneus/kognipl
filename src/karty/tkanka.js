@@ -1,12 +1,12 @@
 // Widoki Atlasu Anatomia i MRI (jego słowa, 2026-12-22: *we could have the views actually... default / anatomical / mri?*, potem *go*):
 // te same trzy cięcia, a na nich prawdziwa tkanka albo skan. MRI to szablon T1 MNI 2009c, średnia 152 osób, z którego Atlas jest policzony;
-// Anatomia to BigBrain, mózg jednego człowieka barwiony na ciała komórek. Dane pisze `tkanka.py` obok skryptów objętości.
+// Anatomia to BigBrain, mózg jednego człowieka barwiony na ciała komórek, w dopasowaniu do przestrzeni Atlasu (Xiao i in. 2019). Dane pisze `tkanka.py` obok skryptów objętości.
 // Przekrój rysuje się od razu z objętości co 1,5 mm, a kiedy cięcie stanie, dochodzi ostry obraz tego miejsca (jeden plik na milimetr),
 // więc suwak odpowiada bez czekania, a czytelnik pobiera tylko miejsca, które ogląda.
 import { rozpakuj } from './zgodnosc.js';
 
 const KAT = '/images/mozg-widoki/';
-const WERSJA = '?3';   // rośnie, kiedy obrazy się zmieniają, bo przeglądarka trzyma poprzednie pod tym samym adresem
+const WERSJA = '?5';   // rośnie, kiedy obrazy się zmieniają, bo przeglądarka trzyma poprzednie pod tym samym adresem
 // ramka obrazu w milimetrach MNI, siatka objętości i trzy barwy skali, te same co w `tkanka.py`; skan bierze 14 mm więcej niż ramka mózgu, bo pokazuje też czaszkę
 const WID = {
   mri: { x: [-89.75, 89.75], y: [-125.75, 89.75], z: [-77.75, 98.75], n: [120, 144, 118], c: [[0, 0, 0], [120, 118.5, 115], [240, 237, 230]] },
@@ -28,11 +28,11 @@ export function wczytajTkanke(w) {
 // półkul. mapaPlastra zwraca dla każdego pola przekroju numer pola objętości Atlasu, półkulę i to, czy obraz ma tam tkankę
 const GX = 26, GY = 63, GZ = 54, NG = GX * GY * GZ;
 let ostatniaMapa = [];
-// Na mózgu z BigBrain pole przesuwa tylko korę kresomózgowia prawej półkuli: jądra, komory, drogi, hipokamp, móżdżek, wyspa i zakręty przy bruździe
-// bocznej leżą lepiej w miejscach z rysunku (pomiar 2026-12-23), więc te bierze się bez przesunięcia
+// Na mózgu z BigBrain pole przesuwa tylko korę kresomózgowia prawej półkuli: jądra, komory, drogi, hipokamp, móżdżek, wyspa, zakręty przy bruździe
+// bocznej i przy bruździe ostrogowej leżą lepiej w miejscach z rysunku (pomiar 2026-12-23), więc te bierze się bez przesunięcia
 let stale = null;
 function bezRuchu(O) {
-  if (!stale) stale = O.RODZAJ.map((r, a) => (a && !(r === 'kora' && !/hipokamp|móżdż|robak|skroniowy górny|skroniowy poprzeczny|płaszczyzna skroniowa|wysp|wieczko ciemieniowe/.test(O.NAZWY[a])) && !/^istota biała/.test(O.NAZWY[a]) ? 1 : 0));
+  if (!stale) stale = O.RODZAJ.map((r, a) => (a && !(r === 'kora' && !/hipokamp|móżdż|robak|skroniowy górny|skroniowy poprzeczny|płaszczyzna skroniowa|wysp|wieczko ciemieniowe|klinek|językowaty/.test(O.NAZWY[a])) && !/^istota biała/.test(O.NAZWY[a]) ? 1 : 0));
   return stale;
 }
 export function mapaPlastra(w, O, p, mm, prawa, vol) {
