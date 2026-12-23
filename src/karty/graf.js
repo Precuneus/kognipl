@@ -18,7 +18,7 @@ const rad = (n) => (n.core >= 0 ? 7 + Math.sqrt(n.deg) * 1.25 : 2.6 + Math.sqrt(
 const pairs = new Set();
 const links = [];
 KARTY.forEach((k) => {
-  const txt = k.body.map((b) => b.t || '').join(' ') + ' ' + k.nets.map((x) => x[1]).join(' ');
+  const txt = k.body.map((b) => b.t || (b.tab ? b.tab.t : '')).join(' ') + ' ' + k.nets.map((x) => x[1]).join(' ');
   for (const m of txt.matchAll(/\[\[([^\]|#]+)/g)) {
     const t = card(m[1].trim());
     if (!t || t === k) continue;

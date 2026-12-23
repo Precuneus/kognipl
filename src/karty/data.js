@@ -43,6 +43,14 @@ const blocks = (body) => strip(body).trim().split(/\n\s*\n/).map((b) => b.trim()
     // scena zamykająca jako przykład: wywołanie > [!przykład], na stronie głosem opowieści (jego wybór B, 2026-11-09)
     const pr = /^>\s*\[!przyk(?:ł|l)ad\][^\n]*\n?/.exec(b);
     if (pr) return { t: b.slice(pr[0].length).replace(/^>\s?/gm, '').replace(/\s*\n\s*/g, ' ').trim(), przyklad: true };
+    // tabela: wywołanie > [!tabela] Podpis, wiersze tabeli Markdown i zdania pod nią; kreskę w linku poprzedza ukośnik, jak w Obsidianie (2026-12-23)
+    const ta = /^>\s*\[!tabela\]\s*([^\n]*)\n/.exec(b);
+    if (ta) {
+      const l = b.slice(ta[0].length).split('\n').map((x) => x.replace(/^>\s?/, '').trim()).filter(Boolean);
+      const w = l.filter((x) => x.startsWith('|')).map((x) => x.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, '|').trim()));
+      const pod = l.filter((x) => !x.startsWith('|')).join(' ');
+      return { tab: { podpis: ta[1].trim(), glowa: w[0], wiersze: w.slice(2), pod, t: w.slice(2).flat().join(' ') + ' ' + pod } };
+    }
     return { t: b.replace(/\s*\n\s*/g, ' ') };
   });
 
@@ -144,7 +152,7 @@ export function segs(t) {
   return out;
 }
 
-const text = (k) => k.body.map((b) => b.t || '').join(' ') + ' ' + k.nets.map((n) => n[1]).join(' ');
+const text = (k) => k.body.map((b) => b.t || (b.tab ? b.tab.t : '')).join(' ') + ' ' + k.nets.map((n) => n[1]).join(' ');
 export const backlinks = (k) => KARTY.filter((x) => x !== k && text(x).indexOf('[[' + k.stem) >= 0);
 
 

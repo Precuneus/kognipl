@@ -30,6 +30,19 @@
 .wk-p a,.wk-net dd a{text-decoration:underline dotted 1px;text-underline-offset:4px}
 .wk-fig{margin:22px 0 24px}.wk-fig svg{display:block;width:100%;max-width:560px}.wk-fig figcaption{margin:10px 0 0;font-size:13px;line-height:1.55;color:#a09888}
 .wk-siec>.wk-p:first-child{margin-top:0}
+/* tabela w opisie karty (2026-12-23): litery opisu, wiersze rozdzielone cienką ciepłą kreską, nagłówki jak podpisy sekcji; na telefonie każdy
+   wiersz staje się blokiem, nazwa nad swoimi polami, a nagłówek kolumny widać raz, nad polami pierwszego wiersza */
+.wk-tab{margin:22px 0 24px}.wk-tab table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;color:#e2ddd4}
+.wk-tab caption{text-align:left;margin:0 0 8px;font-size:15px;font-style:italic;color:#a09888}
+.wk-tab th,.wk-tab td{text-align:left;vertical-align:top;font-weight:400;padding:10px 18px 10px 0;border-top:1px solid rgba(180,155,100,.2)}
+.wk-tab tr>:last-child{padding-right:0}
+.wk-tab thead th{border-top:0;padding-top:0;font-size:13px;color:#a09888}
+.wk-tab tbody th{font-weight:600;white-space:nowrap}
+.wk-tab a{text-decoration:underline dotted 1px;text-underline-offset:4px;white-space:nowrap}
+.wk-tab figcaption{margin:12px 0 0;font-size:13px;line-height:1.55;color:#a09888}
+@media (max-width:720px){.wk-tab table,.wk-tab tbody,.wk-tab tr,.wk-tab caption{display:block}.wk-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wk-tab tbody th,.wk-tab td{display:block;padding:0;border:0}.wk-tab tbody tr{border-top:1px solid rgba(180,155,100,.2);padding:12px 0}
+.wk-tab td{margin-top:6px}.wk-tab tr:first-child td::before{content:attr(data-glowa);display:block;font-size:13px;color:#a09888}}
 .wk-widok{margin:0;min-width:0}
 /* przekroje w jednej skali (jego słowa, 2026-11-10: *make the ventral to scale of the lateral and medial*), liczone w milimetrach
    objętości (2026-11-11): ramka czołowego i poziomego ma 151,5 mm szerokości, strzałkowego 187,5 mm, więc w rzędzie dzielą jego

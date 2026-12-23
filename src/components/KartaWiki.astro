@@ -40,7 +40,7 @@ const svgOf = (name) => {
 const inBody = new Set(k.body.filter((b) => b.fig).map((b) => b.fig));
 const blocksOut = k.body.concat(k.fig.filter((f) => !inBody.has(f)).map((f) => ({ fig: f })));
 let nfig = 0;
-const items = blocksOut.map((b) => b.fig ? (ZYWE[b.fig] ? { zywa: b.fig, fig: 'zywa', cap: 'Ryc. ' + (++nfig) + '. ' + unmark(ZYWE[b.fig]) } : { fig: svgOf(b.fig), cap: CAPT[b.fig] ? 'Ryc. ' + (++nfig) + '. ' + CAPT[b.fig] : '' }) : b).filter((b) => b.t || b.fig);
+const items = blocksOut.map((b) => b.fig ? (ZYWE[b.fig] ? { zywa: b.fig, fig: 'zywa', cap: 'Ryc. ' + (++nfig) + '. ' + unmark(ZYWE[b.fig]) } : { fig: svgOf(b.fig), cap: CAPT[b.fig] ? 'Ryc. ' + (++nfig) + '. ' + CAPT[b.fig] : '' }) : b).filter((b) => b.t || b.fig || b.tab);
 const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journals|\.pdf|pubmed|ncbi/.test(u) ? 1 : 2));
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
@@ -81,7 +81,13 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
       </section>
       <section aria-label="Opis" class="wk-box wk-opis">
         <h2>Opis</h2>
-        {items.map((b) => b.t ? (b.przyklad ? (
+        {items.map((b) => b.tab ? (
+          <figure class="wk-tab"><table>
+            <caption>{b.tab.podpis}</caption>
+            <thead><tr>{b.tab.glowa.map((g) => <th scope="col">{g}</th>)}</tr></thead>
+            <tbody>{b.tab.wiersze.map((w) => <tr>{w.map((c, i) => i ? <td data-glowa={b.tab.glowa[i]}><span>{segs(c).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</span></td> : <th scope="row">{c}</th>)}</tr>)}</tbody>
+          </table>{b.tab.pod && <figcaption>{segs(b.tab.pod).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</figcaption>}</figure>
+        ) : b.t ? (b.przyklad ? (
           <p class="wk-p wk-przyklad">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
         ) : b.kurs ? (
           <div class="wk-kurs"><p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p></div>
