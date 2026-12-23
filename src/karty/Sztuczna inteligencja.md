@@ -13,4 +13,4 @@ stan: gotowa
 ---
 Sztuczna inteligencja (ang. artificial intelligence, AI) to dział informatyki zajmujący się systemami inteligentnymi (Thagard 2023)<!--[s:thagard2023-ai-models]-->. Według Thagarda jego główną metodą jest projektowanie i budowanie modeli obliczeniowych oraz eksperymentowanie z nimi. Najlepiej, jak dodaje, gdy w kognitywistyce modele obliczeniowe i eksperymenty psychologiczne idą w parze.
 
-Na kogni.pl sztucznej inteligencji dotyczą karty [[Agenci AI]], [[Chiński pokój]], [[Podejście obliczeniowe]] i [[Neuron jako sieć głęboka]]. W [[Kognitywistyka|spójnej kognitywistyce]] sztuczna inteligencja należy do [[Socjologia|socjologii]].
+Na kogni.pl sztucznej inteligencji dotyczą karty [[Agenci AI]], [[Chiński pokój]], [[Test Turinga]], [[Podejście obliczeniowe]] i [[Neuron jako sieć głęboka]]. W [[Kognitywistyka|spójnej kognitywistyce]] sztuczna inteligencja należy do [[Socjologia|socjologii]].
