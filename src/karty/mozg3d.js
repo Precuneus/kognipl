@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { rozpakuj } from './zgodnosc.js';
-import { ramaTkanki, obrazTkanki, gladka } from './tkanka.js';
+import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy } from './tkanka.js';
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
@@ -556,7 +556,17 @@ export async function mozg3d(el) {
     for (let i = 0; i < T.v.length; i++) if (A.v[i] || Y.v[i]) { const x = i % T.W, y = (i / T.W) | 0; if (x < c0) c0 = x; if (x > c1) c1 = x; if (y < r0) r0 = y; if (y > r1) r1 = y; }
     plastry[id].bb = c1 < 0 ? null : [Math.max(0, c0 - 1) / T.W, Math.min(T.W, c1 + 2) / T.W, 1 - Math.min(T.H, r1 + 2) / T.H, 1 - Math.max(0, r0 - 1) / T.H];
     const tk = widok();
-    if (tk) { polozTkanke(g, tk, { T, A, Y, B, PAR, K }, p, mm, id); return tekstura(cv); }
+    if (tk) {
+      // brzeg ściany zostaje brzegiem mózgu Atlasu, a etykiety, obrys i wskazanie idą na własną anatomię obrazu, jak w płaskich przekrojach
+      const mapa = mapaPlastra(tk, O, p, mm, id === 'x0', vol), B2 = zMapy(vol, O, 1, mapa), A2 = zMapy(vol, O, 2, mapa), Y2 = zMapy(vol, O, 3, mapa), P2 = D ? parceleZMapy(D, indeks, mapa) : null;
+      for (let i = 0; i < A2.v.length; i++) {
+        const kom = RODZAJ[A2.v[i]] === 'komora', schowane = (bezMozdzku || bezPnia) && T.v[i] <= 127 && !K[i];
+        if (schowane || (mapa.szklo[i] && !kom)) { A2.v[i] = 0; Y2.v[i] = 0; if (P2) P2[i] = 0; }
+      }
+      plastry[id] = Object.assign(plastry[id], { B: B2, A: A2, Y: Y2, PAR: P2 });
+      polozTkanke(g, tk, { T, A: A2, Y: Y2, B: B2, PAR: P2, K, A0: A }, p, mm, id);
+      return tekstura(cv);
+    }
     for (let i = 0; i < T.v.length; i++) {
       const kom = T.v[i] <= 127 && (RODZAJ[A.v[i]] === 'komora' || K[i]);
       if (T.v[i] > 127 || kom) { g.fillStyle = kom ? '#100e0b' : '#1b1813'; g.fillRect((i % T.W) * S, Math.floor(i / T.W) * S, S + 1, S + 1); }
@@ -564,9 +574,9 @@ export async function mozg3d(el) {
     let s2 = 11;
     const l2 = () => ((s2 = (s2 * 16807) % 2147483647) / 2147483647);
     for (let yy = 1.75; yy < T.H * S; yy += 3.5) for (let xx = 1.75; xx < T.W * S; xx += 3.5) {
-      const i = Math.floor(yy / S) * T.W + Math.floor(xx / S);
-      if (T.v[i] <= 127) continue;
-      const a = A.v[i], rodz = RODZAJ[a];
+      const i = Math.floor(yy / S) * T.W + Math.floor(xx / S), a = A.v[i], rodz = RODZAJ[a];
+      const komZ = rodz === 'komora' && stan.tryb === 'obszary' && stan.obszar && trafia(A2R[a], stan.obszar);
+      if (T.v[i] <= 127 && !komZ) continue;
       let c = null;
       if (stan.tryb === 'polaczenia') {
         // jak w płaskich przekrojach: parcela zaznaczona złotem, reszta w barwie aktywności razem, partnerów włókien obrysowuje biała linia
@@ -580,7 +590,7 @@ export async function mozg3d(el) {
         const pp = REG[r - 1] ? REG[r - 1][2] : '';
         c = pp ? (!stan.plat || pp === stan.plat ? PLAT_KOL[pp] : SZARY) : 'rgba(226,221,212,0.18)';
       } else if (stan.tryb === 'obszary') {
-        const r = rodz === 'komora' ? 0 : A2R[a], zaz = stan.obszar && trafia(r, stan.obszar);
+        const r = rodz === 'komora' && !komZ ? 0 : A2R[a], zaz = stan.obszar && trafia(r, stan.obszar);
         if (!r || ((r === BIALA || JAK[r] === BIALA) && !zaz)) continue;
         c = zaz ? (wprost(r, stan.obszar) ? ZLOTE : 'rgba(240,192,96,0.4)') : 'rgba(226,221,212,0.18)';
       } else {
@@ -619,12 +629,12 @@ export async function mozg3d(el) {
   const tekstura = (cv) => { const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx; };
   // ściana cięcia w widokach Anatomia i MRI: obraz tkanki przycięty do mózgu, na nim obrys zaznaczenia, jak w płaskich przekrojach. Skan
   // idzie po brzeg mózgu, bez czaszki; mózg z BigBrain ma własne zakręty, więc dostaje 3 mm zapasu, chyba że móżdżek albo pień są schowane
-  function polozTkanke(g, tk, { T, A, Y, B, PAR, K }, p, mm, id) {
+  function polozTkanke(g, tk, { T, A, Y, B, PAR, K, A0 }, p, mm, id) {
     const S = 8, W = T.W, H = T.H, mk = S / k;
     // brzeg mózgu liczony cztery razy gęściej niż pole objętości, bo w jej polach co 1,5 mm szedł schodkami; ciemne tło zamyka ścianę tam,
     // gdzie obraz ma bruzdę albo komorę
     const zapas = tk === 'anatomia' && !bezMozdzku && !bezPnia ? 2 : 0, R = 4, w4 = W * R, h4 = H * R, pelne = new Uint8Array(W * H), pol = new Float32Array(W * H);
-    for (let i = 0; i < pelne.length; i++) if (T.v[i] > 127 || K[i] || RODZAJ[A.v[i]] === 'komora') {
+    for (let i = 0; i < pelne.length; i++) if (T.v[i] > 127 || K[i] || RODZAJ[A0.v[i]] === 'komora') {
       const x = i % W, y = (i / W) | 0;
       for (let dy = -zapas; dy <= zapas; dy++) for (let dx = -zapas; dx <= zapas; dx++) { const xx = x + dx, yy = y + dy; if (dx * dx + dy * dy <= zapas * zapas + 1 && xx >= 0 && yy >= 0 && xx < W && yy < H) pelne[yy * W + xx] = 1; }
     }
@@ -649,7 +659,7 @@ export async function mozg3d(el) {
     const co = [], kora = (i) => B.v[i] < 128 && RODZAJ[A.v[i]] === 'kora';
     if (stan.tryb === 'polaczenia') { if (PAR && stan.parcela >= 0) co.push([(i) => PAR[i] - 1 === stan.parcela, ZLOTE]); }
     else if (stan.tryb === 'platy') { if (stan.plat) co.push([(i) => kora(i) && platPola(A.v[i]) === stan.plat, PLAT_KOL[stan.plat]]); }
-    else if (stan.tryb === 'obszary') { if (stan.obszar) co.push([(i) => T.v[i] > 127 && RODZAJ[A.v[i]] !== 'komora' && wprost(A2R[A.v[i]], stan.obszar), ZLOTE]); }
+    else if (stan.tryb === 'obszary') { if (stan.obszar) co.push([(i) => A.v[i] && wprost(A2R[A.v[i]], stan.obszar), ZLOTE]); }
     else if (stan.zaz) stan.lit.forEach((kod) => co.push([(i) => kora(i) && Y.v[i] && FAM[Y.v[i] - 1].includes(kod), KOL[kod]]));
     g.save(); g.setTransform(S, 0, 0, S, 0, 0); g.lineJoin = g.lineCap = 'round';
     for (const [jest, kolor] of co) {
@@ -661,7 +671,7 @@ export async function mozg3d(el) {
     }
     if (stan.tryb === 'polaczenia' && stan.parcela >= 0 && PAR) {
       const f = gladka((i) => PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1), W, H);
-      if (f) { g.strokeStyle = BIALE; g.lineWidth = 1.6 / S; g.stroke(new Path2D(kontur(f, W, H, 0.5))); }
+      if (f) { const d = new Path2D(kontur(f, W, H, 0.5)); g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / S; g.stroke(d); g.strokeStyle = BIALE; g.lineWidth = 2.6 / S; g.stroke(d); }
     }
     g.restore();
   }
@@ -993,7 +1003,11 @@ export async function mozg3d(el) {
     cien.renderOrder = 10; m.userData.n = n;
     scene.add(m, cien);
     piny.push({ n, kolor, m, cien, widac: true });
+    cienie();
   }
+  // na tkance i na skanie cień bryły z drugiej półkuli padał na ścianę cięcia i wyglądał jak druga struktura (przegląd 2026-12-23), więc
+  // tam bryła stoi bez cienia
+  function cienie() { for (const p of piny) p.cien.visible = p.widac && !widok(); }
   function odepnij(n) {
     const i = piny.findIndex((p) => p.n === n);
     if (i < 0) return;
@@ -1025,7 +1039,7 @@ export async function mozg3d(el) {
     const n = Number(b.dataset.n), p = piny.find((q) => q.n === n);
     if (b.classList.contains('at-pin-nowy')) przypnij(n);
     else if (b.classList.contains('at-pin-x')) odepnij(n);
-    else if (p) { p.widac = !p.widac; p.m.visible = p.cien.visible = p.widac; }
+    else if (p) { p.widac = !p.widac; p.m.visible = p.widac; cienie(); }
     przypiete(); rysuj();
     const f = pinBox.querySelector('button[data-n="' + n + '"]');
     if (f && e.detail === 0) f.focus();
@@ -1042,7 +1056,7 @@ export async function mozg3d(el) {
     if (stan.tryb === 'polaczenia') zPolaczeniami();
   };
   zStanu(siatka.__stan);
-  siatka.addEventListener('atlas-widok', () => { zamknij(); wszystko(); });
+  siatka.addEventListener('atlas-widok', () => { zamknij(); cienie(); wszystko(); });
   siatka.addEventListener('atlas-wybor', (e) => {
     // inny widok albo zdjęte zaznaczenie chowa nazwę części, bo nazywała coś, czego już nie ma (przegląd 2026-11-11)
     const byl = stan.tryb;
@@ -1065,6 +1079,8 @@ export async function mozg3d(el) {
   const nazwa = el.querySelector('.at-3d-nazwa');
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const zamknij = () => { if (nazwa) nazwa.hidden = true; };
+  // jądra, komory i nazwane drogi istoty białej nazywa każdy tryb, jak w `ziarno.js`
+  const nazwane = (a) => RODZAJ[a] === 'gleb' || RODZAJ[a] === 'komora' || (RODZAJ[a] === 'biala' && !/^istota biała/.test(NAZWY[a]));
   function opis(a, y, p) {
     // Połączenia: struktura pod wskaźnikiem albo struktura parceli, jej sieci i, przy zaznaczeniu, włókna do zaznaczonej parceli
     if (stan.tryb === 'polaczenia') {
@@ -1075,7 +1091,7 @@ export async function mozg3d(el) {
         + (sel >= 0 && sel !== k && razemSlowa(D, sel, k) ? '<span class="wk-kod-dalej">' + razemSlowa(D, sel, k) + '</span>' : '');
     }
     // jądro pod korą nazywa się w każdym widoku, bo w Sieciach i Płatach nie ma sieci ani płata (2026-11-16)
-    const jadro = a && RODZAJ[a] === 'gleb' && A2R[a] && REG[A2R[a] - 1] ? A2R[a] : 0;
+    const jadro = a && nazwane(a) && A2R[a] && REG[A2R[a] - 1] ? A2R[a] : 0;
     if (jadro && stan.tryb !== 'obszary') return '<span><b>' + esc(REG[jadro - 1][0]) + '</b></span>';
     if (stan.tryb === 'platy') { const p = platPola(a); return p ? '<span><b>' + esc(p) + '</b></span>' : ''; }
     if (stan.tryb === 'obszary') {
@@ -1131,7 +1147,8 @@ export async function mozg3d(el) {
       if (!pl || !h.uv) continue;
       const c = Math.min(pl.T.W - 1, Math.floor(h.uv.x * pl.T.W)), rr = Math.min(pl.T.H - 1, Math.floor((1 - h.uv.y) * pl.T.H)), i = rr * pl.T.W + c;
       // poza tkanką ściana jest przezroczysta, ale komora ją zamyka: wskazanie w komorze nie sięga ściany komory za nią
-      if (pl.T.v[i] <= 127) { if (RODZAJ[pl.A.v[i]] === 'komora' || (pl.K && pl.K[i])) return null; continue; }
+      if (RODZAJ[pl.A.v[i]] === 'komora') return [pl.A.v[i], 0, 0];
+      if (pl.T.v[i] <= 127) { if (pl.K && pl.K[i]) return null; continue; }
       const czyKora = pl.B.v[i] < 128 && RODZAJ[pl.A.v[i]] === 'kora';
       return [pl.A.v[i], czyKora ? pl.Y.v[i] : 0, pl.PAR ? pl.PAR[i] : 0];
     }
@@ -1162,7 +1179,7 @@ export async function mozg3d(el) {
     tKlik = setTimeout(() => {
       if (!t) return;
       let w = null;
-      const jadro = t[0] && RODZAJ[t[0]] === 'gleb' && A2R[t[0]] ? A2R[t[0]] : 0;
+      const jadro = t[0] && nazwane(t[0]) && A2R[t[0]] ? A2R[t[0]] : 0;
       if (stan.tryb === 'polaczenia') { if (t[2]) w = { typ: 'parcela', k: t[2] - 1 }; }
       else if (jadro && stan.tryb !== 'obszary') w = { typ: 'obszar', n: jadro };
       else if (stan.tryb === 'platy') { const p = platPola(t[0]); if (p) w = { typ: 'plat', p }; }

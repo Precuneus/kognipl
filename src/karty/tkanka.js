@@ -6,7 +6,7 @@
 import { rozpakuj } from './zgodnosc.js';
 
 const KAT = '/images/mozg-widoki/';
-const WERSJA = '?2';   // rośnie, kiedy obrazy się zmieniają, bo przeglądarka trzyma poprzednie pod tym samym adresem
+const WERSJA = '?3';   // rośnie, kiedy obrazy się zmieniają, bo przeglądarka trzyma poprzednie pod tym samym adresem
 // ramka obrazu w milimetrach MNI, siatka objętości i trzy barwy skali, te same co w `tkanka.py`; skan bierze 14 mm więcej niż ramka mózgu, bo pokazuje też czaszkę
 const WID = {
   mri: { x: [-89.75, 89.75], y: [-125.75, 89.75], z: [-77.75, 98.75], n: [120, 144, 118], c: [[0, 0, 0], [120, 118.5, 115], [240, 237, 230]] },
@@ -16,11 +16,58 @@ const OS = { strzalkowy: 'x', czolowy: 'y', poziomy: 'z' }, LITERA = { strzalkow
 export const jestWidokiem = (w) => !!WID[w];
 
 const objetosci = {};
+const plik = (n) => fetch(KAT + n + '.bin' + WERSJA).then((r) => { if (!r.ok) throw new Error(n); return rozpakuj(r); });
 export function wczytajTkanke(w) {
-  if (!objetosci[w]) objetosci[w] = fetch(KAT + w + '.bin').then((r) => { if (!r.ok) throw new Error(w); return rozpakuj(r); }).then((v) => { WID[w].v = v; return v; })
+  if (!objetosci[w]) objetosci[w] = Promise.all([plik(w), plik(w + '-pole')]).then(([v, f]) => { WID[w].v = v; WID[w].f = new Int8Array(f.buffer, f.byteOffset, f.length); return v; })
     .catch((e) => { delete objetosci[w]; throw e; });
   return objetosci[w];
 }
+// Etykiety Atlasu na obrazie: Atlas ma etykiety lewej półkuli i odbija je na prawą, a skan i tkanka mają własną prawą półkulę i własne
+// zakręty (przegląd 2026-12-23: na prawej półkuli BigBrain obrys zakrętu przedśrodkowego stał częściowo na zaśrodkowym). `rejestracja.py`
+// liczy dla każdego miejsca obrazu miejsce w rysunku, z którego pochodzi jego etykieta: pole przesunięć co 3 mm, w 0,1 mm, osobne dla obu
+// półkul. mapaPlastra zwraca dla każdego pola przekroju numer pola objętości Atlasu, półkulę i to, czy obraz ma tam tkankę
+const GX = 26, GY = 63, GZ = 54, NG = GX * GY * GZ;
+let ostatniaMapa = [];
+// Na mózgu z BigBrain pole przesuwa tylko korę kresomózgowia prawej półkuli: jądra, komory, drogi, hipokamp, móżdżek, wyspa i zakręty przy bruździe
+// bocznej leżą lepiej w miejscach z rysunku (pomiar 2026-12-23), więc te bierze się bez przesunięcia
+let stale = null;
+function bezRuchu(O) {
+  if (!stale) stale = O.RODZAJ.map((r, a) => (a && !(r === 'kora' && !/hipokamp|móżdż|robak|skroniowy górny|skroniowy poprzeczny|płaszczyzna skroniowa|wysp|wieczko ciemieniowe/.test(O.NAZWY[a])) && !/^istota biała/.test(O.NAZWY[a]) ? 1 : 0));
+  return stale;
+}
+export function mapaPlastra(w, O, p, mm, prawa, vol) {
+  const klucz = w + p + mm + !!prawa, jest = ostatniaMapa.find((m) => m.klucz === klucz);
+  if (jest) return jest;
+  const [NX, NY, NZ] = O.wymiar, k = O.krok, { v, f, n: [VX, VY, VZ] } = WID[w], NV = VX * VY * VZ;
+  const idx = (os, n, x) => Math.max(0, Math.min(n - 1, Math.round((x - O.poczatek[os]) / k)));
+  const W = p === 'strzalkowy' ? NY : 2 * NX - 1, H = p === 'poziomy' ? NY : NZ, L = W * H;
+  const S = bezRuchu(O), fA = 2 * NX * NY * NZ;
+  const m = { klucz, W, H, i: new Int32Array(L), h: new Uint8Array(L), szklo: new Uint8Array(L) };
+  const hs = Math.abs(mm) < 0.76 ? (prawa ? 1 : 0) : mm > 0 ? 1 : 0, xs = Math.min(NX - 2, idx(0, NX, -Math.abs(mm)));
+  const iy = idx(1, NY, mm), iz = idx(2, NZ, mm), [ax, ay, az] = [WID[w].x[0], WID[w].y[0], WID[w].z[0]], kv = (WID[w].x[1] - ax) / VX;
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+    const h = p === 'strzalkowy' ? hs : c < NX ? 0 : 1, x = p === 'strzalkowy' ? xs : c < NX ? c : 2 * (NX - 1) - c;
+    const y = p === 'strzalkowy' ? NY - 1 - c : p === 'czolowy' ? iy : NY - 1 - r, z = p === 'poziomy' ? iz : NZ - 1 - r;
+    const gx = Math.min(GX - 1.001, x / 2), gy = Math.min(GY - 1.001, y / 2), gz = Math.min(GZ - 1.001, z / 2), a = gx | 0, b = gy | 0, e = gz | 0, fx = gx - a, fy = gy - b, fz = gz - e;
+    const q = [0, 0, 0];
+    for (let d = 0; d < 8; d++) {
+      const t = (d & 1 ? fx : 1 - fx) * (d & 2 ? fy : 1 - fy) * (d & 4 ? fz : 1 - fz);
+      if (!t) continue;
+      const j = ((b + (d >> 1 & 1)) * GZ + e + (d >> 2)) * GX + a + (d & 1);
+      for (let o = 0; o < 3; o++) q[o] += t * f[(h * 3 + o) * NG + j];
+    }
+    const X = Math.max(0, Math.min(NX - 1, Math.round(x + q[0] / 10 / k))), Y = Math.max(0, Math.min(NY - 1, Math.round(y + q[1] / 10 / k))), Z = Math.max(0, Math.min(NZ - 1, Math.round(z + q[2] / 10 / k)));
+    const i = r * W + c;
+    const i0 = (y * NZ + z) * NX + x, i1 = (Y * NZ + Z) * NX + X;
+    m.i[i] = w === 'anatomia' && (S[vol[fA + i0]] || S[vol[fA + i1]]) ? i0 : i1; m.h[i] = h;
+    const mx = (O.poczatek[0] + x * k) * (h ? -1 : 1), vx = Math.floor((mx - ax) / kv), vy = Math.floor((O.poczatek[1] + y * k - ay) / kv), vz = Math.floor((O.poczatek[2] + z * k - az) / kv);
+    m.szklo[i] = v[NV + (Math.min(VY - 1, vy) * VZ + Math.min(VZ - 1, vz)) * VX + Math.max(0, Math.min(VX - 1, vx))] < 110 ? 1 : 0;
+  }
+  ostatniaMapa = [m, ...ostatniaMapa].slice(0, 9);
+  return m;
+}
+export const zMapy = (vol, O, pole, m) => { const f = pole * O.wymiar[0] * O.wymiar[1] * O.wymiar[2], v = new Uint8Array(m.i.length); for (let i = 0; i < v.length; i++) v[i] = vol[f + m.i[i]]; return { W: m.W, H: m.H, v }; };
+export const parceleZMapy = (D, indeks, m) => { const v = new Uint16Array(m.i.length); for (let i = 0; i < v.length; i++) v[i] = indeks((m.h[i] ? D.R : D.L)[m.i[i]], m.h[i]) + 1; return v; };
 // prostokąt obrazu na przekroju Atlasu, w milimetrach od lewego górnego rogu jego ramki
 export function ramaTkanki(w, p, O) {
   const k = O.krok, W = WID[w], x0 = O.poczatek[0] - k / 2, yT = O.poczatek[1] + (O.wymiar[1] - 0.5) * k, zT = O.poczatek[2] + (O.wymiar[2] - 0.5) * k;
@@ -71,6 +118,15 @@ export function gladka(jest, W, H) {
   let ile = 0;
   for (let i = 0; i < a.length; i++) if (jest(i)) { a[i] = 1; ile++; }
   if (!ile) return null;
+  // okruch do sześciu pól obok dużego kawałka to szum dopasowania etykiet, a nie osobne miejsce
+  const st = [], cz = [], gdzie = new Uint8Array(a.length);
+  let naj = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] && !gdzie[i]) {
+    const c = [i]; gdzie[i] = 1; st.push(i);
+    while (st.length) { const j = st.pop(), x = j % W; for (const n of [x ? j - 1 : -1, x < W - 1 ? j + 1 : -1, j - W, j + W]) if (n >= 0 && n < a.length && a[n] && !gdzie[n]) { gdzie[n] = 1; st.push(n); c.push(n); } }
+    cz.push(c); naj = Math.max(naj, c.length);
+  }
+  if (naj >= 20) for (const c of cz) if (c.length <= 6) for (const i of c) a[i] = 0;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     let s = 0;
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += a[(y + dy) * W + x + dx];

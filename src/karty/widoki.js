@@ -206,6 +206,7 @@ export function zywy(p) {
   return '<figure class="wk-widok wk-widok-' + p + ' wk-zywy" data-objetosc="' + p + '" data-vb="' + W + ' ' + H + '" data-k="' + O.krok + '">'
     + '<div class="wk-pole"><canvas class="wk-ziarno" aria-hidden="true"></canvas>'
     + '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="wk-linie-zywe" d=""/></svg>'
+    + (p === 'strzalkowy' ? '' : '<span class="wk-strona wk-strona-l">L<span class="sr-only">, lewa strona</span></span><span class="wk-strona wk-strona-p">P<span class="sr-only">, prawa strona</span></span>')
     + '<div class="wk-kody" aria-hidden="true" hidden></div></div>'
     + '<figcaption class="wk-mm-pod">' + PRZEKROJ[p][0] + '<span class="wk-mm">' + OS_MNI[p] + ' =<input class="wk-mm-pole" data-p="' + p + '" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Położenie ' + PRZEKROJ[p][1] + ' w milimetrach MNI, oś ' + OS_MNI[p] + '">mm</span></figcaption></figure>';
 }

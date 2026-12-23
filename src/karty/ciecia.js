@@ -158,6 +158,16 @@ export function ciecia(siatka) {
     if (OS.y) { OS.y.t = [0, 1]; rysuj(OS.y); }
     oglos();
   });
+  // cięcia z adresu (przegląd 2026-12-23: wysłany adres otwierał jedno cięcie od lewej zamiast tych, które nadawca zrobił): na każdej osi
+  // najmniejsza i największa współrzędna, między którymi mózg zostaje, null tam, gdzie nic nie tnie
+  siatka.addEventListener('atlas-ciecia', (e) => {
+    for (const os in OS) {
+      const o = OS[os], [lo, hi] = (e.detail && e.detail[os]) || [null, null], [p, d] = os === 'x' ? [lo, hi] : [hi, lo];
+      const t0 = p === null ? 0 : Math.max(0, Math.min(1 - o.g, doT(o, p))), t1 = d === null ? 1 : Math.max(t0 + o.g, Math.min(1, doT(o, d)));
+      o.t = [t0, t1]; rysuj(o);
+    }
+    oglos();
+  });
   // powrót z widoku tkanki do rysunku zamyka cięcie, które widok otworzył, a przekroje zostają w swoich miejscach (audyt 2026-12-22: wracały
   // na miejsca startowe i mijały zaznaczony obszar)
   siatka.addEventListener('atlas-zamknij', () => {
