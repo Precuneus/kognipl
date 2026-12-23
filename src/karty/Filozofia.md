@@ -1,6 +1,5 @@
 ---
 tytuł: Filozofia
-dyscyplina: psychologia
 rodziny: []
 sieci: []
 bez_sieci: 'Filozofia to dziedzina nauki, więc sieci mózgu znajdziesz na kartach, do których prowadzi.'
@@ -13,6 +12,8 @@ materiały:
 rekordy: []
 stan: gotowa
 ---
-Filozofia (ang. philosophy) to w kognitywistyce namysł nad podstawowymi kwestiami, na których opiera się eksperymentalne i obliczeniowe badanie umysłu (Thagard 2023)<!--[s:thagard2023-philosophy-fundamental]-->. Thagard podaje jako przykład naturę reprezentacji i obliczania. Według niego filozofia zajmuje się też ogólnymi pytaniami, takimi jak relacja umysłu i ciała, oraz pytaniami metodologicznymi, takimi jak natura wyjaśnień w kognitywistyce.
+Filozofia (ang. philosophy) to w kognitywistyce dziedzina podstawowych pytań, na których opiera się eksperymentalne i obliczeniowe badanie umysłu. Pyta o naturę reprezentacji i obliczania, o relację umysłu i ciała oraz o to, czym są wyjaśnienia (Thagard 2023)<!--[s:thagard2023-philosophy-fundamental]-->. Umysł próbowano zrozumieć co najmniej od starożytnej Grecji, gdzie naturę ludzkiej wiedzy wyjaśniali Platon i Arystoteles. Aż do XIX wieku badanie umysłu pozostawało domeną filozofii (Thagard 2023)<!--[s:thagard2023-mind-province-of-philosophy]-->.
 
-Na kogni.pl pytanie filozofii stawia karta [[Jak to jest być nietoperzem]], a spory filozoficzne w samej kognitywistyce opisują [[Podejście obliczeniowe]], [[Poznanie ucieleśnione]] i [[Kryzys kognitywistyki]]. W [[Kognitywistyka|spójnej kognitywistyce]] filozofia należy do [[Psychologia|psychologii]].
+Thomas Nagel zapytał, [[Jak to jest być nietoperzem|jak to jest być nietoperzem]]. Według niego organizm ma stany świadome wtedy i tylko wtedy, gdy bycie tym organizmem jest jakieś dla niego samego. Nagel uważał też, że nie umiemy jeszcze pojąć, jak stany umysłu mogłyby być stanami ciała (Nagel 1974)<!--[s:nagel1974-something-it-is-like]--><!--[s:nagel1974-physicalism-not-understood]-->. [[Kognitywistyka|Spójna kognitywistyka]], propozycja jednej nauki o doświadczaniu, odpowiada na to argumentem tożsamości. Zmiany w Twoim ciele zmieniają Twoje doświadczenie, a najlepszym wyjaśnieniem tej zależności jest tożsamość doświadczenia z aktywnością żywego ciała. Nietoperz też ma żywe ciało, więc [[Dedukcja, indukcja, abdukcja|indukcyjnie]] wnioskujesz, że także doświadcza.
+
+W samej kognitywistyce trwa spór o to, czym jest myślenie. [[Podejście obliczeniowe]] zakłada, że myślenie najlepiej rozumieć jako obliczanie, a ujęcia takie jak [[Poznanie ucieleśnione|poznanie ucieleśnione]] odpowiadają, że myślenie zależy od ciała. Spójna kognitywistyka widzi w nich kolejne pokolenia kognitywistyki, które mogą się dopełniać.

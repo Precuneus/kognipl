@@ -1,7 +1,7 @@
 // Karty: jeden zbiór kart pojęć dla całej strony (src/karty/*.md), każda pod /wiki/<slug>/.
 // Karta jest publiczna, gdy ma `stan: gotowa`; link do karty jeszcze niegotowej zostaje samą nazwą.
 // WIKI_SZKICE=1 buduje także szkice, tylko do podglądu przed wypchnięciem.
-import D from './dyscypliny.json';
+import D from './krainy.json';
 import { OBSZARY, numerObszaru } from './obszary.js';
 
 const notes = import.meta.glob('./*.md', { eager: true });
@@ -14,19 +14,21 @@ export function slugify(t) {
 const unlink = (v) => String(v || '').replace(/^\[\[|\]\]$/g, '');
 const strip = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
 
-// Indeks kart stoi na /wiki/, pod pierwszym artykułem, odkąd karta kogni.pl wyszła z wiki (jego słowo, 2026-11-25: *it is outside
-// the scope of the wiki*; wcześniej na karcie kogni.pl, 2026-11-02). Karta należy do dyscypliny, nazwanej wprost, i do rodzin w niej; osnowy, tematy
-// zajęć z Płótna, odeszły z wiki (jego słowo, 2026-11-24: *we remove the osnowa. we use disciplines and call them directly*).
+// Indeks kart stoi na /wiki/, pod grafem. Karta stoi w krainie nazwanej od tego, o czym mówi: energia i pomiar, żywe ciało, doświadczanie,
+// inni ludzie i AI. Żadna dyscyplina nie jest właścicielką karty; skąd rama pojęciowa pochodzi, mówi sama karta (jego słowa,
+// 2026-12-23, na zdanie „sztuczna inteligencja należy do socjologii”: *in spojna we should not appeal to specific disciplines... instead, we
+// can phrase where a given framework was developed historically and how it relates to the spojna kognitywistyka*; wcześniej, od 2026-11-24,
+// dyscyplina › rodzina). Krainę daje pierwsza rodzina karty, więc pole `dyscyplina` w starszych kartach nie jest czytane.
 export const INDEKS = '/wiki/';
-export const GRUPY = D.dyscypliny.map((g) => g.nazwa);
+export const GRUPY = D.krainy.map((g) => g.nazwa);
 const famOf = {};
-D.dyscypliny.forEach((g, gi) => g.rodziny.forEach((r) => { famOf[r] = gi; }));
+D.krainy.forEach((g, gi) => g.rodziny.forEach((r) => { famOf[r] = gi; }));
 // rdzeń spójnej kognitywistyki: pojęcia, do których prowadzi najwięcej odnośników; w środku grafu i na swoich kartach w złocie Iskry,
-// a ścieżka karty dalej idzie od jej dyscypliny (design: kolor należy do struktury, ta sama w grafie i na karcie)
+// (design: kolor należy do struktury, ta sama w grafie i na karcie)
 export const RDZEN = ['Kognitywistyka', 'Modele Mentalne', 'Bioinformacja', 'Predykcja', 'Zaskoczenie', 'Odległość od receptorów'];
 
 // Kolor grupy: base do mózgu i nici, ink do tekstu na ciemnym tle.
-// piąty kolor, złoty, mają karty całej wiki, jak Mapa osnów (grupa: wiki, 2026-10-23)
+// piąty kolor, złoty, ma rdzeń i sama Kognitywistyka
 export const BASE = ['#8fa274', '#5f9a96', '#6585b0', '#8577b3', '#c89a3c'];
 export const INK = ['#b3c39b', '#8fc4bf', '#9fb7da', '#b4aada', '#f0c060'];
 
@@ -58,17 +60,15 @@ export const ALL = Object.entries(notes).map(([file, mod]) => {
   const f = mod.frontmatter;
   const stem = decodeURIComponent(file.split('/').pop().replace(/\.md$/, '')).normalize('NFC');
   const title = f['tytuł'] || stem;
-  const d = String(f.dyscyplina || '');
-  const g = d === 'wiki' ? 4 : GRUPY.indexOf(d);
-  if (g < 0) throw new Error('Karta ' + stem + ': nieznana dyscyplina ' + d);
   const r2 = (f.rodziny || []).map(unlink);
   r2.forEach((r) => { if (famOf[r] === undefined) throw new Error('Karta ' + stem + ': nieznana rodzina ' + r); });
+  const g = r2.length ? famOf[r2[0]] : 4;
   return {
     id: slugify(title), stem, h: title, url: '/wiki/' + slugify(title) + '/',
     // tytuł w wyszukiwarce i na karcie przeglądarki, kiedy fraza, której ludzie szukają, jest dłuższa od nazwy karty (2026-12-23)
     ts: f['tytuł_strony'] || title,
-    // ścieżka karty idzie od jej dyscypliny, kolor też, poza rdzeniem w złocie; karta samej dyscypliny i karty całej wiki stoją pod Wiki
-    g, d, r2, kol: RDZEN.includes(title) ? 4 : g,
+    // kolor karty to kolor jej krainy, poza rdzeniem w złocie; dziedzina kognitywistyki nie ma rodziny i dostaje krainę niżej
+    g, dziedzina: !r2.length && title !== 'Kognitywistyka', r2, kol: RDZEN.includes(title) ? 4 : g,
     body: blocks(mod.rawContent()),
     // sieć limbiczna jest ósmą siecią modelu, osobno od domyślnej (jego słowo, 2026-11-09: *i do not add the limbiczna network to the
     // domyslna anymore*; w soczewce z 2026-11-01 leży na osi wartości, w poprzek osi odległości od receptorów)
@@ -94,6 +94,14 @@ const defOf = (body) => {
   return (z[0].length < 150 && z[1] ? z[0] + z[1] : z[0]).trim();
 };
 ALL.forEach((k) => { k.def = defOf(k.body); });
+// Karta dziedziny (Psychologia, Sztuczna inteligencja) stoi wśród kart, do których prowadzi: w krainie, w której leży ich najwięcej
+const poNazwie = {}; ALL.forEach((k) => { poNazwie[k.stem] = k; poNazwie[k.h] = k; });
+ALL.filter((k) => k.dziedzina).forEach((k) => {
+  const ile = [0, 0, 0, 0];
+  new Set([...k.body.map((b) => b.t || '').join(' ').matchAll(/\[\[([^\]|]+)/g)].map((m) => poNazwie[m[1]])).forEach((c) => { if (c && c.r2.length && !RDZEN.includes(c.h)) ile[c.g]++; });
+  if (!Math.max(...ile)) throw new Error('Karta dziedziny ' + k.stem + ' nie prowadzi do żadnej karty');
+  k.g = k.kol = ile.indexOf(Math.max(...ile));
+});
 export const KARTY = ALL.filter((k) => k.ready || SZKICE).sort((a, b) => a.h.localeCompare(b.h, 'pl'));
 export const WIKI_ON = KARTY.length > 0;
 
@@ -103,11 +111,9 @@ export const card = (name) => byName[name];
 // Rodzina na karcie prowadzi do karty o tej nazwie, gdy taka jest (Predykcja, Interocepcja), a inaczej do swojego akapitu w indeksie.
 // rodzina zawsze prowadzi do swojego akapitu w indeksie, także gdy nosi nazwę karty (przegląd 2026-11-25: jedna etykieta, jeden cel)
 export const rodzinaUrl = (r) => (famOf[r] !== undefined ? INDEKS + '#' + slugify(r) : '');
-// kolor rodziny to kolor jej dyscypliny, jak jej tkanka w grafie, także na karcie rdzenia w złocie
+// kolor rodziny to kolor jej krainy, jak jej tkanka w grafie, także na karcie rdzenia w złocie
 export const rodzinaKol = (r) => INK[famOf[r]];
 export const rodzinaG = (r) => famOf[r];
-// Dyscyplina nazwana wprost prowadzi do swojej karty (jego słowo, 2026-11-24: *call them directly*).
-export const dyscyplinaUrl = (gi) => { const k = GRUPY[gi] && byName[GRUPY[gi].charAt(0).toUpperCase() + GRUPY[gi].slice(1)]; return k ? k.url : INDEKS + '#' + slugify(GRUPY[gi] || ''); };
 export const netCard = (kod) => byName[NETCARD[kod]];
 
 // Każda karta stoi w wiki, a Atlas nie ma kart (jego słowa, 2026-12-01: *Every card should be in wiki, the atlas should not have cards.
@@ -131,7 +137,7 @@ export const STRONY = {
 };
 
 // Tekst z [[linkami]] na odcinki: link do karty gotowej, reszta zostaje słowami.
-// [[Karta|słowa]] linkuje kartę; {{#dyscyplina|słowa}} linkuje kartę dyscypliny; {{Rodzina|słowa}} jej akapit w indeksie.
+// [[Karta|słowa]] linkuje kartę; {{Rodzina|słowa}} jej akapit w indeksie.
 export function segs(t) {
   const out = [];
   const re = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\{\{([^}|]+)(?:\|([^}]+))?\}\}/g;
@@ -139,9 +145,8 @@ export function segs(t) {
   while ((m = re.exec(t))) {
     if (m.index > last) out.push({ t: t.slice(last, m.index) });
     if (m[3]) {
-      const g = m[3].startsWith('#') ? GRUPY.indexOf(m[3].slice(1)) : -1, fam = famOf[m[3]];
-      out.push(g >= 0 ? { t: m[4] || m[3].slice(1), url: dyscyplinaUrl(g), color: INK[g], label: m[3].slice(1) }
-        : fam !== undefined ? { t: m[4] || m[3], url: INDEKS + '#' + slugify(m[3]), color: INK[fam], label: m[3] } : { t: m[4] || m[3] });
+      const fam = famOf[m[3]];
+      out.push(fam !== undefined ? { t: m[4] || m[3], url: INDEKS + '#' + slugify(m[3]), color: INK[fam], label: m[3] } : { t: m[4] || m[3] });
     } else {
       const k = byName[m[1]];
       out.push(k ? { t: m[2] || m[1], url: k.url, color: INK[k.kol], label: k.h, def: k.def } : { t: m[2] || m[1] });
@@ -156,9 +161,8 @@ const text = (k) => k.body.map((b) => b.t || (b.tab ? b.tab.t : '')).join(' ') +
 export const backlinks = (k) => KARTY.filter((x) => x !== k && text(x).indexOf('[[' + k.stem) >= 0);
 
 
-// Indeks: dyscyplina › rodzina › karty; karta stoi przy każdej swojej rodzinie, karta bez rodziny przy swojej dyscyplinie.
-export const INDEX = D.dyscypliny.map((g, gi) => ({
+// Indeks: kraina › rodzina › karty; karta stoi przy każdej swojej rodzinie. Kolejność krain i rodzin układa IndeksWiki.
+export const INDEX = D.krainy.map((g, gi) => ({
   nazwa: g.nazwa, g: gi, id: slugify(g.nazwa),
   rodziny: g.rodziny.map((r) => ({ nazwa: r, id: slugify(r), karty: KARTY.filter((k) => k.r2.indexOf(r) >= 0) })).filter((r) => r.karty.length),
-  luzem: KARTY.filter((k) => k.g === gi && k.r2.length === 0),
 }));

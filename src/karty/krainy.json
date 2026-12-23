@@ -1,7 +1,7 @@
 {
- "dyscypliny": [
+ "krainy": [
   {
-   "nazwa": "socjologia",
+   "nazwa": "Inni ludzie i AI",
    "rodziny": [
     "Kultura",
     "Nauka jako zbiorowość",
@@ -16,7 +16,7 @@
    ]
   },
   {
-   "nazwa": "psychologia",
+   "nazwa": "Doświadczanie",
    "rodziny": [
     "Ujęcia poznania",
     "Mózg języka",
@@ -67,7 +67,7 @@
    ]
   },
   {
-   "nazwa": "biologia",
+   "nazwa": "Żywe ciało",
    "rodziny": [
     "Predykcja i aktualizacja",
     "Sieci wielkoskalowe",
@@ -90,7 +90,7 @@
    ]
   },
   {
-   "nazwa": "fizyka",
+   "nazwa": "Energia i pomiar",
    "rodziny": [
     "Entropia i prawa fizyki",
     "Elektryczność i fale elektromagnetyczne",

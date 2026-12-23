@@ -1,7 +1,7 @@
 ---
 // Karta wiki w jednym szablonie, ta sama na stronie każdej karty (2026-10-22; od 2026-12-01 także Kognitywistyka, wcześniej artykuł na /wiki/).
 import { template } from '../rocznik/views/karta.js';
-import { GRUPY, BASE, INK, NETN, segs, netCard, card, backlinks, slugify, INDEKS, rodzinaUrl, rodzinaKol, dyscyplinaUrl } from '../karty/data.js';
+import { BASE, INK, NETN, segs, netCard, backlinks, INDEKS, rodzinaUrl, rodzinaKol } from '../karty/data.js';
 import { KOLOR } from '../karty/mozg.js';
 import '../styles/wiki.css';
 import TerminDymek from './TerminDymek.astro';
@@ -10,8 +10,6 @@ import Usmiech from './Usmiech.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
-const DOP = { socjologia: 'socjologii', psychologia: 'psychologii', biologia: 'biologii', fizyka: 'fizyki' };
-const group = GRUPY[k.g] ? GRUPY[k.g].charAt(0).toUpperCase() + GRUPY[k.g].slice(1) : 'Wiki';
 
 // Karta sieci pokazuje tylko swoją sieć (jego słowo, 2026-10-23: *the page is about dan so for the networks we use a single network*);
 // sieć limbiczna jest osobną siecią (jego słowo, 2026-11-09).
@@ -48,7 +46,7 @@ const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journal
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
 // karta, do której prowadzi większość wiki, pokazuje najpierw te karty, do których sama prowadzi, a resztę po rozwinięciu
-const bliskie = k.d === 'wiki' && back.length > 80 ? back.filter((b) => k.body.some((x) => (x.t || '').includes('[[' + b.stem + '|'))) : back, dalsze = back.filter((b) => !bliskie.includes(b));
+const bliskie = k.h === 'Kognitywistyka' && back.length > 80 ? back.filter((b) => k.body.some((x) => (x.t || '').includes('[[' + b.stem + '|'))) : back, dalsze = back.filter((b) => !bliskie.includes(b));
 // karta z akapitem kursu dostaje Iskrę i przełącznik animacji ze strony startowej (jego słowa, 2026-11-09: *if we add iskra, we need to
 // add on/off animation there also*)
 const kurs = items.some((b) => b.kurs);
@@ -71,10 +69,8 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
   <article class="wk" style={'--ink:' + ink + ';--base:' + base}>
   <div class="wk-gora">
   <nav aria-label="Ścieżka" class="wk-path">
-    {/* ścieżka: dyscyplina nazwana wprost, link do jej karty; karta samej dyscypliny i karty całej wiki stoją pod Wiki (2026-11-24) */}
-    {k.d === 'wiki' || k.d.toLowerCase() === k.h.toLowerCase()
-      ? <Fragment><a href={INDEKS}>Wiki</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>
-      : <Fragment><a href={dyscyplinaUrl(k.g)} style={'color:' + INK[k.g]}>{group}</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span></Fragment>}
+    {/* ścieżka bez dyscypliny: karta nie należy do żadnej (2026-12-23); w jakim towarzystwie stoi, mówi rodzina pod tytułem */}
+    <a href={INDEKS}>Wiki</a><span aria-hidden="true"> › </span><span aria-current="page">{k.h}</span>
   </nav>
   <SzukajWiki karta />
   </div>
@@ -106,8 +102,6 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
           : b.zywa ? <figure class="wk-fig"><div class="wz-zywa" data-zywa={b.zywa}><canvas role="img" aria-label={b.cap}></canvas><button type="button">zaskoczenie</button></div><figcaption>{b.cap}</figcaption></figure>
           : <figure class="wk-fig"><Fragment set:html={b.fig} /><figcaption>{b.cap}</figcaption></figure>
         ))}
-        {/* karta dyscypliny prowadzi do swojej części indeksu, która zbiera wszystkie jej karty (przegląd 2026-11-25) */}
-        {DOP[k.d] && k.d === k.h.toLowerCase() && <p class="wk-p">Wszystkie karty {DOP[k.d]} zbiera <a href={INDEKS + '#' + slugify(k.d)}>indeks kart</a>.</p>}
         {Astro.slots.has('indeks') && <slot name="indeks" />}
       </section>
     </div>

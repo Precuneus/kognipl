@@ -1,29 +1,31 @@
 ---
-// Indeks wiki: dyscyplina › rodzina › karty. Stoi na /wiki/ pod pierwszym artykułem (2026-11-25); wcześniej na karcie kogni.pl, a jeszcze wcześniej jako lista na /wiki/
-// (jego słowo, 2026-11-02: *fold whatever is in this list into a card and remove the list*).
+// Indeks wiki: kraina › rodzina › karty. Stoi na /wiki/ pod krajobrazem i idzie jego drogą: od energii przez żywe ciało i doświadczanie do
+// innych ludzi, a wewnątrz ciała i doświadczania rodziny stoją od receptorów w dal, według sieci wpisanych na kartach (graf.js). Krainy
+// nazywają to, o czym karty mówią; dyscypliny, które wymieniał wcześniej, stoją tu same jako karty (2026-12-23).
 // Indeks jest częścią opisu karty: akapity jak mapa, nie panel (jego słowo, 2026-11-02: *wrap this entire panel into the card. All the
-// keywords should be in the card, in paragraphs listing them like a readme/ map but in the card*). Dyscyplina, nazwana wprost i
-// prowadząca do swojej karty, otwiera swoje rodziny; każda rodzina to akapit z kartami (2026-11-24: osnowy odeszły).
-import { INDEX, INK, KARTY, segs, dyscyplinaUrl } from '../karty/data.js';
-// karty całej wiki, poza pierwszym artykułem, nad którym indeks stoi, zamykają go pod Wiki, żeby indeks wymieniał każdą kartę
-const wiki = KARTY.filter((k) => k.g === 4 && k.h !== 'Kognitywistyka');
-// karty bez rodziny: karta samej dyscypliny wypada (nagłówek do niej prowadzi), a dziedziny kognitywistyki dostają swoją nazwę
-const DZIEDZINY = ['Psychologia', 'Filozofia', 'Lingwistyka', 'Sztuczna inteligencja', 'Neuronauka poznawcza', 'Antropologia'];
-const luzne = (g) => g.luzem.filter((k) => k.h.toLowerCase() !== g.nazwa.toLowerCase());
+// keywords should be in the card, in paragraphs listing them like a readme/ map but in the card*).
+import { INDEX, INK, KARTY, segs, card } from '../karty/data.js';
+import { GRAF } from '../karty/graf.js';
+const daleko = new Map(GRAF.nodes.map((n) => [n.u, n.p[0]]));
+const srednio = (ks) => ks.reduce((s, k) => s + (daleko.get(k.url) ?? .5), 0) / ks.length;
+const krainy = [3, 2, 1, 0].map((g) => INDEX[g]).map((g) => ({ ...g, rodziny: g.g === 1 || g.g === 2 ? [...g.rodziny].sort((a, b) => srednio(a.karty) - srednio(b.karty)) : g.rodziny })).filter((g) => g.rodziny.length);
+const dziedziny = KARTY.filter((k) => k.dziedzina), kog = card('Kognitywistyka');
 // tytuł kończący się kropką (Pacjent H.M.) zamyka listę sam
 const lista = (ks) => segs(ks.map((k) => '[[' + k.h + ']]').join(', ') + (ks[ks.length - 1].h.endsWith('.') ? '' : '.'));
 ---
 <h2 class="wi-tytul" id="indeks">Indeks kart</h2>
-{INDEX.filter((g) => g.rodziny.length || luzne(g).length).map((g) => (
+{kog && dziedziny.length > 0 && <Fragment>
+  <h3 class="wi-g" id="kognitywistyka"><a href={kog.url} style={'color:' + INK[kog.kol]}>{kog.h}</a></h3>
+  <p class="wk-p wi-os"><span class="wi-on">Dziedziny.</span>{' '}{lista(dziedziny).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
+</Fragment>}
+{krainy.map((g) => (
   <Fragment>
-    <h3 class="wi-g" id={g.id}><a href={dyscyplinaUrl(g.g)} style={'color:' + INK[g.g]}>{g.nazwa}</a></h3>
+    <h3 class="wi-g" id={g.id} style={'color:' + INK[g.g]}>{g.nazwa}</h3>
     {g.rodziny.map((r) => (
       <p class="wk-p wi-os" id={r.id}><span class="wi-on">{r.nazwa}.</span>{' '}{lista(r.karty).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
     ))}
-    {luzne(g).length > 0 && <p class="wk-p wi-os">{luzne(g).every((k) => DZIEDZINY.includes(k.h)) && <Fragment><span class="wi-on">Dziedziny kognitywistyki.</span>{' '}</Fragment>}{lista(luzne(g)).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>}
   </Fragment>
 ))}
-{wiki.length > 0 && <Fragment><h3 class="wi-g" id="wiki" style={'color:' + INK[4]}>Wiki</h3><p class="wk-p wi-os">{lista(wiki).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p></Fragment>}
 
 <style is:global>
 /* okno indeksu w tej samej linii co panele artykułu: bez marginesu i wcięcia sekcji .wk (przegląd 2026-11-25, runda trzecia) */
@@ -31,7 +33,6 @@ const lista = (ks) => segs(ks.map((k) => '[[' + k.h + ']]').join(', ') + (ks[ks.
 .wi-indeks .wi-tytul{margin:0 0 6px;font-family:Poltawski,serif;font-size:34px;font-weight:500;letter-spacing:0;text-transform:none;color:#f3eee5;scroll-margin-top:90px}
 .wi-g{margin:30px 0 0;font-family:Poltawski,serif;font-size:26px;font-weight:500;scroll-margin-top:90px}
 .wi-g a{text-decoration:none}
-.wi-g::first-letter{text-transform:uppercase}
 .wi-os{scroll-margin-top:90px}
 .wi-on{color:#f3eee5;font-weight:500}
 </style>

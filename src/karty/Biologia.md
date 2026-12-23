@@ -1,14 +1,21 @@
 ---
 tytuł: Biologia
-dyscyplina: biologia
 rodziny: []
 sieci: []
-bez_sieci: 'Biologia to grupa wyjaśnień, więc sieci mózgu znajdziesz na kartach, do których prowadzi.'
+bez_sieci: 'Biologia to dziedzina nauki, więc sieci mózgu znajdziesz na kartach, do których prowadzi.'
 ryciny: []
-materiały: []
+materiały:
+- tytuł: 'Uexküll 1934: Streifzüge durch die Umwelten von Tieren und Menschen, fragmenty w przekładzie angielskim'
+  url: https://germanhistory-intersections.org/en/knowledge-and-education/ghis:document-143
+- tytuł: 'Fitzgerald 2025: Umwelt u Uexkülla'
+  url: https://doi.org/10.1007/s11017-025-09705-6
+- tytuł: 'Srinivasan, Laughlin i Dubs 1982: Predictive coding: a fresh view of inhibition in the retina'
+  url: https://doi.org/10.1098/rspb.1982.0085
+- tytuł: 'Rao i Ballard 1999: model kodowania predykcyjnego kory wzrokowej'
+  url: https://doi.org/10.1038/4580
 rekordy: []
 stan: gotowa
 ---
-Biologia (ang. biology) to w [[Kognitywistyka|spójnej kognitywistyce]] dyscyplina, grupa wyjaśnień ciała, które doświadcza, oraz ewolucji gatunków. Wyjaśnienia ciała sięgają od życia komórek przez neurony i synapsy po sieci mózgu.
+Biologia (ang. biology) to nauka o życiu. Pochodzi z niej termin [[Umwelt]], nazwa świata, jaki istnieje dla danego organizmu. W tym znaczeniu wprowadził go Jakob von Uexküll (Uexküll 1934; Fitzgerald 2025)<!--[s:uexkull1934-umwelt-closed-unit]--><!--[s:fitzgerald2025-umwelt-uexkull-term]-->. [[Kognitywistyka|Spójna kognitywistyka]], propozycja jednej nauki o doświadczaniu, zaczyna Umwelt w receptorach zmysłowych, komórkach odbierających energię fizyczną. W nich zaczyna się też [[Bioinformacja|bioinformacja]], zdarzenie, w którym do receptora dociera spoza komórki energia, do której organizm go dostroił. Ta energia steruje uwolnieniem energii zgromadzonej w komórce.
 
-Z dziedzin kognitywistyki mieści się w niej [[Neuronauka poznawcza|neuronauka]]. Na kogni.pl do biologii należą między innymi karty [[Neuron i glej]], [[Bioinformacja]], [[Sieci wielkoskalowe]], [[Kodowanie predykcyjne]] i [[Umwelt]].
+[[Kodowanie predykcyjne|Kodowanie predykcyjne]] zaproponowali dla siatkówki oka Srinivasan, Laughlin i Dubs, a Rao i Ballard opisali je jako model kory wzrokowej (Srinivasan, Laughlin i Dubs 1982; Rao i Ballard 1999)<!--[s:srinivasan1982-surround-predicts-centre]--><!--[s:rao1999-feedback-predictions-feedforward-errors]-->. W obu ujęciach dalej przekazywana jest różnica między predykcją a rzeczywistym sygnałem. Spójna kognitywistyka rozciąga [[Predykcja|predykcję]] na całe żywe ciało. Zakłada, że predykcja zachodzi w każdej komórce, także w [[Neuron i glej|neuronach i komórkach glejowych]], a więc i w [[Sieci wielkoskalowe|sieciach mózgu]].

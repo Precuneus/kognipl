@@ -1,6 +1,5 @@
 ---
 tytuł: Neuronauka poznawcza
-dyscyplina: biologia
 rodziny: []
 sieci: []
 bez_sieci: 'Neuronauka poznawcza to dziedzina nauki, więc sieci mózgu znajdziesz na kartach, do których prowadzi.'
@@ -8,6 +7,8 @@ ryciny: []
 materiały:
 - tytuł: 'Cohen i in. 2019: Looking beyond the face area: lesion network mapping of prosopagnosia'
   url: https://doi.org/10.1093/brain/awz332
+- tytuł: 'Miller 2003: The cognitive revolution: a historical perspective'
+  url: https://doi.org/10.1016/S1364-6613(03)00029-9
 - tytuł: 'Núñez i in. 2019: What happened to cognitive science?'
   url: https://doi.org/10.1038/s41562-019-0626-2
 - tytuł: 'Thagard 2023: Cognitive Science, Stanford Encyclopedia of Philosophy'
@@ -20,8 +21,8 @@ Neuronauka poznawcza (ang. cognitive neuroscience) to badanie poznania zajmując
 
 Uszkodzenia mózgu i pomiary u zdrowych osób łączy badanie [[Prozopagnozja|prozopagnozji]], nabytego zaburzenia rozpoznawania twarzy. Z 44 opisanych w literaturze uszkodzeń mózgu, po których się pojawiła, tylko 29 obejmowało obszar w prawym zakręcie wrzecionowatym nazywany obszarem twarzy (ang. fusiform face area), ale wszystkie 44 leżały w jednej sieci połączonej z tym obszarem, wyznaczonej z pomiarów w spoczynku u 1000 zdrowych osób (Cohen i in. 2019)<!--[s:cohen2019-prosopagnosia-ffa-network]-->. Z takich pomiarów u zdrowych osób Yeo i współautorzy zbudowali też mapy [[Sieci wielkoskalowe|sieci wielkoskalowych]], grupując obszary kory 1000 dorosłych według [[Łączność funkcjonalna|łączności funkcjonalnej]] w spoczynku (ang. resting-state functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, w 7 sieci w podziale zgrubnym i 17 w dokładniejszym (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->.
 
-Łączenie neuronauki z psychologią poznawczą, społeczną, rozwojową i kliniczną to jeden z głównych trendów dzisiejszej kognitywistyki (Thagard 2023)<!--[s:thagard2023-neuroscience-integration]-->, ale neuronaukowczynie i neuronaukowcy poznawczy publikują zwykle poza czasopismami kognitywistyki (Núñez i in. 2019)<!--[s:nunez2019-neuroscientists-publish-outside]-->. To rozejście się neuronauki z kognitywistyką należy do [[Kryzys kognitywistyki|kryzysu kognitywistyki]].
+Według George'a Millera neuronaukę poznawczą zapoczątkował Michael Gazzaniga, badacz [[Rozszczepiony mózg|rozszczepionego mózgu]], dzięki grantowi Fundacji Sloana (Miller 2003)<!--[s:miller2003-sloan-gazzaniga-cognitive-neuroscience]-->. Łączenie neuronauki z psychologią poznawczą, społeczną, rozwojową i kliniczną to jeden z głównych trendów dzisiejszej kognitywistyki (Thagard 2023)<!--[s:thagard2023-neuroscience-integration]-->, ale neuronaukowczynie i neuronaukowcy poznawczy publikują zwykle poza czasopismami kognitywistyki (Núñez i in. 2019)<!--[s:nunez2019-neuroscientists-publish-outside]-->. To jeden z objawów [[Kryzys kognitywistyki|kryzysu kognitywistyki]].
 
-[[Kognitywistyka|Spójna kognitywistyka]] interpretuje pomiar jako zapis aktywności biologicznej w wielkościach, które mierzy przyrząd, takich jak sygnał hemodynamiczny w skanerze MRI albo napięcie elektryczne na skórze głowy w [[EEG|elektroencefalografii (EEG)]]. Kiedy w skanerze rozpoznajesz twarz na ekranie, skaner zapisuje Twoją aktywność w swoich wielkościach, a od środka ta sama aktywność to doświadczanie Twoich [[Modele Mentalne|Modeli Mentalnych]] tej twarzy.
+[[Kognitywistyka|Spójna kognitywistyka]], propozycja jednej nauki o doświadczaniu, interpretuje pomiar jako zapis aktywności biologicznej. Skaner MRI zapisuje ją jako sygnał hemodynamiczny, zależny od krwi w mózgu, a [[EEG|elektroencefalografia (EEG)]] jako napięcie elektryczne na skórze głowy. Kiedy w skanerze rozpoznajesz twarz na ekranie, skaner zapisuje Twoją aktywność z zewnątrz. Ta sama aktywność od środka to doświadczanie Twoich [[Modele Mentalne|Modeli Mentalnych]] tej twarzy.
 
-Na kogni.pl do neuronauki należą między innymi karty [[Neuron i glej]], [[Synapsa chemiczna i elektryczna]], [[Płaty mózgu]] i [[Rytmy alfa i gamma]]. W spójnej kognitywistyce neuronauka należy do [[Biologia|biologii]].
+Aktywność mózgu opisuje się w przestrzeni, od [[Synapsa chemiczna i elektryczna|synaps]] przez [[Neuron i glej|neurony i komórki glejowe]] po [[Płaty mózgu|płaty mózgu]], oraz w czasie, na przykład jako [[Rytmy alfa i gamma|rytmy alfa i gamma]].
