@@ -1,5 +1,6 @@
 ---
 tytuł: Eksperyment Libeta
+tytuł_strony: "Eksperyment Libeta a wolna wola"
 dyscyplina: psychologia
 rodziny:
 - '[[Intencja i sprawczość]]'
@@ -22,6 +23,10 @@ materiały:
   url: https://doi.org/10.1177/1073858408317417
 - tytuł: 'Zapparoli, Seghezzi i Paulesu 2017: metaanaliza modelu co, kiedy, czy'
   url: https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2017.00238/full
+- tytuł: 'Schurger i in. 2021: What is the readiness potential?'
+  url: https://doi.org/10.1016/j.tics.2021.04.001
+- tytuł: 'O''Connor i Franklin 2022: Free Will, Stanford Encyclopedia of Philosophy'
+  url: https://plato.stanford.edu/entries/freewill/
 rekordy:
 - 2026-10-13_zajecia-gry-sprawczosc
 stan: gotowa
@@ -36,4 +41,8 @@ Marcel Brass i Patrick Haggard rozkładają zamiar działania na decyzję, co zr
 
 Aaron Schurger, Jacob Sitt i Stanislas Dehaene odtworzyli wyniki Libeta w zachowaniu i w EEG, ale potencjał gotowości, uznawany zwykle za ostatni etap planowania ruchu, interpretują inaczej (Schurger, Sitt i Dehaene 2012)<!--[s:schurger2012-fluctuations-average-buildup]--><!--[s:schurger2012-neural-decision-distinct]-->. W ich modelu, gdy nic nie ponagla do ruchu, chwilę przekroczenia progu decyzji o ruchu wyznaczają w dużej mierze spontaniczne wahania aktywności neuronalnej poniżej progu, a uśrednienie zapisów od chwili ruchu wstecz składa te wahania w łagodne narastanie. Przekroczenie progu autorzy nazywają neuronalną decyzją o ruchu teraz (ang. neural decision to move now) i oddzielają je pojęciowo od świadomej decyzji, odczuwanej chęci ruchu, której przyczynową rolę zostawiają otwartą. Osoby badane zgłaszały u nich tę chęć średnio około 150 ms przed ruchem. Czy późna część potencjału gotowości to świadome przygotowanie ruchu, pozostaje otwarte (Shibasaki i Hallett 2006)<!--[s:shibasaki2006-early-late-bp-sources]-->.
 
-Kiedy w wybranej chwili ruszasz ręką, uśredniony z wielu ruchów zapis EEG i Twoje wskazanie plamki na tarczy to w [[Kognitywistyka|spójnej kognitywistyce]] dwa [[Raport jako pomiar|pomiary]] jednej aktywności, każdy na innej skali, a moment decyzji wymyka się uchwyceniu. Wskazanie to raport, kolejna aktywność Twoich sieci, a chęć ruchu, którą zgłaszasz, to Twoje doświadczenie, kształtowane przez Twoje [[Modele Mentalne|Modele Mentalne]] siebie; z niego składa się też [[Poczucie sprawczości|poczucie sprawczości]].
+Wolną wolą (ang. free will) filozofowie nazywają istotny rodzaj kontroli nad własnym działaniem, a pytanie, czy ją mamy, wraca w każdej epoce filozofii Zachodu (O'Connor i Franklin 2022)<!--[s:oconnor2022-free-will-control-over-actions]-->. Libet rozumował, że skoro przygotowanie ruchu zaczęło się, zanim człowiek poczuł chęć, to nie chęć je zapoczątkowała. Wielu uważa świadome zapoczątkowanie działania za warunek wolnej woli, więc wynik Libeta często odczytywano jako argument przeciw niej (Schurger i in. 2021)<!--[s:schurger2021-libet-read-against-free-will]-->. Według Schurgera, Hu, Pak i Roskies z samego przebiegu potencjału gotowości nie wynika jednak, że wolnej woli nie mamy. Sam Libet sugerował, że wiele działań bierze się ze świadomego namysłu, który trwa o wiele dłużej niż chwila przed ruchem. Filozofowie, na których powołują się Schurger i współautorzy, argumentują, że decyzje, za które odpowiadasz, rzadko przypominają wybór chwili na ruch ręką (Schurger i in. 2021)<!--[s:schurger2021-no-inference-from-time-course]--><!--[s:schurger2021-longer-deliberation-few-decisions]-->.
+
+W [[Kognitywistyka|spójnej kognitywistyce]] osoba badana decyduje, czy i jak się poruszy, już wtedy, gdy zgadza się na zadanie. Kiedy patrzy na krążącą plamkę, rozstrzyga się tylko, w której chwili ręka się ruszy. Gdy osoba się zgadza, rozszerza się jej [[Przestrzeń możliwości|przestrzeń możliwości]], czyli wszystko, co w danej chwili może się wydarzyć. To rozszerzenie można ująć jako wolną wolę. Potem przychodzi determinizm, w którym skutki są już wyznaczone wewnątrz tej przestrzeni. Całe to ujęcie to propozycja do sprawdzenia.
+
+Kiedy w wybranej chwili ruszasz ręką, uśredniony z wielu ruchów zapis EEG i Twoje wskazanie plamki na tarczy to w spójnej kognitywistyce dwa [[Raport jako pomiar|pomiary]] jednej aktywności, każdy na innej skali, a momentu, w którym zapada decyzja, by się teraz ruszyć, nie da się uchwycić. Wskazanie to raport, kolejna aktywność Twoich sieci, a chęć ruchu, którą zgłaszasz, to Twoje doświadczenie, kształtowane przez Twoje [[Modele Mentalne|Modele Mentalne]] siebie; z niego składa się też [[Poczucie sprawczości|poczucie sprawczości]].
