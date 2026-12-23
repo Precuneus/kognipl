@@ -36,7 +36,7 @@ stan: gotowa
 ---
 Płaty mózgu (ang. lobes) to części kory mózgu wyznaczone przez jej największe bruzdy. W atlasie mózgu człowieka Allen Institute (Ding i in. 2016)<!--[s:ding2016-gyral-lobes-limbic-lobe]--> są to płat czołowy, ciemieniowy, skroniowy i potyliczny, płat wyspowy, czyli wyspa (ang. insula), oraz płat limbiczny (ang. limbic lobe). Według podręcznika anatomii i fizjologii OpenStax (Betts i in. 2022)<!--[s:betts2022-cortex-gyri-sulci-four-lobes]--> kora mózgu (ang. cerebral cortex) to ciągła warstwa [[Istota szara i istota biała|istoty szarej]] okrywająca półkule. Jej fałdy to zakręty (ang. gyri), a rowki między zakrętami to bruzdy (ang. sulci). Podręcznik liczy cztery pierwsze płaty, ale Stephani i współpracownicy opisują wyspę jako piąty płat mózgu (Stephani i in. 2011)<!--[s:stephani2011-insula-fifth-lobe-hidden-opercula]-->. Płat limbiczny obejmuje w atlasie Allena między innymi zakręt obręczy z jego cieśnią, zakręt podspoidłowy, zakręt przyhipokampowy z hakiem i [[Hipokamp|hipokamp]] (Ding i in. 2016)<!--[s:ding2016-gyral-lobes-limbic-lobe]-->.
 
-Płat to miejsce w korze, a to, co przeżywasz, to w [[Kognitywistyka|spójnej kognitywistyce]] aktywność [[Sieci wielkoskalowe|sieci]]. Większość sieci obejmuje obszary kilku płatów, a w każdym płacie jest ich co najmniej dwie.
+Płat to miejsce w korze. To, co przeżywasz, to w [[Kognitywistyka|spójnej kognitywistyce]] aktywność żywego ciała, a w mózgu aktywność całych [[Sieci wielkoskalowe|sieci]]. Większość sieci obejmuje obszary kilku płatów, a w każdym płacie jest ich co najmniej dwie.
 
 > [!tabela] Płaty mózgu i ich funkcje
 > | Płat | Jest aktywny między innymi, kiedy | Sieci w nim, od największego udziału |

@@ -6,7 +6,7 @@ rodziny:
 - '[[Interocepcja]]'
 sieci:
 - kod: SN
-  powód: 'Czyjaś dłoń niespodziewanie dotyka Twojego ramienia i od razu to czujesz. W spójnej kognitywistyce zaskoczenie, w którym przeważa bioinformacja z wnętrza ciała, biegnie w stronę sieci istotności z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Crucianelli, Enmalm i Ehrsson zaliczają dotyk afektywny do interocepcji, bo obejmują nią także bioinformację z cienkich włókien skóry (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->.'
+  powód: 'Czyjaś dłoń niespodziewanie dotyka Twojego ramienia i od razu to czujesz. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie wnętrza ciała, dociera aż do sieci istotności z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Crucianelli, Enmalm i Ehrsson zaliczają dotyk afektywny do interocepcji, bo obejmują nią także bioinformację z cienkich włókien skóry (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

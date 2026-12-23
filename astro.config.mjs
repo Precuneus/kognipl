@@ -38,5 +38,10 @@ export default defineConfig({
   site: SITE,
   integrations: [react(), wykonczenie()],
   // jedna historia na razie: /story/ prowadzi do niej, dopóki nie stanie obok druga
-  redirects: { '/story': '/story/doswiadczanie/' },
+  redirects: {
+    '/story': '/story/doswiadczanie/',
+    // dwie karty zmieniły nazwę, gdy błąd predykcyjny oddzielił się od zaskoczenia (2026-12-23)
+    '/wiki/dopaminowe-zaskoczenie-nagroda': '/wiki/dopaminowy-blad-predykcji-nagrody/',
+    '/wiki/wzmocnienie-zaskoczenia': '/wiki/wzmocnienie-bledu-predykcyjnego/',
+  },
 });

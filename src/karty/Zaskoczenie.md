@@ -1,13 +1,14 @@
 ---
 tytuł: Zaskoczenie
+tytuł_strony: "Zaskoczenie i błąd predykcyjny"
 dyscyplina: biologia
 rodziny:
 - '[[Predykcja]]'
 sieci:
 - kod: VAN
-  powód: 'Coś nagle przerywa Twój plan. W spójnej kognitywistyce zaskoczenie, w którym przeważa bioinformacja z otoczenia oraz z położenia i ruchu ciała, biegnie w stronę sieci brzusznej uwagi, a jej aktywność to prawdopodobnie predykcja skutków tego zaskoczenia dla Twojego planu.'
+  powód: 'Coś nagle przerywa Twój plan. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie otoczenia oraz położenia i ruchu ciała, dociera aż do sieci brzusznej uwagi, a aktywność tej sieci to prawdopodobnie predykcja skutków błędu predykcyjnego dla Twojego planu.'
 - kod: SN
-  powód: 'Coś w ciele dzieje się inaczej, niż zakładają Twoje predykcje. W spójnej kognitywistyce zaskoczenie, w którym przeważa bioinformacja z wnętrza ciała, biegnie w stronę sieci istotności, a jej aktywność to prawdopodobnie predykcja skutków tego zaskoczenia dla ciała.'
+  powód: 'Coś w ciele dzieje się inaczej, niż zakładają Twoje predykcje. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie wnętrza ciała, dociera aż do sieci istotności, a aktywność tej sieci to prawdopodobnie predykcja skutków błędu predykcyjnego dla ciała.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -21,7 +22,7 @@ materiały:
   url: https://doi.org/10.1126/science.7350657
 - tytuł: 'Kölbl i in. 2026: łatwość odgadnięcia rzeczownika a fala N400'
   url: https://doi.org/10.1016/j.neuroimage.2026.121966
-- tytuł: 'Kanai i in. 2015: wzmocnienie zaskoczenia i poduszka wzgórza'
+- tytuł: 'Kanai i in. 2015: wzmocnienie błędu predykcyjnego i poduszka wzgórza'
   url: https://doi.org/10.1098/rstb.2014.0169
 rekordy:
 - rao_1999
@@ -30,16 +31,18 @@ rekordy:
 - 2026_Kolbl
 stan: gotowa
 ---
-Zaskoczenie (ang. prediction error) to w [[Kognitywistyka|spójnej kognitywistyce]] różnica między [[Predykcja|predykcją]] a tym, co nadeszło, a ta różnica aktualizuje predykcję. Spójna kognitywistyka przyjmuje, że zaskoczenie powstaje już w pojedynczej komórce. Gdy w hodowli neuronów kory zablokowano hamowanie, częstość [[Potencjał czynnościowy|potencjałów czynnościowych]] najpierw wzrosła, a w ciągu 48 godzin neurony osłabiły odpowiedź na pojedyncze porcje przekaźnika i częstość wróciła blisko wartości kontrolnych (Turrigiano i in. 1998)<!--[s:turrigiano1998-synaptic-scaling]-->. W spójnej kognitywistyce wzrost częstości to zaskoczenie komórek, a osłabienie odpowiedzi to aktualizacja ich predykcji.
+Zaskoczenie to w [[Kognitywistyka|spójnej kognitywistyce]] wielkość błędu predykcyjnego. Błąd predykcyjny (ang. prediction error) to różnica między [[Predykcja|predykcjami]] a [[Bioinformacja|bioinformacją]], która dociera. Powstaje tam, gdzie predykcje spotykają się z bioinformacją, a potem je aktualizuje. Kiedy ten błąd jest duży, czujesz zaskoczenie, bo coś okazuje się inne, niż się spodziewasz. Mały aktualizuje predykcje, zanim go zauważysz, na przykład przy każdym kroku po równym chodniku. U Karla Fristona angielskie słowo surprise to niespodziewaność, miara tego, jak mało prawdopodobne są wrażenia według modelu (Friston 2010)<!--[s:friston2010-surprise-improbability]-->, o czym więcej na karcie [[Kodowanie predykcyjne]].
+
+Spójna kognitywistyka przyjmuje, że błąd predykcyjny powstaje już w pojedynczej komórce. Gdy w hodowli neuronów kory zablokowano hamowanie, częstość [[Potencjał czynnościowy|potencjałów czynnościowych]] najpierw wzrosła, a w ciągu 48 godzin neurony osłabiły odpowiedź na pojedyncze porcje przekaźnika i częstość wróciła blisko wartości kontrolnych (Turrigiano i in. 1998)<!--[s:turrigiano1998-synaptic-scaling]-->. W spójnej kognitywistyce wzrost częstości to błąd predykcyjny komórek, a osłabienie odpowiedzi to prawdopodobnie aktualizacja ich predykcji.
 
 W modelu [[Kodowanie predykcyjne|kodowania predykcyjnego]] Rao i Ballarda, opisującym obszary kory wzrokowej, połączeniami wstępującymi płynie różnica między predykcją a rzeczywistą aktywnością obszaru bliższego receptorom, a ta różnica aktualizuje oszacowanie bodźca w każdym obszarze (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]--><!--[s:rao1999-long-bar-predicted-from-context]-->. W symulacji autorów, gdy kreska wychodziła poza wycinek pola widzenia komórki, predykcja z obszaru dalszego od receptorów obejmowała ją dzięki reszcie kreski, więc zaskoczenie było bliskie zera.
 
-[[Dopaminowe zaskoczenie nagrodą|Zaskoczenie nagrodą]] bywa dodatnie albo ujemne. Schultz, Dayan i Montague opisują neurony dopaminowe zwierzęcia, które po zapaleniu światła naciska dźwignię po nagrodę. Po treningu pobudza je już światło zapowiadające nagrodę w miejsce samej nagrody. Gdy nagroda nie nadchodzi, ich aktywność spada poniżej podstawowej dokładnie w chwili, w której miała nadejść (Schultz i in. 1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-signed-error-few-aversive]-->. Według autorów zwiększają aktywność, gdy nagroda jest lepsza od predykcji, nie zmieniają jej, gdy jest taka, jak w predykcji, a zmniejszają, gdy jest gorsza.
+[[Dopaminowy błąd predykcji nagrody|Błąd predykcji nagrody]] bywa dodatni albo ujemny, a zaskoczenie, czyli jego wielkość, może być w obu przypadkach takie samo. Schultz, Dayan i Montague opisują neurony dopaminowe zwierzęcia, które po zapaleniu światła naciska dźwignię po nagrodę. Po treningu pobudza je już światło zapowiadające nagrodę w miejsce samej nagrody. Gdy nagroda nie nadchodzi, ich aktywność spada poniżej podstawowej dokładnie w chwili, w której miała nadejść (Schultz i in. 1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-signed-error-few-aversive]-->. Według autorów zwiększają aktywność, gdy nagroda jest lepsza od predykcji, nie zmieniają jej, gdy jest taka, jak w predykcji, a zmniejszają, gdy jest gorsza.
 
-Zaskoczenie, w którym przeważa bioinformacja z otoczenia oraz z położenia i ruchu ciała, biegnie w spójnej kognitywistyce w stronę [[Sieć brzuszna uwagi|sieci brzusznej uwagi]], a zaskoczenie, w którym przeważa bioinformacja z wnętrza ciała, w stronę [[Sieć istotności|sieci istotności]].
+W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji, dociera aż do [[Sieć brzuszna uwagi|sieci brzusznej uwagi]], gdy dotyczy głównie otoczenia oraz położenia i ruchu ciała, albo do [[Sieć istotności|sieci istotności]], gdy dotyczy głównie wnętrza ciała. Aktywność pierwszej z nich to prawdopodobnie predykcja skutków błędu predykcyjnego dla Twojego planu, a drugiej dla Twojego ciała.
 
-W spójnej kognitywistyce słowo trudniejsze do odgadnięcia wywołuje większe [[Zaskoczenie słowem|zaskoczenie słowem]]. Z tym ujęciem zgadza się późna ujemna fala potencjałów wywołanych (ang. event-related potentials) po słowie, nazwana N400. Wywołało ją słowo semantycznie nieodpowiednie w czytanym zdaniu (Kutas i Hillyard 1980)<!--[s:kutas1980-n400-semantic-incongruity]-->. U 29 osób słuchających około 50 minut audiobooka im łatwiejszy do odgadnięcia był rzeczownik według modeli językowych, tym mniejsza była po nim fala N400, a tym większa aktywność mózgu przed nim (Kölbl i in. 2026)<!--[s:kolbl2026-predictability-n400-preactivation]-->. Czy N400 mierzy samo zaskoczenie, pozostaje hipotezą.
+W spójnej kognitywistyce słowo trudniejsze do odgadnięcia wywołuje większe [[Zaskoczenie słowem|zaskoczenie słowem]]. Z tym ujęciem zgadza się późna ujemna fala potencjałów wywołanych (ang. event-related potentials) po słowie, nazwana N400. Wywołało ją słowo semantycznie nieodpowiednie w czytanym zdaniu (Kutas i Hillyard 1980)<!--[s:kutas1980-n400-semantic-incongruity]-->. U 29 osób słuchających około 50 minut audiobooka im łatwiejszy do odgadnięcia był rzeczownik według modeli językowych, tym mniejsza była po nim fala N400, a tym większa aktywność mózgu przed nim (Kölbl i in. 2026)<!--[s:kolbl2026-predictability-n400-preactivation]-->. To, że N400 mierzy samo zaskoczenie, pozostaje hipotezą.
 
-Według Kanaia i współpracowników zaskoczenia konkurują o aktualizację predykcji obszarów dalszych od receptorów, a mózg może regulować [[Wzmocnienie zaskoczenia|wzmocnienie]] (ang. gain), czyli czułość komórek przekazujących zaskoczenie dalej od receptorów (Kanai i in. 2015)<!--[s:kanai2015-gain-of-prediction-errors]-->.
+Według Kanaia i współpracowników błędy predykcyjne konkurują o aktualizację predykcji obszarów dalszych od receptorów, a mózg może regulować [[Wzmocnienie błędu predykcyjnego|wzmocnienie]] (ang. gain), czyli czułość komórek przekazujących błąd predykcyjny dalej od receptorów (Kanai i in. 2015)<!--[s:kanai2015-gain-of-prediction-errors]-->.
 
-Kiedy schodzisz w ciemności po schodach, a stopień okazuje się niższy, niż zakładały Twoje [[Modele Mentalne|Modele Mentalne]] schodów, zaskoczenie je aktualizuje.
+Kiedy schodzisz w ciemności po schodach, a stopień jest niżej, niż zakładały Twoje [[Modele Mentalne|Modele Mentalne]] schodów, przez chwilę czujesz zaskoczenie. Błąd predykcyjny aktualizuje te modele, więc na następnym stopniu stopa szuka oparcia już niżej.

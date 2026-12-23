@@ -4,7 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Oznaki świadomości]]'
 sieci: []
-bez_sieci: 'Raport to zachowanie osoby badanej, jej słowa, wybory i czas reakcji, a samo zachowanie to aktywność jej sieci.'
+bez_sieci: 'Raport to zachowanie osoby badanej, jej słowa, wybory i czas reakcji, a składa się na nie aktywność wielu sieci naraz.'
 ryciny: []
 materiały:
 - tytuł: 'Overgaard i in. 2008: Seeing without Seeing? Degraded Conscious Vision in a Blindsight Patient'

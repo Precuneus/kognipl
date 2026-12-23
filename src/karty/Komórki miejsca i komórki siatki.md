@@ -6,7 +6,7 @@ rodziny:
 - '[[Mapy przestrzeni]]'
 sieci:
 - kod: DMN
-  powód: 'Przypominasz sobie drogę do kuchni w mieszkaniu z dzieciństwa. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Andrews-Hanna, Smallwood i Spreng zaliczają hipokamp do przyśrodkowo-skroniowej podsieci sieci domyślnej, razem z korą przyhipokampową, korą zaśródkową (ang. retrosplenial cortex) i brzuszno-przyśrodkową korą przedczołową (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
+  powód: 'Przypominasz sobie drogę do kuchni w mieszkaniu z dzieciństwa. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Andrews-Hanna, Smallwood i Spreng zaliczają hipokamp do przyśrodkowo-skroniowej podsieci sieci domyślnej, razem z korą przyhipokampową, korą retrosplenialną (ang. retrosplenial cortex) i brzuszno-przyśrodkową korą przedczołową (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

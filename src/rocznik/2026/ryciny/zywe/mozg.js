@@ -3,7 +3,8 @@
 // Atlasu (jego słowa, 2026-11-11: *redraw the Ryc 5, make it good quality, show the predictions and surprise, add a graph below
 // illustrating the same flow*). Kropki to punkty powierzchni lewej półkuli z szablonu MNI 2009c, każda w kolorze swojej sieci Yeo
 // (`rysunki/atlas/objetosc/ryc5.py` w wątku kursu, plik `public/images/2026/ryc5-punkty.bin`). Predykcje płyną złotą falą od sieci
-// domyślnej ku receptorom, z przerwą między falami; zaskoczenie biegnie turkusową falą od receptorów po tych samych sieciach w górę,
+// domyślnej ku receptorom, z przerwą między falami; bioinformacja, która odbiega od predykcji, biegnie turkusową falą (od 2026-12-23
+// zaskoczenie to wielkość błędu predykcyjnego, więc nie biegnie, tylko z każdym kliknięciem rośnie) od receptorów po tych samych sieciach w górę,
 // a kolejne kliknięcia sięgają wyżej (*more surprises the higher it reaches*). Pod mózgiem ten sam przepływ na osi od receptorów
 // do sieci domyślnej, skierowanej jak mózg w widoku startowym (sieć domyślna z przodu po lewej, receptory i V1 z tyłu po prawej): predykcje
 // górnym torem w prawo, zaskoczenie dolnym w lewo, w rytmie fal na mózgu. Predykcje płyną dalej, kiedy biegnie zaskoczenie (przegląd
@@ -243,7 +244,7 @@ export function mozg(root) {
     ctx.fillStyle = '#8f877a'; ctx.fillText('receptory', X(-0.25) + FS * 0.6, yN + FS * 0.35);
     // nazwy torów
     tag(m - (narrow ? FS * 0.4 : 0), yP + FS * 0.35, 'predykcje', 'start');
-    tag(m - (narrow ? FS * 0.4 : 0), yZ + FS * 0.35, 'zaskoczenie', 'start');
+    tag(m - (narrow ? FS * 0.4 : 0), yZ + FS * 0.35, 'bioinformacja', 'start');
     ctx.restore();
   }
 
@@ -264,7 +265,7 @@ export function mozg(root) {
     }
     etykiety(kot);
     const lvl = bursts.length ? bursts[bursts.length - 1].reach : 0;
-    tag(W / 2, FS * 1.6, w.zA > 0.15 ? (lvl >= 3 ? 'zaskoczenie sięga sieci domyślnej' : lvl >= 2 ? 'zaskoczenie sięga sieci kontroli' : 'zaskoczenie sięga sieci grzbietowej uwagi') : 'predykcje w każdej sieci płyną ku receptorom', 'middle');
+    tag(W / 2, FS * 1.6, w.zA > 0.15 ? (lvl >= 3 ? 'bioinformacja dociera do sieci domyślnej' : lvl >= 2 ? 'bioinformacja dociera do sieci kontroli' : 'bioinformacja dociera do sieci grzbietowej uwagi') : 'predykcje w każdej sieci płyną ku receptorom', 'middle');
     ctx.font = '500 ' + FS + 'px ' + font;
     STR.forEach((s, i) => { const y = HB - FS * 5 + i * FS * 1.7; ctx.setLineDash(s.d); ctx.strokeStyle = s.c; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(4 + FS * 2, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#cfc8bb'; ctx.fillText(s.n, 4 + FS * 2.6, y + FS * 0.35); });
     graf(w);

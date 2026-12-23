@@ -4,7 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Intencja i sprawczość]]'
 sieci: []
-bez_sieci: 'Hipotezę sprawdzano na zachowaniu, na wytrwałości i wynikach w zadaniu wykonywanym po zadaniu wymagającym samokontroli, a w spójnej kognitywistyce samo zachowanie to aktywność sieci osób badanych.'
+bez_sieci: 'Hipotezę sprawdzano na zachowaniu, na wytrwałości i wynikach w zadaniu wykonywanym po zadaniu wymagającym samokontroli. Taki pomiar obejmuje aktywność wielu sieci naraz i żadnej z nich osobno nie wskazuje.'
 ryciny: []
 materiały:
 - tytuł: 'HealthyGamerGG, Discipline Is Actually An Emotion'

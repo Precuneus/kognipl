@@ -5,7 +5,7 @@ rodziny:
 - '[[Mapy przestrzeni]]'
 sieci:
 - kod: DMN
-  powód: 'Odtwarzasz w myślach znaną Ci drogę do mieszkania znajomej. W spójnej kognitywistyce to aktywność sieci domyślnej. Spreng, Mar i Kim znaleźli w metaanalizach badań nawigacji, pamięci autobiograficznej, konstruowania innych umysłów (ang. theory of mind) i sieci domyślnej wspólne obszary w przyśrodkowym płacie skroniowym, przedklinku, tylnym zakręcie obręczy, korze zaśródkowej (ang. retrosplenial cortex) i skrzyżowaniu skroniowo-ciemieniowym (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
+  powód: 'Przechodzisz w myślach dobrze Ci znaną drogę do mieszkania przyjaciółki. W spójnej kognitywistyce to aktywność sieci domyślnej. Spreng, Mar i Kim znaleźli w metaanalizach badań nawigacji, pamięci autobiograficznej, konstruowania innych umysłów (ang. theory of mind) i sieci domyślnej wspólne obszary w przyśrodkowym płacie skroniowym, przedklinku, tylnym zakręcie obręczy, korze retrosplenialnej (ang. retrosplenial cortex) i skrzyżowaniu skroniowo-ciemieniowym (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

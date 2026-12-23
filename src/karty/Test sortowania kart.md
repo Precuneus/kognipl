@@ -6,7 +6,7 @@ rodziny:
 - '[[Odkrywanie reguł]]'
 sieci:
 - kod: CN
-  powód: 'Porównujesz każdą ocenę z poprzednimi ruchami, a każde zaskoczenie aktualizuje Twoje Modele Mentalne reguły. W spójnej kognitywistyce to aktywność sieci kontroli z rdzeniem w bocznej korze przedczołowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Monchi i współpracownicy znaleźli, że środkowa część grzbietowo-bocznej kory przedczołowej zwiększa aktywność przy każdej ocenie ruchu w teście sortowania kart (Monchi i in. 2001)<!--[s:monchi2001-dlpfc-feedback-vlpfc-shift]-->.'
+  powód: 'Porównujesz każdą ocenę z poprzednimi ruchami, a gdy ocena różni się od predykcji, błąd predykcyjny aktualizuje Twoje Modele Mentalne reguły. W spójnej kognitywistyce to aktywność sieci kontroli z rdzeniem w bocznej korze przedczołowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Monchi i współpracownicy znaleźli, że środkowa część grzbietowo-bocznej kory przedczołowej zwiększa aktywność przy każdej ocenie ruchu w teście sortowania kart (Monchi i in. 2001)<!--[s:monchi2001-dlpfc-feedback-vlpfc-shift]-->.'
 bez_sieci: ''
 obszary:
 - zakręt czołowy środkowy
@@ -36,4 +36,4 @@ Osoby po uszkodzeniu kory przedczołowej uczą się pierwszej reguły bez więks
 
 U zdrowych osób w skanerze środkowa część grzbietowo-bocznej kory przedczołowej zwiększa aktywność przy każdej ocenie, dobrej i złej, kiedy bieżący ruch trzeba odnieść do wcześniejszych, utrzymywanych w [[Pamięć robocza|pamięci roboczej]] (Monchi i in. 2001)<!--[s:monchi2001-dlpfc-feedback-vlpfc-shift]-->, systemie, który według Alana Baddeleya przez krótki czas podtrzymuje to, czego potrzebujesz do myślenia (Baddeley 2003)<!--[s:baddeley2003-dedicated-system-thought]-->. W badaniu Monchiego i współpracowników pętla kory brzuszno-bocznej przedczołowej z jądrem ogoniastym i wzgórzem zwiększała aktywność przy ocenie „źle”, która każe zmienić regułę. Jądro ogoniaste to jedno z [[Drogi jąder podstawy|jąder podstawy]] (ang. basal nuclei), położonych głęboko w mózgu, jak podaje podręcznik anatomii i fizjologii OpenStax (Betts i in. 2022)<!--[s:betts2022-basal-nuclei-caudate]-->. Kora grzbietowo-boczna należy do [[Sieć kontroli|sieci kontroli]], której rdzeń leży w bocznej korze przedczołowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.
 
-Kiedy gra zmienia zasady w połowie, a Ty grasz dalej po staremu, każde „źle” przynosi [[Zaskoczenie|zaskoczenie]], zanim złapiesz nową regułę. Każde zaskoczenie aktualizuje Twoje [[Modele Mentalne|Modele Mentalne]] gry, a na zaktualizowanych polegasz, dopóki nowa reguła przynosi „dobrze”.
+Kiedy gra zmienia zasady w połowie, a Ty grasz dalej po staremu, każde „źle” Cię [[Zaskoczenie|zaskakuje]], aż złapiesz nową regułę. Błąd predykcyjny aktualizuje Twoje [[Modele Mentalne|Modele Mentalne]] gry, a na zaktualizowanych polegasz, dopóki nowa reguła przynosi „dobrze”.

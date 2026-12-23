@@ -94,7 +94,7 @@
     {
      "nazwa": "Nawyk i automatyzacja",
      "opis": "Warunkowanie, uczenie ze wzmocnieniem, przejście od działania celowego do nawyku, nabywanie wprawy i pętle jąder podstawy.",
-     "tekst": "Uczysz się przez [[Warunkowanie klasyczne i instrumentalne|warunkowanie]], a [[Dopaminowe zaskoczenie nagrodą|dopaminowe zaskoczenie nagrodą]] aktualizuje to, czego się spodziewasz. Powtarzane działanie przechodzi [[Działanie celowe i nawykowe|od celu do nawyku]] wzdłuż [[Drogi jąder podstawy|dróg jąder podstawy]]. To samo uczenie daje wprawę i [[Uzależnienie jako uczenie się|uzależnienie]].",
+     "tekst": "Uczysz się przez [[Warunkowanie klasyczne i instrumentalne|warunkowanie]], a [[Dopaminowy błąd predykcji nagrody|dopaminowy błąd predykcji nagrody]] aktualizuje to, czego się spodziewasz. Powtarzane działanie przechodzi [[Działanie celowe i nawykowe|od celu do nawyku]] wzdłuż [[Drogi jąder podstawy|dróg jąder podstawy]]. To samo uczenie daje wprawę i [[Uzależnienie jako uczenie się|uzależnienie]].",
      "rodziny": [
       "Warunkowanie",
       "Uczenie ze wzmocnieniem",
@@ -860,8 +860,8 @@
     {
      "po": 8,
      "zywa": "mozg",
-     "alt": "Półkula mózgu z kropek, która się obraca: sieci w swoich kolorach, trzy szlaki wzrokowe od V1, predykcje rozświetlają sieci od domyślnej ku receptorom, a zaskoczenie biegnie w drugą stronę.",
-     "podpis": "Sieci mózgu według odległości od receptorów, moja hipoteza w jej obecnej postaci. Najbliżej receptorów leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory leży sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Między nimi leżą sieć grzbietowa uwagi i sieć kontroli. Predykcje płyną falą od sieci domyślnej przez sieć kontroli i grzbietową uwagi do sieci przy receptorach. Zaskoczenie biegnie w drugą stronę: od receptorów w górę ku sieci domyślnej. Kliknij „zaskoczenie”: każde kolejne kliknięcie sięga o sieć wyżej. Przeciągnij mózg w bok, a zobaczysz jego przyśrodkową ścianę. Kształty sieci są schematyczne, a ich położenie wyznaczają obszary rdzeniowe:",
+     "alt": "Półkula mózgu z kropek, która się obraca: sieci w swoich kolorach, trzy szlaki wzrokowe od V1, predykcje rozświetlają sieci od domyślnej ku receptorom, a w drugą stronę biegnie bioinformacja, która odbiega od predykcji.",
+     "podpis": "Sieci mózgu według odległości od receptorów, moja hipoteza w jej obecnej postaci. Najbliżej receptorów leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory leży sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Między nimi leżą sieć grzbietowa uwagi i sieć kontroli. Predykcje płyną falą od sieci domyślnej przez sieć kontroli i grzbietową uwagi do sieci przy receptorach. W drugą stronę, od receptorów ku sieci domyślnej, biegnie bioinformacja, która odbiega od predykcji, tym dalej, im większe jest zaskoczenie. Każde kolejne kliknięcie „zaskoczenie” prowadzi ją o jedną sieć dalej. Przeciągnij mózg w bok, a zobaczysz jego przyśrodkową ścianę. Kształty sieci są schematyczne, a ich położenie wyznaczają obszary rdzeniowe:",
      "lista": [
       "Sieć wzrokowa: płat potyliczny, kora prążkowa i pozaprążkowa (Uddin i in. 2019)<!--[s:uddin2019-on-core-occipital]-->.",
       "Sieć czuciowo-ruchowa: kora ruchowa i czuciowa po obu stronach bruzdy środkowej (Uddin i in. 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. W podziale Yeo i współpracowników kora słuchowa i tylna część wyspy należą do tej samej sieci (Yeo i in. 2011)<!--[s:yeo2011-somatomotor-auditory-insula]-->.",
