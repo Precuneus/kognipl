@@ -13,9 +13,9 @@ const KARTY_SCENY = ['Predykcja', 'Zaskoczenie', 'Język w sieciach mózgu', 'Si
 const karty = KARTY_SCENY.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean);
 // the scenarios as the list under the model names them; each description opens on what the figure does, then the studies, then the model's own step
 const SCN = [
-  { id: 'obwod', n: 'Cały obwód', o: 'Postać zastanawia się, co powie, a potem mówi „telefon”. Uddin, Yeo i Spreng piszą, że przednie płaty skroniowe razem z korą okołooczodołową bywają nazywane siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. W spójnej kognitywistyce aktywność sieci limbicznej to przyciąganie albo odpychanie, które czujesz wobec tego, co możesz wybrać. Pęczek haczykowaty łączy biegun skroniowy z korą okołooczodołową (pole Brodmanna 11) i z częścią oczodołową zakrętu czołowego dolnego (pole 47) (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-links-atl-lateral-ofc]-->. Autorzy przeglądu proponują jako hipotezę, że przez ten pęczek boczna kora okołooczodołowa ukierunkowuje decyzje według wartości. Torebka ostatnia biegnie od przedniej i tylnej części zakrętu skroniowego środkowego do części trójkątnej i oczodołowej zakrętu czołowego dolnego, jak prześledzili Saur i współpracownicy u 33 osób słuchających zdań (Saur i in. 2008)<!--[s:saur2008-emc-branches-orbitalis-triangularis]-->. Według przeglądu Von Der Heide i współpracowników stymulacja lewego pęczka haczykowatego w czasie operacji nie wywoływała ogólnych zaburzeń języka, a po jego usunięciu cierpiało głównie nazywanie znanych osób (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-not-ventral-language-pathway]--><!--[s:vonderheide2013-uf-semantic-retrieval-proper-names]-->. Przezczaszkowa stymulacja magnetyczna przedniej części lewego zakrętu czołowego dolnego spowalniała u dziewięciu osób decyzje o znaczeniu słów (Gough, Nobre i Devlin 2005)<!--[s:gough2005-anterior-semantic-posterior-phonological]-->. Schwartz i współpracownicy uznają środkowy odcinek lewego zakrętu skroniowego środkowego za niezbędny do wyboru słowa, na podstawie uszkodzeń u 64 osób z afazją (Schwartz i in. 2009)<!--[s:schwartz2009-mid-mtg-lemma-selection]-->. Binder przypisuje obszarowi Wernickego, czyli tylnej części lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym, odnajdywanie głosek słowa przed artykulacją (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]--><!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-four-pathways-model]-->. Pęczek łukowaty razem z trzecią częścią pęczka podłużnego górnego łączy zakręt skroniowy górny z częścią wieczkową zakrętu czołowego dolnego i z korą przedruchową, jak prześledzili Saur i współpracownicy u 33 osób powtarzających pseudosłowa (Saur i in. 2008)<!--[s:saur2008-dorsal-reaches-premotor-only]-->. U pięciu osób powtarzających jednosylabowe słowa wpływ zakrętu skroniowego górnego na obszar Broki osiągał szczyt w pierwszych 200 ms od początku słowa, a w następnych 200 ms obszar Broki wpływał z powrotem na zakręt skroniowy górny (Flinker i in. 2015)<!--[s:flinker2015-granger-stg-broca-motor]-->. U trzech osób czytających na głos sylaby miejsca aktywne przy ruchach warg, języka, żuchwy i krtani układały się w brzusznej części zakrętu przedśrodkowego i zaśrodkowego w mapę (Bouchard i in. 2013)<!--[s:bouchard2013-vsmc-articulator-somatotopy]-->. Według Adamsa, Shippa i Fristona kora wysyła w stronę mięśni predykcje proprioceptywne (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W modelach, które streszczają Chang i współpracownicy, kora ruchowa przekazuje korze słuchowej i somatosensorycznej reprezentację zamierzonej mowy (Chang i in. 2013)<!--[s:chang2013-efference-copy-intended-speech]-->. U dziesięciu osób mówienie osłabiało odpowiedź kory słuchowej około 100 ms po dźwięku w porównaniu z odtworzonym nagraniem ich własnego głosu (Niziolek, Nagarajan i Houde 2013)<!--[s:niziolek2013-speaking-suppresses-m100]-->. W tym modelu mózgu predykcje mowy ruszają spontanicznie od sieci limbicznej. Od kory okołooczodołowej płyną pęczkiem haczykowatym do bieguna skroniowego. Stąd płyną dwiema gałęziami do zakrętu czołowego dolnego. Pęczek haczykowaty prowadzi z bieguna skroniowego do części oczodołowej zakrętu (Von Der Heide i in. 2013), a model rysuje go przerywanym łukiem do zakrętu oczodołowego bocznego, bo atlas nie wyodrębnia części oczodołowej. Gałąź skroniowa prowadzi przez zakręt skroniowy środkowy do tylnej części zakrętu skroniowego górnego, a stamtąd pęczkiem łukowatym do części wieczkowej i z powrotem. Z brzusznej części zakrętu przedśrodkowego, którą rycina podpisuje jako sieć czuciowo-ruchową, predykcje płyną drogą korowo-jądrową w stronę ust, a pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha. Na zakręcie skroniowym górnym zaskoczenie własnym głosem słabnie.' },
-  { id: 'afazja-broki', n: 'Afazja Broki', o: 'Postać zastanawia się, co powie, a potem z wysiłkiem, z przerwami mówi „te… le… fon”. Obszar Broki to zwykle tylna połowa lewego zakrętu czołowego dolnego, jego część wieczkowa (pole Brodmanna 44) z częścią trójkątną (pole 45) (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-broca-area-definition-and-cases]-->. W afazji Broki zaburzone są płynność mowy, powtarzanie i gramatyka, a rozumienie pozostaje zachowane, z wyjątkiem zdań o złożonej składni (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Według Fridrikssona i współpracowników, którzy powołują się na wcześniejsze badania, po uszkodzeniu ograniczonym do obszaru Broki albo Wernickego pełna afazja pojawia się rzadko (Fridriksson i in. 2018)<!--[s:fridriksson2018-classical-areas-rarely-complete-aphasia]-->. Po zawale obszaru Broki i jego najbliższego otoczenia pojawia się według streszczenia artykułu Mohra i współpracowników mutyzm, czyli brak mowy, który szybko przechodzi w artykulację z wysiłkiem, bez trwałego zaburzenia języka (Mohr i in. 1978)<!--[s:mohr1978-broca-area-infarct-no-lasting-aphasia]-->. Trwały zespół, z długotrwałym mutyzmem, stereotypiami słownymi i agramatyzmem, towarzyszy według tego samego streszczenia znacznie większemu zawałowi wieczka z obszarem Broki, wyspą i sąsiednią tkanką. Gajardo-Vidal i współpracownicy ocenili mowę 134 osób po udarze lewego płata czołowego. Uszkodzenie pola 44 wyjaśniało gorszą mowę, dopóki model statystyczny nie uwzględnił też uszkodzenia istoty białej nad wyspą, w pobliżu przedniej części pęczka łukowatego, a wtedy przestało ją wyjaśniać (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-ba44-no-unique-effect]--><!--[s:gajardovidal2021-broca-area-no-long-term-contribution]-->. W modelu wielu zmiennych u 159 osób najsilniej ze wszystkich obszarów płynność mowy wyjaśniała część wieczkowa, a pęczki istoty białej ta analiza obejmowała tylko jako połączenia między obszarami (Fridriksson i in. 2018)<!--[s:fridriksson2018-fluency-pars-opercularis-network]-->. W tym modelu mózgu uszkodzenie obejmuje obszar Broki i istotę białą nad wyspą. Predykcje płyną obiema gałęziami do zakrętu czołowego dolnego i słabną w uszkodzonym miejscu, a dalej, w stronę ust, płyną słabe i przerywane, więc mowa jest wolna i urywana. Pomiar głosu płynie od ucha do jąder ślimakowych w pniu mózgu, a zaskoczenie dalej, do nieuszkodzonej tylnej części zakrętu skroniowego górnego. Rośnie tam, gdzie urywany głos różni się od predykcji.' },
-  { id: 'afazja-wernickego', n: 'Afazja Wernickego', o: 'Postać zastanawia się, co powie, a potem płynnie mówi „tefelon”. Binder nazywa obszarem Wernickego tylną część lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]-->. W afazji Wernickego zaburzone jest rozumienie, a mowa pozostaje płynna, pełna pomyłek w głoskach i w znaczeniu słów (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Pomyłka w głoskach, czyli parafazja fonemowa, to słowo z głoskami wybranymi źle albo ułożonymi w złej kolejności (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]-->, jak „tefelon” w miejsce „telefonu”. Binder łączy parafazję fonemową z zaburzeniem odnajdywania głosek, a afazję Wernickego z uszkodzeniem obszaru Wernickego razem z częścią sieci znaczeń wokół niego (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-posterior-aphasia-syndromes]-->. Robson, Sage i Lambon Ralph wyjaśniają zaburzenie rozumienia w afazji Wernickego dwoma deficytami naraz (Robson, Sage i Lambon Ralph 2012)<!--[s:robson2012-wa-acoustic-phonological-and-semantic]-->. Analizę dźwięków mowy łączą z tylną częścią zakrętu skroniowego górnego, a kontrolę znaczeń z tylną częścią zakrętu skroniowego środkowego i z zakrętem kątowym. W tym modelu mózgu uszkodzenie obejmuje tylną część zakrętu skroniowego górnego z zakrętem nadbrzeżnym, tylną część zakrętu skroniowego środkowego i zakręt kątowy. Predykcje płyną pęczkiem haczykowatym do części oczodołowej zakrętu czołowego dolnego jak w całym obwodzie, a gałęzią skroniową słabną w uszkodzonym miejscu, przez które płyną predykcje głosek słowa. Do części wieczkowej płyną więc predykcje głosek wybranych źle albo ułożonych w złej kolejności, a w stronę ust płyną bez przerw, bo część wieczkowa i droga do ust są nieuszkodzone. Pomiar głosu płynie od ucha do jąder ślimakowych w pniu mózgu, a zaskoczenie dalej, do uszkodzonej tylnej części zakrętu skroniowego górnego.' }
+  { id: 'obwod', n: 'Cały obwód', o: 'Postać zaraz wychodzi z domu i sprawdza, co jeszcze zabrać. Zastanawia się, a potem mówi „telefon”. Uddin, Yeo i Spreng piszą, że przednie płaty skroniowe razem z korą okołooczodołową bywają nazywane siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. W spójnej kognitywistyce aktywność sieci limbicznej to przyciąganie albo odpychanie, które czujesz wobec tego, co możesz wybrać. Pęczek haczykowaty łączy biegun skroniowy z korą okołooczodołową (pole Brodmanna 11) i z częścią oczodołową zakrętu czołowego dolnego (pole 47) (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-links-atl-lateral-ofc]-->. Autorzy nie zaliczają go do brzusznej drogi języka, więc jego udział w mowie to założenie modelu na tej stronie<!--[s:vonderheide2013-uf-not-ventral-language-pathway]-->. Autorzy przeglądu proponują jako hipotezę, że przez ten pęczek boczna kora okołooczodołowa ukierunkowuje decyzje według wartości. Torebka ostatnia biegnie od przedniej i tylnej części zakrętu skroniowego środkowego do części trójkątnej i oczodołowej zakrętu czołowego dolnego, jak prześledzili Saur i współpracownicy u 33 osób słuchających zdań (Saur i in. 2008)<!--[s:saur2008-emc-branches-orbitalis-triangularis]-->. Według przeglądu Von Der Heide i współpracowników stymulacja lewego pęczka haczykowatego w czasie operacji nie wywoływała ogólnych zaburzeń języka, a po jego usunięciu pacjenci mieli kłopot głównie z nazywaniem znanych osób (Von Der Heide i in. 2013)<!--[s:vonderheide2013-uf-not-ventral-language-pathway]--><!--[s:vonderheide2013-uf-semantic-retrieval-proper-names]-->. Przezczaszkowa stymulacja magnetyczna przedniej części lewego zakrętu czołowego dolnego spowalniała u dziewięciu osób decyzje o znaczeniu słów (Gough, Nobre i Devlin 2005)<!--[s:gough2005-anterior-semantic-posterior-phonological]-->. Schwartz i współpracownicy uznają środkowy odcinek lewego zakrętu skroniowego środkowego za niezbędny do wyboru słowa, na podstawie uszkodzeń u 64 osób z afazją (Schwartz i in. 2009)<!--[s:schwartz2009-mid-mtg-lemma-selection]-->. Binder przypisuje obszarowi Wernickego, czyli tylnej części lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym, odnajdywanie głosek słowa przed artykulacją (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]--><!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-four-pathways-model]-->. Pęczek łukowaty razem z trzecią częścią pęczka podłużnego górnego łączy zakręt skroniowy górny z częścią wieczkową zakrętu czołowego dolnego i z korą przedruchową, jak prześledzili Saur i współpracownicy u 33 osób powtarzających pseudosłowa (Saur i in. 2008)<!--[s:saur2008-dorsal-reaches-premotor-only]-->. U pięciu osób powtarzających jednosylabowe słowa wpływ zakrętu skroniowego górnego na obszar Broki osiągał szczyt w pierwszych 200 ms od początku usłyszanego słowa, a w następnych 200 ms to obszar Broki wpływał na zakręt skroniowy górny (Flinker i in. 2015)<!--[s:flinker2015-granger-stg-broca-motor]-->. U trzech osób czytających na głos sylaby miejsca aktywne przy ruchach warg, języka, żuchwy i krtani układały się w brzusznej części zakrętu przedśrodkowego i zaśrodkowego w mapę (Bouchard i in. 2013)<!--[s:bouchard2013-vsmc-articulator-somatotopy]-->. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje proprioceptywne (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W modelach, które streszczają Chang i współpracownicy, kora ruchowa przekazuje korze słuchowej i somatosensorycznej reprezentację zamierzonej mowy (Chang i in. 2013)<!--[s:chang2013-efference-copy-intended-speech]-->. U dziesięciu osób mówienie osłabiało odpowiedź kory słuchowej około 100 ms po dźwięku w porównaniu z odtworzonym nagraniem ich własnego głosu (Niziolek, Nagarajan i Houde 2013)<!--[s:niziolek2013-speaking-suppresses-m100]-->. W tym modelu mózgu predykcje mowy ruszają spontanicznie od sieci limbicznej. Kora okołooczodołowa wysyła je pęczkiem haczykowatym do bieguna skroniowego. Stąd prowadzą dwie gałęzie do zakrętu czołowego dolnego. Pęczek haczykowaty prowadzi z bieguna skroniowego do części oczodołowej zakrętu (Von Der Heide i in. 2013), a animacja rysuje te jego włókna, które kończą się w zakręcie oczodołowym bocznym, bo atlas nie wyodrębnia części oczodołowej. Gałąź skroniowa prowadzi przez zakręt skroniowy środkowy do tylnej części zakrętu skroniowego górnego, a stamtąd pęczkiem łukowatym do części wieczkowej i z powrotem. Z brzusznej części zakrętu przedśrodkowego, podpisanej na modelu jako obszar ust, predykcje zmierzają drogą korowo-jądrową w stronę ust, a pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha. W zakręcie skroniowym górnym błąd predykcyjny wywołany własnym głosem jest dzięki tym predykcjom mniejszy.' },
+  { id: 'afazja-broki', n: 'Afazja Broki', o: 'Postać zaraz wychodzi z domu i sprawdza, co jeszcze zabrać. Zastanawia się, a potem z wysiłkiem, z przerwami mówi „te… le… fon”. Obszar Broki to zwykle tylna połowa lewego zakrętu czołowego dolnego, jego część wieczkowa (pole Brodmanna 44) z częścią trójkątną (pole 45) (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-broca-area-definition-and-cases]-->. W afazji Broki zaburzone są płynność mowy, powtarzanie i gramatyka, a rozumienie pozostaje zachowane, z wyjątkiem zdań o złożonej składni (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Według Fridrikssona i współpracowników, którzy powołują się na wcześniejsze badania, po uszkodzeniu ograniczonym do obszaru Broki albo Wernickego rzadko pojawia się pełny zespół afazji Broki albo Wernickego (Fridriksson i in. 2018)<!--[s:fridriksson2018-classical-areas-rarely-complete-aphasia]-->. Po zawale obszaru Broki i jego najbliższego otoczenia pojawia się według streszczenia artykułu Mohra i współpracowników mutyzm, czyli brak mowy. Zastępuje go artykulacja z wysiłkiem, która szybko się poprawia, a znaczące zaburzenia językowe się nie utrzymują (Mohr i in. 1978)<!--[s:mohr1978-broca-area-infarct-no-lasting-aphasia]-->. Trwały zespół, z długotrwałym mutyzmem, stereotypiami słownymi i agramatyzmem, towarzyszy według tego samego streszczenia znacznie większemu zawałowi wieczka z obszarem Broki, wyspą i sąsiednią tkanką. Gajardo-Vidal i współpracownicy ocenili mowę 134 osób po udarze lewego płata czołowego. Uszkodzenie pola 44 wyjaśniało gorszą mowę, dopóki model statystyczny nie uwzględnił też uszkodzenia istoty białej nad wyspą, w pobliżu przedniej części pęczka łukowatego, a wtedy przestało ją wyjaśniać (Gajardo-Vidal i in. 2021)<!--[s:gajardovidal2021-ba44-no-unique-effect]--><!--[s:gajardovidal2021-broca-area-no-long-term-contribution]-->. W modelu wielu zmiennych u 159 osób po udarze część wieczkowa wyjaśniała płynność mowy najsilniej ze wszystkich obszarów, a połączenia między obszarami badanie sprawdzało w osobnej analizie (Fridriksson i in. 2018)<!--[s:fridriksson2018-fluency-pars-opercularis-network]-->. W tym modelu mózgu uszkodzony jest obszar Broki i istota biała nad wyspą. Predykcje docierają obiema gałęziami do zakrętu czołowego dolnego i słabną w uszkodzonym miejscu, a dalej, w stronę ust, są słabe i przerywane, więc mowa jest wolna i urywana. Ucho przekazuje pomiar głosu do jąder ślimakowych w pniu mózgu, a one dalej, do nieuszkodzonej tylnej części zakrętu skroniowego górnego. Zaskoczenie rośnie wtedy, kiedy urywany głos różni się od predykcji.' },
+  { id: 'afazja-wernickego', n: 'Afazja Wernickego', o: 'Postać zaraz wychodzi z domu i sprawdza, co jeszcze zabrać. Zastanawia się, a potem płynnie mówi „tefelon”. Binder nazywa obszarem Wernickego tylną część lewego zakrętu skroniowego górnego razem z zakrętem nadbrzeżnym (Binder 2015)<!--[s:binder2015-wernicke-area-pstg-smg]-->. W afazji Wernickego zaburzone jest rozumienie, a mowa pozostaje płynna, pełna pomyłek w głoskach i w znaczeniu słów (Gupta i Padma Srivastava 2020)<!--[s:gupta2020-aphasia-syndromes-table]-->. Pomyłka w głoskach, czyli parafazja fonemowa, to słowo z głoskami wybranymi źle albo ułożonymi w złej kolejności (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]-->, jak „tefelon” w miejsce „telefonu”. Binder łączy parafazję fonemową z zaburzeniem odnajdywania głosek, a afazję Wernickego z uszkodzeniem obszaru Wernickego razem z częścią sieci znaczeń wokół niego (Binder 2015)<!--[s:binder2015-phonologic-retrieval-paraphasia]--><!--[s:binder2015-posterior-aphasia-syndromes]-->. Robson, Sage i Lambon Ralph wyjaśniają zaburzenie rozumienia w afazji Wernickego dwoma deficytami naraz (Robson, Sage i Lambon Ralph 2012)<!--[s:robson2012-wa-acoustic-phonological-and-semantic]-->. Analizę dźwięków mowy łączą z tylną częścią zakrętu skroniowego górnego, a kontrolę znaczeń z tylną częścią zakrętu skroniowego środkowego i z zakrętem kątowym. W tym modelu mózgu uszkodzone są tylna część zakrętu skroniowego górnego z zakrętem nadbrzeżnym, tylna część zakrętu skroniowego środkowego i zakręt kątowy. Predykcje docierają pęczkiem haczykowatym do części oczodołowej zakrętu czołowego dolnego jak w obwodzie bez uszkodzenia, a na gałęzi skroniowej słabną w uszkodzonym miejscu, przez które prowadzi droga predykcji głosek słowa. Do części wieczkowej docierają więc predykcje głosek wybranych źle albo ułożonych w złej kolejności, a w stronę ust zmierzają bez przerw, bo część wieczkowa i droga do ust są nieuszkodzone. Ucho przekazuje pomiar głosu do jąder ślimakowych w pniu mózgu, a one dalej, do uszkodzonej tylnej części zakrętu skroniowego górnego. Tam pomiar się urywa, więc w tym modelu predykcje głosek się nie zmieniają.' }
 ];
 // the scene's sources, each with its DOI and what was studied, as Wkładanie carries them
 const BIB = [
@@ -31,7 +31,9 @@ const BIB = [
   ['Fridriksson, J., den Ouden, D.-B., Hillis, A. E., Hickok, G., Rorden, C., Basilakos, A., Yourganov, G. i Bonilha, L. (2018). Anatomy of aphasia revisited. Brain, 141(3), 848–862.', '10.1093/brain/awx363', 'ludzie, mapowanie uszkodzeń u osób z afazją po udarze'],
   ['Gajardo-Vidal, A., Lorca-Puls, D. L., PLORAS team, Warner, H., Pshdary, B., Crinion, J. T., Leff, A. P., Hope, T. M. H., Geva, S., Seghier, M. L., Green, D. W., Bowman, H. i Price, C. J. (2021). Damage to Broca’s area does not contribute to long-term speech production outcome after stroke. Brain, 144(3), 817–832.', '10.1093/brain/awaa460', 'ludzie, 134 osoby po udarze lewego płata czołowego'],
   ['Gough, P. M., Nobre, A. C. i Devlin, J. T. (2005). Dissociating linguistic processes in the left inferior frontal cortex with transcranial magnetic stimulation. The Journal of Neuroscience, 25(35), 8010–8016.', '10.1523/JNEUROSCI.2307-05.2005', 'ludzie, TMS lewego zakrętu czołowego dolnego, 9 osób'],
+  ['Gray, L. (2026). Auditory System: Pathways and Reflexes. Neuroscience Online, rozdział 2.13. McGovern Medical School, UTHealth Houston.', 'https://nba.uth.tmc.edu/neuroscience/m/s2/chapter13.html', 'podręcznik'],
   ['Gupta, A. i Padma Srivastava, M. V. (2020). Newer paradigms in language neurobiology. Annals of Indian Academy of Neurology, 23(Suppl 2), S73–S81.', '10.4103/aian.AIAN_487_20', 'przegląd neurobiologii języka'],
+  ['Hickok, G. i Poeppel, D. (2007). The cortical organization of speech processing. Nature Reviews Neuroscience, 8(5), 393–402.', '10.1038/nrn2113', 'model teoretyczny'],
   ['Mohr, J. P., Pessin, M. S., Finkelstein, S., Funkenstein, H. H., Duncan, G. W. i Davis, K. R. (1978). Broca aphasia: Pathologic and clinical. Neurology, 28(4), 311–324.', '10.1212/WNL.28.4.311', 'ludzie, 20 przypadków zawału i zapisy sekcji, czytane ze streszczenia'],
   ['Niziolek, C. A., Nagarajan, S. S. i Houde, J. F. (2013). What does motor efference copy represent? Evidence from speech production. The Journal of Neuroscience, 33(41), 16110–16116.', '10.1523/JNEUROSCI.2137-13.2013', 'ludzie, MEG, 10 osób wymawiających samogłoski'],
   ['Robson, H., Sage, K. i Lambon Ralph, M. A. (2012). Wernicke’s aphasia reflects a combination of acoustic-phonological and semantic control deficits: A case-series comparison of Wernicke’s aphasia, semantic dementia and semantic aphasia. Neuropsychologia, 50(2), 266–275.', '10.1016/j.neuropsychologia.2011.11.021', 'ludzie, porównanie grup osób z afazją Wernickego, otępieniem semantycznym i afazją semantyczną'],
@@ -41,22 +43,24 @@ const BIB = [
   ['Von Der Heide, R. J., Skipper, L. M., Klobusicky, E. i Olson, I. R. (2013). Dissecting the uncinate fasciculus: Disorders, controversies and a hypothesis. Brain, 136(6), 1692–1707.', '10.1093/brain/awt094', 'przegląd anatomii i funkcji pęczka haczykowatego'],
   ['Yeh, F.-C. (2022). Population-based tract-to-region connectome of the human brain and its hierarchical topology. Nature Communications, 13, 4933.', '10.1038/s41467-022-32595-4', 'atlas dróg z danych dyfuzyjnych 1065 osób']
 ];
-const opis = 'Postać zastanawia się i mówi „telefon”. Model mózgu obok pokazuje obwód mowy od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i ust, cały albo z uszkodzeniem, z którym badania wiążą afazję Broki i afazję Wernickego.';
+const opis = 'Postać zastanawia się i mówi „telefon”. Na modelu mózgu obok widać obwód mowy, który prowadzi od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i ust, cały albo z uszkodzeniem, z którym badania wiążą afazję Broki albo afazję Wernickego.';
 ---
 <Base title="Od myślenia do mówienia · Animacje · kogni.pl" activePage="animacje" description={opis}>
 <main class="sym mw">
 <h1 class="sr">Animacje, scena Od myślenia do mówienia. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
   <div class="pasek" id="pasek"></div>
-  <div class="stage" id="stage">
-    <div class="view" id="vB"><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok modelu</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Lewa półkula z przezroczystą korą, pień mózgu i obwód mowy. Od kory okołooczodołowej i bieguna skroniowego predykcje płyną dwiema gałęziami do zakrętu czołowego dolnego i dalej w stronę ust, a od ucha płynie pomiar i zaskoczenie."></canvas><div class="mw-dz" id="dz"><canvas id="cD" aria-hidden="true"></canvas><span class="mw-ms slowo" id="ms" aria-live="off"></span></div></div>
-    <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Od myślenia do mówienia</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/animacje/#chod">Chodzenie</a><a href="/animacje/#kubek">Sięganie</a><a href="/animacje/#kuchnia">Otwieranie</a><a href="/animacje/#wstawac">Wstawanie</a><a href="/animacje/#mysl">Poranek po imprezie</a><a href="/animacje/wkladanie/">Wkładanie</a><a href="/animacje/od-myslenia/" aria-current="page">Od myślenia do mówienia</a></nav></div><canvas id="cF" aria-label="Postać, która zastanawia się i mówi, a obok schemat jej ust z wargami, językiem, żuchwą i krtanią."></canvas>
+  <div class="stage tytuly" id="stage">
+    <div class="view" id="vB"><div class="tag side strona on" id="strona">lewa półkula<span>, bo dominuje w mowie, a głos dociera do obu półkul</span></div><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok modelu</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Lewa półkula, pień mózgu i obwód mowy. Kora okołooczodołowa wysyła predykcje do bieguna skroniowego, a stamtąd docierają one dwiema gałęziami do zakrętu czołowego dolnego i dalej w stronę ust. Z ucha przez pień mózgu i wzgórze dociera do kory pomiar."></canvas><div class="mw-dz" id="dz"><canvas id="cD" aria-hidden="true"></canvas><span class="mw-ms slowo" id="ms" aria-live="off"></span></div></div>
+    <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Od myślenia do mówienia</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/animacje/#chod">Chodzenie</a><a href="/animacje/#kubek">Sięganie</a><a href="/animacje/#kuchnia">Otwieranie</a><a href="/animacje/#wstawac">Wstawanie</a><a href="/animacje/#mysl">Poranek po imprezie</a><a href="/animacje/wkladanie/">Wkładanie</a><a href="/animacje/od-myslenia/" aria-current="page">Od myślenia do mówienia</a></nav></div><canvas id="cF" aria-label="Postać, która zastanawia się i mówi, a obok schemat jej narządów mowy z wargami, językiem, żuchwą i krtanią."></canvas>
+      <span class="tag widok-f" id="widokF"></span>
       <div class="mw-usta" aria-hidden="true"><svg id="usta" viewBox="0 0 120 106"><path class="tw" d="M10 8 C 34 0, 60 2, 70 14 L 76 30 L 86 42 L 78 45"/><path class="pod" d="M22 48 Q 46 38, 72 46"/><path class="pod" d="M22 48 Q 16 54, 18 62"/><path class="zab" d="M70 46 L 74 46 L 73 51 L 70 51 Z"/><path id="uW" class="ar" d=""/><path id="uZ" class="ar" d=""/><path id="uJ" class="ar" d=""/><path id="uL" class="ar" d=""/><path id="uK" class="ar" d=""/><path id="uF" class="fa" d=""/></svg><span class="tag">usta</span></div>
       <div class="chips" id="chips">
       <button class="chip" data-c="P" aria-pressed="false"><i style="background:var(--beta)"></i><span>predykcje · beta<span class="rytm">, około 14–18 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
       <button class="chip" data-c="M" aria-pressed="false"><i style="background:var(--gamma)"></i><span>pomiar · gamma<span class="rytm">, około 60–80 Hz</span></span><span class="at-podpis" aria-hidden="true"></span></button>
     </div></div>
-    <div class="ex" id="ex"><div class="ex-t" id="exT" aria-live="polite"></div></div>
+    <div class="ex ex-f" id="exF"><div class="ex-t" id="exFT" aria-live="polite"></div><span class="ex-tyt">Doświadczanie</span></div>
+    <div class="ex" id="ex"><div class="ex-t" id="exT" aria-live="polite"></div><span class="ex-tyt">Model aktywności mózgu</span></div>
     <button id="bOsobno" class="glif ogniwo" role="switch" aria-checked="false" aria-label="Obrót osobno"><svg class="og-raz" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07l-1.4 1.4"/><path d="M14 11a5 5 0 0 0-7.07 0l-2.83 2.83a5 5 0 0 0 7.07 7.07l1.4-1.4"/></svg><svg class="og-osob" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l-2.2 2.2a3.5 3.5 0 0 1-5-5l2.2-2.2"/><path d="M14.5 9.5l2.2-2.2a3.5 3.5 0 0 1 5 5l-2.2 2.2"/><path d="M8 2.5v2.5M2.5 8h2.5M16 21.5V19M21.5 16H19"/></svg><span class="at-podpis" aria-hidden="true"></span></button>
     <svg id="link" aria-hidden="true"><path id="lUcho" fill="none" stroke="#ff5340" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" opacity="0"/><path id="lUsta" fill="none" stroke="#5f8fff" stroke-width="2.2" stroke-dasharray="16 12" stroke-linecap="round" opacity="0"/><g id="fale"></g><g id="lead"></g></svg>
     <div id="tags"></div>
@@ -73,7 +77,7 @@ const opis = 'Postać zastanawia się i mówi „telefon”. Model mózgu obok p
 </div>
 <section aria-label="Scenariusze" class="wk-box sym-karty">
   <h2>Scenariusze</h2>
-  <p class="sym-lead">Model mózgu na tej stronie to hipoteza o tym, jak płyną predykcje, pomiar i zaskoczenie, oparta na aktywnym wnioskowaniu, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu mózgu mówienie to predykcje, które ruszają od sieci limbicznej spontanicznie, czyli bez zaskoczenia płynącego od zmysłów, i płyną dwiema gałęziami do zakrętu czołowego dolnego, a dalej w stronę receptorów ust i ucha. Scenariusze pokazują ten obwód cały i z uszkodzeniem w miejscach, z którymi badania wiążą afazję Broki i afazję Wernickego. W opisie każdego scenariusza po zdaniu o postaci stoją badania, ich wyniki i hipotezy ich autorów, a od słów „W tym modelu mózgu” do końca opis mówi o modelu, tak jak podpisy nad mózgiem. Zdanie od słów „W spójnej kognitywistyce” mówi o teorii.</p>
+  <p class="sym-lead">Model mózgu na tej stronie to hipoteza o predykcjach, pomiarze i błędzie predykcyjnym, oparta na aktywnym wnioskowaniu, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. W tym modelu mózgu mówienie to predykcje, które ruszają od sieci limbicznej spontanicznie, czyli nie wywołuje ich pomiar od zmysłów. Docierają dwiema gałęziami do zakrętu czołowego dolnego, a stamtąd zmierzają w stronę receptorów ust i ucha. Scenariusze pokazują ten obwód cały i z uszkodzeniem w miejscach, z którymi badania wiążą afazję Broki albo afazję Wernickego. W opisie każdego scenariusza po zdaniu o postaci są badania, ich wyniki i hipotezy ich autorów, a od słów „W tym modelu mózgu” do końca opis mówi o modelu, tak jak tekst przy mózgu. Zdanie, które zaczyna się od słów „W spójnej kognitywistyce”, mówi o teorii, którą przedstawia <a href="/wiki/kognitywistyka/">wiki</a>.</p>
   <ol class="sym-scn" id="scn">
     {SCN.map((c) => <li><button data-id={c.id}>{c.n}</button><span set:html={c.o} /></li>)}
   </ol>
@@ -83,7 +87,7 @@ const opis = 'Postać zastanawia się i mówi „telefon”. Model mózgu obok p
   <div class="wk-chips">{karty.map((k) => <a href={k.url} class="wk-chip" style={'--c:' + INK[k.kol]}>{k.h}</a>)}</div>
   </div>
 </section>
-<div class="foot sym-zrodla">Scena toczy się znacznie wolniej niż mowa, a czas trwania jej części to krok samego modelu. Na czerwono płynie pomiar, od ucha do pierwszej stacji w pniu mózgu, a wyżej zaskoczenie. Model zwalnia, kiedy pomiar i zaskoczenie płyną przez pień mózgu i wzgórze, żeby było widać ich drogę. Kolory pokazują hipotezę o zaskoczeniu płynącym szybszymi rytmami niż predykcje (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii przebiegały w paśmie beta, około 14–18 Hz, a biegnące w górę w paśmie gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Rytmy są pokazane wolniej, w tej samej proporcji. W hipotezie trasowania predykcyjnego (predictive routing) predykcje hamują drogi bioinformacji, na którą czekają, więc wyżej płynie zaskoczenie (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Powrót frontu zmienionych predykcji drogą zaskoczenia i kolejność tego powrotu w czasie to kroki samego modelu. Kora z szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011), obszary oraz jądra pnia mózgu i wzgórza z Allen Human Reference Atlas 3D (CC BY 4.0). Pęczki łukowaty i haczykowaty oraz droga korowo-jądrowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Każde narysowane włókno zaczyna się i kończy w miejscach, które łączy jego droga. Przerywane łuki to kroki samego modelu tam, gdzie atlas nie podaje takich włókien. Uszkodzenia w scenariuszach zaznaczają w przybliżeniu obszary nazwane w przytoczonych badaniach. Postawa postaci z CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217. Postać, ucho i usta narysowane w przybliżeniu.</div>
+<div class="foot sym-zrodla">Predykcje zmierzają w stronę receptorów, a pomiar w przeciwną. Każda struktura mierzy aktywność, która do niej dociera. Część tego pomiaru zgadza się z jej predykcjami, a reszta dociera dalej. Błąd predykcyjny to różnica między pomiarem a predykcjami w danej strukturze. Zaskoczenie to wielkość tego błędu. Im jest większe, tym jaśniej struktura świeci na biało. Scena toczy się znacznie wolniej niż mowa, a czas trwania jej części pochodzi z modelu. Na czerwono widać pomiar, od ucha przez pień mózgu i wzgórze do kory. Film zwalnia, kiedy pomiar przechodzi przez pień mózgu i wzgórze, żeby było widać jego drogę. Według Bastosa i współpracowników błędy predykcyjne powinny docierać w górę hierarchii w szybszym rytmie niż predykcje w dół (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii przebiegały w paśmie beta, około 14–18 Hz, a biegnące w górę w pasmach theta, około 4 Hz, i gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Rytmy są pokazane wolniej, w tej samej proporcji. W tym modelu w górę dociera ta część pomiaru, której nie uwzględniły predykcje, więc to pomiar ma rytm gamma. Badanie makaków dotyczyło samej kory, a animacja w uproszczeniu rysuje ten rytm na całej drodze pomiaru, od receptorów. W hipotezie trasowania predykcyjnego (predictive routing) predykcje hamują drogi przewidzianej bioinformacji, więc wyżej dociera to, czego nie uwzględniły predykcje (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Droga, którą wraca zmiana predykcji, i jej kolejność w czasie pochodzą z modelu. Powierzchnia mózgu powstała z obszarów Allen Human Reference Atlas 3D (CC BY 4.0) i map tkanek szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011). Z tego atlasu pochodzą też jądra pnia mózgu i wzgórza. Pęczki łukowaty i haczykowaty oraz droga korowo-jądrowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Każde narysowane włókno zaczyna się i kończy w miejscach, które łączy jego droga. Włókna wewnątrz płata skroniowego oraz z części wieczkowej do zakrętu przedśrodkowego pochodzą z traktogramu dTOR-985 (Elias i in. 2024)<!--[o:elias2024_dtor985]-->. Przerywane linie pochodzą z modelu, bo te zbiory nie mają tam włókien. Animacja prowadzi te linie przez istotę białą i pień mózgu. Głos dociera do obu uszu. Wiele włókien z jąder ślimakowych przechodzi w pniu mózgu na drugą stronę (Gray 2026)<!--[s:gray2026-ascending-auditory-pathway]-->, więc animacja prowadzi pomiar z jąder ślimakowych każdej strony do przeciwnej półkuli. Droga słowa prowadzi lewą półkulą, bo według Hickoka i Poeppela (2007)<!--[s:hickok2007-ventral-comprehension-dorsal-articulation]--> szlak, który łączy dźwięki mowy z ruchami artykulacyjnymi, należy głównie do niej. Uszkodzenia w scenariuszach zaznaczają w przybliżeniu obszary nazwane w przytoczonych badaniach. Postawa postaci z CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217. Postać, ucho i usta narysowane w przybliżeniu.</div>
 </main>
 </Base>
 
@@ -115,6 +119,10 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import O from '../../karty/objetosc.json';
 import { menuScen } from '../../karty/sceny-menu.js';
 import { pelnyEkran } from '../../karty/pelny-ekran.js';
+import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO, USZKODZENIE } from '../../karty/film-mozg.js';
+import { postacNaScenie, dlon, ramaDloni } from '../../karty/film-postac.js';
+import { przedpokoj, zewnatrz, kameraOka, krokOka } from '../../karty/film-oko.js';
+import { rozmiesc, kreska, wypelnij, zegarFilmu, spoczynek, narracja, rozdziel, miejsceDwoch } from '../../karty/film-nazwy.js';
 
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
 gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.ready) document.fonts.ready.then(gora);
@@ -133,16 +141,16 @@ document.querySelector('.sym').addEventListener('click', (e) => { if (gotowe) re
   else if (b.closest('#scn')) for (const x of document.querySelectorAll('#scn button')) x.setAttribute('aria-current', x === b); }, true);
 
 (async () => {
-const BETA = new THREE.Color('#5f8fff'), GAMMA = new THREE.Color('#ff5340'), BONE = new THREE.Color('#d9d1c3');
+const BETA = new THREE.Color('#5f8fff'), GAMMA = new THREE.Color('#ff5340'), BLAD = new THREE.Color('#fff1da'), BONE = new THREE.Color('#d9d1c3');
 const smooth = (u) => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 const clamp01 = (u) => Math.min(1, Math.max(0, u));
 const bump = (t, a, rise, fall) => (t < a ? 0 : t < a + rise ? smooth((t - a) / rise) : Math.exp(-(t - a - rise) / fall));
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 async function gz(name) {   // the film's files and the surface it shares with the other scenes stand in /images/animacje/
-  for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin'); if (r.ok) return await rozpakuj(r); } catch (e) { /* the next folder */ } }
+  for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin' + (WERSJE[name] ? '?v=' + WERSJE[name] : '')); if (r.ok) return await rozpakuj(r); } catch (e) { /* the next folder */ } }
   throw new Error(name); }
-let pow, drB, ciB;
-try { [pow, drB, ciB] = await Promise.all([gz('powierzchnia'), gz('mowienie_drogi'), gz('mowienie_ciala')]); }
+let krb, pcb, drB, ciB, trB;
+try { [krb, pcb, drB, ciB, trB] = await Promise.all([gz('kora'), gz('postac'), gz('mowienie_drogi'), gz('mowienie_ciala'), gz('drogi')]); }
 catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
 function sciezka(pts) {
   const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1]));
@@ -153,15 +161,11 @@ function sciezka(pts) {
 
 
 // ---------- the surface, and the scene's places on it: the left hemisphere's patches of the circuit, and the two lesions ----------
-const dv = new DataView(pow.buffer); const nv = dv.getUint32(0, true), nf = dv.getUint32(4, true); let o = 8;
-const p16 = new Int16Array(pow.buffer.slice(o, o + nv * 6)); o += nv * 6;
-const ind = new Uint16Array(pow.buffer.slice(o, o + nf * 6)); o += nf * 6; o += nv;
-const allen = pow.slice(o, o + nv);
-const pos = new Float32Array(nv * 3); for (let i = 0; i < nv * 3; i++) pos[i] = p16[i] / 10;
+const KORA = czytajKore(krb), { nL, nv, pos, allen, czesc: czescK, tkan } = KORA;
 const ID = {}; O.obszary.forEach((r, i) => { ID[r[0]] = i + 1; });
 const NAZWY = ['', ...O.obszary.map((r) => r[1])];
-// one code per vertex, as the removed film Mówienie cut them, kept only for the places this circuit draws: 2 the anterior temporal lobe with the
-// temporal pole, 3 the medial orbital cortex, 4 the middle temporal gyrus behind y −15, 5 the posterior superior temporal gyrus behind
+// one code per vertex, as the removed film Mówienie cut them, kept only for the places this circuit draws: 2 the temporal pole, Allen's own and the ends of the temporal
+// gyri in front of y 3, 3 the medial orbital cortex, 4 the middle temporal gyrus behind y −15, 5 the posterior superior temporal gyrus behind
 // y −20 with the planum temporale, 6 pars opercularis, 7 pars triangularis, 9 the ventral strip, 10 Heschl's gyrus, 15 the supramarginal
 // gyrus, half of the Wernicke area; the codes of the film's other places stay unused
 const MW = { vis: 1, atl: 2, mofc: 3, mtg: 4, pstg: 5, ifgop: 6, ifgtr: 7, sma: 8, pas: 9, ttg: 10, sal: 11, pstgR: 12, pasR: 13, ttgR: 14, smg: 15, smgR: 16 };
@@ -169,7 +173,7 @@ const aMw = new Float32Array(nv), aUB = new Float32Array(nv), aUW = new Float32A
 for (let i = 0; i < nv; i++) { const a = allen[i], x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], is = (...n) => n.some((k) => a === ID[k]);
   const tylnySTG = (is('STG') && y < -20) || is('PLT'), pas = is('PrCG', 'PoCG') && z < 40;
   let k = 0;
-  if (x < 0) { if (is('TP', 'PLP') || (is('MTG', 'ITG') && y >= -15) || (is('FuGt') && y >= -30)) k = 2; else if (is('MOrG', 'ReG')) k = 3;
+  if (x < 0 && czescK[i] === 0 && tkan[i] === 0) { if (is('TP') || (is('PLP', 'STG', 'MTG', 'ITG', 'FuGt') && y >= 3)) k = 2; else if (is('MOrG', 'ReG')) k = 3;
     else if (is('MTG')) k = 4; else if (tylnySTG) k = 5; else if (is('SMG')) k = 15; else if (is('IFGop')) k = 6; else if (is('LOrG')) k = 7;
     else if (pas) k = 9; else if (is('TTG')) k = 10;
     // Broca's aphasia: the inferior frontal gyrus, pars opercularis and triangularis (Gajardo-Vidal et al. 2021, Fridriksson et al. 2018);
@@ -194,75 +198,44 @@ const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);
 const target = V3(-30, -14, 4), START = V3(-340, -124, 92);   // the left side, a little from behind
 camB.position.copy(target).add(START);
 const ctl = new OrbitControls(camB, cB); ctl.target.copy(target); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 140; ctl.maxDistance = 900;
-const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('aMw', new THREE.BufferAttribute(aMw, 1)); geo.setAttribute('aLat', new THREE.BufferAttribute(aLat, 1));
-geo.setAttribute('aUB', new THREE.BufferAttribute(aUB, 1)); geo.setAttribute('aUW', new THREE.BufferAttribute(aUW, 1));
-geo.setIndex(new THREE.BufferAttribute(ind, 1)); geo.computeVertexNormals();
-// the folds, as the main film reads them from the surface's own shape
-{ const nor = geo.attributes.normal.array, sx = new Float32Array(nv), sy = new Float32Array(nv), sz = new Float32Array(nv), ile = new Uint16Array(nv);
-  for (let i = 0; i < ind.length; i += 3) for (let k = 0; k < 3; k++) { const a = ind[i + k], b = ind[i + (k + 1) % 3]; sx[a] += pos[b * 3]; sy[a] += pos[b * 3 + 1]; sz[a] += pos[b * 3 + 2]; ile[a]++; }
-  let fa = new Float32Array(nv);
-  for (let v = 0; v < nv; v++) { const n = ile[v] || 1; fa[v] = -((sx[v] / n - pos[v * 3]) * nor[v * 3] + (sy[v] / n - pos[v * 3 + 1]) * nor[v * 3 + 1] + (sz[v] / n - pos[v * 3 + 2]) * nor[v * 3 + 2]); }
-  for (let r = 0; r < 3; r++) { const su = new Float32Array(nv); for (let i = 0; i < ind.length; i += 3) for (let k = 0; k < 3; k++) su[ind[i + k]] += fa[ind[i + (k + 1) % 3]];
-    const nx = new Float32Array(nv); for (let v = 0; v < nv; v++) nx[v] = 0.5 * fa[v] + 0.5 * su[v] / (ile[v] || 1); fa = nx; }
-  const srt = Float32Array.from(fa).sort(), lo = srt[Math.floor(nv * 0.5)], hi = srt[Math.floor(nv * 0.97)];
-  for (let v = 0; v < nv; v++) fa[v] = clamp01((fa[v] - lo) / (hi - lo || 1));
-  geo.setAttribute('aFa', new THREE.BufferAttribute(fa, 1)); }
-geo.setAttribute('aFok', new THREE.BufferAttribute(new Float32Array(nv), 1).setUsage(THREE.DynamicDrawUsage));
-const U = { uT: { value: 0 }, uWP: { value: 1 }, uWM: { value: 1 }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uV: { value: 0 }, uTnij: { value: 0 }, uPlam: { value: 0 }, uUB: { value: 0 }, uUW: { value: 0 },
+const GEO = geometriaKory(KORA), { geo, atr } = GEO, { naPola, rozlej } = polaRegionow(KORA, GEO);
+atr('aMw', new THREE.BufferAttribute(aMw, 1)); atr('aLat', new THREE.BufferAttribute(aLat, 1));
+const aUsz = atr('aUsz', new THREE.BufferAttribute(new Float32Array(nv), 1)), USZ = { b: rozlej(aUB.slice(0, nL), 7), w: rozlej(aUW.slice(0, nL), 7) };   // the lesion of the scenario playing, with an even edge
+const U = { uT: { value: 0 }, uWP: { value: 1 }, uWM: { value: 1 }, uBeta: { value: BETA }, uGamma: { value: GAMMA }, uBlad: { value: BLAD }, uV: { value: 0 }, uTnij: { value: 0 }, uPlam: { value: 0 }, ...uniformyKory(),
   uMwB: { value: new Float32Array(NK) }, uMwG: { value: new Float32Array(NK) }, uZl: { value: new Float32Array(NK) } };
-const PL = { x: new THREE.Plane(V3(-1, 0, 0), 1e4), z: new THREE.Plane(V3(0, 0, 1), 1e4), y: new THREE.Plane(V3(0, -1, 0), 1e4) };   // the film's blades: the x cut's upper end, the z cut's lower end, the y cut's upper end
-// the cortex: glass whose rim and crowns catch the light, faint predictions everywhere, and each place of the film flushing with the flow that reaches it
-const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, clipping: true, clippingPlanes: [PL.x, PL.z, PL.y], uniforms: { ...U, uBase: { value: new THREE.Color('#b9a888') } },
-  vertexShader: `#include <clipping_planes_pars_vertex>
-    attribute float aFa; attribute float aMw; attribute float aFok; attribute float aLat; uniform float uMwB[${NK}]; uniform float uMwG[${NK}]; uniform float uZl[${NK}]; attribute float aUB; attribute float aUW; uniform float uUB; uniform float uUW;
-    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vFa; varying float vFok; varying float vB; varying float vG; varying float vLat; varying float vZl; varying float vMw; varying float vUsz;
-    void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vec4 mvPosition = mv;
-      #include <clipping_planes_vertex>
-      vN = normalize(normalMatrix*normal); vV = -mv.xyz; vP = position; vFa = aFa; vFok = aFok; int k = int(aMw + 0.5); vB = uMwB[k]; vG = uMwG[k]; vZl = uZl[k]; vMw = aMw; vUsz = max(aUB*uUB, aUW*uUW);
-      vLat = (k == 5) ? aLat : 0.0;
-      gl_Position = projectionMatrix*mv; }`,
-  fragmentShader: `#include <clipping_planes_pars_fragment>
-    uniform vec3 uBase; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uT; uniform float uWP; uniform float uWM; uniform float uV; uniform float uTnij; uniform float uPlam;
-    varying vec3 vN; varying vec3 vV; varying vec3 vP; varying float vFa; varying float vFok; varying float vB; varying float vG; varying float vLat; varying float vZl; varying float vMw; varying float vUsz;
+U.uCzS.value.fill(0.97);
+// the cortex: the surface and the light all films share (film-mozg.js), and what flows in this one, each place flushing with the flow that reaches it
+const kora = { material: new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, uSame: { value: 0 } },
+  vertexShader: `${PODN}
+    attribute vec2 aFa; attribute float aMw; attribute float aLat; uniform float uMwB[${NK}]; uniform float uMwG[${NK}];
+    varying vec3 vN; varying vec3 vV; varying vec2 vFa; varying float vFok; varying float vZl; varying float vB; varying float vG; varying float vLat;
+    void main(){ vec4 mv = modelViewMatrix*vec4(podnies(), 1.0); vN = normalMatrix*normal; vV = -mv.xyz; vFa = aFa; vFok = aFok; vZl = aZl; int k = int(aMw + 0.5); vB = uMwB[k]; vG = uMwG[k]; vLat = k == 5 ? aLat : 0.0; gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `${OKNO}
+    ${SWIATLO}
+    ${ALBEDO}
+    ${USZKODZENIE}
+    uniform vec3 uBeta; uniform vec3 uBlad; uniform float uT; uniform float uWP; uniform float uWM; uniform float uPlam; uniform float uSame;
+    varying float vSol; varying float vTk; varying float vUsz; varying vec3 vN; varying vec3 vV; varying vec2 vFa; varying float vFok; varying float vZl; varying float vB; varying float vG; varying float vLat;
     float hash(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
-    void main(){
-      #include <clipping_planes_fragment>
-      float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);
-      float beta = 0.55 + 0.45*sin(6.2832*(vP.y/52.0 + vP.z/70.0 + 3.0*uT));            // predictions everywhere, slow, toward the receptors
-      float grain = 0.55 + 0.45*hash(floor(vP*2.6) + floor(uT*12.0));
-      float b = clamp(vB, 0.0, 1.4)*uWP, g = clamp(vG*(1.0 - uPlam*vLat), 0.0, 1.6)*uWM*grain;   // the flow on the place, the red in grains; Mowa in Cały obwód dims it
-      b *= 1.0 - 0.8*vUsz; g *= 1.0 - 0.8*vUsz;   // a lesion weakens every flow that reaches it
-      float pr = 0.16*uWP*beta*(1.0 - 0.7*clamp(g, 0.0, 1.0));
-      vec3 c = mix(uBase, uBeta, clamp(pr*0.9, 0.0, 1.0));
-      float a = (0.035 + 0.40*f + 0.34*vFa*(1.0 - f))*0.42 + 0.28*pr*0.4;
-      float fo = smoothstep(0.34, 0.46, vFok), vv = min(1.0, uV/0.7), pl = step(0.5, vMw);
-      c = mix(c, vec3(1.0, 0.91, 0.72), 0.5*uV*fo);
-      c *= mix(1.0, 0.5 + 0.45*max(0.0, dot(normalize(vN), normalize(vec3(-0.3, 0.55, 0.78)))) + 0.15*f, uV*fo);
-      float wf = pl*mix(0.45, 0.62, fo);
-      c = mix(c, uBeta*1.15, clamp(wf*b, 0.0, 0.9)); c = mix(c, uGamma*1.1, clamp(wf*g, 0.0, 0.72));
-      a = mix(a, mix(0.9, 1.4, uTnij)*a + 0.02*f, vv*(1.0 - fo)) + uV*fo*(0.3 + 0.45*f + 0.2*max(b, 0.7*g)) + pl*0.18*max(b, 0.7*g)*(1.0 - uV*fo);
-      { float hat = step(0.5, fract((vP.y - vP.z)/2.4)); vec3 us = mix(vec3(0.30, 0.26, 0.22), vec3(0.52, 0.45, 0.37), hat); c = mix(c, us, 0.82*vUsz); a = mix(a, 0.6 + 0.25*f, vUsz); }   // the lesion: ash, hatched, nearly opaque
-      c = mix(c, vec3(0.93, 0.76, 0.42), 0.5*vZl); a = min(1.0, a + 0.3*vZl);   // the region the moment is about, a pale gold
-      gl_FragColor = vec4(c, a); }`
-}));
-kora.renderOrder = 2; sB.add(kora);
+    void main(){ if (vCz < 0.02) discard;
+      vec3 n = normalize(vN), v = normalize(vV); float nd = max(dot(n, v), 0.0), rim = pow(1.0 - nd, 2.3);
+      float fo = smoothstep(0.47, 0.56, vFok), zl = smoothstep(0.47, 0.56, vZl), reg = max(fo, zl), brzeg = smoothstep(0.26, 0.47, max(vFok, vZl))*(1.0 - reg);
+      if (uSame > 0.5 && (reg < 0.02 || vSol > 0.75)) discard;
+      float beta = 0.55 + 0.45*sin(6.2832*(vP.y/52.0 + vP.z/70.0 + 3.0*uT)), grain = 0.7 + 0.3*hash(floor(vP*2.6) + floor(uT*12.0));
+      float b = clamp(vB, 0.0, 1.4)*uWP*(1.0 - 0.8*vUsz), g = clamp(vG*(1.0 - uPlam*vLat), 0.0, 1.5)*uWM*grain*(1.0 - 0.8*vUsz);
+      vec3 alb = mix(tkanka(vTk), mix(vec3(1.0, 0.90, 0.71), vec3(1.0, 0.74, 0.28), 0.88*zl*(1.0 - smoothstep(0.10, 0.45, g))), reg*(1.0 - 0.85*vUsz));
+      alb = mix(alb, uBeta*1.12, clamp(0.05*beta*uWP + reg*b*0.62*(0.72 + 0.28*beta), 0.0, 0.74)); alb = mix(alb, uBlad, clamp(reg*smoothstep(0.08, 0.75, g), 0.0, 0.95));
+      alb *= 1.0 - 0.6*brzeg; alb = uszkodzone(alb, vUsz*(1.0 - 0.45*max(b, g)*reg), vP);
+      vec3 c = swiatlo(alb, n, v, mix(vFa.y, 1.0, 0.30*reg)*(1.0 - 0.25*vUsz), 0.30*reg*max(0.6*b, g) + 0.80*clamp(reg*g, 0.0, 1.0))*dal(length(vV));
+      vec3 sz = vec3(0.80, 0.71, 0.56)*0.8; float a = max(mix(0.015 + 0.40*pow(1.0 - nd, 3.6) + 0.035*vFa.x, 1.0, vSol*vSol), 0.9*reg);
+      gl_FragColor = vec4(mix(sz, c, max(vSol, 0.9*reg)), (uSame > 0.5 ? 0.92*reg*(1.0 - smoothstep(0.4, 0.75, vSol)) : a)*vCz); }` }) };
+const czesciKlatka = mozgNaScenie({ sB, camB, K: KORA, G: GEO, U, material: kora.material });
 // a shot's light spread over the mesh's neighbours, so a lit patch has a round edge
-let SAS = null; const sasiedzi = () => SAS || (SAS = (() => { const ix = geo.index.array, zb = Array.from({ length: nv }, () => new Set());
-  for (let t = 0; t < ix.length; t += 3) { const p = ix[t], q = ix[t + 1], r = ix[t + 2]; zb[p].add(q).add(r); zb[q].add(p).add(r); zb[r].add(p).add(q); }
-  const off = new Uint32Array(nv + 1); for (let i = 0; i < nv; i++) off[i + 1] = off[i] + zb[i].size; const nb = new Uint32Array(off[nv]); for (let i = 0; i < nv; i++) nb.set([...zb[i]], off[i]);
-  return { off, nb }; })());
-const FOK = { kl: '', a: new Float32Array(nv), b: new Float32Array(nv), F: new Float32Array(NK) };
-function fokKory() { const F = FOK.F, kl = Array.from(F, (x) => x.toFixed(2)).join(); if (kl === FOK.kl) return; FOK.kl = kl;
-  let a = FOK.a, b = FOK.b; for (let i = 0; i < nv; i++) a[i] = F[aMw[i] | 0] || 0;
-  const { off, nb } = sasiedzi(); for (let it = 0; it < 6; it++) { for (let i = 0; i < nv; i++) { let s = 2 * a[i], n = 2; for (let k = off[i]; k < off[i + 1]; k++) { s += a[nb[k]]; n++; } b[i] = s / n; } const c = a; a = b; b = c; }
-  const at = geo.attributes.aFok; at.array.set(a); at.needsUpdate = true; }
-
+const FOK = { F: new Float32Array(NK) }, testMw = (k) => (i) => aMw[i] === k;
+const fokKory = () => naPola('aFok', Array.from(FOK.F, (w, k) => [k, w]).filter(([k, w]) => k && w > 0.01).map(([k, w]) => ['mw' + k, testMw(k), w, 0]));
 // ---------- the deep bodies (mowienie_ciala.bin), drawn whole in front of the glass ----------
 const SKROT = { [ID.MoTg]: 'MoTg', [ID.IC]: 'IC', [ID.MG]: 'MG', [ID.PnTg]: 'PnTg', [ID.VPM]: 'VPM', [ID.DLG]: 'DLG', [ID.TTG]: 'TTG', [ID.PLT]: 'PLT', [ID.FI]: 'FI' };
-const KOL_J = { MoTg: '#c2b193', IC: '#cbbfa8', MG: '#bccaa9', PnTg: '#cbbfa8', VPM: '#cdd8bd', DLG: '#bccaa9', TTG: '#e2d2a8', PLT: '#dccb9e', FI: '#d6c49a' };
+const KOL_J = { MoTg: '#d5bf98', IC: '#cbbfa8', MG: '#ddd0b4', PnTg: '#cbbfa8', VPM: '#e8dcc0', DLG: '#ddd0b4', TTG: '#e2d2a8', PLT: '#dccb9e', FI: '#d6c49a' };
 const CIALA = (() => { const buf = ciB, dvc = new DataView(buf.buffer); let q = 0; const nm = dvc.getUint32(q, true); q += 4; const grupa = new THREE.Group(), siatki = [], sr = {};
   for (let k = 0; k < nm; k++) {
     const kod = buf[q], h = dvc.getInt8(q + 1), n = dvc.getUint32(q + 2, true), f = dvc.getUint32(q + 6, true); q += 10;
@@ -273,25 +246,32 @@ const CIALA = (() => { const buf = ciB, dvc = new DataView(buf.buffer); let q = 
     const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(ps, 3)); gg.setIndex(new THREE.BufferAttribute(ix, 1)); gg.computeVertexNormals(); gg.computeBoundingSphere();
     const s = SKROT[kod], id = s + (h < 0 ? 'L' : 'R'); sr[id] = c;
     const m = new THREE.Mesh(gg, new THREE.ShaderMaterial({ transparent: true, depthWrite: true, side: THREE.DoubleSide,
-      uniforms: { uKol: { value: new THREE.Color(KOL_J[s]) }, uB: { value: 0 }, uG: { value: 0 }, uWsk: { value: 0 }, uOp: { value: 1 }, uUsz: { value: 0 }, uBeta: U.uBeta, uGamma: U.uGamma, uWP: U.uWP, uWM: U.uWM },
+      uniforms: { uKol: { value: new THREE.Color(KOL_J[s]) }, uB: { value: 0 }, uG: { value: 0 }, uWsk: { value: 0 }, uOp: { value: 1 }, uUsz: { value: 0 }, uBeta: U.uBeta, uBlad: U.uBlad, uWP: U.uWP, uWM: U.uWM, uGl: U.uGl },
       vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
-      fragmentShader: `uniform vec3 uKol; uniform vec3 uBeta; uniform vec3 uGamma; uniform float uB; uniform float uG; uniform float uWP; uniform float uWM; uniform float uWsk; uniform float uOp; uniform float uUsz;
+      fragmentShader: `${SWIATLO} uniform vec3 uKol; uniform vec3 uBeta; uniform vec3 uBlad; uniform float uB; uniform float uG; uniform float uWP; uniform float uWM; uniform float uWsk; uniform float uOp; uniform float uUsz;
         varying vec3 vN; varying vec3 vV;
         void main(){ float nd = abs(dot(normalize(vN),normalize(vV))); float f = pow(1.0-nd,1.5);
-          vec3 c = uKol; c = mix(c, uBeta, clamp(uB*uWP,0.,1.)*0.42); c = mix(c, uGamma, clamp(uG*uWM,0.,1.)*0.6); c = mix(c, vec3(0.93, 0.76, 0.42), uWsk*0.5); c = mix(c, vec3(0.42, 0.37, 0.31), uUsz*0.8);
-          vec3 k = c*(0.5 + 0.62*nd) + vec3(1.0, 0.95, 0.85)*f*f*0.2 + vec3(1.0, 0.86, 0.55)*f*0.28*uWsk;
+          vec3 c = uKol; c = mix(c, uBeta, clamp(uB*uWP,0.,1.)*0.42); c = mix(c, uBlad, clamp(uG*uWM,0.,1.)*0.85); c = mix(c, vec3(0.93, 0.76, 0.42), uWsk*0.5); c = mix(c, vec3(0.42, 0.37, 0.31), uUsz*0.8);
+          vec3 nn = normalize(vN); if (dot(nn, vV) < 0.0) nn = -nn; vec3 k = swiatlo(c*1.04, nn, normalize(vV), 0.95, 0.05 + 0.24*clamp(max(uG*uWM, uB*uWP - 0.35), 0.0, 1.0) + 0.70*clamp(uG*uWM, 0.0, 1.0))*dal(length(vV));
           gl_FragColor = vec4(k, 0.95*uOp); }` }));
     m.renderOrder = 2.5; m.userData = { s, h, id }; grupa.add(m); siatki.push(m); }
   { const cz = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3)), new THREE.MeshBasicMaterial({ transparent: true, colorWrite: false, depthWrite: false, depthTest: false }));
-    cz.renderOrder = 2.4; cz.frustumCulled = false; cz.onBeforeRender = (r) => r.clearDepth(); grupa.add(cz); }   // the depth is cleared before the bodies, so nothing hides them
+    cz.renderOrder = 2.4; cz.frustumCulled = false; cz.onBeforeRender = (r) => { r.state.buffers.depth.setMask(true); r.clearDepth(); }; grupa.add(cz); }   // the depth is cleared before the bodies, so nothing hides them
   sB.add(grupa); return { grupa, siatki, sr }; })();
 
 // ---------- the routes' streamlines (mowienie_drogi.bin) ----------
-const DR = (() => { const buf = drB, d = new DataView(buf.buffer); let q = 4; const nb = d.getUint32(0, true), out = {};
+const czytajDrogi = (buf) => { const d = new DataView(buf.buffer); let q = 4; const nb = d.getUint32(0, true), out = {};
   for (let k = 0; k < nb; k++) { const ln = buf[q]; q += 1; const name = new TextDecoder().decode(buf.slice(q, q + ln)); q += ln; const nl = d.getUint16(q, true), np = d.getUint32(q + 2, true); q += 6;
     const cnt = new Uint16Array(buf.buffer.slice(q, q + nl * 2)); q += nl * 2; const pts = new Int16Array(buf.buffer.slice(q, q + np * 6)); q += np * 6; let a = 0; out[name] = [];
     for (const c of cnt) { const L = []; for (let i = a; i < a + c; i++) L.push(V3(pts[i * 3] / 10, pts[i * 3 + 1] / 10, pts[i * 3 + 2] / 10)); out[name].push(L); a += c; } }
-  return out; })();
+  return out; };
+// drogi.bin (model_drogi.py) holds the courses the dashed routes follow through the white matter, kept for the right hemisphere, and the uncinate's branch to the
+// lateral orbital gyrus as fibres, each ending in both its places (before: that branch an arc drawn across the air of the lateral fissure)
+const DR = czytajDrogi(drB), DRG = czytajDrogi(trB);
+if (DRG.uf_ifg) DR.uf_ifg = DRG.uf_ifg.map((L) => L.map((p) => V3(-p.x, p.y, p.z)));
+function trasa(id, sg, a, b) { const L = DRG[id]; if (!L) return null; const p = L[0].map((q) => V3(q.x * sg, q.y, q.z)), n = p.length, d = [0]; for (let i = 1; i < n; i++) d.push(d[i - 1] + p[i].distanceTo(p[i - 1]));   // its ends eased onto the places the page draws
+  const L0 = d[n - 1] || 1, zas = Math.min(16, L0 * 0.5), da = a.clone().sub(p[0]), db = b.clone().sub(p[n - 1]), w = (x) => { const u = Math.max(0, 1 - x / zas); return u * u * (3 - 2 * u); };
+  for (let i = 0; i < n; i++) { p[i].addScaledVector(da, w(d[i])); p[i].addScaledVector(db, w(L0 - d[i])); } return p; }
 
 // ---------- the places a route joins ----------
 const blisko = (kod, p, ar) => { let b = null, bd = 1e9; for (let i = 0; i < nv; i++) if (aMw[i] === kod && (!ar || ar.includes(allen[i]))) { const d = (pos[i * 3] - p.x) ** 2 + (pos[i * 3 + 1] - p.y) ** 2 + (pos[i * 3 + 2] - p.z) ** 2; if (d < bd) { bd = d; b = i; } } return b === null ? p.clone() : V3(pos[b * 3], pos[b * 3 + 1], pos[b * 3 + 2]); };
@@ -300,12 +280,12 @@ const MIEJSCA = {
   vis: blisko(1, V3(-10, -95, 4)), atl: blisko(2, V3(-44, 10, -30)), tp: blisko(2, V3(-36, 18, -32), [ID.TP]), mofc: blisko(3, V3(-12, 32, -26)), mtg: blisko(4, V3(-62, -24, -14)),
   pstg: blisko(5, V3(-64, -32, 8)), smg: blisko(15, V3(-58, -40, 32)), ifgop: blisko(6, V3(-56, 14, 14)), ifgprz: blisko(7, V3(-40, 32, -12)), sma: blisko(8, V3(-6, 12, 62)),
   pas: blisko(9, V3(-58, -6, 24), [ID.PrCG]), pasN: blisko(9, V3(-57, -9, 36), [ID.PrCG]), pocg: blisko(9, V3(-60, -18, 24), [ID.PoCG]), ins: blisko(11, V3(-40, 12, -6), [ID.SIG]), acc: blisko(11, V3(-4, 22, 30), [ID.CgGr]),
-  ttg: J.TTGL.clone(), cn: V3(-8, -40, -44), ic: J.ICL.clone(), mg: J.MGL.clone(), lgn: J.DLGL.clone(), vpm: J.VPML.clone(), pnR: J.PnTgR.clone().add(V3(2, 0, 2)), bs: V3(-5, -37, -38),
-  ucho: V3(-40, -34, -38), usta: V3(24, -22, -34), oko: DR.oko ? DR.oko[0][0].clone() : V3(-32, 52, -36),
-  pstgR: blisko(12, V3(64, -32, 8)), smgR: blisko(16, V3(58, -40, 32)), pasR: blisko(13, V3(58, -6, 24), [ID.PrCG]), ttgR: J.TTGR.clone(), cnR: V3(8, -40, -44), icR: J.ICR.clone(), mgR: J.MGR.clone(), uchoR: V3(40, -34, -38) };
+  ttg: J.TTGL.clone(), cn: V3(-10, -40.5, -45), ic: J.ICL.clone(), mg: J.MGL.clone(), lgn: J.DLGL.clone(), vpm: J.VPML.clone(), pnR: J.PnTgR.clone().add(V3(2, 0, 2)), bs: V3(-5, -37, -38),
+  ucho: V3(-25, -30, -38), usta: V3(24, -22, -34), oko: DR.oko ? DR.oko[0][0].clone() : V3(-32, 52, -36),
+  pstgR: blisko(12, V3(64, -32, 8)), smgR: blisko(16, V3(58, -40, 32)), pasR: blisko(13, V3(58, -6, 24), [ID.PrCG]), ttgR: J.TTGR.clone(), cnR: V3(10, -40.5, -45), icR: J.ICR.clone(), mgR: J.MGR.clone(), uchoR: V3(25, -30, -38) };
 // what a place lights: its patch of cortex (a code) and its body
-const CEL = { vis: ['vis'], atl: ['atl'], tp: ['atl'], mofc: ['mofc'], mtg: ['mtg'], pstg: ['pstg', 'PLTL'], smg: ['smg'], ifgop: ['ifgop'], ifgprz: ['ifgtr'], sma: ['sma'], pas: ['pas'], pocg: ['pas'],
-  ins: ['sal', 'FIL'], acc: ['sal'], ttg: ['ttg', 'TTGL'], cn: ['MoTgL'], ic: ['ICL'], mg: ['MGL'], lgn: ['DLGL'], vpm: ['VPML'], pnR: ['PnTgR'], bs: ['PnTgL', 'MoTgL'], oko: ['oko'],
+const CEL = { vis: ['vis'], atl: ['atl'], tp: ['atl'], mofc: ['mofc'], mtg: ['mtg'], pstg: ['pstg', 'PLTL', 'pstgR', 'PLTR'], smg: ['smg'], ifgop: ['ifgop'], ifgprz: ['ifgtr'], sma: ['sma'], pas: ['pas'], pocg: ['pas'],
+  ins: ['sal', 'FIL'], acc: ['sal'], ttg: ['ttg', 'TTGL', 'ttgR', 'TTGR'], cn: ['MoTgL', 'MoTgR'], ic: ['ICL', 'ICR'], mg: ['MGL', 'MGR'], lgn: ['DLGL'], vpm: ['VPML'], pnR: ['PnTgR'], bs: ['PnTgL', 'MoTgL'], oko: ['oko'],
   pstgR: ['pstgR', 'PLTR'], smgR: ['smgR'], pasR: ['pasR'], ttgR: ['ttgR', 'TTGR'], cnR: ['MoTgR'], icR: ['ICR'], mgR: ['MGR'] };
 
 // ---------- the routes: [id, from, to, how]; 'w' the route's own streamlines in mowienie_drogi.bin, each ending in both its places;
@@ -339,14 +319,17 @@ const MYR = TRASY.map(([id, a, b, jak]) => {
   if (jak !== 'p' && DR[id]) lin = DR[id];   // the file decides: a route the packer wrote is drawn on its fibres, any other on its arc
   else if (jak === 'p' && id === 'nerw' && DR.nerwL) { const tr = DR.trakt[0].slice(1); lin = [...wiazka([...DR.nerwL[0], ...tr], 6, 1.4), ...wiazka([...DR.nerwR[0], ...tr], 6, 1.4)]; }
   else if (jak === 'p' && id === 'promien' && DR.promien) lin = wiazka(DR.promien[0], 14, 4.0);
-  const luk = !lin.length;
-  if (luk) lin = [lukB(A, B, a.startsWith('ucho') || a === 'usta' ? 0.02 : 0.08, a === 'cn' || a === 'ic' || a === 'cnR' || a === 'icR' ? 0 : 2)];
+  // the routes the packer kept as bundles in drogi.bin; the voice reaches both ears and climbs on both sides, the word runs on the left one
+  if (!lin.length && DRG[id]) lin = (['ucho_cn', 'cn_ic', 'ic_mg', 'ar', 'ttg_pstg'].includes(id) ? [-1, 1] : [-1]).flatMap((sg) => DRG[id].map((L) => L.map((q) => V3(q.x * sg, q.y, q.z))));
+  const luk = !lin.length || ['ucho_cn', 'cn_ic', 'ic_mg', 'ar', 'atl_mtg'].includes(id);   // dashed where neither the atlas nor the tractogram holds fibres with both ends in place
+  // the voice reaches both ears: each nerve runs through the internal auditory canal to its own cochlear nucleus, and the left inferior colliculus takes most of its fibres from the right one, across the trapezoid body
+  if (!lin.length) lin = [lukB(A, B, a.startsWith('ucho') || a === 'usta' ? 0.02 : 0.08, 2)];
   const P = [], Uu = [];
-  for (const pts of lin) { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1])); const L = c[c.length - 1] || 1;
-    if (luk) { const S = sciezka(pts), q0 = new THREE.Vector3(), q1 = new THREE.Vector3(); for (let i = 0; i < NSEG; i++) { if (i % 3 === 2) continue;   // an arc is dashed: the model's own step
-      S.at(i / NSEG, q0); S.at((i + 1) / NSEG, q1); P.push(q0.x, q0.y, q0.z, q1.x, q1.y, q1.z); Uu.push(i / NSEG * L, (i + 1) / NSEG * L, L); } }
-    else for (let i = 1; i < pts.length; i++) { P.push(pts[i - 1].x, pts[i - 1].y, pts[i - 1].z, pts[i].x, pts[i].y, pts[i].z); Uu.push(c[i - 1], c[i], L); } }
-  const l = linie(sB, P, new THREE.Color('#ffffff'), luk ? 1.8 : 1.3, 1, true); l.renderOrder = 3; l.material.depthTest = false; l.material.transparent = true; l.material.opacity = 0.9;
+  lin.forEach((pts, jw) => { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1])); const L = c[c.length - 1] || 1;
+    if (luk) { const S = sciezka(pts), nS = Math.max(9, Math.min(66, Math.round(L / 2.4))), q0 = new THREE.Vector3(), q1 = new THREE.Vector3(); for (let i = 0; i < nS; i++) { if ((i + jw) % 3 === 2) continue;   // a dashed line: the model's own step, drawn where the white matter lets it run
+      S.at(i / nS, q0); S.at((i + 1) / nS, q1); P.push(q0.x, q0.y, q0.z, q1.x, q1.y, q1.z); Uu.push(i / nS * L, (i + 1) / nS * L, L); } }
+    else for (let i = 1; i < pts.length; i++) { P.push(pts[i - 1].x, pts[i - 1].y, pts[i - 1].z, pts[i].x, pts[i].y, pts[i].z); Uu.push(c[i - 1], c[i], L); } });
+  const l = linie(sB, P, new THREE.Color('#ffffff'), luk ? 1.3 : DR[id] ? 1.8 : 1.3, 1, true); l.renderOrder = 3; l.material.depthTest = false; l.material.transparent = true; l.material.opacity = 0.9;
   return { id, l, U: Uu, C: new Float32Array(P.length), luk, skad: a, dokad: b, akt: 0 }; });
 // the white matter above the insula near the front of the arcuate fasciculus, where Gajardo-Vidal and colleagues place the lasting effect;
 // its centre read off the arcuate's and the corticobulbar fibres where they pass over the insula, its size the design's choice
@@ -376,8 +359,8 @@ const EV_O = [...MYSL,
 // and broken, three times, and the voice returns in three pieces to the undamaged posterior superior temporal gyrus
 const EV_B = [...MYSL,
   ['uf_ifg', 4.2, 1.8, 1, 0.9], ['atl_mtg', 4.2, 1.1, 1, 0.85], ['mtg_pstg', 5.4, 1.0, 1, 0.85], ['af_wi', 6.6, 1.3, 1, 0.9], ['af_wi', 8.3, 1.2, 1, 0.35, 1],
-  ['op_pas', 10.4, 0.7, 1, 0.45], ['cbt', 10.9, 0.6, 1, 0.55], ['af_vw', 10.9, 1.0, 1, 0.4], ['op_pas', 12.0, 0.7, 1, 0.4], ['cbt', 12.4, 0.6, 1, 0.5],
-  ['op_pas', 13.3, 0.7, 1, 0.4], ['cbt', 13.7, 0.6, 1, 0.5], ...ucho(11.53, 0.75), ...ucho(12.93, 0.75), ...ucho(14.23, 0.8)];
+  ['op_pas', 10.4, 0.7, 1, 0.32], ['cbt', 10.9, 0.6, 1, 0.3], ['af_vw', 10.9, 1.0, 1, 0.4], ['op_pas', 12.0, 0.7, 1, 0.3], ['cbt', 12.4, 0.6, 1, 0.28],
+  ['op_pas', 13.3, 0.7, 1, 0.3], ['cbt', 13.7, 0.6, 1, 0.28], ...ucho(11.53, 0.75), ...ucho(12.93, 0.75), ...ucho(14.23, 0.8)];
 // Afazja Wernickego: the direct branch as in the whole circuit; the temporal one weakens in the damaged posterior temporal lobe, the arcuate
 // leaves it weak; toward the mouth the predictions leave as fluently as in the whole circuit, and the voice returns to the damaged place
 const EV_W = [...MYSL,
@@ -405,37 +388,36 @@ const kf3 = (tab, x, j) => { if (!tab) return 0; if (x <= tab[0][0]) return tab[
 
 // ---------- the camera: [time, target x y z, azimuth°, elevation°, distance as a share of the opening one, x cut's upper end in mm (999 none),
 // z cut's lower end in mm (−999 none), the veil]; the tracks run through the keys without stops or overshoot (monotone cubic Hermite) ----------
-const KL_O = [
-  [0.0, [-30, 8, -18], 170, -24, 0.8, 999, -999, 0.8],   // from the front and a little below: the temporal pole and the orbital cortex
-  [3.4, [-30, 6, -16], 176, -20, 0.78, 999, -999, 0.85],
-  [5.0, [-42, -4, 4], 190, 10, 0.8, 999, -999, 0.8],   // the left side, both branches in view
-  [9.8, [-44, -8, 8], 194, 14, 0.76, 999, -999, 0.85],
-  [11.4, [-40, -10, 4], 192, 10, 0.8, 999, -999, 0.85],
-  [15.4, [-44, -16, 2], 192, 8, 0.76, 999, -999, 0.85],
-  [18.0, [-30, 8, -18], 170, -24, 0.8, 999, -999, 0.8]];
+// two shots, each standing with its names in place: the temporal pole and the orbital cortex from the front and a little below, then the left side with both branches
+const UJECIA = [
+  { od: 0, do: 3.85, cel: [-30, 7, -17], az: 173, el: -22, d: 0.80 },
+  { od: 4.1, do: 17.0, cel: [-43, -9, 4], az: 192, el: 10, d: 0.82 }];
 // the names and the light: [id, from, to, 1 = lit without a name]; at most three named at once, the networks first
-const NAZ_O = [['mofc', -1, 4.2], ['atl', -1, 4.8], ['mtg', 4.4, 9.8], ['pstg', 5.6, 17.4], ['ifg', 5.8, 11.0], ['ifgtr', 5.8, 8.0, 1], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
+const NAZ_O = [['mofc', -1, 4.2], ['atl', -1, 4.8], ['mtg', 4.4, 7.4], ['pstg', 5.6, 17.4], ['ifg', 5.8, 11.0], ['ifgtr', 5.9, 10.4], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
   ['MoTgL', 12.3, 12.9, 1], ['ICL', 12.4, 13.0, 1], ['MGL', 12.5, 13.1, 1], ['PnTgL', 11.8, 12.6, 1], ['mofc', 17.4, 19], ['atl', 17.4, 19]];
 // in the aphasias the damaged place keeps its name through the loop
 const NAZ_B = [['mofc', -1, 4.0], ['atl', -1, 4.8], ['ifg', -1, 19], ['mtg', 4.9, 9.8], ['pstg', 5.6, 16.6], ['pas', 10.8, 16.6], ['ttg', 11.4, 15.4, 1],
   ['MoTgL', 11.4, 14.8, 1], ['ICL', 11.5, 14.9, 1], ['MGL', 11.6, 15.0, 1], ['PnTgL', 11.2, 14.4, 1], ['mofc', 17.6, 19], ['atl', 17.6, 19]];
-const NAZ_W = [['mofc', -1, 4.0], ['atl', -1, 4.8], ['pstg', -1, 19], ['mtg', 4.9, 9.8], ['ifg', 5.8, 11.0], ['ifgtr', 5.8, 8.0, 1], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
+const NAZ_W = [['mofc', -1, 4.0], ['atl', -1, 4.8], ['pstg', -1, 19], ['mtg', 4.9, 9.8], ['ifg', 5.8, 11.0], ['ifgtr', 5.9, 10.4], ['pas', 10.8, 16.6], ['ttg', 12.4, 15.6],
   ['MoTgL', 12.3, 12.9, 1], ['ICL', 12.4, 13.0, 1], ['MGL', 12.5, 13.1, 1], ['PnTgL', 11.8, 12.6, 1], ['mofc', 17.6, 19], ['atl', 17.6, 19]];
-const NAZWA = { atl: 'biegun skroniowy', mofc: 'kora okołooczodołowa', mtg: 'zakręt skroniowy środkowy', pstg: 'zakręt skroniowy górny', ifg: 'zakręt czołowy dolny',
-  pas: 'sieć czuciowo-ruchowa', ttg: 'zakręt skroniowy poprzeczny' };
-const KOTW = { atl: 'tp', mofc: 'mofc', mtg: 'mtg', pstg: 'pstg', ifg: 'ifgop', pas: 'pasN', ttg: 'ttg' };   // the point a name's line leads to; the strip's sits above the damaged white matter of Broca's aphasia, so its line never lands on the lesion
+const NAZWA = { atl: 'biegun skroniowy', mofc: 'kora okołooczodołowa', mtg: 'zakręt skroniowy środkowy', pstg: 'zakręt skroniowy górny', ifg: 'zakręt czołowy dolny', ifgtr: 'część oczodołowa',
+  pas: 'obszar ust', ttg: 'zakręt skroniowy poprzeczny' };
+const KOTW = { atl: 'tp', mofc: 'mofc', mtg: 'mtg', pstg: 'pstg', ifg: 'ifgop', ifgtr: 'ifgprz', pas: 'pasN', ttg: 'ttg' };   // the point a name's line leads to; the strip's sits above the damaged white matter of Broca's aphasia, so its line never lands on the lesion
 const KODY = { atl: [2], mofc: [3], mtg: [4], pstg: [5], ifg: [6], ifgtr: [7], pas: [9], ttg: [10] };   // the patches a name lights
 const CIALA_N = { pstg: ['PLTL'], ttg: ['TTGL'] };
+// what each region does in this film, beside its name; a region a stroke has damaged says so
+const ROLA = { mofc: 'początek predykcji', atl: 'początek obu gałęzi', mtg: 'wybór słowa', pstg: 'głoski słowa', ifg: 'łączy obie gałęzie', ifgtr: 'koniec pęczka haczykowatego', pas: 'czucie i ruch', ttg: 'słyszany głos' }, ROLA_USZ = { b: 'ifg', w: 'pstg' };
 // a name explains its region on hover in one line, and leads into the Atlas
 const STACJE = {
-  atl: 'W tym modelu z bieguna skroniowego predykcje płyną dwiema gałęziami do zakrętu czołowego dolnego.',
-  mofc: 'W tym modelu z kory okołooczodołowej predykcje płyną pęczkiem haczykowatym do bieguna skroniowego.',
-  mtg: 'W tym modelu przez zakręt skroniowy środkowy predykcje słowa płyną gałęzią skroniową do zakrętu skroniowego górnego.',
-  pstg: 'W tym modelu przez tylną część zakrętu skroniowego górnego płyną predykcje głosek słowa, a zaskoczenie własnym głosem spotyka tu predykcję, która dotarła przed głosem.',
-  ifg: 'W tym modelu do zakrętu czołowego dolnego płyną predykcje obiema gałęziami, a z jego części wieczkowej dalej w stronę ust.',
-  pas: 'W tym modelu z brzusznej części zakrętu przedśrodkowego predykcje płyną drogą korowo-jądrową w stronę mięśni ust i krtani oraz pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha.',
-  ttg: 'W tym modelu do zakrętu skroniowego poprzecznego dociera zaskoczenie własnym głosem, które płynie od jąder ślimakowych przez pień mózgu i wzgórze.' };
-const STACJE_USZ = { b: { ifg: 'W tym modelu obszar Broki i istota biała nad wyspą są uszkodzone, więc płynące tu predykcje słabną.' }, w: { pstg: 'W tym modelu tylna część zakrętu skroniowego górnego i miejsca wokół niej są uszkodzone, więc płynące tu predykcje głosek słabną.' } };
+  atl: 'Biegun skroniowy to przedni koniec płata skroniowego. W tym modelu biegun skroniowy wysyła predykcje dwiema gałęziami do zakrętu czołowego dolnego.',
+  mofc: 'Kora okołooczodołowa leży na spodzie płata czołowego, nad oczodołami. W tym modelu kora okołooczodołowa wysyła predykcje pęczkiem haczykowatym do bieguna skroniowego.',
+  ifgtr: 'To część oczodołowa zakrętu czołowego dolnego. W tym modelu docierają tu predykcje z bieguna skroniowego pęczkiem haczykowatym.',
+  mtg: 'Zakręt skroniowy środkowy biegnie wzdłuż bocznej powierzchni płata skroniowego. W tym modelu wysyła predykcje słowa gałęzią skroniową do zakrętu skroniowego górnego.',
+  pstg: 'Zakręt skroniowy górny leży tuż pod bruzdą boczną. W tym modelu jego tylna część wysyła predykcje głosek słowa. Predykcje własnego głosu docierają tu, zanim go słychać, więc błąd predykcyjny jest mniejszy.',
+  ifg: 'Zakręt czołowy dolny leży na bocznej powierzchni płata czołowego, tuż nad bruzdą boczną. W tym modelu do zakrętu czołowego dolnego docierają predykcje obiema gałęziami, a z jego części wieczkowej zmierzają w stronę ust.',
+  pas: 'To obszar ust na mapie ciała, w brzusznej części zakrętu przedśrodkowego. W tym modelu wysyła predykcje drogą korowo-jądrową w stronę receptorów ust i krtani oraz pęczkiem łukowatym przez zakręt skroniowy górny w stronę ucha.',
+  ttg: 'Zakręt skroniowy poprzeczny leży w głębi bruzdy bocznej, na górnej powierzchni płata skroniowego. W tym modelu dociera tu pomiar, który jądra ślimakowe przekazują przez pień mózgu i wzgórze.' };
+const STACJE_USZ = { b: { ifg: 'W tym modelu obszar Broki i istota biała nad wyspą są uszkodzone, więc predykcje tu słabną.' }, w: { pstg: 'W tym modelu tylna część zakrętu skroniowego górnego i miejsca wokół niej są uszkodzone, więc predykcje głosek tu słabną.' } };
 const slugAtlasu = (t) => t.replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const ATLAS = { atl: 'obszar-' + slugAtlasu(NAZWY[ID.TP]), mofc: 'obszar-' + slugAtlasu(NAZWY[ID.MOrG]), mtg: 'obszar-' + slugAtlasu(NAZWY[ID.MTG]), pstg: 'obszar-' + slugAtlasu(NAZWY[ID.STG]),
   ifg: 'obszar-' + slugAtlasu(NAZWY[ID.IFGop]), pas: 'siec-smn', ttg: 'obszar-' + slugAtlasu(NAZWY[ID.TTG]) };
@@ -444,21 +426,24 @@ const doAtlasu = (id) => { if (ATLAS[id]) location.href = '/atlas/#' + ATLAS[id]
 // ---------- the parts, the captions ----------
 // a caption holds at most two sentences: the figure's thought as a question or its word in quotes, then what flows
 const CZ_O = [
-  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Jak to ubrać w słowa? Predykcje płyną od kory okołooczodołowej pęczkiem haczykowatym do bieguna skroniowego.' },
-  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Jakie to było słowo? Predykcje płyną z bieguna skroniowego pęczkiem haczykowatym do części oczodołowej zakrętu czołowego dolnego i gałęzią skroniową, przez zakręt skroniowy środkowy i górny, a stamtąd pęczkiem łukowatym do zakrętu czołowego dolnego i z powrotem.' },
-  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: '„Telefon”. Predykcje płyną w stronę ust i do zakrętu skroniowego górnego, gdzie zaskoczenie własnym głosem słabnie.' }];
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Zaraz wychodzę. Co jeszcze zabrać? | Kora okołooczodołowa wysyła do bieguna skroniowego predykcje tego, co postać powie. Prowadzi tam pęczek haczykowaty, czyli wiązka włókien.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Klucze mam, portfel mam… | Biegun skroniowy wysyła predykcje do zakrętu czołowego dolnego dwiema gałęziami. Na gałęzi skroniowej są to predykcje słowa i jego głosek.' },
+  { id: 'usta', n: 'Droga do ust', a: 10.4, b: 12.2, e: 'I jeszcze… | Zakręt czołowy dolny wysyła predykcje słowa przez obszar ust w stronę receptorów ust i krtani.' },
+  { id: 'mowa', n: 'Własny głos', a: 12.2, b: 18, e: '„Telefon!” | Do zakrętu skroniowego górnego docierają predykcje własnego głosu. Usłyszany głos zgadza się z nimi, więc zaskoczenie jest niewielkie.' }];
 const CZ_B = [
-  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Jak to ubrać w słowa? Predykcje płyną od kory okołooczodołowej pęczkiem haczykowatym do bieguna skroniowego, a w zakręcie czołowym dolnym widać uszkodzenie.' },
-  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Jakie to było słowo? Predykcje płyną obiema gałęziami do zakrętu czołowego dolnego i słabną w uszkodzonym zakręcie oraz w istocie białej nad wyspą.' },
-  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: '„Te… le… fon”. Słabe, przerywane predykcje płyną w stronę ust, a słabe do zakrętu skroniowego górnego, gdzie zaskoczenie własnym głosem jest silniejsze niż w całym obwodzie.' }];
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Zaraz wychodzę. Co jeszcze zabrać? | Kora okołooczodołowa wysyła do bieguna skroniowego predykcje tego, co postać powie. Dalej na ich drodze leży uszkodzony zakręt czołowy dolny.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Klucze mam, portfel mam… | Predykcje docierają obiema gałęziami do uszkodzonego zakrętu czołowego dolnego i słabną w nim oraz w istocie białej nad wyspą.' },
+  { id: 'usta', n: 'Droga do ust', a: 10.4, b: 11.4, e: 'I jeszcze… | Zakręt czołowy dolny cały czas wysyła predykcje słowa, ale do obszaru ust docierają one osłabione i z przerwami.' },
+  { id: 'mowa', n: 'Własny głos', a: 11.4, b: 18, e: '„Te… le… fon”. | Urywany głos różni się od predykcji, więc w zakręcie skroniowym górnym zaskoczenie jest większe niż bez uszkodzenia.' }];
 const CZ_W = [
-  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Jak to ubrać w słowa? Predykcje płyną od kory okołooczodołowej pęczkiem haczykowatym do bieguna skroniowego, a w tylnej części zakrętu skroniowego górnego i wokół niej widać uszkodzenie.' },
-  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Jakie to było słowo? Predykcje płyną obiema gałęziami do zakrętu czołowego dolnego, a na gałęzi skroniowej słabną w uszkodzonym zakręcie skroniowym górnym.' },
-  { id: 'mowa', n: 'Mowa', a: 10.4, b: 18, e: '„Tefelon”. Predykcje głosek płyną w stronę ust bez przerw, ale w złej kolejności, a zaskoczenie własnym głosem do uszkodzonego zakrętu skroniowego górnego.' }];
+  { id: 'mysl', n: 'Myśl', a: 0, b: 4, e: 'Zaraz wychodzę. Co jeszcze zabrać? | Kora okołooczodołowa wysyła do bieguna skroniowego predykcje tego, co postać powie. Dalej na ich drodze leży uszkodzona tylna część zakrętu skroniowego górnego.' },
+  { id: 'galezie', n: 'Dwie gałęzie', a: 4, b: 10.4, e: 'Klucze mam, portfel mam… | Predykcje docierają obiema gałęziami do zakrętu czołowego dolnego, ale na gałęzi skroniowej słabną w uszkodzonym zakręcie skroniowym górnym.' },
+  { id: 'usta', n: 'Droga do ust', a: 10.4, b: 12.2, e: 'I jeszcze… | Predykcje głosek zmierzają w stronę ust bez przerw, ale w złej kolejności.' },
+  { id: 'mowa', n: 'Własny głos', a: 12.2, b: 18, e: '„Tefelon”. | Pomiar głosu urywa się w uszkodzonym zakręcie skroniowym górnym, więc predykcje głosek się nie zmieniają.' }];
 const CZS = { o: CZ_O, b: CZ_B, w: CZ_W };
 // the gold: the region the moment is about
 const ZLOTO = { o: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.6 ? 'mtg' : tl < 7.6 ? 'pstg' : tl < 10.6 ? 'ifg' : tl < 12.4 ? 'pas' : tl < 13.0 ? 'ttg' : tl < 16.4 ? 'pstg' : tl < 17.4 ? null : 'mofc',
-  b: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.6 ? 'mtg' : tl < 6.6 ? 'pstg' : tl < 11.0 ? 'ifg' : tl < 13.6 ? 'pas' : tl < 16.2 ? 'pstg' : tl < 17.4 ? 'ifg' : 'mofc',
+  b: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.6 ? 'mtg' : tl < 6.6 ? 'pstg' : tl < 11.0 ? 'ifg' : tl < 11.7 ? 'pas' : tl < 16.2 ? 'pstg' : tl < 17.4 ? 'ifg' : 'mofc',
   w: (tl) => tl < 2.0 ? 'mofc' : tl < 4.2 ? 'atl' : tl < 5.4 ? 'mtg' : tl < 8.6 ? 'pstg' : tl < 10.6 ? 'ifg' : tl < 12.4 ? 'pas' : tl < 16.4 ? 'pstg' : tl < 17.4 ? null : 'mofc' };
 
 // ---------- the figure: standing, it thinks with its head a little down and to the side, then lifts it and speaks ----------
@@ -476,32 +461,23 @@ function ik(hp, an, a, b) { const d = Math.min(an.distanceTo(hp), a + b - 0.01),
 function ikR(sh, ha, a, b, pole) { const d = Math.min(ha.distanceTo(sh), a + b - 0.01), u = ha.clone().sub(sh).normalize();
   const ca = (a * a + d * d - b * b) / (2 * a * d), sa = Math.sqrt(Math.max(0, 1 - ca * ca)), pv = pole.clone().sub(sh), q = pv.sub(u.clone().multiplyScalar(pv.dot(u))).normalize();
   return sh.clone().add(u.multiplyScalar(a * ca)).add(q.multiplyScalar(a * sa)); }
-function dlon3(el, ha, side, a) {
-  const d = ha.clone().sub(el).normalize(), med = V3(side === 'R' ? -1 : 1, 0, 0), n = med.clone().sub(d.clone().multiplyScalar(d.dot(med)));
-  if (n.lengthSq() < 1e-4) n.set(0, 1, 0); n.normalize();
-  const tt = side === 'R' ? d.clone().cross(n) : n.clone().cross(d), th = 0.08 + (1 - a) * 1.0, L = [];
-  const kier = (an) => d.clone().multiplyScalar(Math.cos(an)).add(n.clone().multiplyScalar(Math.sin(an)));
-  for (const [o2, l1, l2] of [[2.6, 4.2, 3.6], [0.9, 4.6, 4.0], [-0.9, 4.3, 3.7], [-2.5, 3.5, 3.0]]) {
-    const k = ha.clone().add(d.clone().multiplyScalar(8.5)).add(tt.clone().multiplyScalar(o2)), j = k.clone().add(kier(th).multiplyScalar(l1)), e = j.clone().add(kier(2 * th).multiplyScalar(l2));
-    L.push([ha.clone().add(tt.clone().multiplyScalar(o2 * 0.5)), k], [k, j], [j, e]); }
-  const tb = ha.clone().add(d.clone().multiplyScalar(2)).add(tt.clone().multiplyScalar(2.8));
-  const td = d.clone().multiplyScalar(0.6).add(tt.clone().multiplyScalar(0.55 * a + 0.1)).add(n.clone().multiplyScalar(0.35 + 0.5 * (1 - a))).normalize();
-  const t1 = tb.clone().add(td.clone().multiplyScalar(4.5)), t2 = t1.clone().add(td.clone().add(n.clone().multiplyScalar(0.5 * (1 - a))).normalize().multiplyScalar(3.5));
-  L.push([ha, tb], [tb, t1], [t1, t2]); return { L }; }
 function pozaMw(tl) {
   const q = stoiRuch(2 + 1.2 * Math.sin(2 * Math.PI * tl / LOOP)), p = {};   // the recorded standing sway, slowed and closing on itself over the loop
   for (const k of ['P', 'hipR', 'hipL', 'shC', 'shR', 'shL', 'neck']) p[k] = q[k];
   const stopa = (x) => { const an = V3(x, x > 0 ? 1 : -1, Dm.ank); return { an, toe: an.clone().add(V3(0, Dm.foot * 0.75, -Dm.ank)), heel: an.clone().add(V3(0, -Dm.foot * 0.25, -Dm.ank)) }; };
   for (const [s, x] of [['R', 17.5], ['L', -17.5]]) { const f = stopa(x); p['an' + s] = f.an; p['toe' + s] = f.toe; p['heel' + s] = f.heel; p['kn' + s] = ik(p['hip' + s], f.an, thigh, shank); }
-  const rest = (s) => { const x = s === 'R' ? 1 : -1, sh = p['sh' + s]; return sh.clone().add(V3(-x * 3.5, 6, -(Dm.up + Dm.fore) + 2)); };
-  const rR = rest('R'), rL = rest('L');
+  const rest = (s) => { const x = s === 'R' ? 1 : -1, sh = p['sh' + s]; return sh.clone().add(V3(x * 3, 8, -(Dm.up + Dm.fore) + 2)); };   // beside the thighs, so what the hands hold hangs clear of them
+  const liczy = smooth((tl - 4.15) / 0.45) * (1 - smooth((tl - 7.0) / 0.6)), rR = rest('R').lerp(V3(18, 31, 106), liczy), rL = rest('L').lerp(V3(-18, 32, 104), liczy); p.liczy = liczy;   // the hands come up with the keys and the wallet while the person counts through them
   p.elR = ikR(p.shR, rR, Dm.up, Dm.fore, p.shR.clone().add(V3(5, -6, -40))); p.haR = p.elR.clone().add(rR.clone().sub(p.elR).normalize().multiplyScalar(Dm.fore));
   p.elL = ikR(p.shL, rL, Dm.up, Dm.fore, p.shL.clone().add(V3(-5, -6, -40))); p.haL = p.elL.clone().add(rL.clone().sub(p.elL).normalize().multiplyScalar(Dm.fore));
   // the head: a little down and to its left while it thinks, up again as it looks for the word
   const gora = p.neck.clone().sub(p.shC).normalize(), prawo = p.shR.clone().sub(p.shL).normalize(), przod = gora.clone().cross(prawo).normalize();
   const mysli = 0.32 * okn(tl, 0.5, 4.6, 0.9), kier = gora.clone().lerp(przod.clone().multiplyScalar(0.55).add(gora.clone().multiplyScalar(0.5)).sub(prawo.clone().multiplyScalar(0.35)).normalize(), mysli).normalize();
   p.head = p.neck.clone().add(kier.multiplyScalar(Dm.headR + 2));
-  p.dlR = dlon3(p.elR, p.haR, 'R', 0.35); p.dlL = dlon3(p.elL, p.haL, 'L', 0.35);
+  // counted through, the wallet lies on the fingers and the keys stand between the thumb and the index, the palms turned to the eyes; at rest both hang in the hands
+  const oczy = p.head.clone().add(V3(0, 8, 2)); p.trz = {};
+  for (const [s, wys] of [['R', 0.5], ['L', 1.5]]) { const ha = p['ha' + s], f = ha.clone().sub(p['el' + s]).normalize(), os = V3(s === 'R' ? 1 : -1, 0, 0), d = f.clone().lerp(V3(0, 0.9, 0.28).normalize(), liczy).normalize(), n = V3(s === 'R' ? -1 : 1, 0, 0).lerp(oczy.clone().sub(ha).normalize(), liczy); n.addScaledVector(d, -n.dot(d)).normalize();
+    const g = dlon(p['el' + s], ha, s, 0.35, { w: 1, d, n, plaski: { gora: wys + 1.05, palce: s === 'R' ? 2 : 4 } }); p['dl' + s] = g; p.trz[s] = { ...g, ha, wys }; }
   p.uchoL = p.head.clone().sub(prawo.clone().multiplyScalar(Dm.headR)); p.uchoR = p.head.clone().add(prawo.clone().multiplyScalar(Dm.headR));
   const twarz = p.head.clone().sub(p.neck).normalize().lerp(przod, 0.7).normalize();   // the face turns with the head
   p.usta = p.head.clone().add(twarz.clone().multiplyScalar(Dm.headR * 0.95)).add(gora.clone().multiplyScalar(-Dm.headR * 0.45));
@@ -518,33 +494,26 @@ ctl.addEventListener('start', () => { prowadzi = 'B'; }); ctlF.addEventListener(
 const ustawF = () => { ctlF.enabled = !matchMedia('(max-width:760px)').matches || osobno; cF.style.touchAction = ctlF.enabled ? 'none' : 'pan-y'; };
 ustawF(); addEventListener('resize', ustawF);
 const podloga = linie(sF, [], new THREE.Color('#2a261f'), 1, 0.9);
-const cialo = linie(sF, [], BONE.clone(), 2.2, 0.95);
+const POSTAC = postacNaScenie(sF, pcb);   // the body, with the brain in its head
 { const s = []; for (let i = -6; i <= 6; i++) { const x = i * 13; s.push(x, -110, 0, x, 190, 0); } for (let k = 0; k < 12; k++) { const y = -110 + k * 25; s.push(-82, y, 0, 82, y, 0); } ustaw(podloga, s); }
-const SKORA = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uBase: { value: new THREE.Color('#cdbf9f') } },
-  vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }',
-  fragmentShader: 'uniform vec3 uBase; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2); gl_FragColor = vec4(uBase, 0.05 + 0.55*f); }' });
-const SKORA_KAW = [['hipR', 'knR', 7.6, 5.2], ['knR', 'anR', 5.0, 3.3], ['hipL', 'knL', 7.6, 5.2], ['knL', 'anL', 5.0, 3.3], ['heelR', 'toeR', 3.4, 2.4], ['heelL', 'toeL', 3.4, 2.4],
-  ['shR', 'elR', 4.6, 3.6], ['elR', 'haR', 3.6, 2.6], ['shL', 'elL', 4.6, 3.6], ['elL', 'haL', 3.6, 2.6], ['shC', 'neck', 5.6, 5.0]].map(([a, b, ra, rb]) => {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rb, ra, 1, 18, 1, true), SKORA); m.renderOrder = -1; m.frustumCulled = false; sF.add(m); return { a, b, ra, rb, m }; });
-const SKORA_GLOWA = new THREE.Mesh(new THREE.SphereGeometry(Dm.headR, 24, 16), SKORA); SKORA_GLOWA.renderOrder = -1; sF.add(SKORA_GLOWA);
-const SKORA_TULOW = (() => { const pr = [[0.5, -0.2], [0.66, -0.1], [0.69, 0.05], [0.6, 0.35], [0.66, 0.55], [0.8, 0.75], [0.98, 0.92], [0.8, 1.03], [0.35, 1.1]].map(([r, y]) => new THREE.Vector2(r, y));
-  const m = new THREE.Mesh(new THREE.LatheGeometry(pr, 28), SKORA); m.matrixAutoUpdate = false; m.renderOrder = -1; m.frustumCulled = false; sF.add(m); return m; })();
-const OSY = V3(0, 1, 0);
-function ustawSkore(p) {
-  for (const k of SKORA_KAW) { const a = p[k.a].clone(), b = p[k.b].clone(), st = k.a.startsWith('heel'); if (st) { a.z += 2.4; b.z += 1.7; }
-    const d = b.clone().sub(a); d.normalize(); const a2 = a.clone().sub(d.clone().multiplyScalar(st ? 0 : k.ra * 0.4)), b2 = b.clone().add(d.clone().multiplyScalar(st ? 0 : k.rb * 0.4));
-    k.m.position.copy(a2).lerp(b2, 0.5); k.m.quaternion.setFromUnitVectors(OSY, d); k.m.scale.set(1, a2.distanceTo(b2), 1); }
-  SKORA_GLOWA.position.copy(p.head);
-  const Y = p.shC.clone().sub(p.P), L = Y.length(); Y.normalize(); const X = p.shR.clone().sub(p.shL); X.sub(Y.clone().multiplyScalar(X.dot(Y))).normalize(); const Z = X.clone().cross(Y);
-  SKORA_TULOW.matrix.makeBasis(X.multiplyScalar(24), Y.multiplyScalar(L), Z.multiplyScalar(11)).setPosition(p.P); SKORA_TULOW.matrixWorldNeedsUpdate = true; }
-function rysujPostac(p) { const s = [], L = (a, b) => s.push(a.x, a.y, a.z, b.x, b.y, b.z);
-  L(p.hipR, p.knR); L(p.knR, p.anR); L(p.heelR, p.toeR); L(p.anR, p.heelR); L(p.hipL, p.knL); L(p.knL, p.anL); L(p.heelL, p.toeL); L(p.anL, p.heelL);
-  L(p.shR, p.elR); L(p.elR, p.haR); L(p.shL, p.elL); L(p.elL, p.haL); for (const h of [p.dlR, p.dlL]) for (const [a, b] of h.L) L(a, b);
-  L(p.hipR, p.hipL); L(p.P, p.shC); L(p.shR, p.shL); L(p.shC, p.neck);
-  const N = 28; for (const [ax, ay] of [[1, 2], [0, 2]]) for (let i = 0; i < N; i++) { const a0 = i / N * 2 * Math.PI, a1 = (i + 1) / N * 2 * Math.PI, q0 = [0, 0, 0], q1 = [0, 0, 0];
-    q0[ax] = Math.cos(a0) * Dm.headR; q0[ay] = Math.sin(a0) * Dm.headR; q1[ax] = Math.cos(a1) * Dm.headR; q1[ay] = Math.sin(a1) * Dm.headR;
-    s.push(p.head.x + q0[0], p.head.y + q0[1], p.head.z + q0[2], p.head.x + q1[0], p.head.y + q1[1], p.head.z + q1[2]); }
-  ustaw(cialo, s); }
+// ---------- the left window's view: from the person's eyes until the words are on their way, then the person from outside, whose mouth and ear the model needs (film-oko.js) ----------
+const DOM = przedpokoj(sF), FOV_F = camF.fov, WYJSCIE = [5.6, 0, 3.2];   // the scene's time, the viewer's seconds after it, how long the move takes; the brain has turned by then
+// the keys in the right hand and the wallet in the left, what the person counts through
+const RZECZY = (() => { const kl = new THREE.Group(), pf = new THREE.Group(), m = (k) => new THREE.MeshBasicMaterial({ color: k, transparent: true }), dod = (g, geo, k, x, y, z, rx = 0) => { const s = new THREE.Mesh(geo, m(k)); s.position.set(x, y, z); s.rotation.x = rx; s.renderOrder = -3; g.add(s); };
+  // two keys on a ring, held by the bow of the first, their blades past the fingertips, the ring hanging to the palm's side
+  for (const [a, k1, k2, z] of [[-0.10, '#e2c37a', '#caa759', 0], [0.42, '#d3d0c6', '#aeaba1', -0.3]]) { const g = new THREE.Group(); g.rotation.z = -a; g.position.z = z; dod(g, new THREE.CylinderGeometry(1.35, 1.35, 0.26, 22), k2, 0, 0, 0, Math.PI / 2); dod(g, new THREE.BoxGeometry(0.75, 5.4, 0.22), k1, 0, 3.7, 0); for (const y of [4.6, 5.6]) dod(g, new THREE.BoxGeometry(0.55, 0.5, 0.22), k1, 0.6, y, 0); kl.add(g); }
+  dod(kl, new THREE.TorusGeometry(1.5, 0.15, 8, 28), '#e6e1d4', -2.0, -0.6, 0.05);
+  dod(pf, new THREE.BoxGeometry(9.2, 11.0, 1.5), '#7c4a30', 0, 0, 0); dod(pf, new THREE.BoxGeometry(9.3, 0.3, 1.56), '#b57f5b', 0, 3.9, 0); dod(pf, new THREE.BoxGeometry(2.2, 2.0, 1.6), '#94603f', 0, 3.4, 0.08);
+  sF.add(kl, pf); return { kl, pf }; })();
+function okoMowy(tl, p) { if (GR.tryb !== tryb) graczBuduj(); const x = GR.real(tl), x0 = GR.real(WYJSCIE[0]) + WYJSCIE[1], o = zewnatrz(x, [[x0, x0 + WYJSCIE[2], 1]], reduce), s = krokOka(o), zewn = smooth((s - 0.44) / 0.42);
+  for (const [g, h, x, t] of [[RZECZY.kl, 'R', 10.6, 1.3], [RZECZY.pf, 'L', 12.6, 0.2]]) { const q = p.trz[h]; g.position.copy(q.ha).addScaledVector(q.d, x).addScaledVector(q.tt, t).addScaledVector(q.n, 1.05 + q.wys / 2); g.matrix.makeBasis(q.tt.clone().multiplyScalar(h === 'R' ? 1 : -1), q.d, q.n); g.quaternion.setFromRotationMatrix(g.matrix); }
+  DOM.ustaw(1 - smooth((s - 0.28) / 0.50)); podloga.material.opacity = 0.9 * zewn; $('usta').parentNode.style.opacity = zewn.toFixed(3); $('link').style.opacity = zewn.toFixed(3);
+  const w = $('widokF'), txt = o < 0.04 ? 'widok oczami osoby' : o > 0.96 ? 'ciało z zewnątrz' : ''; w.classList.toggle('on', !!txt); if (txt && w.textContent !== txt) w.textContent = txt;
+  { const c = x < 1.5 && (reduce || !playing) ? '' : (smooth(x / 0.6) * (1 - smooth((x - GR.tot + 0.7) / 0.6))).toFixed(3);   // a film that stands at its start shows its picture, the fade belongs to the film that runs
+    if (cF._ciem !== c) { cF.style.opacity = c; cF._ciem = c; } }
+  POSTAC.rekaw(54); if (o >= 1) { POSTAC.widok(0, p.head, 1); return 1; }
+  const oko = p.head.clone().add(V3(0, 8, 2)), rzeczy = smooth((x - GR.real(4.12) - 0.4) / 0.9) * (1 - smooth((x - x0 + 0.9) / 0.8)), cel = V3(3, 210, 146).lerp(V3(0, 40, 98), rzeczy);   // the door, then the hands with what is already in them, then the door again
+  kameraOka(camF, { oko, cel, o, srodek: fT, fov0: FOV_F, tyl: [-170, -40, 18], zwrot: 0.34 }); POSTAC.widok(1 - smooth((s - 0.20) / 0.36), p.head, smooth((camF.position.distanceTo(p.head) - 34) / 46)); return zewn; }
 
 // ---------- the mouth's side view: lips, tongue, jaw and larynx, schematic; each sound of the word sets its articulators (the design's choice) ----------
 const okn = (tl, a, b, r = 0.15) => smooth((tl - a) / r) * (1 - smooth((tl - b) / r));
@@ -583,6 +552,7 @@ const slowoTxt = (tl) => { const G = GLOSKI[tryb]; if (tl < G[0][1] || tl > SLOW
 const dzwiek = (x) => { let a = 0, k = -1; for (const d of DZW[tryb]) if (x >= d[0] && x < d[1]) { const w = Math.min(1, (x - d[0]) / 0.25, (d[1] - x) / 0.25); const v = d[3] * (d[2] === 2 ? 1 : Math.max(0.15, w)); if (v > a) { a = v; k = d[2]; } } return [a, k]; };
 const hz = (x) => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
 function rysujDzwiek(tl, cz) {
+  cD.style.opacity = DZW[tryb].some((d) => d[0] < cz.b && d[1] > cz.a) ? 1 : 0;   // the box stands only in a part with a voice in it
   const w = cD.clientWidth, h = cD.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!w) return;
   if (cD.width !== Math.round(w * dpr)) { cD.width = Math.round(w * dpr); cD.height = Math.round(h * dpr); }
   gD.setTransform(dpr, 0, 0, dpr, 0, 0); gD.clearRect(0, 0, w, h);
@@ -596,30 +566,21 @@ function rysujDzwiek(tl, cz) {
 const REZ = { on: true, ost: '', v: 0, strony: {} };
 const DOL_RDZ = CIALA.siatki.filter((m) => m.userData.s === 'MoTg').map((m) => { m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox; return V3((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, b.min.z); });   // the medulla's lowest points
 let LOOP = 18, tryb = 'o';
-const KL = () => KL_O, NAZ = () => (tryb === 'b' ? NAZ_B : tryb === 'w' ? NAZ_W : NAZ_O), CZ = () => CZS[tryb], TLO = () => (tryb === 'b' ? TLO_B : tryb === 'w' ? TLO_W : TLO_O);
+const NAZ = () => (tryb === 'b' ? NAZ_B : tryb === 'w' ? NAZ_W : NAZ_O), CZ = () => CZS[tryb], TLO = () => (tryb === 'b' ? TLO_B : tryb === 'w' ? TLO_W : TLO_O);
 const DAL = () => (innerWidth <= 760 ? 1.3 : 1.12);
 const wagaN = (id, tl) => { let w = 0; for (const n of NAZ()) if (n[0] === id) w = Math.max(w, Math.min(smooth((tl - n[1] + 0.3) / 0.5), 1 - smooth((tl - n[2] + 0.2) / 0.5))); return w; };
-function herm(K, i, x, g) {   // monotone cubic Hermite through the keys
-  const n = K.length, sl = (j) => (g(K[j + 1]) - g(K[j])) / (K[j + 1][0] - K[j][0]);
-  const tan = (j) => { if (j <= 0 || j >= n - 1) return 0; const d0 = sl(j - 1), d1 = sl(j); if (d0 * d1 <= 0) return 0; const h0 = K[j][0] - K[j - 1][0], h1 = K[j + 1][0] - K[j][0], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / d0 + w2 / d1); };
-  const t0 = K[i][0], h = K[i + 1][0] - t0, u = Math.min(1, Math.max(0, (x - t0) / h)), u2 = u * u, u3 = u2 * u;
-  return (2 * u3 - 3 * u2 + 1) * g(K[i]) + (u3 - 2 * u2 + u) * h * tan(i) + (-2 * u3 + 3 * u2) * g(K[i + 1]) + (u3 - u2) * h * tan(i + 1); }
-function rezyser(tl) {
-  const K = KL(); let i = 0; while (i < K.length - 2 && tl >= K[i + 1][0]) i++;
-  const a = K[i], b = K[i + 1], s = reduce ? (tl >= b[0] ? 1 : 0) : smooth((tl - a[0]) / (b[0] - a[0])), ln = (j) => a[j] + (b[j] - a[j]) * s;
-  const tr = reduce ? (g) => g(a) : (g) => herm(K, i, tl, g);
-  const T = V3(tr((k) => k[1][0]), tr((k) => k[1][1]), tr((k) => k[1][2])), az = tr((k) => k[2]) * Math.PI / 180, el = tr((k) => k[3]) * Math.PI / 180, d = tr((k) => k[4]) * START.length() * DAL();
+function rezyser(tl) { if (GR.tryb !== tryb) graczBuduj();
+  const x = GR.real(tl); let i = UJECIA.length - 1; while (i > 0 && tl < UJECIA[i].od) i--; const a = UJECIA[i], b = UJECIA[(i + 1) % UJECIA.length], m = GR.ruchy[i]; let u = 0;
+  if (tl > a.do) { const r1 = GR.real(m.b), r0 = Math.max(GR.real(m.a), r1 - m.sek * 1.2); u = r1 > r0 ? Math.min(1, Math.max(0, (x - r0) / (r1 - r0))) : 1; if (reduce) u = u < 1 ? 0 : 1; }
+  const s = u * u * u * (u * (6 * u - 15) + 10), ln = (p, q) => p + (q - p) * s;
+  const T = V3(ln(a.cel[0], b.cel[0]), ln(a.cel[1], b.cel[1]), ln(a.cel[2], b.cel[2])), az = ln(a.az, b.az) * Math.PI / 180, el = ln(a.el, b.el) * Math.PI / 180, d = ln(a.d, b.d) * START.length() * DAL();
   ctl.target.copy(T); camB.position.set(T.x + d * Math.cos(el) * Math.cos(az), T.y + d * Math.cos(el) * Math.sin(az), T.z + d * Math.sin(el)); camB.lookAt(T); camB.updateMatrixWorld();
-  // the blade moves like a blade: the x cut's upper end slides from the right edge to the midline as the camera turns to the medial wall
-  const xa = a[5] > 900 ? 80 : a[5], xb = b[5] > 900 ? 80 : b[5], xc = xa + (xb - xa) * s;
-  PL.x.constant = xc >= 79.5 ? 1e4 : xc; PL.z.constant = 1e4; PL.y.constant = 1e4;
-  U.uTnij.value = xc < 79.5 ? 1 : 0; REZ.xc = xc;
+  REZ.xc = 80; REZ.v = 0.85; REZ.ruch = u > 0; REZ.i = i; REZ.x = x;
   // the drawn brain with the medulla stays above the sound's strip at every size: where the medulla's lowest point would fall below the strip's top, the view pans down by as much
   if (SR && RECT.get('dz')) for (let it = 0; it < 2; it++) { const r = RECT.get(cB), lim = RECT.get('dz').top - SR.top - 8; let e = -1e9; for (const P of DOL_RDZ) e = Math.max(e, naEkran(P, camB, cB)[1]);
     if (e <= lim) break; const wpp = 2 * camB.position.distanceTo(ctl.target) * Math.tan(camB.fov * Math.PI / 360) / r.height, sh = V3(0, 1, 0).applyQuaternion(camB.quaternion).multiplyScalar(-(e - lim) * wpp);
-    camB.position.add(sh); ctl.target.add(sh); camB.lookAt(ctl.target); camB.updateMatrixWorld(); }
-  REZ.v = ln(7); }
-function zwolnij() { REZ.on = false; PL.x.constant = 1e4; U.uTnij.value = 0; REZ.xc = 80; REZ.v = 0; dirty = true; }
+    camB.position.add(sh); ctl.target.add(sh); camB.lookAt(ctl.target); camB.updateMatrixWorld(); } }
+function zwolnij() { REZ.on = false; REZ.xc = 80; REZ.v = 0; dirty = true; }
 ctl.addEventListener('start', () => { if (REZ.on) zwolnij(); });
 
 // ---------- tags, columns, links ----------
@@ -629,34 +590,24 @@ let RECT = new Map(), SR = null; const TMP2 = new THREE.Vector3();
 let rectStare = true, klNr = 0; addEventListener('scroll', () => { rectStare = true; }, { passive: true }); addEventListener('resize', () => { rectStare = true; });
 function czytajProstokaty() { SR = stage.getBoundingClientRect(); RECT.set(cB, cB.getBoundingClientRect()); RECT.set(cF, cF.getBoundingClientRect()); RECT.set('usta', $('usta').getBoundingClientRect()); RECT.set('dz', $('dz').getBoundingClientRect()); }
 function naEkran(p, cam, canvas) { const v = TMP2.copy(p).project(cam), r = RECT.get(canvas); return [r.left - SR.left + (v.x + 1) / 2 * r.width, r.top - SR.top + (1 - v.y) / 2 * r.height]; }
-function rozsun(cel, roz, a0, a1, odst) {
-  for (let it = 0; it < 30; it++) { let ruch = false;
-    for (let i = 1; i < cel.length; i++) { const min = roz[i - 1] / 2 + roz[i] / 2 + odst, d = cel[i] - cel[i - 1]; if (d < min - 0.5) { const p = (min - d) / 2; cel[i - 1] -= p; cel[i] += p; ruch = true; } }
-    for (let i = 0; i < cel.length; i++) cel[i] = Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, cel[i]));
-    if (!ruch) break; }
-  return cel; }
-function bokNaj(e, r) { const x0 = r.left - SR.left, y0 = r.top - SR.top, d = { L: e[0] - x0, R: x0 + r.width - e[0], T: e[1] - y0, B: y0 + r.height - e[1] }; let b = 'L'; for (const k of ['R', 'T']) if (d[k] < d[b]) b = k; return b; }   // the bottom border holds the sound's strip
 let nazwy = true, wskazEt = null, wskazDo = 0;
-// a name enters at the border nearest its region and keeps it; along a border each name stands at its region's own place, glides as the others come and go
-function kolumny(tl, zloto, akt) { const r = RECT.get(cB), x0 = r.left - SR.left, y0 = r.top - SR.top, waski = innerWidth <= 760; let s = '';
-  const ids = [...new Set(NAZ().filter((n) => !n[3] && tl >= n[1] - 0.3 && tl < n[2] + 0.4).map((n) => n[0]))];
-  if (wskazEt && !ids.includes(wskazEt)) ids.push(wskazEt);
-  for (const id of Object.keys(REZ.strony)) if (!ids.includes(id)) delete REZ.strony[id];
-  const kot = {}; for (const id of ids) { const e = naEkran(MIEJSCA[KOTW[id]], camB, cB); kot[id] = e; if (!REZ.strony[id]) REZ.strony[id] = waski ? (e[0] < x0 + r.width / 2 ? 'L' : 'R') : bokNaj(e, r); }
-  const live = new Set();
-  if (nazwy) for (const kol of ['L', 'R', 'T']) { const poz = kol === 'T', L = ids.filter((id) => REZ.strony[id] === kol).sort((a, b) => kot[a][poz ? 0 : 1] - kot[b][poz ? 0 : 1]);
-    const els = L.map((id) => { const el = tag('et' + id, 'kol'); if (!el.dataset.et) { el.dataset.et = id; el.textContent = NAZWA[id]; el.setAttribute('role', 'link'); el.tabIndex = 0; }
-      el.classList.toggle('pr', kol === 'R'); el.classList.toggle('gr', poz); if (!el._sz || el._bok !== kol || !(klNr % 30)) { el._bok = kol; el._sz = el.offsetWidth; el._sh = el.offsetHeight; } return el; });
-    const a0 = poz ? x0 + 50 : y0 + (waski ? 48 : 60), a1 = poz ? x0 + r.width - 120 : y0 + r.height - (waski ? 48 : 64), odst = poz ? 12 : 6;
-    const roz = els.map((el) => (poz ? el._sz : el._sh)), cel = L.map((id, i) => Math.max(a0 + roz[i] / 2, Math.min(a1 - roz[i] / 2, kot[id][poz ? 0 : 1])));
-    rozsun(cel, roz, a0, a1, odst);
-    L.forEach((id, i) => { const el = els[i]; el._y = !reduce && playing && el._y != null && el.classList.contains('on') ? el._y + (cel[i] - el._y) * 0.18 : cel[i]; const c = Math.round(el._y);
-      const x = poz ? c : Math.round(kol === 'L' ? x0 + (waski ? 5 : 12) : x0 + r.width - (waski ? 3 : 10)), y = poz ? Math.round(y0 + 24) : c;
-      const tr = `translate(${x}px,${y}px) translate(${poz ? '-50%' : kol === 'L' ? '0' : '-100%'},-50%)`; if (el._tr !== tr) { el.style.transform = tr; el._tr = tr; }
-      const on = id === zloto || id === wskazEt, ww = on ? 1 : Math.max(akt[id] || 0, 0.7 * wagaN(id, tl)), w2 = ww.toFixed(1); if (el._w2 !== w2) { el.style.setProperty('--w', w2); el._w2 = w2; }
-      el.classList.toggle('krag', on); el.classList.add('on'); live.add('et' + id);
-      const lx = poz ? x : kol === 'L' ? x + el._sz : x - el._sz, ly = poz ? y + el._sh / 2 : y, ax = Math.min(x0 + r.width - 4, Math.max(x0 + 4, kot[id][0])), ay = Math.min(y0 + r.height - 4, Math.max(y0 + 4, kot[id][1])), al = (on ? 0.9 : 0.12 + 0.4 * ww).toFixed(1);
-      s += `<line x1="${lx}" y1="${ly}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="rgba(240,192,96,${al})" stroke-width="1"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${on ? 2.4 : 1.6}" fill="rgba(240,192,96,${al})"/>`; }); }
+// a region as points on the screen: its body, or its patch of cortex on the side that faces the viewer
+const PUNKTY = {};
+function chmura(id) { let P = PUNKTY[id]; if (!P) { P = []; for (const b of id === 'ttg' ? CIALA_N.ttg : []) for (const m of CIALA.siatki) if (m.userData.id === b) { const a = m.geometry.attributes.position, c = Math.max(1, Math.floor(a.count / 60)); for (let i = 0; i < a.count; i += c) P.push([a.getX(i), a.getY(i), a.getZ(i), 0, 0, 0]); }
+    if (!P.length) { const n = geo.attributes.normal, W2 = []; for (const c of KODY[id] || []) { const te = testMw(c); for (let i = 0; i < nv; i++) if (pos[i * 3] < 0 && te(i)) W2.push(i); } const c = Math.max(1, Math.floor(W2.length / 300)); for (let q = 0; q < W2.length; q += c) { const i = W2[q]; P.push([pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], n.getX(i), n.getY(i), n.getZ(i)]); } } PUNKTY[id] = P; }
+  const c = camB.position, v = V3(0, 0, 0), W1 = [], k = naEkran(MIEJSCA[KOTW[id]], camB, cB); for (const q of P) { if ((q[3] || q[4] || q[5]) && (c.x - q[0]) * q[3] + (c.y - q[1]) * q[4] + (c.z - q[2]) * q[5] <= 0) continue; W1.push(naEkran(v.set(q[0], q[1], q[2]), camB, cB)); }
+  if (!W1.length) return { wsz: [k], przy: k }; let sx = 0, sy = 0; for (const q of W1) { sx += q[0]; sy += q[1]; } sx /= W1.length; sy /= W1.length; let przy = W1[0], d = 1e9; for (const q of W1) { const e = Math.hypot(q[0] - sx, q[1] - sy); if (e < d) { d = e; przy = q; } } return { wsz: W1, przy }; }
+// the names: each beside its region with its role, placed once for the shot and still while it stands; none is up while the camera moves, in the film or by hand
+const UKL = { kl: '', poz: {}, kam: '', odK: 0 };
+function etykiety(tl, zloto, now) { const r = RECT.get(cB), x0 = r.left - SR.left, y0 = r.top - SR.top, live = new Set(); let s = '', lista = [], kl = '';
+  if (nazwy) { if (REZ.on) { if (!REZ.ruch) { const u = UJECIA[REZ.i]; for (const n of NAZ()) if (!n[3]) { const a = Math.max(n[1], u.od), b = Math.min(n[2], u.do); if (b - a > 0.3) { const p = lista.find((q) => q.id === n[0]); if (p) { p.a = Math.min(p.a, a); p.b = Math.max(p.b, b); } else lista.push({ id: n[0], a, b }); } } kl = tryb + REZ.i; } }
+    else { if (!spoczynek(UKL, camB.position, now)) dirty = true; else { lista = Object.keys(NAZWA).map((id) => ({ id })); kl = tryb + 'wolna' + UKL.nr; } } }
+  const E = lista.map((n) => { const e = tag('et' + n.id, 'kol'); if (!e.dataset.et) { e.dataset.et = n.id; e.setAttribute('role', 'link'); e.tabIndex = 0; } wypelnij(e, NAZWA[n.id], ROLA_USZ[tryb] === n.id ? 'uszkodzony razem z otoczeniem' : ROLA[n.id]); if (!e._sz) { e._sz = e.offsetWidth; e._sh = e.offsetHeight; if (!e._sz) dirty = true; UKL.kl = ''; } return e; });
+  kl += '|' + r.width + 'x' + r.height + lista.map((n) => n.id).join();
+  if (lista.length && kl !== UKL.kl) { UKL.kl = kl; const pr = (id) => { const q = $(id).getBoundingClientRect(); return [q.left - SR.left, q.top - SR.top, q.right - SR.left, q.bottom - SR.top]; }, dane = lista.map((n, i) => { const c = chmura(n.id); return { id: n.id, w: E[i]._sz, h: E[i]._sh, chmura: c.wsz, przy: c.przy }; });
+    UKL.poz = rozmiesc([x0 + 10, y0 + 10, x0 + r.width - 10, y0 + r.height - 10], [pr('bView'), pr('bNazwy'), pr('dz'), pr('strona')], dane, naEkran(V3(-34, -18, 6), camB, cB)); }
+  lista.forEach((n, i) => { const c = UKL.poz[n.id], e = E[i]; if (!c || (REZ.on && (tl < n.a || tl > n.b))) return; const tr = `translate(${Math.round(c.x - e._sz / 2)}px,${Math.round(c.y - e._sh / 2)}px)`; if (e._tr !== tr) { e.style.transform = tr; e._tr = tr; }
+    const on = n.id === zloto; e.classList.toggle('krag', on); e.classList.add('on'); live.add('et' + n.id); s += kreska(c, on ? 1 : 0.62); });
   for (const [id, el] of Object.entries(tagEls)) if (id.startsWith('et') && !live.has(id)) el.classList.remove('on');
   return s; }
 // ---------- state, clock, controls ----------
@@ -664,7 +615,7 @@ let animacje = null; try { animacje = localStorage.getItem('kogni-animacje'); } 
 const reduce = animacje ? animacje === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches;
 stage.classList.toggle('bez-ruchu', reduce);
 const BAZA = 0.5;   // 1× is half the timeline's own pace (his, 2026-12-09)
-let predk = BAZA, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, iso = null;
+let predk = 1, zegarR = 0, t = 0, playing = !reduce, last = 0, dirty = true, czesc = -1, iso = null;
 const lt = (x) => ((x % LOOP) + LOOP) % LOOP;
 const W = (c) => (iso === null || iso === c ? 1 : 0.06);
 function rozmiar() {
@@ -672,6 +623,7 @@ function rozmiar() {
     if (cam === camF && innerWidth > 760) cam.setViewOffset(w, h, Math.round(w * 0.05), -Math.round(h * 0.07), w, h); else cam.clearViewOffset();   // the figure a little left of its window's middle and lower, so the mouth's side view keeps the top right corner
     cam.updateProjectionMatrix(); }
   for (const [m, c] of mats) m.resolution.set(c.clientWidth, c.clientHeight);
+  EKRAN.uEkr.value.set(cB.clientWidth / 2, cB.clientHeight / 2);
   for (const e of Object.values(tagEls)) e._sz = 0; rectStare = true; dirty = true; }
 new ResizeObserver(rozmiar).observe(stage); new ResizeObserver(rozmiar).observe(cF);
 ctl.addEventListener('change', () => { dirty = true; }); ctlF.addEventListener('change', () => { dirty = true; });
@@ -679,7 +631,7 @@ ctl.addEventListener('change', () => { dirty = true; }); ctlF.addEventListener('
 const WOLNO = { o: [[12.3, 12.75, 0.3]], b: [[11.5, 11.95, 0.3], [12.9, 13.35, 0.3], [14.2, 14.65, 0.3]], w: [[12.3, 12.75, 0.3]] };
 const tempo = (tl) => { let k = 1; for (const [a, b, v] of WOLNO[tryb]) k = Math.min(k, 1 - (1 - v) * smooth((tl - a + 0.12) / 0.12) * (1 - smooth((tl - b) / 0.12))); return k; };
 const MYA = { akt: {} };
-const UZYTE = new Set(['TTGL', 'PLTL', 'MoTgL', 'ICL', 'MGL', 'PnTgL']);   // the bodies the circuit draws; the film's others stay out
+const UZYTE = new Set(['TTGL', 'MoTgL', 'ICL', 'MGL', 'PnTgL']);   // the bodies the circuit draws; the film's others stay out
 function klatkaFilmu(tl, uT) {
   const ls = LS[tryb], wP = W('P'), wM = W('M'), bod = {};
   const dodaj = (k, kanal, v) => { if (!k || v <= 0) return; const o3 = bod[k] || (bod[k] = [0, 0]); o3[kanal] = Math.max(o3[kanal], v); };
@@ -697,6 +649,8 @@ function klatkaFilmu(tl, uT) {
   for (const n of NAZ()) { const w = wagaN(n[0], tl); if (w <= 0) continue; for (const c of KODY[n[0]] || []) F[c] = Math.max(F[c], w); for (const b of CIALA_N[n[0]] || []) fokC[b] = Math.max(fokC[b] || 0, w); if (/^[A-Z]/.test(n[0]) || n[0] === 'oko') fokC[n[0]] = Math.max(fokC[n[0]] || 0, w); }
   if (!REZ.on) F.fill(0.5);
   fokKory();
+  { const gl = REZ.on ? smooth(Math.max(fokC.MoTgL || 0, fokC.ICL || 0, fokC.MGL || 0, fokC.PnTgL || 0, fokC.TTGL || 0)) : 0; const gz = REZ.on ? 0.44 * smooth((tl - 4.2) / 0.9) * (1 - smooth((tl - 16.6) / 0.6)) : 0; U.uCzS.value[0] = 0.97 - Math.max(0.62 * gl, gz); U.uCzS.value[1] = U.uCzS.value[2] = 0.97 - Math.max(0.80 * gl, gz); }   // thinner while the two branches run too, since both bundles lie deep (an anatomist, 2026-12-23; before: they looked laid over the gyri)
+    // the tissue clears while the flow runs under it, through the brainstem and the auditory cortex in its fissure
   for (const m of CIALA.siatki) { const u = m.material.uniforms, id = m.userData.id, b = bod[id] || [0, 0]; if (!UZYTE.has(id)) { m.visible = false; continue; }
     u.uB.value = 0.1 + b[0]; u.uG.value = b[1]; const w = Math.max(fokC[id] || 0, clamp01(2 * Math.max(b[0] * 0.7, b[1])));
     const op = REZ.on ? smooth(w * 1.6) : 0.6; u.uOp.value = op; m.visible = op > 0.01 && (REZ.xc === undefined || REZ.xc > 70 || m.geometry.boundingSphere.center.x < REZ.xc + 2); akt[id] = w;   // a body the shot does not use leaves it, since a faint voxel mesh reads as stripes
@@ -713,7 +667,7 @@ function klatkaFilmu(tl, uT) {
         else { const v = Math.min(2.0, a * (0.5 + 0.5 * Math.sin(2 * Math.PI * (dd / 26 - 3 * uT))) * 2.0) * wP; R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; } }
       if (b > 0.003) { const db = eB[5] ? L - d : d, v = Math.min(2.0, b * (0.5 + 0.5 * Math.sin(2 * Math.PI * (db / 26 - 3 * uT))) * 2.0) * wP * (1 - 0.8 * clamp01(a * 2)); R += BETA.r * v; Gc += BETA.g * v; Bc += BETA.b * v; }   // where the red runs high the blue dims
       C[oo] = R; C[oo + 1] = Gc; C[oo + 2] = Bc; }
-    ustawKolory(r.l, C); r.akt = mx; const lw = (r.luk ? 1.8 : 1.3) * (1 + 0.9 * Math.min(1, mx));   // a strength of 1 reaches the full width, so a weakened flow stays thinner if (Math.abs(r.l.material.linewidth - lw) > 0.05) r.l.material.linewidth = lw;
+    ustawKolory(r.l, C); r.akt = mx; const lw = (r.luk ? 2.2 : 2.0) * (1 + 0.9 * Math.min(1, mx));   // a strength of 1 reaches the full width, so a weakened flow stays thinner if (Math.abs(r.l.material.linewidth - lw) > 0.05) r.l.material.linewidth = lw;
     const vv = REZ.on ? Math.min(1, REZ.v / 0.7) : 0, prawa = MIEJSCA[r.skad].x > 0 || MIEJSCA[r.dokad].x > 0;
     r.l.material.opacity = 0.9 * Math.min(1, (REZ.on ? 0.04 : 0.25) + mx * 1.05) * (1 - 0.6 * vv * (1 - Math.min(1, mx * 3)));
     r.l.visible = !(REZ.on && REZ.xc < 70 && prawa); }
@@ -721,35 +675,40 @@ function klatkaFilmu(tl, uT) {
 const cz0 = (tl) => { const cz = CZ(); let k = 0; cz.forEach((c, i) => { if (tl >= c.a) k = i; }); return k; };
 const ex = $('ex');
 let ekranStacji = {}, wskazana = null;
+const rowno = rownyRuch([rB, rF], () => rozmiar());
 function klatka(now) {
-  requestAnimationFrame(klatka);
+  requestAnimationFrame(klatka); rowno(now, playing && widac);
   const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (!widac) return;   // a reader of the cards under the film pays for no frame
-  if (playing) { const C0 = czesc >= 0 ? CZ()[czesc] : null, tl0 = lt(t); t += dt * tempo(tl0) * predk; if (C0 && (lt(t) >= C0.b || lt(t) < C0.a)) t = C0.a; dirty = true; }
+  if (playing) { if (GR.tryb !== tryb) graczBuduj(); const C0 = czesc >= 0 ? CZ()[czesc] : null, dv = dt * predk, baza = Math.floor(t / LOOP) * LOOP; let q = GR.real(t - baza) + dv;
+    if (C0 && (q >= GR.real(C0.b) || q < GR.real(C0.a))) t = baza + C0.a; else if (q >= GR.tot) t = baza + LOOP + GR.scen(q - GR.tot); else t = baza + GR.scen(q); zegarR += dv * 0.25; dirty = true; }   // the time runs on the viewer's clock; the rhythms keep a clock of their own, so the streams flow at one pace
   if (wskazEt && now > wskazDo) { wskazEt = null; dirty = true; }
   if (ctl.update()) dirty = true; if (ctlF.update()) dirty = true;
   if (!dirty) return; dirty = false;
   if (rectStare || !(klNr++ % 30)) { czytajProstokaty(); rectStare = false; }
   const tl = lt(t), cz = CZ()[cz0(tl)];
-  U.uT.value = tl; U.uWP.value = W('P'); U.uWM.value = W('M'); U.uPlam.value = tryb === 'o' ? okn(tl, 13.2, 15.9, 0.6) : 0;
+  U.uT.value = zegarR; U.uWP.value = W('P'); U.uWM.value = W('M'); U.uPlam.value = tryb === 'o' ? okn(tl, 13.2, 15.9, 0.6) : 0;
   if (REZ.on) rezyser(tl);
   U.uV.value = REZ.on ? REZ.v : 0;
   if (!osobno && !REZ.on) {   // together: the view not dragged takes the dragged one's direction, so left stays left; the film moves the brain alone
     if (prowadzi === 'F') { const d = camF.position.clone().sub(fT).normalize(), r = camB.position.distanceTo(ctl.target); camB.position.copy(ctl.target).add(d.multiplyScalar(r)); camB.lookAt(ctl.target); }
     else { const dir = camB.position.clone().sub(ctl.target).normalize(), r = camF.position.distanceTo(fT); camF.position.copy(fT).add(dir.multiplyScalar(r)); camF.lookAt(fT); } }
   camB.updateMatrixWorld(); camF.updateMatrixWorld();
-  const p = pozaMw(tl); rysujPostac(p); ustawSkore(p);
-  const bod = klatkaFilmu(tl, tl);
+  const camF0 = camF.position.clone(), p = pozaMw(tl), zewn = okoMowy(tl, p); POSTAC.ustaw(p, null, 0); POSTAC.uGl.value = camF.position.distanceTo(fT);
+  const bod = klatkaFilmu(tl, zegarR);
   // the gold: the region the moment is about, or the one a name under the pointer explains
   const zloto = wskazEt || ZLOTO[tryb](tl);
-  U.uZl.value.fill(0); if (zloto) for (const c of KODY[zloto] || []) U.uZl.value[c] = 0.5 * (REZ.on ? Math.max(wagaN(zloto, tl), wskazEt ? 1 : 0) : 1);
+  { const w = zloto ? (REZ.on ? Math.max(wagaN(zloto, tl), wskazEt ? 1 : 0) : 1) : 0; naPola('aZl', w > 0.01 ? (KODY[zloto] || []).map((c) => ['mw' + c, testMw(c), w, 0]) : []); }
+  U.uUszA.value = tryb === 'o' ? 0 : 1; if (USZ.teraz !== tryb) { USZ.teraz = tryb; aUsz.array.fill(0); if (USZ[tryb]) aUsz.array.set(USZ[tryb], 0); aUsz.needsUpdate = true; }
+  U.uGl.value = camB.position.distanceTo(ctl.target); czesciKlatka();
   for (const m of CIALA.siatki) m.material.uniforms.uWsk.value = zloto && (CIALA_N[zloto] || []).includes(m.userData.id) ? 0.5 : 0;
-  let lines = kolumny(tl, zloto, MYA.akt);
+  let lines = etykiety(tl, zloto, now);
   // the links between the windows: the voice into the ear and on to the cochlear nuclei, the predictions from the brainstem to the mouth
   const ev = (id, u) => { const ri = TR_I[id]; return Math.max(natez(biezace(LS[tryb].A[ri], tl), u, tl), 0); }, evB = (id) => { const ri = TR_I[id]; let m = 0; for (const e of [biezace(LS[tryb].A[ri], tl), biezace(LS[tryb].B[ri], tl)]) if (e && e[3] !== 0) m = Math.max(m, natez(e, 0.5, tl)); return m; };
   const ucho = p.uchoL, uB = MIEJSCA.ucho;
   const sciez = (A, B, wyg) => { const mx = (A[0] + B[0]) / 2, my = Math.max(A[1], B[1]) + wyg; return `M${A[0].toFixed(1)},${A[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${B[0].toFixed(1)},${B[1].toFixed(1)}`; };
   const glos = Math.max(ev('ucho_cn', 0.02), ev('ucho_cn', 0.3));
-  { const A = naEkran(ucho, camF, cF), B = naEkran(uB, camB, cB), l = $('lUcho'); l.setAttribute('d', sciez(A, B, 40)); l.setAttribute('opacity', (Math.min(1, 1.6 * glos) * W('M')).toFixed(2)); l.setAttribute('stroke-dashoffset', (-tl * 84).toFixed(1)); }
+  { const A = naEkran(ucho, camF, cF), B = naEkran(uB, camB, cB), l = $('lUcho'); l.setAttribute('d', sciez(A, B, 40)); l.setAttribute('opacity', (Math.min(1, 1.6 * glos) * W('M')).toFixed(2)); l.setAttribute('stroke-dashoffset', (-tl * 84).toFixed(1));
+    const e = tag('ucho', 'kol'); if (!e.textContent) e.textContent = 'ucho'; e.classList.toggle('on', nazwy && glos > 0.04 && zewn > 0.9); e.style.transform = `translate(${Math.round(A[0] - e.offsetWidth - 34)}px,${Math.round(A[1] - 4)}px)`; }   // the measurement starts in the ear, named so that it is not read as leaving the mouth
   const ru = RECT.get('usta'), krtE = [ru.left - SR.left + ru.width * 0.3, ru.top - SR.top + ru.height * 0.75];
   const cbtB = Math.max(evB('cbt'), ev('cbt', 0.9));
   { const A = naEkran(MIEJSCA.bs, camB, cB), l = $('lUsta'); l.setAttribute('d', sciez(A, krtE, 60)); l.setAttribute('opacity', (Math.min(1, 1.5 * cbtB) * W('P')).toFixed(2)); l.setAttribute('stroke-dashoffset', (tl * 84).toFixed(1)); }
@@ -765,9 +724,9 @@ function klatka(now) {
   { const sw = slowoTxt(tl), el = $('ms'); if (el.textContent !== sw) el.textContent = sw; el.style.visibility = sw ? 'visible' : 'hidden'; }   // the word as it is spoken
   let opis = cz.e; if (wskazEt) { const s2 = (STACJE_USZ[tryb] || {})[wskazEt] || STACJE[wskazEt]; if (s2) opis = s2; }
   if (lead.dataset.l !== lines) { lead.innerHTML = lines; lead.dataset.l = lines; }
-  { const et = $('exT'); if (et.textContent !== opis) et.textContent = opis; }
+  { const q = rozdziel(opis); narracja($('exT'), q[1]); narracja($('exFT'), rozdziel(cz.e)[0]); }
   graczKlatka(tl);
-  rB.render(sB, camB); rF.render(sF, camF); }
+  rB.render(sB, camB); rF.render(sF, camF); camF.position.copy(camF0); camF.fov = FOV_F; camF.near = 10; camF.updateProjectionMatrix(); camF.lookAt(fT); camF.updateMatrixWorld(); }   // the controls keep the whole-body view
 // a name explains its region on hover, on focus and on a first tap; a click, a second tap or Enter opens the Atlas
 stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const te = e.target.closest && e.target.closest('.tag.kol'), et = te ? te.dataset.et : null; if (et !== wskazEt && (et || wskazDo === Infinity)) { wskazEt = et; wskazDo = et ? Infinity : 0; dirty = true; } });
 stage.addEventListener('pointerleave', () => { if (wskazEt) { wskazEt = null; dirty = true; } });
@@ -781,12 +740,12 @@ tagBox.addEventListener('keydown', (e) => { const te = e.target.closest('.tag.ko
 let widac = true; new IntersectionObserver(([e]) => { widac = e.isIntersecting; if (widac) dirty = true; }).observe(stage);
 function ustawGraj(v) { playing = v; const b = $('bPlay'); b.classList.toggle('stoi', !v); b.querySelector('.at-podpis').textContent = v ? 'wstrzymaj' : 'wznów'; b.setAttribute('aria-label', v ? 'Pauza' : 'Odtwórz'); dirty = true; }
 // the player: the time as the viewer sees it at 1×, the parts as chapters as wide as they last on screen, a press or a drag to go anywhere
-const GR = { tryb: '', dt: 0.02, cum: null, tot: 1, segs: [], txt: '', glx: -1 };
+const GR = { tryb: '', dt: 0.002, cum: null, tot: 1, segs: [], txt: '', glx: -1 };
 GR.real = (x) => { const c = GR.cum, f = Math.min(Math.max(x, 0), LOOP) / GR.dt, i = Math.floor(f); return i >= c.length - 1 ? c[c.length - 1] : c[i] + (c[i + 1] - c[i]) * (f - i); };
 GR.scen = (r) => { const c = GR.cum; let lo = 0, hi = c.length - 1; while (hi - lo > 1) { const mm = (lo + hi) >> 1; if (c[mm] <= r) lo = mm; else hi = mm; } return Math.min(LOOP - 0.001, (lo + (r - c[lo]) / Math.max(1e-6, c[hi] - c[lo])) * GR.dt); };
 const mmss = (x) => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
-function graczBuduj() { const N = Math.ceil(LOOP / GR.dt) + 1, cum = new Float32Array(N); for (let i = 1; i < N; i++) cum[i] = cum[i - 1] + GR.dt / Math.max(0.02, tempo((i - 0.5) * GR.dt));
-  GR.cum = cum; GR.tot = cum[N - 1]; GR.tryb = tryb; GR.txt = ''; GR.glx = -1; const tor = $('osTor'), cz = CZ(); tor.textContent = ''; GR.segs = [];
+function graczBuduj() { const Zg = zegarFilmu({ dlugosc: LOOP, dt: GR.dt, tempo: (x) => tempo(x) * BAZA, ujecia: UJECIA, napis: (x) => CZ()[cz0(x)].e }), cum = Zg.cum;   // the viewer's clock: each caption stands long enough to be read
+  GR.cum = cum; GR.ruchy = Zg.ruchy; GR.tot = cum[cum.length - 1]; GR.tryb = tryb; GR.txt = ''; GR.glx = -1; const tor = $('osTor'), cz = CZ(); tor.textContent = ''; GR.segs = [];
   cz.forEach((c, i) => { const el = document.createElement('span'); el.style.flex = Math.max(0.3, GR.real(c.b) - GR.real(c.a)).toFixed(2); el.title = c.n; el.appendChild(document.createElement('i')); tor.appendChild(el); GR.segs.push({ el, a: c.a, b: c.b, w: '' }); }); }
 function graczKlatka(tl) { if (GR.tryb !== tryb) graczBuduj();
   const r = GR.real(tl), k = cz0(tl), cz = CZ(); let wk = 0;
@@ -807,12 +766,12 @@ function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRe
     if (nr === null) return; e.preventDefault(); graczNa(GR.scen(Math.min(Math.max(nr, 0), GR.tot - 0.05))); }); }
 { const b = $('bTempo'), l = $('tempoL'), otw = (v) => { l.hidden = !v; b.setAttribute('aria-expanded', v); };
   b.onclick = () => otw(l.hidden);
-  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = BAZA * +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
+  l.addEventListener('click', (e) => { const x = e.target.closest('button'); if (!x) return; predk = +x.dataset.v; b.firstChild.textContent = x.textContent; for (const y of l.children) y.setAttribute('aria-pressed', y === x); otw(false); b.focus(); });
   document.addEventListener('pointerdown', (e) => { if (!l.hidden && !$('tempoM').contains(e.target)) otw(false); });
   $('tempoM').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { e.preventDefault(); otw(false); b.focus(); } }); }
 // the scenarios: a press sets one, plays it from its start and takes its address; the whole circuit has none
 const TRYB_ID = { o: 'obwod', b: 'afazja-broki', w: 'afazja-wernickego' }, ID_TRYB = { obwod: 'o', 'afazja-broki': 'b', 'afazja-wernickego': 'w' }, NAZWA_TRYBU = { o: 'Cały obwód', b: 'Afazja Broki', w: 'Afazja Wernickego' };
-function ustawTryb(m) { if (tryb === m) return; tryb = m; t = 0; REZ.strony = {}; REZ.on = true; U.uUB.value = m === 'b' ? 1 : 0; U.uUW.value = m === 'w' ? 1 : 0; ognisko.visible = m === 'b'; graczBuduj(); dirty = true; }
+function ustawTryb(m) { if (tryb === m) return; tryb = m; t = 0; REZ.strony = {}; REZ.on = true; ognisko.visible = m === 'b'; graczBuduj(); dirty = true; }
 let adresy = false;
 function znaczScn() { for (const b of document.querySelectorAll('#scn button')) { if (b.dataset.id === TRYB_ID[tryb]) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }
   if (adresy) { const h = tryb === 'o' ? '' : '#' + TRYB_ID[tryb]; if (location.hash !== h && (h || location.hash)) history.replaceState(null, '', h || location.pathname); } }
@@ -831,12 +790,10 @@ $('bNazwy').onclick = () => { nazwy = !nazwy; $('bNazwy').setAttribute('aria-che
 for (const b of document.querySelectorAll('.chip')) b.onclick = () => { const c = b.dataset.c; iso = iso === c ? null : c;
   for (const x of document.querySelectorAll('.chip')) { x.setAttribute('aria-pressed', iso === x.dataset.c); x.classList.toggle('dim', iso !== null && iso !== x.dataset.c); } dirty = true; };
 addEventListener('keydown', (e) => { if (e.target.closest && e.target.closest('input, textarea')) return; if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); ustawGraj(!playing); } });
-function miejsceNapisu() { const m = document.createElement('div'); m.className = 'ex-t'; m.style.cssText = 'visibility:hidden;min-height:0;bottom:auto;top:0;right:auto;width:' + ex.clientWidth + 'px'; ex.appendChild(m);   // the narration keeps the height of the scene's longest caption
-  let h = 0; for (const c of [...CZ_O, ...CZ_B, ...CZ_W]) { m.textContent = c.e; h = Math.max(h, m.offsetHeight); } m.remove();
-  if (ex.style.height !== h + 'px') { ex.style.height = h + 'px'; stage.style.setProperty('--sym-nar', h + 'px'); rozmiar(); } }
+function miejsceNapisu() { const w = miejsceDwoch(ex, $('exF'), [...CZ_O, ...CZ_B, ...CZ_W].map((c) => c.e)); if (w.zmiana) { stage.style.setProperty('--sym-nar', w.razem + 'px'); rozmiar(); } }   // the texts keep the height of the scene's longest ones
 addEventListener('resize', miejsceNapisu); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { miejsceNapisu(); for (const e of Object.values(tagEls)) e._sz = 0; dirty = true; });   // the tags are measured again in the page's font
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => { for (const e of Object.values(tagEls)) e._sz = 0; dirty = true; });   // a face that arrives after the first names were measured
-window.__model = { czas(x) { t = x; dirty = true; }, tryb(m) { ustawTryb(m); znaczScn(); }, graj: ustawGraj, get t() { return t; }, get trasy() { return MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres ' + (r.U.length / 3))); }, miejsca: MIEJSCA };
+window.__model = { get film() { if (GR.tryb !== tryb) graczBuduj(); const r = (x) => +GR.real(x).toFixed(2); return { tot: r(LOOP), napisy: CZ().map((c) => [c.a, r(c.a), rozdziel(c.e)[0]]), oko: [[r(WYJSCIE[0]) + WYJSCIE[1], r(WYJSCIE[0]) + WYJSCIE[1] + WYJSCIE[2], 1]], mozg: GR.ruchy.filter((m) => m.sek > 0).map((m) => [Math.max(r(m.a), r(m.b) - m.sek * 1.2), r(m.b)]) }; }, scen: (x) => GR.scen(x), czas(x) { t = x; dirty = true; }, tryb(m) { ustawTryb(m); znaczScn(); }, graj: ustawGraj, get t() { return t; }, get trasy() { return MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres ' + (r.U.length / 3))); }, miejsca: MIEJSCA };
 graczBuduj(); zAdresu(); adresy = true; ustawGraj(playing); miejsceNapisu(); rozmiar();
 requestAnimationFrame(klatka);
 gotowe = true; document.querySelector('.sym .app').classList.remove('laduje');
