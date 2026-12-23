@@ -1,5 +1,6 @@
 ---
 tytuł: Neurony lustrzane
+tytuł_strony: "Neurony lustrzane a empatia"
 dyscyplina: biologia
 rodziny:
 - '[[Umysły innych]]'
@@ -22,6 +23,12 @@ materiały:
   url: https://doi.org/10.1016/j.neuroimage.2009.06.009
 - tytuł: 'Kilner, Friston i Frith 2007: Predictive coding: an account of the mirror neuron system'
   url: https://doi.org/10.1007/s10339-007-0170-2
+- tytuł: 'Bekkali i in. 2021: Is the putative mirror neuron system associated with empathy? A systematic review and meta-analysis'
+  url: https://doi.org/10.1007/s11065-020-09452-6
+- tytuł: 'Jauniaux i in. 2019: A meta-analysis of neuroimaging studies on pain empathy: investigating the role of visual information and observers'' perspective'
+  url: https://doi.org/10.1093/scan/nsz055
+- tytuł: 'Heyes i Catmur 2022: What happened to mirror neurons?'
+  url: https://doi.org/10.1177/1745691621990638
 rekordy:
 - kilner_2007
 stan: gotowa
@@ -31,5 +38,9 @@ Neurony lustrzane (ang. mirror neurons) to neurony aktywne zarówno wtedy, gdy m
 Przegląd z 2004 roku opiera system lustrzany człowieka, z rdzeniem w przedniej części dolnego płacika ciemieniowego, dolnej części zakrętu przedśrodkowego i tylnej części zakrętu czołowego dolnego, na dowodach pośrednich, bo pojedynczych neuronów w tych obszarach u ludzi wtedy nie rejestrowano (Rizzolatti i Craighero 2004)<!--[s:rizzolatti2004-human-mirror-evidence-indirect]-->. Pojedyncze neurony aktywne zarówno przy wykonaniu, jak przy obserwacji chwytu i mimiki emocji zarejestrowano u pacjentów później, w dodatkowym polu ruchowym oraz w hipokampie i jego otoczeniu (Mukamel i in. 2010)<!--[s:mukamel2010-mirror-responses-sma-mtl]-->.
 
 Ten sam ruch może jednak wynikać z różnych zamiarów. Ktoś na ulicy nagle macha ręką, a Ty rozstrzygasz, czy przywołuje taksówkę, czy odgania osę. Kilner, Friston i Frith opisują system lustrzany w ujęciu [[Kodowanie predykcyjne|kodowania predykcyjnego]], w którym najbardziej prawdopodobną przyczynę widzianego ruchu daje minimalizacja [[Zaskoczenie|zaskoczenia]] (ang. prediction error) na wszystkich poziomach hierarchii kory zaangażowanych w obserwację (Kilner, Friston i Frith 2007)<!--[s:kilner2007-same-kinematics-different-intentions]-->. Według metaanalizy Van Overwalle'a i Baetens, opartej na ponad 200 badaniach funkcjonalnego rezonansu magnetycznego (ang. functional magnetic resonance imaging, fMRI), system lustrzany jest aktywny, kiedy widzisz ruch części ciała. System mentalizacji (ang. mentalizing system) jest według nich aktywny, kiedy zachowanie przedstawione abstrakcyjnie pozwala wnioskować o celach, przekonaniach albo kwestiach moralnych. Oba systemy rzadko są aktywne jednocześnie, więc autorzy uznają je za uzupełniające się (Van Overwalle i Baetens 2009)<!--[s:vanoverwalle2009-mirror-mentalizing-distinct]-->.
+
+Neurony lustrzane często przedstawia się jako podstawę empatii. Metaanaliza zespołu Bekkali zebrała 52 badania i potwierdza związek neuronów lustrzanych z empatią tylko w ograniczonym stopniu (Bekkali i in. 2021)<!--[s:bekkali2021-limited-support-empathy]--><!--[s:bekkali2021-causal-role-unclear]-->. Wśród głównych porównań empatii z aktywnością systemu lustrzanego istotny statystycznie związek pojawił się tylko w jednym, opartym na dwóch badaniach z udziałem łącznie 40 osób. Autorzy zaznaczają, że nie wiadomo, czy ta aktywność jest przyczyną empatii ani czy jest do niej potrzebna. Kiedy widzisz cudzy ból, aktywne są przednia wyspa i przednia część zakrętu obręczy, a kora ciemieniowa silniej, gdy widzisz rękę w bolesnej sytuacji, niż gdy widzisz twarz wyrażającą ból (Jauniaux i in. 2019)<!--[s:jauniaux2019-core-network-somatosensory-body-pictures]-->. Więcej o tym mówi karta [[Empatia poznawcza i afektywna]].
+
+Według hipotezy rozbitego lustra (ang. broken-mirror theory) [[Spektrum autyzmu|autyzm]] miał wynikać z zaburzenia neuronów lustrzanych. Przegląd Heyes i Catmur, obejmujący dziesięć lat badań, nie znajduje na to przekonujących dowodów (Heyes i Catmur 2022)<!--[s:heyes2022-no-compelling-evidence-autism]--><!--[s:heyes2022-low-level-actions-not-intentions]-->. Według tego samego przeglądu badania sugerują też, że obszary systemu lustrzanego pomagają rozróżniać widziane ruchy, na przykład rodzaje chwytu, ale nie biorą bezpośredniego udziału w odczytywaniu zamiarów.
 
 W [[Kognitywistyka|spójnej kognitywistyce]] Twoje [[Modele Mentalne|Modele Mentalne]] cudzych zamiarów, część [[Konstruowanie innych umysłów|konstruowania innych umysłów]], kształtują się z widzianych ruchów i z kontekstu. Kiedy widzisz machającą rękę, polegasz na nich, żeby rozstrzygnąć, co ten ruch znaczy.
