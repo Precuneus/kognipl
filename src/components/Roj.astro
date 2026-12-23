@@ -158,6 +158,8 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
     <button type="button" class="roj-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
     <a class="roj-btn roj-story" href={story ? '#czesc' : STORY_URL} tabindex="-1" aria-hidden="true">Story</a>
     {/* na telefonie sieci są za małe, by trafić je palcem, więc pod mózgiem stoją ich nazwy; dotknięcie robi to samo co kliknięcie sieci (jego, 2026-11-05: *build ... the start screen on phone*) */}
+    {/* jedyne zdanie ekranu startowego, nagłówek strony z linkiem do karty (jego słowo, 2026-12-23: *update*, nad „Mózg ogląda mózg, czyli kognitywistyka.”) */}
+    {!story && <h1 class="roj-zdanie">Mózg ogląda mózg, czyli <a href="/wiki/kognitywistyka/">kognitywistyka</a>.</h1>}
     <nav class="roj-sieci-lista" aria-label="Sieci mózgu">{SIECI.map(([n, nazwa]) => <button type="button" data-n={n} style={'--c:' + KOLOR[n]}>{String(nazwa).replace(/^Sieć /, '')}</button>)}</nav>
   </section>
   {story && <Fragment>
@@ -257,6 +259,11 @@ body.roj-strona .site-footer::before{display:none}
 /* ekran startowy: pusty ekran na wysokość okna z mózgiem pośrodku; Story niżej i dopiero po czasie */
 .roj-st.start{display:block;min-height:0;height:100vh;padding:0}
 .roj-sieci-lista{display:none}
+/* zdanie pod mózgiem, na wysokości Story, zawsze nad paskiem zgody; na telefonie nad mózgiem, a miejsce liczy size() */
+.roj .roj-zdanie{position:absolute;left:24px;right:24px;top:min(calc(87vh - var(--hh,96px)),calc(100vh - var(--hh,96px) - 113px));margin:0;text-align:center;font-family:Brygada,serif;font-weight:300;font-size:20px;line-height:1.5;color:var(--kosc)}
+.roj .roj-zdanie a{color:var(--zloto);text-decoration:none;border-bottom:1px solid rgba(240,192,96,.35)}
+.roj .roj-zdanie a:hover{border-color:var(--zloto)}
+.roj .roj-zdanie a:focus-visible{outline:1px solid var(--zloto);outline-offset:4px}
 .roj a.roj-btn,.roj span.roj-btn{display:block;box-sizing:border-box;min-width:6.6em;padding:.5em 1.05em;border:1px solid rgba(240,192,96,.55);background:rgba(0,0,0,.62);font-family:var(--font-display);font-weight:400;font-size:27px;line-height:1.2;letter-spacing:.02em;color:var(--kosc);text-decoration:underline;text-decoration-color:rgba(240,192,96,.75);text-decoration-thickness:1px;text-underline-offset:.26em;transition:border-color .2s ease,background .2s ease,color .2s ease,opacity .9s ease}
 .roj a.roj-btn:hover{border-color:var(--zloto);background:rgba(240,192,96,.1);color:var(--zloto)}
 .roj span.roj-btn.wkrotce{color:#6e675c;border-color:rgba(240,192,96,.22);text-decoration-color:rgba(240,192,96,.3)}
@@ -483,6 +490,7 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
 .roj-sieci-lista button:focus-visible{outline:2px solid #f0c060;outline-offset:3px}
   .roj a.roj-btn,.roj span.roj-btn{font-size:22px}
   .roj a.roj-story{top:calc(86vh - var(--hh,96px))}
+  .roj .roj-zdanie{top:14vh;left:16px;right:16px;font-size:16px}
   .roj-anim{right:10px;top:18px;font-size:13px}
   /* telefon: nagłówek stoi pod mózgiem z boku i tam zostaje, zamiast przechodzić pod mózgiem na górę ekranu */
   .roj-oba{position:relative;padding:calc(29vh + 33vw + 40px) 20px 0}
@@ -680,17 +688,21 @@ const hura = $('.iskra-cel.hura');
 function size() {
   FS_Z = parseFloat(getComputedStyle(zrodlo).fontSize); FS_N = parseFloat(getComputedStyle(nagl).fontSize);
   // wymiary z samego canvasu (100vw × 100vh): pasek adresu Safari nie zmienia ich, więc płótno nie skacze przy przewijaniu
-  ROZM_N++; MOB = innerWidth < 760; LAB = MOB ? 15 : 20; D = Math.min(devicePixelRatio || 1, MOB ? 1.25 : 1.5);
+  ROZM_N++; MOB = innerWidth <= 760; LAB = MOB ? 15 : 20; D = Math.min(devicePixelRatio || 1, MOB ? 1.25 : 1.5);
   const w = cv.clientWidth, h = cv.clientHeight;
   if (knotLogo) IS.r = Math.max(3, knotLogo.getBoundingClientRect().width / 2);
   // wysokość nagłówka strony: przyciski ekranu startowego liczą od niej swoje miejsce na ekranie
   document.documentElement.style.setProperty('--hh', $('.roj').offsetTop + 'px');
   if (w !== W || h !== H || cv.width !== Math.round(w * D)) { W = w; H = h; cv.width = cv2.width = Math.round(W * D); cv.height = cv2.height = Math.round(H * D); }
+  const zdanie = document.querySelector('.roj-zdanie') as HTMLElement | null;
+  if (zdanie && !MOB) zdanie.style.top = '';
   geomS();
   // na telefonie nazwy sieci stoją tuż pod mózgiem, nie w 66vh: w Safari 100vh sięga pod pasek, więc ostatni rząd znikał pod nim
   // (jego zrzut, 2026-11-13: limbiczna pod paskiem, pusty pas między mózgiem a nazwami)
   const lista = $('.roj-sieci-lista') as HTMLElement | null;
   if (lista) lista.style.top = MOB ? Math.round(BS.cy + BS.bw * .375 + 16 - $('.roj').offsetTop) + 'px' : '';
+  // zdanie na telefonie stoi tuż nad mózgiem, nigdy pod nagłówkiem
+  if (zdanie && MOB) zdanie.style.top = Math.max(12, Math.round(BS.cy - BS.bw * .375 - zdanie.offsetHeight - 20 - $('.roj').offsetTop)) + 'px';
   // c0..c1: odcinek, na którym ekran trwa w swoim stanie; przejścia między c1 jednego a c0 następnego.
   SEC = $$('.roj-st').map((s) => {
     const lep = s.classList.contains('poziom') || s.classList.contains('lepkie') || s.classList.contains('oba'), hh = lep ? H : s.offsetHeight;
@@ -709,7 +721,9 @@ function brain(p: any, sc = 1, r = 0) {
 // przy przejściu do Cześć odpływa na swoje miejsce, na telefonie w górę ekranu.
 const BS = { cx: 0, cy: 0, bw: 0 };
 function geomS() {
-  const top = $('.roj').offsetTop, bot = top + storyB.offsetTop;
+  // w niskim oknie zdanie stoi wyżej niż Story, więc mózg kończy się nad zdaniem
+  const zdanie = MOB ? null : document.querySelector('.roj-zdanie') as HTMLElement | null;
+  const top = $('.roj').offsetTop, bot = top + Math.min(storyB.offsetTop, zdanie ? zdanie.offsetTop : Infinity);
   BS.bw = MOB ? W * .8 : Math.min(W * .5, 760, (bot - top - 40) / .75); BS.cx = W / 2; BS.cy = (top + bot) / 2;
 }
 function brainS(p: any) { return [BS.cx + (p.u / 240 - .5) * BS.bw, BS.cy + (p.v / 180 - .5) * BS.bw * .75, BS.bw]; }
