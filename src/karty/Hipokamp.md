@@ -1,5 +1,6 @@
 ---
 tytuł: Hipokamp
+tytuł_strony: "Hipokamp, jego budowa i funkcje"
 dyscyplina: biologia
 rodziny:
 - '[[Anatomia mózgu]]'

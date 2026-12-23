@@ -1,5 +1,6 @@
 ---
 tytuł: Płaty mózgu
+tytuł_strony: "Płaty mózgu i ich funkcje"
 dyscyplina: biologia
 rodziny:
 - '[[Anatomia mózgu]]'

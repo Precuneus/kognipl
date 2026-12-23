@@ -10,13 +10,21 @@ interface Props {
   activePage?: string;
   rocznik?: string;
   description?: string;
+  artykul?: string;
   // klasa strony na body: Firefox do wersji 120 nie zna :has(), więc strona nazywa się sama, zamiast żeby CSS pytał o jej dziecko
   klasa?: string;
 }
 
-const { title = 'kogni.pl', activePage = '', rocznik = '', description = '', klasa } = Astro.props;
+const { title = 'kogni.pl', activePage = '', rocznik = '', description = '', klasa, artykul = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
+// dane strukturalne dla wyszukiwarek: strona i jej autor na każdej podstronie, na karcie wiki także artykuł (2026-12-23)
+const AUTOR = 'https://olgierdborowiecki.com/#osoba', STRONA = new URL('/#strona', Astro.site).href;
+const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': STRONA, url: new URL('/', Astro.site).href, name: 'kogni.pl', inLanguage: 'pl', publisher: { '@id': AUTOR } },
+  { '@type': 'Person', '@id': AUTOR, name: 'Olgierd Borowiecki', url: 'https://olgierdborowiecki.com/', sameAs: ['https://orcid.org/0000-0003-3230-6672', 'https://scholar.google.com/citations?user=Ek1vwZUAAAAJ', 'https://www.linkedin.com/in/olgierdborowiecki'] },
+  ...(artykul ? [{ '@type': 'Article', headline: artykul, description, url: canonical, mainEntityOfPage: canonical, image: ogImage, inLanguage: 'pl', author: { '@id': AUTOR }, publisher: { '@id': AUTOR }, isPartOf: { '@id': STRONA } }] : []),
+] }).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
 <html lang="pl">
@@ -41,6 +49,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts/fonts.css">
+  <script type="application/ld+json" is:inline set:html={dane} />
   <script is:inline>
     var _paq = window._paq = window._paq || [];
     (function() {

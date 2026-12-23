@@ -6,9 +6,10 @@ export function getStaticPaths() {
   return KARTY.map((k) => ({ params: { karta: k.id }, props: { k } }));
 }
 const { k } = Astro.props;
+const opis = String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim();
 // każda karta stoi w wiki pod własnym adresem, także Kognitywistyka i karty anatomii (2026-12-01)
 ---
-<Base title={k.h + ' · wiki · kogni.pl'} activePage="wiki" description={String(k.def || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '').trim()}>
+<Base title={k.ts + ' · wiki · kogni.pl'} activePage="wiki" description={opis} artykul={k.h}>
   <KartaWiki k={k} />
 </Base>
 <script>

@@ -57,6 +57,8 @@ export const ALL = Object.entries(notes).map(([file, mod]) => {
   r2.forEach((r) => { if (famOf[r] === undefined) throw new Error('Karta ' + stem + ': nieznana rodzina ' + r); });
   return {
     id: slugify(title), stem, h: title, url: '/wiki/' + slugify(title) + '/',
+    // tytuł w wyszukiwarce i na karcie przeglądarki, kiedy fraza, której ludzie szukają, jest dłuższa od nazwy karty (2026-12-23)
+    ts: f['tytuł_strony'] || title,
     // ścieżka karty idzie od jej dyscypliny, kolor też, poza rdzeniem w złocie; karta samej dyscypliny i karty całej wiki stoją pod Wiki
     g, d, r2, kol: RDZEN.includes(title) ? 4 : g,
     body: blocks(mod.rawContent()),

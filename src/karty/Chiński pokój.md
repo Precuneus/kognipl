@@ -1,5 +1,6 @@
 ---
 tytuł: Chiński pokój
+tytuł_strony: "Chiński pokój, eksperyment myślowy Searle'a"
 dyscyplina: psychologia
 rodziny:
 - '[[Rozumienie i czytanie]]'

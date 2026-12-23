@@ -41,10 +41,10 @@ const start = { tryb: s.tryb, siec: s.siec, obszar: s.obszar };
 // karty przeglądów i tytuły stron Atlasu: zaznaczenie z kartą nazywa ją w tytule, choć karta stoi w wiki (2026-12-01)
 const przeglad = (t) => { const x = ATLAS.find((a) => a.tryb === t && !a.siec && !a.obszar); return x && x.k ? [x.k.h, x.k.url] : null; };
 const PRZEGLAD = { sieci: przeglad('sieci'), platy: przeglad('platy') };
-const TYTULY = Object.fromEntries(ATLAS.map((a) => [a.sciezka, a.sciezka === '/atlas/' || !a.k ? 'Atlas mózgu · kogni.pl' : a.k.h + ' · Atlas mózgu · kogni.pl']));
+const TYTULY = Object.fromEntries(ATLAS.map((a) => [a.sciezka, a.sciezka === '/atlas/' || !a.k ? 'Atlas mózgu 3D online · kogni.pl' : a.k.h + ' · Atlas mózgu · kogni.pl']));
 const glowna = s.sciezka === '/atlas/';
-const tytul = glowna || !k ? 'Atlas mózgu · kogni.pl' : k.h + ' · Atlas mózgu · kogni.pl';
-const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i cięcia w trzech płaszczyznach. Po zaznaczeniu sieci, płata albo obszaru Atlas prowadzi do kart wiki, które dotyczą zaznaczenia.'
+const tytul = glowna || !k ? 'Atlas mózgu 3D online · kogni.pl' : k.h + ' · Atlas mózgu · kogni.pl';
+const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tniesz go w trzech płaszczyznach. Po zaznaczeniu sieci, płata albo obszaru Atlas prowadzi do kart wiki, które dotyczą zaznaczenia.'
   // strona zaznaczenia ma własny opis, bo karta stoi w wiki i jej definicja byłaby tu powtórzonym fragmentem bez treści (przegląd 2026-12-01)
   : s.tryb === 'platy' ? 'Atlas mózgu na kogni.pl pokazuje płaty na mózgu do obracania i cięcia w trzech płaszczyznach. Link prowadzi do karty „Płaty mózgu” w wiki, a po zaznaczeniu płata Atlas wypisuje karty, które dotyczą zaznaczenia.'
   : 'Atlas mózgu na kogni.pl zaznacza „' + k.h + '” w mózgu do obracania i cięcia w trzech płaszczyznach. Linki prowadzą do karty „' + k.h + '” w wiki i do kart, które dotyczą zaznaczenia.';
@@ -156,7 +156,7 @@ const opis = glowna || !k ? 'Atlas mózgu na kogni.pl to mózg do obracania i ci
   mozg.addEventListener('atlas-wybor', (e) => {
     const { karty: chce, nazwa, wybor } = (e as CustomEvent).detail as { karty: string[]; nazwa: string; wybor?: { typ: string } };
     // płat i parcela połączeń nie mają własnej karty: tytuł nazywa je (drugi przegląd 2026-12-06: parcela jednej sieci nosiła tytuł sieci); zaznaczenie jednej karty nazywa kartę; reszta nazwę zaznaczenia (przegląd 2026-11-11)
-    document.title = wybor && (wybor.typ === 'plat' || wybor.typ === 'parcela') ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : OGOLNY;
+    document.title = wybor && (wybor.typ === 'plat' || wybor.typ === 'parcela') ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : TYTULY['/atlas/'] || OGOLNY;
   });
   menuScen(document.querySelector('.at-tryb'));   // menu trybów otwiera się od razu, przed danymi
   ziarno();
