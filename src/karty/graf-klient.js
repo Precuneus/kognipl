@@ -318,8 +318,8 @@ export function graf(root) {
   const klikR = (e, i) => { e.stopPropagation(); if (trzyma === i) hide(); else trzymaj(i); };
   const rodzinny = (e, i) => { e.addEventListener('click', (ev) => klikR(ev, i)); e.addEventListener('pointerenter', (ev) => { if (ev.pointerType !== 'touch') wejdzR(i); }); e.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') wyjdz(); }); };
   hulls.forEach((h, i) => rodzinny(h, i)); F.forEach((t) => t && rodzinny(t.g, t.i)); if (nitW) rodzinny(nitW.g, iW);
-  // telefon: palec jest szerszy niż tkanka, więc dotknięcie obok zapala najbliższą rodzinę, a dopiero dotknięcie pustego miejsca gasi
-  const najblizsza = (e) => { if (!telefon || !L) return -1; const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = -1, bd = 26; G.fams.forEach((f, i) => { if (f.m.length < 2) return; const d = Math.hypot(sx(f.poz.x) - x, sy(f.poz.y) - y) - f.poz.r * Z.k; if (d < bd) { bd = d; best = i; } }); return best; };
+  // telefon: palec jest szerszy niż tkanka, więc dotknięcie obok zapala najbliższą rodzinę, a przy zapalonej rodzinie dotknięcie poza tkanką gasi
+  const najblizsza = (e) => { if (!telefon || !L) return -1; const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = -1, bd = trzyma >= 0 || lit >= 0 ? 10 : 26; G.fams.forEach((f, i) => { if (f.m.length < 2) return; const d = Math.hypot(sx(f.poz.x) - x, sy(f.poz.y) - y) - f.poz.r * Z.k; if (d < bd) { bd = d; best = i; } }); return best; };
   svg.addEventListener('click', (e) => { if (szuk) { root.dispatchEvent(new CustomEvent('graf-pusty')); return; } const f = pin < 0 ? najblizsza(e) : -1; if (f >= 0 && f !== trzyma) trzymaj(f); else hide(); });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) T[i].g.focus(); } else if (lit >= 0 || rodz >= 0) hide(); });
 

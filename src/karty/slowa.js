@@ -66,7 +66,7 @@ export const SLOWA = {
   'Lingwistyka': ['językoznawstwo', 'nauka o języku', 'Chomsky'],
   'Mapy ciała w korze': ['homunkulus', 'homunculus', 'Penfield', 'mapa ciała w mózgu', 'kora czuciowa', 'kora ruchowa', 'kora somatosensoryczna'],
   'Mapy poznawcze': ['Tolman', 'orientacja w przestrzeni', 'mapa w głowie', 'gubię się w mieście'],
-  'Marzenia senne': ['sny', 'sen', 'dlaczego śnimy', 'dlaczego mamy sny', 'świadome sny', 'świadomy sen', 'lucid dream', 'faza REM', 'snów'],
+  'Marzenia senne': ['sny', 'sen', 'śnię', 'dlaczego śnię', 'śni mi się', 'co mi się śniło', 'przyśniło mi się', 'coś mi się przyśniło', 'dlaczego śnimy', 'dlaczego mamy sny', 'świadome sny', 'świadomy sen', 'lucid dream', 'faza REM', 'snów'],
   'Modele Mentalne': ['model świata w głowie', 'schemat poznawczy', 'schematy poznawcze'],
   'Mowa wewnętrzna': ['głos w głowie', 'słyszę głos w głowie', 'mówienie do siebie', 'rozmowa ze sobą', 'gadam do siebie', 'monolog wewnętrzny', 'myślenie słowami'],
   'Myślenie przez analogię': ['analogia', 'Hofstadter'],

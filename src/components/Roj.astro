@@ -4056,7 +4056,10 @@ addEventListener('click', (ev) => {
 const DYM_W = $('.roj-dymek-w'), DYM = $('.roj-dymek'), DYM_B = $$('.roj-dymek-b');
 const DYM_D: any[] = JSON.parse(($('#roj-dymki') || { textContent: '[]' }).textContent || '[]');
 const DYM_O: Record<string, string[]> = JSON.parse(($('#roj-obszary') || { textContent: '{}' }).textContent || '{}');
-function dymekPokaz(n: number, x: number, y: number, ob = 0) {
+// tekst dłuższy niż dymek gaśnie u dołu, póki jest co przewinąć
+const DYM_T = DYM.querySelector('.roj-dymek-p') as HTMLElement, dymekDalej = () => { DYM_T.classList.toggle('dalej', DYM_T.scrollTop + DYM_T.clientHeight < DYM_T.scrollHeight - 3); };
+DYM_T.addEventListener('scroll', dymekDalej, { passive: true });
+function dymekPokaz(n: number, x: number, y: number, ob = 0, zNazwy = false) {
   const d = DYM_D.find((q) => q.n === n); if (!d || !d.txt) { dymekZamknij(); return; }
   DYM_N = n; DYM_Y = scrollY; DYM_PX = x; DYM_PY = y;
   DYM_W.style.setProperty('--c', d.kolor);
@@ -4065,9 +4068,10 @@ function dymekPokaz(n: number, x: number, y: number, ob = 0) {
   DYM.querySelector('.roj-dymek-p')!.textContent = d.txt;
   const a = DYM.querySelector('.roj-dymek-a') as HTMLAnchorElement; a.hidden = !d.url; if (d.url) a.href = d.url;
   const o = DYM.querySelector('.roj-dymek-o') as HTMLAnchorElement, od = ob ? DYM_O[ob] : null;
-  o.hidden = !od; if (od) { o.textContent = od[0][0].toUpperCase() + od[0].slice(1) + ' w atlasie →'; o.href = od[1]; }
+  // z nazwy dymek prowadzi do sieci w Atlasie, bo nikt nie wskazał miejsca na mózgu
+  o.hidden = !od && !zNazwy; if (zNazwy) { o.textContent = 'Zobacz w atlasie →'; o.href = '/atlas/#siec-' + d.kod.toLowerCase(); } else if (od) { o.textContent = od[0][0].toUpperCase() + od[0].slice(1) + ' w atlasie →'; o.href = od[1]; }
   DYM_W.hidden = false;
-  const w = DYM.offsetWidth, h = DYM.offsetHeight, m = 12, vw = innerWidth, vh = innerHeight;
+  DYM.style.maxHeight = ''; const w = DYM.offsetWidth, m = 12, vw = innerWidth, vh = innerHeight;
   // Dymek staje w prawym górnym rogu, pod przełącznikiem animacji (jego słowo, 2026-11-02: *make the boxes display by default in the
   // top right, below the animation switch*); odsunięty raz otwiera się potem tam, gdzie go zostawiono, także dla innej sieci
   // (jego słowo, 2026-11-02: *if I move it and click another network, the card of this network should open in the same place*).
@@ -4078,8 +4082,11 @@ function dymekPokaz(n: number, x: number, y: number, ob = 0) {
   if (mn && mn.height && left < mn.right && left + w > mn.left && mn.bottom + 12 > top) top = mn.bottom + 12;
   // na telefonie dymek otwiera się pod mózgiem, na miejscu nazw sieci, bo nad mózgiem nie ma na niego miejsca i zasłaniał sieć, którą
   // opisuje (jego zrzut, 2026-11-13); × albo stuknięcie obok oddaje nazwy
-  if (MOB) top = brainB({ u: 120, v: 180 })[1] + 12;
+  if (MOB) top = brainB({ u: 120, v: 180 })[1] + 8;
+  // na telefonie dymek kończy się nad menu, a dłuższy tekst przewija się w nim, więc sieć nad nim zostaje widoczna
+  DYM.style.maxHeight = MOB ? Math.max(150, vh - top - nadDolem() - 8) + 'px' : ''; DYM_T.scrollTop = 0; dymekDalej();
   if (DYM_POS) [left, top] = DYM_POS;
+  const h = DYM.offsetHeight;
   DYM.style.left = Math.max(m, Math.min(vw - w - m, left)) + 'px'; DYM.style.top = Math.max(m, Math.min(vh - h - m - (MOB ? nadDolem() : 0), top)) + 'px';
   [[20, 7], [38, 12]].forEach(([, r], i) => { const b = DYM_B[i]; b.hidden = false; b.style.width = b.style.height = r + 'px'; });
   dymekKolka();
@@ -4102,7 +4109,7 @@ $$('.roj-sieci-lista button').forEach((b) => b.addEventListener('click', () => {
   if (klikReakcja(n, performance.now())) { dymekZamknij(); kick(); return; }
   if (LD.w > .5) lubi(n); KL.n = n; KL.med = false; KL.t = performance.now(); KL.x = KL.px = pt[0]; KL.y = KL.py = pt[1]; KL.pt = 0; KL.sx = null; KL.doszla = false; KL.mrugN = KL.t + 140;
   kick(); if (WSK.gra && ST.mode === 'wskazuje') { dymekZamknij(); KL.t = performance.now(); return; }
-  dymekPokaz(n, pt[0], pt[1], KOTW_REG[n] || 0);
+  dymekPokaz(n, pt[0], pt[1], 0, true);
 }));
 // Dymek da się chwycić i odsunąć na bok (jego słowo, 2026-11-02: *the box that opens after clicking a network... it should be possible
 // to move to the side. grab and move with the cursor*): myszą i palcem, w granicach okna; kółka biegną od klikniętego miejsca ku dymkowi.
@@ -4117,7 +4124,7 @@ function dymekKolka() {
 }
 DYM.addEventListener('pointerdown', (ev) => {
   const e = ev as PointerEvent;
-  if (e.button !== 0 || (e.target as HTMLElement).closest('a,button')) return;
+  if (MOB || e.button !== 0 || (e.target as HTMLElement).closest('a,button')) return;
   const r = DYM.getBoundingClientRect();
   CHWYT = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
   DYM.setPointerCapture(e.pointerId); DYM.classList.add('chwycony'); e.preventDefault();

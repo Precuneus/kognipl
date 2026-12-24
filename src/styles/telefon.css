@@ -3,7 +3,7 @@
    Podwójne :root przed każdą regułą daje jej pierwszeństwo nad stylami stron, bez względu na kolejność, w jakiej Astro je dołącza.
    --dol to wysokość dolnego menu, --dol-teraz ta sama wysokość, póki menu stoi, i zero, kiedy się schowało. */
 :root{--dol:0px;--dol-teraz:0px}
-.dolne,.tel-zwij>summary,.tel-tak{display:none}
+.dolne,.tel-zwij>summary,.tel-tak,.tel-wiecej,.sym .sym-hip{display:none}
 
 @media (max-width:760px){
 :root{--dol:calc(54px + env(safe-area-inset-bottom,0px));--dol-teraz:var(--dol);--pod-naglowkiem:12px}
@@ -66,15 +66,21 @@
 :root:root .wk-grid{margin-top:4px}
 :root:root .wk-col,:root:root .wk-grid{gap:0}
 :root:root .wk .wk-box{background:none;padding:0;box-shadow:none}
-:root:root .wk-mysl h2,:root:root .wk-opis>h2:first-child{display:none}
+:root:root .wk-mysl h2,:root:root .wk-opis>h2:first-child:not(.wi-tytul){display:none}
 :root:root .wk-mysl h1,:root:root .wk-mysl .wk-h1{font-size:36px;text-wrap:balance}
-:root:root .wk-rodziny{margin-top:8px;line-height:1.9}
+:root:root .wk-rodziny{margin-top:4px}
 :root:root .wk .wk-do-atlasu-gora{margin-top:4px;line-height:1.9}
 :root:root .wk-opis>.wk-p:first-of-type,:root:root .wk-opis h2+.wk-p{margin-top:14px}
 :root:root .wk-p{font-size:17px;line-height:1.62}
 :root:root .wk-prawa>.wk-box{margin-top:34px;padding-top:22px;border-top:1px solid rgba(180,155,100,.2)}
 :root:root .wk .wk-box h2{font-family:Poltawski,serif;font-style:normal;font-size:22px;font-weight:500;color:#e2ddd4;margin-bottom:12px}
 :root:root .wk-chip{min-height:40px;font-size:14px}
+:root:root .wk-kind .tel-zwij>summary{border-top:0}
+:root:root .tel-skroc .wk-chip:nth-child(n+13){display:none}
+:root:root .tel-wiecej{display:block;min-height:44px;padding:0 2px;background:none;border:0;font:italic 400 16px Brygada,serif;color:#cfc8bb;text-decoration:underline dotted 1px;text-underline-offset:4px}
+:root:root .wk-rodziny{line-height:2.3}
+:root:root .td .td-a{min-height:44px;font-size:15px}
+:root:root .td .td-x{top:0;right:0;padding:10px 14px}
 :root:root .wk-net dd,:root:root .wk-kind ul{font-size:15.5px}
 :root:root .wk-netname{font-size:14px}
 
@@ -92,22 +98,31 @@
 
 /* krajobraz mieści się na jednym ekranie, a spod niego widać początek indeksu */
 :root:root .gw{height:max(470px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 14px))!important;max-height:760px!important}
-:root:root .sz-graf{margin:0 20px 6px!important;max-width:none!important}
+:root:root .sz-graf{margin:4px 20px 6px!important;max-width:none!important}
+
+:root:root .at.wk{padding-top:4px}
+:root:root .at-pin button,:root:root .at-pin-nowy{min-height:40px;font-size:14px}
+:root:root .at-koniec{font-size:13px}
+:root:root .at-karty{margin-top:12px}
+:root:root .wk-zrodlo-mozg{text-align:left;font-size:14px;line-height:1.6;margin:0 0 16px;color:#a09888}
+:root:root .at .tel-zwij{margin-top:34px}
+}
 
 /* Atlas: najpierw mózg, pod nim tryb z listą, obraz i wyłączniki (przestawia je atlas-telefon.js) */
-:root:root .at.wk{padding-top:4px}
 :root:root .at-tel .at-tytul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :root:root .at-tel .at-glowny:not(.at-bez-3d) .at-3d{margin-top:0}
 :root:root .at-tel .at-glowny{gap:10px 16px}
-:root:root .at-tel .at-pasek{flex:0 0 100%;min-width:0;max-width:100%;margin:0;min-height:0;gap:8px;position:relative;z-index:7}
+:root:root .at-tel .at-pasek{flex:0 0 100%;flex-wrap:wrap;min-width:0;max-width:100%;margin:0;min-height:0;gap:8px;position:relative;z-index:7}
 :root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
-:root:root .at-tel .at-tryb{flex:0 0 calc(42% - 4px)}
-:root:root .at-tel .at-pasek .at-lista{order:0;flex:0 0 calc(58% - 4px)}
+:root:root .at-tel .at-tryb{flex:0 0 calc(38% - 4px)}
+:root:root .at-tel .at-pasek .at-lista{min-width:0;order:0;flex:0 0 calc(62% - 4px)}
 :root:root .at-tel .at-lista select,:root:root .at-tel .at-szukaj input,:root:root .at-tel .at-tryb .sceny-btn{height:44px;min-height:44px;font-size:16px}
+:root:root .at-tel .at-pasek .at-lista select,:root:root .at-tel .at-szukaj input{width:100%}
 :root:root .at-tel .at-lista select{padding:0 10px}
-:root:root .at-tel #at-wyniki{left:auto;right:0;width:calc(100vw - 40px)}
+:root:root .at-tel #at-wyniki{left:auto;right:0;width:min(420px,calc(100vw - 40px));top:auto;bottom:calc(100% + 6px);max-height:min(320px,var(--at-nad,44svh))}
 :root:root .at-tel #at-wyniki [role="option"]{padding:11px 10px;font-size:15px}
-:root:root .at-tel .at-tryb .sceny{width:max(100%,200px)}
+/* lista otwiera się w górę, nad mózg: pod nią stoi menu strony, a klawiatura zabiera dół ekranu */
+:root:root .at-tel .at-tryb .sceny{width:max(100%,200px);top:auto;bottom:calc(100% + 6px)}
 :root:root .at-tel .at-tryb .sceny button{min-height:46px;font-size:16px}
 :root:root .at-tel .at-pasek .wk-tu{order:0;font-size:15px;min-height:24px}
 :root:root .at-panel{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:0 0 6px}
@@ -123,12 +138,10 @@
 :root:root .at-bez-3d .at-panel .at-mozdzek,:root:root .at-bez-3d .at-panel .at-pien,:root:root .at-bez-3d .at-panel .at-interfejs,:root:root .at-bez-3d .at-panel .at-staly,:root:root .at-bez-3d .at-panel .at-pelny-ekran,:root:root .at-panel:empty{display:none}
 :root:root .at-panel .at-staly[data-bez-listy]{display:none}
 :root:root .at-tel .at-glowny:not(.at-bez-3d) .at-przypiete,:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-kol{margin-top:0}
-:root:root .at-pin button,:root:root .at-pin-nowy{min-height:40px;font-size:14px}
-:root:root .at-koniec{font-size:13px}
-:root:root .at-karty{margin-top:12px}
-:root:root .wk-zrodlo-mozg{text-align:left;font-size:14px;line-height:1.6;margin:0 0 16px;color:#a09888}
-:root:root .at .tel-zwij{margin-top:34px}
-}
+/* palec w górę i w dół przewija stronę także nad mózgiem i torami, w bok obraca mózg i tnie; pionowy tor bierze się za gałkę */
+:root:root .at-tel .at-tor{touch-action:pan-y}
+:root:root .at-tel .at-cie-z .at-gal{touch-action:none}
+:root:root .at-tel .at-gal::after{content:'';position:absolute;inset:-13px;border-radius:50%}
 
 /* pełny ekran Atlasu, też na telefonie obróconym w jego trakcie: przyciski stoją w rzędzie, a rząd nie rozpycha ekranu */
 @media (max-width:999px){
@@ -136,11 +149,6 @@
 :root:root .at-tel.at-pelny .at-pasek{flex:0 0 100%;min-width:0;max-width:100%}
 :root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
 }
-/* na boku mózg bierze całą wysokość, więc rząd z wyjściem stoi nad nim */
-@media (min-width:721px) and (max-width:999px){
-:root:root .at-tel.at-pelny .at-pasek{order:-1}
-}
-
 /* film: obraz, narracja i odtwarzacz, który stoi nad menu, póki film jest na ekranie; opisy pod spodem są złożone */
 @media (max-width:760px){
 :root:root .sym .app:not(.sym-pelny){display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:0}
@@ -148,35 +156,40 @@
 :root:root .sym .app:not(.sym-pelny) .seq{order:3;padding:0 0 6px}
 :root:root .sym .app:not(.sym-pelny) .gracz{order:4;position:sticky;bottom:var(--dol-teraz);z-index:7;margin:0 -16px;padding:5px 16px;background:var(--bg);border-top:1px solid rgba(180,155,100,.2);transition:bottom .25s ease}
 :root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .gracz{bottom:calc(var(--dol-teraz) + var(--zgoda-h,0px))}
-:root:root .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 68px)}
-:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 68px - var(--zgoda-h,0px))}
-/* to, co osoba przeżywa, stoi jak napis na jej widoku, więc tekst o mózgu mieści się pod nim na pierwszym ekranie */
-:root:root .sym .app .stage,:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{min-height:0;gap:6px;grid-template-rows:max(174px,calc(var(--sym-ekran) - var(--sym-nar,170px) - 72px)) 116px auto}
-:root:root .sym .stage .ex-f{grid-column:1;grid-row:2;align-self:end;pointer-events:none}
-:root:root .sym .stage .ex:not(.ex-f){grid-row:3}
-:root:root .sym .ex:not(.ex-f) .ex-t{font-size:15.5px;padding-bottom:6px}
-:root:root .sym .ex-f .ex-t{min-height:0;padding:22px 12px 9px;border:0;background:linear-gradient(to top,rgba(14,13,11,.9) 45%,transparent);text-shadow:0 1px 6px #0e0d0b}
-:root:root .sym .ex-f .ex-t:empty{display:none}
-:root:root .sym .stage.tytuly .ex-f .ex-tyt{display:none}
-:root:root .sym .tag.widok-f{top:8px;bottom:auto}
-:root:root .sym .pasek{flex-wrap:nowrap;gap:8px}
+:root:root .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 70px)}
+:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 70px - var(--zgoda-h,0px))}
+/* pod oknem mózgu okno osoby z kluczem rytmów w rogu, jak na komputerze; to, co osoba przeżywa, stoi pod swoim obrazem ze swoją nazwą, bo
+   tekst na obrazie zasłaniał głowę, ręce albo stopy, a pod nim tekst o mózgu. Okna maleją z ekranem, żeby oba teksty się zmieściły */
+:root:root .sym .app .stage,:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{--sym-okna:calc(var(--sym-ekran) - var(--sym-tekst,112px) - var(--sym-przezycie,42px) - 18px);--sym-fig:clamp(96px,calc(var(--sym-okna) * .38),150px);min-height:0;gap:6px;grid-template-rows:max(124px,calc(var(--sym-okna) - var(--sym-fig))) var(--sym-fig) auto auto}
+:root:root .sym .stage .ex-f{grid-column:1;grid-row:3;padding-left:106px}
+:root:root .sym .stage .ex:not(.ex-f){grid-row:4}
+:root:root .sym .ex-f .ex-t{left:106px;top:0;bottom:auto;min-height:0;padding:0;border:0;background:none;font-size:16px;line-height:1.3}
+:root:root .sym .stage.tytuly .ex-f .ex-tyt{left:2px;top:3px;padding:0;font-size:12.5px;background:none}
+:root:root .sym .ex:not(.ex-f) .ex-t{font-size:15.5px;padding:9px 12px 6px}
+:root:root .sym .tag.widok-f{left:auto;right:8px;top:auto;bottom:8px}
+:root:root .sym #vF:has(.mw-usta) .tag.widok-f{left:8px;right:auto}
+/* łącze stoi obok środka, bo pośrodku okno mózgu nazywa jego przód */
+:root:root .sym .glif.ogniwo{left:68%}
+:root:root .sym #vF .chips{position:absolute;left:6px;top:6px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:3px}
+:root:root .sym #vF .chip{height:27px;padding:0 7px;gap:5px;font-size:12px;background:rgba(20,18,14,.88)}
+:root:root .sym #vF .tag.narozny.prawy{font-size:12px;padding:3px 8px}
+:root:root .sym #vF .chip::before{content:'';position:absolute;inset:-2px -10px}
+:root:root .sym .pasek{z-index:8}
 :root:root .sym .pasek .sceny-menu{flex:1 1 auto;min-width:0}
-:root:root .sym .sceny-nazwa{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-:root:root .sym .pasek .chips{flex:none;flex-wrap:nowrap}
 :root:root .sym .pasek .sceny{width:max(100%,240px)}
-:root:root .sym .chip .fala{display:none}
-:root:root .sym .pasek.trzy{flex-wrap:wrap;gap:6px}
-:root:root .sym .pasek.trzy .sceny-menu{flex:0 0 100%}
-:root:root .sym .pasek.trzy .chip{height:34px}
 :root:root .sym .gracz .glif{width:42px;min-width:42px;height:42px}
 :root:root .sym .gracz .sw{height:42px;font-size:14px}
 :root:root .sym .zegar{font-size:13px;min-width:0}
 :root:root .sym .gracz .os{min-width:44px}
 :root:root .sym .gracz{gap:8px}
-:root:root .sym .rog .sw{font-size:12px}
+:root:root .sym .rog .sw{height:32px;font-size:12.5px}
+:root:root .sym .rog .sw::before,:root:root .sym #bView::before{content:'';position:absolute;inset:-6px}
+:root:root .sym #bView{width:32px;min-width:32px;height:32px}
+:root:root .sym .sym-lead{color:#cfc8bb}
+:root:root .sym .sym-hip{display:block;margin:16px 0}
+:root:root .sym .gracz .os{touch-action:pan-y}
 :root:root .sym .sceny-btn{height:42px;font-size:16px}
 :root:root .sym .sceny button,:root:root .sym .sceny a{min-height:46px;font-size:16px}
-:root:root .sym .chip{height:42px;font-size:14px;padding:0 9px}
 :root:root .sym #seqN{font-size:14px}
 :root:root .sym .sym-karty{margin:10px 0 0}
 :root:root .sym .sym-karty.wk-box{background:none;padding:0}
@@ -185,33 +198,83 @@
 :root:root .sym .sym-bib{margin-top:0}
 :root:root .sym .sym-bib ol{font-size:15px}
 :root:root .sym .sym-kart{margin:20px 0 24px}
-:root:root .sym .sym-kart h2{font-family:Poltawski,serif;font-style:normal;font-size:19px;font-weight:500;color:#e2ddd4}
+:root:root .sym .sym-kart h2{font-family:Poltawski,serif;font-style:normal;font-size:22px;font-weight:500;color:#e2ddd4}
 :root:root .sym .foot{font-size:14px;line-height:1.6;color:#a09888;margin:0}
 
-@media (max-width:375px){:root:root .sym .chip{padding:0 6px}:root:root .sym .pasek .sceny-btn{padding:0 10px 0 12px;gap:8px}}
+/* niski telefon: oba okna stoją obok siebie, więc oba teksty mieszczą się pod nimi w całości */
+@media (max-width:540px) and (max-height:600px){
+:root:root .sym .app .stage,:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:max(118px,calc(var(--sym-okna) + 6px)) auto auto;gap:6px}
+:root:root .sym .stage #vB{grid-column:1;grid-row:1}
+:root:root .sym .stage #vF{grid-column:2;grid-row:1}
+:root:root .sym .stage .ex-f{grid-column:1/3;grid-row:2}
+:root:root .sym .stage .ex:not(.ex-f){grid-column:1/3;grid-row:3}
+:root:root .sym .glif.ogniwo{grid-column:2;grid-row:1;left:-3px;top:50%}
+:root:root .sym #vF .chip .fala,:root:root .sym #vF .tag.narozny:not(.prawy){display:none}
+:root:root .sym .rog .sw{padding:0 7px;font-size:11.5px}
+}
+
+/* dymek startu: tekst przewija się w środku, drogi dalej stoją pod nim */
+:root:root .roj-dymek{display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:26px;padding:12px 16px 12px;touch-action:pan-y;cursor:auto}
+:root:root .roj-dymek-kod{grid-column:1/-1;font-size:11.5px;line-height:1.2}
+:root:root .roj-dymek-t,:root:root .roj-dymek-p{grid-column:1/-1}
+:root:root .roj-dymek-p{min-height:0;margin-top:6px;overflow-y:auto;overscroll-behavior:contain;font-size:14.5px;line-height:1.5}
+:root:root .roj-dymek-p.dalej{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+:root:root .roj-dymek-t{font-size:22px}
+:root:root .roj-dymek-a{justify-self:start;margin-top:8px;padding:4px 0;font-size:15px}
+:root:root .roj-dymek-x{top:0;right:0;padding:10px 14px}
 
 /* ekran startowy i historia: pierwsze słowo mieści się na każdym telefonie razem z kropką */
 :root:root .roj .roj-czesc{font-size:min(56px,calc((100vw - 40px) / 6.75))}
 }
 
-/* telefon na boku: ekran ma mniej niż 430 px wysokości, więc logo, menu i przełącznik stoją w jednym niskim wierszu, a treść zaczyna się zaraz pod nim */
-@media (min-width:761px) and (max-height:430px){
-:root{--pod-naglowkiem:10px}
+/* telefon na boku: ekran ma mniej niż 430 px wysokości, więc logo, menu i przełącznik stoją w jednym niskim wierszu u góry, a dołu nic nie zajmuje.
+   Od 541 px szerokości, bo iPhone na boku oddaje stronie około 750 px, a węższy ekran o takiej wysokości to telefon stojący z otwartą klawiaturą */
+@media (min-width:541px) and (max-height:430px){
+:root{--pod-naglowkiem:10px;--dol:0px;--dol-teraz:0px}
+:root:root .dolne{display:none}
 :root:root .rocznik-head{height:46px;padding:0;justify-content:center}
+:root:root .rocznik-title .rocznik-menu{display:flex;gap:18px}
 :root:root .rocznik-logo{left:20px;top:12px;font-size:22px}
-:root:root .rocznik-menu a{font-size:21px}
+:root:root .rocznik-menu a{font-size:20px}
 :root:root .wk-anim,:root:root .roj-anim{top:8px;right:10px;background:none;font-size:14px}
+:root:root .wk-anim .tel-nie,:root:root .roj-anim .tel-nie{display:none}
+:root:root .tel-tak{display:inline}
 :root:root .zgoda{bottom:0;left:0;right:0;max-width:none;border-width:1px 0 0;border-radius:0;padding:5px 16px;font-size:13px}
 :root:root .gw{min-height:320px;height:calc(100svh - 60px)}
 :root:root .at.wk{padding-top:4px}
-:root:root .at-pasek{margin-bottom:0}
-/* film na boku: oba okna biorą całą wysokość, a teksty stoją na nich jak napisy */
-:root:root .sym .stage{grid-template-rows:0 minmax(0,1fr);gap:0 12px;padding-top:0}
+/* Atlas na boku: cały mózg po lewej, sterowanie obok niego, przekroje pod nimi */
+:root:root .at-tel .at-glowny:not(.at-bez-3d){display:grid;grid-template-columns:minmax(0,1fr) 286px;grid-template-rows:auto 1fr auto auto;gap:10px 16px}
+:root:root .at-widoki.at-tel .at-glowny .at-3d:not(.at-3d-brak){grid-column:1;grid-row:1/3;height:calc(100svh - 62px);max-height:none;aspect-ratio:auto;margin:0}
+:root:root .at-tel .at-pasek{grid-column:2;grid-row:1;padding-top:8px}
+:root:root .at-tel .at-panel{grid-column:2;grid-row:2;align-content:start}
+:root:root .at-tel .at-przypiete,:root:root .at-tel .at-kol{grid-column:1/-1}
+:root:root .at-tel .at-tryb .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
+:root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%}
+:root:root .at-tel .at-tryb .sceny-btn{width:100%}
+:root:root .at-tel #at-wyniki{width:286px;max-height:52svh}
+:root:root .at-widoki.at-tel.at-pelny .at-glowny .at-3d:not(.at-3d-brak){height:calc(100svh - 40px)}
+/* film: teksty drobniejsze, a lista scen w dwóch kolumnach, bo jedna nie mieści się na wysokość ekranu; okno osoby przestaje ją przycinać */
+:root:root .sym #vF{overflow:visible;container-type:normal}
+:root:root .sym #vF .sceny-menu{z-index:9}
+:root:root .sym .sceny:not([hidden]){display:grid;grid-template-columns:auto auto;width:max-content;min-width:0;max-height:calc(100svh - 110px);overflow-y:auto}
+:root:root .sym .sceny button,:root:root .sym .sceny a{min-height:42px;font-size:15px}
 :root:root .sym .app{gap:6px;padding-bottom:6px}
-:root:root .sym .stage .ex{grid-row:2;align-self:end;pointer-events:none}
-:root:root .sym .ex .ex-t{top:auto;bottom:0;min-height:0;padding:22px 14px 10px;border:0;font-size:16px;line-height:1.3;background:linear-gradient(to top,rgba(14,13,11,.9) 45%,transparent);text-shadow:0 1px 6px #0e0d0b}
-:root:root .sym .ex .ex-t:empty{display:none}
-:root:root .sym .stage.tytuly .ex-tyt{display:none}
-:root:root .sym .tag.side{display:none}
-:root:root .sym .tag.widok-f{display:none}
+}
+@media (min-width:761px) and (max-height:430px){
+:root:root .sym .stage{gap:6px 12px}
+:root:root .sym .ex .ex-t{font-size:14.5px;line-height:1.3;padding:8px 12px 5px}
+}
+/* węższy telefon na boku: mózg po lewej na całą wysokość, a po prawej okno osoby i oba teksty */
+@media (min-width:541px) and (max-width:760px) and (max-height:430px){
+:root:root .sym .app .stage,:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);grid-template-rows:minmax(64px,1fr) auto auto;height:max(172px,calc(var(--sym-ekran) + 8px));gap:6px 12px}
+:root:root .sym .stage #vB{grid-column:1;grid-row:1/4}
+:root:root .sym .stage #vF{grid-column:2;grid-row:1}
+:root:root .sym .stage .ex-f{grid-column:2;grid-row:2}
+:root:root .sym .stage .ex:not(.ex-f){grid-column:2;grid-row:3}
+:root:root .sym .ex:not(.ex-f) .ex-t{font-size:14px;line-height:1.3;padding:8px 10px 4px}
+:root:root .sym .ex-f .ex-t{font-size:14.5px}
+:root:root .sym .glif.ogniwo{grid-column:2;grid-row:1;left:-6px;top:34px}
+:root:root .sym #vF .chips{flex-direction:row}
+:root:root .sym #vF .chip .fala{display:none}
+:root:root .sym .tag.widok-f,:root:root .sym #vF .tag.narozny:not(.prawy){display:none}
 }

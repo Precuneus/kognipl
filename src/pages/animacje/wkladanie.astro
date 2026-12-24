@@ -62,6 +62,8 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową sięgaj�
 </div>
 <section aria-label="Scenariusze" class="wk-box sym-karty">
   <h2 class="tel-nie">Scenariusze</h2>
+  {/* telefon: że to hipoteza, widać od razu pod filmem; cały akapit stoi w Scenariuszach (audyt 2026-12-24) */}
+  <p class="sym-lead sym-hip">Model na tej stronie to hipoteza o predykcjach, pomiarze i błędzie predykcyjnym w mózgu, oparta na aktywnym wnioskowaniu, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->.</p>
   <details class="tel-zwij" open><summary>Scenariusze</summary>
   <p class="sym-lead">Model na tej stronie to hipoteza o predykcjach, pomiarze i błędzie predykcyjnym w mózgu, oparta na aktywnym wnioskowaniu, active inference (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. Tekst przy dłoni opisuje scenę, a tekst przy mózgu ten model. W dłuższych opisach robią to zdania ze słowami „w tym modelu”. Pozostałe zdania opisują scenę albo badania i ich wyniki, z nazwą gatunku tam, gdzie badano zwierzęta.</p>
   <ol class="sym-scn" id="scn">
@@ -103,7 +105,7 @@ import { rozmiesc, kreska, wypelnij, spoczynek, narracja, rozdziel, miejsceDwoch
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
 gora(); addEventListener('resize', gora); if (document.fonts && document.fonts.ready) document.fonts.ready.then(gora);
 { const mq = matchMedia('(max-width:760px)'), pas = document.getElementById('pasek'), me = document.querySelector('.sym .sceny-menu'), ch = document.getElementById('chips'), okF = document.getElementById('vF');   // on a phone the menu and the key keep a row above the model; wider, they stand inside the left window, as on the main page
-  const ust = () => { if (mq.matches) pas.append(me, ch); else { okF.insertBefore(me, okF.firstChild); okF.appendChild(ch); } gora(); }; ust(); mq.addEventListener('change', ust); }
+  const ust = () => { if (mq.matches) { pas.append(me); okF.appendChild(ch); } else { okF.insertBefore(me, okF.firstChild); okF.appendChild(ch); } gora(); }; ust(); mq.addEventListener('change', ust); }
 const $ = (i) => document.getElementById(i);
 // a press made before the data has loaded is kept and made once the controls are wired, as on the main page, so no press is lost while the page looks ready
 const kolejka = []; let gotowe = false;
@@ -168,6 +170,8 @@ const target = new THREE.Vector3(-26, -36, 4), START_W = new THREE.Vector3(-282,
 const START = () => (innerWidth <= 760 ? START_N : START_W);
 camB.position.copy(target).add(START());
 const ctl = new OrbitControls(camB, cB); ctl.target.copy(target); ctl.enableDamping = true; ctl.enablePan = false; ctl.minDistance = 160; ctl.maxDistance = 900;
+// on a phone a finger moving up or down over the brain scrolls the page and one moving sideways turns the brain; in full screen the brain takes the finger whole
+const dotykB = () => { cB.style.touchAction = matchMedia('(max-width:760px),(max-height:430px)').matches && !document.querySelector('.sym .app').classList.contains('sym-pelny') ? 'pan-y' : 'none'; }; dotykB(); addEventListener('resize', dotykB);
 const GEO = geometriaKory(KORA), { geo, atr } = GEO;
 for (const [n, a] of [['aW', aW], ['aL', aL], ['aF', aF]]) atr(n, new THREE.BufferAttribute(a, 1));
 const aSel = new Float32Array(nv); atr('aSel', new THREE.BufferAttribute(aSel, 1));
@@ -666,9 +670,11 @@ function graczNa(r) { r = Math.min(Math.max(r, 0), GR.tot - 0.01); let i = GR.se
 function graczIdz(cx) { const tor = $('osTor'), x = cx - tor.getBoundingClientRect().left; let k = GR.segs.length - 1; for (let i = 0; i < GR.segs.length; i++) { const e = GR.segs[i].el; if (x < e.offsetLeft + e.offsetWidth + 1.5) { k = i; break; } }
   const g = GR.segs[k], f = Math.min(1, Math.max(0, (x - g.el.offsetLeft) / g.el.offsetWidth)); if (seq && k !== sc) ustawSeq(false); graczNa(g.a + f * g.d); }
 { const os = $('os'); let ciag = false;
-  os.addEventListener('pointerdown', (e) => { ciag = true; try { os.setPointerCapture(e.pointerId); } catch (er) {} graczIdz(e.clientX); });
-  os.addEventListener('pointermove', (e) => { if (ciag) graczIdz(e.clientX); });
-  for (const ev of ['pointerup', 'pointercancel']) os.addEventListener(ev, () => { ciag = false; });
+  let czekaP = null;   // a finger that scrolls the page across the time bar leaves the film where it is: the bar moves on a tap or a sideways drag
+  os.addEventListener('pointerdown', (e) => { try { os.setPointerCapture(e.pointerId); } catch (er) {} if (e.pointerType === 'touch') { czekaP = [e.clientX, e.clientY]; return; } ciag = true; graczIdz(e.clientX); });
+  os.addEventListener('pointermove', (e) => { if (czekaP) { if (Math.abs(e.clientY - czekaP[1]) > 8) czekaP = null; else if (Math.abs(e.clientX - czekaP[0]) > 5) { czekaP = null; ciag = true; } } if (ciag) graczIdz(e.clientX); });
+  os.addEventListener('pointerup', (e) => { if (czekaP) graczIdz(e.clientX); czekaP = null; ciag = false; });
+  os.addEventListener('pointercancel', () => { czekaP = null; ciag = false; });
   os.addEventListener('keydown', (e) => { if (!GR.segs.length) return; const r = GR.segs[sc].a + wCzesci(); let nr2 = null;
     if (e.key === 'ArrowRight') nr2 = r + 2; else if (e.key === 'ArrowLeft') nr2 = r - 2; else if (e.key === 'Home') nr2 = 0; else if (e.key === 'End') nr2 = GR.tot - 0.05;
     else if (e.key === 'PageDown' || e.key === 'PageUp') { const L = GR.segs.length, i = (sc + (e.key === 'PageDown' ? 1 : -1) + L) % L; if (seq) ustawSeq(false); nr2 = GR.segs[i].a + 0.01; }

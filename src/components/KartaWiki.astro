@@ -129,8 +129,11 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
           <h2>Materiały</h2>
           {kinds.map((kd) => (
             <div class="wk-kind">
-              <h3>{kd.name}</h3>
-              <ul>{kd.items.map((l) => <li><a href={l[1]} target="_blank" rel="noopener">{l[0]}</a> {l[2] && <span class="wk-meta">{l[2]}</span>}</li>)}</ul>
+              {/* na telefonie długa lista artykułów stoi złożona, a filmy zostają na wierzchu */}
+              <h3 class={kd.name === 'Artykuły' ? 'tel-nie' : ''}>{kd.name}</h3>
+              {kd.name === 'Artykuły'
+                ? <details class="tel-zwij" open><summary>{kd.name}</summary><ul>{kd.items.map((l) => <li><a href={l[1]} target="_blank" rel="noopener">{l[0]}</a> {l[2] && <span class="wk-meta">{l[2]}</span>}</li>)}</ul></details>
+                : <ul>{kd.items.map((l) => <li><a href={l[1]} target="_blank" rel="noopener">{l[0]}</a> {l[2] && <span class="wk-meta">{l[2]}</span>}</li>)}</ul>}
             </div>
           ))}
         </section>
@@ -138,7 +141,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
       {back.length > 0 && (
         <section aria-label="Linkują tutaj" class="wk-box">
           <h2>Linkują tutaj</h2>
-          <div class="wk-chips">{bliskie.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div>
+          <div class={'wk-chips' + (bliskie.length > 16 ? ' tel-skroc' : '')}>{bliskie.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}{bliskie.length > 16 && <button type="button" class="tel-wiecej" onclick="this.parentNode.classList.remove('tel-skroc');var k=this.parentNode.children[12];this.remove();k.focus()">pozostałe karty</button>}</div>
           {dalsze.length > 0 && <details class="wk-reszta"><summary>pozostałe karty</summary><div class="wk-chips">{dalsze.map((b) => <a href={b.url} class="wk-chip" style={'--c:' + INK[b.kol]}>{b.h}</a>)}</div></details>}
         </section>
       )}

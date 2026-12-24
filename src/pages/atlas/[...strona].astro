@@ -139,7 +139,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
       <script is:inline>
       (function () {
         var blok = document.querySelector('.at-widoki'), gl = blok.querySelector('.at-glowny'), sc = gl.querySelector('.at-3d'), pasek = blok.querySelector('.at-pasek');
-        var mq = matchMedia('(max-width:720px)'), panel = document.createElement('div'), pierwszy = pasek.nextSibling;
+        var mq = matchMedia('(max-width:720px),(max-width:999px) and (max-height:430px)'), panel = document.createElement('div'), pierwszy = pasek.nextSibling;
         panel.className = 'at-panel'; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Widok mózgu');
         var B = ['.at-widok', '.at-pelny-ekran', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-staly'].map(function (q) { return sc.querySelector(q); }).filter(Boolean);
         var domy = [].slice.call(sc.childNodes), wPasku = [].slice.call(pasek.childNodes), tryb = pasek.querySelector('.at-tryb'), tu = pasek.querySelector('.wk-tu');
@@ -150,6 +150,8 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
           else { for (var i = domy.length - 1; i >= 0; i--) if (B.indexOf(domy[i]) >= 0) sc.insertBefore(domy[i], domy[i + 1] || null); wPasku.forEach(function (w) { pasek.appendChild(w); }); panel.remove(); blok.insertBefore(pasek, pierwszy); }
         };
         ust(); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
+        var pole = blok.querySelector('#at-szukaj'), vv = window.visualViewport, nad = function () { blok.style.setProperty('--at-nad', Math.max(130, Math.round(pole.getBoundingClientRect().top - (vv ? vv.offsetTop : 0) - 14)) + 'px'); };
+        pole.addEventListener('focus', nad); pole.addEventListener('input', nad); if (vv) { vv.addEventListener('resize', nad); vv.addEventListener('scroll', nad); }
         new MutationObserver(ust).observe(blok, { attributes: true, attributeFilter: ['class'] });
       })();
       </script>

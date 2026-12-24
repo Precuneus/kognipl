@@ -37,9 +37,9 @@ export function narracja(el, tekst) { if (el._t === tekst) return; el._t = tekst
 export const rozdziel = (t) => { const i = t.indexOf(' | '); return i < 0 ? ['', t] : [t.slice(0, i), t.slice(i + 3)]; };
 // both boxes keep the height of the scene's longest texts, one height side by side on a wide screen, each its own on a phone, where they stack
 export function miejsceDwoch(ex, exF, teksty) { const m = document.createElement('div'); m.className = 'ex-t'; m.style.cssText = 'visibility:hidden;min-height:0;bottom:auto;top:0;right:auto';
-  const mierz = (box, lista) => { m.style.width = box.clientWidth + 'px'; box.appendChild(m); let h = 0; for (const t of lista) { m.textContent = t; h = Math.max(h, m.offsetHeight); } m.remove(); return h; };
+  const mierz = (box, lista) => { const cs = getComputedStyle(box); m.style.width = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 'px'; box.appendChild(m); let h = 0; for (const t of lista) { m.textContent = t; h = Math.max(h, m.offsetHeight); } m.remove(); return h; };
   const P = teksty.map(rozdziel); let h0 = mierz(exF, P.map((p) => p[0]).filter(Boolean)), h1 = mierz(ex, P.map((p) => p[1])); const waski = innerWidth <= 760; if (!waski) h0 = h1 = Math.max(h0, h1);
-  const bylo = exF.style.height + ex.style.height; exF.style.height = h0 + 'px'; ex.style.height = h1 + 'px'; return { zmiana: bylo !== exF.style.height + ex.style.height, razem: waski ? h0 + h1 + 12 : h1 }; }
+  const bylo = exF.style.height + ex.style.height; exF.style.height = h0 + 'px'; ex.style.height = h1 + 'px'; ex.parentElement.style.setProperty('--sym-tekst', h1 + 'px'); ex.parentElement.style.setProperty('--sym-przezycie', h0 + 'px'); return { zmiana: bylo !== exF.style.height + ex.style.height, razem: waski ? h0 + h1 + 12 : h1 }; }
 
 // the line from a name to its region: gold on a dark edge, a dot where it lands
 export const kreska = (c, moc) => { const f = (v) => v.toFixed(1), l = `x1="${f(c.bx)}" y1="${f(c.by)}" x2="${f(c.lx)}" y2="${f(c.ly)}"`; return `<line ${l} stroke="rgba(14,13,11,${f(0.5 * moc)})" stroke-width="3"/><line ${l} stroke="rgba(240,192,96,${(0.85 * moc).toFixed(2)})" stroke-width="1"/><circle cx="${f(c.lx)}" cy="${f(c.ly)}" r="2.2" fill="rgba(240,192,96,${moc.toFixed(2)})"/>`; };

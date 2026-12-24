@@ -161,6 +161,9 @@ export async function mozg3d(el) {
   renderer.domElement.setAttribute('aria-hidden', 'true');
   scena.appendChild(renderer.domElement);
   const controls = new OrbitControls(camera, renderer.domElement);
+  // na telefonie i tablecie palec w pionie przewija stronę, a w bok obraca mózg; w pełnym ekranie mózg bierze palec w całości
+  const waski = matchMedia('(max-width:999px)'), dotykSceny = () => { scena.style.touchAction = renderer.domElement.style.touchAction = waski.matches && !el.closest('.at-pelny') ? 'pan-y' : 'none'; };
+  dotykSceny(); waski.addEventListener('change', dotykSceny);
   controls.target.set(0, -17, 5);
   const T0 = controls.target.clone();
   // poniżej 1000 px płótno zajmuje całą ramkę, więc przybliżony mózg przechodzi pod suwakami zamiast urywać się w kwadracie; pasy suwaków
@@ -375,7 +378,7 @@ export async function mozg3d(el) {
       document.documentElement.classList.toggle('at-bez-przewijania', tak && nakladka);
       przyciskPelny.setAttribute('aria-pressed', String(tak));
       przyciskPelny.dataset.podpis = tak ? 'zamknij pełny ekran' : 'otwórz pełny ekran';
-      uspij(tak);
+      uspij(tak); dotykSceny();
     };
     const naNakladke = (tak) => { clearTimeout(czeka); nakladka = tak; pokaz(tak); };
     przyciskPelny.addEventListener('click', () => {

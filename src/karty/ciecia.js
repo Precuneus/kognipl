@@ -6,6 +6,7 @@
 // poziomy dla góry i dołu, strzałkowy dla lewej i prawej) pokazuje ścianę gałki przesuniętej ostatnio, przez ukryte pole, które czyta
 // `ziarno.js`. Działa też bez WebGL: wtedy tną się same przekroje.
 // t to położenie gałki liczone od pierwszego końca toru (góra, lewa, przód) do drugiego; gałka 0 stoi zawsze przed gałką 1.
+const TELEFON = matchMedia('(max-width:999px)');
 export function ciecia(siatka) {
   const glowny = siatka && siatka.querySelector('.at-glowny');
   if (!glowny) return;
@@ -104,17 +105,26 @@ export function ciecia(siatka) {
     // (przegląd 2026-11-16: przy obu gałkach na końcu toru chwyt za środek widocznej gałki niczego nie ruszał)
     let ciagnie = -1, start = 0;
     const PIKSEL = () => 1 / ((pion ? o.tor.clientHeight : o.tor.clientWidth) - 2 * ZAPAS);
-    o.tor.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      const t = tPod(e);
-      o.tor.setPointerCapture(e.pointerId);
-      e.preventDefault();
+    // na telefonie ten sam palec przewija stronę: pionowy tor rusza się dopiero za gałkę, a poziomy, kiedy palec pójdzie w bok, więc
+    // przewinięcie, które zaczęło się na torze, niczego nie tnie
+    let czeka = null;
+    const chwyc = (t) => {
       if ((o.t[1] - o.t[0]) / PIKSEL() < 18 && Math.abs(t - (o.t[0] + o.t[1]) / 2) / PIKSEL() < 14) { ciagnie = 2; start = t; return; }
       ciagnie = t <= o.t[0] ? 0 : t >= o.t[1] ? 1 : (t - o.t[0] < o.t[1] - t ? 0 : 1);
       o.gal[ciagnie].focus({ preventScroll: true });
       ustaw(o, ciagnie, t);
+    };
+    o.tor.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const t = tPod(e), palec = e.pointerType === 'touch' && TELEFON.matches;
+      if (palec && pion && !e.target.closest('.at-gal')) return;
+      o.tor.setPointerCapture(e.pointerId);
+      if (palec && !pion) { czeka = { t, x: e.clientX, y: e.clientY }; return; }
+      e.preventDefault();
+      chwyc(t);
     });
     o.tor.addEventListener('pointermove', (e) => {
+      if (czeka) { if (Math.abs(e.clientY - czeka.y) > 8) { czeka = null; return; } if (Math.abs(e.clientX - czeka.x) < 5) return; const { t } = czeka; czeka = null; chwyc(t); }
       if (ciagnie < 0) return;
       const t = tPod(e);
       if (ciagnie === 2) {
@@ -124,8 +134,8 @@ export function ciecia(siatka) {
       }
       ustaw(o, ciagnie, t);
     });
-    const pusc = () => { ciagnie = -1; };
-    o.tor.addEventListener('pointerup', pusc);
+    const pusc = () => { ciagnie = -1; czeka = null; };
+    o.tor.addEventListener('pointerup', () => { if (czeka) chwyc(czeka.t); pusc(); });
     o.tor.addEventListener('pointercancel', pusc);
     // klawiatura: strzałki o 1,5 mm, z Shiftem o 15 mm, Home i End do granic gałki
     o.gal.forEach((g, i) => g.addEventListener('keydown', (e) => {
