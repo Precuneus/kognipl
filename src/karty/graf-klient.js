@@ -1,5 +1,5 @@
 // Krajobraz wiki w przeglądarce: miejsca kart przychodzą z budowania w dwóch miarach, wzdłuż odległości od receptorów i w poprzek niej (graf.js),
-// a tu dostają piksele, żeby krajobraz wypełniał każdy ekran i żadna nazwa nie zachodziła na inną. Z daleka rodziny, z bliska karty z nazwami.
+// a tu dostają piksele, żeby krajobraz wypełniał każdy ekran i żadna nazwa nie zachodziła na inną. Całość stoi bez przybliżania; nazwy kart w rodzinie pokazuje jej wskazanie.
 // Na wysokim ekranie krajobraz staje pionowo, światło wchodzi od dołu.
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -16,21 +16,21 @@ export function graf(root) {
   if (!root) return;
   const G = JSON.parse(root.querySelector('#gw-dane').textContent), N = G.nodes;
   const BASE = G.base, INK = G.ink;   // kolory dyscyplin przychodzą z danymi, żeby skrypt nie ciągnął kart do przeglądarki
-  const svg = root.querySelector('.gw-svg'), tlo = root.querySelector('.gw-tlo'), tip = root.querySelector('.gw-tip'), nazwa = root.querySelector('.gw-nazwa');
+  const svg = root.querySelector('.gw-svg'), tlo = root.querySelector('.gw-tlo');
   // to, co się rusza, stoi w osobnym rysunku pod spodem, żeby przeglądarka nie malowała od nowa tysiąca nitek
   const pod = el('g', {}, tlo), world = el('g', {}, svg), hullG = el('g', {}, world), linkG = el('g', {}, world), nodeG = el('g', {}, world), labG = el('g', { class: 'gw-lab' }, svg), leadG = el('g', {}, labG);
 
   const jest = (r) => (n) => n.r === r, rdzen = jest('rdzen'), dysc = jest('dyscyplina'), znak = (n) => rdzen(n) || dysc(n);   // nazwa krainy albo drogi: karta bez komórki
   const staly = (n) => znak(n) || n.r === 'siec' || n.r === 'brama';
   const nb = N.map(() => []);
-  const lp = G.links.map(([a, b]) => { const p = el('path', { class: 'gw-l' }, linkG); p._a = a; p._b = b; nb[a].push(b); nb[b].push(a); p._hub = rdzen(N[a]) || rdzen(N[b]); return p; });
+  const lp = G.links.map(([a, b]) => { const p = el('path', { class: 'gw-l' }, linkG); p._a = a; p._b = b; nb[a].push(b); nb[b].push(a); p._hub = rdzen(N[a]) || rdzen(N[b]); if (p._hub) p.classList.add('gw-hub'); return p; });
   const hulls = G.fams.map((x) => el('circle', { class: 'gw-hull', fill: BASE[x.g], stroke: BASE[x.g] }, hullG));
   // karta jest neuronem: to samo ciało dla każdej i wypustka ku każdej karcie, z którą łączy ją link, więc liczbę połączeń widać w wypustkach
   // (design); sieci i bramy na drogach mają ciało większe, bo stoją na drodze jak kamienie milowe
   const duza = (n) => n.r === 'siec' || n.r === 'brama', SOMA = (n) => (duza(n) ? 5.6 : 3.3), WYP = (n) => (duza(n) ? 10 : 6.6);
   const circ = N.map((n) => { if (znak(n)) return null; const g = el('g', { class: 'gw-n' }, nodeG); el('circle', { r: SOMA(n) + WYP(n) * 0.7, class: 'gw-hit' }, g); n.wyp = el('path', { fill: INK[n.g], class: 'gw-wyp' }, g); el('circle', { r: SOMA(n), fill: INK[n.g] }, g); return g; });
 
-  // nazwa karty jest linkiem do jej karty (jego słowo, 2026-12-01: *the click on the name should also move to a given wiki card*); nazwa rodziny przybliża
+  // nazwa karty jest linkiem do jej karty (jego słowo, 2026-12-01: *the click on the name should also move to a given wiki card*); nazwa rodziny zapala jej karty
   const tag = (text, cls, href) => { const g = el(href ? 'a' : 'g', href ? { class: 'gw-tag ' + cls, href } : { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
     if (href) g.setAttribute('aria-label', text); const o = { g, r, t, text }; pisz(o, false); return o; };
   const zmierzWszystkie = () => { const W = [...T, ...F, nitW].filter(Boolean), b = W.map((o) => o.t.getBBox()); W.forEach((o, i) => mierz(o, b[i])); };
@@ -49,7 +49,7 @@ export function graf(root) {
   // brzeg lądu: u dla danego v, żeby bramy stały na linii receptorów
   const brzeg = (t) => { const c = Math.cos(t), s = Math.sin(t); return [0.5 + 0.53 * Math.sign(c) * Math.pow(Math.abs(c), 0.42) + 0.008 * Math.sin(5 * t), 1.02 * Math.sign(s) * Math.pow(Math.abs(s), 0.62) + 0.02 * Math.sin(3 * t + 1)]; };
   const zderza = (a, b, m = 1.5) => Math.abs(a.x - b.x) * 2 < a.w + b.w + 2 * m && Math.abs(a.y - b.y) * 2 < a.h + b.h + 2 * m;
-  const kon = () => (VW < 900 ? [] : [{ x: VW - 38, y: VH - 62, w: 60, h: 100 }]).concat(szeroko ? [{ x: Math.max(24, (VW - 1168) / 2 + 24) + 170, y: 24, w: 344, h: 46 }] : []);   // przyciski, pole szukania
+  const kon = () => (szeroko ? [{ x: Math.max(24, (VW - 1168) / 2 + 24) + 170, y: 24, w: 344, h: 46 }] : []);   // pole szukania
   // część krajobrazu, którą widać na ekranie: na telefonie krajobraz jest wyższy od ekranu, a pasek ciasteczka zakrywa dół
   const okno = () => { const b = svg.getBoundingClientRect(), pasek = document.querySelector('.zgoda'), vv = window.visualViewport, d = Math.min(pasek && pasek.offsetHeight ? pasek.getBoundingClientRect().top : innerHeight, vv ? vv.offsetTop + vv.height : innerHeight); const g = Math.max(0, -b.top), dol = Math.min(VH, d - b.top); return dol - g > 120 ? [g, dol] : [0, VH]; };
 
@@ -60,10 +60,10 @@ export function graf(root) {
     [...T, ...F].forEach((t) => { if (t) t.g.style.display = ''; }); zmierzWszystkie(); const gest = VW < 1360 ? 0.88 : 1;
     let M, lad, ziemia, fiz, soc;
     if (!pion) { const l = zakres(120, VW * 0.135, 205), p = zakres(120, VW * 0.155, 235), gh = zakres(126, VH * 0.235, 210), y0 = szeroko ? 58 : 34, y1 = VH - gh - 6;
-      lad = [l, y0, VW - p, y1]; ziemia = [8, y1 + 16, VW - 74, VH - 6]; fiz = [6, y0 + 4, l - 12, y1 - 4]; soc = [VW - p + 12, y0 - 20, VW - 6, y1 - 4];
+      lad = [l, y0, VW - p, y1]; ziemia = [8, y1 + 16, VW - 8, VH - 6]; fiz = [6, y0 + 4, l - 12, y1 - 4]; soc = [VW - p + 12, y0 - 20, VW - 6, y1 - 4];
       const yc = (y0 + y1) / 2, hh = (y1 - y0) / 2; M = ([u, v]) => [l + (VW - p - l) * u, yc + hh * v]; }
     else { const g = zakres(108, VW * 0.26, 190), s = zakres(74, VH * 0.12, 150), f = zakres(84, VH * 0.15, 130);
-      lad = [6, s, VW - g, VH - f]; ziemia = [VW - g + 6, s, VW - 4, VH - 118]; fiz = [6, VH - f + 12, VW - 70, VH - 4]; soc = [6, 26, VW - 6, s - 8];
+      lad = [6, s, VW - g, VH - f]; ziemia = [VW - g + 6, s, VW - 4, VH - 118]; fiz = [6, VH - f + 12, VW - 6, VH - 4]; soc = [6, 26, VW - 6, s - 8];
       const xc = (lad[0] + lad[2]) / 2, hw = (lad[2] - lad[0]) / 2; M = ([u, v]) => [xc + hw * v, VH - f - (VH - f - s) * u]; }
     Object.assign(kraina, { 0: soc, 1: lad, 2: ziemia, 3: fiz, 4: lad });
     const K = Array.from({ length: 72 }, (_, i) => brzeg((i / 72) * 2 * Math.PI)), naBrzegu = (v) => { let best = K[0], bd = 9; K.forEach((q) => { const d = Math.abs(q[1] - v); if (q[0] < 0.2 && d < bd) { bd = d; best = q; } }); return best; };
@@ -187,24 +187,17 @@ export function graf(root) {
     if (!L) return;
     const k = Z.k, rk = 1 / Math.sqrt(k), mx = `matrix(${k},0,0,${k},${Z.x},${Z.y})`; world.setAttribute('transform', mx); pod.setAttribute('transform', mx); groty.forEach(([g, m]) => g.setAttribute('transform', `${m} scale(${f2(rk)})`));
     circ.forEach((c, i) => c && c.setAttribute('transform', `translate(${f2(N[i].x)},${f2(N[i].y)}) scale(${rk})`));
-    // z daleka nitki są tłem, z bliska wyraźne są te między kartami w kadrze; najechanie pokazuje je w całości
-    const inV = (n) => { const X = sx(n.x), Y = sy(n.y); return X > 0 && X < VW && Y > 0 && Y < VH; }, lo = zakres(0.055, 0.055 + (k - 1.2) * 0.14, 0.3);
-    lp.forEach((p) => { p.style.strokeOpacity = p._hub ? 0 : (inV(N[p._a]) && inV(N[p._b]) ? lo : lo * 0.3); });
-    root.classList.toggle('gw-blisko', k > 1.01);
-    if (lit >= 0 && !klaw) { nazwij([lit].concat(nb[lit].slice().sort((a, b) => N[b].deg - N[a].deg)).slice(0, 34), lit); if (!tip.hidden) place(); return; }
+    if (lit >= 0 && !klaw) { nazwij([lit].concat(nb[lit].slice().sort((a, b) => N[b].deg - N[a].deg)).slice(0, 40), lit); return; }
     if (rodz >= 0) { nazwij(G.fams[rodz].w, -1, rodz); return; }
     if (szuk && (szuk.lista.length || szuk.akt >= 0)) { nazwij((szuk.akt >= 0 ? [szuk.akt] : []).concat(szuk.lista.filter((i) => i !== szuk.akt)), szuk.akt); return; }
     T.forEach((t) => t.g.classList.toggle('gw-wsk', lit >= 0 && t.i === lit)); kadr = k + '|' + Z.x + '|' + Z.y;
     const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie));
-    const far = k < 2.1, proba = (t, X, Y, warianty) => { for (const [dx, dy] of warianty) { t.x = X + dx; t.y = Y + dy; if (wKadrze(t) && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return true; } } pokaz(t, false); return false; };
-    // z daleka nazwa rodziny pod jej tkanką, z bliska nad nią jak nagłówek; rodzina nazwana jak jedna z jej kart zostawia z bliska słowo karcie
+    const proba = (t, X, Y, warianty) => { for (const [dx, dy] of warianty) { t.x = X + dx; t.y = Y + dy; if (wKadrze(t) && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return true; } } pokaz(t, false); return false; };
+    // nazwa rodziny pod jej tkanką
     G.fams.forEach((x, i) => { const t = F[i]; if (!t) return; const X = sx(x.poz.x), Y = sy(x.poz.y), r = x.poz.r * k;
-      if (far) { if (x.poz.obok) { if (proba(t, X, Y, [x.poz.obok])) smycz(t, X, Y, r); } else if (!x.poz.naz && k < 1.3) pokaz(t, false); else proba(t, X, Y, [[0, r + 1 + t.h / 2]]); }
-      else if (x.m.some((j) => N[j].h === x.f)) pokaz(t, false); else proba(t, X, Y, [[0, -(r + 14)], [0, r + 14]]); });
-    if (lit >= 0 && !tip.hidden) place();
-    wgStopnia.forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y), r = n.R * Math.sqrt(k); if (X < 0 || X > VW || Y < 0 || Y > VH) { pokaz(t, false); return; }
-      const sam = n.naz !== undefined && (n.r === 'dziedzina' || n.naz); if (far && !sam) { pokaz(t, false); return; }
-      proba(t, X, Y, far ? [[0, 6 * Math.sqrt(k) + 1 + t.h / 2]] : [[0, r + 11], [0, -(r + 11)], [r + 6 + t.w / 2, 0], [-(r + 6 + t.w / 2), 0]]); });
+      if (x.poz.obok) { if (proba(t, X, Y, [x.poz.obok])) smycz(t, X, Y, r); } else if (!x.poz.naz) pokaz(t, false); else proba(t, X, Y, [[0, r + 1 + t.h / 2]]); });
+    wgStopnia.forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y); if (X < 0 || X > VW || Y < 0 || Y > VH || !(n.naz !== undefined && (n.r === 'dziedzina' || n.naz))) { pokaz(t, false); return; }
+      proba(t, X, Y, [[0, 6 * Math.sqrt(k) + 1 + t.h / 2]]); });
   }
   // wskazana karta i jej sąsiedzi, albo karty znalezione w szukaniu, dostają nazwy, a reszta nazw gaśnie; znaki mapy zostają w cieniu
   let kadr = '';
@@ -220,6 +213,10 @@ export function graf(root) {
       const byla = byly.get(i) || (staly(n) && t.ok ? [t.x, t.y] : null); if (byla) { [t.x, t.y] = byla; if (wKadrze(t) && !placed.some((q) => q.i !== i && zderza(q, t, 1))) { placed.push(t); pokaz(t, true); smycz(t, X, Y); return; } }
       for (const m of [1, 1.8, 2.7]) for (const [dx, dy] of [[0, r + 12], [0, -(r + 12)], [r + 8 + t.w / 2, 0], [-(r + 8 + t.w / 2), 0], [t.w * 0.45, r + 14], [-t.w * 0.45, r + 14], [t.w * 0.45, -(r + 14)], [-t.w * 0.45, -(r + 14)]]) {
         t.x = zakres(wciecie + t.w / 2 + 4, X + dx * (dy ? 1 : m), VW - t.w / 2 - 4); t.y = Y + dy * m; if (!wKadrze(t) || placed.some((q) => q.i !== i && zderza(q, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
+      // w gęstej rodzinie nazwa odchodzi dalej od jej środka, po promieniu, na którym stoi komórka, z linią do niej
+      const sr = ro >= 0 ? [sx(G.fams[ro].poz.x), sy(G.fams[ro].poz.y)] : gl >= 0 ? [sx(N[gl].x), sy(N[gl].y)] : [X, Y], kat0 = Math.atan2(Y - sr[1], X - sr[0]);
+      for (let d = 36; d < 330; d += 14) for (let q = 0; q < 23; q++) { const kat = kat0 + (q % 2 ? 1 : -1) * Math.ceil(q / 2) * 0.14 * (d < 90 ? 1.6 : 1);
+        t.x = zakres(wciecie + t.w / 2 + 4, X + Math.cos(kat) * (d + t.w * 0.35), VW - t.w / 2 - 4); t.y = Y + Math.sin(kat) * d; if (!wKadrze(t) || placed.some((p) => p.i !== i && zderza(p, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
       pokaz(t, false); });
     N.forEach((n, i) => { if (staly(n) && !wsrod.has(i)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie) && !placed.some((q) => q !== T[i] && zderza(q, T[i], 1)), true); });
     if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie) && !placed.some((q) => zderza(q, nitW, 1)), true);
@@ -228,7 +225,7 @@ export function graf(root) {
   // ---------- szukanie w wiki ----------
   // znalezione karty świecą ze swoimi nazwami i z połączeniami między sobą, wskazana na liście ze wszystkimi swoimi połączeniami; na szerokim
   // ekranie krajobraz odsuwa się od listy, a po zamknięciu wraca na miejsce
-  let szuk = null, wciecie = 0, dolListy = 0, odsuniety = false, lit = -1, rodz = -1, jedzie = false, klaw = false, pin = -1, podDymkiem = null, typ = 'mouse', cel = null, pudloListy = null;
+  let szuk = null, wciecie = 0, dolListy = 0, odsuniety = false, lit = -1, rodz = -1, trzyma = -1, jedzie = false, klaw = false, pin = -1, podDymkiem = null, typ = 'mouse', pudloListy = null;
   const poAdresie = new Map(N.map((n, i) => [n.u, i]));
   const zapalone = (s, nitka) => { circ.forEach((c, j) => c && c.classList.toggle('on', s.has(j))); lp.forEach((p) => p.classList.toggle('on', nitka(p))); };
   const zapalZnalezione = () => { const s = new Set(szuk.lista), a = szuk.akt; if (a >= 0) nb[a].forEach((j) => s.add(j)); root.classList.toggle('gw-dim', szuk.lista.length > 0 || a >= 0);
@@ -242,54 +239,35 @@ export function graf(root) {
   const szukanie = {
     miejsce(pudlo) { if (pin >= 0) hide(); szuk = szuk || { lista: [], zbior: new Set(), akt: -1 }; pudloListy = pudlo; zmierz(); if (wciecie) obokListy(false); else draw(); },
     swiec(adresy, akt) { const l = adresy.map((u) => poAdresie.get(u)).filter((i) => i !== undefined), a = poAdresie.has(akt) ? poAdresie.get(akt) : -1; szuk = { lista: l, zbior: new Set(l), akt: a }; if (lit < 0) zapalZnalezione(); if (pudloListy && !wciecie && VW < 900) podLista(); else draw(); },
-    zgas() { szuk = null; wciecie = 0; dolListy = 0; hide(); if (odsuniety) { odsuniety = false; home(); } else draw(); },
+    zgas() { szuk = null; wciecie = 0; dolListy = 0; hide(); if (odsuniety) { odsuniety = false; go({ k: 1, x: 0, y: 0 }); } else draw(); },
   };
 
-  // ---------- przybliżanie ----------
+  // ---------- krajobraz odsuwa się od listy szukania i wraca ----------
+  // poza tym stoi w miejscu: bez przybliżania i przesuwania (jego słowa, 2026-12-24: *remove the zooming*)
   let anim = 0;
-  function go(to) { if (pin >= 0) hide(); cancelAnimationFrame(anim); const from = { ...Z }; if (cicho()) { Z = to; draw(); return; } jedzie = true; cel = to;
+  function go(to) { if (pin >= 0) hide(); cancelAnimationFrame(anim); const from = { ...Z }; if (cicho()) { Z = to; draw(); return; } jedzie = true;
     const t0 = performance.now(), ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const step = (now) => { const t = Math.min(1, (now - t0) / 600), e = ease(t); Z = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; draw(); if (t < 1) anim = requestAnimationFrame(step); else { jedzie = false; cel = null; } };
+    const step = (now) => { const t = zakres(0, (now - t0) / 600, 1), e = ease(t); Z = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; draw(); if (t < 1) anim = requestAnimationFrame(step); else jedzie = false; };
     anim = requestAnimationFrame(step); }
-  const zoomAt = (f, px, py, now) => { const od = !now && cel ? cel : Z, k = zakres(wciecie ? 0.4 : 1, od.k * f, 9), r = k / od.k, to = k === 1 ? { k, x: 0, y: 0 } : { k, x: px - (px - od.x) * r, y: py - (py - od.y) * r }; if (now) { if (pin >= 0) hide(); cancelAnimationFrame(anim); jedzie = false; cel = null; Z = to; draw(); } else go(to); };
-  const home = () => (wciecie && szuk ? obokListy(false) : go({ k: 1, x: 0, y: 0 }));   // obok listy szukania całość jest mniejsza
-  const focus = (i) => { const p = G.fams[i].poz, [g, d] = okno(), k = zakres(2.4, 0.37 * Math.min(VW, d - g) / p.r, 8); go({ k, x: VW / 2 - p.x * k, y: (g + d) / 2 - p.y * k }); };
-  const pt = (e) => { const b = svg.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  // kółko z Ctrl albo szczypnięcie gładzika przybliża; samo kółko przewija stronę dalej. Krok jak w d3-zoom, jedno zdarzenie zmienia przybliżenie najwyżej dwukrotnie
-  svg.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const [x, y] = pt(e), d = -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey ? 10 : 1); zoomAt(zakres(0.5, Math.pow(2, d), 2), x, y, true); }, { passive: false });
-  const ptrs = new Map(); let gs = 1, moved = false, pinch = 0;
-  svg.addEventListener('gesturestart', (e) => { e.preventDefault(); gs = 1; });
-  // na iPhonie szczypnięcie przychodzi też jako dwa wskaźniki; wtedy przybliża tylko obsługa wskaźników
-  svg.addEventListener('gesturechange', (e) => { e.preventDefault(); if (ptrs.size >= 2) { gs = e.scale; return; } const [x, y] = pt(e); zoomAt(e.scale / gs, x, y, true); gs = e.scale; });
-  // przeciąganie przesuwa widok, dwa palce przybliżają; kliknięcie bez ruchu działa jak kliknięcie
-  svg.addEventListener('pointerdown', (e) => { typ = e.pointerType || 'mouse'; ptrs.set(e.pointerId, pt(e)); moved = false; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
-  svg.addEventListener('pointermove', (e) => { if (!ptrs.has(e.pointerId)) return; if (e.pointerType === 'mouse' && !e.buttons) { ptrs.delete(e.pointerId); return; } const p = pt(e), q = ptrs.get(e.pointerId);
-    if (ptrs.size === 2) { ptrs.set(e.pointerId, p); const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, true); pinch = d; moved = true; return; }
-    const dx = p[0] - q[0], dy = p[1] - q[1]; if (!moved && Math.hypot(dx, dy) < 4) return; if (Z.k <= 1.01) return;   // z daleka widać wszystko, więc nie ma czego przesuwać
-    if (pin >= 0) hide(); moved = true; svg.setPointerCapture(e.pointerId); Z = { ...Z, x: Z.x + dx, y: Z.y + dy }; ptrs.set(e.pointerId, p); draw(); });
-  const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; };
-  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('pointerdown', (e) => { typ = e.pointerType || 'mouse'; });
 
   // ---------- wskazanie: karta, jej sąsiedzi i zdanie na nitce ----------
-  // najechanie zapala kartę i jej sąsiadów z nazwami; przejście na sąsiada pokazuje zdanie, które łączy obie karty, a światło zostaje przy
-  // pierwszej. Kliknięcie otwiera przy kursorze dymek z opisem i przyciskiem do karty (jego słowa, 2026-12-23: *clicking on a term should open
-  // a bubble next to the cursor, opening a card should be in the bubble*); drugie kliknięcie w to samo, kliknięcie obok, × i Esc go zamykają
-  let druga = -1, tZap = 0, tGas = 0, tDym = 0, nitki = null;
+  // najechanie zapala kartę, jej sąsiadów i ich nazwy, a na sąsiedzie nitkę do niego, i nie otwiera niczego. Dymek otwiera kliknięcie, przy
+  // kursorze, z opisem i przyciskiem do karty, i zostaje do następnego (jego słowa, 2026-12-23: *clicking on a term should open a bubble next
+  // to the cursor, opening a card should be in the bubble*, 2026-12-24: *remove the bubbles after hover. ONLY after click*); drugie kliknięcie
+  // w to samo, kliknięcie obok, × i Esc go zamykają
+  let druga = -1, tZap = 0, tGas = 0, nitki = null;
   const td = root.querySelector('.gw-td'), tdA = td.querySelector('.td-a'), tdL = td.querySelector('.gw-lacz');
   const wezNitki = () => (nitki = nitki || fetch('/wiki/nitki.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { nitki = null; return null; }));
-  const dymek = (tytul, tresc) => { tip.textContent = ''; const b = document.createElement('b'); b.textContent = tytul; tip.appendChild(b); if (tresc) { const s = document.createElement('span'); if (typeof tresc === 'string') s.textContent = tresc; else zlote(s, tresc); tip.appendChild(s); } tip.classList.toggle('gw-zd', druga >= 0); tip.hidden = false; place(); };
-  const bezZdania = () => { druga = -1; lp.forEach((p) => p.classList.remove('gw-ta')); };
-  const show = (i, zKlawisza = false) => { klaw = zKlawisza; clearTimeout(tZap); clearTimeout(tGas); wezNitki(); zgasRodz(); lit = i; bezZdania(); root.classList.add('gw-dim'); const s = new Set(nb[i].concat(i)); zapalone(s, (p) => (p._a === i || p._b === i) && (!p._hub || rdzen(N[i]))); tip.hidden = true; draw(); };
+  const bezNitki = () => { druga = -1; lp.forEach((p) => p.classList.remove('gw-ta')); };
+  const show = (i, zKlawisza = false) => { klaw = zKlawisza; clearTimeout(tZap); clearTimeout(tGas); wezNitki(); zgasRodz(); trzyma = -1; lit = i; bezNitki(); root.classList.add('gw-dim'); const s = new Set(nb[i].concat(i)); zapalone(s, (p) => (p._a === i || p._b === i) && (!p._hub || rdzen(N[i]))); draw(); };
   const zdanieMiedzy = (D, a, j) => D && ((D[N[a].id] || {})[N[j].id] || (D[N[j].id] || {})[N[a].id]);
   const czesci = (z) => { const m = /^([^\u0001]*)\u0001([^\u0002]*)\u0002([\s\S]*)$/.exec(z); return m ? [[m[1]], [m[2], 1], [m[3]]] : [[z]]; };
   const zlote = (e, cz) => { e.textContent = ''; cz.forEach(([t, zl]) => { if (!zl) { e.append(t); return; } const i = document.createElement('i'); i.textContent = t; e.appendChild(i); }); };
   const krotko = (s) => { const m = /^(?:[^.!?]|[.!?](?!\s+[„A-ZĄĆĘŁŃÓŚŹŻ]|$))+[.!?]/.exec(s); return m && m[0].length >= 60 ? m[0] : s; };
-  const zamknijDymek = () => { clearTimeout(tDym); pin = -1; podDymkiem = null; td.hidden = true; };
-  // mysz schodzi z karty i z dymka: dymek znika po chwili, która wystarcza, żeby dojść do przycisku (jego słowa, 2026-12-24: *remove the bubble
-  // after hovering*); światło gaśnie potem jak po każdym najechaniu
-  const odchodzi = (ms) => { if (pin < 0 || klaw) return; clearTimeout(tDym); tDym = setTimeout(() => { zamknijDymek(); if (druga < 0) { clearTimeout(tGas); tGas = setTimeout(hide, 250); } }, ms); };
-  // dymek ma wygląd dymka terminu z kart (TerminDymek.astro); na dotyku, gdzie nie ma najechania, niesie też zdanie łączące z kartą zapaloną przed nim
-  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = krotko(n.d || ''); tdA.href = n.u; tdL.hidden = true; td.hidden = false; nazwa.hidden = true;
+  const zamknijDymek = () => { pin = -1; podDymkiem = null; td.hidden = true; };
+  // dymek ma wygląd dymka terminu z kart (TerminDymek.astro); otwarty na sąsiedzie zapalonej karty niesie też zdanie, które łączy obie
+  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = krotko(n.d || ''); tdA.href = n.u; tdL.hidden = true; td.hidden = false;
     const ustaw = () => { const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top, [g, d] = okno(), w = td.offsetWidth, h = td.offsetHeight, on = [i].concat(nb[i]).filter((j) => !rdzen(N[j])), X = sx(n.x), Y = sy(n.y);
       // miejsce przy kursorze, w którym dymek nie zakrywa zapalonych kart ani ich nazw; gdy tuż obok wszystko zajęte, odsuwa się o krok
       const pokrywa = (l, t, o, m = 5) => Math.max(0, Math.min(l + w + m, o.x + o.w / 2) - Math.max(l - m, o.x - o.w / 2)) * Math.max(0, Math.min(t + h + m, o.y + o.h / 2) - Math.max(t - m, o.y - o.h / 2));
@@ -305,64 +283,38 @@ export function graf(root) {
     if (zKarty >= 0) wezNitki().then((D) => { const z = pin === i && zdanieMiedzy(D, zKarty, i); if (!z) return; zlote(tdL, czesci(z)); tdL.hidden = false; ustaw(); }); };
   const zgasRodz = () => { if (rodz < 0) return; hulls[rodz].classList.remove('on'); if (F[rodz]) F[rodz].g.classList.remove('on'); rodz = -1; };
   // rodzina pod kursorem zapala wszystkie swoje karty, także te, które stoją przy innej swojej rodzinie, tak jak wymienia je indeks
-  const showRodz = (i) => { if (Z.k >= 2.1 || jedzie) return; clearTimeout(tZap); clearTimeout(tGas); zgasRodz(); lit = -1; klaw = false; bezZdania(); tip.hidden = true; nazwa.hidden = true; rodz = i; const s = new Set(G.fams[i].w); root.classList.add('gw-dim'); hulls[i].classList.add('on'); if (F[i]) F[i].g.classList.add('on'); zapalone(s, (p) => !p._hub && s.has(p._a) && s.has(p._b)); draw(); };
-  const wejdzR = (i) => { if (pin >= 0) return; clearTimeout(tGas); if (rodz === i || jedzie || Z.k >= 2.1) return; clearTimeout(tZap); tZap = setTimeout(() => showRodz(i), lit < 0 && rodz < 0 ? 60 : 170); };
-  const hide = () => { clearTimeout(tZap); clearTimeout(tGas); const bylo = lit >= 0 || root.classList.contains('gw-dim'); zamknijDymek(); zgasRodz(); lit = -1; klaw = false; bezZdania(); root.classList.remove('gw-dim'); zapalone(new Set(), () => false); tip.hidden = true; nazwa.hidden = true; if (szuk) zapalZnalezione(); if (bylo) draw(); };
-  const zdanie = (j) => { if (druga === j) return; bezZdania(); druga = j; const a = lit; lp.forEach((p) => p.classList.toggle('gw-ta', (p._a === a && p._b === j) || (p._a === j && p._b === a)));
-    wezNitki().then((D) => { if (lit !== a || druga !== j) return; const z = zdanieMiedzy(D, a, j); if (z) dymek(N[a].h + ' i ' + N[j].h, czesci(z)); else dymek(N[j].h, N[j].d); }); };
-  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (pin >= 0) { if (pin === i) clearTimeout(tDym); else odchodzi(450); } if (lit === i) { bezZdania(); tip.hidden = true; return; } if (pin >= 0 && !nb[pin].includes(i)) { tZap = setTimeout(() => { zamknijDymek(); show(i); }, 600); return; } if (lit >= 0 && nb[lit].includes(i)) { zdanie(i); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : 170); };
-  const wyjdz = () => { clearTimeout(tZap); nazwa.hidden = true; clearTimeout(tGas); if (pin >= 0) { odchodzi(650); if (druga >= 0) tGas = setTimeout(() => { bezZdania(); tip.hidden = true; }, 700); } else if (lit >= 0 || rodz >= 0) tGas = setTimeout(hide, 700); };   // otwarty dymek zostawia światło, dopóki sam nie zniknie
-  // nazwa karty przy kursorze nad jej komórką, obok dymku w rogu (jego słowo, 2026-12-02: *keep it but add also a label with the name at the cursor's position*);
-  // zapalona karta ma nazwę obok siebie, więc przy kursorze stoi tylko nazwa, której na mapie nie widać
-  const przyKursorze = (e, i, slowa) => { if (!e || e.clientX === undefined || (!slowa && T[i].widac)) { nazwa.hidden = true; return; } if (slowa || nazwa._i !== i) { nazwa.textContent = slowa || N[i].h; nazwa._i = i; } nazwa.hidden = false;
-    const b = root.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, w = nazwa.offsetWidth, h = nazwa.offsetHeight, nad = e.pointerType === 'touch' || y + 18 + h > b.height - 8;
-    nazwa.style.left = (x + 14 + w > b.width - 8 ? Math.max(8, x - 14 - w) : x + 14) + 'px'; nazwa.style.top = Math.max(8, nad ? y - h - 18 : y + 18) + 'px'; };
-  // dymek stoi w rogu grafu, który najmniej go zakrywa, i zostaje w nim od karty do karty; przechodzi do innego rogu tylko wtedy, gdy ten
-  // zakryłby wskazaną kartę, jej nitki albo nazwy (jego słowo, 2026-12-02: dymek ma mniej zakrywać graf)
-  let rog = -1;
-  const place = () => { if (lit < 0) return; const n = N[lit], X = sx(n.x), Y = sy(n.y), rr = 14, w = tip.offsetWidth, h = tip.offsetHeight, pts = N.map((m) => [sx(m.x), sy(m.y)]), on = new Set(nb[lit]), litP = [];
-    on.forEach((j) => { if (rdzen(N[j])) return; for (let u = 0.12; u < 1; u += 0.12) litP.push([X + (pts[j][0] - X) * u, Y + (pts[j][1] - Y) * u]); litP.push(pts[j]); });
-    const tags = T.map((t) => [t, t.i === lit || on.has(t.i) ? 60 : 6]).filter(([t]) => t.widac);
-    const [gora, dol] = okno(), rogi = [[8, szeroko ? 56 : gora + 8], [VW - w - 8, gora + (szeroko ? 46 : 8)], [8, dol - h - 8], [VW - w - (VW < 900 ? 8 : 84), dol - h - 8]];   // prawy dolny róg zajmują przyciski + i −, a lewy górny pole szukania
-    if (druga >= 0) { const A = N[lit], B = N[druga], p = [sx(B.x), sy(B.y)], s = [(X + p[0]) / 2, (Y + p[1]) / 2];   // zdanie szuka miejsca obok sąsiada i obok środka nitki
-      [p, s].forEach(([a, c]) => [26, 60, 110].forEach((d) => rogi.push([a + d, c - h / 2], [a - d - w, c - h / 2], [a - w / 2, c + d], [a - w / 2, c - d - h], [a + d, c + d * 0.6], [a - d - w, c + d * 0.6], [a + d, c - d * 0.6 - h], [a - d - w, c - d * 0.6 - h]))); }
-    let best = Infinity, wyb = 0;
-    rogi.forEach(([l, t], q) => { l = Math.max(8, l); t = Math.max(8, t); const r = l + w, b = t + h, inR = (p) => p[0] > l - 4 && p[0] < r + 4 && p[1] > t - 4 && p[1] < b + 4; let c = X > l - rr - 6 && X < r + rr + 6 && Y > t - rr - 6 && Y < b + rr + 6 ? 1000 : 0;
-      if (q > 3) c -= 60; if (q > 3 && (l !== rogi[q][0] || t !== rogi[q][1] || l + w > VW - 4 || t + h > VH - 4)) c += 4000; if (t + h > dol || t < gora) c += 900;
-      litP.forEach((p) => { if (inR(p)) c += 12; });
-      tags.forEach(([g, wg]) => { const ox = Math.min(r, g.x + g.w / 2) - Math.max(l, g.x - g.w / 2), oy = Math.min(b, g.y + g.h / 2) - Math.max(t, g.y - g.h / 2); if (ox > 0 && oy > 0) c += wg * ox * oy / (g.w * g.h); });
-      if (pin >= 0) { const x0 = td.offsetLeft, y0 = td.offsetTop - (svg.getBoundingClientRect().top - root.getBoundingClientRect().top); if (l < x0 + td.offsetWidth + 6 && r > x0 - 6 && t < y0 + td.offsetHeight + 6 && b > y0 - 6) c += 6000; }
-      kon().forEach((k) => { if (Math.abs(l + w / 2 - k.x) * 2 < w + k.w && Math.abs(t + h / 2 - k.y) * 2 < h + k.h) c += 3000; });
-      if (wciecie && l < wciecie) c += 5000; if (q < 4 && q !== rog) c += 12; if (c < best) { best = c; wyb = q; } });
-    if (wyb < 4) rog = wyb; const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top; tip.style.left = Math.max(8, rogi[wyb][0]) + 'px'; tip.style.top = Math.max(8, rogi[wyb][1]) + nad + 'px'; };
+  const showRodz = (i) => { if (jedzie) return; clearTimeout(tZap); clearTimeout(tGas); zgasRodz(); lit = -1; klaw = false; bezNitki(); rodz = i; const s = new Set(G.fams[i].w); root.classList.add('gw-dim'); hulls[i].classList.add('on'); if (F[i]) F[i].g.classList.add('on'); zapalone(s, (p) => !p._hub && s.has(p._a) && s.has(p._b)); draw(); };
+  const wejdzR = (i) => { if (pin >= 0 || trzyma >= 0) return; clearTimeout(tGas); if (rodz === i || jedzie) return; clearTimeout(tZap); tZap = setTimeout(() => showRodz(i), lit < 0 && rodz < 0 ? 60 : 170); };
+  const hide = () => { clearTimeout(tZap); clearTimeout(tGas); const bylo = lit >= 0 || root.classList.contains('gw-dim'); zamknijDymek(); zgasRodz(); trzyma = -1; lit = -1; klaw = false; bezNitki(); root.classList.remove('gw-dim'); zapalone(new Set(), () => false); if (szuk) zapalZnalezione(); if (bylo) draw(); };
+  const nitka = (j) => { if (druga === j) return; bezNitki(); druga = j; const a = lit; lp.forEach((p) => p.classList.toggle('gw-ta', (p._a === a && p._b === j) || (p._a === j && p._b === a))); };
+  // otwarty dymek i rodzina zapalona kliknięciem zostają, dokądkolwiek pójdzie mysz
+  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (trzyma >= 0) return; if (lit === i) { bezNitki(); return; } if (lit >= 0 && nb[lit].includes(i)) { nitka(i); return; } if (pin >= 0) { bezNitki(); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : 170); };
+  const wyjdz = () => { clearTimeout(tZap); clearTimeout(tGas); if (pin >= 0) bezNitki(); else if (trzyma < 0 && (lit >= 0 || rodz >= 0)) tGas = setTimeout(hide, 700); };
   const licz = (i) => (window._paq = window._paq || []).push(['trackEvent', 'Wiki', 'Graf', N[i].u]);
   const dotyk = (e) => (e.pointerType || typ) === 'touch';   // starsze Safari nie podaje przy kliknięciu, czym je zrobiono
   const rodzinaKarty = N.map((n, i) => G.fams.findIndex((x) => x.m.length > 1 && x.m.includes(i)));
-  const klik = (e, i) => { if (pin === i) { hide(); return; } const b = svg.getBoundingClientRect(), klawisz = e.detail === 0 && !e.clientX, r = T[i].g.getBoundingClientRect(), z = dotyk(e) && lit >= 0 && lit !== i && nb[lit].includes(i) ? lit : -1;
+  const klik = (e, i) => { if (pin === i) { hide(); return; } const b = svg.getBoundingClientRect(), klawisz = e.detail === 0 && !e.clientX, r = T[i].g.getBoundingClientRect(), z = lit >= 0 && lit !== i && nb[lit].includes(i) ? lit : -1;
     otworzDymek(i, (klawisz ? r.left + r.width / 2 : e.clientX) - b.left, (klawisz ? r.bottom : e.clientY) - b.top, klawisz, z); };
+  const trzymaj = (i) => { if (pin >= 0) hide(); showRodz(i); if (rodz === i) trzyma = i; };
   N.forEach((n, i) => {
     const t = T[i].g;
     t.addEventListener('pointerenter', (e) => { if (!dotyk(e)) wejdz(i); }); t.addEventListener('pointerleave', (e) => { if (!dotyk(e)) wyjdz(); });
     t.addEventListener('focus', () => { if (t.matches(':focus-visible')) show(i, true); }); t.addEventListener('blur', (e) => { if (klaw && !(e.relatedTarget && (labG.contains(e.relatedTarget) || td.contains(e.relatedTarget)))) hide(); });
     // Ctrl, ⌘ i środkowy przycisk otwierają kartę w nowej karcie przeglądarki, jak każdy odnośnik
-    t.addEventListener('click', (e) => { e.stopPropagation(); if (moved) { e.preventDefault(); return; } if (e.metaKey || e.ctrlKey || e.shiftKey) { licz(i); return; } e.preventDefault(); klik(e, i); });
+    t.addEventListener('click', (e) => { e.stopPropagation(); if (e.metaKey || e.ctrlKey || e.shiftKey) { licz(i); return; } e.preventDefault(); klik(e, i); });
     const c = circ[i]; if (!c) return;
-    c.addEventListener('pointerenter', (e) => { if (!dotyk(e)) { wejdz(i); przyKursorze(e, i); } }); c.addEventListener('pointermove', (e) => { if (!dotyk(e)) przyKursorze(e, i); }); c.addEventListener('pointerleave', (e) => { if (!dotyk(e)) wyjdz(); });
-    c.addEventListener('click', (e) => { e.stopPropagation(); if (moved) return; const f = rodzinaKarty[i]; if (dotyk(e) && f >= 0 && Z.k < 2.1 && rodz !== f && lit !== i && !(lit >= 0 && nb[lit].includes(i))) { showRodz(f); return; } klik(e, i); });
+    c.addEventListener('pointerenter', (e) => { if (!dotyk(e)) wejdz(i); }); c.addEventListener('pointerleave', (e) => { if (!dotyk(e)) wyjdz(); });
+    c.addEventListener('click', (e) => { e.stopPropagation(); const f = rodzinaKarty[i]; if (dotyk(e) && f >= 0 && rodz !== f && lit !== i && !(lit >= 0 && nb[lit].includes(i))) { trzymaj(f); return; } klik(e, i); });
   });
   td.querySelector('.td-x').addEventListener('click', () => { const i = pin, k = klaw; hide(); if (k && i >= 0) T[i].g.focus(); });
   tdA.addEventListener('click', () => { if (pin >= 0) licz(pin); });
-  td.addEventListener('pointerenter', () => { clearTimeout(tGas); clearTimeout(tDym); clearTimeout(tZap); });
-  td.addEventListener('pointerleave', (e) => { if (!dotyk(e)) odchodzi(350); });
   td.addEventListener('focusout', (e) => { if (klaw && e.relatedTarget && !td.contains(e.relatedTarget)) hide(); });
-  // klik w rodzinę ją przybliża; na dotyku pierwsze stuknięcie zapala jej karty, drugie przybliża
-  const klikR = (e, i) => { e.stopPropagation(); if (moved) return; if (dotyk(e) && rodz !== i && Z.k < 2.1) { showRodz(i); return; } hide(); focus(i); };
+  // kliknięcie w rodzinę zostawia ją zapaloną z nazwami jej kart, drugie ją gasi
+  const klikR = (e, i) => { e.stopPropagation(); if (trzyma === i) hide(); else trzymaj(i); };
   const rodzinny = (e, i) => { e.addEventListener('click', (ev) => klikR(ev, i)); e.addEventListener('pointerenter', (ev) => { if (ev.pointerType !== 'touch') wejdzR(i); }); e.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') wyjdz(); }); };
   hulls.forEach((h, i) => rodzinny(h, i)); F.forEach((t) => t && rodzinny(t.g, t.i)); if (nitW) rodzinny(nitW.g, iW);
-  svg.addEventListener('click', () => { if (moved) return; if (szuk) { root.dispatchEvent(new CustomEvent('graf-pusty')); return; } const bylo = lit >= 0 || rodz >= 0; hide(); if (!bylo && Z.k > 1.01) home(); });
-  root.querySelectorAll('[data-z]').forEach((b) => b.addEventListener('click', () => { const [g, d] = okno(); if (b.dataset.z === 'in') zoomAt(1.8, VW / 2, (g + d) / 2); else if (b.dataset.z === 'cala' || (cel || Z).k / 1.8 <= 1.05) { hide(); home(); } else zoomAt(1 / 1.8, VW / 2, (g + d) / 2); }));
-  // Esc gasi wskazaną kartę, a potem oddala, także wtedy, gdy przybliżenie przyszło z kliknięcia, a fokus został na stronie
-  document.addEventListener('keydown', (e) => { moved = false; if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) T[i].g.focus(); return; } if (lit >= 0 || rodz >= 0) hide(); else if (Z.k > 1.01) home(); });
+  svg.addEventListener('click', () => { if (szuk) root.dispatchEvent(new CustomEvent('graf-pusty')); else hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) T[i].g.focus(); } else if (lit >= 0 || rodz >= 0) hide(); });
 
   // ruch: światło dochodzi do receptorów, a drogami biegnie nurt; stoi przy wyłączonych animacjach i poza ekranem
   if (!cicho()) new IntersectionObserver((es) => tlo.classList.toggle('gw-zywe', es[0].isIntersecting)).observe(root);
