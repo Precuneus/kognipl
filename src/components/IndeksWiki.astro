@@ -16,16 +16,30 @@ const lista = (ks) => segs(ks.map((k) => '[[' + k.h + ']]').join(', ') + (ks[ks.
 <h2 class="wi-tytul" id="indeks">Indeks kart</h2>
 {kog && dziedziny.length > 0 && <Fragment>
   <h3 class="wi-g" id="kognitywistyka"><a href={kog.url} style={'color:' + INK[kog.kol]}>{kog.h}</a></h3>
-  <p class="wk-p wi-os"><span class="wi-on">Dziedziny.</span>{' '}{lista(dziedziny).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
+  <p class="wk-p wi-os"><span class="wi-on">Dziedziny<span class="wi-kropka">.</span></span>{' '}<span class="wi-karty">{lista(dziedziny).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</span></p>
 </Fragment>}
 {krainy.map((g) => (
   <Fragment>
     <h3 class="wi-g" id={g.id} style={'color:' + INK[g.g]}>{g.nazwa}</h3>
     {g.rodziny.map((r) => (
-      <p class="wk-p wi-os" id={r.id}><span class="wi-on">{r.nazwa}.</span>{' '}{lista(r.karty).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
+      <p class="wk-p wi-os" id={r.id}><span class="wi-on">{r.nazwa}<span class="wi-kropka">.</span></span>{' '}<span class="wi-karty">{lista(r.karty).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</span></p>
     ))}
   </Fragment>
 ))}
+
+{/* telefon: rodzina jest wierszem, który otwiera się dotknięciem; adres z rodziną otwiera ją od razu, a szerszy ekran ma wszystkie otwarte */}
+<script is:inline>
+(function () {
+  var mq = matchMedia('(max-width:720px)'), P = [].slice.call(document.querySelectorAll('.wi-os'));
+  var stan = function (p, v) { p.classList.toggle('wi-otw', v); p.querySelector('.wi-on').setAttribute('aria-expanded', String(v)); };
+  var zAdresu = function () { if (!mq.matches || location.hash.length < 2) return; var c = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c && c.classList.contains('wi-os')) { stan(c, true); c.scrollIntoView(); } };
+  var ust = function () { P.forEach(function (p) { var o = p.querySelector('.wi-on'); p.classList.toggle('wi-zwin', mq.matches);
+    if (mq.matches) { o.setAttribute('role', 'button'); o.tabIndex = 0; stan(p, p.classList.contains('wi-otw')); } else { o.removeAttribute('role'); o.removeAttribute('tabindex'); o.removeAttribute('aria-expanded'); } }); };
+  P.forEach(function (p) { var o = p.querySelector('.wi-on'), zmien = function () { if (mq.matches) stan(p, !p.classList.contains('wi-otw')); };
+    o.addEventListener('click', zmien); o.addEventListener('keydown', function (e) { if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); zmien(); } }); });
+  ust(); zAdresu(); addEventListener('hashchange', zAdresu); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
+})();
+</script>
 
 <style is:global>
 /* okno indeksu w tej samej linii co panele artykułu: bez marginesu i wcięcia sekcji .wk (przegląd 2026-11-25, runda trzecia) */

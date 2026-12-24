@@ -72,6 +72,8 @@ function brak3d(el) {
 
 export async function mozg3d(el) {
   const siatka = document.querySelector('.at-grid');
+  // na telefonie wyłączniki stoją pod mózgiem, poza jego oknem, więc szuka się ich w całym bloku Atlasu
+  const wezel = (q) => (el.closest('.at-widoki') || el).querySelector(q);
   if (!el || !siatka) return;
   const O = JSON.parse(siatka.dataset.objetosc);
   const KOL = JSON.parse(siatka.dataset.kolory), NAZWA = JSON.parse(siatka.dataset.nazwy || '{}');
@@ -305,7 +307,7 @@ export async function mozg3d(el) {
     return new THREE.BufferAttribute(new Uint32Array(z), 1);
   });
   gg.setIndex(ziaIdx[0]);
-  const przyciskMozdzek = el.querySelector('.at-mozdzek'), przyciskPien = el.querySelector('.at-pien');
+  const przyciskMozdzek = wezel('.at-mozdzek'), przyciskPien = wezel('.at-pien');
   let bezMozdzku = false, bezPnia = false;
   function schowaj(mozd, pien) {
     const zmiana = bezMozdzku !== !mozd || bezPnia !== !pien; bezMozdzku = !mozd; bezPnia = !pien;
@@ -319,7 +321,7 @@ export async function mozg3d(el) {
   if (przyciskMozdzek) przyciskMozdzek.addEventListener('click', () => schowaj(bezMozdzku, !bezPnia));
   if (przyciskPien) przyciskPien.addEventListener('click', () => schowaj(!bezMozdzku, bezPnia));
   // wyłącznik interfejsu chowa suwaki i przekroje; cięcia mózgu w 3D zostają
-  const przyciskUi = el.querySelector('.at-interfejs');
+  const przyciskUi = wezel('.at-interfejs');
   if (przyciskUi) przyciskUi.addEventListener('click', () => {
     const widac = przyciskUi.getAttribute('aria-checked') !== 'true';
     przyciskUi.setAttribute('aria-checked', String(widac));
@@ -330,7 +332,7 @@ export async function mozg3d(el) {
   let poPelnym = () => {};
   // pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu przez
   // Fullscreen API, a gdzie go nie ma albo odmawia (iPhone), nakładka na całe okno; ten sam przycisk i Esc wracają
-  const przyciskPelny = el.querySelector('.at-pelny-ekran'), blokAtlasu = el.closest('.at-widoki');
+  const przyciskPelny = wezel('.at-pelny-ekran'), blokAtlasu = el.closest('.at-widoki');
   if (przyciskPelny && blokAtlasu) {
     const wejdz = blokAtlasu.requestFullscreen || blokAtlasu.webkitRequestFullscreen;
     const wyjdz = document.exitFullscreen || document.webkitExitFullscreen;
@@ -347,14 +349,14 @@ export async function mozg3d(el) {
     // fullscreen, set every interface button to a single row at the top*)
     const rzadGora = blokAtlasu.querySelector('.at-przyciski');
     // chipy przypiętych struktur idą z nimi, na końcu rzędu (przegląd 2026-12-13: *every interface button*)
-    const PRZ = ['.at-widok', '.at-3d-start', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-pelny-ekran', '.at-staly'].map((q) => el.querySelector(q)).concat(blokAtlasu.querySelector('.at-przypiete')).filter(Boolean);
-    const domy = PRZ.map((b) => [b.parentNode, b.nextSibling]);
+    const PRZ = ['.at-widok', '.at-3d-start', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-pelny-ekran', '.at-staly'].map(wezel).concat(blokAtlasu.querySelector('.at-przypiete')).filter(Boolean);
+    let domy = [];   // miejsca sprzed wejścia: na telefonie inne niż na komputerze
     const przenies = (tak) => {
       if (!rzadGora || tak === !rzadGora.hidden) return;
       const fokus = PRZ.includes(document.activeElement) ? document.activeElement : null;
       // poniżej 1000 px pełny ekran stoi w rzędzie pierwszy, także w kolejności klawiatury (audyt 2026-12-13)
-      if (tak) { PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); }
-      else for (let i = PRZ.length - 1; i >= 0; i--) domy[i][0].insertBefore(PRZ[i], domy[i][1]);
+      if (tak) { domy = PRZ.map((b) => [b, b.parentNode, [...b.parentNode.childNodes].indexOf(b)]).sort((a, b) => a[2] - b[2]); PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); }
+      else domy.forEach(([b, dom, n]) => dom.insertBefore(b, dom.childNodes[n] || null));   // od pierwszego miejsca, więc każde następne liczy się na gotowym początku
       rzadGora.hidden = !tak;
       if (fokus) fokus.focus({ preventScroll: true });
       poPelnym(); przewin();
@@ -908,7 +910,7 @@ export async function mozg3d(el) {
   // na komputerze chipy stoją w rzędzie nad sceną, między móżdżkiem a kolumną przekrojów; gdy schodzą do drugiego wiersza, scena schodzi z nimi
   if (pinBox) {
     const gl = pinBox.closest('.at-glowny'), kol = gl.querySelector('.at-kol');
-    const ui = el.querySelector('.at-interfejs'), st = el.querySelector('.at-staly');
+    const ui = wezel('.at-interfejs'), st = wezel('.at-staly');
     const rzad = () => {
       // w pełnym ekranie przyciski i chipy stoją w rzędzie w pasku, więc scena idzie zaraz pod pasek
       if (gl.closest('.at-pelny')) { gl.style.setProperty('--rzad', '0px'); return; }

@@ -44,7 +44,7 @@ export function graf(root) {
   const wgStopnia = N.map((n, i) => i).filter((i) => !staly(N[i])).sort((a, b) => N[b].deg - N[a].deg);
 
   // ---------- układ w pikselach ----------
-  let VW = 0, VH = 0, pion = false, szeroko = false, Z = { k: 1, x: 0, y: 0 }, L = null;
+  let VW = 0, VH = 0, pion = false, szeroko = false, telefon = false, Z = { k: 1, x: 0, y: 0 }, L = null;
   const kraina = {};
   // brzeg lądu: u dla danego v, żeby bramy stały na linii receptorów
   const brzeg = (t) => { const c = Math.cos(t), s = Math.sin(t); return [0.5 + 0.53 * Math.sign(c) * Math.pow(Math.abs(c), 0.42) + 0.008 * Math.sin(5 * t), 1.02 * Math.sign(s) * Math.pow(Math.abs(s), 0.62) + 0.02 * Math.sin(3 * t + 1)]; };
@@ -57,7 +57,9 @@ export function graf(root) {
   function uloz() { (svg.clientWidth >= 1560 ? [false, true] : [true]).some((dwa) => { [...T, ...F].forEach((t) => { if (!t) return; t.g.style.display = ''; pisz(t, dwa && (!!t.fam || !staly(N[t.i]))); }); return ulozRaz() && !dwa; }); maluj(); }
   function ulozRaz() {
     const b = svg.getBoundingClientRect(); VW = b.width; VH = b.height; pion = VH > VW * 1.1; szeroko = !pion && VW >= 900;
-    [...T, ...F].forEach((t) => { if (t) t.g.style.display = ''; }); zmierzWszystkie(); const gest = VW < 1360 ? 0.88 : 1;
+    // telefon: całość na jednym ekranie, więc rodziny dostają miejsca bez nazw
+    telefon = pion && VW <= 720;
+    [...T, ...F].forEach((t) => { if (t) t.g.style.display = ''; }); zmierzWszystkie(); const gest = telefon ? zakres(0.56, 0.68 * Math.sqrt((VW * VH) / 182000), 0.88) : VW < 1360 ? 0.88 : 1;
     let M, lad, ziemia, fiz, soc;
     if (!pion) { const l = zakres(120, VW * 0.135, 205), p = zakres(120, VW * 0.155, 235), gh = zakres(126, VH * 0.235, 210), y0 = szeroko ? 58 : 34, y1 = VH - gh - 6;
       lad = [l, y0, VW - p, y1]; ziemia = [8, y1 + 16, VW - 8, VH - 6]; fiz = [6, y0 + 4, l - 12, y1 - 4]; soc = [VW - p + 12, y0 - 20, VW - 6, y1 - 4];
@@ -72,7 +74,7 @@ export function graf(root) {
     // znaki: krainy, drogi i receptory mają stałe miejsca na mapie
     const S = G.sieci, Q = [0.15, 0], ZN = {
       Kognitywistyka: pion ? [VW / 2, 13] : [(lad[0] + lad[2]) / 2, szeroko ? 22 : 14], 'Modele Mentalne': pion ? M([1.01, 0.6]) : [(lad[0] + lad[2]) / 2, lad[1] + 2],
-      Bioinformacja: M(pion ? [0.012, 1.08] : [-0.035, -0.3]), 'Zaskoczenie': M([0.335, -0.41]), 'Odległość od receptorów': M([0.8, 0]), Predykcja: M([0.5, 0.15]),
+      Bioinformacja: M(telefon ? [-0.14, 0.95] : pion ? [0.012, 1.08] : [-0.035, -0.3]), 'Zaskoczenie': M([0.335, -0.41]), 'Odległość od receptorów': M([0.8, 0]), Predykcja: M([0.5, 0.15]),
       Fizyka: pion ? [M([0, -0.62])[0] + 46, fiz[3] - 12] : [(fiz[0] + fiz[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Psychologia: pion ? [lad[0] + 46, lad[1] + 26] : M([0.12, -0.9]), Socjologia: pion ? [soc[0] + 44, soc[1] + 12] : [(soc[0] + soc[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Biologia: pion ? [(ziemia[0] + ziemia[2]) / 2, ziemia[1] + 12] : [ziemia[0] + 44, ziemia[1] + 16] };
     N.forEach((n) => { if (!znak(n)) { if (n.r === 'siec' || n.r === 'brama') { n.x = n.mx[0]; n.y = n.mx[1]; } return; } const p = ZN[n.h] || n.mx, t = T[N.indexOf(n)]; n.x = zakres(t.w / 2 + 4, p[0], VW - t.w / 2 - 4); n.y = p[1]; });
 
@@ -105,7 +107,7 @@ export function graf(root) {
     [2].forEach((g) => { const r = rzeczy.filter((o) => o.g === g).sort((a, b) => (pion ? b.p[1] - a.p[1] : a.p[0] - b.p[0])); r.forEach((o, i) => { const s = (i + 0.5) / r.length; if (pion) o.cy = (M([s, 0])[1] + M(o.p1)[1]) / 2; else { o.cx = (M([s, 0])[0] + M(o.p1)[0]) / 2; o.cy = o.y0 + (o.y1 - o.y0) * (i % 2 ? 0.72 : 0.28); } }); });
     const stoi = [], dalej = (pion ? (lad[3] - lad[1]) * 0.17 : (lad[2] - lad[0]) * 0.13), wPoprzek = pion ? 1e4 : (lad[3] - lad[1]) * 0.42;
     // końce nici zaskoczenia i wartości: rodzina, której karty tych sieci nie mają, nie staje przy nich, bo miejsce mówiłoby, że ma
-    const konce = ['VAN', 'SN', 'LIM'].map((kod) => { const n = N.find((m) => m.kod === kod); return [kod, n.x, n.y]; }), blisko = pion ? 58 : 100, srodek = M([0, 0])[pion ? 0 : 1];   // tyle wolno odejść wzdłuż odległości, żeby nazwa się zmieściła
+    const konce = ['VAN', 'SN', 'LIM'].map((kod) => { const n = N.find((m) => m.kod === kod); return [kod, n.x, n.y]; }), blisko = telefon ? 30 : pion ? 58 : 100, srodek = M([0, 0])[pion ? 0 : 1];   // tyle wolno odejść wzdłuż odległości, żeby nazwa się zmieściła
     const szukaj = (o, nazwany) => { const w = nazwany ? o.w : 2 * o.R, h = nazwany ? o.h : 2 * o.R; let best = null, bc = Infinity;
       const rMax = o.g === 1 && nazwany ? Math.max(dalej / 0.75, Math.min(wPoprzek, (pion ? lad[2] - lad[0] : 1e4)) / 1.25) + 10 : 330;
       for (let r = 0; r < rMax; r += 10) { if (r * 0.6 > bc) break; const ile = r ? Math.max(8, Math.round(r / 6)) : 1;
@@ -117,18 +119,18 @@ export function graf(root) {
           if (o.g === 1) droga.forEach((d) => { if (Math.abs(d[0] - q.x) < w / 2 + 2 && Math.abs(d[1] - q.y) < h / 2 + 2) c += 22; });
           if (c < bc) { bc = c; best = q; } } }
       return best; };
-    const postaw = (o) => { let q = szukaj(o, true); o.naz = !!q; if (!q) q = szukaj(o, false) || { x: zakres(o.x0 + o.R, o.cx, o.x1 - o.R), y: zakres(o.y0 + o.R, o.cy, o.y1 - o.R), w: 2 * o.R, h: 2 * o.R }; o.b = q; };
+    const postaw = (o) => { let q = telefon ? null : szukaj(o, true); o.naz = !!q; if (!q) q = szukaj(o, false); o.spad = !q; if (!q) q = { x: zakres(o.x0 + o.R, o.cx, o.x1 - o.R), y: zakres(o.y0 + o.R, o.cy, o.y1 - o.R), w: 2 * o.R, h: 2 * o.R }; o.b = q; };
     const najpierw = (a, b) => (b.n > 1) - (a.n > 1) || (b.pierw || 0) - (a.pierw || 0);
     const KOLEJ = [(a, b) => b.n - a.n || b.w - a.w, (a, b) => b.w * b.h - a.w * a.h, (a, b) => b.x_p - a.x_p, (a, b) => Math.abs(b.x_p - 0.6) - Math.abs(a.x_p - 0.6)]; let wynik = null;
     rzeczy.forEach((o) => { o.x_p = o.x ? o.x.p[0] : 0; });
-    for (const kol of pion ? KOLEJ.slice(0, 1) : KOLEJ) { stoi.length = 0; rzeczy.sort((a, b) => najpierw(a, b) || kol(a, b)); rzeczy.forEach((o) => { postaw(o); stoi.push(o); });
+    for (const kol of pion && !telefon ? KOLEJ.slice(0, 1) : KOLEJ) { stoi.length = 0; rzeczy.sort((a, b) => najpierw(a, b) || kol(a, b)); rzeczy.forEach((o) => { postaw(o); stoi.push(o); });
       // po pierwszym przejściu każda rzecz próbuje podejść bliżej swojego miejsca, a ta bez nazwy znaleźć miejsce na nią
-      for (let it = 0; it < (pion ? 1 : 2); it++) rzeczy.forEach((o) => { const byl = o.b, naz = o.naz; postaw(o); if (naz && !o.naz) { o.b = byl; o.naz = naz; } });
-      const bez = rzeczy.reduce((s, o) => s + (o.naz ? 0 : o.n > 1 ? 40 + 60 * o.n : 25) + Math.hypot(o.b.x - o.cx, o.b.y - o.cy), 0);   // im większa rodzina, tym więcej kosztuje jej brak nazwy
+      for (let it = 0; it < (pion && !telefon ? 1 : 2); it++) rzeczy.forEach((o) => { const byl = o.b, naz = o.naz; postaw(o); if (naz && !o.naz) { o.b = byl; o.naz = naz; } });
+      const bez = rzeczy.reduce((s, o) => s + (telefon && o.spad ? 2000 : 0) + (o.naz ? 0 : o.n > 1 ? 40 + 60 * o.n : 25) + Math.hypot(o.b.x - o.cx, o.b.y - o.cy), 0);   // im większa rodzina, tym więcej kosztuje jej brak nazwy
       if (!wynik || bez < wynik.bez) wynik = { bez, stan: rzeczy.map((o) => [o, o.b, o.naz]) }; }
     wynik.stan.forEach(([o, b, naz]) => { o.b = b; o.naz = naz; });
     // rodzina, której nazwa nie zmieściła się przy niej, dostaje ją w najbliższym wolnym miejscu, z cienką linią do swojej tkanki
-    const zajete = zaj.concat(rzeczy.map((o) => o.b)); rzeczy.filter((o) => !o.naz && o.n > 1).sort((a, b) => b.n - a.n).forEach((o) => { const { w, h } = o.t; let best = null, bc = Infinity;
+    const zajete = zaj.concat(rzeczy.map((o) => o.b)); rzeczy.filter((o) => !telefon && !o.naz && o.n > 1).sort((a, b) => b.n - a.n).forEach((o) => { const { w, h } = o.t; let best = null, bc = Infinity;
       for (let r = o.R; r < 340 && r < bc; r += 7) { const ile = Math.max(10, Math.round(r / 5)); for (let a = 0; a < ile; a++) { const k = (a / ile) * 2 * Math.PI, q = { x: zakres(w / 2 + 4, o.b.x + Math.cos(k) * r, VW - w / 2 - 4), y: zakres(h / 2 + 4, o.b.y + Math.sin(k) * r, VH - h / 2 - 4), w, h };
         const c = Math.hypot(Math.max(0, Math.abs(q.x - o.b.x) - w / 2), Math.max(0, Math.abs(q.y - o.b.y) - h / 2)); if (c < bc && !zajete.some((z) => zderza(z, q))) { bc = c; best = q; } } }
       if (best) { zajete.push(best); o.obok = [best.x - o.b.x, best.y - o.b.y]; } else o.obok = null; });
@@ -146,8 +148,9 @@ export function graf(root) {
     N.map((n, i) => i).filter((i) => znak(N[i])).forEach((i) => { const n = N[i], t = T[i]; t.x = sx(n.x); t.y = sy(n.y); t.ok = t.x > 0 && t.x < VW && t.y > 0 && t.y < VH && !out.concat(placed).some((q) => zderza(q, t, 0)); if (t.ok) out.push(t); });
     N.map((n, i) => i).filter((i) => duza(N[i])).forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y), r = 11 * rk; t.ok = false; if (X < 0 || X > VW || Y < 0 || Y > VH) return;
       const obok = [[r + 4 + t.w / 2, 0], [-(r + 4 + t.w / 2), 0]], nadpod = [[0, r + t.h / 2 + 1], [0, -(r + t.h / 2 + 1)], [t.w * 0.35, r + t.h / 2 + 1], [t.w * 0.35, -(r + t.h / 2 + 1)]];
-      const gora = pion && n.r === 'brama' && Math.abs(n.p[1]) > 0.3;   // na telefonie nazwy bram stoją na przemian nad linią receptorów i pod nią, a światło zostaje odsłonięte
-      for (const [dx, dy] of n.r === 'brama' && !pion ? obok.slice(0, 1).concat(nadpod.slice(2)) : gora ? [nadpod[1], nadpod[3], ...obok] : nadpod.concat(obok)) { t.x = X + dx; t.y = Y + dy; if (t.x - t.w / 2 < 2 || t.x + t.w / 2 > VW - 2 || t.y - t.h / 2 < 2 || t.y + t.h / 2 > VH - 2) continue;
+      const gora = pion && n.r === 'brama' && (telefon ? n.p[1] > 0.3 : Math.abs(n.p[1]) > 0.3);   // na telefonie nazwy bram stoją na przemian nad linią receptorów i pod nią, a światło zostaje odsłonięte
+      const dalsze = telefon ? [[-t.w * 0.35, r + t.h / 2 + 1], [-t.w * 0.35, -(r + t.h / 2 + 1)], ...[22, -22, 34, -34].flatMap((d) => [[r + 6 + t.w / 2, d], [-(r + 6 + t.w / 2), d]])] : [];
+      for (const [dx, dy] of n.r === 'brama' && !pion ? obok.slice(0, 1).concat(nadpod.slice(2)) : gora ? [nadpod[1], nadpod[3], ...obok] : telefon && n.r === 'brama' ? [nadpod[0], [0, r + 1.5 * t.h + 5]] : telefon ? obok.concat(nadpod, dalsze) : nadpod.concat(obok)) { t.x = X + dx; t.y = Y + dy; if (t.x - t.w / 2 < 2 || t.x + t.w / 2 > VW - 2 || t.y - t.h / 2 < 2 || t.y + t.h / 2 > VH - 2) continue;
         if (placed.concat(out).some((q) => zderza(q, t, 1)) || kom.some((q) => q.n !== n && zderza(q, t, 0))) continue; t.ok = true; out.push(t); break; } });
     return out.concat(kom); }
 
@@ -193,6 +196,8 @@ export function graf(root) {
     T.forEach((t) => t.g.classList.toggle('gw-wsk', lit >= 0 && t.i === lit)); kadr = k + '|' + Z.x + '|' + Z.y;
     const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie));
     const proba = (t, X, Y, warianty) => { for (const [dx, dy] of warianty) { t.x = X + dx; t.y = Y + dy; if (wKadrze(t) && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return true; } } pokaz(t, false); return false; };
+    // telefon: w spoczynku podpisane są pojęcia rdzenia, sieci i bramy, a nazwę rodziny i jej kart pokazuje dotknięcie
+    if (telefon) { F.forEach((t) => t && pokaz(t, false)); wgStopnia.forEach((i) => pokaz(T[i], false)); return; }
     // nazwa rodziny pod jej tkanką
     G.fams.forEach((x, i) => { const t = F[i]; if (!t) return; const X = sx(x.poz.x), Y = sy(x.poz.y), r = x.poz.r * k;
       if (x.poz.obok) { if (proba(t, X, Y, [x.poz.obok])) smycz(t, X, Y, r); } else if (!x.poz.naz) pokaz(t, false); else proba(t, X, Y, [[0, r + 1 + t.h / 2]]); });
@@ -313,14 +318,18 @@ export function graf(root) {
   const klikR = (e, i) => { e.stopPropagation(); if (trzyma === i) hide(); else trzymaj(i); };
   const rodzinny = (e, i) => { e.addEventListener('click', (ev) => klikR(ev, i)); e.addEventListener('pointerenter', (ev) => { if (ev.pointerType !== 'touch') wejdzR(i); }); e.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') wyjdz(); }); };
   hulls.forEach((h, i) => rodzinny(h, i)); F.forEach((t) => t && rodzinny(t.g, t.i)); if (nitW) rodzinny(nitW.g, iW);
-  svg.addEventListener('click', () => { if (szuk) root.dispatchEvent(new CustomEvent('graf-pusty')); else hide(); });
+  // telefon: palec jest szerszy niż tkanka, więc dotknięcie obok zapala najbliższą rodzinę, a dopiero dotknięcie pustego miejsca gasi
+  const najblizsza = (e) => { if (!telefon || !L) return -1; const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = -1, bd = 26; G.fams.forEach((f, i) => { if (f.m.length < 2) return; const d = Math.hypot(sx(f.poz.x) - x, sy(f.poz.y) - y) - f.poz.r * Z.k; if (d < bd) { bd = d; best = i; } }); return best; };
+  svg.addEventListener('click', (e) => { if (szuk) { root.dispatchEvent(new CustomEvent('graf-pusty')); return; } const f = pin < 0 ? najblizsza(e) : -1; if (f >= 0 && f !== trzyma) trzymaj(f); else hide(); });
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) T[i].g.focus(); } else if (lit >= 0 || rodz >= 0) hide(); });
 
   // ruch: światło dochodzi do receptorów, a drogami biegnie nurt; stoi przy wyłączonych animacjach i poza ekranem
   if (!cicho()) new IntersectionObserver((es) => tlo.classList.toggle('gw-zywe', es[0].isIntersecting)).observe(root);
   const start = () => { uloz(); draw(); };
-  // nazwy mierzone pismem strony: układ czeka na nie najwyżej pół sekundy
-  if (!document.fonts || document.fonts.status === 'loaded') start(); else { const raz = () => { if (!L) start(); }; document.fonts.ready.then(raz); setTimeout(raz, 500); }
+  // nazwy mierzone pismem strony: układ czeka na nie najwyżej pół sekundy, a gdy pismo przyjdzie później, mierzy je i układa jeszcze raz.
+  // Pismo trzeba zamówić, bo zanim ktoś go użyje, przeglądarka mówi, że wszystkie są wczytane, i nazwy miały ramki mierzone pismem zastępczym
+  if (!document.fonts || !document.fonts.load) start(); else { let pismo = false; const raz = () => { if (!L) start(); }, gotowe = () => { if (pismo) return; pismo = true; if (!L) start(); else if (lit < 0 && rodz < 0 && !szuk) start(); };
+    Promise.all(['500 12px Brygada', '500 13.5px Brygada'].map((p) => document.fonts.load(p, 'Aaąćęłńóśźż'))).then(gotowe, raz); setTimeout(raz, 500); }
   let tR = 0; new ResizeObserver(() => { const b = svg.getBoundingClientRect(); if (Math.abs(b.width - VW) < 1 && Math.abs(b.height - VH) < 1) return; clearTimeout(tR); tR = setTimeout(() => { const c = svg.getBoundingClientRect(); if (!L || (Math.abs(c.width - VW) < 1 && Math.abs(c.height - VH) < 1)) return; if (pin >= 0) hide(); uloz(); if (szuk && pudloListy) { zmierz(); if (wciecie) { obokListy(true); return; } odsuniety = false; } draw(); }, 60); }).observe(svg);
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (szuk && dolListy) podLista(); });   // klawiatura telefonu zmienia to, co widać
   return szukanie;

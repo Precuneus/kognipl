@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../rocznik/rocznik.css';
+import '../styles/telefon.css';
 import RocznikHeader from '../components/RocznikHeader.astro';
 import ZgodaLicznik from '../components/ZgodaLicznik.astro';
 import ZdarzeniaLicznik from '../components/ZdarzeniaLicznik.astro';
@@ -100,6 +101,16 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   <p class="footer-ai">Strona i jej treści wyłaniają się z procesu: pętli sprzężenia zwrotnego między inteligencją biologiczną a sztuczną.</p>
   <p class="footer-links"><a href="/o-stronie/">O stronie</a><span class="footer-sep" aria-hidden="true">·</span><a href="/prywatnosc/">Prywatność</a><span class="footer-sep" aria-hidden="true">·</span><a href="/kontakt/">Kontakt</a></p>
 </footer>
+
+{/* na telefonie długie opisy, bibliografia i źródła stoją złożone, a szerszy ekran ma je zawsze otwarte (`styles/telefon.css`) */}
+<script is:inline>
+(function () {
+  var mq = matchMedia('(max-width:760px)'), D = document.querySelectorAll('details.tel-zwij');
+  var ust = function () { D.forEach(function (d) { d.open = !mq.matches; }); };
+  if (!D.length) return;
+  ust(); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
+})();
+</script>
 
 {/* Candlelight card tracking (shared) */}
 <script>

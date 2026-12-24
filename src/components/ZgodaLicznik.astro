@@ -6,6 +6,8 @@
   </div>
 </div>
 
+{/* na telefonie ekran startowy i filmy liczą miejsce nad tym paskiem, więc po odpowiedzi dostają `resize`, tak samo jak
+    wtedy, gdy pasek zmieni wysokość, bo pismo strony przyszło po jego pierwszym pomiarze */}
 <script is:inline>
 (function () {
   var box = document.querySelector('.zgoda');
@@ -18,9 +20,10 @@
   function zgodaDana() { return document.cookie.indexOf('mtm_cookie_consent=') > -1; }
   function miejsce() { html.style.setProperty('--zgoda-h', box.offsetHeight + 'px'); }
   function pokaz() { box.hidden = false; html.classList.add('zgoda-widoczna'); miejsce(); }
-  function schowaj() { box.hidden = true; html.classList.remove('zgoda-widoczna'); }
+  function schowaj() { var stal = !box.hidden; box.hidden = true; html.classList.remove('zgoda-widoczna'); if (stal && matchMedia('(max-width:760px)').matches) dispatchEvent(new Event('resize')); }
   if (!zgodaDana() && !czytaj()) pokaz();
   addEventListener('resize', function () { if (!box.hidden) miejsce(); });
+  if (window.ResizeObserver && matchMedia('(max-width:760px)').matches) { var wys = 0; new ResizeObserver(function () { if (box.hidden || box.offsetHeight === wys) return; wys = box.offsetHeight; dispatchEvent(new Event('resize')); }).observe(box); }
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-zgoda]');
     if (!b) return;

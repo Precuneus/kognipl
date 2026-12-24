@@ -52,3 +52,27 @@ const named = own.length > 1 && !self;
     </nav>
   )}
 </header>
+{/* telefon: to samo menu na dole ekranu, pod kciukiem (`styles/telefon.css`); menu w nagłówku jest tam schowane, więc na ekranie stoi zawsze jedno */}
+<nav class="dolne" aria-label="Menu">
+  {MENU.filter((x) => x.href).map((x) => <a href={x.href} class={x.on ? 'on' : ''} aria-current={x.here ? 'page' : undefined}>{x.label}</a>)}
+</nav>
+{/* menu schodzi, kiedy ręka przewija w dół, i wraca przy ruchu w górę, na górze i na dole strony; przewinięcia, które robi sama strona, go nie
+    ruszają. Klawiatura ekranowa zabiera pół ekranu, więc na czas pisania menu też schodzi */}
+<script is:inline>
+(function () {
+  var h = document.documentElement, y = scrollY, suma = 0, reka = false;
+  var ust = function (v) { h.classList.toggle('menu-schowane', v); };
+  ['touchmove', 'wheel', 'keydown'].forEach(function (n) { addEventListener(n, function () { reka = true; }, { passive: true }); });
+  addEventListener('click', function () { reka = false; suma = 0; }, true);
+  addEventListener('scroll', function () {
+    var n = Math.max(0, scrollY), d = n - y; y = n;
+    if (n < 80 || n + innerHeight > h.scrollHeight - 80) { suma = 0; ust(false); return; }
+    if (!reka) return;
+    suma = (d > 0) === (suma > 0) ? suma + d : d;
+    if (suma > 48) ust(true); else if (suma < -20) ust(false);
+  }, { passive: true });
+  var pole = function (e) { return e.target && e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea'); };
+  addEventListener('focusin', function (e) { if (pole(e)) h.classList.add('pisze'); else if (e.target.closest && e.target.closest('.dolne')) ust(false); });
+  addEventListener('focusout', function (e) { if (pole(e)) h.classList.remove('pisze'); });
+})();
+</script>

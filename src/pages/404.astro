@@ -15,7 +15,7 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
 
 {/* przełącznik animacji jak na kartach: wybór czytelnika wygrywa z ustawieniem systemu; klasa staje na html, zanim ruszy skrypt strony */}
 <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
-<aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
+<aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
 
 <div class="ostronie">
   <h1>Nie ma takiej strony</h1>

@@ -51,7 +51,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
 ---
 <Base title={tytul} activePage="atlas" description={opis}>
   <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
-  <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
+  <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
   <article class="wk at" style="--ink:#f0c060;--base:#c89a3c">
     {/* drzwi w obie strony: karta prowadzi do Atlasu linkiem pod listą sieci, Atlas wraca do karty, z której przyszedł czytelnik (design:
         *Every door swings both ways*); bez karty w poprzedniej stronie link się nie pokazuje i nie zajmuje miejsca. Ścieżka Wiki › Atlas
@@ -133,13 +133,35 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
           </div>
         </div>
       </section>
+      {/* telefon: najpierw mózg, a pod nim, przy kciuku, tryb z listą, obraz na cięciach i wyłączniki (`styles/telefon.css`); szerszy ekran i obrót
+          telefonu oddają je na ich miejsca. Skrypt stoi tu, więc układ jest gotowy, zanim strona się pokaże.
+          Kolejność w dokumencie jest ta, którą widać, więc klawiatura idzie za okiem; obserwator klasy łapie wyjście z pełnego ekranu, w którym telefon się obrócił */}
+      <script is:inline>
+      (function () {
+        var blok = document.querySelector('.at-widoki'), gl = blok.querySelector('.at-glowny'), sc = gl.querySelector('.at-3d'), pasek = blok.querySelector('.at-pasek');
+        var mq = matchMedia('(max-width:720px)'), panel = document.createElement('div'), pierwszy = pasek.nextSibling;
+        panel.className = 'at-panel'; panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', 'Widok mózgu');
+        var B = ['.at-widok', '.at-pelny-ekran', '.at-mozdzek', '.at-pien', '.at-interfejs', '.at-staly'].map(function (q) { return sc.querySelector(q); }).filter(Boolean);
+        var domy = [].slice.call(sc.childNodes), wPasku = [].slice.call(pasek.childNodes), tryb = pasek.querySelector('.at-tryb'), tu = pasek.querySelector('.wk-tu');
+        var ust = function () {
+          if (blok.classList.contains('at-pelny') || mq.matches === blok.classList.contains('at-tel')) return;
+          blok.classList.toggle('at-tel', mq.matches);
+          if (mq.matches) { gl.insertBefore(pasek, sc.nextSibling); gl.insertBefore(panel, pasek.nextSibling); B.forEach(function (b) { panel.appendChild(b); }); pasek.insertBefore(tryb, pasek.querySelector('.at-lista')); pasek.appendChild(tu); }
+          else { for (var i = domy.length - 1; i >= 0; i--) if (B.indexOf(domy[i]) >= 0) sc.insertBefore(domy[i], domy[i + 1] || null); wPasku.forEach(function (w) { pasek.appendChild(w); }); panel.remove(); blok.insertBefore(pasek, pierwszy); }
+        };
+        ust(); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
+        new MutationObserver(ust).observe(blok, { attributes: true, attributeFilter: ['class'] });
+      })();
+      </script>
       <section aria-label="Karty" class="wk-box at-karty" hidden>
         <h2>Karty</h2>
         <div class="wk-chips"></div>
       </section>
     </div>
+    <details class="tel-zwij" open><summary>O obrazach i danych</summary>
     <p class="wk-zrodlo wk-zrodlo-mozg">Widok anatomii to <a href="https://bigbrainproject.org">BigBrain</a> (Amunts i in. 2013)<!--[o:amunts2013_bigbrain]-->, mózg jednego człowieka pocięty na skrawki i barwiony na ciała komórek, dopasowany do szablonu Atlasu przez <a href="https://doi.org/10.1038/s41597-019-0217-0">Xiao i in. (2019)</a><!--[o:xiao2019_bigbrain]--> i udostępniony w tej postaci na licencji <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Im ciemniejsza tkanka, tym więcej w niej zabarwionych ciał komórek. Czarne pola są puste, to komory i bruzdy. Różową barwę dodaje strona, oryginał jest szary. Obrazy przekrojów są przeliczone i przebarwione, a pojedyncze za ciemne skrawki w jądrach podstawy i wzgórzu wyrównane do sąsiednich. Widok MRI, czyli rezonansu magnetycznego (ang. magnetic resonance imaging), to obraz T1-zależny, na którym istota biała jest jasna, a płyn ciemny. Jest średnią ze skanów 152 osób. Obrysy na obu obrazach to etykiety Atlasu. Na skanie są dopasowane komputerowo na całej prawej półkuli, na mózgu z BigBrain tylko w części jej kory. Na mózgu jednego człowieka obrys wypada miejscami kilka milimetrów obok struktury.</p>
     <p class="wk-zrodlo wk-zrodlo-mozg">Mózg w trzech wymiarach i przekroje rysunku, z prawą półkulą jako odbiciem lewej, liczone z szablonu MNI ICBM152 2009c (© 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University)<!--[o:fonov2011]-->, ze strukturami z <a href="https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/">Allen Human Reference Atlas – 3D, 2020</a> (Ding i in., Allen Institute for Brain Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)<!--[o:ding2016_allen_hra3d]--> i 17 sieciami Yeo i in. (2011)<!--[o:Yeo_2011]--> w parcelacji Schaefera i in. (2018)<!--[o:schaefer2018]-->, w móżdżku według mapy Bucknera i in. (2011)<!--[o:buckner_2011]--> ze zbioru <a href="https://github.com/DiedrichsenLab/cerebellar_atlases">laboratorium Diedrichsena</a> (CC BY), a części istoty czarnej, pole brzuszne nakrywki i inne jądra pod korą z atlasu <a href="https://osf.io/jkzwp/">CIT168</a> (Pauli, Nili i Tyszka 2018, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)<!--[o:pauli2018_cit168]-->; powierzchnia i przekroje przeliczone, przekroje przerysowane liniami. Połączenia to macierze łączności strukturalnej (traktografia z dyfuzyjnego MRI) i funkcjonalnej (fMRI w spoczynku) z Human Connectome Project w parcelacji Schaefera, udostępnione w <a href="https://github.com/MICA-MNI/ENIGMA">ENIGMA Toolbox</a> (Larivière i in. 2021)<!--[o:lariviere2021_enigma]--> na <a href="https://github.com/MICA-MNI/ENIGMA/blob/master/LICENSE">licencji BSD-3</a>, © 2020 saratheriver. Włókna pochodzą z traktogramu <a href="https://doi.org/10.6084/m9.figshare.25209947.v1">dTOR-985</a> (Elias i in. 2024)<!--[o:elias2024_dtor985]-->, zbudowanego z obrazów dyfuzyjnego rezonansu magnetycznego (MRI) 985 uczestników Human Connectome Project i udostępnionego na <a href="https://creativecommons.org/publicdomain/zero/1.0/">licencji CC0</a>. Atlas rysuje włókna z zaznaczonej parceli tylko do tych parcel, które są z nią połączone także w macierzy łączności strukturalnej albo w nazwanym pęczku atlasu <a href="https://brain.labsolver.org/hcp_trk_atlas.html">HCP-1065</a> (Yeh 2022)<!--[o:yeh2022]-->; ze struktur pod korą prowadzi je tylko wzdłuż nazwanych pęczków, które w danej strukturze się kończą. <span lang="en">Data were provided by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.</span></p>
+    </details>
   </article>
   <TerminDymek />
 </Base>
@@ -148,6 +170,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
   import { mozg3d } from '../../karty/mozg3d.js';
   import { ciecia } from '../../karty/ciecia.js';
   import { menuScen } from '../../karty/sceny-menu.js';
+  import { iskraKursu } from '../../karty/iskra.js';
   // Atlas nie ma kart (2026-12-01): zaznaczenie zmienia tytuł strony na nazwę zaznaczenia, a karta stoi w wiki, do której prowadzi link
   // w zaznaczeniu nad widokami
   const mozg = document.querySelector<HTMLElement>('.at-grid')!;
@@ -159,6 +182,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
     document.title = wybor && (wybor.typ === 'plat' || wybor.typ === 'parcela') ? nazwa + ' · ' + OGOLNY : chce.length === 1 && TYTULY[chce[0]] ? TYTULY[chce[0]] : nazwa ? nazwa + ' · ' + OGOLNY : TYTULY['/atlas/'] || OGOLNY;
   });
   menuScen(document.querySelector('.at-tryb'));   // menu trybów otwiera się od razu, przed danymi
+  iskraKursu();   // bez akapitu kursu podpina sam przełącznik animacji, który został bez obsługi, gdy karty zeszły z Atlasu (audyt 2026-12-24)
   ziarno();
   ciecia(mozg);
   mozg3d(document.querySelector<HTMLElement>('.at-3d')!);

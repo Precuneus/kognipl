@@ -1,0 +1,217 @@
+/* Telefon: osobny układ całej strony w jednym pliku. Komputer nic stąd nie bierze: każda reguła poza chowaniem części telefonu stoi w zapytaniu
+   o szerokość. Zasada: strona otwiera się na tym, o czym jest, sterowanie stoi pod spodem, przy kciuku, a drobny druk jest złożony.
+   Podwójne :root przed każdą regułą daje jej pierwszeństwo nad stylami stron, bez względu na kolejność, w jakiej Astro je dołącza.
+   --dol to wysokość dolnego menu, --dol-teraz ta sama wysokość, póki menu stoi, i zero, kiedy się schowało. */
+:root{--dol:0px;--dol-teraz:0px}
+.dolne,.tel-zwij>summary,.tel-tak{display:none}
+
+@media (max-width:760px){
+:root{--dol:calc(54px + env(safe-area-inset-bottom,0px));--dol-teraz:var(--dol);--pod-naglowkiem:12px}
+:root:root.menu-schowane,:root:root.pisze{--dol-teraz:0px}
+:root:root .tel-nie{display:none!important}
+:root:root .tel-tak{display:inline}
+
+/* nagłówek: logo i przełącznik ruchu w jednym wierszu, bez menu */
+:root:root .rocznik-head{height:54px;padding:0;box-sizing:border-box}
+:root:root .rocznik-title .rocznik-menu{display:none}
+:root:root .rocznik-logo{left:20px;top:17px}
+:root:root .wk-anim,:root:root .roj-anim{top:12px;right:10px;background:none;font-size:14px}
+
+/* menu na dole ekranu, pod kciukiem, na każdej stronie; schodzi, kiedy czyta się w dół, i wraca przy pierwszym ruchu w górę */
+:root:root .dolne{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;box-sizing:border-box;height:var(--dol);padding:0 6px env(safe-area-inset-bottom,0px);background:#16140f;border-top:1px solid rgba(180,155,100,.2);transition:transform .25s ease}
+:root:root .dolne a{flex:1 1 auto;display:grid;place-items:center;min-width:0;padding:0 4px;font-family:Poltawski,serif;font-size:18px;line-height:1;color:#cfc8bb;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:root:root .dolne a.on{color:#f0c060}
+:root:root .dolne a:active{color:#f0c060}
+:root:root .dolne a:focus-visible{outline:2px solid #f0c060;outline-offset:-4px}
+:root:root .dolne a.nudge{animation:menuNudge .9s ease-out 1}
+:root:root.menu-schowane .dolne,:root:root.pisze .dolne{transform:translateY(100%)}
+:root:root body{padding-bottom:var(--dol)}
+@media (prefers-reduced-motion:reduce){:root:root .dolne,:root:root .zgoda{transition:none!important}}
+:root:root.roj-cicho .dolne{transition:none}
+
+/* pytanie o ciasteczko: niski pas nad menu, przyciski obok siebie */
+:root:root .zgoda{left:0;right:0;bottom:var(--dol-teraz);max-width:none;border:0;border-top:1px solid rgba(180,155,100,.2);border-radius:0;gap:10px;padding:7px 10px 7px 16px;font-size:13px;line-height:1.35;letter-spacing:0;transition:bottom .25s ease}
+:root:root .zgoda-btn{flex-direction:row;gap:6px}
+:root:root .zgoda-btn button{min-width:46px;min-height:44px;padding:0 10px}
+:root:root.zgoda-widoczna body{padding-bottom:calc(var(--dol) + var(--zgoda-h,0px))}
+
+/* złożone części: opisy, bibliografia, źródła */
+:root:root .tel-zwij>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-family:Poltawski,serif;font-size:19px;font-weight:500;line-height:1.2;color:#e2ddd4;border-top:1px solid rgba(180,155,100,.2);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+:root:root .tel-zwij>summary::-webkit-details-marker{display:none}
+:root:root .tel-zwij>summary::after,:root:root .wi-zwin .wi-on::after{content:'';flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid #a09888;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s ease}
+:root:root .tel-zwij[open]>summary::after,:root:root .wi-zwin.wi-otw .wi-on::after{transform:rotate(-135deg);margin-top:5px}
+:root:root .tel-zwij>summary:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+:root:root .tel-zwij[open]{padding-bottom:22px}
+
+/* stopka krótsza, bo pod nią stoi jeszcze menu */
+:root:root .site-footer{padding:36px 20px 40px}
+:root:root .site-footer::before{top:0;height:100%;pointer-events:none}
+/* przystanek klawiatury zatrzymuje się nad menu i nad pytaniem o ciasteczko */
+:root:root{scroll-padding-bottom:calc(var(--dol) + 14px)}
+:root:root.zgoda-widoczna{scroll-padding-bottom:calc(var(--dol) + var(--zgoda-h,0px) + 14px)}
+:root:root .compass-small{display:none}
+:root:root .footer-links a,:root:root .footer-contact a{padding:6px 0}
+
+/* strony z jednym tekstem: tekst od brzegu do brzegu kolumny, bez ramki */
+:root:root .ostronie{padding-left:20px!important;padding-right:20px!important}
+:root:root .ostronie h1,:root:root .kontakt h1{margin-bottom:22px!important}
+:root:root .ostronie-card{background:none!important;padding:0!important}
+}
+
+@media (max-width:720px){
+/* karta: tytuł, a zaraz pod nim pierwsze zdanie; tekst ma całą szerokość, bo ramka zabierała mu piątą część */
+:root:root .wk{padding-bottom:48px}
+:root:root .wk-gora{min-height:32px;align-items:center}
+:root:root .wk-path span{display:none}
+:root:root .wk-grid{margin-top:4px}
+:root:root .wk-col,:root:root .wk-grid{gap:0}
+:root:root .wk .wk-box{background:none;padding:0;box-shadow:none}
+:root:root .wk-mysl h2,:root:root .wk-opis>h2:first-child{display:none}
+:root:root .wk-mysl h1,:root:root .wk-mysl .wk-h1{font-size:36px;text-wrap:balance}
+:root:root .wk-rodziny{margin-top:8px;line-height:1.9}
+:root:root .wk .wk-do-atlasu-gora{margin-top:4px;line-height:1.9}
+:root:root .wk-opis>.wk-p:first-of-type,:root:root .wk-opis h2+.wk-p{margin-top:14px}
+:root:root .wk-p{font-size:17px;line-height:1.62}
+:root:root .wk-prawa>.wk-box{margin-top:34px;padding-top:22px;border-top:1px solid rgba(180,155,100,.2)}
+:root:root .wk .wk-box h2{font-family:Poltawski,serif;font-style:normal;font-size:22px;font-weight:500;color:#e2ddd4;margin-bottom:12px}
+:root:root .wk-chip{min-height:40px;font-size:14px}
+:root:root .wk-net dd,:root:root .wk-kind ul{font-size:15.5px}
+:root:root .wk-netname{font-size:14px}
+
+/* indeks: rodziny jako wiersze, które otwiera dotknięcie, a karty pod nimi po jednej w wierszu */
+:root:root .wi{padding-top:8px}
+:root:root .wi-indeks .wi-tytul,:root:root .wk .wk-box .wi-tytul{font-size:28px;color:#f3eee5;margin:0 0 2px}
+:root:root .wi-g{margin:26px 0 6px;font-size:22px}
+:root:root .wi-os.wi-zwin{margin:0;border-top:1px solid rgba(180,155,100,.14);line-height:1.35}
+:root:root .wi-zwin .wi-on{display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box;min-height:48px;padding:9px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:root:root .wi-zwin .wi-kropka{display:none}
+:root:root .wi-zwin .wi-on:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+:root:root .wi-zwin .wi-karty{display:none}
+:root:root .wi-zwin.wi-otw .wi-karty{display:block;font-size:0;padding:0 0 12px}
+:root:root .wi-zwin .wi-karty a{display:block;padding:10px 0 10px 14px;font-size:16px;line-height:1.3;text-decoration:none}
+
+/* krajobraz mieści się na jednym ekranie, a spod niego widać początek indeksu */
+:root:root .gw{height:max(470px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 14px))!important;max-height:760px!important}
+:root:root .sz-graf{margin:0 20px 6px!important;max-width:none!important}
+
+/* Atlas: najpierw mózg, pod nim tryb z listą, obraz i wyłączniki (przestawia je atlas-telefon.js) */
+:root:root .at.wk{padding-top:4px}
+:root:root .at-tel .at-tytul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-3d{margin-top:0}
+:root:root .at-tel .at-glowny{gap:10px 16px}
+:root:root .at-tel .at-pasek{flex:0 0 100%;min-width:0;max-width:100%;margin:0;min-height:0;gap:8px;position:relative;z-index:7}
+:root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
+:root:root .at-tel .at-tryb{flex:0 0 calc(42% - 4px)}
+:root:root .at-tel .at-pasek .at-lista{order:0;flex:0 0 calc(58% - 4px)}
+:root:root .at-tel .at-lista select,:root:root .at-tel .at-szukaj input,:root:root .at-tel .at-tryb .sceny-btn{height:44px;min-height:44px;font-size:16px}
+:root:root .at-tel .at-lista select{padding:0 10px}
+:root:root .at-tel #at-wyniki{left:auto;right:0;width:calc(100vw - 40px)}
+:root:root .at-tel #at-wyniki [role="option"]{padding:11px 10px;font-size:15px}
+:root:root .at-tel .at-tryb .sceny{width:max(100%,200px)}
+:root:root .at-tel .at-tryb .sceny button{min-height:46px;font-size:16px}
+:root:root .at-tel .at-pasek .wk-tu{order:0;font-size:15px;min-height:24px}
+:root:root .at-panel{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:0 0 6px}
+:root:root .at-panel[hidden]{display:none}
+:root:root .at-widoki.at-tel .at-panel>*{position:relative;inset:auto;transform:none;height:42px}
+:root:root .at-panel .at-widok{flex:1 1 auto;max-width:calc(100% - 50px)}
+:root:root .at-panel .at-widok button{flex:1 1 auto;font-size:14px;padding:0 6px}
+:root:root .at-widoki.at-tel .at-panel .at-widok-opis{position:absolute;left:0;top:calc(100% + 6px);transform:none;font-size:13px}
+:root:root .at-panel:has(.at-widok-opis:not(:empty)) .at-widok{margin-bottom:22px}
+:root:root .at-panel .at-pelny-ekran{width:42px;flex:none}
+:root:root .at-panel .at-mozdzek,:root:root .at-panel .at-pien,:root:root .at-panel .at-interfejs,:root:root .at-panel .at-staly{font-size:13.5px;width:auto;flex:1 1 auto;justify-content:space-between;gap:6px;padding:0 7px 0 9px}
+:root:root .at-panel .at-pelny-ekran::after{left:auto;right:0}
+:root:root .at-bez-3d .at-panel .at-mozdzek,:root:root .at-bez-3d .at-panel .at-pien,:root:root .at-bez-3d .at-panel .at-interfejs,:root:root .at-bez-3d .at-panel .at-staly,:root:root .at-bez-3d .at-panel .at-pelny-ekran,:root:root .at-panel:empty{display:none}
+:root:root .at-panel .at-staly[data-bez-listy]{display:none}
+:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-przypiete,:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-kol{margin-top:0}
+:root:root .at-pin button,:root:root .at-pin-nowy{min-height:40px;font-size:14px}
+:root:root .at-koniec{font-size:13px}
+:root:root .at-karty{margin-top:12px}
+:root:root .wk-zrodlo-mozg{text-align:left;font-size:14px;line-height:1.6;margin:0 0 16px;color:#a09888}
+:root:root .at .tel-zwij{margin-top:34px}
+}
+
+/* pełny ekran Atlasu, też na telefonie obróconym w jego trakcie: przyciski stoją w rzędzie, a rząd nie rozpycha ekranu */
+@media (max-width:999px){
+:root:root .at-tel.at-pelny .at-przyciski .at-widok{top:auto;left:auto}
+:root:root .at-tel.at-pelny .at-pasek{flex:0 0 100%;min-width:0;max-width:100%}
+:root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
+}
+/* na boku mózg bierze całą wysokość, więc rząd z wyjściem stoi nad nim */
+@media (min-width:721px) and (max-width:999px){
+:root:root .at-tel.at-pelny .at-pasek{order:-1}
+}
+
+/* film: obraz, narracja i odtwarzacz, który stoi nad menu, póki film jest na ekranie; opisy pod spodem są złożone */
+@media (max-width:760px){
+:root:root .sym .app:not(.sym-pelny){display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:0}
+:root:root .sym .app:not(.sym-pelny) .bar{display:contents}
+:root:root .sym .app:not(.sym-pelny) .seq{order:3;padding:0 0 6px}
+:root:root .sym .app:not(.sym-pelny) .gracz{order:4;position:sticky;bottom:var(--dol-teraz);z-index:7;margin:0 -16px;padding:5px 16px;background:var(--bg);border-top:1px solid rgba(180,155,100,.2);transition:bottom .25s ease}
+:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .gracz{bottom:calc(var(--dol-teraz) + var(--zgoda-h,0px))}
+:root:root .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 68px)}
+:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{--sym-ekran:calc(100svh - var(--sym-gora,54px) - var(--sym-pasek,42px) - var(--pod-naglowkiem) - var(--dol) - 68px - var(--zgoda-h,0px))}
+/* to, co osoba przeżywa, stoi jak napis na jej widoku, więc tekst o mózgu mieści się pod nim na pierwszym ekranie */
+:root:root .sym .app .stage,:root:root.zgoda-widoczna .sym .app:not(.sym-pelny) .stage{min-height:0;gap:6px;grid-template-rows:max(174px,calc(var(--sym-ekran) - var(--sym-nar,170px) - 72px)) 116px auto}
+:root:root .sym .stage .ex-f{grid-column:1;grid-row:2;align-self:end;pointer-events:none}
+:root:root .sym .stage .ex:not(.ex-f){grid-row:3}
+:root:root .sym .ex:not(.ex-f) .ex-t{font-size:15.5px;padding-bottom:6px}
+:root:root .sym .ex-f .ex-t{min-height:0;padding:22px 12px 9px;border:0;background:linear-gradient(to top,rgba(14,13,11,.9) 45%,transparent);text-shadow:0 1px 6px #0e0d0b}
+:root:root .sym .ex-f .ex-t:empty{display:none}
+:root:root .sym .stage.tytuly .ex-f .ex-tyt{display:none}
+:root:root .sym .tag.widok-f{top:8px;bottom:auto}
+:root:root .sym .pasek{flex-wrap:nowrap;gap:8px}
+:root:root .sym .pasek .sceny-menu{flex:1 1 auto;min-width:0}
+:root:root .sym .sceny-nazwa{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+:root:root .sym .pasek .chips{flex:none;flex-wrap:nowrap}
+:root:root .sym .pasek .sceny{width:max(100%,240px)}
+:root:root .sym .chip .fala{display:none}
+:root:root .sym .pasek.trzy{flex-wrap:wrap;gap:6px}
+:root:root .sym .pasek.trzy .sceny-menu{flex:0 0 100%}
+:root:root .sym .pasek.trzy .chip{height:34px}
+:root:root .sym .gracz .glif{width:42px;min-width:42px;height:42px}
+:root:root .sym .gracz .sw{height:42px;font-size:14px}
+:root:root .sym .zegar{font-size:13px;min-width:0}
+:root:root .sym .gracz .os{min-width:44px}
+:root:root .sym .gracz{gap:8px}
+:root:root .sym .rog .sw{font-size:12px}
+:root:root .sym .sceny-btn{height:42px;font-size:16px}
+:root:root .sym .sceny button,:root:root .sym .sceny a{min-height:46px;font-size:16px}
+:root:root .sym .chip{height:42px;font-size:14px;padding:0 9px}
+:root:root .sym #seqN{font-size:14px}
+:root:root .sym .sym-karty{margin:10px 0 0}
+:root:root .sym .sym-karty.wk-box{background:none;padding:0}
+:root:root .sym .sym-lead,:root:root .sym .sym-scn span{font-size:16px;line-height:1.6}
+:root:root .sym .sym-scn li{padding:12px 0}
+:root:root .sym .sym-bib{margin-top:0}
+:root:root .sym .sym-bib ol{font-size:15px}
+:root:root .sym .sym-kart{margin:20px 0 24px}
+:root:root .sym .sym-kart h2{font-family:Poltawski,serif;font-style:normal;font-size:19px;font-weight:500;color:#e2ddd4}
+:root:root .sym .foot{font-size:14px;line-height:1.6;color:#a09888;margin:0}
+
+@media (max-width:375px){:root:root .sym .chip{padding:0 6px}:root:root .sym .pasek .sceny-btn{padding:0 10px 0 12px;gap:8px}}
+
+/* ekran startowy i historia: pierwsze słowo mieści się na każdym telefonie razem z kropką */
+:root:root .roj .roj-czesc{font-size:min(56px,calc((100vw - 40px) / 6.75))}
+}
+
+/* telefon na boku: ekran ma mniej niż 430 px wysokości, więc logo, menu i przełącznik stoją w jednym niskim wierszu, a treść zaczyna się zaraz pod nim */
+@media (min-width:761px) and (max-height:430px){
+:root{--pod-naglowkiem:10px}
+:root:root .rocznik-head{height:46px;padding:0;justify-content:center}
+:root:root .rocznik-logo{left:20px;top:12px;font-size:22px}
+:root:root .rocznik-menu a{font-size:21px}
+:root:root .wk-anim,:root:root .roj-anim{top:8px;right:10px;background:none;font-size:14px}
+:root:root .zgoda{bottom:0;left:0;right:0;max-width:none;border-width:1px 0 0;border-radius:0;padding:5px 16px;font-size:13px}
+:root:root .gw{min-height:320px;height:calc(100svh - 60px)}
+:root:root .at.wk{padding-top:4px}
+:root:root .at-pasek{margin-bottom:0}
+/* film na boku: oba okna biorą całą wysokość, a teksty stoją na nich jak napisy */
+:root:root .sym .stage{grid-template-rows:0 minmax(0,1fr);gap:0 12px;padding-top:0}
+:root:root .sym .app{gap:6px;padding-bottom:6px}
+:root:root .sym .stage .ex{grid-row:2;align-self:end;pointer-events:none}
+:root:root .sym .ex .ex-t{top:auto;bottom:0;min-height:0;padding:22px 14px 10px;border:0;font-size:16px;line-height:1.3;background:linear-gradient(to top,rgba(14,13,11,.9) 45%,transparent);text-shadow:0 1px 6px #0e0d0b}
+:root:root .sym .ex .ex-t:empty{display:none}
+:root:root .sym .stage.tytuly .ex-tyt{display:none}
+:root:root .sym .tag.side{display:none}
+:root:root .sym .tag.widok-f{display:none}
+}

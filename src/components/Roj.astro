@@ -155,7 +155,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
 <main class="roj">
   <!-- ekran startowy (jego słowo, 2026-10-23): nagłówek ten sam co na innych stronach, mózg pośrodku i klikalny; rój formuje z logo kreski do Story i od Story do Animacje, a do historii wchodzi się tylko nim -->
   <section class="roj-st start" data-k="start" aria-label="Start">
-    <button type="button" class="roj-anim" role="switch" aria-checked="true"><span>Animacje</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
+    <button type="button" class="roj-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
     <a class="roj-btn roj-story" href={story ? '#czesc' : STORY_URL} tabindex="-1" aria-hidden="true">Story</a>
     {/* na telefonie sieci są za małe, by trafić je palcem, więc pod mózgiem stoją ich nazwy; dotknięcie robi to samo co kliknięcie sieci (jego, 2026-11-05: *build ... the start screen on phone*) */}
     {/* jedyne zdanie ekranu startowego, nagłówek strony z linkiem do karty (jego słowo, 2026-12-23: *update*, nad „Mózg ogląda mózg, czyli kognitywistyka.”) */}
@@ -203,7 +203,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka, informatyka">
     <div class="roj-lepki"><div class="roj-tor">
       {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - ' + WYS(k, j) + 'vh)'}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
-      <p class="roj-duze roj-spojrzenie" aria-label={T.spojrzenie}>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'--x:' + SPOJ_X[k] + ';top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
+      <p class="roj-duze roj-spojrzenie"><span class="sr-only">{T.spojrzenie}</span>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'--x:' + SPOJ_X[k] + ';top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
     </div>
     {GRUPY.map((g, k) => <div class="roj-mnich" data-k={k} style={'left:' + MNICH_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - var(--mh))'}><div class="roj-mnich-c plonie" set:html={postac('m' + k, g.kolor)} /><span class="roj-mnich-nazwa" style={'color:' + g.kolor}>{BADACZ[g.nazwa] || g.nazwa}</span></div>)}
     <span class="roj-ku-plotnu" aria-hidden="true"></span>
@@ -696,6 +696,7 @@ function size() {
   if (w !== W || h !== H || cv.width !== Math.round(w * D)) { W = w; H = h; cv.width = cv2.width = Math.round(W * D); cv.height = cv2.height = Math.round(H * D); }
   const zdanie = document.querySelector('.roj-zdanie') as HTMLElement | null;
   if (zdanie && !MOB) zdanie.style.top = '';
+  MT = null;
   geomS();
   // na telefonie nazwy sieci stoją tuż pod mózgiem, nie w 66vh: w Safari 100vh sięga pod pasek, więc ostatni rząd znikał pod nim
   // (jego zrzut, 2026-11-13: limbiczna pod paskiem, pusty pas między mózgiem a nazwami)
@@ -720,7 +721,20 @@ function brain(p: any, sc = 1, r = 0) {
 // mózg na ekranie startowym stoi pośrodku, między nagłówkiem a Story, i jest większy niż w historii (jego słowo, 2026-10-23);
 // przy przejściu do Cześć odpływa na swoje miejsce, na telefonie w górę ekranu.
 const BS = { cx: 0, cy: 0, bw: 0 };
+// telefon: zdanie, mózg i nazwy sieci stoją razem na pierwszym ekranie, między nagłówkiem a dolnym menu i pytaniem o ciasteczko; wysokość
+// bierze się z najmniejszego okna przeglądarki (svh), a na niskim telefonie maleje mózg, nie nazwy
+let SVH: HTMLElement | null = null;
+const svh = () => { if (!SVH) { SVH = document.createElement('div'); SVH.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(SVH); } return SVH.offsetHeight; };
+const nadDolem = () => ['.dolne', '.zgoda'].reduce((s, q) => s + ((document.querySelector(q) as HTMLElement | null)?.offsetHeight || 0), 0);
+let MT: any = null;   // miary telefonu z size(), żeby klatka nie pytała o układ strony
+function geomT() {
+  if (!MT) { const zd = document.querySelector('.roj-zdanie') as HTMLElement | null, li = $('.roj-sieci-lista') as HTMLElement | null, gora = $('.roj').offsetTop; MT = { gora, wys: svh() - gora - nadDolem(), nad: zd ? zd.offsetHeight + 20 : 0, pod: 16 + (li ? li.offsetHeight : 0) }; }
+  const { gora, wys, nad, pod } = MT;
+  BS.bw = Math.min(W * .8, Math.max(120, (wys - nad - pod - 20) / .75));
+  BS.cx = W / 2; BS.cy = gora + Math.max(8, (wys - nad - pod - BS.bw * .75) / 2) + nad + BS.bw * .375;
+}
 function geomS() {
+  if (MOB) { geomT(); return; }
   // w niskim oknie zdanie stoi wyżej niż Story, więc mózg kończy się nad zdaniem
   const zdanie = MOB ? null : document.querySelector('.roj-zdanie') as HTMLElement | null;
   const top = $('.roj').offsetTop, bot = top + Math.min(storyB.offsetTop, zdanie ? zdanie.offsetTop : Infinity);
@@ -3973,7 +3987,7 @@ addEventListener('scroll', () => {
 }, { passive: true });
 // Story w menu nagłówka (jego słowo, 2026-11-01: *Move stories to the menu on top*): na stronie startowej otwiera historię jak dawny przycisk
 // na stronie startowej Story w menu prowadzi na stronę historii, a próba przewinięcia ekranu startowego wskazuje je drgnięciem
-const storyM = document.querySelector('.rocznik-menu a[href="/story/doswiadczanie/"]') as HTMLElement | null;
+const storyM = document.querySelector((matchMedia('(max-width:760px)').matches ? '.dolne' : '.rocznik-menu') + ' a[href="/story/doswiadczanie/"]') as HTMLElement | null;
 // Po kliknięciu Story nagłówek, logo z menu, zostaje na górze ekranu, kiedy strona zjeżdża do pierwszego słowa, a znika dopiero przy
 // przewinięciu w dół (jego słowa, 2026-11-02: *after clicking story keep the logo for a moment on the top, when I scroll then hide it*;
 // 2026-11-16: *story should keep the menu above after clicking, it should disappear only when the page is scrolled down*).
@@ -4066,7 +4080,7 @@ function dymekPokaz(n: number, x: number, y: number, ob = 0) {
   // opisuje (jego zrzut, 2026-11-13); × albo stuknięcie obok oddaje nazwy
   if (MOB) top = brainB({ u: 120, v: 180 })[1] + 12;
   if (DYM_POS) [left, top] = DYM_POS;
-  DYM.style.left = Math.max(m, Math.min(vw - w - m, left)) + 'px'; DYM.style.top = Math.max(m, Math.min(vh - h - m, top)) + 'px';
+  DYM.style.left = Math.max(m, Math.min(vw - w - m, left)) + 'px'; DYM.style.top = Math.max(m, Math.min(vh - h - m - (MOB ? nadDolem() : 0), top)) + 'px';
   [[20, 7], [38, 12]].forEach(([, r], i) => { const b = DYM_B[i]; b.hidden = false; b.style.width = b.style.height = r + 'px'; });
   dymekKolka();
 }
