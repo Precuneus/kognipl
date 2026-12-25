@@ -97,8 +97,7 @@
 :root:root .wi-zwin .wi-karty a{display:block;padding:10px 0 10px 14px;font-size:16px;line-height:1.3;text-decoration:none}
 
 /* krajobraz mieści się na jednym ekranie, a spod niego widać początek indeksu */
-:root:root .gw{height:max(470px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 14px))!important;max-height:760px!important}
-:root:root .sz-graf{margin:4px 20px 6px!important;max-width:none!important}
+:root:root .gw{height:max(568px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 6px))!important;max-height:820px!important}
 
 :root:root .at.wk{padding-top:4px}
 :root:root .at-pin button,:root:root .at-pin-nowy{min-height:40px;font-size:14px}
@@ -240,7 +239,7 @@
 :root:root .wk-anim .tel-nie,:root:root .roj-anim .tel-nie{display:none}
 :root:root .tel-tak{display:inline}
 :root:root .zgoda{bottom:0;left:0;right:0;max-width:none;border-width:1px 0 0;border-radius:0;padding:5px 16px;font-size:13px}
-:root:root .gw{min-height:320px;height:calc(100svh - 60px)}
+:root:root .gw{min-height:568px;height:568px}
 :root:root .at.wk{padding-top:4px}
 /* Atlas na boku: cały mózg po lewej, sterowanie obok niego, przekroje pod nimi */
 :root:root .at-tel .at-glowny:not(.at-bez-3d){display:grid;grid-template-columns:minmax(0,1fr) 286px;grid-template-rows:auto 1fr auto auto;gap:10px 16px}

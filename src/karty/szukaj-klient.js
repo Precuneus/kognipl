@@ -27,7 +27,7 @@ export function szukajWiki(root) {
   const otworz = (tak) => {
     pole.setAttribute('aria-expanded', String(tak && widac.length > 0));
     if (tak === otwarta()) return;
-    pudlo.hidden = !tak;
+    pudlo.hidden = !tak; root.classList.toggle('sz-otw', tak);
     if (!tak) { pole.removeAttribute('aria-activedescendant'); aktywny = -1; stan.textContent = ''; }
     const g = G(); if (g) { if (tak) g.miejsce(pudlo); else g.zgas(); }
   };

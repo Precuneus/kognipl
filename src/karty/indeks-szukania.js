@@ -27,6 +27,7 @@ const karty = KARTY.map((k) => {
     en: [...plaski(t).matchAll(/\((?:ang|łac|niem)\. ([^);]+)/g)].slice(0, 2).map((m) => m[1].trim()),
     inne: (SLOWA[k.h] || []).concat(o.filter((x) => x.split(/\s+/).length <= 3)),
     dalsze: o.filter((x) => x.split(/\s+/).length > 3).concat(k.ts !== k.h ? [k.ts] : []),
+    pyt: (PYTANIA_KART[k.h] || []).concat(PIERWSZE.filter(([, h]) => h === k.h).map(([q]) => q)),
     d: bezNazwy(k.h, k.def),
   };
 });

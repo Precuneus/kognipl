@@ -13,13 +13,15 @@ import SzukajWiki from './SzukajWiki.astro';
         <linearGradient id="gw-fiz" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8577b3" stop-opacity="0" /><stop offset="1" stop-color="#8577b3" stop-opacity=".16" /></linearGradient>
         <linearGradient id="gw-soc" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8fa274" stop-opacity="0" /><stop offset="1" stop-color="#8fa274" stop-opacity=".13" /></linearGradient>
         <linearGradient id="gw-bio" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6585b0" stop-opacity="0" /><stop offset="1" stop-color="#6585b0" stop-opacity=".16" /></linearGradient>
-        <linearGradient id="gw-obrys" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0c060" stop-opacity=".26" /><stop offset="1" stop-color="#f0c060" stop-opacity="0" /></linearGradient>
+        <linearGradient id="gw-obrys" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f0c060" stop-opacity=".5" /><stop offset="1" stop-color="#f0c060" stop-opacity="0" /></linearGradient>
         <linearGradient id="gw-lad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5f9a96" stop-opacity=".06" /><stop offset="1" stop-color="#5f9a96" stop-opacity="0" /></linearGradient>
         <clipPath id="gw-okno"><path /></clipPath>
       </defs>
     </svg>
+    <svg class="gw-tel" role="group" aria-label="Krajobraz kart wiki, sieci od receptorów na dole do domyślnej i limbicznej na górze. Te same karty wymienia indeks pod nim."></svg>
     <svg class="gw-svg" role="group" aria-label="Krajobraz kart wiki według odległości od receptorów. Te same karty wymienia indeks pod nim."></svg>
   </div>
+  <div class="gw-ark" role="dialog" aria-modal="false" aria-labelledby="gw-ark-t" hidden><p class="gw-ark-t" id="gw-ark-t"></p><button type="button" class="td-x" aria-label="Zamknij">×</button><ul></ul></div>
   <div class="td gw-td" role="dialog" aria-label="Karta" hidden>
     <button type="button" class="td-x" aria-label="Zamknij">×</button>
     <p class="td-t"></p>
@@ -62,12 +64,14 @@ import SzukajWiki from './SzukajWiki.astro';
 .gw-zywe .gw-fala.gw-wgore{animation-name:gw-falaw}@keyframes gw-falaw{to{transform:translateY(-22px)}}
 .gw-dim~.gw-tlo,.gw-dim .gw-tlo{opacity:.5}.gw-tlo{transition:opacity .2s}
 .gw-l{fill:none;stroke:#cbb88f;stroke-opacity:.055;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
-.gw-hub{stroke-opacity:0}.gw-l.on{stroke:#f0c060;stroke-opacity:.6 !important;stroke-width:1.1}.gw-l.gw-ta{stroke-opacity:1 !important;stroke-width:2.4}
+.gw-pas{fill-opacity:.07}.gw-pas-n{font-family:Poltawski,serif;font-style:italic;font-size:13px;fill-opacity:.9}.gw-l{display:none}.gw-l.on{display:inline}.gw-pol{fill:#9fb7da;fill-opacity:.06;stroke:#9fb7da;stroke-opacity:.38;stroke-width:1}.gw-rama-s{fill:#0e0d0b;fill-opacity:.35;stroke:#f0c060;stroke-opacity:.75;stroke-width:1.3}.gw-rown-t{display:none}.gw-bruzda{fill:none;stroke:#9fb7da;stroke-opacity:.3;stroke-width:.9}.gw-rown text{fill:#f0c060;font-family:Poltawski,serif}.gw-znak{font-size:18px}.gw-slowo{font-size:13.5px;font-style:italic;fill-opacity:.85}.gw-dim .gw-rown text{opacity:.4}.gw-luk{transition:stroke-opacity .15s}.gw-gora .gw-luk,.gw-dol .gw-luk,.gw-wej .gw-luk{stroke-opacity:.08}.gw-gora .gw-l-gora,.gw-dol .gw-l-dol,.gw-wej .gw-l-bio{stroke-opacity:1}.gw-siec-l{stroke-opacity:.75;stroke-width:1.3}
+@media (min-width:900px){.gw{min-height:764px}.gw-tlo{-webkit-mask-image:linear-gradient(180deg,transparent,#000 6px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(180deg,transparent,#000 6px,#000 calc(100% - 10px),transparent)}.gw-tag.gw-kreg text{font-size:13px}.gw-tag.gw-kreg rect{stroke:rgba(159,183,218,.45);stroke-width:1}.gw-tag.gw-kreg.gw-wsk rect{stroke:#f0c060}}.gw-luk{fill:none;stroke:#f0c060;stroke-opacity:.5;stroke-linecap:round}.gw-box{fill:#0e0d0b;stroke:#f0c060;stroke-opacity:.75;stroke-width:1.3}.gw-para{fill:none;stroke-opacity:.45;stroke-width:1}.gw-bio,.gw-pred{fill:none;stroke:#f0c060;stroke-linecap:round;stroke-linejoin:round}.gw-bio{stroke-opacity:.2;stroke-width:1}.gw-pred{stroke-opacity:.85;stroke-width:1.7}.gw-kon{fill:#f0c060;fill-opacity:.8}.gw-l{stroke-opacity:0}
+.gw-hub{stroke-opacity:0}.gw-l.on{stroke:var(--nit,#8fc9be);stroke-opacity:.55 !important;stroke-width:1.1}.gw-dim.gw-tgora .gw-l-gora,.gw-dim.gw-tdol .gw-l-dol,.gw-dim.gw-tbio .gw-l-bio{stroke-opacity:1}.gw-l.gw-ta{stroke-opacity:1 !important;stroke-width:2.4}
 .gw-hull{fill-opacity:.13;stroke-opacity:0;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;cursor:pointer}
 .gw-n{cursor:pointer;transition:opacity .15s}.gw-hit{fill:transparent}.gw-wyp{fill-opacity:.7}
 .gw-dim .gw-n{opacity:.2}.gw-dim .gw-n.on{opacity:1}.gw-dim .gw-hull{fill-opacity:.05}
 /* etykieta jak w całym serwisie, ta sama co nazwy na mózgu Atlasu (.wk-nl): Brygada 12 px, ciepła biel na ciemnym, zaokrąglonym polu z cienką ciepłą ramką; rdzeń większy */
-.gw-tag{pointer-events:none}a.gw-tag{pointer-events:all;cursor:pointer}a.gw-tag:hover rect{stroke:#f0c060}a.gw-tag:focus-visible rect{stroke:#f0c060;stroke-width:2.5}a.gw-tag:focus{outline:none}.gw-tag rect{fill:rgba(14,13,11,.9);stroke:rgba(226,200,150,.45);stroke-width:1}
+.gw-tag{pointer-events:none}a.gw-tag{pointer-events:all;cursor:pointer}a.gw-tag:hover rect{stroke:#f0c060}.gw-tag:focus-visible rect{stroke:#f0c060;stroke-width:2.5}.gw-tag:focus{outline:none}.gw-tag rect{fill:rgba(14,13,11,.9);stroke:rgba(226,200,150,.45);stroke-width:1}
 .gw-tag text{fill:#e2ddd4;font-family:Brygada,serif;font-weight:500;font-size:12px}
 /* nazwa rodziny nazywa tkankę, nie kartę: przerywana ramka jak przy każdej nazwanej strukturze (design), więc nie czyta się jak nazwa karty (jego słowa, 2026-12-01: *on the graph its "bol i placebo", while on the card its just efekt placebo*) */
 .gw-fam{pointer-events:all;cursor:pointer}.gw-fam rect{stroke-dasharray:3 2}.gw-fam.on rect{stroke:#f0c060}
@@ -77,6 +81,9 @@ import SzukajWiki from './SzukajWiki.astro';
 /* znaki mapy: kraina w barwie swojej dyscypliny, pojęcie rdzenia w złocie; w cieniu, gdy świeci karta */
 .gw-core text{font-size:13.5px;fill:#f0c060}.gw-core rect{stroke:rgba(240,192,96,.75)}
 .gw-dys text{font-size:13.5px}.gw-dys rect{stroke-opacity:.9}
+/* kręgi: nazwy sieci w barwie żywego ciała, większe od nazw rodzin */
+.gw-kreg text{font-size:14px}.gw-kreg rect{stroke:#9fb7da;stroke-width:1.6;fill:#0e0d0b}
+@media (max-width:720px){.gw-tag.gw-kreg text{font-size:12.5px}}
 /* nazwa w cieniu gaśnie razem z tłem, więc linia pod nią jej nie przekreśla */
 .gw-tag.gw-cien rect{stroke-opacity:.16;fill:#0e0d0b;fill-opacity:1}.gw-tag.gw-cien text{fill-opacity:.36}.gw-nit{pointer-events:all;cursor:pointer}.gw-tag.gw-wsk rect{stroke:#f0c060;stroke-width:1.6}
 /* dymek karty przy kursorze, w wyglądzie dymka terminu */
@@ -88,4 +95,13 @@ import SzukajWiki from './SzukajWiki.astro';
 @media (max-width:899px){.gw{display:flex;flex-direction:column;height:calc(100svh - 70px);overflow:clip}.gw-rama{order:2}.gw-rama{flex:1;min-height:0}}
 /* na telefonie pudełko ma proporcje stojącego grafu, bez pustych pasów nad nim i pod nim */
 @media (max-width:720px){.gw{height:calc(350vw + 80px);max-height:1500px;margin-top:var(--pod-naglowkiem)}.gw-tag text{font-size:11.5px}.gw-core text,.gw-dys text{font-size:12px}}
+/* telefon: ta sama mapa obrócona do pionu, światło na dole; komórki są za małe na palec, więc dotknięcie grupy otwiera listę jej kart */
+.gw-tel{display:none}
+@media (max-width:1239px){.gw{min-height:568px;overflow:clip}.gw-rama>.gw-tlo,.gw-rama>.gw-svg{display:none}.gw-tel{display:block;width:100%;height:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}}
+@media (min-width:1240px){.gw-ark{display:none}.gw-rama::after{content:"";position:absolute;top:0;left:0;width:100%;height:120px;background:linear-gradient(#0e0d0b,rgba(14,13,11,0)) 0 0/clamp(142px,calc(11.7vw - 26px),164px) 120px no-repeat,linear-gradient(#0e0d0b 20%,rgba(14,13,11,0)) 0 0/100% 17px no-repeat;pointer-events:none}.gw-svg{z-index:1}.gw-energia{transition:opacity .25s}.gw-obok .gw-energia{opacity:0!important}}
+.gt-t{font-family:Brygada,serif;font-weight:500;fill:#e2ddd4;pointer-events:none}.gt-z{fill:#f0c060}.gt-gr{cursor:pointer;outline:none}.gt-gr:focus-visible .gt-cel{stroke:#f0c060;stroke-width:2}
+.gt-gr,.gt-kom,.gt-luk{transition:opacity .15s}.gt-przy .gt-gr:not(.on)>:not(.gt-tg){opacity:.28}.gt-przy .gt-gr:not(.on) .gt-tg .gt-t{opacity:.32}.gt-przy .gt-gr:not(.on) .gt-tg .gt-tag{stroke-opacity:.2}.gt-przy .gt-luk{opacity:.4}.gt-przy .gt-kom{opacity:.3}.gt-przy .gt-kom.on{opacity:1}
+.gw-ark{position:absolute;z-index:8;left:10px;right:10px;max-width:520px;margin:0 auto;max-height:52%;display:flex;flex-direction:column;background:#16140f;border:1px solid rgba(180,155,100,.4);border-radius:8px;box-shadow:0 10px 34px rgba(0,0,0,.6)}.gw-ark[hidden]{display:none}
+.gw-ark-t{margin:0;padding:11px 44px 8px 14px;font:500 16px/1.25 Brygada,serif;color:#f0c060}.gw-ark ul{margin:0;padding:0 6px 8px;list-style:none;overflow:auto;overscroll-behavior:contain}
+.gw-ark a{display:block;padding:8px 9px 9px;text-decoration:none;color:#e2ddd4;font:500 15px/1.3 Brygada,serif;border-top:1px solid rgba(180,155,100,.16)}.gw-ark li:first-child a{border-top:0}.gw-ark a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1px;font-size:12.5px;line-height:1.4;color:#a09888}
 </style>

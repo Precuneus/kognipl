@@ -67,7 +67,7 @@ function literowka(q, w) {
 }
 
 const PAMIEC = new WeakMap();   // policzone słowa, od nowa po wczytaniu treści
-const WAGA = { nazwa: 12, inna: 8, dalsza: 4, zdanie: 3, tekst: 1 };
+const WAGA = { nazwa: 12, inna: 8, dalsza: 4, zdanie: 3, tekst: 1, pytanie: 4 };
 
 const napis = (ws) => ws.map((s) => s.p).join(' ');
 
@@ -75,7 +75,8 @@ const napis = (ws) => ws.map((s) => s.p).join(' ');
 export function przygotuj(karty) {
   return karty.map((x, i) => { const n = slowa(x.h), inne = x.en.concat(x.inne).map(slowa);
     const pola = [['nazwa', n], ...inne.map((t) => ['inna', t]), ...(x.dalsze || []).map((t) => ['dalsza', slowa(t)]), ['zdanie', slowa(x.d)]].map(([p, ws]) => [p, ws, wazne(ws).length]);
-    return { ...x, i, pola, calosci: [n, ...inne].map(napis), zlepki: [n, ...inne].map((t) => t.map((s) => s.p).join('')) }; });
+    const pyt = (x.pyt || []).map((t) => wazne(slowa(t))).filter((ws) => ws.length);
+    return { ...x, i, pola, pyt, calosci: [n, ...inne].map(napis), zlepki: [n, ...inne].map((t) => t.map((s) => s.p).join('')) }; });
 }
 export function przygotujTeksty(W, teksty) {
   PAMIEC.delete(W);
@@ -104,6 +105,14 @@ function punktyTekstu(x, q) {
   return ile ? WAGA.tekst * (1 + Math.log(ile)) * (1 + 40 / (400 + x.dl)) : 0;
 }
 
+// pytanie karty z pytania.js: ile ważnych słów wpisanego pytania w nim stoi. Liczy się od dwóch słów i od większości pytania, bo jedno słowo
+// (procent, studia) trafia tam przypadkiem i nie mówi, że karta na nie odpowiada
+function zPytan(x, Q, porownaj) {
+  let best = null;
+  for (const ws of x.pyt) { const z = Q.map((q, i) => Math.max(...ws.map((w) => porownaj[i](q, w)))), n = z.filter((v) => v >= 0.6).length; if (n >= 2 && n / Q.length >= 0.6 && (!best || n > best.n)) best = { n, z }; }
+  return best;
+}
+
 // wynik: x karta, s punkty, pokryte część pytania, którą karta ma, zNazwy trafienie w nazwę albo inne nazwy, oTym: najrzadsze słowo
 // pytania stoi w nazwie, innych nazwach albo pierwszym zdaniu, a nie tylko gdzieś w treści
 export function szukaj(W, pytanie, ile = 8) {
@@ -114,7 +123,7 @@ export function szukaj(W, pytanie, ile = 8) {
   // literówki tylko dla słowa, którego nie ma w żadnej karcie: smutek jest w kartach, więc nie szuka skutku
   const porownaj = C.map((c) => (c ? zgodnosc : (q, w) => zgodnosc(q, w) || literowka(q, w)));
   const r = W.map((x) => {
-    const A = Q.map((q, i) => punkty(x, q, porownaj[i])), p = A.map((a, i) => { const b = punktyTekstu(x, Q[i]); return a ? a + b * 0.4 : b; });
+    const A0 = Q.map((q, i) => punkty(x, q, porownaj[i])), pyt = zPytan(x, Q, porownaj), A = pyt ? A0.map((a, i) => Math.max(a, WAGA.pytanie * pyt.z[i])) : A0, p = A.map((a, i) => { const b = punktyTekstu(x, Q[i]); return a ? a + b * 0.4 : b; });
     const traf = p.filter(Boolean).length, zlepek = sklejone.length >= 6 && x.zlepki.includes(sklejone);
     if (!traf && !zlepek) return null;
     const pokryte = p.reduce((a, v, i) => a + (v ? R[i] : 0), 0) / sumaR;
@@ -122,7 +131,7 @@ export function szukaj(W, pytanie, ile = 8) {
     // całe pytanie jest nazwą karty albo jej początkiem
     const cale = x.calosci.some((c) => c === caly || c === surowy);
     if (cale) s += 20; else if (x.calosci.some((c) => c.startsWith(caly + ' ') || c.startsWith(surowy))) s += 5;
-    return { x, s, traf, pokryte: traf ? pokryte : 1, zNazwy: zlepek || cale || p.some((v) => v >= 3.2), oTym: zlepek || cale || rzadkie.some((i) => A[i] > 0) };
+    return { x, s, traf, pokryte: traf ? pokryte : 1, zNazwy: zlepek || cale || p.some((v) => v >= 3.2), oTym: zlepek || cale || !!pyt || rzadkie.some((i) => A0[i] > 0) };
   }).filter(Boolean);
   const pelne = r.filter((e) => e.traf === Q.length), z = pelne.length ? pelne.concat(r.filter((e) => e.traf < Q.length && e.zNazwy)) : r;
   z.sort((a, b) => b.s - a.s || a.x.h.localeCompare(b.x.h, 'pl'));

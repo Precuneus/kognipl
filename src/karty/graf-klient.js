@@ -12,11 +12,22 @@ const linia = (P, zamknieta) => { const n = P.length, Q = (i) => (zamknieta ? P[
   for (let i = 0; i < (zamknieta ? n : n - 1); i++) { const a = Q(i - 1), b = Q(i), c = Q(i + 1), e = Q(i + 2); d += `C${f1(b[0] + (c[0] - a[0]) / 6)},${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)},${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])},${f1(c[1])}`; }
   return d + (zamknieta ? 'Z' : ''); };
 
+// kształt każdej sieci: jej obszary w lewej półkuli widzianej z boku, przodem w lewo, policzone z parceli Atlasu (Schaefer 400, 17 sieci), i połączenia najbliższych
+import { KSZTALT } from './graf-ksztalty.js';
+
+import { grafTelefon } from './graf-telefon.js';
+
+// szeroki ekran i telefon mają osobne rysunki tych samych danych; przy obrocie tabletu drugi powstaje dopiero, gdy jest potrzebny
 export function graf(root) {
+  const mq = matchMedia('(min-width:1240px)'), api = {}; const teraz = () => (mq.matches ? (api.sz = api.sz || grafSzeroki(root)) : (api.tel = api.tel || grafTelefon(root))); teraz(); mq.addEventListener('change', teraz);
+  return { miejsce: (p) => teraz().miejsce(p), swiec: (a, b) => teraz().swiec(a, b), zgas: () => teraz().zgas() };
+}
+function grafSzeroki(root) {
   if (!root) return;
   const G = JSON.parse(root.querySelector('#gw-dane').textContent), N = G.nodes;
   const BASE = G.base, INK = G.ink;   // kolory dyscyplin przychodzą z danymi, żeby skrypt nie ciągnął kart do przeglądarki
-  const svg = root.querySelector('.gw-svg'), tlo = root.querySelector('.gw-tlo');
+  const svg = root.querySelector('.gw-svg'), SZ = root.clientWidth >= 900; if (SZ) { G.fams = G.grupy; G.fams.forEach((x) => x.m.forEach((j) => { N[j].g = x.g; })); }   // jedna grupa, jeden kolor
+  const tlo = root.querySelector('.gw-tlo');
   // to, co się rusza, stoi w osobnym rysunku pod spodem, żeby przeglądarka nie malowała od nowa tysiąca nitek
   const pod = el('g', {}, tlo), world = el('g', {}, svg), hullG = el('g', {}, world), linkG = el('g', {}, world), nodeG = el('g', {}, world), labG = el('g', { class: 'gw-lab' }, svg), leadG = el('g', {}, labG);
 
@@ -24,129 +35,82 @@ export function graf(root) {
   const staly = (n) => znak(n) || n.r === 'siec' || n.r === 'brama';
   const nb = N.map(() => []);
   const lp = G.links.map(([a, b]) => { const p = el('path', { class: 'gw-l' }, linkG); p._a = a; p._b = b; nb[a].push(b); nb[b].push(a); p._hub = rdzen(N[a]) || rdzen(N[b]); if (p._hub) p.classList.add('gw-hub'); return p; });
-  const hulls = G.fams.map((x) => el('circle', { class: 'gw-hull', fill: BASE[x.g], stroke: BASE[x.g] }, hullG));
+  const osG = el('g', {}, world), hulls = G.fams.map((x) => el(SZ && x.pas ? 'rect' : 'circle', { class: 'gw-hull', fill: BASE[x.g], stroke: BASE[x.g] }, hullG));
   // karta jest neuronem: to samo ciało dla każdej i wypustka ku każdej karcie, z którą łączy ją link, więc liczbę połączeń widać w wypustkach
   // (design); sieci i bramy na drogach mają ciało większe, bo stoją na drodze jak kamienie milowe
-  const duza = (n) => n.r === 'siec' || n.r === 'brama', SOMA = (n) => (duza(n) ? 5.6 : 3.3), WYP = (n) => (duza(n) ? 10 : 6.6);
-  const circ = N.map((n) => { if (znak(n)) return null; const g = el('g', { class: 'gw-n' }, nodeG); el('circle', { r: SOMA(n) + WYP(n) * 0.7, class: 'gw-hit' }, g); n.wyp = el('path', { fill: INK[n.g], class: 'gw-wyp' }, g); el('circle', { r: SOMA(n), fill: INK[n.g] }, g); return g; });
+  const duza = (n) => n.r === 'siec' || n.r === 'brama', SOMA = (n) => (n.r === 'siec' ? 0.01 : duza(n) ? 5.6 : 3.3), WYP = (n) => (n.r === 'siec' ? 0 : duza(n) ? 10 : 6.6);
+  const circ = N.map((n) => { if (znak(n)) return null; const g = el('g', { class: 'gw-n' }, nodeG); el('circle', { r: SOMA(n) + WYP(n) * 0.7, class: 'gw-hit' }, g); n.wyp = el('path', { fill: INK[n.g], class: 'gw-wyp' }, g); if (SZ && n.r === 'siec') { const q = KSZTALT[n.kod], sk = 0.39, P = ([x, y]) => [(17 - x) * sk, (y + 16) * sk], X = (w) => f1(P(w)[0]), Y = (w) => f1(P(w)[1]); n.wyp.remove();
+    el('path', { d: linia(KSZTALT.obrys.map(P), true), class: 'gw-pol' }, g); el('path', { d: linia(KSZTALT.bruzda.map(P)), class: 'gw-bruzda' }, g);
+    q.l.forEach(([a, b]) => el('line', { x1: X(q.w[a]), y1: Y(q.w[a]), x2: X(q.w[b]), y2: Y(q.w[b]), stroke: INK[n.g], class: 'gw-siec-l' }, g)); q.w.slice().sort((a, b) => b[2] - a[2]).forEach((w) => el('circle', { cx: X(w), cy: Y(w), r: w[2] ? 3.2 : 3.7, fill: w[2] ? '#14181b' : INK[n.g], stroke: w[2] ? INK[n.g] : '#0e0d0b', 'stroke-width': w[2] ? 1.5 : 0.8, class: 'gw-siec-w' }, g)); }
+    el('circle', { r: SOMA(n), fill: INK[n.g] }, g); return g; });
 
   // nazwa karty jest linkiem do jej karty (jego słowo, 2026-12-01: *the click on the name should also move to a given wiki card*); nazwa rodziny zapala jej karty
   const tag = (text, cls, href) => { const g = el(href ? 'a' : 'g', href ? { class: 'gw-tag ' + cls, href } : { class: 'gw-tag ' + cls }, labG), r = el('rect', { rx: 5 }, g), t = el('text', { 'text-anchor': 'middle', dy: '.35em' }, g);
     if (href) g.setAttribute('aria-label', text); const o = { g, r, t, text }; pisz(o, false); return o; };
-  const zmierzWszystkie = () => { const W = [...T, ...F, nitW].filter(Boolean), b = W.map((o) => o.t.getBBox()); W.forEach((o, i) => mierz(o, b[i])); };
+  const zmierzWszystkie = () => { const W = [...T, ...F, nitW, bladW, bioW].filter(Boolean), b = W.map((o) => o.t.getBBox()); W.forEach((o, i) => mierz(o, b[i])); };
   // długa nazwa w dwóch równych wierszach, kiedy na ekranie brakuje szerokości
-  const pisz = (o, dwa) => { const kr = !!o.krotki && svg.clientWidth < 600; if (o.dwa === dwa && o.kr === kr) return; o.dwa = dwa; o.kr = kr; o.t.textContent = ''; const nap = kr ? o.krotki : o.text, s = nap.split(' '); let k = 0, bd = 99; if (dwa && nap.length > 13) for (let i = 1; i < s.length; i++) { const d = Math.abs(s.slice(0, i).join(' ').length - s.slice(i).join(' ').length); if (d < bd && s[i - 1].length > 1) { bd = d; k = i; } }
+  const pisz = (o, dwa) => { const kr = !!o.krotki && (o.kreg || svg.clientWidth <= 720); if (o.dwa === dwa && o.kr === kr) return; o.dwa = dwa; o.kr = kr; o.t.textContent = ''; const nap = kr ? (svg.clientWidth <= 720 && o.waski) || o.krotki : o.text, s = nap.split(' '); let k = 0, bd = 99; if (dwa && nap.length > 13) for (let i = 1; i < s.length; i++) { const d = Math.abs(s.slice(0, i).join(' ').length - s.slice(i).join(' ').length); if (d < bd && s[i - 1].length > 1) { bd = d; k = i; } }
     if (!k) { o.t.setAttribute('dy', '.35em'); o.t.textContent = nap; } else { o.t.removeAttribute('dy'); [s.slice(0, k), s.slice(k)].forEach((w, i) => { el('tspan', { x: 0, dy: i ? '1.15em' : '-.25em' }, o.t).textContent = w.join(' '); }); } };
-  const mierz = (o, b) => { o.r.setAttribute('x', b.x - 7); o.dy = b.y + b.height / 2; o.r.setAttribute('y', b.y - 4); o.r.setAttribute('width', b.width + 14); o.r.setAttribute('height', b.height + 8); o.w = b.width + 14; o.h = b.height + 8; };
-  const T = N.map((n, i) => { const t = Object.assign(tag(n.h, rdzen(n) ? 'gw-core' : dysc(n) ? 'gw-dys' : n.r === 'siec' || n.r === 'brama' ? 'gw-kam' : 'gw-card', n.u), { i }); if (dysc(n)) t.r.style.stroke = INK[n.g]; if (n.r === 'siec') t.krotki = n.h.slice(5); return t; });
+  const mierz = (o, b) => { const px = o.kreg ? 10 : 7, py = o.kreg ? 5 : 4; o.r.setAttribute('x', b.x - px); o.dy = b.y + b.height / 2; o.r.setAttribute('y', b.y - py); o.r.setAttribute('width', b.width + 2 * px); o.r.setAttribute('height', b.height + 2 * py); o.w = b.width + 2 * px; o.h = b.height + 2 * py; };
+  const T = N.map((n, i) => { const t = Object.assign(tag(n.h === 'Predykcja' ? 'Predykcje' : n.h, rdzen(n) ? 'gw-core' : dysc(n) ? 'gw-dys' : n.r === 'siec' ? 'gw-kam gw-kreg' : n.r === 'brama' ? 'gw-kam' : 'gw-card', n.u), { i, kreg: n.r === 'siec' }); if (dysc(n)) t.r.style.stroke = INK[n.g]; if (n.r === 'siec') { t.krotki = n.h.slice(5); t.kod = n.kod; t.waski = { SMN: 'czuciowo- ruchowa', VAN: 'brzuszna uwagi' }[n.kod]; } return t; });
   const F = G.fams.map((x, i) => (x.m.length > 1 ? Object.assign(tag(x.f, 'gw-fam'), { i, fam: 1 }) : null));
   const iW = G.fams.findIndex((x) => x.f === 'Wybór i wartość'), nitW = iW >= 0 ? Object.assign(tag('Wartość', 'gw-core gw-nit'), { i: -1 }) : null;
+  const bladW = Object.assign(tag('Błąd predykcyjny', 'gw-core gw-nit'), { i: -2 }), iZ = N.findIndex((n) => n.h === 'Zaskoczenie'), iB = N.findIndex((n) => n.h === 'Bioinformacja'), iP = N.findIndex((n) => n.h === 'Predykcja'), bioW = SZ ? Object.assign(tag('Bioinformacja', 'gw-core gw-nit'), { i: -3 }) : null;
+  // równanie z karty Zaskoczenie: błąd predykcyjny to różnica między bioinformacją, która dociera, a predykcjami, a zaskoczenie to jego wielkość
+  const rowG = el('g', { class: 'gw-rown' }), tloR = el('rect', { class: 'gw-rown-t' }, rowG), znakiR = SZ ? ['−', '=', 'jego wielkość to'].map((t, i) => { const e = el('text', { 'text-anchor': 'middle', dy: '.35em', class: i < 2 ? 'gw-znak' : 'gw-slowo' }, rowG); e.textContent = t; return e; }) : []; if (SZ) svg.insertBefore(rowG, labG);   // błąd predykcyjny nie ma swojej karty, opisuje go karta Zaskoczenie
   const wgStopnia = N.map((n, i) => i).filter((i) => !staly(N[i])).sort((a, b) => N[b].deg - N[a].deg);
 
   // ---------- układ w pikselach ----------
   let VW = 0, VH = 0, pion = false, szeroko = false, telefon = false, Z = { k: 1, x: 0, y: 0 }, L = null;
   const kraina = {};
   // brzeg lądu: u dla danego v, żeby bramy stały na linii receptorów
-  const brzeg = (t) => { const c = Math.cos(t), s = Math.sin(t); return [0.5 + 0.53 * Math.sign(c) * Math.pow(Math.abs(c), 0.42) + 0.008 * Math.sin(5 * t), 1.02 * Math.sign(s) * Math.pow(Math.abs(s), 0.62) + 0.02 * Math.sin(3 * t + 1)]; };
+  const brzeg = (t) => { const c = Math.cos(t), s = Math.sin(t); return [0.5 + 0.53 * Math.sign(c) * Math.pow(Math.abs(c), 0.32) + 0.008 * Math.sin(5 * t), 1.02 * Math.sign(s) * Math.pow(Math.abs(s), 0.46) + 0.02 * Math.sin(3 * t + 1)]; };
   const zderza = (a, b, m = 1.5) => Math.abs(a.x - b.x) * 2 < a.w + b.w + 2 * m && Math.abs(a.y - b.y) * 2 < a.h + b.h + 2 * m;
   const kon = () => (szeroko ? [{ x: Math.max(24, (VW - 1168) / 2 + 24) + 170, y: 24, w: 344, h: 46 }] : []);   // pole szukania
   // część krajobrazu, którą widać na ekranie: na telefonie krajobraz jest wyższy od ekranu, a pasek ciasteczka zakrywa dół
   const okno = () => { const b = svg.getBoundingClientRect(), pasek = document.querySelector('.zgoda'), vv = window.visualViewport, d = Math.min(pasek && pasek.offsetHeight ? pasek.getBoundingClientRect().top : innerHeight, vv ? vv.offsetTop + vv.height : innerHeight); const g = Math.max(0, -b.top), dol = Math.min(VH, d - b.top); return dol - g > 120 ? [g, dol] : [0, VH]; };
 
   // na szerokim ekranie najpierw nazwy w jednym wierszu; gdy któraś rodzina zostaje bez nazwy, i na każdym węższym, długie nazwy łamią się na dwa
-  function uloz() { (svg.clientWidth >= 1560 ? [false, true] : [true]).some((dwa) => { [...T, ...F].forEach((t) => { if (!t) return; t.g.style.display = ''; pisz(t, dwa && (!!t.fam || !staly(N[t.i]))); }); return ulozRaz() && !dwa; }); maluj(); }
-  function ulozRaz() {
-    const b = svg.getBoundingClientRect(); VW = b.width; VH = b.height; pion = VH > VW * 1.1; szeroko = !pion && VW >= 900;
-    // telefon: całość na jednym ekranie, więc rodziny dostają miejsca bez nazw
-    telefon = pion && VW <= 720;
-    [...T, ...F].forEach((t) => { if (t) t.g.style.display = ''; }); zmierzWszystkie(); const gest = telefon ? zakres(0.56, 0.68 * Math.sqrt((VW * VH) / 182000), 0.88) : VW < 1360 ? 0.88 : 1;
-    let M, lad, ziemia, fiz, soc;
-    if (!pion) { const l = zakres(120, VW * 0.135, 205), p = zakres(120, VW * 0.155, 235), gh = zakres(126, VH * 0.235, 210), y0 = szeroko ? 58 : 34, y1 = VH - gh - 6;
-      lad = [l, y0, VW - p, y1]; ziemia = [8, y1 + 16, VW - 8, VH - 6]; fiz = [6, y0 + 4, l - 12, y1 - 4]; soc = [VW - p + 12, y0 - 20, VW - 6, y1 - 4];
-      const yc = (y0 + y1) / 2, hh = (y1 - y0) / 2; M = ([u, v]) => [l + (VW - p - l) * u, yc + hh * v]; }
-    else { const g = zakres(108, VW * 0.26, 190), s = zakres(74, VH * 0.12, 150), f = zakres(84, VH * 0.15, 130);
-      lad = [6, s, VW - g, VH - f]; ziemia = [VW - g + 6, s, VW - 4, VH - 118]; fiz = [6, VH - f + 12, VW - 6, VH - 4]; soc = [6, 26, VW - 6, s - 8];
-      const xc = (lad[0] + lad[2]) / 2, hw = (lad[2] - lad[0]) / 2; M = ([u, v]) => [xc + hw * v, VH - f - (VH - f - s) * u]; }
-    Object.assign(kraina, { 0: soc, 1: lad, 2: ziemia, 3: fiz, 4: lad });
-    const K = Array.from({ length: 72 }, (_, i) => brzeg((i / 72) * 2 * Math.PI)), naBrzegu = (v) => { let best = K[0], bd = 9; K.forEach((q) => { const d = Math.abs(q[1] - v); if (q[0] < 0.2 && d < bd) { bd = d; best = q; } }); return best; };
-    N.forEach((n) => { if (n.r === 'brama') { const q = naBrzegu(n.p[1]); n.mx = M([q[0], n.p[1]]); } else n.mx = M(n.p); });
-
-    // znaki: krainy, drogi i receptory mają stałe miejsca na mapie
-    const S = G.sieci, Q = [0.15, 0], ZN = {
-      Kognitywistyka: pion ? [VW / 2, 13] : [(lad[0] + lad[2]) / 2, szeroko ? 22 : 14], 'Modele Mentalne': pion ? M([1.01, 0.6]) : [(lad[0] + lad[2]) / 2, lad[1] + 2],
-      Bioinformacja: M(telefon ? [-0.14, 0.95] : pion ? [0.012, 1.08] : [-0.035, -0.3]), 'Zaskoczenie': M([0.335, -0.41]), 'Odległość od receptorów': M([0.8, 0]), Predykcja: M([0.5, 0.15]),
-      Fizyka: pion ? [M([0, -0.62])[0] + 46, fiz[3] - 12] : [(fiz[0] + fiz[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Psychologia: pion ? [lad[0] + 46, lad[1] + 26] : M([0.12, -0.9]), Socjologia: pion ? [soc[0] + 44, soc[1] + 12] : [(soc[0] + soc[2]) / 2, soc[1] + 14 + (szeroko ? 22 : 0)], Biologia: pion ? [(ziemia[0] + ziemia[2]) / 2, ziemia[1] + 12] : [ziemia[0] + 44, ziemia[1] + 16] };
-    N.forEach((n) => { if (!znak(n)) { if (n.r === 'siec' || n.r === 'brama') { n.x = n.mx[0]; n.y = n.mx[1]; } return; } const p = ZN[n.h] || n.mx, t = T[N.indexOf(n)]; n.x = zakres(t.w / 2 + 4, p[0], VW - t.w / 2 - 4); n.y = p[1]; });
-
-    // nici: trzy bramy schodzą się we wczesnych warstwach, a z nich wychodzą trzy nici, które się splatają, każda ku swojej sieci i przed nią
-    // kończy; mosty między nimi mówią, że to jeden nurt o wielu ramionach. Predykcje biegną własnym ramieniem w stronę receptorów, aż po bramy
-    const br = (h) => { const n = N.find((m) => m.h === h); return [n.x, n.y]; }, MP = (ps) => ps.map((p) => (typeof p === 'string' ? br(p) : M(p)));
-    // światło idzie od całego brzegu ekranu i każda jego nitka kończy się w receptorze na brzegu lądu
-    const lewy = K.filter((q) => q[0] < 0.36).sort((a, b) => a[1] - b[1]), uBrzegu = (v) => { const j = Math.max(1, lewy.findIndex((q) => q[1] >= v)), a = lewy[j - 1], b = lewy[j]; return a[0] + (b[0] - a[0]) * zakres(0, (v - a[1]) / ((b[1] - a[1]) || 1), 1); };
-    const ile = Math.round((pion ? lad[2] - lad[0] : lad[3] - lad[1]) / (pion ? 17 : 23)), swiatlo = Array.from({ length: ile }, (_, i) => { const v = -0.95 + (1.9 * i) / (ile - 1), p = M([uBrzegu(v), v]); return [pion ? [p[0], VH + 2] : [-2, p[1]], p]; });
-    L = { M, lad, ziemia, fiz, soc, kontur: linia(K.map(M), true), receptory: swiatlo.map((s) => s[1]), swiatlo,
-      doplywy: [['Eksterocepcja', [0.03, -0.35], S.VIS, Q], ['Eksterocepcja', [0.045, -0.2], S.SMN], ['Propriocepcja', [0.05, 0.1], S.SMN, Q], ['Interocepcja', [0.05, 0.42], S.SMN]].map(MP),
-      powroty: [[Q, [0.115, -0.32], 'Eksterocepcja'], [Q, [0.08, -0.03], 'Propriocepcja'], [Q, [0.13, 0.3], 'Interocepcja']].map(MP),
-      odleglosc: MP([Q, [0.205, -0.1], [0.265, 0.06], S.DAN, [0.52, -0.04], S.CN, [0.8, 0], [0.888, 0.015]]), zaskoczenie: MP([Q, [0.2, 0.11], [0.265, -0.1], [0.335, -0.41], S.VAN, [0.5, -0.76], [0.563, -0.82]]), wartosc: MP([Q, [0.21, 0.01], [0.255, 0.19], [0.355, 0.47], [0.49, 0.7], [0.62, 0.82]]),
-      predykcja: MP([[0.83, 0.17], [0.76, 0.165], [0.63, 0.11], [0.5, 0.15], [0.37, 0.13], [0.265, -0.04], [0.21, 0.07], Q]),
-      mosty: [[[0.3, -0.27], [0.41, -0.2], [0.52, -0.04]], [[0.52, -0.04], [0.57, -0.38], [0.5, -0.76]], [[0.3, 0.32], [0.4, 0.27], [0.5, 0.15]], [[0.68, -0.03], [0.7, 0.36], [0.6, 0.8]], [[0.42, -0.64], [0.47, -0.3], [0.63, 0.11]]].map(MP),
-    };
-
-    // nazwy stałych znaków i ich komórki są przeszkodami dla rodzin
-    const zaj = kon(), droga = []; [L.odleglosc, L.zaskoczenie, L.wartosc, L.predykcja].forEach((P) => P.forEach((p, i) => { if (!i) return; const o = P[i - 1]; for (let s = 0; s < 1; s += 0.25) droga.push([o[0] + (p[0] - o[0]) * s, o[1] + (p[1] - o[1]) * s]); }));
-    Z = { k: 1, x: 0, y: 0 }; stale(zaj, 1).forEach((q) => zaj.push(q));
-    // splot, z którego wychodzą trzy nici, i ich groty zostają odsłonięte
-    { const a = M([0.15, -0.13]), b = M([0.31, 0.13]); zaj.push({ x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, w: Math.abs(a[0] - b[0]), h: Math.abs(a[1] - b[1]) }); [L.odleglosc, L.zaskoczenie, L.wartosc].forEach((P) => { const [a, c] = P[P.length - 1]; zaj.push({ x: a, y: c, w: 22, h: 18 }); }); }
-    // rodziny i pojedyncze karty: miejsce jak najbliżej tego, które wynika z ich sieci, bez zachodzenia na inne nazwy; w poprzek wolno odejść
-    // dalej niż wzdłuż, bo wzdłuż biegnie odległość od receptorów
-    const rzeczy = G.fams.map((x, i) => ({ x, i, n: x.m.length, t: F[i] || T[x.m[0]], g: x.g, p: M(x.p), p1: x.p })).concat(N.map((n, i) => (n.r === 'dziedzina' ? { n: 1, sam: i, t: T[i], g: n.g, p: n.mx, p1: n.p, pierw: 1 } : null)).filter(Boolean));
-    rzeczy.forEach((o) => { const [x0, y0, x1, y1] = kraina[o.g]; o.R = o.n > 1 ? (7.4 * Math.sqrt(o.n) + 7) * gest : 6; o.w = Math.max(o.t.w, 2 * o.R); o.h = 2 * o.R + 1 + o.t.h; o.x0 = x0; o.y0 = y0; o.x1 = x1; o.y1 = y1;
-      o.cx = o.g === 1 ? o.p[0] : pion ? (o.g === 2 ? (x0 + x1) / 2 : zakres(x0 + 30, o.p[0] * 1.3, x1 - 30)) : (x0 + x1) / 2;
-      o.cy = o.g === 1 ? o.p[1] : pion ? (o.g === 2 ? o.p[1] : (y0 + y1) / 2) : o.g === 2 ? (y0 + y1) / 2 : o.p[1]; });
-    // tkanka leży pod całym lądem: jej rodziny zajmują całą szerokość w kolejności odległości
-    [2].forEach((g) => { const r = rzeczy.filter((o) => o.g === g).sort((a, b) => (pion ? b.p[1] - a.p[1] : a.p[0] - b.p[0])); r.forEach((o, i) => { const s = (i + 0.5) / r.length; if (pion) o.cy = (M([s, 0])[1] + M(o.p1)[1]) / 2; else { o.cx = (M([s, 0])[0] + M(o.p1)[0]) / 2; o.cy = o.y0 + (o.y1 - o.y0) * (i % 2 ? 0.72 : 0.28); } }); });
-    const stoi = [], dalej = (pion ? (lad[3] - lad[1]) * 0.17 : (lad[2] - lad[0]) * 0.13), wPoprzek = pion ? 1e4 : (lad[3] - lad[1]) * 0.42;
-    // końce nici zaskoczenia i wartości: rodzina, której karty tych sieci nie mają, nie staje przy nich, bo miejsce mówiłoby, że ma
-    const konce = ['VAN', 'SN', 'LIM'].map((kod) => { const n = N.find((m) => m.kod === kod); return [kod, n.x, n.y]; }), blisko = telefon ? 30 : pion ? 58 : 100, srodek = M([0, 0])[pion ? 0 : 1];   // tyle wolno odejść wzdłuż odległości, żeby nazwa się zmieściła
-    const szukaj = (o, nazwany) => { const w = nazwany ? o.w : 2 * o.R, h = nazwany ? o.h : 2 * o.R; let best = null, bc = Infinity;
-      const rMax = o.g === 1 && nazwany ? Math.max(dalej / 0.75, Math.min(wPoprzek, (pion ? lad[2] - lad[0] : 1e4)) / 1.25) + 10 : 330;
-      for (let r = 0; r < rMax; r += 10) { if (r * 0.6 > bc) break; const ile = r ? Math.max(8, Math.round(r / 6)) : 1;
-        for (let a = 0; a < ile; a++) { const kat = (a / ile) * 2 * Math.PI, wzd = Math.cos(kat) * r * 0.75, wp = Math.sin(kat) * r * 1.25, q = { x: zakres(o.x0 + w / 2, o.cx + (pion ? wp : wzd), Math.max(o.x0 + w / 2, o.x1 - w / 2)), y: zakres(o.y0 + h / 2, o.cy + (pion ? wzd : wp), Math.max(o.y0 + h / 2, o.y1 - h / 2)), w, h };
-          if (q.x + w / 2 > o.x1 + 1 || q.y + h / 2 > o.y1 + 1) continue;
-          const wz = Math.abs(pion ? q.y - o.cy : q.x - o.cx); const wp1 = Math.abs(pion ? q.x - o.cx : q.y - o.cy); if (o.g === 1 && nazwany && (wz > dalej || wp1 > wPoprzek)) continue; if (o.g === 1 && konce.some(([kod, x, y]) => (!o.x || !o.x.s.includes(kod)) && Math.abs(q.x - x) < blisko + (pion ? 0 : w / 4) && Math.abs(q.y - y) < blisko)) continue;   // nazwa nie jest warta miejsca, które by kłamało
-          let c = wz * 2 + wp1 * 0.8; if (o.g === 1 && (o.p1[1] < 0) !== ((pion ? q.x - srodek : q.y - srodek) < 0)) c += 45;
-          if (c >= bc || zaj.some((z) => zderza(z, q)) || stoi.some((z) => z !== o && zderza(z.b, q))) continue;
-          if (o.g === 1) droga.forEach((d) => { if (Math.abs(d[0] - q.x) < w / 2 + 2 && Math.abs(d[1] - q.y) < h / 2 + 2) c += 22; });
-          if (c < bc) { bc = c; best = q; } } }
-      return best; };
-    const postaw = (o) => { let q = telefon ? null : szukaj(o, true); o.naz = !!q; if (!q) q = szukaj(o, false); o.spad = !q; if (!q) q = { x: zakres(o.x0 + o.R, o.cx, o.x1 - o.R), y: zakres(o.y0 + o.R, o.cy, o.y1 - o.R), w: 2 * o.R, h: 2 * o.R }; o.b = q; };
-    const najpierw = (a, b) => (b.n > 1) - (a.n > 1) || (b.pierw || 0) - (a.pierw || 0);
-    const KOLEJ = [(a, b) => b.n - a.n || b.w - a.w, (a, b) => b.w * b.h - a.w * a.h, (a, b) => b.x_p - a.x_p, (a, b) => Math.abs(b.x_p - 0.6) - Math.abs(a.x_p - 0.6)]; let wynik = null;
-    rzeczy.forEach((o) => { o.x_p = o.x ? o.x.p[0] : 0; });
-    for (const kol of pion && !telefon ? KOLEJ.slice(0, 1) : KOLEJ) { stoi.length = 0; rzeczy.sort((a, b) => najpierw(a, b) || kol(a, b)); rzeczy.forEach((o) => { postaw(o); stoi.push(o); });
-      // po pierwszym przejściu każda rzecz próbuje podejść bliżej swojego miejsca, a ta bez nazwy znaleźć miejsce na nią
-      for (let it = 0; it < (pion && !telefon ? 1 : 2); it++) rzeczy.forEach((o) => { const byl = o.b, naz = o.naz; postaw(o); if (naz && !o.naz) { o.b = byl; o.naz = naz; } });
-      const bez = rzeczy.reduce((s, o) => s + (telefon && o.spad ? 2000 : 0) + (o.naz ? 0 : o.n > 1 ? 40 + 60 * o.n : 25) + Math.hypot(o.b.x - o.cx, o.b.y - o.cy), 0);   // im większa rodzina, tym więcej kosztuje jej brak nazwy
-      if (!wynik || bez < wynik.bez) wynik = { bez, stan: rzeczy.map((o) => [o, o.b, o.naz]) }; }
-    wynik.stan.forEach(([o, b, naz]) => { o.b = b; o.naz = naz; });
-    // rodzina, której nazwa nie zmieściła się przy niej, dostaje ją w najbliższym wolnym miejscu, z cienką linią do swojej tkanki
-    const zajete = zaj.concat(rzeczy.map((o) => o.b)); rzeczy.filter((o) => !telefon && !o.naz && o.n > 1).sort((a, b) => b.n - a.n).forEach((o) => { const { w, h } = o.t; let best = null, bc = Infinity;
-      for (let r = o.R; r < 340 && r < bc; r += 7) { const ile = Math.max(10, Math.round(r / 5)); for (let a = 0; a < ile; a++) { const k = (a / ile) * 2 * Math.PI, q = { x: zakres(w / 2 + 4, o.b.x + Math.cos(k) * r, VW - w / 2 - 4), y: zakres(h / 2 + 4, o.b.y + Math.sin(k) * r, VH - h / 2 - 4), w, h };
-        const c = Math.hypot(Math.max(0, Math.abs(q.x - o.b.x) - w / 2), Math.max(0, Math.abs(q.y - o.b.y) - h / 2)); if (c < bc && !zajete.some((z) => zderza(z, q))) { bc = c; best = q; } } }
-      if (best) { zajete.push(best); o.obok = [best.x - o.b.x, best.y - o.b.y]; } else o.obok = null; });
-    G.fams.forEach((x) => { x.poz = null; });
-    rzeczy.forEach((o) => { const X = o.b.x, Y = o.naz ? o.b.y - o.h / 2 + o.R : o.b.y; if (o.sam !== undefined) { N[o.sam].x = X; N[o.sam].y = Y; N[o.sam].naz = o.naz; return; }
-      o.x.poz = { x: X, y: Y, r: o.R, naz: o.naz, obok: o.naz ? null : o.obok }; const m = o.x.m, miejsca = m.map((_, i) => { const r = m.length > 1 ? 7.6 * gest * Math.sqrt(i + 0.45) : 0, a = i * 2.399963; return [X + Math.cos(a) * r, Y + Math.sin(a) * r]; }).sort((a, b) => (pion ? b[1] - a[1] : a[0] - b[0]));
-      m.forEach((j, i) => { N[j].x = miejsca[i][0]; N[j].y = miejsca[i][1]; N[j].naz = o.naz && m.length === 1; }); });
-    return G.fams.every((x) => x.m.length < 2 || x.poz.naz);
+  function uloz() { if (svg.clientWidth < 900) return; pisz(bladW, false); [...T, ...F].forEach((t) => { if (!t) return; t.g.style.display = ''; pisz(t, ['Widmo elektromagnetyczne', 'Pamięć i wyobraźnia', 'Inni ludzie'].includes(t.text) || (svg.clientWidth < 1400 && t.text === 'Rozumowanie i planowanie')); }); ulozSzeroki(); maluj(); }
+  // szeroki ekran: u góry nauki w ramie Kognitywistyki, pod nimi sieci w swoim kształcie, przy każdej jedna grupa kart; temat, który biegnie przez wszystkie sieci, jest wstęgą
+  // przez całą szerokość. Wstęgi żywego ciała idą w dół od całego mózgu do komórki
+  function ulozSzeroki() {
+    const b = svg.getBoundingClientRect(); VW = b.width; VH = b.height; pion = false; szeroko = true; telefon = false; zmierzWszystkie(); Z = { k: 1, x: 0, y: 0 };
+    const l = zakres(168, VW * 0.117, 190), p = zakres(44, VW * 0.045, 90), nY = 18, nH = 58, lad = [l, nY + nH + 14, VW - p, VH - 20], ys = (lad[1] + lad[3]) / 2, box = [l - 26, ys - 120, l + 124, ys + 120];
+    const nis = lad[3] - lad[1] < 590, BW = 80, BH = nis ? 46 : 56, LH = 25, B = nis ? 12 : 17, LV = [['VIS', 'SMN'], ['DAN'], ['VAN', 'SN'], ['CN'], ['DMN', 'LIM']], a0 = box[2] + 34, a1 = VW - p - 10, krokA = (a1 - a0) / LV.length, zp = BH + LH + 8, SP = {};
+    const RW = Math.max(...N.map((n, i) => (n.r === 'siec' && /^(VIS|SMN|VAN|SN)$/.test(n.kod) ? T[i].w : 0))) / 2 + 7;
+    LV.forEach((q, i) => q.forEach((k, j) => { SP[k] = { a: a0 + krokA * (i + 0.5), o: q.length > 1 ? (j ? 1 : -1) * (BH + LH + 8) / 2 : 0, c: q.length > 1 ? zp : (BH + LH) / 2 }; }));
+    const M = ([u, v]) => [l + (VW - p - l) * u, ys + ((lad[3] - lad[1]) / 2) * v], K = Array.from({ length: 72 }, (_, i) => brzeg((i / 72) * 2 * Math.PI));
+    N.forEach((n) => { if (n.r === 'siec') { n.x = SP[n.kod].a; n.y = ys + SP[n.kod].o - LH / 2 + 1; } else if (n.r === 'brama') { const j = Math.sign(n.p[1]) * (Math.abs(n.p[1]) > 0.3 ? 1 : 0); n.x = box[0] + 20; n.y = ys + 70 * j; } });
+    const naukiK = ['Fizyka', 'Biologia', 'Neuronauka poznawcza', 'Psychologia', 'Filozofia', 'Lingwistyka', 'Antropologia', 'Socjologia', 'Sztuczna inteligencja'], ni = naukiK.map((h) => N.findIndex((n) => n.h === h)).filter((i) => i >= 0), rama = [box[0], nY, VW - p + 6, nY + nH], oX = SP.VAN.a, sumW = ni.reduce((q, i) => q + T[i].w, 0), luz = (rama[2] - rama[0] - 24 - sumW) / ni.length; let x = rama[0] + 12 + luz / 2;
+    ni.forEach((i) => { N[i].x = x + T[i].w / 2; N[i].y = nY + 21; N[i].naz = true; x += T[i].w + luz; });
+    const ramaS = [box[2] + 16, ys - 120, VW - p + 6, ys + 120], tP = T[N.findIndex((n) => n.h === 'Predykcja')], tZ = T[iZ], row = {}; { const cz = [['b', bioW.w], [0, 0], ['p', tP.w], [1, 0], ['e', bladW.w], [2, 0], ['z', tZ.w]], od = 9; cz.forEach((c) => { if (typeof c[0] === 'number') c[1] = znakiR[c[0]].getBBox().width; }); const suma = cz.reduce((q, c) => q + c[1], 0) + od * 6; let u = oX - suma / 2; row.x0 = u - 9; cz.forEach(([k, w]) => { if (typeof k === 'number') { znakiR[k].setAttribute('x', f1(u + w / 2)); znakiR[k].setAttribute('y', f1(ramaS[3])); } else row[k] = [u + w / 2, ramaS[3]]; u += w + od; }); row.x1 = u; tloR.setAttribute('x', f1(row.x0)); tloR.setAttribute('y', f1(ramaS[3] - 14)); tloR.setAttribute('width', f1(row.x1 - row.x0)); tloR.setAttribute('height', 28); }
+    const ZN = { Kognitywistyka: [(rama[0] + rama[2]) / 2, nY], 'Modele Mentalne': [(rama[0] + rama[2]) / 2, (lad[1] + 18 + 3 * 25 + 11 + ys - 120 - 13) / 2], Bioinformacja: [(box[0] + box[2]) / 2, box[1]], Zaskoczenie: row.z, 'Odległość od receptorów': [oX, ramaS[1]], Predykcja: row.p };
+    N.forEach((n, i) => { if (znak(n) && ZN[n.h]) { n.x = zakres(T[i].w / 2 + 4, ZN[n.h][0], VW - T[i].w / 2 - 4); n.y = ZN[n.h][1]; } });
+    // linie: nad sieciami błąd predykcyjny, pod nimi predykcje
+    const kr = LV.map((q) => SP[q[0]]), luki = []; kr.forEach((q, i) => { const w = kr[i - 1], e = q.a - BW * 0.28, brzegS = (z, st) => (st < 0 && z.c < zp ? z.c - 7 : z.c); [-1, 1].forEach((st) => { let P; if (!w) { const e0 = q.a - RW - 1; P = [[box[2], ys + st * 34], [box[2] + 20, ys + st * 34], [e0 - 20, ys + st * 34], [e0, ys + st * 34]]; } else { const d = w.a + BW * 0.28, c = Math.max(w.c, q.c) + B; P = [[d, ys + st * brzegS(w, st)], [d + (e - d) * 0.12, ys + st * c], [d + (e - d) * 0.88, ys + st * c], [e, ys + st * brzegS(q, st)]]; } if (st > 0) P.reverse(); luki.push({ P, st, i }); }); });
+    const swiatlo = Array.from({ length: 11 }, (_, i) => { const y = box[1] + 14 + ((box[3] - box[1] - 28) * i) / 10; return [[-460, y], [box[0], y]]; });
+    // grupy: jedna przy każdej sieci, równo w rzędzie; wstęgi nad nimi i pod nimi; po bokach energia z pomiarem i inni ludzie
+    const R_ = (n) => (nis ? 4.6 : 5.1) * Math.sqrt(n) + 6, rz = (st) => ys + st * (zp + B + (nis ? 13 : 31)), Rm = (st) => Math.max(...G.fams.filter((g) => g.k && g.st === st).map((g) => R_(g.m.length))), ws = 25, wx = [lad[0] + 40, lad[2] - 26];
+    const komorki = (g, X, Y) => g.m.forEach((j, i) => { const r = g.m.length > 1 ? (nis ? 5.4 : 5.8) * Math.sqrt(i + 0.45) : 0, a = i * 2.399963; N[j].x = X + Math.cos(a) * r; N[j].y = Y + Math.sin(a) * r; N[j].naz = g.m.length === 1; });
+    G.fams.forEach((g, i) => { const R = R_(g.m.length), t = F[i] || T[g.m[0]]; let X, Y;
+      if (g.pas) { Y = g.pas < 0 ? lad[1] + 18 + (4 + g.pas) * ws : lad[3] - 15 - (4 - g.pas) * ws; const s0 = wx[0] + Math.max(196, t.w + 30), d = (wx[1] - 14 - s0) / g.m.length; g.poz = { x: (wx[0] + wx[1]) / 2, y: Y, r: 10, pro: [wx[0], Y - 10, wx[1], Y + 10], naz: true, etyk: wx[0] + 8 + t.w / 2, obok: null }; g.m.forEach((j, q) => { N[j].x = s0 + d * (q + 0.5); N[j].y = Y; N[j].naz = false; }); return; }
+      if (g.k) { const obok = G.fams.filter((q) => q.k === g.k && q.st === g.st); X = SP[g.k].a + (obok.indexOf(g) - (obok.length - 1) / 2) * 98; Y = g.st < 0 ? rz(-1) - Math.max(...G.fams.map((q, j) => (q.k && q.st < 0 && F[j] ? F[j].h : 0))) - 3 - Rm(-1) : rz(1) + Rm(1); } else { X = (l - 26) / 2; Y = ys - 86; }
+      g.poz = { x: X, y: Y, r: R, rp: g.k ? Rm(g.st) : R, naz: true, obok: null }; komorki(g, X, Y); });
+    { const m = N.find((n) => n.h === 'Modele Mentalne'), g = G.fams.find((q) => q.k && q.st < 0); if (m && g) { m.x = (SP.DAN.a + SP.VAN.a) / 2; m.y = g.poz.y; } }
+    L = { M, lad, ziemia: lad, fiz: [0, 0, 0, 0], soc: [0, 0, 0, 0], box, kontur: ((x0, y0, x1, y1, k) => `M${f1(x0)} ${f1(box[1] + 8)}V${f1(y0 + k)}a${k} ${k} 0 0 1 ${k} ${-k}H${f1(x1 - k)}a${k} ${k} 0 0 1 ${k} ${k}V${f1(y1 - k)}a${k} ${k} 0 0 1 ${-k} ${k}H${f1(x0 + k)}a${k} ${k} 0 0 1 ${-k} ${-k}V${f1(box[3] - 8)}`)(box[0], lad[1] - 3, VW - p + 24, lad[3] + 6, 54), receptory: swiatlo.map((q) => q[1]), swiatlo, luki, osP: [], pasy: [], rama, ramki: [[0, 'VIS'], [2, 'VAN'], [4, 'DMN']].map(([, k]) => [[SP[k].a - RW, ys - zp], [SP[k].a + RW, ys + zp]]), blad: row.e, bio: row.b, ramaS, prawy: VW - p + 24, luka: [row.x0, row.x1], wart: [-99, -99], podpis: BH / 2 + LH / 2 + 2 };
+    return true;
   }
 
   // etykiety stałych znaków: nazwa drogi i krainy stoi na swoim miejscu, nazwa sieci i bramy obok komórki
+  let V = { k: 1, x: 0, y: 0 }, animV = 0; const wx = (x) => x * V.k + V.x, wy = (y) => y * V.k + V.y, calosc = () => SZ && L && L.ramaS;
   const sx = (x) => x * Z.k + Z.x, sy = (y) => y * Z.k + Z.y;
-  function stale(placed, k) { const out = []; if (nitW) { const [x, y] = L.M([0.4, 0.545]); nitW.x = sx(x); nitW.y = sy(y); nitW.ok = nitW.x > 0 && nitW.x < VW && nitW.y > 0 && nitW.y < VH && !placed.some((q) => zderza(q, nitW, 0)); if (nitW.ok) out.push(nitW); }
-    const rk = Math.sqrt(k); const kom = N.filter((n) => duza(n)).map((n) => ({ x: sx(n.x), y: sy(n.y), w: 14 * rk, h: 14 * rk, n }));
+  function stale(placed, k) { const out = []; if (nitW) { const [x, y] = L.wart; nitW.x = sx(x); nitW.y = sy(y); nitW.ok = nitW.x > 0 && nitW.x < VW && nitW.y > 0 && nitW.y < VH && !placed.some((q) => zderza(q, nitW, 0)); if (nitW.ok) out.push(nitW); }
+    { const [x, y] = L.blad; bladW.x = sx(x); bladW.y = sy(y); bladW.ok = !placed.concat(out).some((q) => zderza(q, bladW, 0)); if (bladW.ok) out.push(bladW); if (bioW) { bioW.x = sx(L.bio[0]); bioW.y = sy(L.bio[1]); bioW.ok = true; out.push(bioW); } }
+    const rk = Math.sqrt(k); const kom = N.filter((n) => n.r === 'brama').map((n) => ({ x: sx(n.x), y: sy(n.y), w: 14 * rk, h: 14 * rk, n }));
+    N.forEach((n, i) => { if (n.r !== 'siec') return; const t = T[i]; t.x = sx(n.x); t.y = sy(n.y) + (L.podpis || 0) * k; t.ok = t.x > 0 && t.x < VW && t.y > 0 && t.y < VH; if (t.ok) out.push(t); });
     N.map((n, i) => i).filter((i) => znak(N[i])).forEach((i) => { const n = N[i], t = T[i]; t.x = sx(n.x); t.y = sy(n.y); t.ok = t.x > 0 && t.x < VW && t.y > 0 && t.y < VH && !out.concat(placed).some((q) => zderza(q, t, 0)); if (t.ok) out.push(t); });
-    N.map((n, i) => i).filter((i) => duza(N[i])).forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y), r = 11 * rk; t.ok = false; if (X < 0 || X > VW || Y < 0 || Y > VH) return;
+    N.map((n, i) => i).filter((i) => N[i].r === 'brama').forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y), r = 11 * rk; t.ok = true; t.x = pion ? X : X + (r + 4) * k + t.w / 2; t.y = pion ? Y + 23 * k : Y; out.push(t); return; if (X < 0 || X > VW || Y < 0 || Y > VH) return;
       const obok = [[r + 4 + t.w / 2, 0], [-(r + 4 + t.w / 2), 0]], nadpod = [[0, r + t.h / 2 + 1], [0, -(r + t.h / 2 + 1)], [t.w * 0.35, r + t.h / 2 + 1], [t.w * 0.35, -(r + t.h / 2 + 1)]];
       const gora = pion && n.r === 'brama' && (telefon ? n.p[1] > 0.3 : Math.abs(n.p[1]) > 0.3);   // na telefonie nazwy bram stoją na przemian nad linią receptorów i pod nią, a światło zostaje odsłonięte
       const dalsze = telefon ? [[-t.w * 0.35, r + t.h / 2 + 1], [-t.w * 0.35, -(r + t.h / 2 + 1)], ...[22, -22, 34, -34].flatMap((d) => [[r + 6 + t.w / 2, d], [-(r + 6 + t.w / 2), d]])] : [];
@@ -156,76 +120,80 @@ export function graf(root) {
 
   // ---------- rysunek ----------
   let groty = [];
-  function maluj() { pod.innerHTML = ''; groty = []; const m = L.M, kr = (r) => ({ x: r[0], y: r[1], width: r[2] - r[0], height: r[3] - r[1] });
+  function maluj() { let nurtD = ''; pod.innerHTML = ''; groty = []; const m = L.M, kr = (r) => ({ x: r[0], y: r[1], width: r[2] - r[0], height: r[3] - r[1] });
     // krainy: światło i pomiar od strony receptorów, inni ludzie po drugiej stronie, tkanka pod lądem
     const pas = (id, x1, y1, x2, y2) => { const g = tlo.querySelector('#gw-' + id); Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => g.setAttribute(k, f1(v))); el('rect', { x: -3 * VW, y: -3 * VH, width: 7 * VW, height: 7 * VH, fill: `url(#gw-${id})` }, pod); };
-    const [l0, l1, l2, l3] = L.lad;
-    if (!pion) { pas('fiz', l0 + 50, 0, l0 - 60, 0); pas('soc', l2 - 50, 0, l2 + 60, 0); pas('bio', 0, l3 - 40, 0, l3 + 50); }
-    { const g = (id, a, b, c, d) => { const e = tlo.querySelector('#gw-' + id); Object.entries({ x1: a, y1: b, x2: c, y2: d }).forEach(([k, v]) => e.setAttribute(k, f1(v))); }, sr = pion ? [l0 + (l2 - l0) * 0.55, 0, l2 + 4, 0] : [0, l1 + (l3 - l1) * 0.62, 0, l3 + 4]; g('obrys', ...sr); g('lad', ...sr); }
-    if (pion) { pas('fiz', 0, l3 - 30, 0, l3 + 40); pas('soc', 0, l1 + 30, 0, l1 - 40); pas('bio', l2 - 30, 0, l2 + 40, 0); }
+    const [l0, l1, l2, l3] = L.lad, ys0 = (l1 + l3) / 2;
+    if (!pion) { pas('fiz', l0 + 50, 0, l0 - 60, 0); if (!L.rama) pas('soc', l2 - 50, 0, l2 + 60, 0); }
+    { const g = (id, a, b, c, d) => { const e = tlo.querySelector('#gw-' + id); Object.entries({ x1: a, y1: b, x2: c, y2: d }).forEach(([k, v]) => e.setAttribute(k, f1(v))); }, sr = 0; g('obrys', 0, 9e3, 0, 1e4); g('lad', 0, 9e3, 0, 1e4); }
+    if (pion) { pas('fiz', 0, l3 - 30, 0, l3 + 40); pas('soc', 0, l1 + 30, 0, l1 - 40); }
     el('path', { d: L.kontur, class: 'gw-lad' }, pod);
-    L.receptory.forEach(([x, y]) => el('circle', { cx: f1(x), cy: f1(y), r: 1.8, class: 'gw-rec' }, pod));
-    L.doplywy.forEach((P) => el('path', { d: linia(P), class: 'gw-dop' }, pod));
-    L.powroty.forEach((P) => el('path', { d: linia(P), class: 'gw-dop' }, pod)); L.doplywy.concat(L.powroty).forEach((P) => el('path', { d: linia(P), class: 'gw-nurt gw-cienki' }, pod));   // bioinformacja wchodzi, a predykcje wracają aż do bram L.mosty.forEach((P) => el('path', { d: linia(P), class: 'gw-dop' }, pod));
-    ['odleglosc', 'zaskoczenie', 'wartosc', 'predykcja'].forEach((k) => { const d = linia(L[k]); el('path', { d, class: 'gw-droga' }, pod); el('path', { d, class: 'gw-nurt' }, pod); });
-    // groty mówią, w którą stronę biegnie droga także wtedy, gdy nic się nie rusza
-    const grot = (P, s) => { const p = el('path', { d: linia(P) }), dl = p.getTotalLength(), a = p.getPointAtLength(dl * s), b = p.getPointAtLength(Math.min(dl, dl * s + 2)), kat = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; groty.push([el('path', { d: 'M-4,-4.5L3,0L-4,4.5', class: 'gw-grot' }, pod), `translate(${f1(a.x)},${f1(a.y)}) rotate(${f1(kat)})`]); };
-    grot(L.predykcja, 0.3, 0); grot(L.predykcja, 0.66, 0); [L.odleglosc, L.zaskoczenie, L.wartosc].forEach((P) => grot(P, 0.995, 0));
+    if (L.ramaS) { const [x0, y0, x1, y1] = L.ramaS; const [g0, g1] = L.luka, k = 12; el('path', { d: `M${f1(g1)} ${f1(y1)}H${f1(x1 - k)}a${k} ${k} 0 0 0 ${k} ${-k}V${f1(y0 + k)}a${k} ${k} 0 0 0 ${-k} ${-k}H${f1(x0 + k)}a${k} ${k} 0 0 0 ${-k} ${k}V${f1(y1 - k)}a${k} ${k} 0 0 0 ${k} ${k}H${f1(g0)}`, class: 'gw-rama-s' }, pod); }
+    if (L.rama) { const [x0, y0, x1, y1] = L.rama; el('rect', { x: f1(x0), y: f1(y0), width: f1(x1 - x0), height: f1(y1 - y0), rx: 12, class: 'gw-box' }, pod); }
+    { const [x0, y0, x1, y1] = L.box; el('rect', { x: f1(x0), y: f1(y0), width: f1(x1 - x0), height: f1(y1 - y0), rx: 12, class: 'gw-box' }, pod); }
+    (L.pasy || []).forEach(([x0, y0, x1, y1, nazwa, g]) => { el('rect', { x: f1(x0), y: f1(y0), width: f1(x1 - x0), height: f1(y1 - y0), rx: 14, fill: INK[g], class: 'gw-pas' }, pod); el('text', { x: f1(x0 + 14), y: f1(y0 + 13), fill: INK[g], class: 'gw-pas-n' }, pod).textContent = nazwa; });
+    L.ramki.forEach(([p, q]) => el('rect', { x: f1(Math.min(p[0], q[0])), y: f1(Math.min(p[1], q[1])), width: f1(Math.abs(q[0] - p[0])), height: f1(Math.abs(q[1] - p[1])), rx: 9, class: 'gw-para', stroke: INK[2] }, pod));
+    L.receptory.forEach(([x, y]) => el('circle', { cx: f1(x), cy: f1(y), r: 2, class: 'gw-rec' }, pod));
+    { const SZ = [4.6, 3.8, 3, 2.3, 1.7, 1.2]; L.luki.forEach(({ P, st, i, trzy }) => { const d = `M${P[0].map(f1)}C${P.slice(1).map((p) => p.map(f1).join(',')).join(' ')}`; el('path', { d, class: 'gw-luk ' + (st > 0 ? 'gw-l-dol' : i ? 'gw-l-gora' : 'gw-l-bio'), 'stroke-width': trzy ? (st < 0 ? 2.2 : 1.2) : st < 0 ? SZ[i] : 1.7 }, pod); nurtD += d;
+      const t = trzy ? (st < 0 ? 0.42 : 0.6) : 0.56, B_ = (q) => [0, 1].map((j) => (1 - q) ** 3 * P[0][j] + 3 * (1 - q) ** 2 * q * P[1][j] + 3 * (1 - q) * q * q * P[2][j] + q ** 3 * P[3][j]), a = B_(t), b = B_(t + 0.02); groty.push([el('path', { d: 'M-4,-4.8L3,0L-4,4.8', class: 'gw-grot' }, pod), `translate(${f1(a[0])},${f1(a[1])}) rotate(${f1(Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI)})`]); }); }
+    if (nurtD) el('path', { d: nurtD, class: 'gw-nurt' }, pod);
     { const LAM = 22, okno = tlo.querySelector('#gw-okno path'), g = el('g', { 'clip-path': 'url(#gw-okno)' }, pod); let d = '';
-      const konce = L.swiatlo.map((s) => s[1]); okno.setAttribute('d', pion ? `M0,${VH + 9}L${konce.map((p) => f1(p[0]) + ',' + f1(p[1])).join('L')}L${VW},${VH + 9}Z` : `M-9,0L${konce.map((p) => f1(p[0]) + ',' + f1(p[1])).join('L')}L-9,${VH}Z`);
+      const konce = L.swiatlo.map((s) => s[1]); { const [u0, u1] = [konce[0], konce[konce.length - 1]]; konce.unshift(pion ? [u0[0] - 8, u0[1]] : [u0[0], u0[1] - 8]); konce.push(pion ? [u1[0] + 8, u1[1]] : [u1[0], u1[1] + 8]); } okno.setAttribute('d', pion ? `M0,${VH + 9}L${konce.map((p) => f1(p[0]) + ',' + f1(p[1])).join('L')}L${VW},${VH + 9}Z` : `M-9,0L${konce.map((p) => f1(p[0]) + ',' + f1(p[1])).join('L')}L-9,${VH}Z`);
       L.swiatlo.forEach(([a, b]) => { const dl = pion ? a[1] - b[1] : b[0] - a[0]; for (let s = -LAM; s <= dl; s += 2) { const w = 2.3 * Math.sin((s / LAM) * 2 * Math.PI); d += (s === -LAM ? 'M' : 'L') + (pion ? f1(a[0] + w) + ',' + f1(a[1] - s) : f1(a[0] + s) + ',' + f1(a[1] + w)); } });
       el('path', { d, class: 'gw-fala' + (pion ? ' gw-wgore' : ''), stroke: INK[3] }, g); }
-    lp.forEach((p) => { const a = N[p._a], b = N[p._b], dx = b.x - a.x, dy = b.y - a.y; p.setAttribute('d', `M${f1(a.x)},${f1(a.y)}Q${f1((a.x + b.x) / 2 + dy * 0.12)},${f1((a.y + b.y) / 2 - dx * 0.12)} ${f1(b.x)},${f1(b.y)}`); });
-    G.fams.forEach((x, i) => { hulls[i].setAttribute('cx', f1(x.poz.x)); hulls[i].setAttribute('cy', f1(x.poz.y)); hulls[i].setAttribute('r', f1(x.poz.r)); hulls[i].style.display = x.m.length > 1 ? '' : 'none'; });
+    lp.forEach((p) => { const a = N[p._a], b = N[p._b], dx = b.x - a.x, dy = b.y - a.y; const wst = SZ && L.ramaS && Math.abs(dy) < 1 && Math.abs(dx) > 30, qx = (a.x + b.x) / 2 + (wst ? 0 : dy * 0.12), qy = wst ? a.y + (a.y < VH / 2 ? 1 : -1) * (14 + Math.min(30, Math.abs(dx) * 0.05)) : zakres(6, (a.y + b.y) / 2 - dx * 0.12, VH - 6); p.setAttribute('d', `M${f1(a.x)},${f1(a.y)}Q${f1(qx)},${f1(qy)} ${f1(b.x)},${f1(b.y)}`); });
+    G.fams.forEach((x, i) => { if (x.poz.pro) { const [a, c, d, e] = x.poz.pro; Object.entries({ x: a, y: c, width: d - a, height: e - c, rx: 10 }).forEach(([k, v]) => hulls[i].setAttribute(k, f1(v))); return; } hulls[i].setAttribute('cx', f1(x.poz.x)); hulls[i].setAttribute('cy', f1(x.poz.y)); hulls[i].setAttribute('r', f1(x.poz.r)); hulls[i].style.display = x.m.length > 1 ? '' : 'none'; });
     N.forEach((n, i) => { if (!circ[i]) return; const s = SOMA(n), W = WYP(n), b = s * 0.8, mid = s + W * 0.45, t = s + W, w = 1.2; let d = '';
       for (const j of new Set(nb[i])) { const q = N[j], a = Math.atan2(q.y - n.y, q.x - n.x), co = Math.cos(a), si = Math.sin(a);
         d += `M${f2(co * b - si * w)},${f2(si * b + co * w)}Q${f2(co * mid - si * w * 0.35)},${f2(si * mid + co * w * 0.35)} ${f2(co * t)},${f2(si * t)}Q${f2(co * mid + si * w * 0.35)},${f2(si * mid - co * w * 0.35)} ${f2(co * b + si * w)},${f2(si * b - co * w)}Z`; }
       n.wyp.setAttribute('d', d); n.R = t * 0.85; }); }
 
   // nazwa odsunięta od swojej komórki dostaje cienką linię (design: a distant label a thin line)
-  const smycz = (t, X, Y, r0 = 0) => { if (X === undefined) { if (t.line) t.line.style.display = 'none'; return; } if (!t.line) t.line = el('line', { class: 'gw-smycz' }, leadG); const a = zakres(t.x - t.w / 2, X, t.x + t.w / 2), b = zakres(t.y - t.h / 2, Y, t.y + t.h / 2); const dl = Math.hypot(a - X, b - Y) || 1; t.line.style.display = dl > r0 + 3 && dl > 17 ? '' : 'none'; Object.entries({ x1: X + ((a - X) / dl) * r0, y1: Y + ((b - Y) / dl) * r0, x2: a, y2: b }).forEach(([k, v]) => t.line.setAttribute(k, f1(v))); };
-  const pokaz = (t, on, cien) => { smycz(t); t.g.style.display = on ? '' : 'none'; if (on) t.g.setAttribute('transform', `translate(${f1(t.x)},${f1(t.y)})`); t.g.classList.toggle('gw-cien', !!cien); t.widac = on; };
+  const smycz = (t, X, Y, r0 = 0) => { if (X === undefined) { if (t.line) t.line.style.display = 'none'; return; } if (!t.line) t.line = el('line', { class: 'gw-smycz' }, leadG); const a = zakres(t.x - t.w / 2, X, t.x + t.w / 2), b = zakres(t.y - t.h / 2, Y, t.y + t.h / 2); const dl = Math.hypot(a - X, b - Y) || 1; t.line.style.display = dl > r0 + 3 && dl > (SZ ? 5 : 17) ? '' : 'none'; Object.entries({ x1: X + ((a - X) / dl) * r0, y1: Y + ((b - Y) / dl) * r0, x2: a, y2: b }).forEach(([k, v]) => t.line.setAttribute(k, f1(v))); };
+  const pokaz = (t, on, cien) => { smycz(t); t.g.style.display = on ? '' : 'none'; if (on) t.g.setAttribute('transform', `translate(${f1(t.x)},${f1(t.y)})` + (t.sk && t.sk !== 1 ? ` scale(${f2(t.sk)})` : '')); t.g.classList.toggle('gw-cien', !!cien); t.widac = on; };
   const wKadrze = (t) => t.y - t.h / 2 > 2 && t.y + t.h / 2 < VH - 2 && t.x - t.w / 2 > 1 && t.x + t.w / 2 < VW - 1;
+  const ustawWidok = () => { const W = calosc() ? V : Z, mx = `matrix(${W.k},0,0,${W.k},${W.x},${W.y})`; [world, pod, rowG].forEach((g) => g.setAttribute('transform', mx)); if (SZ) labG.setAttribute('transform', calosc() ? mx : ''); };
+  const widok = (to, zaraz) => { cancelAnimationFrame(animV); const od = { ...V }, t0 = performance.now(); if (zaraz || cicho()) { V = to; ustawWidok(); return; } const krok = (now) => { const t = zakres(0, (now - t0) / 420, 1), e = t * t * (3 - 2 * t); V = { k: od.k + (to.k - od.k) * e, x: od.x + (to.x - od.x) * e, y: od.y + (to.y - od.y) * e }; ustawWidok(); if (t < 1) animV = requestAnimationFrame(krok); }; animV = requestAnimationFrame(krok); };
+  const energia = G.fams.find((x) => x.bok); if (SZ && energia) energia.m.forEach((j) => { T[j].g.classList.add('gw-energia'); circ[j].classList.add('gw-energia'); });
+  const obokPola = (zaraz) => { root.classList.add('gw-obok'); const lewy = 14 + zakres(270, innerWidth * 0.23, 330) + 10, k = Math.min(1, (L.prawy - lewy) / (L.prawy - L.box[0])); widok({ k, x: L.prawy * (1 - k), y: (VH * (1 - k)) / 2 }, zaraz); };
   function draw() {
     if (!L) return;
-    const k = Z.k, rk = 1 / Math.sqrt(k), mx = `matrix(${k},0,0,${k},${Z.x},${Z.y})`; world.setAttribute('transform', mx); pod.setAttribute('transform', mx); groty.forEach(([g, m]) => g.setAttribute('transform', `${m} scale(${f2(rk)})`));
+    const k = Z.k, rk = 1 / Math.sqrt(k); ustawWidok(); const maly = SZ && L.ramaS && Z.k < 0.99; [...T, ...F, bladW, bioW].forEach((t) => { if (t) t.sk = maly ? Z.k : 1; }); groty.forEach(([g, m]) => g.setAttribute('transform', `${m} scale(${f2(rk)})`));
     circ.forEach((c, i) => c && c.setAttribute('transform', `translate(${f2(N[i].x)},${f2(N[i].y)}) scale(${rk})`));
+    if (lit >= 0 && !klaw && SZ && L.ramaS && !maly) { nazwij(siec(lit) ? [lit] : [...new Set(razemZ(lit))], lit); return; }
     if (lit >= 0 && !klaw) { nazwij([lit].concat(nb[lit].slice().sort((a, b) => N[b].deg - N[a].deg)).slice(0, 40), lit); return; }
-    if (rodz >= 0) { nazwij(G.fams[rodz].w, -1, rodz); return; }
+    if (rodz >= 0) { nazwij(SZ && G.fams[rodz].k ? G.fams[rodz].w.concat(nrSieci.get(G.fams[rodz].k)) : G.fams[rodz].w, -1, rodz); return; }
     if (szuk && (szuk.lista.length || szuk.akt >= 0)) { nazwij((szuk.akt >= 0 ? [szuk.akt] : []).concat(szuk.lista.filter((i) => i !== szuk.akt)), szuk.akt); return; }
     T.forEach((t) => t.g.classList.toggle('gw-wsk', lit >= 0 && t.i === lit)); kadr = k + '|' + Z.x + '|' + Z.y;
-    const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie));
+    const placed = kon(), st = stale(placed, k); st.forEach((q) => placed.push(q)); N.forEach((n, i) => { if (staly(n)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie)); }); if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie)); pokaz(bladW, bladW.ok && !(wciecie && bladW.x - bladW.w / 2 < wciecie)); if (bioW) pokaz(bioW, true);
     const proba = (t, X, Y, warianty) => { for (const [dx, dy] of warianty) { t.x = X + dx; t.y = Y + dy; if (wKadrze(t) && !(wciecie && t.x - t.w / 2 < wciecie) && !placed.some((q) => zderza(q, t, 1))) { placed.push(t); pokaz(t, true); return true; } } pokaz(t, false); return false; };
     // telefon: w spoczynku podpisane są pojęcia rdzenia, sieci i bramy, a nazwę rodziny i jej kart pokazuje dotknięcie
     if (telefon) { F.forEach((t) => t && pokaz(t, false)); wgStopnia.forEach((i) => pokaz(T[i], false)); return; }
     // nazwa rodziny pod jej tkanką
     G.fams.forEach((x, i) => { const t = F[i]; if (!t) return; const X = sx(x.poz.x), Y = sy(x.poz.y), r = x.poz.r * k;
-      if (x.poz.obok) { if (proba(t, X, Y, [x.poz.obok])) smycz(t, X, Y, r); } else if (!x.poz.naz) pokaz(t, false); else proba(t, X, Y, [[0, r + 1 + t.h / 2]]); });
+      if (x.poz.obok) { if (proba(t, X, Y, [x.poz.obok])) smycz(t, X, Y, r); } else if (!x.poz.naz) pokaz(t, false); else proba(t, X, Y, x.poz.etyk ? [[(x.poz.etyk - x.poz.x) * k, 0]] : [[0, (x.poz.rp ? x.poz.rp * k : r) + 1 + t.h / 2]]); });
     wgStopnia.forEach((i) => { const n = N[i], t = T[i], X = sx(n.x), Y = sy(n.y); if (X < 0 || X > VW || Y < 0 || Y > VH || !(n.naz !== undefined && (n.r === 'dziedzina' || n.naz))) { pokaz(t, false); return; }
-      proba(t, X, Y, [[0, 6 * Math.sqrt(k) + 1 + t.h / 2]]); });
+      proba(t, X, Y, [[0, SZ && n.r !== 'karta' ? 22 : (SZ ? 9 : 6 * Math.sqrt(k)) + 1 + t.h / 2]]); });
   }
   // wskazana karta i jej sąsiedzi, albo karty znalezione w szukaniu, dostają nazwy, a reszta nazw gaśnie; znaki mapy zostają w cieniu
   let kadr = '';
-  function nazwij(kol, gl, ro = -1) {
-    const placed = kon().concat(dolListy ? [{ x: VW / 2, y: dolListy / 2 - 500, w: VW, h: dolListy + 1000 }] : []).concat(podDymkiem ? [podDymkiem] : []), wsrod = new Set(kol), tu = Z.k + '|' + Z.x + '|' + Z.y, stala = tu === kadr, gdzie = (t) => (t && t.widac && stala ? [t.x, t.y] : null); kadr = tu;
-    const byly = new Map(kol.map((i) => [i, gdzie(T[i])])), bylaR = ro >= 0 ? gdzie(F[ro]) : null;   // nazwa pod kursorem zostaje na swoim miejscu, a inne widoczne zostają, jeśli mogą
-    F.forEach((t) => t && pokaz(t, false)); wgStopnia.forEach((i) => pokaz(T[i], false));
-    const st = stale(placed.slice(), Z.k); if (ro >= 0 && F[ro]) { const t = F[ro], q = G.fams[ro].poz, X = sx(q.x), Y = sy(q.y), rr = q.r * Z.k; if (bylaR) { [t.x, t.y] = bylaR; placed.push(t); pokaz(t, true); } else for (const dy of [-(rr + 3 + t.h / 2), rr + 3 + t.h / 2]) { t.x = zakres(t.w / 2 + 2, X, VW - t.w / 2 - 2); t.y = Y + dy; if (wKadrze(t)) { placed.push(t); pokaz(t, true); break; } } }
-    kol.forEach((i) => { const n = N[i]; if (!znak(n)) placed.push({ x: sx(n.x), y: sy(n.y), w: 13, h: 13, i }); });
-    N.forEach((n, i) => { if (znak(n) && wsrod.has(i) && T[i].ok) { placed.push(T[i]); pokaz(T[i], true); } });
-    if (gl >= 0 && !znak(N[gl]) && byly.get(gl)) { const t = T[gl]; [t.x, t.y] = byly.get(gl); placed.push(t); pokaz(t, true); }
-    kol.forEach((i) => { const n = N[i], t = T[i]; if (znak(n) || (i === gl && byly.get(i))) return; const X = sx(n.x), Y = sy(n.y), r = (n.R || 12) * Math.sqrt(Z.k); if (X < wciecie || X > VW || Y < 0 || Y > VH) { pokaz(t, false); return; }
-      const byla = byly.get(i) || (staly(n) && t.ok ? [t.x, t.y] : null); if (byla) { [t.x, t.y] = byla; if (wKadrze(t) && !placed.some((q) => q.i !== i && zderza(q, t, 1))) { placed.push(t); pokaz(t, true); smycz(t, X, Y); return; } }
-      for (const m of [1, 1.8, 2.7]) for (const [dx, dy] of [[0, r + 12], [0, -(r + 12)], [r + 8 + t.w / 2, 0], [-(r + 8 + t.w / 2), 0], [t.w * 0.45, r + 14], [-t.w * 0.45, r + 14], [t.w * 0.45, -(r + 14)], [-t.w * 0.45, -(r + 14)]]) {
-        t.x = zakres(wciecie + t.w / 2 + 4, X + dx * (dy ? 1 : m), VW - t.w / 2 - 4); t.y = Y + dy * m; if (!wKadrze(t) || placed.some((q) => q.i !== i && zderza(q, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
-      // w gęstej rodzinie nazwa odchodzi dalej od jej środka, po promieniu, na którym stoi komórka, z linią do niej
-      const sr = ro >= 0 ? [sx(G.fams[ro].poz.x), sy(G.fams[ro].poz.y)] : gl >= 0 ? [sx(N[gl].x), sy(N[gl].y)] : [X, Y], kat0 = Math.atan2(Y - sr[1], X - sr[0]);
-      for (let d = 36; d < 330; d += 14) for (let q = 0; q < 23; q++) { const kat = kat0 + (q % 2 ? 1 : -1) * Math.ceil(q / 2) * 0.14 * (d < 90 ? 1.6 : 1);
-        t.x = zakres(wciecie + t.w / 2 + 4, X + Math.cos(kat) * (d + t.w * 0.35), VW - t.w / 2 - 4); t.y = Y + Math.sin(kat) * d; if (!wKadrze(t) || placed.some((p) => p.i !== i && zderza(p, t, 1))) continue; placed.push(t); pokaz(t, true); smycz(t, X, Y); return; }
-      pokaz(t, false); });
-    N.forEach((n, i) => { if (staly(n) && !wsrod.has(i)) pokaz(T[i], T[i].ok && !(wciecie && T[i].x - T[i].w / 2 < wciecie) && !placed.some((q) => q !== T[i] && zderza(q, T[i], 1)), true); });
-    if (nitW) pokaz(nitW, nitW.ok && !(wciecie && nitW.x - nitW.w / 2 < wciecie) && !placed.some((q) => zderza(q, nitW, 1)), true);
+  // Nazwa karty ma jedno miejsce, to samo w każdym stanie, więc kursor trafia w nią tam, gdzie ją zobaczył. Miejsca liczą się raz na układ: każda nazwa staje jak najbliżej
+  // swojej komórki tak, żeby nie zasłaniać nazw stałych ani tych, które mogą zapalić się razem z nią, czyli sąsiadów jednej karty i kart jednej grupy
+  const razem = SZ ? new Uint8Array(N.length * N.length) : null;
+  if (SZ) { const para = (S) => { for (const a of S) for (const b of S) if (a !== b) razem[a * N.length + b] = 1; }; N.forEach((n, i) => { if (!rdzen(n) && n.r !== 'siec') para([i, ...nb[i]].filter((j) => N[j].r === 'karta')); }); G.fams.forEach((x) => para(x.m)); }
+  function domy() { if (L.domy) return; L.domy = true; const KN = N.map((n, i) => i).filter((i) => N[i].r === 'karta' && !N[i].naz), stoja = kon().concat(F.filter(Boolean).map((t, _) => t), T.filter((t, i) => staly(N[i]) || N[i].naz), [bladW, bioW], znakiR.map((e) => { const b = e.getBBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width + 6, h: b.height }; })).map((t) => ({ x: t.x, y: t.y, w: t.w, h: t.h }));
+    const dy_ = [0], dx_ = [0]; for (let d = 24; d <= 216; d += 24) dy_.push(-d, d); for (let d = 18; d <= 270; d += 18) dx_.push(-d, d);
+    const nachodzi = (a, b, m) => Math.abs(a.x - b.x) * 2 < a.w + b.w + 2 * m && Math.abs(a.y - b.y) * 2 < a.h + b.h + 2 * m;
+    const tnie = (a, b, o) => { let t0 = 0, t1 = 1; const dx = b[0] - a[0], dy = b[1] - a[1]; for (const [q, w] of [[-dx, a[0] - o.x + o.w / 2], [dx, o.x + o.w / 2 - a[0]], [-dy, a[1] - o.y + o.h / 2], [dy, o.y + o.h / 2 - a[1]]]) { if (!q) { if (w < 0) return false; continue; } const u = w / q; if (q < 0) { if (u > t1) return false; if (u > t0) t0 = u; } else { if (u < t0) return false; if (u < t1) t1 = u; } } return true; };
+    const koniec = (n, q) => [zakres(q.x - q.w / 2, n.x, q.x + q.w / 2), zakres(q.y - q.h / 2, n.y, q.y + q.h / 2)];
+    const kand = new Map(KN.map((i) => { const n = N[i], t = T[i], C = []; for (const dy of dy_) for (const dx of dx_) { const x = n.x + dx, y = n.y + dy; if (x - t.w / 2 < 4 || x + t.w / 2 > VW - 4 || y - t.h / 2 < 3 || y + t.h / 2 > VH - 3) continue; const ex = Math.max(0, Math.abs(dx) - t.w / 2), ey = Math.max(0, Math.abs(dy) - t.h / 2), d = Math.hypot(ex, ey); if (d < 6) continue; const q = { x, y, w: t.w, h: t.h, d: d + Math.abs(dx) * 0.06 }; if (stoja.some((o) => nachodzi(o, q, 1))) q.d += 2500; if (L.ramaS && x > L.ramaS[0] && x < L.ramaS[2] && y > L.ramaS[1] && y < L.ramaS[3]) q.d += 34; C.push(q); } return [i, C.sort((a, b) => a.d - b.d)]; }));
+    const bliscy = new Map(KN.map((i) => [i, KN.filter((j) => razem[i * N.length + j])])), kol = KN.slice().sort((a, b) => bliscy.get(b).length * T[b].w - bliscy.get(a).length * T[a].w);
+    for (let it = 0; it < 6; it++) { let zmian = 0; for (const i of kol) { let best = null, bc = Infinity; for (const q of kand.get(i)) { if (q.d >= bc) break; if (q.s === undefined) { q.e = koniec(N[i], q); q.s = q.d < 12 ? 0 : stoja.reduce((v, o) => v + (tnie([N[i].x, N[i].y], q.e, o) ? 14 : 0), 0); } let c = q.d + q.s; if (c >= bc) continue; for (const j of bliscy.get(i)) { const o = N[j].dom; if (o && nachodzi(o, q, 1)) c += 1200; { const ax = Math.abs(N[j].x - q.x), ay = Math.abs(N[j].y - q.y); if (ax < q.w / 2 + 3 && ay < q.h / 2 + 3) c += 45; else if (ax < q.w / 2 && ay < q.h / 2 + 11 && ax < Math.abs(N[i].x - q.x) - 1) c += 60; } if (o) { if (tnie([N[i].x, N[i].y], q.e, o)) c += 70; if (tnie([N[j].x, N[j].y], o.e, q)) c += 70; } if (c >= bc) break; } if (c < bc) { bc = c; best = q; } } if (best && best !== N[i].dom) { N[i].dom = best; zmian++; } } if (!zmian) break; } }
+  function nazwijStale(kol, gl, ro) { domy(); const wsrod = new Set(gl >= 0 && siec(gl) && druga >= 0 ? kol.concat(druga) : kol), ma = (h) => kol.some((i) => N[i].h === h); root.classList.toggle('gw-tgora', ma('Zaskoczenie')); root.classList.toggle('gw-tdol', ma('Predykcja')); root.classList.toggle('gw-tbio', ma('Bioinformacja'));
+    F.forEach((t, i) => t && pokaz(t, true, !(i === ro || (gl >= 0 && (siec(gl) ? G.fams[i].k === N[gl].kod : G.fams[i].m.includes(gl)))))); pokaz(bladW, true, true); pokaz(bioW, true, !kol.some((i) => N[i].h === 'Bioinformacja'));
+    N.forEach((n, i) => { const t = T[i]; if (staly(n) || n.naz) { pokaz(t, true, !wsrod.has(i)); return; } if (!wsrod.has(i) || !n.dom) { pokaz(t, false); return; } t.x = n.dom.x; t.y = n.dom.y; pokaz(t, true); smycz(t, n.x, n.y); });
     T.forEach((t) => t.g.classList.toggle('gw-wsk', t.i === gl)); }
+  const nazwij = (kol, gl, ro = -1) => nazwijStale(gl >= 0 && rdzen(N[gl]) ? [gl, ...nb[gl].filter((j) => staly(N[j]) || N[j].naz)] : kol, gl, ro);
 
   // ---------- szukanie w wiki ----------
   // znalezione karty świecą ze swoimi nazwami i z połączeniami między sobą, wskazana na liście ze wszystkimi swoimi połączeniami; na szerokim
@@ -233,18 +201,18 @@ export function graf(root) {
   let szuk = null, wciecie = 0, dolListy = 0, odsuniety = false, lit = -1, rodz = -1, trzyma = -1, jedzie = false, klaw = false, pin = -1, podDymkiem = null, typ = 'mouse', pudloListy = null;
   const poAdresie = new Map(N.map((n, i) => [n.u, i]));
   const zapalone = (s, nitka) => { circ.forEach((c, j) => c && c.classList.toggle('on', s.has(j))); lp.forEach((p) => p.classList.toggle('on', nitka(p))); };
-  const zapalZnalezione = () => { const s = new Set(szuk.lista), a = szuk.akt; if (a >= 0) nb[a].forEach((j) => s.add(j)); root.classList.toggle('gw-dim', szuk.lista.length > 0 || a >= 0);
+  const zapalZnalezione = () => { root.style.removeProperty('--nit'); const s = new Set(szuk.lista), a = szuk.akt; if (a >= 0) nb[a].forEach((j) => s.add(j)); root.classList.toggle('gw-dim', szuk.lista.length > 0 || a >= 0);
     zapalone(s, (p) => (a >= 0 ? p._a === a || p._b === a : szuk.zbior.has(p._a) && szuk.zbior.has(p._b))); };
   const obokListy = (now) => { if (!wciecie) return; const wolne = VW - wciecie - 20, k = Math.min(1, wolne / VW), to = { k, x: wciecie + 10, y: (VH - k * VH) / 2 }; odsuniety = true; if (now) { Z = to; draw(); } else go(to); };
   // na wąskim ekranie lista stoi nad krajobrazem, więc znalezione karty schodzą się w wolnym miejscu pod nią
   const podLista = () => { const [, d] = okno(), g = pudloListy.getBoundingClientRect().bottom - svg.getBoundingClientRect().top + 8, wolne = d - g, kol = szuk.akt >= 0 ? [szuk.akt] : szuk.lista; dolListy = Math.max(0, g); if (!kol.length || wolne < 130) { draw(); return; }
     const xs = kol.map((i) => N[i].x), ys = kol.map((i) => N[i].y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), k = zakres(0.22, Math.min((VW - 130) / Math.max(1, x1 - x0), (wolne - 84) / Math.max(1, y1 - y0)), 1.1);
     odsuniety = true; go({ k, x: VW / 2 - ((x0 + x1) / 2) * k, y: g + wolne / 2 - ((y0 + y1) / 2) * k }); };
-  const zmierz = () => { const r = root.getBoundingClientRect(), l = pudloListy.getBoundingClientRect(); wciecie = VW >= 900 ? l.right - r.left + 16 : 0; };
+  const zmierz = () => { const r = root.getBoundingClientRect(), l = pudloListy.getBoundingClientRect(); wciecie = VW >= 900 && !(SZ && L.ramaS) ? l.right - r.left + 16 : 0; };
   const szukanie = {
-    miejsce(pudlo) { if (pin >= 0) hide(); szuk = szuk || { lista: [], zbior: new Set(), akt: -1 }; pudloListy = pudlo; zmierz(); if (wciecie) obokListy(false); else draw(); },
+    miejsce(pudlo) { if (pin >= 0) hide(); szuk = szuk || { lista: [], zbior: new Set(), akt: -1 }; pudloListy = pudlo; zmierz(); if (calosc()) { obokPola(false); draw(); } else if (wciecie) obokListy(false); else draw(); },
     swiec(adresy, akt) { const l = adresy.map((u) => poAdresie.get(u)).filter((i) => i !== undefined), a = poAdresie.has(akt) ? poAdresie.get(akt) : -1; szuk = { lista: l, zbior: new Set(l), akt: a }; if (lit < 0) zapalZnalezione(); if (pudloListy && !wciecie && VW < 900) podLista(); else draw(); },
-    zgas() { szuk = null; wciecie = 0; dolListy = 0; hide(); if (odsuniety) { odsuniety = false; go({ k: 1, x: 0, y: 0 }); } else draw(); },
+    zgas() { root.classList.remove('gw-obok'); if (calosc()) widok({ k: 1, x: 0, y: 0 }); szuk = null; wciecie = 0; dolListy = 0; hide(); if (odsuniety) { odsuniety = false; go({ k: 1, x: 0, y: 0 }); } else draw(); },
   };
 
   // ---------- krajobraz odsuwa się od listy szukania i wraca ----------
@@ -265,36 +233,39 @@ export function graf(root) {
   const td = root.querySelector('.gw-td'), tdA = td.querySelector('.td-a'), tdL = td.querySelector('.gw-lacz');
   const wezNitki = () => (nitki = nitki || fetch('/wiki/nitki.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { nitki = null; return null; }));
   const bezNitki = () => { druga = -1; lp.forEach((p) => p.classList.remove('gw-ta')); };
-  const show = (i, zKlawisza = false) => { klaw = zKlawisza; clearTimeout(tZap); clearTimeout(tGas); wezNitki(); zgasRodz(); trzyma = -1; lit = i; bezNitki(); root.classList.add('gw-dim'); const s = new Set(nb[i].concat(i)); zapalone(s, (p) => (p._a === i || p._b === i) && (!p._hub || rdzen(N[i]))); draw(); };
+  const nrSieci = new Map(N.map((n, i) => [n.r === 'siec' ? n.kod : '', i])), siec = (j) => N[j].r === 'siec', wymienia = N.map((n) => (n.r === 'siec' ? N.map((m, j) => j).filter((j) => N[j].r === 'karta' && (N[j].s.includes(n.kod) || nb[nrSieci.get(n.kod)].includes(j))) : []));
+  const razemZ = (i) => (!SZ ? nb[i].concat(i) : siec(i) ? [i, ...wymienia[i]] : [i, ...nb[i], ...(N[i].r === 'karta' ? N[i].s.map((k) => nrSieci.get(k)).filter((j) => j !== undefined) : [])]), miedzyKartami = (p) => !SZ || !(siec(p._a) || siec(p._b));
+  const show = (i, zKlawisza = false) => { klaw = zKlawisza; clearTimeout(tZap); clearTimeout(tGas); wezNitki(); zgasRodz(); trzyma = -1; lit = i; bezNitki(); root.classList.add('gw-dim'); root.style.setProperty('--nit', INK[N[i].g]); const s = new Set(razemZ(i)); zapalone(s, (p) => (p._a === i || p._b === i) && miedzyKartami(p) && (!p._hub || rdzen(N[i]))); draw(); };
   const zdanieMiedzy = (D, a, j) => D && ((D[N[a].id] || {})[N[j].id] || (D[N[j].id] || {})[N[a].id]);
   const czesci = (z) => { const m = /^([^\u0001]*)\u0001([^\u0002]*)\u0002([\s\S]*)$/.exec(z); return m ? [[m[1]], [m[2], 1], [m[3]]] : [[z]]; };
-  const zlote = (e, cz) => { e.textContent = ''; cz.forEach(([t, zl]) => { if (!zl) { e.append(t); return; } const i = document.createElement('i'); i.textContent = t; e.appendChild(i); }); };
+  const zlote = (e, cz) => { e.textContent = ''; cz.forEach(([t, zl]) => { if (!zl) { e.append(zbite(t)); return; } const i = document.createElement('i'); i.textContent = t; e.appendChild(i); }); };
+  const zbite = (t) => t.replace(/(^|[\s(„])([aiouwzAIOUWZ])\s+/g, '$1$2\u00a0');
   const krotko = (s) => { const m = /^(?:[^.!?]|[.!?](?!\s+[„A-ZĄĆĘŁŃÓŚŹŻ]|$))+[.!?]/.exec(s); return m && m[0].length >= 60 ? m[0] : s; };
   const zamknijDymek = () => { pin = -1; podDymkiem = null; td.hidden = true; };
   // dymek ma wygląd dymka terminu z kart (TerminDymek.astro); otwarty na sąsiedzie zapalonej karty niesie też zdanie, które łączy obie
-  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = krotko(n.d || ''); tdA.href = n.u; tdL.hidden = true; td.hidden = false;
-    const ustaw = () => { const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top, [g, d] = okno(), w = td.offsetWidth, h = td.offsetHeight, on = [i].concat(nb[i]).filter((j) => !rdzen(N[j])), X = sx(n.x), Y = sy(n.y);
+  const otworzDymek = (i, x, y, zKlawisza, zKarty = -1) => { show(i, zKlawisza); pin = i; const n = N[i]; td.style.setProperty('--c', INK[rdzen(n) ? 4 : n.g]); td.querySelector('.td-t').textContent = n.h; td.querySelector('.td-p').textContent = zbite(krotko(n.d || '')); tdA.href = n.u; tdL.hidden = true; td.hidden = false;
+    const ustaw = () => { const nad = svg.getBoundingClientRect().top - root.getBoundingClientRect().top, [g, d] = okno(), w = td.offsetWidth, h = td.offsetHeight, on = [i].concat(nb[i]).filter((j) => !rdzen(N[j])), X = wx(sx(n.x)), Y = wy(sy(n.y)), naMapie = (o) => ({ x: wx(o.x), y: wy(o.y), w: o.w * V.k, h: o.h * V.k, i: o.i });
       // miejsce przy kursorze, w którym dymek nie zakrywa zapalonych kart ani ich nazw; gdy tuż obok wszystko zajęte, odsuwa się o krok
       const pokrywa = (l, t, o, m = 5) => Math.max(0, Math.min(l + w + m, o.x + o.w / 2) - Math.max(l - m, o.x - o.w / 2)) * Math.max(0, Math.min(t + h + m, o.y + o.h / 2) - Math.max(t - m, o.y - o.h / 2));
-      const nazwy = [...new Set([i, ...on, ...nb[i]])].map((j) => T[j]).filter((o) => o.widac), kom = on.filter((j) => circ[j]).map((j) => ({ x: sx(N[j].x), y: sy(N[j].y), w: 14, h: 14 })), stale_ = kon();
+      const nazwy = [...new Set([i, ...on, ...nb[i]])].map((j) => T[j]).filter((o) => o.widac).map(naMapie), kom = on.filter((j) => circ[j]).map((j) => naMapie({ x: sx(N[j].x), y: sy(N[j].y), w: 14, h: 14 })), stale_ = kon().map(naMapie);
       let best = null, bc = Infinity; const gora = [y + 14, y - 14 - h, y - h / 2, y - 14, y + 14 - h, y + 46, y - 46 - h, y + 90, y - 90 - h];
       for (const odst of [16, 40, 70, 105, 145, 190, 240, 300]) for (const strona of [1, -1]) gora.forEach((t0, q) => { const l0 = strona > 0 ? x + odst : x - odst - w, l = zakres(8, l0, Math.max(8, VW - w - 8)), t = zakres(g + 8, t0, Math.max(g + 8, d - h - 8));
         let c = odst * 0.12 + q * 1.5 + (strona < 0 ? 1 : 0) + (Math.abs(l - l0) + Math.abs(t - t0)) * 0.3 + (x > l - 5 && x < l + w + 5 && y > t - 5 && y < t + h + 5 ? 90 : 0); if (c >= bc) return;
-        nazwy.forEach((o) => { const p = pokrywa(l, t, o); if (p) c += (o === T[i] ? 400 : znak(N[o.i]) ? 70 : 16) + (30 * p) / (o.w * o.h); }); kom.forEach((o) => { if (pokrywa(l, t, o, 2)) c += 30; }); stale_.forEach((o) => { if (pokrywa(l, t, o)) c += 90; });
-        let nit = 0; on.forEach((j) => { for (const u of [0.2, 0.4, 0.6, 0.8]) { const a = X + (sx(N[j].x) - X) * u, b = Y + (sy(N[j].y) - Y) * u; if (a > l && a < l + w && b > t && b < t + h) nit++; } }); c += (16 * nit) / (on.length * 4); if (c < bc) { bc = c; best = [l, t]; } });
+        nazwy.forEach((o) => { const p = pokrywa(l, t, o); if (p) c += (o.i === i ? 400 : znak(N[o.i]) ? 70 : 16) + (30 * p) / (o.w * o.h); }); kom.forEach((o) => { if (pokrywa(l, t, o, 2)) c += 30; }); stale_.forEach((o) => { if (pokrywa(l, t, o)) c += 90; });
+        let nit = 0; on.forEach((j) => { for (const u of [0.2, 0.4, 0.6, 0.8]) { const a = X + (wx(sx(N[j].x)) - X) * u, b = Y + (wy(sy(N[j].y)) - Y) * u; if (a > l && a < l + w && b > t && b < t + h) nit++; } }); c += (16 * nit) / (on.length * 4); if (c < bc) { bc = c; best = [l, t]; } });
       td.style.left = best[0] + 'px'; td.style.top = nad + best[1] + 'px';
       podDymkiem = { x: best[0] + w / 2, y: best[1] + h / 2, w, h }; draw(); };   // nazwa, którą dymek by zakrył, szuka innego miejsca
     ustaw(); if (zKlawisza) tdA.focus({ preventScroll: true });
     if (zKarty >= 0) wezNitki().then((D) => { const z = pin === i && zdanieMiedzy(D, zKarty, i); if (!z) return; zlote(tdL, czesci(z)); tdL.hidden = false; ustaw(); }); };
   const zgasRodz = () => { if (rodz < 0) return; hulls[rodz].classList.remove('on'); if (F[rodz]) F[rodz].g.classList.remove('on'); rodz = -1; };
   // rodzina pod kursorem zapala wszystkie swoje karty, także te, które stoją przy innej swojej rodzinie, tak jak wymienia je indeks
-  const showRodz = (i) => { if (jedzie) return; clearTimeout(tZap); clearTimeout(tGas); zgasRodz(); lit = -1; klaw = false; bezNitki(); rodz = i; const s = new Set(G.fams[i].w); root.classList.add('gw-dim'); hulls[i].classList.add('on'); if (F[i]) F[i].g.classList.add('on'); zapalone(s, (p) => !p._hub && s.has(p._a) && s.has(p._b)); draw(); };
-  const wejdzR = (i) => { if (pin >= 0 || trzyma >= 0) return; clearTimeout(tGas); if (rodz === i || jedzie) return; clearTimeout(tZap); tZap = setTimeout(() => showRodz(i), lit < 0 && rodz < 0 ? 60 : 170); };
+  const showRodz = (i) => { if (jedzie) return; clearTimeout(tZap); clearTimeout(tGas); zgasRodz(); lit = -1; klaw = false; bezNitki(); rodz = i; root.style.setProperty('--nit', INK[N[G.fams[i].m[0]].g]); const s = new Set(G.fams[i].w); if (SZ && G.fams[i].k) s.add(nrSieci.get(G.fams[i].k)); root.classList.add('gw-dim'); hulls[i].classList.add('on'); if (F[i]) F[i].g.classList.add('on'); zapalone(s, (p) => !p._hub && s.has(p._a) && s.has(p._b)); draw(); };
+  const wejdzR = (i) => { if (pin >= 0 || trzyma >= 0) return; clearTimeout(tGas); if (rodz === i || jedzie) return; clearTimeout(tZap); tZap = setTimeout(() => showRodz(i), lit < 0 && rodz < 0 ? 60 : SZ ? 300 : 170); };
   const hide = () => { clearTimeout(tZap); clearTimeout(tGas); const bylo = lit >= 0 || root.classList.contains('gw-dim'); zamknijDymek(); zgasRodz(); trzyma = -1; lit = -1; klaw = false; bezNitki(); root.classList.remove('gw-dim'); zapalone(new Set(), () => false); if (szuk) zapalZnalezione(); if (bylo) draw(); };
   const nitka = (j) => { if (druga === j) return; bezNitki(); druga = j; const a = lit; lp.forEach((p) => p.classList.toggle('gw-ta', (p._a === a && p._b === j) || (p._a === j && p._b === a))); };
   // otwarty dymek i rodzina zapalona kliknięciem zostają, dokądkolwiek pójdzie mysz
-  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (trzyma >= 0) return; if (lit === i) { bezNitki(); return; } if (lit >= 0 && nb[lit].includes(i)) { nitka(i); return; } if (pin >= 0) { bezNitki(); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : 170); };
-  const wyjdz = () => { clearTimeout(tZap); clearTimeout(tGas); if (pin >= 0) bezNitki(); else if (trzyma < 0 && (lit >= 0 || rodz >= 0)) tGas = setTimeout(hide, 700); };
+  const wejdz = (i) => { clearTimeout(tGas); clearTimeout(tZap); if (trzyma >= 0) return; if (lit === i) { bezNitki(); return; } if (lit >= 0 && (SZ && siec(lit) ? wymienia[lit] : nb[lit]).includes(i)) { nitka(i); if (SZ && siec(lit)) draw(); return; } if (pin >= 0) { bezNitki(); return; } tZap = setTimeout(() => show(i), lit < 0 && rodz < 0 ? 60 : SZ ? 300 : 170); };
+  const wyjdz = () => { clearTimeout(tZap); clearTimeout(tGas); if (pin >= 0) bezNitki(); else if (trzyma < 0 && (lit >= 0 || rodz >= 0)) tGas = setTimeout(hide, SZ ? 900 : 700); };
   const licz = (i) => (window._paq = window._paq || []).push(['trackEvent', 'Wiki', 'Graf', N[i].u]);
   const dotyk = (e) => (e.pointerType || typ) === 'touch';   // starsze Safari nie podaje przy kliknięciu, czym je zrobiono
   const rodzinaKarty = N.map((n, i) => G.fams.findIndex((x) => x.m.length > 1 && x.m.includes(i)));
@@ -304,7 +275,7 @@ export function graf(root) {
   N.forEach((n, i) => {
     const t = T[i].g;
     t.addEventListener('pointerenter', (e) => { if (!dotyk(e)) wejdz(i); }); t.addEventListener('pointerleave', (e) => { if (!dotyk(e)) wyjdz(); });
-    t.addEventListener('focus', () => { if (t.matches(':focus-visible')) show(i, true); }); t.addEventListener('blur', (e) => { if (klaw && !(e.relatedTarget && (labG.contains(e.relatedTarget) || td.contains(e.relatedTarget)))) hide(); });
+    t.addEventListener('focus', () => { if (trzyma >= 0 && G.fams[trzyma].m.includes(i)) return; if (t.matches(':focus-visible')) show(i, true); }); t.addEventListener('blur', (e) => { if (klaw && !(e.relatedTarget && (labG.contains(e.relatedTarget) || td.contains(e.relatedTarget)))) hide(); });
     // Ctrl, ⌘ i środkowy przycisk otwierają kartę w nowej karcie przeglądarki, jak każdy odnośnik
     t.addEventListener('click', (e) => { e.stopPropagation(); if (e.metaKey || e.ctrlKey || e.shiftKey) { licz(i); return; } e.preventDefault(); klik(e, i); });
     const c = circ[i]; if (!c) return;
@@ -315,22 +286,23 @@ export function graf(root) {
   tdA.addEventListener('click', () => { if (pin >= 0) licz(pin); });
   td.addEventListener('focusout', (e) => { if (klaw && e.relatedTarget && !td.contains(e.relatedTarget)) hide(); });
   // kliknięcie w rodzinę zostawia ją zapaloną z nazwami jej kart, drugie ją gasi
+  F.forEach((t, i) => { if (!t) return; t.g.setAttribute('role', 'button'); t.g.setAttribute('tabindex', '0'); t.g.setAttribute('aria-label', t.text); t.g.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); trzymaj(i); const j = G.fams[i].m.find((q) => T[q].g.style.display !== 'none'); if (j !== undefined) T[j].g.focus({ preventScroll: true }); }); });
   const klikR = (e, i) => { e.stopPropagation(); if (trzyma === i) hide(); else trzymaj(i); };
   const rodzinny = (e, i) => { e.addEventListener('click', (ev) => klikR(ev, i)); e.addEventListener('pointerenter', (ev) => { if (ev.pointerType !== 'touch') wejdzR(i); }); e.addEventListener('pointerleave', (ev) => { if (ev.pointerType !== 'touch') wyjdz(); }); };
-  hulls.forEach((h, i) => rodzinny(h, i)); F.forEach((t) => t && rodzinny(t.g, t.i)); if (nitW) rodzinny(nitW.g, iW);
+  hulls.forEach((h, i) => rodzinny(h, i)); F.forEach((t) => t && rodzinny(t.g, t.i)); if (nitW) rodzinny(nitW.g, iW); bladW.g.addEventListener('click', (e) => { e.stopPropagation(); klik(e, iZ); }); if (bioW) { bioW.g.addEventListener('click', (e) => { e.stopPropagation(); klik(e, iB); }); [[bladW.g, 'gw-gora'], [T[iP].g, 'gw-dol'], [bioW.g, 'gw-wej']].forEach(([g, k]) => { g.addEventListener('pointerenter', () => root.classList.add(k)); g.addEventListener('pointerleave', () => root.classList.remove(k)); }); }
   // telefon: palec jest szerszy niż tkanka, więc dotknięcie obok zapala najbliższą rodzinę, a przy zapalonej rodzinie dotknięcie poza tkanką gasi
   const najblizsza = (e) => { if (!telefon || !L) return -1; const b = svg.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; let best = -1, bd = trzyma >= 0 || lit >= 0 ? 10 : 26; G.fams.forEach((f, i) => { if (f.m.length < 2) return; const d = Math.hypot(sx(f.poz.x) - x, sy(f.poz.y) - y) - f.poz.r * Z.k; if (d < bd) { bd = d; best = i; } }); return best; };
   svg.addEventListener('click', (e) => { if (szuk) { root.dispatchEvent(new CustomEvent('graf-pusty')); return; } const f = pin < 0 ? najblizsza(e) : -1; if (f >= 0 && f !== trzyma) trzymaj(f); else hide(); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) T[i].g.focus(); } else if (lit >= 0 || rodz >= 0) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) { if (T[i].g.style.display === 'none' && rodzinaKarty[i] >= 0) trzymaj(rodzinaKarty[i]); T[i].g.focus({ preventScroll: true }); } } else if (lit >= 0 || rodz >= 0) { const f = rodz, w = labG.contains(document.activeElement); hide(); if (w && f >= 0 && F[f]) F[f].g.focus({ preventScroll: true }); } });
 
   // ruch: światło dochodzi do receptorów, a drogami biegnie nurt; stoi przy wyłączonych animacjach i poza ekranem
   if (!cicho()) new IntersectionObserver((es) => tlo.classList.toggle('gw-zywe', es[0].isIntersecting)).observe(root);
-  const start = () => { uloz(); draw(); };
+  const start = () => { uloz(); draw(); if (SZ && L.ramaS) (window.requestIdleCallback || setTimeout)(() => { if (Z.k > 0.99 && lit < 0) domy(); }); };
   // nazwy mierzone pismem strony: układ czeka na nie najwyżej pół sekundy, a gdy pismo przyjdzie później, mierzy je i układa jeszcze raz.
   // Pismo trzeba zamówić, bo zanim ktoś go użyje, przeglądarka mówi, że wszystkie są wczytane, i nazwy miały ramki mierzone pismem zastępczym
   if (!document.fonts || !document.fonts.load) start(); else { let pismo = false; const raz = () => { if (!L) start(); }, gotowe = () => { if (pismo) return; pismo = true; if (!L) start(); else if (lit < 0 && rodz < 0 && !szuk) start(); };
     Promise.all(['500 12px Brygada', '500 13.5px Brygada'].map((p) => document.fonts.load(p, 'Aaąćęłńóśźż'))).then(gotowe, raz); setTimeout(raz, 500); }
-  let tR = 0; new ResizeObserver(() => { const b = svg.getBoundingClientRect(); if (Math.abs(b.width - VW) < 1 && Math.abs(b.height - VH) < 1) return; clearTimeout(tR); tR = setTimeout(() => { const c = svg.getBoundingClientRect(); if (!L || (Math.abs(c.width - VW) < 1 && Math.abs(c.height - VH) < 1)) return; if (pin >= 0) hide(); uloz(); if (szuk && pudloListy) { zmierz(); if (wciecie) { obokListy(true); return; } odsuniety = false; } draw(); }, 60); }).observe(svg);
+  let tR = 0; new ResizeObserver(() => { const b = svg.getBoundingClientRect(); if (Math.abs(b.width - VW) < 1 && Math.abs(b.height - VH) < 1) return; clearTimeout(tR); tR = setTimeout(() => { const c = svg.getBoundingClientRect(); if (!L || (Math.abs(c.width - VW) < 1 && Math.abs(c.height - VH) < 1)) return; if (pin >= 0) hide(); uloz(); if (calosc()) { if (szuk) obokPola(true); else V = { k: 1, x: 0, y: 0 }; } if (szuk && pudloListy && !calosc()) { zmierz(); if (wciecie) { obokListy(true); return; } odsuniety = false; } draw(); }, 60); }).observe(svg);
   if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (szuk && dolListy) podLista(); });   // klawiatura telefonu zmienia to, co widać
   return szukanie;
 }

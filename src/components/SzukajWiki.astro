@@ -7,7 +7,7 @@ const { karta = false } = Astro.props;
 ---
 <div class:list={['sz', karta ? 'sz-karta' : 'sz-graf']} role="search">
   <label class="sr-only" for="sz-pole">Szukaj w wiki</label>
-  <input id="sz-pole" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sz-wyniki" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="szukaj w wiki" />
+  <input id="sz-pole" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sz-wyniki" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder={karta ? 'szukaj w wiki' : 'szukaj'} />
   <div class="sz-pudlo" hidden>
     <p class="sz-nic" hidden></p>
     <ul id="sz-wyniki" role="listbox" aria-label="Karty wiki"></ul>
@@ -39,9 +39,11 @@ const { karta = false } = Astro.props;
 .sz-z b{font-weight:500;color:#e2ddd4}
 .sz-nic a{color:#f0c060}
 .sz-nic{margin:0;padding:8px 10px;font-size:13.5px;line-height:1.45;color:#b9b1a3}
-/* nad grafem: na szerokim ekranie w lewym górnym rogu, na linii logo, a graf odsuwa się od listy; węziej w wierszu nad grafem */
-.sz-graf{position:absolute;z-index:4;top:4px;left:max(24px,calc((100% - 1168px)/2 + 24px));width:340px}
-@media (max-width:899px){.sz-graf{position:relative;left:auto;top:auto;flex:none;width:auto;max-width:420px;margin:4px 20px 12px}}
+/* nad grafem: małe pole w wolnym rogu nad światłem; kliknięte rośnie do szerokości listy, a mapa odsuwa się w prawo jako jeden obraz (jego słowa, 2026-12-25: *It can be smaller and grow after clicking?*) */
+.sz-graf{position:absolute;z-index:7;top:18px;left:14px;width:112px;transition:width .3s ease}
+.sz-graf.sz-otw{width:clamp(270px,23vw,330px)}
+@media (max-width:1239px){.sz-graf{top:6px;left:8px;width:44px}.sz-graf input{height:44px;padding-left:44px;background-position:14px 50%;font-size:16px}.sz-graf:not(.sz-otw) input::placeholder{color:transparent}.sz-graf:not(.sz-otw) input{padding:0;color:transparent}.sz-graf.sz-otw{width:min(100% - 16px,440px)}}
+@media (prefers-reduced-motion:reduce){.sz-graf{transition:none}}
 /* na karcie: na prawym końcu wiersza ścieżki, w szerokości prawej kolumny */
 .wk-gora{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .sz-karta{flex:none;width:380px;margin:-8px 0}
