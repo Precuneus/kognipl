@@ -1942,7 +1942,7 @@ const OPIS_K = {
 const szkloKU = (id, x) => { let w = 0; for (const s of KROKI_KU) if (s.szklo && s.szklo.includes(id)) w = Math.max(w, smooth((x - GR.real(s.a) - 0.8) / 0.6) * (1 - smooth((x - GR.real(s.b)) / 0.5))); return w; };   // a body in front of the one the step is about turns to glass
 const OPIS_ISO = {
   P: 'Kora wysyła predykcje ku receptorom rytmem beta. Cień kończyn obok postaci to predykcje ich położenia.',
-  M: 'Pomiar dociera od receptorów przez kolejne struktury do kory, w tym modelu rytmem gamma. W każdej z nich część pomiaru zgadza się z predykcjami, a dalej dociera reszta. Im bardziej pomiar różni się od predykcji, tym jaśniej struktura świeci na biało.',
+  M: 'Pomiar dociera od receptorów przez kolejne struktury do kory, w tym modelu rytmem gamma. W każdej z nich część pomiaru zgadza się z predykcjami, a dalej dociera reszta.',
   D: 'Zakończenia neuronów istoty czarnej uwalniają dopaminę w prążkowiu. U naczelnych większość jej części zbitej rzutuje do grzbietowej i bocznej części prążkowia (Haber 2003).'   // [s:haber2003-ventral-tier-snc-to-dorsal-striatum]
 };
 const STACJE_KU = {
