@@ -18,13 +18,21 @@ materiały:
   url: https://doi.org/10.1037/bul0000021
 - tytuł: 'Nedergaard i Lupyan 2024: Not everybody has an inner voice: Behavioral consequences of anendophasia'
   url: https://doi.org/10.1177/09567976241243004
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Braga i in. 2020: Situating the left-lateralized language network in the broader organization of multiple specialized large-scale distributed networks'
+  url: https://doi.org/10.1152/jn.00753.2019
+- tytuł: 'Wygotski 1978: Mind in Society: the development of higher psychological processes'
+  url: https://doi.org/10.2307/j.ctvjf9vz4
+- tytuł: 'Fedorenko, Ivanova i Regev 2024: The language network as a natural kind within the broader landscape of the human brain'
+  url: https://doi.org/10.1038/s41583-024-00802-4
 rekordy:
 - 2026-09-30_otwarcie-niewiedza
 - curt-jaimungal_language-organism-barenholtz-hahn_Ca_RbPXraDE
 - alderson-day_2015
 stan: gotowa
 ---
-Mowa wewnętrzna (ang. inner speech) to bezgłośna rozmowa z sobą, która według Wygotskiego wyrasta z rozmowy z opiekunem przez mowę prywatną (Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-vygotsky-social-private-inner]-->. Dziecko w wieku przedszkolnym, które układa wieżę z klocków, często mówi do siebie na głos, komentując własne ruchy i podpowiadając sobie następny. Jean Piaget opisał tę mowę w latach dwudziestych XX wieku jako egocentryczną, prowadzoną z własnej perspektywy przez dziecko, które dopiero uczy się dopasowywać wypowiedź do słuchacza. Lew Wygotski widział w niej etap drogi, na której rozmowa z opiekunem przechodzi w mowę prywatną (ang. private speech), skierowaną do siebie, a ta w mowę wewnętrzną. Mowa prywatna pojawia się około drugiego, trzeciego roku życia, najczęściej słychać ją około piątego, w wieku szkolnym w dużej mierze schodzi pod powierzchnię, a u części dorosłych zostaje jako narzędzie samoregulacji (Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-piaget-egocentric-speech]--><!--[s:aldersonday2015-vygotsky-social-private-inner]--><!--[s:aldersonday2015-private-speech-trajectory]-->.
+Mowa wewnętrzna (ang. inner speech) to bezgłośna rozmowa z sobą, która według Wygotskiego wyrasta z rozmowy z opiekunem przez mowę prywatną (Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-vygotsky-social-private-inner]-->. Dziecko w wieku przedszkolnym, które układa wieżę z klocków, często mówi do siebie na głos, komentując własne ruchy i podpowiadając sobie następny. Jean Piaget opisał tę mowę w latach dwudziestych XX wieku jako egocentryczną, prowadzoną z własnej perspektywy przez dziecko, które dopiero uczy się dopasowywać wypowiedź do słuchacza. Lew Wygotski widział w niej etap drogi, na której rozmowa z opiekunem przechodzi w mowę prywatną (ang. private speech), skierowaną do siebie, a ta w mowę wewnętrzną. Mowa prywatna pojawia się około drugiego, trzeciego roku życia, najczęściej słychać ją około piątego, w wieku szkolnym w dużej mierze schodzi pod powierzchnię, a u części dorosłych zostaje jako narzędzie samoregulacji (Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-piaget-egocentric-speech]--><!--[s:aldersonday2015-vygotsky-social-private-inner]--><!--[s:aldersonday2015-private-speech-trajectory]-->. To, co dziecko rozwiązuje już z pomocą, a jeszcze nie samo, leży według Wygotskiego w [[Strefa najbliższego rozwoju|strefie najbliższego rozwoju]] (Wygotski 1978)<!--[s:vygotsky1978-zpd-definition]-->.
 
 Ile tej rozmowy słyszą dorośli, zależy od sposobu pytania. Kiedy studentki i studenci po losowym dźwięku brzęczyka wypełniali krótki kwestionariusz, mowę wewnętrzną zgłaszali w mniej więcej trzech czwartych próbek. W metodzie opisowego próbkowania doświadczeń (ang. Descriptive Experience Sampling) Russella Hurlburta osoba relacjonuje tylko chwilę tuż przed losowym dźwiękiem i ma unikać uogólnień o tym, jak zwykle myśli, a według Hurlburta i współpracowników mowa wewnętrzna występuje wtedy w około 20–25% próbek (Alderson-Day i Fernyhough 2015)<!--[s:aldersonday2015-des-inner-speech-frequency]-->. Według nowszych danych doświadczenie mowy wewnętrznej sięga u dorosłych od niemal ciągłego po całkowity brak, a ten brak Johanne Nedergaard i Gary Lupyan nazwali anendofazją (ang. anendophasia) (Nedergaard i Lupyan 2024)<!--[s:nedergaard2024-anendophasia-verbal-wm-rhyme]-->.
 

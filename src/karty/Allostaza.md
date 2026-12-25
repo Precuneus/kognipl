@@ -22,6 +22,8 @@ materiały:
   url: https://doi.org/10.1038/s41562-017-0069
 - tytuł: 'Barrett, Quigley i Hamilton 2016: An active inference theory of allostasis and interoception in depression'
   url: https://doi.org/10.1098/rstb.2016.0011
+- tytuł: 'Barrett i Simmons 2015: Interoceptive predictions in the brain'
+  url: https://doi.org/10.1038/nrn3950
 rekordy:
 - kleckner_et_al_2017
 - feldman_barrett_and_simmons_2015

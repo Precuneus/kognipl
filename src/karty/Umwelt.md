@@ -5,7 +5,7 @@ rodziny:
 - '[[Poznanie zwierząt]]'
 - '[[Inne zmysły]]'
 sieci: []
-bez_sieci: 'W spójnej kognitywistyce Umwelt zaczyna się w receptorach zmysłowych gatunku, bo one ustalają, jaka energia staje się bioinformacją, zanim dopłynie ona do którejkolwiek sieci.'
+bez_sieci: 'W spójnej kognitywistyce Umwelt zaczyna się w receptorach zmysłowych gatunku, bo one ustalają, jaka energia staje się bioinformacją, zanim dotrze ona do którejkolwiek sieci.'
 ryciny: []
 materiały:
 - tytuł: 'Uexküll 1934: Streifzüge durch die Umwelten von Tieren und Menschen, fragmenty w przekładzie angielskim'
@@ -19,13 +19,19 @@ materiały:
   url: https://doi.org/10.1126/science.1245824
 - tytuł: 'Fitzgerald 2025: Umwelt u Uexkülla'
   url: https://doi.org/10.1007/s11017-025-09705-6
+- tytuł: 'Adams, Shipp i Friston 2013: Predictions not commands: active inference in the motor system'
+  url: https://doi.org/10.1007/s00429-012-0475-5
+- tytuł: 'Betts i in. 2022: Anatomy and Physiology 2e (OpenStax), 14.1 Sensory Perception'
+  url: https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception
+- tytuł: 'Hewitt i in. 2025: Stroboscopically induced visual hallucinations: historical, phenomenological, and neurobiological perspectives'
+  url: https://doi.org/10.1093/nc/niaf020
 rekordy:
 - wired_every-eye_2vjmQooFiXE
 stan: gotowa
 ---
-Umwelt (ang. i niem. Umwelt, dosłownie „otoczenie”) to świat, jaki istnieje dla danego organizmu, czyli wszystko, co organizm odbiera, razem ze wszystkim, co sam wywołuje. Termin w tym znaczeniu wprowadził biolog Jakob von Uexküll. Według niego wszystko, co podmiot odbiera, należy do jego świata percepcji (niem. Merkwelt), a wszystko, co sam wywołuje, do jego świata działania (niem. Wirkwelt). Oba światy tworzą razem zamkniętą całość, Umwelt (Uexküll 1934; Fitzgerald 2025)<!--[s:uexkull1934-umwelt-closed-unit]--><!--[s:fitzgerald2025-umwelt-uexkull-term]-->. [[Kognitywistyka|Spójna kognitywistyka]] zaczyna Umwelt w receptorach zmysłowych, komórkach odbierających energię fizyczną, bo to one ustalają, jaka energia staje się częścią Umwelt organizmu. Świat działania też do nich wraca. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje proprioceptywne, czyli predykcje bioinformacji o położeniu i ruchu ciała, które spełnia łuk odruchowy rdzenia kręgowego, a powstały ruch odbierają receptory [[Propriocepcja|propriocepcji]] (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. [[Bioinformacja|Bioinformacja]] to zdarzenie, w którym energia docierająca spoza komórki trafia na receptor dostrojony do niej przez organizm i steruje uwolnieniem energii zgromadzonej w komórce.
+Umwelt (ang. i niem. Umwelt, dosłownie „otoczenie”) to świat, jaki istnieje dla danego organizmu, czyli wszystko, co organizm odbiera, razem ze wszystkim, co sam wywołuje. Termin w tym znaczeniu wprowadził biolog Jakob von Uexküll. Według niego wszystko, co podmiot odbiera, należy do jego świata percepcji (niem. Merkwelt), a wszystko, co sam wywołuje, do jego świata działania (niem. Wirkwelt). Oba światy tworzą razem zamkniętą całość, Umwelt (Uexküll 1934; Fitzgerald 2025)<!--[s:uexkull1934-umwelt-closed-unit]--><!--[s:fitzgerald2025-umwelt-uexkull-term]-->. W [[Kognitywistyka|spójnej kognitywistyce]] Umwelt zaczyna się w receptorach zmysłowych, komórkach odbierających energię fizyczną, bo to one ustalają, jaka energia staje się częścią Umwelt organizmu. Świat działania też do nich wraca. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje proprioceptywne, czyli predykcje bioinformacji o położeniu i ruchu ciała, które spełnia łuk odruchowy rdzenia kręgowego, a powstały ruch odbierają receptory [[Propriocepcja|propriocepcji]] (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->. [[Bioinformacja|Bioinformacja]] to zdarzenie, w którym energia docierająca spoza komórki trafia na receptor dostrojony do niej przez organizm i steruje uwolnieniem energii zgromadzonej w komórce.
 
-W opisie Uexkülla świat samicy kleszcza tworzą światło, kwas masłowy, ciepło skóry ssaka i jego sierść. Samica kleszcza nie ma oczu, ale na czubek gałązki prowadzi ją światłoczułość całej skóry. Tam czeka na zapach kwasu masłowego, który wydzielają gruczoły skóry wszystkich ssaków, a kiedy go odbierze, puszcza gałązkę. Czuły zmysł temperatury mówi jej, że spadła na ciepłe ciało, a potem szuka już tylko miejsca bez sierści, w które się wkłuwa (Uexküll 1934)<!--[s:uexkull1934-tick-three-cues]-->.
+W opisie Uexkülla świat samicy kleszcza tworzą światło, kwas masłowy, ciepło skóry ssaka i jego sierść. Samica kleszcza nie ma oczu, ale na czubek gałązki prowadzi ją światłoczułość całej skóry. Tam czeka na zapach kwasu masłowego, który wydzielają gruczoły skóry wszystkich ssaków, a kiedy go odbierze, puszcza gałązkę. Czuły zmysł temperatury mówi jej, że spadła na ciepłe ciało, a potem samica szuka już tylko miejsca bez sierści, w które się wkłuwa (Uexküll 1934)<!--[s:uexkull1934-tick-three-cues]-->.
 
 Morski rekinek psi (Scyliorhinus canicula) i raja nabijana (Raja clavata) odbierają bardzo słabe pola elektryczne elektroreceptorami, receptorami zmysłowymi pola elektrycznego. Głodne celnie atakują gładzicę (Pleuronectes platessa) także wtedy, gdy ryba przykryła się piaskiem, a pobudza je pole bioelektryczne, które otacza jej ciało (Kalmijn 1971)<!--[s:kalmijn1971-flatfish-bioelectric-field]--><!--[s:kalmijn1971-buried-electrodes]-->. Kalmijn zakopał w piasku samą parę elektrod odtwarzających pole gładzicy, a rekiny i raje atakowały elektrody dokładnie tak samo jak wcześniej prawdziwą ofiarę. Elektroreceptor rekina i elektroda do [[EEG|elektroencefalografii (EEG)]] na skórze głowy odbierają tę samą wielkość fizyczną, napięcie wytwarzane przez pole elektryczne.
 

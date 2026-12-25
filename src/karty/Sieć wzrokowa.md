@@ -23,13 +23,31 @@ materiały:
   czas: 0:00–2:29 (2:29)
 - tytuł: 'Ajina i in. 2015: Human blindsight is mediated by an intact geniculo-extrastriate pathway'
   url: https://doi.org/10.7554/eLife.08935
+- tytuł: 'Yeo i in. 2011: The organization of the human cerebral cortex estimated by intrinsic functional connectivity'
+  url: https://doi.org/10.1152/jn.00338.2011
+- tytuł: 'Chapelle 2025: Anterograde degeneration along the visual pathway following optic nerve injury: a review'
+  url: https://doi.org/10.3389/fneur.2025.1623798
+- tytuł: 'Margulies i in. 2016: Situating the default-mode network along a principal gradient of macroscale cortical organization'
+  url: https://doi.org/10.1073/pnas.1608282113
+- tytuł: 'Hasson i in. 2008: okna czasowe kory przy oglądaniu filmu'
+  url: https://doi.org/10.1523/JNEUROSCI.5487-07.2008
+- tytuł: 'Pitcher i Ungerleider 2021: Evidence for a third visual pathway specialized for social perception'
+  url: https://doi.org/10.1016/j.tics.2020.11.006
+- tytuł: 'Goodale i Milner 1992: Separate visual pathways for perception and action'
+  url: https://doi.org/10.1016/0166-2236(92)90344-8
+- tytuł: 'Milner i Goodale 2008: Two visual systems re-viewed'
+  url: https://doi.org/10.1016/j.neuropsychologia.2007.10.005
+- tytuł: 'Corrow, Dalrymple i Barton 2016: Prosopagnosia: current perspectives'
+  url: https://doi.org/10.2147/EB.S92838
+- tytuł: 'Cohen i in. 2019: Looking beyond the face area: lesion network mapping of prosopagnosia'
+  url: https://doi.org/10.1093/brain/awz332
 rekordy:
 - uddin_yeo_spreng_2019
 - Yeo_2011
 - scishow-psych_blindsight-consciousness_p6GDNpylILE
 stan: gotowa
 ---
-Sieć wzrokowa (ang. visual network) to kora [[Płaty mózgu|płata potylicznego]], czyli pierwszorzędowa kora wzrokowa (ang. primary visual cortex, V1) i otaczająca ją dalsza kora wzrokowa (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->. W spoczynku, kiedy leżysz w skanerze, aktywność tych obszarów rośnie i spada razem (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Do V1 [[Bioinformacja|bioinformacja]] z siatkówki płynie przez ciało kolankowate boczne wzgórza (ang. lateral geniculate nucleus) (Chapelle 2025)<!--[s:chapelle2025-rgc-lgn-v1]-->, a według Uddin, Yeo i Sprenga samo ciało kolankowate prawdopodobnie należy do tej sieci.
+Sieć wzrokowa (ang. visual network) to kora [[Płaty mózgu|płata potylicznego]], czyli pierwszorzędowa kora wzrokowa (ang. primary visual cortex, V1) i otaczająca ją dalsza kora wzrokowa (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->. W spoczynku, kiedy leżysz w skanerze, aktywność tych obszarów rośnie i spada razem (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Do V1 [[Bioinformacja|bioinformacja]] z siatkówki dociera przez ciało kolankowate boczne wzgórza (ang. lateral geniculate nucleus) (Chapelle 2025)<!--[s:chapelle2025-rgc-lgn-v1]-->, a według Uddin, Yeo i Sprenga samo ciało kolankowate prawdopodobnie należy do tej sieci.
 
 W podziale kory 1000 dorosłych na siedem [[Sieci wielkoskalowe|sieci wielkoskalowych]] według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, sieć wzrokowa razem z [[Sieć czuciowo-ruchowa|czuciowo-ruchową]] obejmuje korę zmysłową i ruchową, połączoną głównie lokalnie, w sumie 35% powierzchni kory (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]--><!--[s:yeo2011-sensory-motor-35-percent]-->. Na [[Gradient główny kory|głównym gradiencie kory]] (ang. principal gradient), osi porządkującej obszary kory według ich wzorców łączności funkcjonalnej, obie zajmują koniec najdalszy od [[Sieć domyślna|sieci domyślnej]] (Margulies i in. 2016)<!--[s:margulies2016-principal-gradient-abstraction]--><!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. W modelu sieci [[Kognitywistyka|spójnej kognitywistyki]] rola sieci wzrokowej to „Widzę.”
 

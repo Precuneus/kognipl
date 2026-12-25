@@ -31,6 +31,20 @@ materiały:
   url: https://doi.org/10.7554/eLife.08935
 - tytuł: 'Overgaard i in. 2008: Seeing without seeing? Degraded conscious vision in a blindsight patient'
   url: https://doi.org/10.1371/journal.pone.0003028
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Sahraie i in. 1997: Pattern of neuronal activity associated with conscious and unconscious processing of visual signals'
+  url: https://doi.org/10.1073/pnas.94.17.9406
+- tytuł: 'de Gelder, Humphrey i Pegna 2025: On the bright side of blindsight. Considerations from new observations of awareness in a blindsight patient'
+  url: https://doi.org/10.1093/cercor/bhae456
+- tytuł: 'Schmid i in. 2010: Blindsight depends on the lateral geniculate nucleus'
+  url: https://doi.org/10.1038/nature09179
+- tytuł: 'Pitcher i Ungerleider 2021: Evidence for a third visual pathway specialized for social perception'
+  url: https://doi.org/10.1016/j.tics.2020.11.006
+- tytuł: 'Goodale i Milner 1992: Separate visual pathways for perception and action'
+  url: https://doi.org/10.1016/0166-2236(92)90344-8
+- tytuł: 'Milner i Goodale 2008: Two visual systems re-viewed'
+  url: https://doi.org/10.1016/j.neuropsychologia.2007.10.005
 rekordy:
 - chewbster_blindsight-obstacle-corridor_GwGmWqX0MnM
 - degelder_2025
@@ -38,7 +52,7 @@ rekordy:
 - sahraie_1997
 stan: gotowa
 ---
-Ślepowidzenie (ang. blindsight) to zdolność do wykrywania, lokalizowania, a nawet rozróżniania bodźców wzrokowych, których widzenia osoba zaprzecza. Opisano ją u osób z klinicznie ślepym obszarem pola widzenia po uszkodzeniu pierwszorzędowej kory wzrokowej (V1) (Cowey 2010)<!--[s:cowey2010-deny-seeing-forced-choice]-->.
+Ślepowidzenie (ang. blindsight) to zdolność do wykrywania, lokalizowania, a nawet rozróżniania bodźców wzrokowych, choć osoba zaprzecza, że je widzi. Opisano ją u osób z klinicznie ślepym obszarem pola widzenia po uszkodzeniu pierwszorzędowej kory wzrokowej (V1) (Cowey 2010)<!--[s:cowey2010-deny-seeing-forced-choice]-->.
 
 Nazwę wprowadzili w 1974 roku Sanders, Weiskrantz i współpracownicy, badając pacjenta D.B. po chirurgicznym usunięciu prawej V1 (Cowey 2010)<!--[s:cowey2010-db-term-coined]--><!--[s:cowey2010-deny-seeing-forced-choice]--><!--[s:cowey2010-binary-moving-contrast]-->. Jak opisuje Cowey, ślepotę mierzy pytanie, czy pacjent zobaczył bodziec, na które odpowiada „nie”, ale widzenie odsłania wymuszony wybór (ang. forced choice), w którym pacjent zgaduje, gdzie albo czym był bodziec. Według Coweya wybór jest zwykle z dwóch możliwości, więc samo zgadywanie daje 50%, ale przy bodźcach ruchomych albo o wysokim kontraście trafność dochodzi czasem prawie do 100%. Przy szybkim ruchu część pacjentów zgłasza „odczucie”, że coś się wydarzyło. Pacjent GY w części prób sygnalizował, że jest [[Świadomość|świadomy]] bodźca, a w części nie, przy tej samej trafności. W trybie z takim zgłoszeniem aktywne były między innymi grzbietowo-boczna kora przedczołowa oraz kora przedprążkowa (ang. prestriate cortex), czyli obszary wzrokowe poza V1, a w trybie bez niego między innymi wzgórek górny oraz przyśrodkowa kora przedczołowa i kora okołooczodołowa (Sahraie i in. 1997)<!--[s:sahraie1997-aware-neocortex-unaware-colliculus]-->. Na czterostopniowej skali raportu trafność pacjentki GR szła według autorów w parze z niewyraźnym, ale świadomym widzeniem (Overgaard i in. 2008)<!--[s:overgaard2008-graded-report-degraded-vision]-->. Ile ślepoty jest w ślepowidzeniu, zależy więc przynajmniej u pacjentki GR od [[Raport jako pomiar|raportu jako pomiaru]].
 
@@ -48,4 +62,4 @@ Jak piszą de Gelder, Humphrey i Pegna, badaczki i badacze zgadzają się, że �
 
 Działanie i raport rozchodzą się też u [[Szlak brzuszny i grzbietowy|pacjentki D.F.]], która po uszkodzeniu obszarów rozpoznawania przedmiotów w szlaku brzusznym (ang. ventral pathway) wkładała kartę w szczelinę tak sprawnie jak osoby zdrowe, ale z wielkim trudem określała, jak ta szczelina jest ustawiona (Goodale i Milner 1992; Milner i Goodale 2008)<!--[s:goodale1992-df-slot-card-areas-18-19]--><!--[s:milner2008-df-ventral-lo-lesion]-->.
 
-Kiedy uchylasz się przed piłką lecącą z boku, [[Bioinformacja|bioinformacja]] płynie od Twojej siatkówki do V1 i drogami omijającymi V1, a z niej kształtują się Twoje [[Modele Mentalne|Modele Mentalne]] sceny. Ale u TN bioinformacja mogła płynąć już tylko drogami omijającymi V1, a z niej kształtowały się Modele Mentalne korytarza, na których polegał, omijając przeszkody, których, jak mówił, nie widzi.
+Kiedy uchylasz się przed piłką lecącą z boku, [[Bioinformacja|bioinformacja]] dociera od Twojej siatkówki do V1 i biegnie drogami omijającymi V1, a z niej kształtują się Twoje [[Modele Mentalne|Modele Mentalne]] sceny. Ale u TN bioinformacja mogła docierać już tylko drogami omijającymi V1, a z niej kształtowały się Modele Mentalne korytarza, na których polegał, omijając przeszkody, których, jak mówił, nie widzi.

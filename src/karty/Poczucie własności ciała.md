@@ -28,6 +28,12 @@ materiały:
   url: https://doi.org/10.1016/j.neuropsychologia.2009.09.022
 - tytuł: 'de Vignemont 2024: Bodily Awareness (Stanford Encyclopedia of Philosophy)'
   url: https://plato.stanford.edu/entries/bodily-awareness/
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Spitoni i in. 2016: Caloric Vestibular Stimulation Reduces Pain and Somatoparaphrenia in a Severe Chronic Central Post-Stroke Pain Patient: A Case Study'
+  url: https://doi.org/10.1371/journal.pone.0151213
+- tytuł: 'Ehrsson i in. 2008: Upper limb amputees can be induced to experience a rubber hand as their own'
+  url: https://doi.org/10.1093/brain/awn297
 rekordy:
 - blanke_2012
 - guterstam_et_al_2019
@@ -37,7 +43,7 @@ stan: gotowa
 ---
 Poczucie własności ciała (ang. sense of body ownership) to doświadczenie, że ciało i jego części, dłonie czy stopy, należą do Ciebie (Blanke 2012)<!--[s:blanke2012-ownership-definition-rhi-limits]-->. Według Frédérique de Vignemont poczucie własności, podobnie jak poczucie, że ciało jest tutaj, rzadko zajmuje pierwszy plan świadomości, bo zwykle się nie zmienia i nie przyciąga uwagi (de Vignemont 2024)<!--[s:devignemont2024-ownership-presence-agency]-->.
 
-Shaun Gallagher odróżnił poczucie własności od [[Poczucie sprawczości|poczucia sprawczości]] (ang. sense of agency) (Gallagher 2000)<!--[s:gallagher2000-ownership-agency-definitions]--><!--[s:gallagher2000-involuntary-ownership-without-agency]-->. Według niego w ruchu poczucie własności to poczucie, że rusza się Twoje ciało, a poczucie sprawczości to poczucie, że to Ty ruch wywołujesz i nim sterujesz. Przy sięganiu po kubek oba poczucia według niego się pokrywają, ale kiedy lekarz w czasie badania porusza Twoim ramieniem, czujesz, że rusza się Twoje ramię, choć ruch wywołuje lekarz. Pacjenci z zespołem ręki anarchicznej (ang. anarchic hand) mówią, że nie panują nad swoimi kończynami, a mimo to nazywają je swoimi (de Vignemont 2024)<!--[s:devignemont2024-ownership-kept-without-control]-->. Poczucie własności może według niej trwać też u pacjentów sparaliżowanych.
+Shaun Gallagher odróżnił poczucie własności od [[Poczucie sprawczości|poczucia sprawczości]] (ang. sense of agency) (Gallagher 2000)<!--[s:gallagher2000-ownership-agency-definitions]--><!--[s:gallagher2000-involuntary-ownership-without-agency]-->. Według niego w ruchu poczucie własności to poczucie, że rusza się Twoje ciało, a poczucie sprawczości to poczucie, że to Ty ruch wywołujesz i nim sterujesz. Przy sięganiu po kubek oba poczucia według niego się pokrywają, ale kiedy lekarz w czasie badania porusza Twoim ramieniem, czujesz, że rusza się Twoje ramię, choć ruch wywołuje lekarz. Pacjenci z zespołem ręki anarchicznej (ang. anarchic hand) mówią, że nie panują nad swoimi kończynami, a mimo to nazywają je swoimi (de Vignemont 2024)<!--[s:devignemont2024-ownership-kept-without-control]-->. Poczucie własności może według de Vignemont trwać też u pacjentów sparaliżowanych. Może jednak zniknąć. W somatoparafrenii (ang. somatoparaphrenia), urojeniu, pacjent czuje, że chora kończyna nie należy do jego ciała albo jest wyraźnie zniekształcona (Spitoni i in. 2016)<!--[s:spitoni2016-somatoparaphrenia-definition]-->.
 
 W [[Iluzja gumowej ręki|iluzji gumowej ręki]] pędzelki gładzą równocześnie schowaną dłoń i widoczną gumową rękę, a osoba badana czuje dotyk na gumowej ręce i bierze ją za swoją (Ehrsson i in. 2008)<!--[s:ehrsson2008-classic-rhi-description]-->. Według przeglądu Olafa Blankego to złudzenie słabnie, a nawet znika, gdy gładzenie jest nierównoczesne, gdy pędzelek gładzi zwykły przedmiot albo gdy gumowa ręka leży ułożona inaczej niż własna lub za daleko od niej (Blanke 2012)<!--[s:blanke2012-ownership-definition-rhi-limits]-->. Poczucie własności gumowej ręki i przesunięcie odczuwanego położenia dłoni ku gumowej ręce mają według niego prawdopodobnie odrębne mechanizmy, a siła jednego rzadko idzie w parze z siłą drugiego. Według de Vignemont złudzenie traci siłę także wtedy, gdy gumowa ręka i schowana dłoń są z różnych stron ciała, więc obok zgodności wzroku i dotyku w czasie ważną rolę wydają się odgrywać reprezentacje ciała (de Vignemont 2010)<!--[s:devignemont2010-rhi-reaching-immune]-->.
 

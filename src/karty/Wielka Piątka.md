@@ -15,6 +15,10 @@ materiały:
   url: https://doi.org/10.1037/0022-3514.91.6.1138
 - tytuł: 'Avinun i in. 2020: Little evidence for associations between the Big Five personality traits and variability in brain gray or white matter'
   url: https://doi.org/10.1016/j.neuroimage.2020.117092
+- tytuł: 'Carton, Ries i Nowicki 2021: Parental antecedents of locus of control of reinforcement'
+  url: https://doi.org/10.3389/fpsyg.2021.565883
+- tytuł: 'Smith i in. 2019: Perfectionism and the Five-Factor Model of Personality, a meta-analytic review'
+  url: https://doi.org/10.1177/1088868318814973
 rekordy:
 - obraz_informacyjne-the-big-five-crash-course-psychology-22
 - obraz_memy-inne-screenshot-2023-07-01-at-14-28-26
@@ -22,9 +26,9 @@ rekordy:
 - 2026-09-30_otwarcie-niewiedza
 stan: gotowa
 ---
-Wielka Piątka (ang. Big Five) to opis osobowości szerokimi cechami mierzonymi kwestionariuszem. Należą do nich otwartość na doświadczenie (ang. openness), sumienność (ang. conscientiousness), ekstrawersja (ang. extraversion), ugodowość (ang. agreeableness) i neurotyczność (ang. neuroticism). Każda cecha ma dwa bieguny, na przykład sumienność biegnie od chaotyczności, niedbałości i impulsywności do porządku, staranności i dyscypliny. Gra Crusader Kings 3 nadaje postaciom własną listę cech osobowości, oznaczonych ikonami, ale psychologia opisuje osobowość cechami Wielkiej Piątki. Obok cech psychologia opisuje też Twoje [[Umiejscowienie kontroli|umiejscowienie kontroli]], konstrukt wprowadzony przez Juliana Rottera, czyli przekonanie o tym, od czego zależy to, co Cię spotyka (Carton, Ries i Nowicki 2021)<!--[s:carton2021-rotter-internal-external-control]-->.
+Wielka Piątka (ang. Big Five) to opis osobowości pięcioma szerokimi cechami mierzonymi kwestionariuszem. Te cechy to otwartość na doświadczenie (ang. openness), sumienność (ang. conscientiousness), ekstrawersja (ang. extraversion), ugodowość (ang. agreeableness) i neurotyczność (ang. neuroticism), czyli skłonność do lęku i innych przykrych emocji. Każda cecha ma dwa bieguny, na przykład sumienność biegnie od chaotyczności, niedbałości i impulsywności do porządku, staranności i dyscypliny. Gra Crusader Kings 3 nadaje postaciom własną listę cech osobowości, oznaczonych ikonami, ale psychologia opisuje osobowość cechami Wielkiej Piątki. Obok cech psychologia opisuje też Twoje [[Umiejscowienie kontroli|umiejscowienie kontroli]], konstrukt wprowadzony przez Juliana Rottera, czyli przekonanie o tym, od czego zależy to, co Cię spotyka (Carton, Ries i Nowicki 2021)<!--[s:carton2021-rotter-internal-external-control]-->.
 
-Cechy Wielkiej Piątki korelują ze sobą, więc układają się w czynniki wyższego rzędu (ang. higher-order factors), czyli grupy cech, które u różnych osób razem rosną i maleją. W próbie 490 osób, z opisami każdej od czterech informatorów (ang. informants), odwrócona neurotyczność, ugodowość i sumienność złożyły się na czynnik nazwany stabilnością (ang. Stability), a ekstrawersja z otwartością na czynnik nazwany plastycznością (ang. Plasticity) (DeYoung 2006)<!--[s:deyoung2006-stability-plasticity]-->.
+Cechy Wielkiej Piątki korelują ze sobą, więc układają się w czynniki wyższego rzędu (ang. higher-order factors), czyli grupy cech, które u różnych osób razem rosną i maleją. W próbie 490 osób, z których każda miała opisy od czterech informatorów (ang. informants), odwrócona neurotyczność, ugodowość i sumienność złożyły się na czynnik nazwany stabilnością (ang. Stability), a ekstrawersja z otwartością na czynnik nazwany plastycznością (ang. Plasticity) (DeYoung 2006)<!--[s:deyoung2006-stability-plasticity]-->. Z cechami Wielkiej Piątki wiąże się też [[Perfekcjonizm|perfekcjonizm]]. Obawy perfekcjonistyczne idą w parze z neurotycznością, a dążenia perfekcjonistyczne z sumiennością (Smith i in. 2019)<!--[s:smith2019-concerns-neuroticism-strivings-conscientiousness]-->.
 
 Metaanaliza 62 niezależnych oszacowań z udziałem ponad 100 000 osób w każdym wieku przypisuje różnicom w genach średnio 40% różnic między ludźmi w samoopisie osobowości, a wpływom środowiska 60%. Część przypisana genom to odziedziczalność (ang. heritability), a badania bliźniąt szacują ją na 47%, badania rodzin i adopcji na 22% (Vukasović i Bratko 2015)<!--[s:vukasovic2015-heritability-40-percent]-->.
 

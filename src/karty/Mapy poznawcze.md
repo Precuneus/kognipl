@@ -21,6 +21,14 @@ materiały:
   url: https://doi.org/10.1111/ejn.70365
 - tytuł: 'Tarsitano i Jackson 1997: Araneophagic jumping spiders discriminate between detour routes that do and do not lead to prey'
   url: https://doi.org/10.1006/anbe.1996.0372
+- tytuł: 'Spreng, Mar i Kim 2009: The common neural basis of autobiographical memory, prospection, navigation, theory of mind, and the default mode'
+  url: https://doi.org/10.1162/jocn.2008.21029
+- tytuł: 'Behrens i in. 2018: What is a cognitive map? Organizing knowledge for flexible behavior'
+  url: https://doi.org/10.1016/j.neuron.2018.10.002
+- tytuł: 'O''Keefe i Nadel 1978: The Hippocampus as a Cognitive Map (Oxford: Clarendon Press)'
+  url: https://discovery.ucl.ac.uk/id/eprint/10103569/
+- tytuł: 'Kaplan i in. 2020: Human hippocampal theta oscillations reflect sequential dependencies during spatial planning'
+  url: https://doi.org/10.1080/17588928.2019.1676711
 rekordy:
 - artem-kirsanov_cognitive-maps_9qOaII_PzGY
 - mr-science_spiders-not-normal_fIWr69Rc9Dg

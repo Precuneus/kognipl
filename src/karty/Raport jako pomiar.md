@@ -17,6 +17,20 @@ materiały:
 - tytuł: 'Paul Merritt, Neurophysiology of Attention: Hemi-spatial Neglect'
   url: https://youtu.be/-C7PzonGIuU?t=600
   czas: 10:00–10:38 (0:38)
+- tytuł: 'Cowey 2010: The blindsight saga'
+  url: https://doi.org/10.1007/s00221-009-1914-2
+- tytuł: 'Corbetta i Shulman 2011: Spatial neglect and attention networks'
+  url: https://doi.org/10.1146/annurev-neuro-061010-113731
+- tytuł: 'Gazzaniga 2000: Cerebral specialization and interhemispheric communication: does the corpus callosum enable the human condition?'
+  url: https://doi.org/10.1093/brain/123.7.1293
+- tytuł: 'Libet i in. 1983: Time of conscious intention to act in relation to onset of cerebral activity (readiness-potential)'
+  url: https://doi.org/10.1093/brain/106.3.623
+- tytuł: 'Laureys i in. 2010: Unresponsive wakefulness syndrome: a new name for the vegetative state or apallic syndrome'
+  url: https://doi.org/10.1186/1741-7015-8-68
+- tytuł: 'Owen i in. 2006: Detecting awareness in the vegetative state'
+  url: https://doi.org/10.1126/science.1130197
+- tytuł: 'Nachev i Husain 2007: Comment on "Detecting Awareness in the Vegetative State"'
+  url: https://doi.org/10.1126/science.1135096
 rekordy:
 - overgaard_2008
 - scishow-psych_blindsight-consciousness_p6GDNpylILE
@@ -24,7 +38,7 @@ rekordy:
 - 2026-10-11_cos-jak-doswiadczenie
 stan: gotowa
 ---
-Raport jako pomiar to ujęcie odpowiedzi osoby badanej na pytanie, czego doświadczyła, jako odczytu z przyrządu. Jak każdy przyrząd, raport ma skalę, którą wybiera badaczka, rozdzielczość i próg. Słowa osoby badanej to jeden kanał pomiaru, a poprawność jej wyborów i czas reakcji to drugi. Kiedy oba kanały dają różne wyniki, ta rozbieżność to także wynik. Pokazuje, co dociera do raportu, a co kieruje działaniem inną drogą.
+Raport jako pomiar to ujęcie, w którym odpowiedź osoby badanej na pytanie, czego doświadczyła, traktuje się jak odczyt z przyrządu. Jak każdy przyrząd, raport ma skalę, którą wybiera badaczka, rozdzielczość i próg. Słowa osoby badanej to jeden kanał pomiaru, a poprawność jej wyborów i czas reakcji to drugi. Kiedy oba kanały dają różne wyniki, ta rozbieżność to także wynik. Pokazuje, co dociera do raportu, a co kieruje działaniem inną drogą.
 
 W [[Ślepowidzenie|ślepowidzeniu]] (ang. blindsight), po uszkodzeniu pierwszorzędowej kory wzrokowej (V1), słowa i wybory dają różne wyniki. Zapytana o bodziec w ślepej części pola widzenia, osoba badana odpowiada, że go nie widzi, ale w wymuszonym wyborze (ang. forced choice) wskazuje jego miejsce albo rodzaj poprawnie częściej, niż pozwala przypadek. Przy bodźcach ruchomych albo kontrastowych badacze opisywali nawet prawie 100% poprawnych wyborów (Cowey 2010)<!--[s:cowey2010-deny-seeing-forced-choice]-->.
 
@@ -34,7 +48,7 @@ Próg świadomości to punkt skali, od którego badaczka liczy odpowiedź jako �
 
 Osoba z [[Zaniedbywanie stronne|zaniedbywaniem stronnym]] (ang. unilateral neglect), najczęściej po uszkodzeniu prawej półkuli, pomija w raporcie bodźce po stronie przeciwnej do uszkodzenia, choć jej widzenie wydaje się prawidłowe (Corbetta i Shulman 2011)<!--[s:corbetta2011-neglect-right-hemisphere-lesions]--><!--[s:corbetta2011-neglect-attend-report-cue-modulated]-->. Anna Berti i Giacomo Rizzolatti pokazywali osobom z ciężkim zaniedbywaniem rysunek owocu albo zwierzęcia po pomijanej stronie. Po stronie zdrowej pojawiał się wtedy rysunek, który trzeba było jak najszybciej przypisać przyciskiem do jednej z tych kategorii. Odpowiedź przyspieszała, kiedy oba rysunki należały do tej samej kategorii, także wtedy, gdy rysunki się różniły. Autorzy wnioskują stąd, że pominięty rysunek docierał aż do kategorii, choć osoba badana przeczyła, że coś tam było (Berti i Rizzolatti 1992)<!--[s:berti1992-neglect-categorical-priming]-->. Słowa mówią „nic”, czas reakcji mówi „owoc”.
 
-W [[Rozszczepiony mózg|rozszczepionym mózgu]] pacjent P.S. wybrał lewą ręką łopatę pasującą do zaśnieżonej sceny, którą widziała tylko jego prawa półkula, a jego mówiąca lewa półkula wytłumaczyła ten wybór sprzątaniem kurnika, w procesie, który Gazzaniga nazwał [[Interpretator lewej półkuli|interpretatorem]] (Gazzaniga 2000)<!--[s:gazzaniga2000-chicken-claw-shovel]-->.
+Pacjent P.S. z [[Rozszczepiony mózg|rozszczepionym mózgiem]] wybrał lewą ręką łopatę pasującą do zaśnieżonej sceny, którą widziała tylko jego prawa półkula, a jego mówiąca lewa półkula wytłumaczyła ten wybór sprzątaniem kurnika, w procesie, który Gazzaniga nazwał [[Interpretator lewej półkuli|interpretatorem]] (Gazzaniga 2000)<!--[s:gazzaniga2000-chicken-claw-shovel]-->.
 
 Skalę raportu wyznacza pytanie badaczki, a w [[Eksperyment Libeta|eksperymencie Libeta]] skala to tarcza zegara. Osoba badana po swobodnym ruchu podaje z pamięci, gdzie na tarczy była krążąca plamka, kiedy poczuła chęć ruchu. U pięciu osób badanych początek aktywności mózgu przed ruchem wyprzedzał tak podaną chwilę średnio o kilkaset milisekund (Libet i in. 1983)<!--[s:libet1983-rp-precedes-w]-->.
 

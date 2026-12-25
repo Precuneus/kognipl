@@ -18,6 +18,10 @@ materiały:
   czas: 1:18–2:56 (1:38)
 - tytuł: 'Quine 1951: Two Dogmas of Empiricism'
   url: https://doi.org/10.2307/2181906
+- tytuł: 'Wittgenstein 1969: On Certainty, za: Internet Encyclopedia of Philosophy, Wittgenstein: Epistemology'
+  url: https://iep.utm.edu/witt-epi/
+- tytuł: 'Feinstein i in. 2013: Fear and panic in humans with bilateral amygdala damage'
+  url: https://doi.org/10.1038/nn.3323
 rekordy:
 - unsolicited-advice_critical-thinking_bSs7B6IBuXg
 - vsauce_scariest-thing_9Vmwsg8Eabo
@@ -30,4 +34,4 @@ Joe Folley, autor kanału Unsolicited Advice, opisuje w ten sposób własne prze
 
 [[Gry językowe|Ludwig Wittgenstein]] zapisał, że pytania i wątpliwości zależą od tego, że pewne zdania są wyłączone z wątpienia i działają jak zawiasy, na których te wątpliwości się obracają, bo żeby drzwi się obracały, zawiasy muszą zostać na miejscu (Wittgenstein 1969)<!--[s:wittgenstein1969-hinges-exempt-from-doubt]-->. Folley mówi o takim zdaniu jako o pierwszej zasadzie (ang. first principle) albo twierdzeniu zawiasowym (ang. hinge proposition). Według niego trzeba je przyjąć bez dowodu, bo innymi przekonaniami nie da się go dowieść. Jego przykładem jest zasada niesprzeczności (Folley 2025)<!--[s:folley2025-hinge-cannot-be-proven]-->. Dla Quine'a da się zrewidować każde zdanie, dla Wittgensteina zawiasy muszą trwać, żeby wątpienie działało, a Folley stawia zasadę niesprzeczności w obu rolach naraz. Nie umie sobie wyobrazić, co by ją obaliło, ale przyznaje, że teoretycznie mógłby ją porzucić (Folley 2025)<!--[s:folley2025-hinge-cannot-be-proven]-->.
 
-Michael Stevens, autor kanału Vsauce, opisuje podobnym obrazem strach, jako sieć, której wewnętrzny krąg tworzą wrodzone awersje, takie jak ból i duszenie się, a każde doświadczenie skojarzone z którąś z nich zostaje w niej jako nowy strach. Sam po [[Warunkowanie klasyczne i instrumentalne|warunkowaniu]] strachu pocił się na widok fioletowego kwadratu, który wcześniej towarzyszył wstrząsom i krzykowi (Stevens 2019)<!--[s:stevens2019-amygdala-web-of-fear]--><!--[s:stevens2019-innate-aversions-inner-ring]--><!--[s:stevens2019-purple-square-shock-sweat]-->. Środek tej sieci Stevens umieszcza w ciele migdałowatym, ale u [[Pacjentka S.M.|pacjentki S.M.]], z uszkodzeniem obu ciał migdałowatych, wdech dwutlenku węgla wywołał strach i panikę (Feinstein i in. 2013)<!--[s:feinstein2013-co2-evokes-fear-and-panic]--><!--[s:feinstein2013-amygdala-not-required-co2-fear]-->.
+Michael Stevens, autor kanału Vsauce, opisuje podobnym obrazem strach, jako sieć, której wewnętrzny krąg tworzą wrodzone awersje, na przykład do bólu i do duszenia się, a każde doświadczenie skojarzone z którąś z nich zostaje w niej jako nowy strach. Sam po [[Warunkowanie klasyczne i instrumentalne|warunkowaniu]] strachu pocił się na widok fioletowego kwadratu, który wcześniej towarzyszył wstrząsom i krzykowi (Stevens 2019)<!--[s:stevens2019-amygdala-web-of-fear]--><!--[s:stevens2019-innate-aversions-inner-ring]--><!--[s:stevens2019-purple-square-shock-sweat]-->. Pająkiem, który tka tę sieć, jest u Stevensa ciało migdałowate, ale u [[Pacjentka S.M.|pacjentki S.M.]], z uszkodzeniem obu ciał migdałowatych, wdech dwutlenku węgla wywołał strach i panikę (Feinstein i in. 2013)<!--[s:feinstein2013-co2-evokes-fear-and-panic]--><!--[s:feinstein2013-amygdala-not-required-co2-fear]-->.

@@ -28,13 +28,19 @@ materiały:
   url: https://doi.org/10.1038/nn1954
 - tytuł: 'Rao i Ballard 1999: model kodowania predykcyjnego kory wzrokowej'
   url: https://doi.org/10.1038/4580
+- tytuł: 'Corbetta i Shulman 2002: Control of goal-directed and stimulus-driven attention in the brain'
+  url: https://doi.org/10.1038/nrn755
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
+  url: https://doi.org/10.1111/nyas.12360
 rekordy:
 - surnex_competitive-games_NgHvdCcmQ4o
 - 2026-10-20_zajecia-mikro-mezo-makro-relacja
 - 2026-10-20_mikro-mezo-makro-sieci
 stan: gotowa
 ---
-Mezo (ang. meso) to reagowanie na zmianę, czyli aktualizowanie Twoich [[Modele Mentalne|Modeli Mentalnych]] ludzi, losowości i reguł gry tym, co dzieje się w tle rozgrywki. Surnex, autor eseju wideo o grach rywalizacyjnych, nazywa mezo warstwą prawdopodobieństwa i gier umysłowych, w której reagujesz na zmienność ludzi (Surnex)<!--[s:surnex-mezo-knowing-what-you-shouldnt]-->. [[Kognitywistyka|Spójna kognitywistyka]] interpretuje tę warstwę jako aktualizowanie modeli, podobne do eksplorowania mapy, w którym każda wskazówka o przeciwniku, o losowaniu i o regułach aktualizuje Twoje Modele Mentalne.
+Mezo (ang. meso) to reagowanie na zmianę, czyli aktualizowanie Twoich [[Modele Mentalne|Modeli Mentalnych]] ludzi, losowości i reguł gry tym, co dzieje się w tle rozgrywki. Surnex, autor eseju wideo o grach rywalizacyjnych, nazywa mezo warstwą prawdopodobieństwa i gier psychologicznych, w której reagujesz na zmienność ludzi (Surnex)<!--[s:surnex-mezo-knowing-what-you-shouldnt]-->. [[Kognitywistyka|Spójna kognitywistyka]] interpretuje tę warstwę jako aktualizowanie modeli, podobne do eksplorowania mapy, w którym każda wskazówka o przeciwniku, o losowaniu i o regułach aktualizuje Twoje Modele Mentalne.
 
 Według testu, który proponuje Surnex, cheat, czyli kod albo program czyniący grę banalnie łatwą, mówi, co ta gra sprawdza (Surnex)<!--[s:surnex-cheat-test]--><!--[s:surnex-mezo-knowing-what-you-shouldnt]--><!--[s:surnex-chess-human-mezo]--><!--[s:surnex-rng-mapped-becomes-macro]-->. Jak tłumaczy autor, cheat mezo to wiedza, której nie powinno się mieć. W Among Us, grze o ukrytym zdrajcy w załodze statku, taką wiedzę daje oglądanie na żywo transmisji innego gracza, która zdradza, kto jest zdrajcą, a na giełdzie handel na podstawie poufnych wiadomości. Każdy z tych cheatów daje wiedzę, ale wykonanie zostawia takie samo. Autor zauważa, że szachy to w teorii czyste [[Makro - strategia z modeli|makro]], warstwa strategii z poznanej mechaniki, ale w partii między ludźmi mają silny składnik mezo, bo grasz przeciw nawykom konkretnej osoby. Przypuszcza też, że gra z losowością, w której gracze nie rywalizują ze sobą, z czasem zamienia się w czyste makro, bo gdy gracze w pełni zmapują losowość, zostaje problem szybkiego przejścia.
 

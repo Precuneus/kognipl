@@ -6,7 +6,7 @@ rodziny:
 - '[[Język a myślenie]]'
 - '[[Rozwój dziecka]]'
 sieci: []
-bez_sieci: 'W metaanalizie Lindquist i współpracowników niewiele wskazuje, że poszczególne emocje mają stałe, osobne obszary w mózgu, a przy doświadczaniu i rozpoznawaniu emocji uczestniczy raczej zestaw współdziałających obszarów, aktywnych także w zadaniach nieemocjonalnych (Lindquist i in. 2012)<!--[s:lindquist2012-no-specific-localization]-->. Metaanaliza Vytala i Hamanna znalazła jednak dla pięciu emocji podstawowych stałe i dające się rozróżnić wzorce aktywności mózgu (Vytal i Hamann 2010)<!--[s:vytal2010-basic-emotions-consistent-discriminable]-->. W spójnej kognitywistyce słowo, którym nazywasz emocję, nie ma własnej sieci, a wartość, czyli to, co przyciąga albo odpycha, biegnie w stronę sieci limbicznej, spleciona z odległością od receptorów i zaskoczeniem.'
+bez_sieci: 'W metaanalizie Lindquist i współpracowników niewiele wskazuje, że poszczególne emocje mają stałe, osobne obszary w mózgu, a w doświadczaniu i rozpoznawaniu emocji uczestniczy raczej zestaw współdziałających obszarów, aktywnych także w zadaniach nieemocjonalnych (Lindquist i in. 2012)<!--[s:lindquist2012-no-specific-localization]-->. Metaanaliza Vytala i Hamanna znalazła jednak dla pięciu emocji podstawowych stałe i dające się rozróżnić wzorce aktywności mózgu (Vytal i Hamann 2010)<!--[s:vytal2010-basic-emotions-consistent-discriminable]-->. W spójnej kognitywistyce słowo, którym nazywasz emocję, nie ma własnej sieci, a wartość, czyli to, co przyciąga albo odpycha, biegnie w stronę sieci limbicznej, spleciona z odległością od receptorów i zaskoczeniem.'
 ryciny: []
 materiały:
 - tytuł: 'Lindquist, Satpute i Gendron 2015: Does language do more than communicate emotion?'
@@ -17,6 +17,14 @@ materiały:
   url: https://doi.org/10.1037/dev0000686
 - tytuł: 'Koenig, The Dictionary of Obscure Sorrows'
   url: https://dictionaryofobscuresorrows.com/
+- tytuł: 'Lindquist i in. 2012: The brain basis of emotion: a meta-analytic review'
+  url: https://doi.org/10.1017/S0140525X11000446
+- tytuł: 'Vytal i Hamann 2010: Neuroimaging Support for Discrete Neural Correlates of Basic Emotions: A Voxel-based Meta-analysis'
+  url: https://doi.org/10.1162/jocn.2009.21366
+- tytuł: 'Barrett 2017: The theory of constructed emotion'
+  url: https://doi.org/10.1093/scan/nsw154
+- tytuł: 'Widen 2013: Children''s Interpretation of Facial Expressions: The Long Path from Valence-Based to Specific Discrete Categories'
+  url: https://doi.org/10.1177/1754073912451492
 rekordy:
 - 2026-10-28_wstep-sens-zycia-przestrzen-mozliwosci
 - 2026-11-01_probowanie-przesuwa-sciany-dziecko-w-pokoju
@@ -26,7 +34,7 @@ Słowa dla emocji (ang. emotion words) to słowa, którymi nazywasz emocje, swoj
 
 Ludzie różnią się ziarnistością emocji (ang. emotional granularity), czyli tym, jak drobno rozróżniają swoje emocje. Jedni wyraźnie odróżniają od siebie wiele emocji przykrych i przyjemnych. Inni traktują jak wymienne słowa nazywające emocje równie przykre albo równie przyjemne (Barrett i in. 2001)<!--[s:barrett2001-differentiated-vs-interchangeable-emotion-terms]-->.
 
-Dzieci stopniowo dodają nazwy dla cudzych min. Hoemann, Xu i Barrett przedstawiają zebrane przez Widen wyniki 11 badań, w których dzieci od dwóch do dziewięciu lat nazywały stereotypowe miny albo wybierały dla nich nazwę z kilku podanych (Widen 2016, za: Hoemann, Xu i Barrett 2019)<!--[s:hoemann2019-emotion-labels-added-with-age]-->. Już od wczesnego wieku nazywały uśmiech radością, zmarszczone brwi złością, a opuszczone kąciki ust smutkiem, ale nazwy pozostałych min dochodziły stopniowo z wiekiem. Sherri Widen opisuje tę drogę w rozumieniu min jako przejście od dwóch szerokich kategorii, „czuje się dobrze” i „czuje się źle”, do układu odrębnych kategorii, jaki mają dorośli, osiąganego prawdopodobnie w wieku nastoletnim (Widen 2013)<!--[s:widen2013-broad-valence-categories-differentiate-slowly]-->. [[Kognitywistyka|Spójna kognitywistyka]] przenosi tę drogę na własne emocje dziecka i stawia hipotezę, że małe dziecko nazywa swoją złość i smutek, ale przy żałobie, melancholii czy zażenowaniu brakuje mu jeszcze słów, którymi zrozumiałoby siebie.
+Dzieci stopniowo dodają nazwy dla cudzych min. Hoemann, Xu i Barrett przedstawiają zebrane przez Widen wyniki 11 badań, w których dzieci od dwóch do dziewięciu lat nazywały stereotypowe miny albo wybierały dla nich nazwę z kilku podanych (Widen 2016, za: Hoemann, Xu i Barrett 2019)<!--[s:hoemann2019-emotion-labels-added-with-age]-->. Już od wczesnego wieku nazywały uśmiech radością, zmarszczone brwi złością, a opuszczone kąciki ust smutkiem, ale nazwy pozostałych min dochodziły stopniowo z wiekiem. Sherri Widen opisuje samo rozumienie min jako przejście od dwóch szerokich kategorii, „czuje się dobrze” i „czuje się źle”, do układu odrębnych kategorii, jaki mają dorośli, osiąganego prawdopodobnie w wieku nastoletnim (Widen 2013)<!--[s:widen2013-broad-valence-categories-differentiate-slowly]-->. [[Kognitywistyka|Spójna kognitywistyka]] stosuje ten opis do własnych emocji dziecka i stawia hipotezę, że małe dziecko nazywa swoją złość i smutek, ale przy żałobie, melancholii czy zażenowaniu brakuje mu jeszcze słów, którymi zrozumiałoby siebie.
 
 John Koenig w swoim słowniku wymyśla słowa dla emocji, które według niego wszyscy czujemy, a na które brakuje nam słów (Koenig 2021)<!--[s:koenig2021-made-up-words-for-emotions]-->. Kenopsja (ang. kenopsia) to u niego niesamowita, opuszczona atmosfera miejsca, które zwykle tętni ludźmi, a teraz jest puste i ciche (Koenig 2012)<!--[s:koenig2012-kenopsia]-->.
 

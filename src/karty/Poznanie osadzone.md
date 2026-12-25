@@ -13,6 +13,8 @@ materiały:
   url: https://doi.org/10.1207/s15516709cog1804_1
 - tytuł: 'Noller 2025: 4E cognition and the coevolution of human–AI interaction'
   url: https://doi.org/10.1007/s44163-025-00595-0
+- tytuł: 'Clark i Chalmers 1998: The Extended Mind'
+  url: https://doi.org/10.1093/analys/58.1.7
 rekordy: []
 stan: gotowa
 ---

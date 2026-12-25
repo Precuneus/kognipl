@@ -15,6 +15,10 @@ materiały:
   url: https://science.nasa.gov/ems/05_radiowaves/
 - tytuł: 'Yeo i in. 2011: The organization of the human cerebral cortex estimated by intrinsic functional connectivity'
   url: https://doi.org/10.1152/jn.00338.2011
+- tytuł: 'Glover 2011: Overview of functional magnetic resonance imaging'
+  url: https://doi.org/10.1016/j.nec.2010.11.001
+- tytuł: 'Girn i in. 2024: The "limbic network," comprising orbitofrontal and anterior temporal cortex, is part of an extended default network'
+  url: https://doi.org/10.1162/netn_a_00385
 rekordy: []
 stan: gotowa
 ---

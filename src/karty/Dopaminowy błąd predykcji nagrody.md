@@ -23,6 +23,8 @@ materiały:
   url: https://doi.org/10.1038/nature08028
 - tytuł: 'Bromberg-Martin, Matsumoto i Hikosaka 2010: Dopamine in motivational control: rewarding, aversive, and alerting'
   url: https://doi.org/10.1016/j.neuron.2010.11.022
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
 rekordy:
 - schultz_dayan_montague_1997
 - watabe_uchida_2017

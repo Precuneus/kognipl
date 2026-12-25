@@ -19,13 +19,15 @@ materiały:
 - tytuł: 'Models of Consciousness Conferences, Stuart Hameroff - Anesthetic action on quantum terahertz oscillations in microtubules'
   url: https://youtu.be/6018zvWyAs0?t=1090
   czas: 18:10–23:15 (5:05)
+- tytuł: 'Brown, Lydic i Schiff 2010: General Anesthesia, Sleep, and Coma'
+  url: https://doi.org/10.1056/NEJMra0808281
 rekordy:
 - anton-petrov_brain-waves-consciousness_yUa90sZ0LA8
 - models-of-consciousness-conferences_hameroff-anesthesia-microtubules_6018zvWyAs0
 - casali_2013
 stan: gotowa
 ---
-Anestezja ogólna (ang. general anaesthesia) to odwracalna utrata przytomności wywołana lekami z niezwykle zróżnicowanej grupy (Franks 2008)<!--[s:franks2008-diverse-drugs-few-targets]-->. Według Nicholasa Franksa badania stopniowo wskazały niewielką liczbę ważnych celów molekularnych tych leków. Propofol silnie wzmacnia przekaźnictwo kwasu gamma-aminomasłowego (GABA), ksenon zwiększa przewodnictwo kanałów potasowych i blokuje receptory N-metylo-D-asparaginianu (NMDA), a ketamina ma z tych działań tylko blokadę receptorów NMDA (Sarasso i in. 2015)<!--[s:sarasso2015-different-molecular-actions]-->. Wspólnym skutkiem anestetyków jest brak reakcji na polecenia, zwykle łączony z utratą przytomności, ale jak piszą Sarasso i współpracownicy, człowiek odłączony od otoczenia może nadal doświadczać, tak jak we śnie z marzeniami sennymi (Sarasso i in. 2015)<!--[s:sarasso2015-ketamine-dreams-complexity]-->.
+Anestezja ogólna (ang. general anaesthesia) to wywołany lekami, odwracalny stan, w którym człowiek jest nieprzytomny, nie czuje bólu, nie rusza się i nie zapamiętuje tego, co się z nim dzieje (Brown, Lydic i Schiff 2010)<!--[s:brown2010-anesthesia-four-traits]-->. Krążenie, oddychanie i temperaturę ciała utrzymuje się przy tym na stabilnym poziomie. Leki, które wywołują ten stan, tworzą niezwykle zróżnicowaną grupę, ale badania stopniowo wskazały niewielką liczbę ich ważnych celów molekularnych (Franks 2008)<!--[s:franks2008-diverse-drugs-few-targets]-->. Propofol silnie wzmacnia przekaźnictwo kwasu gamma-aminomasłowego (GABA), ksenon zwiększa przewodnictwo kanałów potasowych i blokuje receptory N-metylo-D-asparaginianu (NMDA), a ketamina z tych działań wykazuje tylko blokowanie receptorów NMDA (Sarasso i in. 2015)<!--[s:sarasso2015-different-molecular-actions]-->. Wspólnym skutkiem anestetyków jest brak reakcji na polecenia, zwykle łączony z utratą przytomności, ale jak piszą Sarasso i współpracownicy, człowiek odłączony od otoczenia może nadal doświadczać, tak jak we śnie z marzeniami sennymi (Sarasso i in. 2015)<!--[s:sarasso2015-ketamine-dreams-complexity]-->.
 
 Osiemnaścioro zdrowych ochotników w badaniu Simone Sarasso i współpracowników otrzymywało propofol, ksenon albo ketaminę aż do utraty reakcji na polecenia. Badacze pobudzali wtedy korę przezczaszkową stymulacją magnetyczną (ang. transcranial magnetic stimulation, TMS) i mierzyli w [[EEG|elektroencefalografii]] (EEG) złożoność jej odpowiedzi. Pod propofolem i ksenonem złożoność była niska, a pod ketaminą wysoka, podobna do czuwania. Po przebudzeniu z propofolu i ksenonu uczestnicy nie zgłaszali żadnego doświadczenia, a po ketaminie opowiadali długie, żywe sny niezwiązane z otoczeniem (Sarasso i in. 2015)<!--[s:sarasso2015-ketamine-dreams-complexity]-->.
 

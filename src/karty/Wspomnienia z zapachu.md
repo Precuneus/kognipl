@@ -22,6 +22,10 @@ materiały:
   url: https://doi.org/10.3758/BF03193837
 - tytuł: 'Dikeçligil i Gottfried 2024: What does the human olfactory system do, and how does it do it?'
   url: https://doi.org/10.1146/annurev-psych-042023-101155
+- tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
+  url: https://doi.org/10.1111/nyas.12360
+- tytuł: 'OMG Stories: Up Close, 25 Personalities.. One Body, Living With Dissociative Identity Disorder'
+  url: https://youtu.be/atgNVO3BC0Q
 rekordy:
 - crashcourse_taste-smell_mFm3yA1nslE
 - doktor-z-tiktoka_afantazja_0nn4sYV8tJ8
@@ -29,9 +33,9 @@ stan: gotowa
 ---
 Wspomnienia z zapachu (ang. odor-evoked autobiographical memories) to wspomnienia z własnego życia przywołane zapachem (Willander i Larsson 2006)<!--[s:willander2006-odor-memories-first-decade]-->.
 
-Czujesz zapach pasty do podłóg w szkolnym korytarzu i stoisz w podstawówce, z tornistrem na plecach. W popularnym odczytaniu zjawiska Prousta (ang. Proust phenomenon) zapach przywołuje wspomnienia szczególnie stare (Chu i Downes 2000)<!--[s:chu2000-odour-bump-6-10]-->.
+Czujesz zapach pasty do podłóg w szkolnym korytarzu i stoisz w podstawówce, z tornistrem na plecach. W popularnym odczytaniu zjawiska nazwanego od pisarza Marcela Prousta (ang. Proust phenomenon) zapach przywołuje wspomnienia szczególnie stare (Chu i Downes 2000)<!--[s:chu2000-odour-bump-6-10]-->.
 
-Chu i Downes znaleźli, że wspomnienia przywołane nazwą zapachu skupiały się w wieku 11–25 lat, a przywołane samym zapachem najczęściej w wieku 6–10 lat i rzadziej z każdym kolejnym okresem życia (Chu i Downes 2000)<!--[s:chu2000-odour-bump-6-10]-->. U 93 starszych osób, z których każda dostała wskazówki jednego rodzaju, wspomnienia przywołane zapachem pochodziły najczęściej z pierwszej dekady życia, a przywołane słowem i obrazem z wieku 11–20 lat. Wspomnienia z zapachu silniej przenosiły w przeszłość, a osoby badane wcześniej rzadziej wracały do nich w myślach (Willander i Larsson 2006)<!--[s:willander2006-odor-memories-first-decade]-->.
+Chu i Downes stwierdzili, że wspomnienia przywołane nazwą zapachu pochodziły najczęściej z wieku 11–25 lat, a przywołane samym zapachem z wieku 6–10 lat i coraz rzadziej z kolejnych okresów życia (Chu i Downes 2000)<!--[s:chu2000-odour-bump-6-10]-->. U 93 starszych osób, z których każda dostała wskazówki jednego rodzaju, wspomnienia przywołane zapachem pochodziły najczęściej z pierwszej dekady życia, a przywołane słowem i obrazem z wieku 11–20 lat. Wspomnienia z zapachu silniej przenosiły w przeszłość, a przed badaniem osoby badane myślały o nich rzadziej (Willander i Larsson 2006)<!--[s:willander2006-odor-memories-first-decade]-->. Kobieta z [[Dysocjacyjne zaburzenie tożsamości|dysocjacyjnym zaburzeniem tożsamości]] opowiada w wywiadzie, że muzyka albo zapach mogą przenieść w czas, w którym doszło do traumy (OMG Stories 2025)<!--[s:omgstories-did-triggers-friends]-->.
 
 Droga zapachu do mózgu jest krótka. Aksony komórek mitralnych i pędzelkowatych (ang. mitral and tufted cells) opuszki węchowej (ang. olfactory bulb) biegną wprost do kory gruszkowatej (ang. piriform cortex), ciała migdałowatego i kory śródwęchowej (ang. entorhinal cortex), a zapach dociera do kory węchowej po dwóch synapsach od neuronu węchowego, z pominięciem obowiązkowego przełączenia we wzgórzu (Dikeçligil i Gottfried 2024)<!--[s:dikecligil2024-two-synapses-no-thalamic-relay]-->. Według Dikeçligil i Gottfrieda zapach sięga w ten sposób do kory, układu limbicznego (ang. limbic system) i obwodów pamięci, co pozwala używać go jako wskazówki w badaniach uczenia się i pamięci podczas snu (Dikeçligil i Gottfried 2024)<!--[s:dikecligil2024-odors-reach-memory-networks]-->.
 

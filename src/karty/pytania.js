@@ -46,6 +46,7 @@ export const PYTANIA_KART = {
   'Eksperyment Libeta': ['W której chwili zapada decyzja, że ruszę ręką?', 'Czy naukowcy udowodnili, że nie mam wolnej woli?'],
   'Eksploracja i eksploatacja': ['Kiedy chętniej próbuję nowego, a kiedy biorę to, co zawsze?', 'Skąd mam wiedzieć, czy w innym zawodzie byłoby mi lepiej?'],
   'Eksterocepcja': ['Dlaczego samochód elektryczny wyrasta przede mną jak spod ziemi?', 'Dlaczego dźwięk słyszę na ulicy, choć odbiera go ucho?'],
+  'Ekwiwokacja': ['Dlaczego kłótnia trwa, choć obie strony mają rację?', 'Skąd wiem, że mówimy o tym samym?'],
   'Empatia poznawcza i afektywna': ['Jak można rozumieć drugiego człowieka i wcale mu nie współczuć?', 'Czy to prawda, że osoby z autyzmem nie współczują innym?'],
   'Filozofia': ['Po co naukowcom filozofia?'],
   'Fretki z przekierowanym wzrokiem': ['Czy można widzieć tą częścią mózgu, która służy do słuchania?'],

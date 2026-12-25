@@ -25,7 +25,7 @@ rekordy:
 - 2026-09-30_otwarcie-niewiedza
 stan: gotowa
 ---
-Przestrzenie poznawcze (ang. cognitive spaces) to według Bellmunda i współpracowników układy wymiarów doświadczenia, w których ciąg bodźców tworzy trajektorię (Bellmund i in. 2018)<!--[s:bellmund2018-cognitive-spaces-format-for-thinking]-->.
+Przestrzenie poznawcze (ang. cognitive spaces) to według Bellmunda i współpracowników układy, w których wymiarami są cechy tego, czego doświadczasz, a ciąg bodźców tworzy w nich trajektorię (Bellmund i in. 2018)<!--[s:bellmund2018-cognitive-spaces-format-for-thinking]-->.
 
 W badaniu Constantinescu, O'Reilly i Behrensa sylwetce ptaka na ekranie wydłużała się szyja i skracały nogi, a każda para tych długości była punktem w dwuwymiarowej przestrzeni ptaków. Osoby badane uczyły się poruszać po tej przestrzeni, a w skanerze ich sygnał funkcjonalnego rezonansu magnetycznego (ang. functional magnetic resonance imaging, fMRI) zmieniał się z kierunkiem ruchu po przestrzeni ptaków według sześciokątnego wzoru, jak przy nawigacji przestrzennej, gdzie taki wzór według autorów najpewniej pochodzi od [[Komórki miejsca i komórki siatki|komórek siatki]]. Wzór zachował tę samą orientację w sesjach odległych o mniej niż godzinę i o ponad tydzień, a żadna z 28 osób nie opisała relacji między ptakami jako mapy przestrzennej (Constantinescu, O'Reilly i Behrens 2016)<!--[s:constantinescu2016-bird-space-hexagonal-signal]-->.
 

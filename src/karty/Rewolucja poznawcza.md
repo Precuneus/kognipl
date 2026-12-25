@@ -17,6 +17,8 @@ materiały:
   url: https://www.hup.harvard.edu/books/9780674057517
 - tytuł: 'Varela, Thompson i Rosch 1991 (wydanie poprawione 2016): The Embodied Mind'
   url: https://mitpress.mit.edu/9780262529365/the-embodied-mind/
+- tytuł: 'Cognitive Science Society: About, Our History'
+  url: https://cognitivesciencesociety.org/about/
 rekordy:
 - nunez_et_al_2019
 - thompson_2007

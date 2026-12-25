@@ -21,13 +21,21 @@ materiały:
   url: https://doi.org/10.1038/s41593-026-02362-5
 - tytuł: 'Ashton i Cairney 2021: Future-relevant memories are not selectively strengthened during sleep'
   url: https://doi.org/10.1371/journal.pone.0258110
+- tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
+  url: https://doi.org/10.1111/nyas.12360
+- tytuł: 'Corkin i in. 1997: H.M.''s medial temporal lobe lesion: findings from magnetic resonance imaging'
+  url: https://doi.org/10.1523/JNEUROSCI.17-10-03964.1997
+- tytuł: 'Corkin 2002: What''s new with the amnesic patient H.M.?'
+  url: https://doi.org/10.1038/nrn726
+- tytuł: 'Squire 2009: The legacy of patient H.M. for neuroscience'
+  url: https://doi.org/10.1016/j.neuron.2008.12.023
 rekordy:
 - diekelmann_born_2010
 - wilhelm_2011
 - thompson_2026
 stan: gotowa
 ---
-Utrwalanie pamięci we śnie (ang. sleep-dependent memory consolidation) to według Rascha i Borna przekształcanie świeżych wspomnień w śnie, które włącza je do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->.
+Utrwalanie pamięci we śnie (ang. sleep-dependent memory consolidation) to według Rascha i Borna przekształcanie świeżych wspomnień podczas snu, które włącza je do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->.
 
 Według Rascha i Borna sen wolnofalowy (ang. slow-wave sleep) to stan sprzyjający utrwalaniu, w którym świeżo nabyte wzorce aktywności neuronów aktywują się ponownie i przekształcają tak, by włączyć się do pamięci długotrwałej (Rasch i Born 2013)<!--[s:rasch2013-sleep-optimizes-consolidation-sws]-->. W [[Hipokamp|hipokampie]] ta ponowna aktywacja (ang. replay) zachodzi głównie w śnie wolnofalowym, zwykle w mniejszości rejestrowanych neuronów, a założenie, że przekazuje ona wzorce do kory nowej, w 2010 roku czekało na bezpośredni dowód (Diekelmann i Born 2010)<!--[s:diekelmann2010-sws-reactivation-transfer-assumed]-->. U gryzoni sekwencja aktywności [[Komórki miejsca i komórki siatki|komórek hipokampa]] z trasy przebytej na jawie wraca w czasie fal ostrych z oscylacjami ultraszybkimi (ang. sharp wave-ripples), trwających 40–100 milisekund (ms), 10 do 20 razy szybciej (Buzsáki 2015)<!--[s:buzsaki2015-spw-duration-replay-compression]-->.
 
@@ -35,4 +43,4 @@ Wieczorem uczysz się par słów, położenia przedmiotów i sekwencji stukania 
 
 Ponowna aktywacja zachodzi też poza hipokampem. U myszy utrwalających pamięć proceduralną (ang. procedural memory) sekwencje aktywności wracają w grzbietowym prążkowiu także po całkowitym obustronnym zniszczeniu hipokampa. Z ich treści da się odczytać późniejszy wzrost sprawności, a pierwszeństwo mają sekwencje związane z ważnymi zdarzeniami (Thompson i in. 2026)<!--[s:thompson2026-striatal-replay-without-hippocampus]-->. [[Pacjent H.M.|Pacjentowi H.M.]] usunięto obustronnie przyśrodkowe części płatów skroniowych, w tym mniej więcej przednią połowę hipokampa (Corkin i in. 1997)<!--[s:corkin1997-hm-lesion-extent]-->, a mimo to przez trzy dni ćwiczenia rysowania gwiazdy widzianej w lustrze jego czas i liczba błędów malały w obrębie każdego dnia i z dnia na dzień (Corkin 2002)<!--[s:corkin2002-mirror-tracing-within-across-days]-->. Samych ćwiczeń nie pamiętał (Squire 2009)<!--[s:squire2009-hm-mirror-drawing-no-recollection]-->.
 
-Kiedy kładziesz się spać po nauce, w Twoim hipokampie najpewniej wracają sekwencje z dnia, więc rano [[Pamięć jako rekonstrukcja|składasz wspomnienie]] z sieci już innych niż wieczorem.
+Kiedy kładziesz się spać po nauce, w Twoim hipokampie mogą wracać sekwencje z dnia, tak jak u gryzoni, a rano [[Pamięć jako rekonstrukcja|składasz wspomnienie]] prawdopodobnie z sieci już innych niż wieczorem.

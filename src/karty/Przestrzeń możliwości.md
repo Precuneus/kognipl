@@ -16,6 +16,8 @@ materiały:
   czas: 0:00–17:52 (17:52)
 - tytuł: 'Buzsáki i Moser 2013: Memory, navigation and theta rhythm in the hippocampal-entorhinal system'
   url: https://doi.org/10.1038/nn.3304
+- tytuł: 'Moser, Kropff i Moser 2008: Place Cells, Grid Cells, and the Brain''s Spatial Representation System'
+  url: https://doi.org/10.1146/annurev.neuro.31.061307.090723
 rekordy:
 - 2026-10-28_wstep-sens-zycia-przestrzen-mozliwosci
 - 2026-11-01_probowanie-przesuwa-sciany-dziecko-w-pokoju

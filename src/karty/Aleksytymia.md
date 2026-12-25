@@ -6,7 +6,7 @@ rodziny:
 - '[[Konstruowanie emocji]]'
 sieci:
 - kod: SN
-  powód: 'Patrzysz, jak ktoś bliski kaleczy się nożem, a w Tobie coś się ściska. W spójnej kognitywistyce to aktywność sieci istotności, z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Bird i współpracownicy znaleźli, że przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
+  powód: 'Widzisz, jak ktoś bliski niechcący zacina się nożem, a w Tobie coś się ściska. W spójnej kognitywistyce to aktywność sieci istotności, z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Bird i współpracownicy stwierdzili, że przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -23,12 +23,16 @@ materiały:
   url: https://doi.org/10.1093/brain/awq060
 - tytuł: 'Nicholson i in. 2018: Interoceptive impairments do not lie at the heart of autism or alexithymia'
   url: https://doi.org/10.1037/abn0000370
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Bird i Cook 2013: Mixed emotions: the contribution of alexithymia to the emotional symptoms of autism'
+  url: https://doi.org/10.1038/tp.2013.61
 rekordy:
 - healthygamergg_love-autism_KlSsI2CKYaQ
 - 2026-10-11_cos-jak-doswiadczenie
 stan: gotowa
 ---
-Aleksytymia (ang. alexithymia) to trudność w rozpoznaniu i opisaniu własnych emocji (Brewer, Cook i Bird 2016)<!--[s:brewer2016-general-interoception]-->. Według tych autorów rozpoznanie własnej emocji wymaga [[Interocepcja|interocepcji]] (ang. interoception), [[Bioinformacja|bioinformacji]] o stanie wnętrza ciała. W ich próbie 105 osób bez rozpoznania i 103 osób zgłaszających rozpoznanie psychiatryczne osoby z silniejszą aleksytymią słabiej oceniały w kwestionariuszach własną interocepcję poza emocjami i widziały więcej podobieństwa między stanami emocjonalnymi a innymi stanami ciała.
+Aleksytymia (ang. alexithymia) to trudność w rozpoznaniu i opisaniu własnych emocji (Brewer, Cook i Bird 2016)<!--[s:brewer2016-general-interoception]-->. Według tych autorów rozpoznanie własnej emocji wymaga [[Interocepcja|interocepcji]] (ang. interoception), [[Bioinformacja|bioinformacji]] o stanie wnętrza ciała. Zbadali oni 105 osób bez rozpoznania i 103 osoby zgłaszające rozpoznanie psychiatryczne. Osoby z silniejszą aleksytymią niżej oceniały w kwestionariuszach własną interocepcję poza emocjami i widziały więcej podobieństwa między stanami emocjonalnymi a innymi stanami ciała.
 
 W metaanalizie 15 badań z Torontońską Skalą Aleksytymii, kwestionariuszem samoopisu, aleksytymię miało 49,93% osób autystycznych i 4,89% osób neurotypowych (Kinnaird, Stewart i Tchanturia 2019)<!--[s:kinnaird2019-prevalence-half]-->. Geoffrey Bird i Richard Cook proponują hipotezę aleksytymii, według której trudności emocjonalne, tam gdzie występują u osób ze [[Spektrum autyzmu|spektrum autyzmu]], wynikają z często współwystępującej z autyzmem aleksytymii (Bird i Cook 2013)<!--[s:bird2013-alexithymia-hypothesis]-->. W dwóch eksperymentach Shaha i współpracowników nietypowa trafność interocepcji szła za poziomem aleksytymii, więc autorzy przypisują trudności interoceptywne w autyzmie współwystępującej aleksytymii (Shah i in. 2016)<!--[s:shah2016-alexithymia-not-autism-ia]-->. U 137 dorosłych neurotypowych Nicholson i współpracownicy nie znaleźli związku trafności śledzenia bicia serca ani z aleksytymią, ani z cechami autyzmu (Nicholson i in. 2018)<!--[s:nicholson2018-no-ia-link-alexithymia-autism]-->. U 46 dorosłych autystycznych trafność nie była w ich badaniu słabsza niż u 48 neurotypowych, także przy współwystępującej aleksytymii.
 

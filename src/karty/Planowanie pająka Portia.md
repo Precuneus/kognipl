@@ -17,6 +17,12 @@ materiały:
   url: https://doi.org/10.1002/jeab.189
 - tytuł: 'Cross 2024: Comparative Cognition: Insights from Miniature Brains'
   url: https://comparative-cognition-and-behavior-reviews.org/vol19_Cross/
+- tytuł: 'Shepeleva 2022: A Comparative Analysis of the Camera-like Eyes of Jumping Spiders and Humans'
+  url: https://doi.org/10.3390/vision6010002
+- tytuł: 'Chung i Marshall 2017: Complex Visual Adaptations in Squid for Specific Tasks in Different Environments'
+  url: https://doi.org/10.3389/fphys.2017.00105
+- tytuł: 'Duvelle i Grieves 2026: Tolman''s Sunburst Maze 80 Years on'
+  url: https://doi.org/10.1111/ejn.70365
 rekordy:
 - mr-science_spiders-not-normal_fIWr69Rc9Dg
 stan: gotowa

@@ -19,6 +19,10 @@ materiały:
   url: https://doi.org/10.1207/s15516709cog0702_3
 - tytuł: 'Hobeika i in. 2016: General and specialized brain correlates for analogical reasoning: a meta-analysis of functional imaging studies'
   url: https://doi.org/10.1002/hbm.23149
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Stanford (CCRMA), Douglas Hofstadter: The Nature of Categories and Concepts'
+  url: https://youtu.be/Kr3QDMkMGmQ
 rekordy:
 - stanford_hofstadter-analogy-cognition_n8m7lFQ3njk
 - ccrmalite1_hofstadter-categories-concepts_Kr3QDMkMGmQ
@@ -33,4 +37,4 @@ Kategoryzacja, czyli rozstrzyganie, czym coś jest, to według Hofstadtera sedno
 
 Dedre Gentner opisuje analogię jako odwzorowanie wiedzy z dziedziny bazowej (ang. base) na dziedzinę docelową (ang. target). Przenoszą się relacje między obiektami, a o tym, które relacje przejdą, decyduje systematyczność (ang. systematicity), czyli powiązanie ich relacjami wyższego rzędu (ang. higher-order relations) (Gentner 1983)<!--[s:gentner1983-relations-mapped-systematicity]-->. Kiedy porównujesz atom do Układu Słonecznego, przenosisz relację lżejszego ciała krążącego wokół cięższego, a żółta barwa i żar Słońca zostają po stronie bazy. Według Hobeiki i współpracowników rozumowanie przez analogię łączy różne dziedziny wiedzy i pozwala przenieść [[Przestrzeń problemu|rozwiązanie problemu]] z jednej dziedziny do drugiej (Hobeika i in. 2016)<!--[s:hobeika2016-left-rlpfc-most-consistent]-->.
 
-Według Hofstadtera słowo przychodzi samo z analogii, bo bieżąca sytuacja przypomina inne, w których to słowo padało (Hofstadter 2014)<!--[s:hofstadter2014-word-choice-from-analogy]-->. Wybierając nazwę, wybierasz więc analogię, przez którą druga osoba może zobaczyć nową sytuację.
+Według Hofstadtera słowo przychodzi samo z analogii, bo bieżąca sytuacja przypomina inne, w których to słowo padało (Hofstadter 2014)<!--[s:hofstadter2014-word-choice-from-analogy]-->. Nazwa podsuwa więc drugiej osobie analogię, przez którą może ona zobaczyć nową sytuację.

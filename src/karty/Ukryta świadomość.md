@@ -15,6 +15,12 @@ materiały:
   url: https://doi.org/10.1056/NEJMoa2400645
 - tytuł: 'Young i in. 2026: Covert Consciousness: Epistemic Limits of Its Definition and Detection'
   url: https://doi.org/10.1007/s12028-025-02399-7
+- tytuł: 'Nachev i Husain 2007: Comment on "Detecting Awareness in the Vegetative State"'
+  url: https://doi.org/10.1126/science.1135096
+- tytuł: 'Denburg, Jones i Tranel 2009: Recognition without awareness in a patient with simultanagnosia'
+  url: https://doi.org/10.1016/j.ijpsycho.2008.02.012
+- tytuł: 'Sarasso i in. 2015: Consciousness and Complexity during Unresponsiveness Induced by Propofol, Xenon, and Ketamine'
+  url: https://doi.org/10.1016/j.cub.2015.10.014
 rekordy:
 - bodien_et_al_2024
 - young_2026

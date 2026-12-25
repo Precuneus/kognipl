@@ -26,6 +26,8 @@ materiały:
 - tytuł: 'Vsauce (Mind Field), What Is The Scariest Thing?'
   url: https://youtu.be/9Vmwsg8Eabo?t=459
   czas: 7:39–8:38 (0:59)
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
 rekordy:
 - seeley_2007
 - menon_and_uddin_2010

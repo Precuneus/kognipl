@@ -5,7 +5,7 @@ rodziny:
 - '[[Rozumowanie i wnioskowanie]]'
 sieci:
 - kod: CN
-  powód: 'Z dwóch zdań wyprowadzasz trzecie, które musi być prawdziwe, jeśli one są prawdziwe. W spójnej kognitywistyce to aktywność sieci kontroli. W metaanalizie 28 badań obrazowania mózgu przy rozumowaniu dedukcyjnym Prado, Chadha i Booth znaleźli, że badania spójnie wskazują aktywność obszarów lewej kory czołowej i ciemieniowej oraz lewych jąder podstawy (Prado, Chadha i Booth 2011)<!--[s:prado2011-left-frontoparietal-bg]-->.'
+  powód: 'Z dwóch zdań wyprowadzasz trzecie, które musi być prawdziwe, jeśli one są prawdziwe. W spójnej kognitywistyce to aktywność sieci kontroli. W metaanalizie 28 badań obrazowania mózgu przy rozumowaniu dedukcyjnym Prado, Chadha i Booth stwierdzili, że badania spójnie wskazują aktywność obszarów lewej kory czołowej i ciemieniowej oraz lewych jąder podstawy (Prado, Chadha i Booth 2011)<!--[s:prado2011-left-frontoparietal-bg]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -21,6 +21,10 @@ materiały:
   url: https://doi.org/10.1162/jocn_a_00063
 - tytuł: 'Olgierd Borowiecki, Czym jest metapoznanie i jak pomaga korzystać z SI?'
   url: https://alejak.si/artykuly/czym-jest-metapoznanie-i-jak-pomaga-korzystac-z-si/
+- tytuł: 'Douven 2025: Peirce on Abduction, suplement do hasła Abduction, Stanford Encyclopedia of Philosophy'
+  url: https://plato.stanford.edu/entries/abduction/peirce.html
+- tytuł: 'Descartes 1641: Objections to the Meditations and Descartes''s Replies'
+  url: https://www.earlymoderntexts.com/assets/pdfs/descartes1642_2.pdf
 rekordy:
 - 2026-10-11_argument-tozsamosci
 - unsolicited-advice_critical-thinking_bSs7B6IBuXg
@@ -31,7 +35,9 @@ W dedukcji (ang. deduction) prawdziwe przesłanki gwarantują prawdziwy wniosek,
 
 Nazwę abdukcja wprowadził Charles Sanders Peirce. Ujął ją w schemat, według którego obserwujesz zaskakujący fakt C, a gdyby A było prawdą, C byłoby czymś oczywistym, więc jest powód podejrzewać, że A jest prawdą (Douven 2025)<!--[s:douven2025-peirce-surprising-fact-schema]-->. Według Douvena współczesne pojęcie abdukcji to wnioskowanie do najlepszego wyjaśnienia (ang. inference to the best explanation), do którego pisma Peirce'a się nie odwołują. Według Joego Folleya ocena indukcji i abdukcji wymaga wiedzy o dziedzinie, choćby po to, by rozpoznać, czy dane badanie dotyczy sporu (Folley 2025)<!--[s:folley2025-reasoning-needs-domain-knowledge]-->.
 
-„Wszystko, co myśli, istnieje; myślę; więc istnieję.” Tak wygląda [[Cogito bez ja|cogito]] przepisane na sylogizm (ang. syllogism), dedukcję, w której wniosek wynika z przesłanki większej i przesłanki mniejszej. Kartezjusz w odpowiedzi na zarzuty pisał, że kto mówi „myślę, więc jestem”, nie wyprowadza istnienia z myślenia sylogizmem, tylko rozpoznaje je jako oczywiste w prostej intuicji umysłu (Descartes 1641)<!--[s:descartes1641-cogito-simple-intuition]-->.
+„Wszystko, co myśli, istnieje; myślę; więc istnieję”. Tak wygląda [[Cogito bez ja|cogito]] przepisane na sylogizm (ang. syllogism), dedukcję, w której wniosek wynika z przesłanki większej i przesłanki mniejszej. Kartezjusz w odpowiedzi na zarzuty pisał, że kto mówi „myślę, więc jestem”, rozpoznaje swoje istnienie jako oczywiste w prostej intuicji umysłu, bez sylogizmu (Descartes 1641)<!--[s:descartes1641-cogito-simple-intuition]-->.
+
+Rozumowanie, w którym wspólne słowo obu przesłanek ma w każdej z nich inne znaczenie, tylko wygląda na sylogizm, bo wniosek z nich nie wynika. Ten błąd to [[Ekwiwokacja|ekwiwokacja]].
 
 W [[Kognitywistyka|spójnej kognitywistyce]] te rodzaje wnioskowania to kroki argumentu za tożsamością doświadczania z aktywnością ciała biologicznego. Argument wychodzi od przesłanki, że Ty doświadczasz. Zmiany w ciele biologicznym zmieniają doświadczanie, a tożsamość doświadczania z aktywnością ciała to w tym ujęciu abdukcja, najlepsze wyjaśnienie tej zależności. Inni ludzie, zwierzęta i pozostałe istoty żywe mają ciała podobne do Twojego, więc za pomocą indukcji wnioskujesz, że też doświadczają. Kiedy czytasz taki argument, dedukcję sprawdzasz formą i prawdziwością przesłanek, indukcję liczbą i doborem przypadków, a abdukcję porównaniem z wyjaśnieniami konkurencyjnymi, które podsuwa Ci Twoja [[Sieć przekonań|sieć przekonań]].
 

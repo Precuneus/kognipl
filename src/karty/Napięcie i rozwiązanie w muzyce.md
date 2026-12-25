@@ -21,6 +21,8 @@ materiały:
   url: https://doi.org/10.1093/scan/nst141
 - tytuł: 'Salimpoor i in. 2011: Anatomically distinct dopamine release during anticipation and experience of peak emotion to music'
   url: https://doi.org/10.1038/nn.2726
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
 rekordy:
 - gst-channel_music-theory-witchcraft_7mLqpA-PMwM
 - vsauce_scariest-thing_9Vmwsg8Eabo

@@ -5,7 +5,7 @@ rodziny:
 - '[[Stany zmienione]]'
 sieci:
 - kod: DMN
-  powód: 'Myślisz o sobie i o tym, kim byłeś wczoraj. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Schlumpf i współpracownicy znaleźli u osób z DID wyższy spoczynkowy przepływ krwi (perfuzję) w grzbietowo-przyśrodkowej korze przedczołowej w części emocjonalnej niż w części pozornie normalnej (Schlumpf i in. 2014)<!--[s:schlumpf2014-anp-ep-perfusion-actors]-->.'
+  powód: 'Myślisz o sobie i o tym, kim byłeś wczoraj. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Schlumpf i współpracownicy stwierdzili, że u osób z DID część emocjonalna miała w grzbietowo-przyśrodkowej korze przedczołowej wyższy spoczynkowy przepływ krwi (perfuzję) niż część pozornie normalna (Schlumpf i in. 2014)<!--[s:schlumpf2014-anp-ep-perfusion-actors]-->.'
 - kod: SMN
   powód: 'Czujesz ciało i się ruszasz. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej, kory ruchowej i somatosensorycznej po obu stronach bruzdy środkowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. Według Schlumpfa i współpracowników część emocjonalna osoby z DID miała w spoczynku wyższy przepływ krwi w pierwszorzędowej korze somatosensorycznej i w obszarach związanych z ruchem niż część pozornie normalna (Schlumpf i in. 2014)<!--[s:schlumpf2014-anp-ep-perfusion-actors]-->.'
 - kod: CN
@@ -24,6 +24,10 @@ materiały:
   url: https://doi.org/10.3238/arztebl.m2026.0005
 - tytuł: 'Dalenberg i in. 2012: Evaluation of the evidence for the trauma and fantasy models of dissociation'
   url: https://doi.org/10.1037/a0027447
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Lynn i in. 2014: The trauma model of dissociation: Inconvenient truths and stubborn fictions. Comment on Dalenberg et al. (2012)'
+  url: https://doi.org/10.1037/a0035570
 rekordy:
 - omg-stories_did-25-personalities_atgNVO3BC0Q
 - schlumpf_et_al_2014

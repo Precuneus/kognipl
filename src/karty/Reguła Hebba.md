@@ -21,6 +21,10 @@ materiały:
   url: https://doi.org/10.7554/eLife.98031
 - tytuł: 'Inglebert, Aljadeff, Brunel i Debanne 2020: Synaptic plasticity rules with physiological calcium levels'
   url: https://doi.org/10.1073/pnas.2013663117
+- tytuł: 'Brown, Bligh i Garden 2021: The Hebb Synapse Before Hebb: Theories of Synaptic Function in Learning and Memory Before Hebb (1949), With a Discussion of the Long-Lost Synaptic Theory of William McDougall'
+  url: https://doi.org/10.3389/fnbeh.2021.732195
+- tytuł: 'Nowak i in. 1984: Magnesium gates glutamate-activated channels in mouse central neurones'
+  url: https://doi.org/10.1038/307462a0
 rekordy:
 - artem-kirsanov_dendrites-deep-networks_hmtQPrH-gC4
 - artem-kirsanov_hopfield-networks_1WPJdAW-sFo
@@ -31,7 +35,7 @@ Reguła Hebba (ang. Hebbian rule) to postulat, według którego połączenie kom
 
 W artykule z 1973 roku Timothy Bliss i Terje Lømo opisali, jak drażnili u królików w znieczuleniu uretanem włókna drogi przeszywającej (ang. perforant path), biegnące do zakrętu zębatego [[Hipokamp|hipokampa]]. Po jednej lub kilku seriach szybkich bodźców odpowiedź komórek ziarnistych na pojedynczy bodziec pozostawała większa przez 30 minut do 10 godzin, u 15 z 18 królików (Bliss i Lømo 1973)<!--[s:bliss1973-ltp-perforant-path-rabbit]-->. Zjawisko nosi dziś nazwę długotrwałego wzmocnienia synaptycznego (ang. long-term potentiation, LTP).
 
-Okno czasowe zależności od kolejności pobudzeń, pokazanej wcześniej w skrawkach mózgu między innymi przez Markrama i współpracowników, zmierzyli Guo-qiang Bi i Mu-ming Poo w hodowli neuronów hipokampa szczura. Gdy neuron postsynaptyczny odpowiadał [[Potencjał czynnościowy|potencjałem czynnościowym]] w ciągu 20 milisekund po pobudzeniu presynaptycznym, synapsa trwale się wzmacniała, a gdy jego potencjał czynnościowy wyprzedzał pobudzenie presynaptyczne o mniej niż 20 milisekund, słabła (Bi i Poo 1998)<!--[s:bi1998-spike-timing-window]--><!--[s:bi1998-window-after-slice-studies]-->. Obie zmiany wymagały receptorów N-metylo-D-asparaginianu (NMDA), a wzmocnienie pojawiało się tylko w synapsach o stosunkowo małej sile początkowej.
+Guo-qiang Bi i Mu-ming Poo zmierzyli w hodowli neuronów hipokampa szczura okno czasowe, w którym zmiana siły synapsy zależy od kolejności pobudzeń. Samą zależność pokazali wcześniej w skrawkach mózgu między innymi Markram i współpracownicy. Gdy neuron postsynaptyczny (B, odbierający przekaźnik) odpowiadał [[Potencjał czynnościowy|potencjałem czynnościowym]] w ciągu 20 milisekund po pobudzeniu presynaptycznego (A, wydzielającego przekaźnik), synapsa trwale się wzmacniała, a gdy potencjał czynnościowy B wyprzedzał pobudzenie A o mniej niż 20 milisekund, słabła (Bi i Poo 1998)<!--[s:bi1998-spike-timing-window]--><!--[s:bi1998-window-after-slice-studies]-->. Obie zmiany wymagały receptorów N-metylo-D-asparaginianu (NMDA), a wzmocnienie pojawiało się tylko w synapsach o stosunkowo małej sile początkowej.
 
 Przy potencjale spoczynkowym jon magnezu blokuje kanał receptora NMDA, a blokada słabnie stromo, gdy komórka się depolaryzuje (Nowak i in. 1984)<!--[s:nowak1984-nmda-magnesium-voltage]-->. Kanał przepuszcza więc jony, gdy w tej samej chwili receptor wiąże glutaminian z neuronu presynaptycznego, a błona neuronu postsynaptycznego jest zdepolaryzowana, choćby przez jego własny potencjał czynnościowy, który cofa się z aksonu w [[Neuron jako sieć głęboka|dendryty]]. Tak receptor NMDA wykrywa zbieżność, której wymaga reguła Hebba.
 

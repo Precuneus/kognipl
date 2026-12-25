@@ -20,6 +20,8 @@ materiały:
   url: https://doi.org/10.1126/science.1144079
 - tytuł: 'Sala i Gobet 2017: przewaga pamięci ekspertek i ekspertów'
   url: https://doi.org/10.3758/s13421-016-0663-2
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
 rekordy:
 - surnex_competitive-games_NgHvdCcmQ4o
 - 2026-10-20_zajecia-mikro-mezo-makro-relacja

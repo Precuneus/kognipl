@@ -22,6 +22,14 @@ materiały:
   url: https://doi.org/10.1038/nature03721
 - tytuł: 'Buzsáki i Moser 2013: Memory, navigation and theta rhythm in the hippocampal-entorhinal system'
   url: https://doi.org/10.1038/nn.3304
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
+  url: https://doi.org/10.1111/nyas.12360
+- tytuł: 'Zgromadzenie Noblowskie 2014: press release, The Nobel Prize in Physiology or Medicine 2014'
+  url: https://www.nobelprize.org/prizes/medicine/2014/press-release/
+- tytuł: 'Moser, Kropff i Moser 2008: Place Cells, Grid Cells, and the Brain''s Spatial Representation System'
+  url: https://doi.org/10.1146/annurev.neuro.31.061307.090723
 rekordy:
 - artem-kirsanov_cognitive-maps_9qOaII_PzGY
 - artem-kirsanov_thousand-brains_Dykkubb-Qus

@@ -21,6 +21,20 @@ materiały:
   url: https://doi.org/10.1016/j.cub.2025.02.021
 - tytuł: 'Girn i in. 2024: The "limbic network," comprising orbitofrontal and anterior temporal cortex, is part of an extended default network'
   url: https://doi.org/10.1162/netn_a_00385
+- tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
+  url: https://doi.org/10.1007/s10548-019-00744-6
+- tytuł: 'Yount, Towner i Gourley 2026: Neuromodulators of orbitofrontal cortex function: A review of endocannabinoid, neurotrophin, and cell adhesion systems'
+  url: https://doi.org/10.1016/j.nbd.2026.107561
+- tytuł: 'Dias, Robbins i Roberts 1996: Dissociation in prefrontal cortex of affective and attentional shifts'
+  url: https://doi.org/10.1038/380069a0
+- tytuł: 'de Wit i in. 2018: Shifting the balance between goals and habits: Five failures in experimental habit induction'
+  url: https://doi.org/10.1037/xge0000402
+- tytuł: 'Dolan i Dayan 2013: Goals and habits in the brain'
+  url: https://doi.org/10.1016/j.neuron.2013.09.007
+- tytuł: 'Eslinger i Damasio 1985: Severe disturbance of higher cognition after bilateral frontal lobe ablation: patient EVR'
+  url: https://doi.org/10.1212/WNL.35.12.1731
+- tytuł: 'Yeo i in. 2011: The organization of the human cerebral cortex estimated by intrinsic functional connectivity'
+  url: https://doi.org/10.1152/jn.00338.2011
 rekordy:
 - cell-press_orbitofrontal-cortex_EMYWZ7c0QEk
 - rudebeck_murray_2014
@@ -31,7 +45,7 @@ Kora okołooczodołowa (ang. orbitofrontal cortex, OFC) to brzuszna część kor
 
 Z badań celowych uszkodzeń (lezji) kory u makaków, małp z rodzaju Macaca, Rudebeck i Murray wnioskują, że kora okołooczodołowa jest potrzebna do aktualizowania wartości konkretnych wyników (Rudebeck i Murray 2014)<!--[s:rudebeck2014-fiber-sparing-devaluation-not-reversal]-->. Badacze długo łączyli ją z hamowaniem reakcji, bo jej usunięcie przez odessanie (lezja aspiracyjna) zaburzało u małp reakcje emocjonalne na sztuczne węże oraz odwracanie wyuczonych wyborów (ang. reversal learning). Odwracanie to zmiana wyboru, kiedy nagroda przechodzi na inny przedmiot. Odessanie mogło jednak uszkodzić także biegnące obok włókna istoty białej. Lezje ekscytotoksyczne niszczą komórki samej kory i oszczędzają te włókna. W badaniu makaków zostawiły obie te funkcje w normie, ale zaburzyły wybór oparty na bieżącej wartości wyniku po nasyceniu jednym pokarmem. Dias, Robbins i Roberts znaleźli jednak u innych małp, że uszkodzenie kory okołooczodołowej osłabia zdolność zmiany zachowania, kiedy zmienia się emocjonalne znaczenie bodźców (Dias, Robbins i Roberts 1996)<!--[s:dias1996-ofc-damage-affective-shift]-->.
 
-Dewaluacja wyniku (ang. outcome devaluation), w której wynik traci wartość, zanim zwierzę albo człowiek po niego sięgnie, rozdziela [[Działanie celowe i nawykowe|działanie celowe i nawykowe]]. Działanie celowe słabnie, kiedy jego wynik traci wartość. U szczurów nawyk po długim treningu trwa mimo to, ale u zdrowych dorosłych zespół de Wit w pięciu próbach nie zdołał wykazać, że długi trening daje więcej nawyku niż krótki (de Wit i in. 2018)<!--[s:dewit2018-rats-persist-after-extensive-training]--><!--[s:dewit2018-five-failures-humans]-->. W badaniu Valentin i współpracowników z 2007 roku, opisanym w przeglądzie Dolana i Dayana, sygnał [[Skaner MRI|funkcjonalnego rezonansu magnetycznego]] (ang. functional magnetic resonance imaging, fMRI) w brzusznej części kory okołooczodołowej spadał przy działaniu, którego wynik stracił wartość, więc autorzy tego badania przypisali tej części rolę w działaniu celowym (Dolan i Dayan 2013)<!--[s:dolan2013-ofc-goal-overtraining-habit]-->.
+Dewaluacja wyniku (ang. outcome devaluation), w której wynik traci wartość, zanim zwierzę albo człowiek po niego sięgnie, rozdziela [[Działanie celowe i nawykowe|działanie celowe i nawykowe]]. Działanie celowe słabnie, kiedy jego wynik traci wartość. U szczurów nawyk po długim treningu trwa mimo to, ale u zdrowych dorosłych zespół de Wit w pięciu próbach nie zdołał wykazać, że długi trening daje więcej nawyku niż krótki, choć jedno wcześniejsze badanie taki efekt u ludzi pokazało (de Wit i in. 2018)<!--[s:dewit2018-rats-persist-after-extensive-training]--><!--[s:dewit2018-five-failures-humans]-->. W badaniu Valentin i współpracowników z 2007 roku, opisanym w przeglądzie Dolana i Dayana, sygnał [[Skaner MRI|funkcjonalnego rezonansu magnetycznego]] (ang. functional magnetic resonance imaging, fMRI) w brzusznej części kory okołooczodołowej spadał przy działaniu, którego wynik stracił wartość, więc autorzy tego badania przypisali tej części rolę w działaniu celowym (Dolan i Dayan 2013)<!--[s:dolan2013-ofc-goal-overtraining-habit]-->.
 
 U pacjenta E.V.R. obustronne usunięcie kory okołooczodołowej i dolnej przyśrodkowej kory czołowej zostawiło inteligencję mierzoną testami powyżej przeciętnej. Ale w obowiązkach osobistych i zawodowych zawodził (Eslinger i Damasio 1985)<!--[s:eslinger1985-evr-superior-intelligence]-->.
 
