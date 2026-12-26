@@ -7,10 +7,8 @@ rodziny:
 - '[[Wprawa i ekspertyza]]'
 - '[[Predykcja i aktualizacja]]'
 sieci:
-- kod: VAN
-  powód: 'Coś niespodziewanego przerywa Twój plan. To aktywność sieci brzusznej uwagi, czyli skrzyżowania skroniowo-ciemieniowego i dolnej kory czołowej. Według Corbetty i Shulmana ta sieć działa jak bezpiecznik. Przerywa bieżący wybór sieci grzbietowej uwagi, gdy wykryje bodziec istotny, zwłaszcza wyrazisty albo niespodziewany (Corbetta i Shulman 2002)<!--[s:corbetta2002-ventral-network-circuit-breaker]--><!--[s:corbetta2002-circuit-breaker-proposal]-->. W spójnej kognitywistyce ta aktywność to prawdopodobnie predykcja skutków tego, co przerwało Twój plan.'
-- kod: SN
-  powód: 'Po przegranej niespodziewanie ściska Cię w żołądku, a Twoje predykcje obejmują to, czym ta przegrana grozi. W spójnej kognitywistyce to aktywność sieci istotności, której rdzeń leży w przedniej wyspie i przedniej części środkowego zakrętu obręczy, a nazwa pochodzi od szerokiej roli w wyłapywaniu tego, co ważne, czyli istotne (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'
+- kod: CN
+  powód: 'Po przegranej partii wracasz myślami do ruchu, który Cię zaskoczył, i szukasz na niego odpowiedzi. W spójnej kognitywistyce to aktywność sieci kontroli, która prawdopodobnie przetwarza to, co było zbyt zaskakujące dla sieci bliższych receptorom. Jej rdzeń tworzą boczna kora przedczołowa wzdłuż środkowego zakrętu czołowego i przednia część płacika ciemieniowego dolnego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
 - kod: DMN
   powód: 'Konstruujesz umysł przeciwnika, jego zamiary i nawyki. W spójnej kognitywistyce to aktywność sieci domyślnej, której grzbietowo-przyśrodkowa część pokrywa się w mapach metaanalitycznych z konstruowaniem innych umysłów (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->, a polegasz przy tym na swoich Modelach Mentalnych przeciwnika.'
 bez_sieci: ''
@@ -28,8 +26,6 @@ materiały:
   url: https://doi.org/10.1038/nn1954
 - tytuł: 'Rao i Ballard 1999: model kodowania predykcyjnego kory wzrokowej'
   url: https://doi.org/10.1038/4580
-- tytuł: 'Corbetta i Shulman 2002: Control of goal-directed and stimulus-driven attention in the brain'
-  url: https://doi.org/10.1038/nrn755
 - tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
   url: https://doi.org/10.1007/s10548-019-00744-6
 - tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
@@ -40,7 +36,9 @@ rekordy:
 - 2026-10-20_mikro-mezo-makro-sieci
 stan: gotowa
 ---
-Mezo (ang. meso) to reagowanie na zmianę, czyli aktualizowanie Twoich [[Modele Mentalne|Modeli Mentalnych]] ludzi, losowości i reguł gry tym, co dzieje się w tle rozgrywki. Surnex, autor eseju wideo o grach rywalizacyjnych, nazywa mezo warstwą prawdopodobieństwa i gier psychologicznych, w której reagujesz na zmienność ludzi (Surnex)<!--[s:surnex-mezo-knowing-what-you-shouldnt]-->. [[Kognitywistyka|Spójna kognitywistyka]] interpretuje tę warstwę jako aktualizowanie modeli, podobne do eksplorowania mapy, w którym każda wskazówka o przeciwniku, o losowaniu i o regułach aktualizuje Twoje Modele Mentalne.
+Mezo (ang. meso) to aktualizowanie Twoich [[Modele Mentalne|Modeli Mentalnych]] ludzi, losowości i reguł gry tym, co Cię w grze zaskoczyło. Surnex, autor eseju wideo o grach rywalizacyjnych, nazywa mezo warstwą prawdopodobieństwa i gier psychologicznych, w której reagujesz na zmienność ludzi (Surnex)<!--[s:surnex-mezo-knowing-what-you-shouldnt]-->. [[Kognitywistyka|Spójna kognitywistyka]] interpretuje tę warstwę jako aktualizowanie modeli offline, czyli poza bieżącym ruchem, podobne do eksplorowania mapy, w którym każda wskazówka o przeciwniku, o losowaniu i o regułach aktualizuje Twoje Modele Mentalne.
+
+W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji, dociera aż do [[Sieć brzuszna uwagi|sieci brzusznej uwagi]] i [[Sieć istotności|sieci istotności]], a Twoje modele aktualizują się wtedy online, jeszcze w trakcie ruchu. Im większe jest [[Zaskoczenie|zaskoczenie]], tym więcej tej aktualizacji odbywa się offline i tym więcej czasu i kolejnych prób ona wymaga. To, co było zbyt zaskakujące dla sieci bliższych receptorom, przetwarzają wtedy prawdopodobnie sieci dalsze od receptorów, na przykład [[Sieć kontroli|sieć kontroli]].
 
 Według testu, który proponuje Surnex, cheat, czyli kod albo program czyniący grę banalnie łatwą, mówi, co ta gra sprawdza (Surnex)<!--[s:surnex-cheat-test]--><!--[s:surnex-mezo-knowing-what-you-shouldnt]--><!--[s:surnex-chess-human-mezo]--><!--[s:surnex-rng-mapped-becomes-macro]-->. Jak tłumaczy autor, cheat mezo to wiedza, której nie powinno się mieć. W Among Us, grze o ukrytym zdrajcy w załodze statku, taką wiedzę daje oglądanie na żywo transmisji innego gracza, która zdradza, kto jest zdrajcą, a na giełdzie handel na podstawie poufnych wiadomości. Każdy z tych cheatów daje wiedzę, ale wykonanie zostawia takie samo. Autor zauważa, że szachy to w teorii czyste [[Makro - strategia z modeli|makro]], warstwa strategii z poznanej mechaniki, ale w partii między ludźmi mają silny składnik mezo, bo grasz przeciw nawykom konkretnej osoby. Przypuszcza też, że gra z losowością, w której gracze nie rywalizują ze sobą, z czasem zamienia się w czyste makro, bo gdy gracze w pełni zmapują losowość, zostaje problem szybkiego przejścia.
 
@@ -50,4 +48,4 @@ Tempo aktualizowania może się dopasowywać do zmienności otoczenia. W zadaniu
 
 Do mezo należy też [[Konstruowanie innych umysłów|konstruowanie innych umysłów]], w którym polegasz na swoich Modelach Mentalnych drugiej osoby, jej przekonań, zamiarów i nawyków. Kłamstwo i manipulacja przekazują bioinformację, z której te modele kształtują się w kierunku wybranym przez kłamcę. Na warstwie mezo zbudowane są gry Among Us i Liar's Bar, gra w blefowanie (Surnex)<!--[s:surnex-mezo-knowing-what-you-shouldnt]-->.
 
-Kiedy grasz z kimś w papier, kamień, nożyce, każda pokazana przez niego ręka dociera do Ciebie jako [[Bioinformacja|bioinformacja]], z której kształtują się Twoje Modele Mentalne jego nawyków. Przy następnym ruchu na nich polegasz, a gdy przeciwnik pokaże coś innego, niż się spodziewasz, błąd predykcyjny od razu je aktualizuje. Im bardziej zmienny przeciwnik, tym częściej Twoje modele się aktualizują i tym ostrożniej na nich polegasz.
+Kiedy grasz z kimś w papier, kamień, nożyce, każda pokazana przez niego ręka dociera do Ciebie jako [[Bioinformacja|bioinformacja]], z której kształtują się Twoje Modele Mentalne jego nawyków. Przy następnym ruchu na nich polegasz, a gdy przeciwnik pokaże coś innego, niż się spodziewasz, błąd predykcyjny aktualizuje je od razu. Kiedy przegrywasz drugą partię z rzędu, prosisz o przerwę i odtwarzasz w myślach, co po kolei pokazywaliście. Zauważasz, że przeciwnik najczęściej pokazuje to, co wygrałoby z Twoim poprzednim wyborem. Wracasz do gry z tym nowym modelem.

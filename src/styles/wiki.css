@@ -54,7 +54,7 @@
 .ryc-os button::before,.ryc-os button::after{content:"";position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;width:100%;background:rgba(226,200,150,.2)}
 .ryc-os button::after{background:#f0c060;width:calc(var(--ile,0)*100%)}
 .ryc-os button:hover::before{background:rgba(226,200,150,.38)}
-.ryc-czyn{font:500 14px/1.2 Brygada,serif;color:#e2ddd4;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:9px 16px;cursor:pointer}
+.ryc-czyn{font:500 14px/1.2 Brygada,serif;color:#e2ddd4;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:9px 16px;min-height:44px;cursor:pointer}
 .ryc-czyn:hover{border-color:#f0c060;color:#f0c060}
 .ryc-rama button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 .roj-cicho .ryc-graj{display:none}

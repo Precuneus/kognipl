@@ -5,12 +5,14 @@ import { glosno } from '../../../../karty/rycina.js';
 // illustrating the same flow*). Kropki to punkty powierzchni lewej półkuli z szablonu MNI 2009c, każda w kolorze swojej sieci Yeo
 // (`rysunki/atlas/objetosc/ryc5.py` w wątku kursu, plik `public/images/2026/ryc5-punkty.bin`). Predykcje płyną złotą falą od sieci
 // domyślnej ku receptorom, z przerwą między falami; bioinformacja, która odbiega od predykcji, biegnie turkusową falą (od 2026-12-23
-// zaskoczenie to wielkość błędu predykcyjnego, więc nie biegnie, tylko z każdym kliknięciem rośnie) od receptorów po tych samych sieciach w górę,
-// a kolejne kliknięcia sięgają wyżej (*more surprises the higher it reaches*). Pod mózgiem ten sam przepływ na osi od receptorów
+// zaskoczenie to wielkość błędu predykcyjnego, więc nie biegnie, tylko z każdym kliknięciem rośnie) od receptorów w stronę sieci brzusznej
+// uwagi i istotności, a kolejne kliknięcia sięgają dalej (*more surprises the higher it reaches*). Droga kończy się na tych dwóch
+// sieciach: tak prowadzą zaskoczenie jego trzy grafy z wieczora 2026-11-11 i siedem kart (od 2026-12-26; wcześniej szła przez sieć kontroli
+// aż do domyślnej, po osi odległości). Pod mózgiem ten sam przepływ na osi od receptorów
 // do sieci domyślnej, skierowanej jak mózg w widoku startowym (sieć domyślna z przodu po lewej, receptory i V1 z tyłu po prawej): predykcje
 // górnym torem w prawo, zaskoczenie dolnym w lewo, w rytmie fal na mózgu. Predykcje płyną dalej, kiedy biegnie zaskoczenie (przegląd
-// 2026-11-11: przerwa w predykcjach była twierdzeniem, którego podpis nie stawia). Sieci istotności na rycinie
-// nie ma (jego słowa, 2026-11-11: *remove istotnosci from the picture*): jej kora jest szara, a zaskoczenie nie ma stopnia przy niej.
+// 2026-11-11: przerwa w predykcjach była twierdzeniem, którego podpis nie stawia). Sieć brzuszna uwagi i sieć istotności są w parcelacji
+// Yeo jedną siecią, więc na rycinie mają jedno pole.
 import { rozpakuj } from '../../../../karty/zgodnosc.js';
 const NET = [
   null,
@@ -19,17 +21,21 @@ const NET = [
   { n: 'wzrokowa', c: [238, 107, 111] },
   { n: 'czuciowo-ruchowa', c: [249, 215, 128] },
   { n: 'grzbietowa uwagi', c: [229, 142, 118] },
-  null, // sieć istotności zeszła z ryciny
+  { n: 'brzuszna uwagi i istotności', c: [140, 178, 140] },
   { n: 'kontroli', c: [246, 153, 89] },
   { n: 'domyślna', c: [187, 111, 178] },
 ];
 const SZARY = [150, 142, 128];
 const ZLOTO = [255, 244, 214]; // predykcja: jasne złoto, widoczne także na żółtej sieci wzrokowej (przegląd 2026-11-11)
 const TURKUS = [90, 222, 200]; // zaskoczenie
-// poziomy na osi grafu, jak w danych: predykcje 3 → 0, zaskoczenie 0 → 3 po tych samych sieciach
-const WEZLY = [{ f: 1, z: 0, p: 0 }, { f: 2, z: 0, p: 0 }, { f: 3, z: 1, p: 1 }, { f: 5, z: 2, p: 2 }, { f: 6, z: 3, p: 3 }];
-const ZASIEG = [0, 1, 2, 3]; // dokąd sięga zaskoczenie po kolejnych kliknięciach
-const FALA_P = 3.4, PRZERWA = 1.1; // s: fala predykcji od domyślnej do receptorów i przerwa po niej
+// poziomy na osi odległości od receptorów, jak w danych (ryc5.py) i na mapie wiki: predykcje 4 → 0, zaskoczenie 0 → 2
+const SK = 60, SZCZYT = 4, KRES = 2; // skala poziomu w pliku, poziom sieci domyślnej, poziom sieci brzusznej uwagi i istotności
+const WEZLY = [{ f: 1, p: 0 }, { f: 2, p: 0 }, { f: 3, p: 1 }, { f: 4, p: 2 }, { f: 5, p: 3 }, { f: 6, p: 4 }];
+const POZIOM = Object.fromEntries(WEZLY.map((w) => [w.f, w.p]));
+const ZASIEG = [0, 0, 1, KRES]; // dokąd dociera bioinformacja po kolejnych kliknięciach
+const TRZY = { 0: ['wzrokowa i', 'czuciowo-', 'ruchowa'], 2: ['brzuszna', 'uwagi i', 'istotności'] };
+const STOI = 5.4; // s: tyle sieci, do których dotarła, zostają rozświetlone, razem ze zdaniem nad mózgiem
+const FALA_P = 4.3, PRZERWA = 1.1; // s: fala predykcji od domyślnej do receptorów i przerwa po niej
 const bell = (x, s) => Math.exp(-(x * x) / (2 * s * s));
 
 async function wczytaj(url) {
@@ -67,7 +73,7 @@ export function mozg(root) {
     const w = root.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
     narrow = w < 520; W = w; FS = narrow ? 12 : 13;
     HB = Math.round(w * (narrow ? 0.86 : 0.6)); // mózg
-    H = HB + Math.round(narrow ? w * 0.56 : Math.max(170, w * 0.24)); // pod nim graf
+    H = HB + Math.round(w < 310 ? 196 : narrow ? w * 0.56 : Math.max(170, w * 0.24)); // pod nim graf
     S = (narrow ? w * 0.9 : Math.min(w * 0.7, HB * 1.45)) / 190; // piksele na milimetr: mózg ma około 180 mm od przodu do tyłu
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -83,31 +89,32 @@ export function mozg(root) {
   const P = (x, y, z) => { const a = x - cx, b = y - cy, c = z - cz; return [W / 2 + S * (a * Rr[0] + b * Rr[1] + c * Rr[2]), HB * 0.5 - S * (a * U[0] + b * U[1] + c * U[2]), a * F[0] + b * F[1] + c * F[2]]; };
 
   function tag(x, y, t, al) {
-    ctx.font = '500 ' + FS + 'px ' + font; const w = ctx.measureText(t).width, x0 = al === 'end' ? x - w : al === 'middle' ? x - w / 2 : x;
+    const l = t.split('\n'), n = l.length - 1, lh = FS * 1.2;
+    ctx.font = '500 ' + FS + 'px ' + font; const w = Math.max(...l.map((q) => ctx.measureText(q).width)), x0 = al === 'end' ? x - w : al === 'middle' ? x - w / 2 : x;
     ctx.fillStyle = '#1c1a14'; ctx.strokeStyle = 'rgba(226,200,150,.45)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(x0 - FS * 0.62, y - FS * 1.05, w + FS * 1.24, FS * 1.75, 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#ebe3d3'; ctx.fillText(t, x0, y + FS * 0.12);
+    ctx.beginPath(); ctx.roundRect(x0 - FS * 0.62, y - FS * 1.05 - n * lh / 2, w + FS * 1.24, FS * 1.75 + n * lh, 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ebe3d3'; l.forEach((q, i) => ctx.fillText(q, x0, y + FS * 0.12 + (i - n / 2) * lh));
     return w + FS * 1.24;
   }
 
   // poziomy fal w danej chwili: front predykcji, front i zasięg zaskoczenia, wygaszenie predykcji w czasie zaskoczenia
   function fale(t) {
-    while (bursts.length && (reduce ? bursts.length > 1 : t - bursts[0].t > 4)) bursts.shift();
-    let zF = -9, zA = 0, zR = 0;
+    while (bursts.length && (reduce ? bursts.length > 1 : t - bursts[0].t > STOI + 1)) bursts.shift();
+    let zF = -9, zA = 0, zR = 0, zO = -9;
     for (const b of bursts) {
       const dt = Math.max(0, t - b.t), R = ZASIEG[b.reach];
       if (reduce) { zF = 9; zR = R; zA = 1; continue; }
-      const front = -0.3 + dt * 2.4; // poziomy na sekundę
-      const a = front < R + 0.25 ? 1 : bell(dt - (R + 0.55) / 2.4, 0.45);
-      if (a > zA) { zA = a; zF = Math.min(front, R + 0.25); zR = R; }
+      const front = -0.3 + dt * 1.6; // poziomy na sekundę
+      const a = dt < STOI ? 1 : Math.max(0, 1 - (dt - STOI));
+      if (a >= zA) { zA = a; zF = Math.min(front, R + 0.25); zR = R; zO = b.od; }
     }
     // bez ruchu predykcje stoją jako stałe światło na wszystkich sieciach, które je niosą (przegląd 2026-11-11: przy wyłączonych
     // animacjach predykcji nie było wcale)
-    if (reduce) return { pF: 0, pA: 1, pStat: true, zF, zA, zR };
+    if (reduce) return { pF: 0, pA: 1, pStat: true, zF, zA, zR, zO };
     let pF = -9, pA = 0;
     const tc = t % (FALA_P + PRZERWA);
-    if (tc < FALA_P) { pF = 3.35 - (tc / FALA_P) * 3.8; pA = 1; }
-    return { pF, pA, pStat: false, zF, zA, zR };
+    if (tc < FALA_P) { pF = SZCZYT + 0.35 - (tc / FALA_P) * (SZCZYT + 0.8); pA = 1; }
+    return { pF, pA, pStat: false, zF, zA, zR, zO };
   }
 
   const kubly = new Map();
@@ -126,14 +133,14 @@ export function mozg(root) {
       const sh = Math.min(2, Math.floor((0.35 + 0.65 * lam) * 3));
       let typ = 0, g = 0;
       if (fi) {
-        if (w.pA > 0.02 && pp[i] < 255) { const v = (w.pStat ? 0.5 : bell(pp[i] / 80 - w.pF, 0.26)) * w.pA; if (v > g) { g = v; typ = 1; } }
+        if (w.pA > 0.02 && pp[i] < 255) { const v = (w.pStat ? 0.5 : bell(pp[i] / SK - w.pF, 0.26)) * w.pA; if (v > g) { g = v; typ = 1; } }
         if (w.zA > 0.02 && pz[i] < 255) {
-          const lv = pz[i] / 80;
-          const v = (lv <= w.zR + 0.05 ? Math.max(bell(lv - w.zF, 0.3), lv <= w.zF ? 0.55 : 0) : 0) * w.zA;
+          const lv = pz[i] / SK;
+          const v = (lv <= w.zR + 0.05 ? Math.max(bell(lv - w.zF, 0.3), lv <= Math.max(w.zF, w.zO) ? 0.55 : 0) : 0) * w.zA;
           if (v > g) { g = v; typ = 2; }
         }
         const k = kot[fi] || (kot[fi] = [0, 0, 0, []]); k[0] += q[0]; k[1] += q[1]; k[2]++;
-        if (!(i & 3)) k[3].push(q[0], q[1]);
+        if (Math.abs(pp[i] - POZIOM[fi] * SK) < 1) k[3].push(q[0], q[1]); // tylko z wnętrza pola, więc wskaźnik nie trafia w sąsiednią sieć (audyt 2026-12-26)
       }
       const lvl = Math.min(4, Math.round(g * 4));
       const key = fi * 100 + typ * 20 + lvl * 3 + sh;
@@ -174,7 +181,7 @@ export function mozg(root) {
       const cx0 = k[0] / k[2], cy0 = k[1] / k[2], p = k[3];
       let bx = cx0, by = cy0, bd = Infinity;
       for (let j = 0; j < p.length; j += 2) { const d = (p[j] - cx0) ** 2 + (p[j + 1] - cy0) ** 2; if (d < bd) { bd = d; bx = p[j]; by = p[j + 1]; } }
-      items.push({ t: NET[fi].n, q: [bx, by] });
+      items.push({ t: narrow && fi === '4' ? 'brzuszna uwagi\ni istotności' : NET[fi].n, q: [bx, by] });
     }
     if (V1) { const q = P(V1[0], V1[1], V1[2]); if (V1[3] * F[0] + V1[4] * F[1] + V1[5] * F[2] < 0.2) items.push({ t: 'V1', q }); }
     // szlaki mają nazwy przy swoich końcach (wcześniej legenda w rogu)
@@ -182,10 +189,11 @@ export function mozg(root) {
     const gap = FS * 2.1, pad = FS * 0.7;
     const place = (col, x, al, ymin, ymax) => {
       const ys = col.map((o) => Math.max(ymin, Math.min(ymax, o.q[1])));
-      for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + gap);
-      for (let i = ys.length - 1; i >= 0; i--) { if (ys[i] > ymax) ys[i] = ymax; if (i > 0) ys[i - 1] = Math.min(ys[i - 1], ys[i] - gap); }
+      const odst = (i) => gap + (col[i].t.includes('\n') || col[i - 1].t.includes('\n') ? FS * 0.6 : 0);
+      for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + odst(i));
+      for (let i = ys.length - 1; i >= 0; i--) { if (ys[i] > ymax) ys[i] = ymax; if (i > 0) ys[i - 1] = Math.min(ys[i - 1], ys[i] - odst(i)); }
       col.forEach((o, i) => {
-        const y = ys[i]; ctx.font = '500 ' + FS + 'px ' + font; const w = ctx.measureText(o.t).width, edge = al === 'start' ? x + w + pad : x - w - pad;
+        const y = ys[i]; ctx.font = '500 ' + FS + 'px ' + font; const w = Math.max(...o.t.split('\n').map((q) => ctx.measureText(q).width)), edge = al === 'start' ? x + w + pad : x - w - pad;
         ctx.strokeStyle = 'rgba(235,227,211,.45)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(edge, y - FS * 0.2); ctx.lineTo(o.q[0], o.q[1]); ctx.stroke();
         ctx.fillStyle = '#ebe3d3'; ctx.beginPath(); ctx.arc(o.q[0], o.q[1], 2.2, 0, 6.3); ctx.fill();
         tag(x, y, o.t, al);
@@ -200,18 +208,18 @@ export function mozg(root) {
   function graf(w) {
     const top = HB + FS * 0.6, h = H - top, m = narrow ? FS * 1.6 : FS * 4.2;
     // oś jak mózg w widoku startowym: sieć domyślna po lewej, receptory po prawej
-    const xL = m + (narrow ? FS * 3.6 : FS * 6.8), xR = W - m - (narrow ? FS * 3.4 : FS * 5), X = (lv) => xR - ((lv + 0.25) / 3.25) * (xR - xL);
-    const yP = top + h * 0.2, yN = top + h * 0.5, yZ = top + h * 0.8;
+    const xL = m + (narrow ? FS * 3.6 : FS * 6.8), xR = W - m - (narrow ? FS * 3.4 : FS * 5), X = (lv) => xR - ((lv + 0.25) / (SZCZYT + 0.25)) * (xR - xL);
+    const yP = top + h * 0.2, yN = top + h * 0.5, yZ = top + h * (W < 310 ? 0.86 : 0.8);
     ctx.save();
     ctx.strokeStyle = 'rgba(214,198,166,.18)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(m, top); ctx.lineTo(W - m, top); ctx.stroke();
-    const tor = (y, col, kier, alpha) => {
+    const tor = (y, col, kier, alpha, kres) => {
       ctx.strokeStyle = col; ctx.globalAlpha = alpha; ctx.lineWidth = 1.6; ctx.setLineDash([2, 7]); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(X(-0.25), y); ctx.lineTo(X(3), y); ctx.stroke(); ctx.setLineDash([]);
-      for (let lv = 0.25; lv < 3; lv += 0.75) { const x = X(lv), d = kier * FS * 0.42; ctx.beginPath(); ctx.moveTo(x - d, y - FS * 0.36); ctx.lineTo(x + d, y); ctx.lineTo(x - d, y + FS * 0.36); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(X(-0.25), y); ctx.lineTo(X(kres), y); ctx.stroke(); ctx.setLineDash([]);
+      for (let lv = 0.25; lv < kres; lv += 0.75) { const x = X(lv), d = kier * FS * 0.42; ctx.beginPath(); ctx.moveTo(x - d, y - FS * 0.36); ctx.lineTo(x + d, y); ctx.lineTo(x - d, y + FS * 0.36); ctx.stroke(); }
       ctx.globalAlpha = 1;
     };
-    tor(yP, '#f0c060', 1, 0.55);
-    tor(yZ, '#6fb3a8', -1, 0.55);
+    tor(yP, '#f0c060', 1, 0.55, SZCZYT);
+    tor(yZ, '#6fb3a8', -1, 0.55, KRES);
     // fronty fal jako światło na torach
     const swiatlo = (x, y, rgb, a) => {
       if (a < 0.02) return;
@@ -219,29 +227,30 @@ export function mozg(root) {
       gr.addColorStop(0, 'rgba(' + rgb + ',' + (0.95 * a).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
       ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, FS * 1.4, 0, 6.3); ctx.fill();
     };
-    if (!w.pStat && w.pA > 0.02 && w.pF > -0.3 && w.pF < 3.3) swiatlo(X(Math.max(-0.25, w.pF)), yP, '255,226,150', w.pA);
+    if (!w.pStat && w.pA > 0.02 && w.pF > -0.3 && w.pF < SZCZYT + 0.3) swiatlo(X(Math.max(-0.25, w.pF)), yP, '255,226,150', w.pA);
     if (w.zA > 0.02 && w.zF > -0.3) swiatlo(X(Math.min(w.zF, w.zR)), yZ, '150,236,220', w.zA);
     // węzły sieci na osi, rozświetlone, kiedy mija je fala
-    ctx.strokeStyle = 'rgba(214,198,166,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-0.25), yN); ctx.lineTo(X(3), yN); ctx.stroke();
+    ctx.strokeStyle = 'rgba(214,198,166,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(-0.25), yN); ctx.lineTo(X(SZCZYT), yN); ctx.stroke();
     const r = narrow ? FS * 0.55 : FS * 0.7;
     const zajete = [];
     WEZLY.forEach((wz, j) => {
       let g = 0;
-      if (wz.p !== null && w.pA > 0.02) g = Math.max(g, (w.pStat ? 0.5 : bell(wz.p - w.pF, 0.26)) * w.pA);
-      if (w.zA > 0.02 && wz.z <= w.zR + 0.05) g = Math.max(g, Math.max(bell(wz.z - w.zF, 0.3), wz.z <= w.zF ? 0.55 : 0) * w.zA);
-      const x = X(wz.z) + (wz.f === 2 ? r * 1.2 : wz.f === 1 ? -r * 1.2 : 0), c = NET[wz.f].c;
+      if (w.pA > 0.02) g = Math.max(g, (w.pStat ? 0.5 : bell(wz.p - w.pF, 0.26)) * w.pA);
+      if (w.zA > 0.02 && wz.p <= w.zR + 0.05) g = Math.max(g, Math.max(bell(wz.p - w.zF, 0.3), wz.p <= Math.max(w.zF, w.zO) ? 0.55 : 0) * w.zA);
+      const x = X(wz.p) + (wz.f === 2 ? r * 1.2 : wz.f === 1 ? -r * 1.2 : 0), c = NET[wz.f].c;
       ctx.fillStyle = 'rgba(' + c.join(',') + ',' + (0.35 + 0.65 * g).toFixed(3) + ')';
       ctx.beginPath(); ctx.arc(x, yN, r * (1 + 0.35 * g), 0, 6.3); ctx.fill();
       if (g > 0.05) { ctx.strokeStyle = 'rgba(' + c.join(',') + ',' + (0.6 * g).toFixed(3) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, yN, r * 1.9, 0, 6.3); ctx.stroke(); }
     });
     // podpisy węzłów pod osią i nad nią na przemian, żeby się nie nakładały
     ctx.font = '500 ' + (FS - 1) + 'px ' + font; ctx.fillStyle = '#cfc8bb'; ctx.textAlign = 'center';
-    const pod = [['wzrokowa i czuciowo-ruchowa', 0], ['grzbietowa uwagi', 1], ['kontroli', 2], ['domyślna', 3]];
+    const pod = [['wzrokowa i czuciowo-ruchowa', 0], ['grzbietowa uwagi', 1], ['brzuszna uwagi i istotności', 2], ['kontroli', 3], ['domyślna', 4]];
     // na wąskim ekranie długa nazwa w dwóch liniach, nigdy ucięta (przegląd 2026-11-11: „wzrokowa” zostawiała sieć czuciowo-ruchową bez
     // nazwy); podpis stoi cały na ekranie
     const dwie = (t) => { const s = t.split(' '); let b = 1, bm = Infinity; for (let i = 1; i < s.length; i++) { const m2 = Math.max(s.slice(0, i).join(' ').length, s.slice(i).join(' ').length); if (m2 < bm) { bm = m2; b = i; } } return [s.slice(0, b).join(' '), s.slice(b).join(' ')]; };
     pod.forEach(([t, lv], j) => {
-      const linie = narrow && t.length > 12 && t.includes(' ') ? dwie(t) : [t];
+      // na ekranie 320 px długie nazwy stoją w trzech wierszach (audyt 2026-12-26: nachodziły na siebie)
+      const linie = W < 310 && TRZY[lv] ? TRZY[lv] : t.length > (narrow ? 12 : 20) && t.includes(' ') ? dwie(t) : [t];
       const wmax = Math.max(...linie.map((l) => ctx.measureText(l).width)), lh = (FS - 1) * 1.15;
       const x = Math.max(wmax / 2 + 4, Math.min(W - wmax / 2 - 4, X(lv)));
       linie.forEach((l, k) => ctx.fillText(l, x, j % 2 ? yN - r - FS * 0.55 - (linie.length - 1 - k) * lh : yN + r + FS * 1.15 + k * lh));
@@ -250,7 +259,8 @@ export function mozg(root) {
     ctx.fillStyle = '#8f877a'; ctx.fillText('receptory', X(-0.25) + FS * 0.6, yN + FS * 0.35);
     // nazwy torów
     tag(m - (narrow ? FS * 0.4 : 0), yP + FS * 0.35, 'predykcje', 'start');
-    tag(m - (narrow ? FS * 0.4 : 0), yZ + FS * 0.35, 'bioinformacja', 'start');
+    // nazwa stoi tam, gdzie droga się kończy
+    tag(X(KRES) - FS * 1.4, yZ + FS * 0.35, 'bioinformacja', 'end');
     ctx.restore();
   }
 
@@ -316,7 +326,7 @@ export function mozg(root) {
     const t = (performance.now() - t0) / 1000;
     zasieg = reduce ? (zasieg % (ZASIEG.length - 1)) + 1 : t - ostatniKlik < 6 ? Math.min(ZASIEG.length - 1, zasieg + 1) : 1;
     ostatniKlik = t;
-    glosno(rama); bursts.push({ t, reach: zasieg }); zdanie(zasieg); clearTimeout(wraca); if (!reduce) wraca = setTimeout(() => zdanie(0), 6000);   // bez ruchu stan zostaje do następnego naciśnięcia
+    glosno(rama); const pop = bursts[bursts.length - 1]; bursts.length = 0; bursts.push({ t, reach: zasieg, od: pop && zasieg > 1 ? ZASIEG[pop.reach] : -9 }); zdanie(zasieg); clearTimeout(wraca); if (!reduce) wraca = setTimeout(() => zdanie(0), 6000);   // bez ruchu stan zostaje do następnego naciśnięcia
     if (!raf) raf = requestAnimationFrame(loop);
   });
   new ResizeObserver(() => { size(); draw(stoi ? stop : performance.now()); }).observe(root);

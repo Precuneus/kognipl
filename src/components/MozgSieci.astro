@@ -7,6 +7,6 @@ interface Props { pytanie: string; zdania: string[]; cap: string }
 const { pytanie, zdania, cap } = Astro.props;
 ---
 <Rycina pytanie={pytanie} zdania={zdania} cap={cap} klasa="wz">
-  <div class="wz-zywa" data-zywa="mozg"><canvas role="img" aria-label="Lewa półkula z kropek w kolorach sieci mózgu. Pięć sieci wysyła predykcje w stronę receptorów, a bioinformacja idzie w przeciwną stronę. Pod mózgiem to samo na osi od sieci domyślnej do receptorów."></canvas></div>
+  <div class="wz-zywa" data-zywa="mozg"><canvas role="img" aria-label="Lewa półkula z kropek w kolorach sieci mózgu. Sieci wysyłają predykcje w stronę receptorów, a bioinformacja, która od predykcji odbiega, idzie w przeciwną stronę, najdalej do sieci brzusznej uwagi i sieci istotności. Pod mózgiem to samo na osi od sieci domyślnej do receptorów."></canvas></div>
   <Fragment slot="gracz"><RycinaGraj /><button type="button" class="ryc-czyn">zaskoczenie</button></Fragment>
 </Rycina>

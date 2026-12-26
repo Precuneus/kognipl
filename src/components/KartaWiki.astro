@@ -10,6 +10,7 @@ import Wahania from './Wahania.astro';
 import Decyzja from './Decyzja.astro';
 import MozgSieci from './MozgSieci.astro';
 import RycinaStala from './RycinaStala.astro';
+import Szescian from './Szescian.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
@@ -72,14 +73,26 @@ const RYC: Record<string, { pytanie: string; zdania: string[]; podpis: string; z
   },
   // ten sam moduł co na dawnym wpisie zajęć (jego słowo, 2026-11-02: *put the animation of the predictive brain into the predykcje karta*)
   mozg: { zywa: true,
-    pytanie: 'Dokąd sieci mózgu wysyłają predykcje?',
+    pytanie: 'Dokąd idą predykcje i bioinformacja?',
     zdania: [
-      'Sieci mózgu, według spójnej kognitywistyki, wysyłają predykcje w stronę receptorów. Naciśnij „zaskoczenie”, a zobaczysz, co się zmienia.',
-      'Kiedy zaskoczenie jest małe, zmieniają się predykcje sieci najbliższych receptorom, aż po sieć grzbietową uwagi.',
-      'Kiedy zaskoczenie jest większe, zmieniają się też predykcje sieci kontroli.',
-      'Kiedy zaskoczenie jest największe, zmieniają się nawet predykcje sieci domyślnej.',
+      'Predykcje w spójnej kognitywistyce idą w stronę receptorów, a bioinformacja w przeciwną. Naciśnij „zaskoczenie”, a zobaczysz, jak daleko dociera.',
+      'Kiedy zaskoczenie jest małe, bioinformacja zmienia predykcje sieci najbliższych receptorom, wzrokowej i czuciowo-ruchowej.',
+      'Kiedy zaskoczenie jest większe, bioinformacja dociera dalej i zmienia też predykcje sieci grzbietowej uwagi.',
+      'Kiedy zaskoczenie jest największe, bioinformacja dociera aż do sieci brzusznej uwagi i sieci istotności, które prawdopodobnie przewidują skutki tego zaskoczenia.',
     ],
     podpis: 'W spójnej kognitywistyce sieci mózgu układają się według odległości od receptorów. Najbliżej leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Przeciągnij mózg w bok, a zobaczysz jego powierzchnię przyśrodkową.',
+  },
+  // sześcian stoi bez ruchu, a przeskakuje u patrzącej osoby, która zaznacza to małym sześcianem (z jego listy rycin, 2026-12-26)
+  szescian: { zywa: true,
+    pytanie: 'Co się zmienia, gdy sześcian przeskakuje?',
+    zdania: [
+      'Patrz na punkt w środku dużego sześcianu. Naciśnij ten mały sześcian, który jest ustawiony tak, jak teraz widzisz duży.',
+      'Wróć wzrokiem do punktu. Duży sześcian przeskakuje, gdy do przodu wychodzi druga ścianka. Naciśnij wtedy drugi mały.',
+      'Duży sześcian przeskoczył, a rysunek jest ten sam. Przy każdym przeskoku naciskaj ten mały sześcian, który teraz pasuje do dużego.',
+      'Gdy sześcian przeskakuje, w spójnej kognitywistyce zmienia się aktywność Twojego ciała, między innymi w korze wzrokowej. Rysunek przez cały czas jest ten sam.',
+      'Przez pół minuty nic nie przeskoczyło. Przeskok często da się wywołać celowo, więc spróbuj zobaczyć z przodu drugą ściankę.<!--[s:leopold1999-reversals-initiated-nonsensory]-->',
+    ],
+    podpis: 'Sześcian Neckera, figura dwuznaczna. Dolna linia to Twój raport z patrzenia przez pół minuty. Przeskoki przychodzą spontanicznie, a często także z woli patrzącej osoby (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->.',
   },
   usmiech: { zywa: true,
     pytanie: 'Jak wyjaśnić wymianę uśmiechów?',
@@ -158,6 +171,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
           : b.fig === 'wahania' ? <Wahania {...b.p} />
           : b.fig === 'decyzja' ? <Decyzja {...b.p} />
           : b.fig === 'mozg' ? <MozgSieci {...b.p} />
+          : b.fig === 'szescian' ? <Szescian {...b.p} />
           : <RycinaStala nazwa={b.fig} {...b.p} />
         ))}
         {Astro.slots.has('indeks') && <slot name="indeks" />}

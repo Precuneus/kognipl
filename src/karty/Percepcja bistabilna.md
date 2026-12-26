@@ -8,7 +8,8 @@ sieci:
 - kod: VIS
   powód: 'Patrzysz na sześcian, którego przednia ścianka nagle przeskakuje do tyłu. W spójnej kognitywistyce to aktywność sieci wzrokowej. Według spekulatywnej hipotezy Leopolda i Logothetisa przeskokom percepcji towarzyszy reorganizacja aktywności w całej korze wzrokowej, którą uruchamiają wyższe, w większości pozazmysłowe ośrodki mózgu (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- szescian.svg
 materiały:
 - tytuł: 'doktor z tiktoka, AFANTAZJA - życie bez wyobraźni: rywalizacja dwuoczna'
   url: https://youtu.be/0nn4sYV8tJ8?t=413
@@ -25,6 +26,8 @@ rekordy:
 stan: gotowa
 ---
 Percepcja bistabilna (ang. bistable perception) to przechodzenie doświadczenia między dwiema interpretacjami niezmiennego bodźca, jak w sześcianie Neckera i w rywalizacji dwuocznej (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->. Sześcian Neckera to rysunek samych krawędzi sześcianu, w którym raz do przodu wychodzi jedna ścianka, raz druga, a obraz na siatkówce przez cały czas jest ten sam.
+
+![[szescian.svg]]
 
 Percepcja bistabilna obejmuje figury dwuznaczne i rywalizację percepcyjną, które Leopold i Logothetis opisują razem jako zjawiska wielostabilne (ang. multistable phenomena). Klasyczne wyjaśnienie umieszcza według nich źródło przeskoków w antagonistycznych połączeniach wewnątrz układu wzrokowego (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->. Przeskoki przychodzą jednak spontanicznie, często także z woli patrzącej osoby, a uwaga i nastrój zmieniają ich bieg. Leopold i Logothetis proponują więc, sami nazywając to spekulacją, że przeskoki uruchamiają obszary łączące aktywność zmysłową z pozazmysłową, a przeskokom towarzyszy reorganizacja aktywności w całej korze wzrokowej.
 
