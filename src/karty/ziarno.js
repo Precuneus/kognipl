@@ -16,7 +16,7 @@ const TAKT = 100; // ms
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
 import { rozpakuj } from './zgodnosc.js';
-import { jestWidokiem, wczytajTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy } from './tkanka.js';
+import { jestWidokiem, wczytajTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, KRAW } from './tkanka.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -168,7 +168,7 @@ export async function ziarno() {
   // opis obrazu obok przełącznika: wskazany przycisk, błąd wczytania albo widok, który stoi; rysunek opisu nie potrzebuje
   const opisWidoku = document.querySelector('.at-widok-opis');
   let bladWidoku = '';
-  const opiszWidok = (b) => { if (!opisWidoku) return; const x = b || guzikiWidoku.find((g) => g.dataset.widok === chceWidok); opisWidoku.textContent = bladWidoku && !b ? bladWidoku : b || chceWidok ? x.dataset.podpis : ''; };
+  const opiszWidok = (b) => { if (!opisWidoku) return; const x = b || guzikiWidoku.find((g) => g.dataset.widok === chceWidok); opisWidoku.textContent = bladWidoku && !b ? bladWidoku : b || chceWidok ? x.dataset.podpis : ''; opisWidoku.dataset.uwaga = (!bladWidoku || b) && (b || chceWidok) && x.dataset.uwaga || ''; };
   if (chceWidok) { wcisnij(chceWidok, true); opiszWidok(); }
   guzikiWidoku.forEach((b) => {
     b.addEventListener('click', () => { if (b.dataset.widok === chceWidok) return; if (zmienWidok) zmienWidok(b.dataset.widok); else { chceWidok = b.dataset.widok; wcisnij(chceWidok, true); opiszWidok(); } });
@@ -544,12 +544,31 @@ export async function ziarno() {
   // obraz tkanki pod przekrojem: własne płótno, bo skan sięga poza ramkę mózgu, po czaszkę
   function podloz(v) {
     if (!widok) { if (v.tk) v.tk.hidden = true; return; }
-    const ram = ramaTkanki(widok, v.zywy, OBJ), r = v.pole.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const para = widok === POROWNANIE, ram = ramaTkanki(para ? PARA[0] : widok, v.zywy, OBJ), r = v.pole.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     if (!r.width) return;
     if (!v.tk) { v.tk = document.createElement('canvas'); v.tk.className = 'wk-tkanka'; v.tk.setAttribute('aria-hidden', 'true'); v.pole.prepend(v.tk); }
     v.tk.hidden = false;
     ['left', 'top', 'width', 'height'].forEach((q, i) => { v.tk.style[q] = (ram[i] / (i % 2 ? v.VH : v.VW) * 100).toFixed(3) + '%'; });
     const W = Math.round(ram[2] / v.VW * r.width * dpr), H = Math.round(ram[3] / v.VH * r.height * dpr);
+    if (para) {
+      // oba obrazy w ramce skanu, bo ten jest większy, każdy po swojej stronie krawędzi; złota kreska stoi tylko na mózgu w 3D, bo tu złote linie znaczą cięcia
+      const im = PARA.map((w) => obrazTkanki(w, v.zywy, v.mm, v.zywy + w, () => podloz(v))), czol = v.zywy === 'czolowy', poz = v.zywy === 'poziomy', kr = czol ? KRAW.x : KRAW.y;
+      const klucz = im.map((o) => (o ? o.klucz : '')).join('|') + W + ':' + kr.toFixed(1);
+      if (!im[0] || !im[1] || v.tkKlucz === klucz) return;
+      v.tkKlucz = klucz;
+      if (v.tk.width !== W || v.tk.height !== H) { v.tk.width = W; v.tk.height = H; }
+      const g = v.tk.getContext('2d'), k = OBJ.krok, f = W / ram[2];
+      // miejsce krawędzi w ramce obrazu, w pikselach
+      const od = czol ? kr - (OBJ.poczatek[0] - k / 2) : OBJ.poczatek[1] + (OBJ.wymiar[1] - 0.5) * k - kr, px = Math.max(0, Math.min(poz ? H : W, (od - ram[poz ? 1 : 0]) * f));
+      g.clearRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
+      PARA.forEach((w, i) => {
+        const q = ramaTkanki(w, v.zywy, OBJ);
+        g.save(); g.beginPath();
+        if (poz) g.rect(0, i ? px : 0, W, i ? H - px : px); else g.rect(i ? px : 0, 0, i ? W - px : px, H);
+        g.clip(); g.drawImage(im[i].im, (q[0] - ram[0]) * f, (q[1] - ram[1]) * f, q[2] * f, q[3] * f); g.restore();
+      });
+      return;
+    }
     const o = obrazTkanki(widok, v.zywy, v.mm, v.zywy, () => podloz(v));
     if (!o || v.tkKlucz === o.klucz + W) return;
     v.tkKlucz = o.klucz + W;
@@ -566,7 +585,8 @@ export async function ziarno() {
     else if (tryb === 'platy') for (const p of new Set([hotPlat, wybor && wybor.typ === 'plat' ? wybor.p : ''])) { if (p) { const j = PLATY.indexOf(p) + 1; co.push(['l' + j, (i) => v.pl[i] === j, PLAT_KOL[p]]); } }
     else if (tryb === 'obszary') { const n = wybor && wybor.typ === 'obszar' ? wybor.n : 0; if (hotReg !== n) reg(hotReg, BIALE); reg(n, ZLOTE); }
     else new Set([...(wybor ? LIT : []), ...hot]).forEach((kod) => siec(kod, KOL[kod]));
-    if (v.obrysyMm !== widok + v.mm) { v.obrysyMm = widok + v.mm; v.obrysyM = new Map(); }
+    const kl = widok + v.mm + (widok === POROWNANIE ? ':' + v.krKlucz : '');
+    if (v.obrysyMm !== kl) { v.obrysyMm = kl; v.obrysyM = new Map(); }
     g.save(); g.setTransform(v.skala, 0, 0, v.skala, 0, 0); g.lineJoin = g.lineCap = 'round';
     for (const [klucz, jest, kol] of co) {
       if (!v.obrysyM.has(klucz)) { const f = gladka(jest, v.FW, v.FH); v.obrysyM.set(klucz, f ? new Path2D(kontur(f, v.FW, v.FH, 0.5, OBJ.krok)) : null); }
@@ -630,7 +650,7 @@ export async function ziarno() {
     if (tryb === 'polaczenia' && wp >= 0 && v.par) {
       // plik włókien parceli dokłada partnerów, których macierz nie ma; przekroje rysują się od nowa, kiedy przyjdzie
       if (!wloknaGotowe(wp) && POL_URL && !czekaWl.has(wp)) { czekaWl.add(wp); wczytajWlokna(POL_URL, wp).then(() => rysujWszystko()); }
-      const klucz = widok + wp + ':' + v.mm + ':' + (wloknaGotowe(wp) ? 1 : 0);
+      const klucz = widok + wp + ':' + v.mm + ':' + (wloknaGotowe(wp) ? 1 : 0) + (widok === POROWNANIE ? ':' + v.krKlucz : '');
       if (!v.obrys || v.obrys.klucz !== klucz) {
         const L = v.FW * v.FH, m = new Float32Array(L);
         for (let i = 0; i < L; i++) m[i] = v.par[i] && v.par[i] - 1 !== wp && jestWloknem(D, wp, v.par[i] - 1) ? 1 : 0;
@@ -1204,6 +1224,13 @@ export async function ziarno() {
     mozg.dispatchEvent(new CustomEvent('atlas-widok'));
   }
   zmienWidok = ustawWidok;
+  // krawędź w Porównaniu: podczas ruchu przesuwa się sam obraz, a etykiety i obrysy liczą się na nowo, kiedy krawędź stanie
+  let klKraw = 0;
+  mozg.addEventListener('atlas-kraw', (e) => {
+    if (widok !== POROWNANIE) return;
+    if (!klKraw) klKraw = requestAnimationFrame(() => { klKraw = 0; widoki.forEach(podloz); });
+    if (e.detail.koniec) { widoki.forEach((v) => { v.krKlucz = KRAW.x.toFixed(1) + KRAW.y.toFixed(1); plastry(v, v.mm); wspolnota(v); }); tagi(); rysujWszystko(); }
+  });
   if (chceWidok || wAdresie) ustawWidok(chceWidok, chceWidok === wAdresie);
 
   let palec = false;

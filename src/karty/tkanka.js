@@ -13,11 +13,18 @@ const WID = {
   anatomia: { x: [-75.75, 75.75], y: [-111.75, 75.75], z: [-75.75, 84.75], n: [101, 125, 107], c: [[44, 30, 34], [170, 138, 137], [241, 235, 232]] },
 };
 const OS = { strzalkowy: 'x', czolowy: 'y', poziomy: 'z' }, LITERA = { strzalkowy: 's', czolowy: 'c', poziomy: 'p' };
-export const jestWidokiem = (w) => !!WID[w];
+// widok Porównanie (`krawedz.js`) kładzie na każdym przekroju oba obrazy: przed krawędzią y albo na lewo od krawędzi x stoi pierwszy z pary,
+// po drugiej stronie drugi; krawędzie są w milimetrach Atlasu i zaczynają w środku mózgu
+export const PARA = ['mri', 'anatomia'], POROWNANIE = 'porownanie';
+export const KRAW = { y: -20, x: 0 };
+export const krawPrzekroju = (p) => (p === 'czolowy' ? 'x' : 'y');
+export const pierwszy = (p, v) => (p === 'czolowy' ? v < KRAW.x : v > KRAW.y);
+export const jestWidokiem = (w) => w === POROWNANIE || !!WID[w];
 
 const objetosci = {};
 const plik = (n) => fetch(KAT + n + '.bin' + WERSJA).then((r) => { if (!r.ok) throw new Error(n); return rozpakuj(r); });
 export function wczytajTkanke(w) {
+  if (w === POROWNANIE) return Promise.all(PARA.map(wczytajTkanke));
   if (!objetosci[w]) objetosci[w] = Promise.all([plik(w), plik(w + '-pole')]).then(([v, f]) => { WID[w].v = v; WID[w].f = new Int8Array(f.buffer, f.byteOffset, f.length); return v; })
     .catch((e) => { delete objetosci[w]; throw e; });
   return objetosci[w];
@@ -36,6 +43,17 @@ function bezRuchu(O) {
   return stale;
 }
 export function mapaPlastra(w, O, p, mm, prawa, vol) {
+  if (w === POROWNANIE) {
+    // każde pole bierze etykietę z mapy tego obrazu, który na nim stoi
+    const [a, b] = PARA.map((q) => mapaPlastra(q, O, p, mm, prawa, vol)), k = O.krok;
+    const m = { klucz: '', W: a.W, H: a.H, i: b.i.slice(), h: b.h.slice(), szklo: b.szklo.slice() };
+    const x0 = O.poczatek[0], yT = O.poczatek[1] + (O.wymiar[1] - 1) * k;
+    for (let r = 0; r < a.H; r++) for (let c = 0; c < a.W; c++) {
+      if (!pierwszy(p, p === 'czolowy' ? x0 + c * k : yT - (p === 'poziomy' ? r : c) * k)) continue;
+      const i = r * a.W + c; m.i[i] = a.i[i]; m.h[i] = a.h[i]; m.szklo[i] = a.szklo[i];
+    }
+    return m;
+  }
   const klucz = w + p + mm + !!prawa, jest = ostatniaMapa.find((m) => m.klucz === klucz);
   if (jest) return jest;
   const [NX, NY, NZ] = O.wymiar, k = O.krok, { v, f, n: [VX, VY, VZ] } = WID[w], NV = VX * VY * VZ;
@@ -63,7 +81,7 @@ export function mapaPlastra(w, O, p, mm, prawa, vol) {
     const mx = (O.poczatek[0] + x * k) * (h ? -1 : 1), vx = Math.floor((mx - ax) / kv), vy = Math.floor((O.poczatek[1] + y * k - ay) / kv), vz = Math.floor((O.poczatek[2] + z * k - az) / kv);
     m.szklo[i] = v[NV + (Math.min(VY - 1, vy) * VZ + Math.min(VZ - 1, vz)) * VX + Math.max(0, Math.min(VX - 1, vx))] < 110 ? 1 : 0;
   }
-  ostatniaMapa = [m, ...ostatniaMapa].slice(0, 9);
+  ostatniaMapa = [m, ...ostatniaMapa].slice(0, 24);
   return m;
 }
 export const zMapy = (vol, O, pole, m) => { const f = pole * O.wymiar[0] * O.wymiar[1] * O.wymiar[2], v = new Uint8Array(m.i.length); for (let i = 0; i < v.length; i++) v[i] = vol[f + m.i[i]]; return { W: m.W, H: m.H, v }; };

@@ -11,13 +11,14 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { rozpakuj } from './zgodnosc.js';
-import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy } from './tkanka.js';
+import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, pierwszy } from './tkanka.js';
+import { krawedz, materialPary } from './krawedz.js';
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
 const ZLOTE = '#f0c060'; // zaznaczony obszar
-const TKANKOWY = { anatomia: '#6b5a5b', mri: '#56534e' }; // powierzchnia w widokach Anatomia i MRI
+const TKANKOWY = { anatomia: '#6b5a5b', mri: '#56534e', porownanie: '#605654' }; // powierzchnia w widokach Anatomia i MRI, a w Porównaniu ton między nimi
 
 async function gz(url) {
   const r = await fetch(url);
@@ -474,7 +475,7 @@ export async function mozg3d(el) {
     return MASKA_HWM;
   }
   const widok = () => siatka.dataset.widok || '';
-  function obraz(p, mm, id) {
+  function obraz(p, mm, id, tk = widok()) {
     const T = plaster(vol, O, 0, p, mm), B = plaster(vol, O, 1, p, mm), A = plaster(vol, O, 2, p, mm), Y = plaster(vol, O, 3, p, mm);
     // ściana przy linii środkowej bierze parcele półkuli, którą cięcie zostawia: cięcie od lewej zostawia prawą (przegląd 2026-12-15)
     const PAR = D ? plasterParcel(D, O, p, mm, id === 'x0' ? 1 : id === 'x1' ? 0 : undefined).v.slice() : null;
@@ -560,7 +561,6 @@ export async function mozg3d(el) {
     let c0 = T.W, c1 = -1, r0 = T.H, r1 = -1;
     for (let i = 0; i < T.v.length; i++) if (A.v[i] || Y.v[i]) { const x = i % T.W, y = (i / T.W) | 0; if (x < c0) c0 = x; if (x > c1) c1 = x; if (y < r0) r0 = y; if (y > r1) r1 = y; }
     plastry[id].bb = c1 < 0 ? null : [Math.max(0, c0 - 1) / T.W, Math.min(T.W, c1 + 2) / T.W, 1 - Math.min(T.H, r1 + 2) / T.H, 1 - Math.max(0, r0 - 1) / T.H];
-    const tk = widok();
     if (tk) {
       // brzeg ściany zostaje brzegiem mózgu Atlasu, a etykiety, obrys i wskazanie idą na własną anatomię obrazu, jak w płaskich przekrojach
       const mapa = mapaPlastra(tk, O, p, mm, id === 'x0', vol), B2 = zMapy(vol, O, 1, mapa), A2 = zMapy(vol, O, 2, mapa), Y2 = zMapy(vol, O, 3, mapa), P2 = D ? parceleZMapy(D, indeks, mapa) : null;
@@ -653,7 +653,7 @@ export async function mozg3d(el) {
     }
     mg.putImageData(im, 0, 0);
     g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, W * S, H * S);
-    const o = obrazTkanki(tk, p, mm, id, () => { if (widok() === tk) { postawLico(id[0], Number(id[1]), true); rysuj(); } }, id === 'x0');
+    const o = obrazTkanki(tk, p, mm, id + tk, () => { if (widok() === tk || widok() === POROWNANIE) { postawLico(id[0], Number(id[1]), true); rysuj(); } }, id === 'x0');
     if (o) {
       const warstwa = document.createElement('canvas'); warstwa.width = W * S; warstwa.height = H * S;
       const h = warstwa.getContext('2d'), ram = ramaTkanki(tk, p, O);
@@ -689,13 +689,18 @@ export async function mozg3d(el) {
     const L = lico[id];
     if (!L) return;
     scene.remove(L.m, L.r); L.m.geometry.dispose(); L.m.material.dispose(); L.r.geometry.dispose();
-    if (zTeksturą) { L.tx.dispose(); delete lico[id]; }
+    if (zTeksturą) { L.tx.dispose(); if (L.tx2) L.tx2.dispose(); delete lico[id]; }
   };
   function postawLico(os, j, sila) {
     const id = os + j, v = P[os][j], L = lico[id];
     if (!tnie(os, j)) { usunLico(id, true); return; }
     const nowa = !L || sila || Math.abs(L.mm - v) > 0.01;
-    const tx = nowa ? obraz(PRZEKROJ[os], v, id) : L.tx;
+    // w Porównaniu ściana ma dwa obrazy, każdy ze swoimi etykietami i obrysem; `przed` trzyma etykiety pierwszego
+    const para = widok() === POROWNANIE;
+    let tx, tx2 = null;
+    if (!nowa) ({ tx, tx2 } = L);
+    else if (para) { tx = obraz(PRZEKROJ[os], v, id, PARA[0]); const przed = plastry[id]; tx2 = obraz(PRZEKROJ[os], v, id, PARA[1]); plastry[id].przed = przed; }
+    else tx = obraz(PRZEKROJ[os], v, id);
     if (L) { usunLico(id, nowa); }
     let xa = Math.max(P.x[0], x0), xb = Math.min(P.x[1], x0 + Wmm), ya = Math.max(P.y[0], yBot), yb = Math.min(P.y[1], yTop), za = Math.max(P.z[0], zBot), zb = Math.min(P.z[1], zTop);
     const bb = plastry[id] && plastry[id].bb, Dy = yTop - yBot, Dz = zTop - zBot;
@@ -706,7 +711,7 @@ export async function mozg3d(el) {
       if (os === 'z') { ya = Math.max(ya, yBot + v0 * Dy); yb = Math.min(yb, yBot + v1 * Dy); }
       else { za = Math.max(za, zBot + v0 * Dz); zb = Math.min(zb, zBot + v1 * Dz); }
     }
-    if (xa >= xb || ya >= yb || za >= zb) { if (nowa) tx.dispose(); delete lico[id]; return; }
+    if (xa >= xb || ya >= yb || za >= zb) { if (nowa) { tx.dispose(); if (tx2) tx2.dispose(); } delete lico[id]; return; }
     const ux = (x) => (x - x0) / Wmm, vy = (y) => (y - yBot) / (yTop - yBot), vz = (z) => (z - zBot) / (zTop - zBot), uy = (y) => (yTop - y) / (yTop - yBot);
     let Pp, U;
     // poziomy: obraz od przodu mózgu w tył; czołowy: od góry w dół; strzałkowy: od przodu w tył i od góry w dół, przód po lewej
@@ -717,15 +722,16 @@ export async function mozg3d(el) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
     g.setIndex([0, 1, 2, 0, 2, 3]);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    const m = new THREE.Mesh(g, tx2 ? materialPary(tx, tx2, os) : new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
     m.userData.id = id;
     const r = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)), ramka);
     scene.add(m, r);
-    lico[id] = { m, r, tx, mm: v };
+    lico[id] = { m, r, tx, tx2, mm: v, ramy: os === 'x' ? [[v, ya, za], [v, yb, zb]] : os === 'y' ? [[xa, v, za], [xb, v, zb]] : [[xa, ya, v], [xb, yb, v]] };
   }
 
   let czeka = 0;
-  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; renderer.render(scene, camera); }); };
+  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; renderer.render(scene, camera); ulozKraw(lico, widok() === POROWNANIE); }); };
+  const ulozKraw = krawedz({ el, scena, camera, siatka, rysuj });
   // widok startowy mieści mózg w ramce: odległość kamery liczona z szerokości i wysokości ramki, póki czytelnik nie ruszył mózgu
   let ruszony = false;
   controls.addEventListener('start', () => { ruszony = true; });
@@ -1148,8 +1154,9 @@ export async function mozg3d(el) {
         for (const i of [f.a, f.b, f.c]) { const d = (pos[i * 3] - h.point.x) ** 2 + (pos[i * 3 + 1] - h.point.y) ** 2 + (pos[i * 3 + 2] - h.point.z) ** 2; if (d < bd) { bd = d; best = i; } }
         return [allen[best], yeo[best], vpar && vpar[best] >= 0 ? vpar[best] + 1 : 0];
       }
-      const pl = plastry[h.object.userData.id];
+      let pl = plastry[h.object.userData.id];
       if (!pl || !h.uv) continue;
+      if (pl.przed && widok() === POROWNANIE) { const os = h.object.userData.id[0]; if (pierwszy(PRZEKROJ[os], os === 'y' ? h.point.x : h.point.y)) pl = pl.przed; }
       const c = Math.min(pl.T.W - 1, Math.floor(h.uv.x * pl.T.W)), rr = Math.min(pl.T.H - 1, Math.floor((1 - h.uv.y) * pl.T.H)), i = rr * pl.T.W + c;
       // poza tkanką ściana jest przezroczysta, ale komora ją zamyka: wskazanie w komorze nie sięga ściany komory za nią
       if (RODZAJ[pl.A.v[i]] === 'komora') return [pl.A.v[i], 0, 0];

@@ -128,8 +128,9 @@
 :root:root .at-panel[hidden]{display:none}
 :root:root .at-widoki.at-tel .at-panel>*{position:relative;inset:auto;transform:none;height:42px}
 :root:root .at-panel .at-widok{flex:1 1 auto;max-width:calc(100% - 50px)}
-:root:root .at-panel .at-widok button{flex:1 1 auto;font-size:14px;padding:0 6px}
-:root:root .at-widoki.at-tel .at-panel .at-widok-opis{position:absolute;left:0;top:calc(100% + 6px);transform:none;font-size:13px}
+/* cztery słowa mieszczą się obok pełnego ekranu do 320 px, bo litery i odstępy maleją z szerokością (audyt 2026-12-26: przy 375 px *porównanie* wchodziło na przycisk) */
+:root:root .at-panel .at-widok button{flex:1 1 auto;font-size:clamp(11.5px,3.6vw,14px);padding:0 clamp(2px,calc((100vw - 304px) / 16),6px)}
+:root:root .at-widoki.at-tel .at-panel .at-widok-opis{position:absolute;left:0;top:calc(100% + 6px);transform:none;font-size:min(13px,3.8vw)}
 :root:root .at-panel:has(.at-widok-opis:not(:empty)) .at-widok{margin-bottom:22px}
 :root:root .at-panel .at-pelny-ekran{width:42px;flex:none}
 :root:root .at-panel .at-mozdzek,:root:root .at-panel .at-pien,:root:root .at-panel .at-interfejs,:root:root .at-panel .at-staly{font-size:13.5px;width:auto;flex:1 1 auto;justify-content:space-between;gap:6px;padding:0 7px 0 9px}

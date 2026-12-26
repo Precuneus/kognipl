@@ -53,7 +53,7 @@ export function ciecia(siatka) {
     const [c0, c1, l0, l1] = o.linie.children;
     // miejsce na przekroju: z w dół od góry ramki, x od lewej, y od przodu; każda gałka zaciemnia odcinek od swojego końca toru do siebie
     // skan w widoku MRI sięga po czaszkę, 14 mm za ramkę, więc cień odciętej części też
-    const Z = siatka.dataset.widok === 'mri' ? 14 : 0;
+    const Z = siatka.dataset.widok === 'mri' || siatka.dataset.widok === 'porownanie' ? 14 : 0;
     const m = o.os === 'z' ? (v) => Math.max(0, Math.min(H, zTop - v)) : (v) => Math.max(0, Math.min(W, o.os === 'x' ? v - x0 : yTop - v));
     const E = [m(o.a), m(o.b)], P = [m(mm(o, o.t[0])), m(mm(o, o.t[1]))], tnie = [o.t[0] > 0.0005, o.t[1] < 0.9995];
     [c0, c1].forEach((c, i) => { const zew = tnie[i] ? Z : 0, u = Math.min(E[i], P[i]) - (E[i] < P[i] ? zew : 0), d = Math.abs(E[i] - P[i]) + zew; if (o.os === 'z') ust(c, -Z, u, W + 2 * Z, d); else ust(c, u, -Z, d, H + 2 * Z); });

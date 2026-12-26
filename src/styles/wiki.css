@@ -49,7 +49,16 @@
    szerokość bez odstępów jak 0,30887, 0,30887 i 0,38226. Czołowy i poziomy pokazują obie półkule (*I'd like the view on the both
    hemispheres on the sections*). */
 .wk-do-atlasu{margin:14px 0 0;font-size:14px}
-.wk-do-atlasu a{color:var(--ink);text-decoration:underline dotted 1px;text-underline-offset:4px}
+.wk-do-atlasu a{--c:var(--ink)}
+/* drzwi: link, który prowadzi na inną stronę, ma jeden wygląd na karcie i w dymku (2026-12-26); kreskę i plamę dokłada `drzwi.js`, a klasa nazywa się `wrota`, bo `.drzwi` to już siatka w `rocznik.css`, płaskie,
+   bez poświaty, pod literami */
+.wrota{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:34px;box-sizing:border-box;padding:5px 15px;border-radius:2px;border:1px solid var(--c,#f0c060);color:var(--c,#f0c060);text-decoration:none;font-size:13.5px;letter-spacing:.02em}
+.wrota{border-color:color-mix(in srgb,var(--c,#f0c060) calc(100% - 60% * var(--widac,0)),transparent)}
+.wrota:hover{background:rgba(240,192,96,.08)}
+.wrota:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.wrota-plama{position:absolute;inset:-1px;z-index:-1;border-radius:2px;background:#ff5340;opacity:0;pointer-events:none}
+.wrota-kreska{position:absolute;inset:-1px;z-index:1;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;opacity:0;pointer-events:none}
+.wrota-kreska rect{fill:none;stroke:#5f8fff;stroke-width:4}
 /* przekroje z objętości: linie z szablonu */
 .wk-linie-zywe{fill:none;stroke:#e2ddd4;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.55}
 .wk-kody .wk-kod-yeo{color:#b3ab9e}
@@ -256,7 +265,7 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 @media (max-width:999px){.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete,.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-kol{margin-top:14px}.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
 @media (max-width:999px){.at-widoki.at-pelny{padding:12px 20px 24px}.at-widoki.at-pelny > .at-glowny{flex-shrink:0}}
 /* wyłącznik pnia ma stałą szerokość, bo poniżej 1000 px stoi w środku rzędu trzech, a sąsiedzi liczą od niej swoje miejsca */
-.at-widoki{--pien-w:88px;--staly-w:136px}
+.at-widoki{--pien-w:94px;--staly-w:136px}
 .at-pien{width:var(--pien-w);box-sizing:border-box;justify-content:space-between}
 .at-staly{width:var(--staly-w);box-sizing:border-box;justify-content:space-between}
 /* w Sieciach i Płatach nie ma listy, z której wybór ruszałby widok, więc stały widok trzyma miejsce niewidoczny (przegląd 2026-12-13) */
@@ -350,6 +359,12 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 .at-widok button:focus-visible{outline:2px solid #f0c060;outline-offset:1px}
 /* opis obrazu stoi za przełącznikiem i niczego nie zasłania */
 .at-widok-opis{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:italic 400 12.5px/1.2 Brygada,serif;color:#b3ab9e;pointer-events:none}
+/* drugi wiersz opisu: czego krawędź w Porównaniu nie rozstrzyga; poniżej 1200 px nie ma na niego miejsca między przełącznikiem a kolumną
+   przekrojów, a na telefonie odsuwałby wyłączniki pod sobą, więc to samo zdanie stoi tam tylko w drobnym druku */
+.at-widok-opis[data-uwaga]:not([data-uwaga=""])::after{content:attr(data-uwaga);display:block;margin-top:3px;font-style:normal}
+@media (min-width:1200px){.at-glowny:not(.at-bez-3d) .at-widok-opis[data-uwaga]:not([data-uwaga=""]){white-space:normal;width:max-content;max-width:min(580px,calc(100vw - 860px))}}
+@media (max-width:1199px){.at-widok-opis[data-uwaga]::after{display:none!important}}
+.at-widoki.at-pelny .at-widok-opis[data-uwaga]::after{display:none!important}
 .at-widok button[aria-busy]{color:#b3a274}
 .at-widok button:focus-visible::after{opacity:1}
 @media (min-width:1000px){.at-glowny:not(.at-bez-3d) .at-widok{left:0;top:0}}
@@ -357,6 +372,22 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 /* poniżej 1000 px róg okna zajmują nazwa *lewa* i górny tor, więc przełącznik ma swój rząd nad oknem */
 @media (max-width:999px){.at-glowny:not(.at-bez-3d) .at-3d{margin-top:44px}.at-glowny:not(.at-bez-3d) .at-widok{top:-42px}}
 @media (max-width:720px){.at-glowny:not(.at-bez-3d) .at-3d{margin-top:66px}.at-glowny:not(.at-bez-3d) .at-widok{left:20px;top:-64px}.at-glowny:not(.at-bez-3d) .at-widok-opis{left:0;top:calc(100% + 6px);transform:none}}
+/* Porównanie: krawędź między dwoma obrazami na ścianie cięcia (`krawedz.js`). Uchwyt jest pusty w środku, bo pełne złote kółka tną mózg,
+   a ten niczego nie odcina; nazwy obrazów stoją w dolnych rogach ściany, poza mózgiem */
+.at-kraw{position:absolute;inset:0;z-index:2;pointer-events:none}
+.at-kraw[hidden]{display:none}
+.at-kraw>*{position:absolute;left:0;top:0}
+.at-kraw-pas{width:16px;transform-origin:0 0;cursor:grab;pointer-events:auto;touch-action:none}
+.at-kraw-g{width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%;border:1.5px solid #f0c060;background:rgba(14,13,11,.88);color:#f0c060;cursor:grab;pointer-events:auto;touch-action:none}
+.at-kraw-g svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.at-kraw-g::before{content:'';position:absolute;inset:-9px;border-radius:50%}
+.at-kraw-g:focus-visible{outline:2px solid #f0c060;outline-offset:3px}
+.at-kraw-ruch .at-kraw-pas,.at-kraw-ruch .at-kraw-g{cursor:grabbing}
+.at-kraw-n{white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.82);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px}
+@media (pointer:coarse){.at-kraw-pas{width:36px}}
+.at-glowny.at-bez-ui .at-kraw-pas,.at-glowny.at-bez-ui .at-kraw-g{visibility:hidden}
+/* bez WebGL nie ma ściany, na której krawędź mogłaby stanąć */
+.at-3d.at-3d-brak [data-widok="porownanie"]{display:none}
 /* w pełnym ekranie opis stoi w rzędzie za przełącznikiem, a nie nad następnym przyciskiem */
 .at-widoki.at-pelny .at-przyciski .at-widok-opis{position:static;transform:none;align-self:center;padding:0 10px 0 8px}
 /* na telefonie rząd pełnego ekranu nie mieści opisu, a ↻ stoi zaraz za przełącznikiem */
@@ -444,7 +475,7 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
    przewija się pod nagłówkiem, a przełącznik należy do niego */
 .wk-anim{position:absolute;right:calc(8vw - 10px);top:32px;z-index:20;display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(0,0,0,.55);border:0;border-radius:2px;cursor:pointer;font-family:Brygada,serif;font-weight:300;font-size:14px;letter-spacing:.04em;color:#b3aa9b}
 .wk-anim:hover{color:#ece6da}
-.wk-anim-tor,.at-wl-tor{position:relative;display:block;width:34px;height:18px;box-sizing:border-box;border:1px solid rgba(240,192,96,.55);border-radius:9px;transition:background .2s ease}
+.wk-anim-tor,.at-wl-tor{position:relative;display:block;flex:none;width:34px;height:18px;box-sizing:border-box;border:1px solid rgba(240,192,96,.55);border-radius:9px;transition:background .2s ease}
 .wk-anim-tor::after,.at-wl-tor::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#6e675c;transition:transform .2s ease,background .2s ease}
 .wk-anim[aria-checked="true"] .wk-anim-tor{background:rgba(240,192,96,.16)}
 .wk-anim[aria-checked="true"] .wk-anim-tor::after{transform:translateX(16px);background:#f0c060}

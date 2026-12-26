@@ -10,7 +10,7 @@
     <button type="button" class="td-x" aria-label="Zamknij">×</button>
     <p class="td-t"></p>
     <p class="td-p"></p>
-    <p class="td-cta"><a class="td-a" href="#">Otwórz kartę</a></p>
+    <p class="td-cta"><a class="td-a wrota" href="#">Otwórz kartę</a></p>
   </div>
 </div>
 
@@ -26,11 +26,10 @@
   .td-t{margin:0 22px 6px 0;font-family:var(--font-display);font-size:21px;font-weight:500;line-height:1.15;color:var(--c,#f0c060)}
   .td-p{margin:0;font-size:14.5px;line-height:1.6;color:#e2ddd4}
   .td-cta{margin:12px 0 0;text-align:right}
-  .td-a{display:inline-flex;align-items:center;min-height:34px;padding:5px 15px;border-radius:2px;border:1px solid var(--c,#f0c060);color:var(--c,#f0c060);text-decoration:none;font-size:13.5px;letter-spacing:.02em}
-  .td-a:hover{background:rgba(240,192,96,.08)}
 </style>
 
 <script>
+  import '../karty/drzwi.js';
   const W = document.querySelector('.td-w') as HTMLElement, B = W.querySelector('.td') as HTMLElement;
   const T = B.querySelector('.td-t') as HTMLElement, P = B.querySelector('.td-p') as HTMLElement, A = B.querySelector('.td-a') as HTMLAnchorElement;
   let OD: HTMLElement | null = null;

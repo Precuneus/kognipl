@@ -81,7 +81,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
         <h1>{k.h}</h1>
         {rodz.length > 0 && <p class="wk-rodziny">{rodz.map((r, i) => [i ? ' · ' : '', rodzinaUrl(r, k) ? <a href={rodzinaUrl(r, k)} style={'color:' + rodzinaKol(r)}>{r}</a> : r])}</p>}
         {/* karta, którą Atlas zaznacza, ma na telefonie link do Atlasu u góry, bo jej panel sieci stoi tam dopiero po całym opisie (przegląd 2026-12-01) */}
-        {k.atlas && <p class="wk-do-atlasu wk-do-atlasu-gora"><a href={doAtlasu}>Zobacz w atlasie</a></p>}
+        {k.atlas && <p class="wk-do-atlasu wk-do-atlasu-gora"><a class="wrota" href={doAtlasu}>Zobacz w atlasie</a></p>}
       </section>
       <section aria-label="Opis" class="wk-box wk-opis">
         <h2>Opis</h2>
@@ -121,7 +121,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
             </dl>
           </Fragment>
         ) : <p class="wk-p">{k.nw}</p>}
-        <p class={'wk-do-atlasu' + (k.atlas ? ' wk-do-atlasu-dol' : '')}><a href={doAtlasu}>{k.atlas || nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>
+        <p class={'wk-do-atlasu' + (k.atlas ? ' wk-do-atlasu-dol' : '')}><a class="wrota" href={doAtlasu}>{k.atlas || nets.length ? 'Zobacz w atlasie' : 'Atlas mózgu'}</a></p>
       </section>
       )}
       {kinds.length > 0 && (
