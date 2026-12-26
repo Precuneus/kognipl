@@ -39,6 +39,8 @@ const NETCARD = Object.fromEntries(Object.entries(NETN).map(([k, v]) => [k, v.ch
 const blocks = (body) => strip(body).trim().split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
   .map((b) => {
     const f = /^!\[\[([^\]]+?)\.svg\]\]$/.exec(b); if (f) return { fig: f[1] };
+    // śródtytuł długiej karty: wiersz ### Tytuł, jedno albo dwa słowa nad akapitami jednego tematu (2026-12-26)
+    const na = /^###\s+(.+)$/.exec(b); if (na) return { h: na[1].trim() };
     // akapit kursu: wywołanie Obsidiana > [!kurs], na stronie oświetlony snopem Iskry (jego wybór A, 2026-11-09)
     const ku = /^>\s*\[!kurs\][^\n]*\n?/.exec(b);
     if (ku) return { t: b.slice(ku[0].length).replace(/^>\s?/gm, '').replace(/\s*\n\s*/g, ' ').trim(), kurs: true };

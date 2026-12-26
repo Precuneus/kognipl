@@ -21,3 +21,7 @@
   .at-3d .at-mozdzek:focus-visible,.at-3d .at-pien:focus-visible,.at-3d .at-interfejs:focus-visible,.at-3d .at-staly:focus-visible,.at-3d .at-3d-start:focus-visible,.at-3d .at-pelny-ekran:focus-visible{z-index:9}
   .at-3d .at-podpis,.at-3d .at-3d-start::after,.at-3d .at-pelny-ekran::after{background:#0e0d0b}
 }
+
+/* Safari rysuje listę sieci i listę płatów własnym szarym przyciskiem, niższym od sąsiadów, więc lista ma tu swój wygląd i strzałkę w każdej przeglądarce
+   (sprawdzone w silniku Safari 2026-12-26) */
+:root:root .at-lista select{-webkit-appearance:none;appearance:none;padding-right:32px;background:#16140f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e2ddd4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/10px 6px}

@@ -180,6 +180,7 @@ export async function ziarno() {
     f();
     if ((caly || przed === samo || przed === otwarte) && terazPudlo() !== przed) samo = terazPudlo();
   };
+  const zdejmijSamo = () => { if (samo && terazPudlo() === samo) mozg.dispatchEvent(new CustomEvent('atlas-start')); samo = ''; };
   const widoki = [];
   // widok (jego słowa, 2026-12-22: *default / anatomical / mri*): '' to rysunek Atlasu, `anatomia` i `mri` podkładają pod te same cięcia
   // tkankę albo skan (`tkanka.js`). Tryb mówi, co zaznacza klik, a widok, na czym: w obu nowych widokach stoi sam obraz, a zaznaczenie
@@ -369,7 +370,8 @@ export async function ziarno() {
     return !v ? -1 : v <= 200 ? (h ? 0 : 200) + v - 1 : 400 + (h ? 0 : 7) + v - 201;
   }
   // wyłącznik *stały widok* (jego słowa, 2026-12-12: *choosing a different structure at the list will not change the view*): włączony,
-  // wybór z listy zapala obszar, a cięcia, przekroje i kamera zostają (`mozg3d.js` przełącza go)
+  // wybór z listy zapala obszar, a cięcia, przekroje i kamera zostają (`mozg3d.js` przełącza go). Od kiedy sieć i płat z listy obracają mózg,
+  // działa też w Sieciach i Płatach, więc włączony zostaje tam widoczny (2026-12-26)
   const stalyWidok = () => { const b = document.querySelector('.at-staly'); return !!b && b.getAttribute('aria-checked') === 'true'; };
   // wyłączony, sprowadza widok do bieżącego zaznaczenia, bo wybór, który zapalił się przy stałym widoku, nie ruszył cięć (przegląd
   // 2026-12-13: po wyłączeniu nic się nie działo, aż do ponownego wyboru z listy)
@@ -377,7 +379,9 @@ export async function ziarno() {
   if (przyciskStaly) przyciskStaly.addEventListener('click', () => {
     const tak = przyciskStaly.getAttribute('aria-checked') !== 'true';
     przyciskStaly.setAttribute('aria-checked', String(tak));
+    if (!tak) zdejmijSamo();
     if (tak || !wybor) return;
+    mozg.dispatchEvent(new CustomEvent('atlas-ku-wyborowi'));
     if (wybor.typ === 'obszar') doObszaru(wybor.n);
     else if (wybor.typ === 'parcela') doParceli(wybor.k);
   });
@@ -971,7 +975,7 @@ export async function ziarno() {
     tryb = t;
     przyciski.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tryb === t)));
     // stały widok działa tylko przy liście obszarów (Obszary, Połączenia)
-    const stT = document.querySelector('.at-staly'); if (stT) stT.toggleAttribute('data-bez-listy', t !== 'obszary' && t !== 'polaczenia');
+    const stT = document.querySelector('.at-staly'); if (stT) stT.toggleAttribute('data-bez-listy', t !== 'obszary' && t !== 'polaczenia' && !stalyWidok());
     // menu trybów nazywa tryb na swoim przycisku (2026-12-13)
     const nzT = document.querySelector('.at-tryb .sceny-nazwa'), pT = przyciski.find((b) => b.dataset.tryb === t);
     if (nzT && pT) nzT.textContent = pT.textContent;
@@ -1003,7 +1007,7 @@ export async function ziarno() {
     // stan zostaje też na siatce, żeby mózg w 3D, który wczytuje się dłużej, zaczął od bieżącego zaznaczenia
     if (ATLAS) {
       const nazwa = !w ? '' : w.typ === 'obszar' ? REG[w.n - 1][0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? nazwaParceli(w.k) : w.kody.join(' · ');
-      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik' };
+      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik', stoi: (skad === 'lista' || skad === 'tryb') && stalyWidok() };
       mozg.__stan = detail;
       mozg.dispatchEvent(new CustomEvent('atlas-wybor', { detail }));
     }
@@ -1067,12 +1071,12 @@ export async function ziarno() {
     function pokazPrzyklad() {
       if (tryb === 'obszary') {
         const n = REG.findIndex((r) => r[0] === PRZYKLAD_OBSZAR) + 1;
-        if (n && vol) { wybierz({ typ: 'obszar', n }, true, 'przyklad'); doObszaru(n); }
+        if (n && vol) { wybierz({ typ: 'obszar', n }, true, 'tryb'); if (!stalyWidok()) doObszaru(n); }
       } else if (tryb === 'polaczenia') {
         zPolaczeniami().then((d) => {
           const n = REG.findIndex((r) => r[0] === PRZYKLAD_PARCELA) + 1, k = d && n ? parcelaObszaru(d, n) : -1;
           if (k < 0 || wybor || tryb !== 'polaczenia') return;
-          wybierz({ typ: 'parcela', k }, true, 'przyklad'); doParceli(k);
+          wybierz({ typ: 'parcela', k }, true, 'tryb'); if (!stalyWidok()) doParceli(k);
         });
       }
     }
@@ -1229,9 +1233,9 @@ export async function ziarno() {
       wyniki.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (o) wez(Number(o.dataset.n)); });
       szukaj.addEventListener('blur', () => { otworz(false); szukaj.value = nazwaWSzukaniu(); });
     }
-    if (wybierajSiec) wybierajSiec.addEventListener('change', () => { const k = wybierajSiec.value; if (k !== 'wiele') wybierz(k ? { typ: 'siec', kody: [k] } : null); });
-    if (wybierajPlat) wybierajPlat.addEventListener('change', () => { const p = wybierajPlat.value; wybierz(p ? { typ: 'plat', p } : null); });
-    przyciski.forEach((b) => b.addEventListener('click', () => { if (b.dataset.tryb === tryb) return; ustawTryb(b.dataset.tryb); hotReg = 0; hotPlat = ''; wybierz(null); if (samo && terazPudlo() === samo) mozg.dispatchEvent(new CustomEvent('atlas-start')); samo = ''; pokazPrzyklad(); }));
+    if (wybierajSiec) wybierajSiec.addEventListener('change', () => { const k = wybierajSiec.value; if (k !== 'wiele') wybierz(k ? { typ: 'siec', kody: [k] } : null, false, 'lista'); });
+    if (wybierajPlat) wybierajPlat.addEventListener('change', () => { const p = wybierajPlat.value; wybierz(p ? { typ: 'plat', p } : null, false, 'lista'); });
+    przyciski.forEach((b) => b.addEventListener('click', () => { if (b.dataset.tryb === tryb) return; ustawTryb(b.dataset.tryb); hotReg = 0; hotPlat = ''; wybierz(null, false, 'tryb'); if (!stalyWidok()) zdejmijSamo(); pokazPrzyklad(); }));
   }
   rysujWszystko();
   if ('ResizeObserver' in window) {

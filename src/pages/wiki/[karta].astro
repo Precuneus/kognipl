@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import KartaWiki from '../../components/KartaWiki.astro';
+import '../../styles/srodtytuly.css';
 import { KARTY } from '../../karty/data.js';
 export function getStaticPaths() {
   return KARTY.map((k) => ({ params: { karta: k.id }, props: { k } }));

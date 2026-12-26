@@ -1119,8 +1119,9 @@ export async function mozg3d(el) {
     zStanu(e.detail);
     if (stan.tryb !== byl || !e.detail.wybor) zamknij();
     wszystko();
-    if (!e.detail.klik) kuWyborowi(false);
+    if (!e.detail.klik && !e.detail.stoi) kuWyborowi(false);
   });
+  siatka.addEventListener('atlas-ku-wyborowi', () => kuWyborowi(false));
   // gałka się rusza: płaszczyzny od razu, ściany raz na klatkę
   let licaCzeka = 0;
   siatka.addEventListener('atlas-pudlo', (e) => {

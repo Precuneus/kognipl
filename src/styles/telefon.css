@@ -113,11 +113,12 @@
 :root:root .at-tel .at-glowny{gap:10px 16px}
 :root:root .at-tel .at-pasek{flex:0 0 100%;flex-wrap:wrap;min-width:0;max-width:100%;margin:0;min-height:0;gap:8px;position:relative;z-index:7}
 :root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
-:root:root .at-tel .at-tryb{flex:0 0 calc(38% - 4px)}
-:root:root .at-tel .at-pasek .at-lista{min-width:0;order:0;flex:0 0 calc(62% - 4px)}
+/* tryb ma jedną szerokość, w której mieści się najdłuższa nazwa, a lista bierze resztę rzędu (2026-12-26: w Połączeniach szukanie spadało pod tryb) */
+:root:root .at-tel .at-tryb{flex:0 0 auto;width:max(138px,calc(38% - 4px))}
+:root:root .at-tel .at-pasek .at-lista{min-width:0;order:0;flex:1 1 calc(100% - 8px - max(138px,38% - 4px))}
 :root:root .at-tel .at-lista select,:root:root .at-tel .at-szukaj input,:root:root .at-tel .at-tryb .sceny-btn{height:44px;min-height:44px;font-size:16px}
 :root:root .at-tel .at-pasek .at-lista select,:root:root .at-tel .at-szukaj input{width:100%}
-:root:root .at-tel .at-lista select{padding:0 10px}
+:root:root .at-tel .at-lista select{padding:0 30px 0 10px;text-overflow:ellipsis}
 :root:root .at-tel #at-wyniki{left:auto;right:0;width:min(420px,calc(100vw - 40px));top:auto;bottom:calc(100% + 6px);max-height:min(320px,var(--at-nad,44svh))}
 :root:root .at-tel #at-wyniki [role="option"]{padding:11px 10px;font-size:15px}
 /* lista otwiera się w górę, nad mózg: pod nią stoi menu strony, a klawiatura zabiera dół ekranu */
@@ -256,7 +257,7 @@
 :root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok-opis{display:none}
 :root:root .at-tel .at-przypiete,:root:root .at-tel .at-kol{grid-column:1/-1}
 :root:root .at-tel .at-tryb .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
-:root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%}
+:root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%;width:auto}
 :root:root .at-tel .at-tryb .sceny-btn{width:100%}
 :root:root .at-tel #at-wyniki{width:286px;max-height:52svh}
 :root:root .at-widoki.at-tel.at-pelny .at-glowny .at-3d:not(.at-3d-brak){height:calc(100svh - 40px)}

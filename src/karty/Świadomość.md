@@ -34,17 +34,29 @@ stan: gotowa
 
 Świadomie przeżywasz tylko część swojego doświadczania. Zauważ język w swoich ustach. Był tam, zanim zaczęło się to zdanie. Tak samo możesz zauważyć oddech, zapach kawy albo wspomnienie wczorajszego dnia, ale nie wszystko naraz. Oddychasz i chodzisz także wtedy, gdy tego nie zauważasz.
 
+### Jeden proces
+
 Kto pyta, gdzie w mózgu jest świadomość, szuka jednego miejsca. W spójnej kognitywistyce doświadczanie to aktywność żywego ciała, od pojedynczej komórki po [[Sieci wielkoskalowe|sieci mózgu]]. Można więc pytać, która aktywność to które doświadczanie. Inne obszary mózgu są aktywne, kiedy patrzysz na czyjąś twarz (Pitcher i Ungerleider 2021)<!--[s:pitcher2021-mt-proposal-ffa-ventral]-->, a inne, kiedy wspominasz wczorajszy dzień (Benoit i Schacter 2015)<!--[s:benoit2015-core-network-joint-engagement]-->.
 
 W 1956 roku Ullin Place nazwał zdanie „świadomość to proces w mózgu” rozsądną hipotezą naukową (Place 1956)<!--[s:place1956-consciousness-brain-process]-->. Porównał je do zdania, że błyskawica to ruch ładunków elektrycznych. Spójna kognitywistyka zaczyna podobnie, od hipotezy, że doświadczanie i aktywność żywego ciała to jeden proces. Znasz go od środka, a inni mierzą go z zewnątrz. Zgodnie z brzytwą Ockhama jeden proces wystarczy, dopóki nic nie wymaga drugiego.
 
+### Trudny problem
+
 Według Davida Chalmersa najtrudniejsze pytanie może zostać nawet po wyjaśnieniu wszystkich funkcji poznawczych (Chalmers 1995)<!--[s:chalmers1995-hard-problem-experience]-->. Nauka może wyjaśnić, jak mózg odróżnia bodźce, kieruje uwagą i steruje zachowaniem. Te problemy Chalmers nazywa łatwymi, choć daje na nie badaczkom i badaczom sto albo dwieście lat. Trudny problem świadomości (ang. hard problem of consciousness) to pytanie, dlaczego temu wszystkiemu towarzyszy przeżywanie. Słowo „towarzyszy” zakłada jednak dwa procesy. W spójnej kognitywistyce jest jeden, więc trudny problem zamienia się w pytanie, które już znasz. Która aktywność to które doświadczanie?
+
+### Teorie
 
 Inne teorie pytają, jaki musi być układ, żeby mógł być świadomy. Teoria zintegrowanej informacji (ang. integrated information theory) wychodzi od własności samego przeżywania i pyta, jak musi być zbudowany układ fizyczny, który je ma (Albantakis i in. 2023)<!--[s:albantakis2023-axioms-as-substrate-postulates]-->. Teoretycznie można tak zbadać każdy układ, także nieożywiony. Według teorii wyższego rzędu (ang. higher-order theories) samo przetworzenie bodźca nie wystarcza (Brown, Lau i LeDoux 2019)<!--[s:brown2019-hot-higher-order-required]-->. Mózg musi jeszcze w jakiś sposób monitorować własny stan.
 
+### Brak reakcji
+
 Osoba, która nie reaguje, może być świadoma. Pod wpływem ketaminy, leku znieczulającego, ochotnicy nie reagowali na polecenia, ale po przebudzeniu opowiadali [[Anestezja ogólna|długie, żywe sny]] (Sarasso i in. 2015)<!--[s:sarasso2015-ketamine-dreams-complexity]-->. W innym badaniu 241 osób z zaburzeniami świadomości nie reagowało na polecenia żadnym ruchem. [[Ukryta świadomość|Aktywność mózgu]] co czwartej z nich pokazywała jednak, że wykonuje zadanie (Bodien i in. 2024)<!--[s:bodien2024-cmd-one-in-four]-->. Badacze szukają więc miary, która obejdzie się bez ruchu i bez słów. Adenauer Casali i współpracownicy pobudzali korę impulsem magnetycznym i mierzyli złożoność jej odpowiedzi. Ta miara odróżniała u każdej osoby z osobna czuwanie od snu poza fazą REM (ang. rapid eye movement) i od znieczulenia propofolem, ksenonem albo midazolamem (Casali i in. 2013)<!--[s:casali2013-pci-indexes-consciousness-level]-->.
 
+### Inne organizmy
+
 Czy zwierzęta są świadome? W nowojorskiej deklaracji z 2024 roku badaczki i badacze napisali, że są mocne naukowe podstawy, żeby przypisywać świadomość ptakom i ssakom innym niż człowiek (Andrews, Birch i Sebo 2024)<!--[s:nydeclaration2024-mammals-birds-vertebrates]-->. U wszystkich kręgowców i u wielu bezkręgowców, na przykład ośmiornic, krabów i owadów, uznali ją za co najmniej realnie możliwą. Doświadczanie zaczyna się w spójnej kognitywistyce jeszcze wcześniej, od pojedynczej komórki. Komórka żyje, więc jedne substancje ją przyciągają, a inne odpychają. Ma dzięki temu własną perspektywę i w tym ujęciu już doświadcza. Czy komórka jest przez to świadoma, zależy od definicji świadomości, a kto w jednym rozumowaniu przechodzi od jednej definicji do drugiej, popełnia [[Ekwiwokacja|ekwiwokację]].
+
+### Sztuczna inteligencja
 
 Nie wiadomo, czy [[Sztuczna inteligencja|sztuczna inteligencja]] może być świadoma. O osobie, która siedzi obok, też nie masz pewności. Zakładasz, że jest świadoma, bo ma żywe ciało podobne do Twojego i zachowuje się podobnie do Ciebie. Model językowy nauczył się mówić z ludzkich tekstów, więc jego „czuję” [[Test Turinga|niewiele mówi o tym, czy coś przeżywa]]. Dostatecznie złożona sztuczna sieć neuronowa być może mogłaby być świadoma. Trudno jednak powiedzieć, jaka złożoność wystarcza, jaką informację taka sieć musiałaby przetwarzać i w jaki sposób. Zostaje pytanie, które [[Jak to jest być nietoperzem|Nagel zadał o nietoperza]]. Jak to jest być sztuczną siecią neuronową?
 

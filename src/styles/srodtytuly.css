@@ -1,0 +1,5 @@
+/* śródtytuły w opisie długich kart (2026-12-26): krój nazw z panelu Materiały, więcej światła nad tytułem niż pod nim, bo należy do akapitu
+   pod sobą */
+.wk-h{margin:34px 0 0;font-family:Poltawski,serif;font-size:21px;font-weight:500;line-height:1.25;color:#e2ddd4}
+.wk-h+.wk-p{margin-top:8px}
+:root:root .wk-opis>.wk-h+.wk-p{margin-top:8px}
