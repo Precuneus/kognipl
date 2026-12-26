@@ -11,10 +11,18 @@ export const OBSZARY = O.obszary.map(([, pl, rodzaj, , plat]) => ({ nazwa: pl, p
 const grupy = [];
 for (const [, , , g, plat] of O.obszary) if (g && !NAZWY.includes(g) && !grupy.some((x) => x.nazwa === g)) grupy.push({ nazwa: g, plat, rodzaj: 'grupa' });
 OBSZARY.push(...grupy);
+// Zbiór: całość, którą nazywa karta, złożona ze struktur różnych grup Allena, więc jej części zostają też w swoich grupach (istota czarna
+// w śródmózgowiu). Jądra podstawy (audyt 2026-12-26: student nie mógł zaznaczyć ich razem): prążkowie z jądrem półleżącym, gałka blada,
+// jądro niskowzgórzowe i istota czarna, jak na karcie Drogi jąder podstawy; przedmurze nie należy do żadnej z tych dróg
+const ZBIORY_ = { 'jądra podstawy': ['jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'jądro półleżące', 'gałka blada', 'gałka blada brzuszna', 'jądro niskowzgórzowe', 'istota czarna'] };
+Object.keys(ZBIORY_).forEach((n) => OBSZARY.push({ nazwa: n, plat: '', rodzaj: 'grupa' }));
 const numer = (n) => OBSZARY.findIndex((o) => o.nazwa === n) + 1;
 export const JAK = [0].concat(OBSZARY.map((o, i) => (i < O.obszary.length && O.obszary[i][3] ? numer(O.obszary[i][3]) : 0)));
 // część leży w grupie, kiedy grupa stoi gdziekolwiek wyżej w łańcuchu JAK: części istoty czarnej z CIT168 leżą w istocie czarnej, a ta
 // w śródmózgowiu, ciało suteczkowate w okolicy suteczkowatej, a ta w podwzgórzu (2026-11-15)
-export const wGrupie = (J, a, g) => { for (let x = J[a], i = 0; x && i < 8; x = J[x], i++) if (x === g) return true; return false; };
+const wLancuchu = (J, a, g) => { for (let x = J[a], i = 0; x && i < 8; x = J[x], i++) if (x === g) return true; return false; };
+// numer zbioru → numery jego części, także dla skryptów Atlasu
+export const ZBIORY = Object.fromEntries(Object.entries(ZBIORY_).map(([n, xs]) => [numer(n), xs.map((x) => { if (!numer(x)) throw new Error('Zbiór ' + n + ': nieznany obszar ' + x); return numer(x); })]));
+export const wGrupie = (J, a, g) => wLancuchu(J, a, g) || !!(ZBIORY[g] && ZBIORY[g].some((x) => x === a || wLancuchu(J, a, x)));
 export const NAZWA_BIALEJ = 'istota biała przodomózgowia';
 export { numer as numerObszaru };

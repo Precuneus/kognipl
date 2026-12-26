@@ -10,8 +10,9 @@
 // zaznaczenia wiersz nazywa kartę przeglądu trybu, Sieci wielkoskalowe w trybie Sieci, Płaty mózgu w trybie Płaty i Obszary.
 import Base from '../../layouts/Base.astro';
 import '../../styles/wiki.css';
+import '../../styles/atlas-poprawki.css';
 import TerminDymek from '../../components/TerminDymek.astro';
-import { KARTY, NETN, INK, ATLAS, STRONY, netCard } from '../../karty/data.js';
+import { KARTY, NETN, INK, ATLAS, STRONY, netCard, card, segs } from '../../karty/data.js';
 import { KOLOR } from '../../karty/mozg.js';
 import { zywy, suwak, ciecie, DANE, OBJ, regiony, regionyAtlasu, kartySieci, listaObszarow, PLATY, PLAT_KOL } from '../../karty/widoki.js';
 export function getStaticPaths() {
@@ -23,10 +24,10 @@ const WSZYSTKIE = new Set(Object.keys(NETN));
 const karty = Object.fromEntries(Object.keys(NETN).map((n) => [n, netCard(n)]).filter(([, c]) => c).map(([n, c]) => [n, c.url]));
 // lista obszarów do wyboru klawiaturą i czytnikiem ekranu w trybie Obszary, w grupach według płata (audyt Atlasu, 2026-11-10: obszarów
 // nie dało się wybrać bez myszy); struktury pod korą i istota biała w osobnej grupie; struktury Allena i ich grupy (2026-11-11)
-const { REG, A2R, JAK, RODZAJ, NAZWY } = regionyAtlasu(regiony());
+const { REG, A2R, JAK, RODZAJ, NAZWY, ZBIORY } = regionyAtlasu(regiony());
 // przekroje z objętości: sieć Yeo w kolorze sieci strony, do której należy jej grupa (istotności i brzuszna uwagi: SN i VAN po równo,
 // s:uddin2019-group-combines-van-salience; skroniowo-ciemieniowa bez grupy, szara)
-const OBJETOSC = { krok: OBJ.krok, poczatek: OBJ.poczatek, wymiar: OBJ.wymiar, sieci: OBJ.sieci.map(([, pl, kody]) => [pl, kody]), A2R, JAK, RODZAJ, NAZWY, mozg: OBJ.mozg, url: '/images/mozg-widoki/objetosc.bin' };
+const OBJETOSC = { krok: OBJ.krok, poczatek: OBJ.poczatek, wymiar: OBJ.wymiar, sieci: OBJ.sieci.map(([, pl, kody]) => [pl, kody]), A2R, JAK, RODZAJ, NAZWY, ZBIORY, mozg: OBJ.mozg, url: '/images/mozg-widoki/objetosc.bin' };
 // lista sieci w trybie Sieci: klawiatura wybiera sieć tak jak klik, odkąd rysunek z boku z linkami sieci zszedł ze strony (2026-11-11)
 const sieciListy = DANE.kolejnosc.filter((n) => NETN[n]);
 // karty obszaru: karty, których miejsce leży w zaznaczonym obszarze, w kolorze swojej grupy
@@ -37,9 +38,21 @@ const grupy = listaObszarow(REG, kartyObszaru);
 // karty wiki po adresie: Atlas otwarty z karty wiki pokazuje link z powrotem do niej (jego słowa, 2026-11-10: *We will link them to the
 // atlas, and link back from atlas to the wiki*)
 const WIKI = Object.fromEntries(KARTY.filter((x) => x.url.startsWith('/wiki/')).map((x) => [x.url, x.h]));
+// zdanie przy zaznaczeniu: Atlas nazywa sieć albo płat i mówi, co wtedy robisz, słowami jej karty i tabeli na karcie Płaty mózgu (audyt
+// 2026-12-26: czterech z pięciu gości dostało nazwę bez znaczenia). Stoi w wierszu zaznaczenia, bo klik w Atlasie niczego nie otwiera (2026-11-10)
+const slowami = (t) => segs(t).map((x) => x.t).join('');
+const pierwsze = (t) => { const z = (/^[^.]+\./.exec(slowami(t)) || [''])[0]; return z.length > 60 ? z.replace(/, a .*$/, '.') : z; };
+const RAZEM = { VAN: 'Ta mapa pokazuje ją razem z siecią istotności.', SN: 'Ta mapa pokazuje ją razem z siecią brzuszną uwagi.' };
+const tabelaPlatow = ((card('Płaty mózgu') || { body: [] }).body.find((b) => b.tab) || { tab: { wiersze: [] } }).tab.wiersze;
+const OPISY = {
+  siec: Object.fromEntries(sieciListy.map((n) => { const w = netCard(n) && netCard(n).nets.find((x) => x[0] === n); return [n, [w ? pierwsze(w[1]) : '', RAZEM[n] || ''].filter(Boolean).join(' ')]; })),
+  // „modelujesz przestrzeń pojęciową” to opis spójnej kognitywistyki, który tabela objaśnia pod sobą, więc w wierszu Atlasu go nie ma
+  plat: Object.fromEntries(tabelaPlatow.map((w) => ['płat ' + slowami(w[0]), 'aktywny między innymi, kiedy ' + slowami(w[1]).replace(/, modelujesz .*$/, '')])),
+  obie: 'Ta mapa pokazuje obie sieci razem.',
+};
 const start = { tryb: s.tryb, siec: s.siec, obszar: s.obszar };
 // karty przeglądów i tytuły stron Atlasu: zaznaczenie z kartą nazywa ją w tytule, choć karta stoi w wiki (2026-12-01)
-const przeglad = (t) => { const x = ATLAS.find((a) => a.tryb === t && !a.siec && !a.obszar); return x && x.k ? [x.k.h, x.k.url] : null; };
+const przeglad = (t) => { const x = ATLAS.find((a) => a.tryb === t && !a.siec && !a.obszar); return x && x.k ? [x.k.ts, x.k.url] : null; };
 const PRZEGLAD = { sieci: przeglad('sieci'), platy: przeglad('platy') };
 const TYTULY = Object.fromEntries(ATLAS.map((a) => [a.sciezka, a.sciezka === '/atlas/' || !a.k ? 'Atlas mózgu 3D online · kogni.pl' : a.k.h + ' · Atlas mózgu · kogni.pl']));
 const glowna = s.sciezka === '/atlas/';
@@ -58,7 +71,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
         i pudełko tytułu zeszły ze strony (jego słowa, 2026-11-11: *remove the wiki>atlas and the atlas box from the top of the page - just
         taking place*) */}
     <a class="at-wroc" href="/wiki/" data-wiki={JSON.stringify(WIKI)} hidden><span aria-hidden="true">← </span><span></span></a>
-    <div class="at-grid wk-brain" data-ziarno data-atlas data-kolory={JSON.stringify(KOLOR)} data-kolejnosc={JSON.stringify(DANE.kolejnosc)} data-lit={[...WSZYSTKIE].join(',')} data-karty={JSON.stringify(karty)} data-nazwy={JSON.stringify(NETN)} data-wspolne={JSON.stringify(DANE.wspolne || [])} data-regiony={JSON.stringify(REG)} data-karty-sieci={JSON.stringify(kartySieci(KARTY))} data-przeglad={JSON.stringify(PRZEGLAD)} data-tytuly={JSON.stringify(TYTULY)} data-karty-obszaru={JSON.stringify(kartyObszaru)} data-strony={JSON.stringify(STRONY)} data-platy={JSON.stringify(PLAT_KOL)} data-start={JSON.stringify(start)} data-objetosc={JSON.stringify(OBJETOSC)} data-polaczenia="/images/mozg-widoki/polaczenia.bin">
+    <div class="at-grid wk-brain" data-ziarno data-atlas data-opisy={JSON.stringify(OPISY)} data-kolory={JSON.stringify(KOLOR)} data-kolejnosc={JSON.stringify(DANE.kolejnosc)} data-lit={[...WSZYSTKIE].join(',')} data-karty={JSON.stringify(karty)} data-nazwy={JSON.stringify(NETN)} data-wspolne={JSON.stringify(DANE.wspolne || [])} data-regiony={JSON.stringify(REG)} data-karty-sieci={JSON.stringify(kartySieci(KARTY))} data-przeglad={JSON.stringify(PRZEGLAD)} data-tytuly={JSON.stringify(TYTULY)} data-karty-obszaru={JSON.stringify(kartyObszaru)} data-strony={JSON.stringify(STRONY)} data-platy={JSON.stringify(PLAT_KOL)} data-start={JSON.stringify(start)} data-objetosc={JSON.stringify(OBJETOSC)} data-polaczenia="/images/mozg-widoki/polaczenia.bin">
       {/* tytułem strony jest nazwa pudełka mózgu (jego słowa, 2026-11-11: *Rename mozg to Atlas Mózgu*), w kroju etykiet pudełek; obok niej
           zaznaczenie z linkami, które stało nad tytułem (jego słowa, 2026-11-10: *list a region/network above the title*) */}
       {/* mózg nie stoi w pudełku (jego słowa, 2026-11-11: *do not box it*) */}
@@ -80,7 +93,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
           <div class="at-lista at-lista-off at-szukaj" data-tryb="obszary polaczenia">
             <label class="sr-only" for="at-szukaj">Szukaj obszaru</label>
             <input id="at-szukaj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="at-wyniki" autocomplete="off" spellcheck="false" placeholder="szukaj obszaru" data-lista={JSON.stringify(grupy)} />
-            <ul id="at-wyniki" role="listbox" aria-label="Obszary" hidden></ul>
+            <ul id="at-wyniki" tabindex="-1" role="listbox" aria-label="Obszary" hidden></ul>
           </div>
           {/* tryby w menu rozwijanym (jego słowa, 2026-12-13: *make the sieci, polaczenia, platy etc a dropdown menu*), jak menu scen Animacji:
               przycisk nazywa tryb złotem z ▾, lista trybów pod nim */}
@@ -125,6 +138,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
           </div>
           {/* przypięte struktury (jego notatki, 2026-11-15: *each with its own toggle*): zaznaczony obszar przypina się chipem, przypięty
               chip pokazuje i chowa bryłę, × odpina; na komputerze w rzędzie nad sceną za ↻ i móżdżkiem, na węższym ekranie pod mózgiem */}
+          <p class="at-brak" role="status" hidden></p>
           <div class="at-przypiete" role="group" aria-label="Przypięte struktury" hidden></div>
           <div class="at-kol">
             <div class="at-blok at-blok-z"><Fragment set:html={zywy('czolowy')} /></div>

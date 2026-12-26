@@ -146,6 +146,8 @@
 /* pełny ekran Atlasu, też na telefonie obróconym w jego trakcie: przyciski stoją w rzędzie, a rząd nie rozpycha ekranu */
 @media (max-width:999px){
 :root:root .at-tel.at-pelny .at-przyciski .at-widok{top:auto;left:auto}
+/* wszystkie cztery widoki naraz także na pełnym ekranie (audyt 2026-12-26: „porównanie” ucinał koniec rzędu) */
+:root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok button{font-size:12px;padding:0 4px}
 :root:root .at-tel.at-pelny .at-pasek{flex:0 0 100%;min-width:0;max-width:100%}
 :root:root .at-tel.at-pelny .at-przyciski{flex:0 0 100%;min-width:0}
 }
@@ -247,6 +249,11 @@
 :root:root .at-widoki.at-tel .at-glowny .at-3d:not(.at-3d-brak){grid-column:1;grid-row:1/3;height:calc(100svh - 62px);max-height:none;aspect-ratio:auto;margin:0}
 :root:root .at-tel .at-pasek{grid-column:2;grid-row:1;padding-top:8px}
 :root:root .at-tel .at-panel{grid-column:2;grid-row:2;align-content:start}
+/* panel ma tu stałe 286 px, a nie szerokość ekranu, więc cztery słowa biorą stałą wielkość (audyt 2026-12-26: *porównanie* zakrywało pełny ekran) */
+:root:root .at-tel .at-panel .at-widok button{font-size:11.5px;padding:0 2px}
+:root:root .at-widoki.at-tel .at-panel .at-widok-opis{font-size:11.5px}
+:root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok button{font-size:11.5px;padding:0 2px}
+:root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok-opis{display:none}
 :root:root .at-tel .at-przypiete,:root:root .at-tel .at-kol{grid-column:1/-1}
 :root:root .at-tel .at-tryb .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
 :root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%}

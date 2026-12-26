@@ -71,11 +71,17 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
 </head>
 <body class={klasa}>
 
+{/* pierwszy przystanek klawiatury: prosto do treści, za menu i paskiem ciasteczka (audyt 2026-12-26: dziesięć przystanków przed treścią,
+    a na 201 stronach brak głównego punktu orientacyjnego). Fokus przechodzi skryptem, bo # w adresie zmienia stan Atlasu i Story */}
+<a class="do-tresci" href="#tresc" onclick="var t=document.getElementById('tresc');if(t){t.focus();return false}">Przejdź do treści</a>
+
 <ZgodaLicznik />
 
 <RocznikHeader rocznik={rocznik} current={activePage} />
 
+<main id="tresc" tabindex="-1">
 <slot />
+</main>
 
 <ZdarzeniaLicznik />
 

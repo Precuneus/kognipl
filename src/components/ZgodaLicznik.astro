@@ -8,6 +8,8 @@
 
 {/* na telefonie ekran startowy i filmy liczą miejsce nad tym paskiem, więc po odpowiedzi dostają `resize`, tak samo jak
     wtedy, gdy pasek zmieni wysokość, bo pismo strony przyszło po jego pierwszym pomiarze */}
+{/* zgoda dana, choć przeglądarka nie wpuściła licznika (blokada reklam), zostaje jako „tak”, więc pasek nie pyta na każdej stronie; kiedy
+    licznik się wczyta, dostaje ją od razu, a „tak” znika, bo zgodę niesie już ciasteczko z terminem (audyt 2026-12-26) */}
 <script is:inline>
 (function () {
   var box = document.querySelector('.zgoda');
@@ -21,13 +23,14 @@
   function miejsce() { html.style.setProperty('--zgoda-h', box.offsetHeight + 'px'); }
   function pokaz() { box.hidden = false; html.classList.add('zgoda-widoczna'); miejsce(); }
   function schowaj() { var stal = !box.hidden; box.hidden = true; html.classList.remove('zgoda-widoczna'); if (stal && matchMedia('(max-width:760px)').matches) dispatchEvent(new Event('resize')); }
+  if (czytaj() === 'tak') { if (zgodaDana()) pisz(null); else paq(['rememberCookieConsentGiven', 9504]); }
   if (!zgodaDana() && !czytaj()) pokaz();
   addEventListener('resize', function () { if (!box.hidden) miejsce(); });
   if (window.ResizeObserver && matchMedia('(max-width:760px)').matches) { var wys = 0; new ResizeObserver(function () { if (box.hidden || box.offsetHeight === wys) return; wys = box.offsetHeight; dispatchEvent(new Event('resize')); }).observe(box); }
   box.addEventListener('click', function (e) {
     var b = e.target.closest('[data-zgoda]');
     if (!b) return;
-    if (b.dataset.zgoda === 'tak') { paq(['rememberCookieConsentGiven', 9504]); pisz(null); }
+    if (b.dataset.zgoda === 'tak') { paq(['rememberCookieConsentGiven', 9504]); pisz('tak'); }
     else { paq(['forgetCookieConsentGiven']); pisz('nie'); }
     schowaj();
   });

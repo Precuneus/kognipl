@@ -95,6 +95,17 @@ const defOf = (body) => {
   return (z[0].length < 150 && z[1] ? z[0] + z[1] : z[0]).trim();
 };
 ALL.forEach((k) => { k.def = defOf(k.body); });
+// Słowa „spójna kognitywistyka” prowadzą do karty Kognitywistyka, której pierwsze zdanie nazywa całą dziedzinę, więc ich dymek ma własną nazwę
+// i opis, słowami tej karty i kart dziedzin (audyt 2026-12-26: czterech z pięciu gości stanęło na tych słowach, a dymek objaśniał zwykłą kognitywistykę)
+const SPOJNA = { h: 'Spójna kognitywistyka', def: 'Spójna kognitywistyka to propozycja jednej nauki o doświadczaniu. Możesz je wyjaśniać naraz pojęciami, które powstały w różnych dziedzinach, na przykład w fizyce, biologii, psychologii i socjologii.' };
+const SPOJNEJ = /[Ss]pójn(?:a|ą|ej) kognitywisty\p{L}+/u;
+// karta, która nazywa spójną kognitywistykę tylko w wierszu sieci, dostaje tam link do tego samego dymka; znacznik @spójna nie liczy się jako
+// odnośnik karty, więc graf i „Linkują tutaj” zostają, jakie były
+ALL.filter((k) => k.h !== 'Kognitywistyka' && !k.body.some((b) => /\[\[Kognitywistyka\|[^\]]*pójn/.test(b.t || ''))).forEach((k) => {
+  const link = (t) => t.replace(SPOJNEJ, (m) => '{{@spójna|' + m + '}}');
+  const i = k.nets.findIndex(([, t]) => SPOJNEJ.test(t));
+  if (i >= 0) k.nets[i][1] = link(k.nets[i][1]);
+});
 // Karta dziedziny (Psychologia, Sztuczna inteligencja) stoi wśród kart, do których prowadzi: w krainie, w której leży ich najwięcej
 const poNazwie = {}; ALL.forEach((k) => { poNazwie[k.stem] = k; poNazwie[k.h] = k; });
 ALL.filter((k) => k.dziedzina).forEach((k) => {
@@ -122,7 +133,7 @@ export const netCard = (kod) => byName[NETCARD[kod]];
 // przekierowywał). Karta, którą Atlas zaznacza, karta każdej sieci, karta obszaru z listy obszarów i dwa przeglądy, Sieci wielkoskalowe
 // w trybie Sieci i Płaty mózgu w trybie Płaty, ma w Atlasie stronę ze swoim zaznaczeniem, bez karty; `atlas` karty niesie jej adres,
 // a karta w wiki prowadzi tam linkiem „Zobacz w atlasie”.
-export const KARTA_OBSZARU = { 'istota biała przodomózgowia': 'Istota szara i istota biała' };
+export const KARTA_OBSZARU = { 'istota biała przodomózgowia': 'Istota szara i istota biała', 'jądra podstawy': 'Drogi jąder podstawy' };
 export const kartaObszaru = (n) => byName[KARTA_OBSZARU[n] || n.charAt(0).toUpperCase() + n.slice(1)];
 export const ATLAS = [];
 const doAtlasu = (k, s) => { if (k) k.atlas = s; ATLAS.push({ k: k || null, ...s }); };
@@ -145,12 +156,16 @@ export function segs(t) {
   let last = 0, m;
   while ((m = re.exec(t))) {
     if (m.index > last) out.push({ t: t.slice(last, m.index) });
-    if (m[3]) {
+    if (m[3] === '@spójna') {
+      const k = byName.Kognitywistyka;
+      out.push(k ? { t: m[4], url: k.url, color: INK[k.kol], label: SPOJNA.h, def: SPOJNA.def } : { t: m[4] });
+    } else if (m[3]) {
       const fam = famOf[m[3]];
       out.push(fam !== undefined ? { t: m[4] || m[3], url: INDEKS + '#' + slugify(m[3]), color: INK[fam], label: m[3] } : { t: m[4] || m[3] });
     } else {
       const k = byName[m[1]];
-      out.push(k ? { t: m[2] || m[1], url: k.url, color: INK[k.kol], label: k.h, def: k.def } : { t: m[2] || m[1] });
+      const sp = k && k.h === 'Kognitywistyka' && SPOJNEJ.test(m[2] || '');
+      out.push(k ? { t: m[2] || m[1], url: k.url, color: INK[k.kol], label: sp ? SPOJNA.h : k.h, def: sp ? SPOJNA.def : k.def } : { t: m[2] || m[1] });
     }
     last = re.lastIndex;
   }

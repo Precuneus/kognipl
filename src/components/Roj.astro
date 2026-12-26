@@ -17,9 +17,9 @@ const WIKI = WIKI_ON ? '/wiki/' : '';
 const md = (t) => t.replace(/\{\{([^}|]+)(?:\|([^}]+))?\}\}/g, (_, w, k) => '<span class="iskra-cel' + (k ? ' ' + k : '') + '">' + w + '</span>');
 const T = {
   pytanie: 'Czym jest {{doświadczanie}}?',
-  akt: 'Doświadczanie jest {{aktywnością}} sieci mózgowych.',
+  akt: 'Doświadczanie jest {{aktywnością}} biologiczną.',
   // jego tekst pod nagłówkiem (2026-10-23), jak go napisał
-  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością {{sieci mózgowych|siedzi}}.'],
+  zatrzymaj: ['Zatrzymaj się chwilę na tym. Twoje doświadczanie „rzeczywistości” to doświadczanie aktywności swojego mózgu od wewnątrz. Widzisz, słyszysz, znasz... wnętrze swojej czaszki.', 'Cały Twój doświadczany świat jest aktywnością biologiczną, w tym aktywnością {{sieci mózgowych|siedzi}}.'],
   zmiany: 'Zmiany struktury mózgu (np. degeneracje, lezje, uszkodzenia) i zmiany funkcjonowania struktur między sobą (np. substancje psychoaktywne, uzależnienia, nauka, rozwój) zmieniają doświadczanie.',
   // odpowiedź jego słowami (2026-10-23); oczywiste literówki w jego tekstach poprawiamy sami i je wymieniamy (jego słowo, 2026-10-23)
   // jego zdania z 2026-12-05; dawny ekran „Znam tylko moje własne doświadczanie” wszedł w odpowiedź (jego słowo: *I folded one para*),
@@ -147,12 +147,12 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   + `<path class="linie" d="M27 116 C46 123 70 122 89 113 M47 121 C46 142 48 160 46 184"/><circle class="linie" cx="46.8" cy="146" r="2"/><circle class="linie" cx="47" cy="166" r="2"/>`
   + `<ellipse class="twarz" cx="39" cy="36" rx="7.5" ry="12" transform="rotate(-12 39 36)"/><ellipse class="linie" cx="42" cy="108" rx="5" ry="6.5" transform="rotate(-25 42 108)"/></svg>`;
 ---
-<Base title={title} activePage={story ? 'story' : ''} description={description} klasa="roj-strona">
+<Base title={title} activePage={story ? 'story' : ''} description={description} klasa={story ? 'roj-strona' : 'roj-strona roj-start'}>
 <!-- przełącznik animacji (jego słowo, 2026-10-22): wybór czytelnika wygrywa z ustawieniem systemu; klasa staje na html, zanim ruszy skrypt strony -->
 <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
 <canvas class="roj-plotno" aria-hidden="true"></canvas>
 <canvas class="roj-plotno roj-iskra" aria-hidden="true"></canvas>
-<main class="roj">
+<div class="roj">
   <!-- ekran startowy (jego słowo, 2026-10-23): nagłówek ten sam co na innych stronach, mózg pośrodku i klikalny; rój formuje z logo kreski do Story i od Story do Animacje, a do historii wchodzi się tylko nim -->
   <section class="roj-st start" data-k="start" aria-label="Start">
     <button type="button" class="roj-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
@@ -226,7 +226,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
     </div>
   </section>
   </Fragment>}
-</main>
+</div>
 <div class="roj-dymek-w" hidden>
   <span class="roj-dymek-b" aria-hidden="true"></span><span class="roj-dymek-b" aria-hidden="true"></span>
   <div class="roj-dymek" role="dialog" aria-labelledby="roj-dymek-t">
@@ -248,6 +248,11 @@ body.roj-strona{background:#000}
 @view-transition{navigation:auto}
 body.roj-strona .rocznik-head,body.roj-strona .site-footer{position:relative;z-index:1}
 body.roj-strona .site-footer::before{display:none}
+/* na stronie startowej stopka wjeżdża na mózg, który stoi w miejscu, więc ma własne tło, a przełącznik ruchu odjeżdża z nagłówkiem
+   (audyt 2026-12-26: przez adres i nazwisko prześwitywały kropki mózgu, a na małym telefonie nazwa sieci wchodziła pod przełącznik) */
+body.roj-start .site-footer{z-index:4}
+:root:root body.roj-start .site-footer::before{display:block;top:-60px;height:calc(100% + 60px);background:linear-gradient(to bottom,transparent 0,#000 60px)}
+:root:root body.roj-start .roj-anim{position:absolute;margin-top:calc(-1 * var(--hh,96px))}
 .roj-plotno{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
 .roj-plotno.roj-iskra{z-index:3}
 .roj{position:relative;z-index:1;--kosc:#ece6da;--mgla:#b3aa9b;--zloto:#f0c060}
@@ -3879,6 +3884,9 @@ function frame() {
 // do Cześć; w górę z Cześć wraca na ekran startowy. Blokada trzyma tylko pierwsze wejście: kto raz wszedł, wraca w dół tym samym ruchem,
 // którym wyszedł w górę, a ekran jedzie do Cześć jak po kliknięciu (jego, 2026-11-05: *I go back to the starting page and cannot scroll down*).
 // Póki nikt nie wszedł, reszta strony jest nieaktywna (inert), więc Tab nie wchodzi w tekst poza ekranem. Odświeżenie w środku strony i adres z # otwierają stronę bez blokady.
+// Strona startowa nie ma pod sobą historii (od 2026-12-05 stoi ona na własnej stronie), więc przewija się zwyczajnie do stopki. Blokada,
+// przejazd i dociąganie działają tylko na stronie historii (audyt 2026-12-26: stopka z nazwiskiem i Prywatnością była nieosiągalna).
+const HISTORIA = !!SEKCJE.czesc;
 const LAND_Y = () => SEKCJE.start.offsetHeight;
 const OSLONA = [...$('.roj').children, ...$$('.site-footer')].filter((e) => e !== SEKCJE.start) as HTMLElement[];
 let BLOK = false, WSZEDL = false, SCR: any = null, SCR_END = -1e9, NUDGE_T = -1e9;
@@ -3889,7 +3897,7 @@ function zaprzyj(on: boolean) {
 }
 { let y = 0; try { y = +(sessionStorage.getItem('kogni-anim-y') || 0); sessionStorage.removeItem('kogni-anim-y'); } catch (e) {} if (y > 2) { scrollTo(0, y); WSZEDL = true; } }
 if (location.hash) WSZEDL = true;
-if (scrollY < 3 && !location.hash) zaprzyj(true);
+if (HISTORIA && scrollY < 3 && !location.hash) zaprzyj(true);
 function nudgeStory() {
   const n = performance.now();
   if (CICHO || n - NUDGE_T < 1500) return;
@@ -3917,13 +3925,13 @@ function jedzDo(y: number) {
 const wolne = () => !SCR && performance.now() > SCR_END + 450;
 const wGore = () => scrollY > 3 && scrollY <= LAND_Y() + 3;
 addEventListener('wheel', (ev) => {
-  if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
+  if (!HISTORIA || ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
   if (BLOK) { ev.preventDefault(); if (ev.deltaY > 4) przypomnij(); return; }
   if (!wolne()) { ev.preventDefault(); return; }
   if (ev.deltaY < -4 && wGore()) { ev.preventDefault(); jedzDo(0); } else if (ev.deltaY > 4 && scrollY < 3) { ev.preventDefault(); logoTrzymaj(); jedzDo(LAND_Y()); }
 }, { passive: false });
 addEventListener('keydown', (ev) => {
-  if (ev.ctrlKey || ev.metaKey || ev.altKey || (ev.target as HTMLElement).closest('input,textarea,select,[contenteditable]')) return;
+  if (!HISTORIA || ev.ctrlKey || ev.metaKey || ev.altKey || (ev.target as HTMLElement).closest('input,textarea,select,[contenteditable]')) return;
   // spacja na przycisku go naciska, jak w każdym przycisku (audyt 2026-11-18: przyciski sieci na telefonie nie reagowały na spację)
   if (ev.key === ' ' && (ev.target as HTMLElement).closest('button')) return;
   const dol = ev.key === 'ArrowDown' || ev.key === 'PageDown' || ev.key === 'End' || (ev.key === ' ' && !ev.shiftKey);
@@ -3945,7 +3953,7 @@ function obracaj(x: number, y: number) {
 }
 addEventListener('pointerdown', (ev) => {
   OBROT.przeciagnal = false;
-  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek')) return;
+  if (ev.pointerType !== 'mouse' || ev.button !== 0 || (ev.target as HTMLElement).closest('a,button,.roj-dymek,.site-footer')) return;
   if (naSnopie(ev.clientX, ev.clientY)) { TUG.arm = { x: ev.clientX, y: ev.clientY }; return; }
   if (!naMozgu(ev.clientX, ev.clientY)) return;
   OBROT.drag = { x: ev.clientX, y: ev.clientY, t: performance.now(), ruch: 0 }; OBROT.vy = OBROT.vp = 0;
@@ -3955,7 +3963,7 @@ addEventListener('pointerup', () => { if (OBROT.drag) { OBROT.drag = null; docum
 let TY0 = 0, TX0 = 0, TGEST = false;
 addEventListener('touchstart', (ev) => {
   TY0 = ev.touches[0].clientY; TX0 = ev.touches[0].clientX; TGEST = false;
-  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek') && naMozgu(TX0, TY0);
+  OBROT.drag = null; OBROT.przeciagnal = false; OBROT.dotyk = ev.touches.length === 1 && !(ev.target as HTMLElement).closest('a,button,.roj-dymek,.site-footer') && naMozgu(TX0, TY0);
 }, { passive: true });
 addEventListener('touchend', () => { if (OBROT.drag) { OBROT.drag = null; kick(); } OBROT.dotyk = false; }, { passive: true });
 addEventListener('touchmove', (ev) => {
@@ -3965,6 +3973,7 @@ addEventListener('touchmove', (ev) => {
     if (!OBROT.drag && Math.abs(x - TX0) > 8 && Math.abs(x - TX0) > Math.abs(y - TY0)) { OBROT.drag = { x, y, t: performance.now(), ruch: 0 }; OBROT.vy = OBROT.vp = 0; }
     if (OBROT.drag) { ev.preventDefault(); obracaj(x, y); return; }
   }
+  if (!HISTORIA) return;
   const dy = TY0 - ev.touches[0].clientY;
   if (BLOK) { ev.preventDefault(); if (dy > 6) przypomnij(); return; }
   if (SCR || TGEST) { ev.preventDefault(); return; }
@@ -3976,7 +3985,7 @@ addEventListener('touchmove', (ev) => {
 // potem wraca na ekran startowy; gdy blokady nie ma, ekran w połowie drogi dociąga do bliższego z dwóch miejsc
 let CISZA: any = 0;
 addEventListener('scroll', () => {
-  if (SCR) return;
+  if (!HISTORIA || SCR) return;
   if (BLOK) { if (scrollY > 3) { if (performance.now() - T_START < 1500) zaprzyj(false); else scrollTo(0, 0); } return; }
   if (scrollY < 3) { zaprzyj(!WSZEDL); document.documentElement.classList.remove('roj-wchodzi'); return; }
   clearTimeout(CISZA);
@@ -4038,7 +4047,7 @@ addEventListener('click', (ev) => {
   const el = ev.target as HTMLElement;
   if (OBROT.przeciagnal) { OBROT.przeciagnal = false; return; }
   if (performance.now() - TUG.end < 300) return;
-  if (el.closest('a,button,.roj-dymek')) return;
+  if (el.closest('a,button,.roj-dymek,.site-footer')) return;
   let n = naSieci(ev.clientX, ev.clientY); if (!n) { dymekZamknij(); return; }
   // w grze za jej światłem miejsce wspólne kilku sieci liczy się dla sieci, na którą Iskra świeci
   if (ST.mode === 'wskazuje' && WSK.cel && n !== WSK.cel && NA_PKT && wSieci(NA_PKT, WSK.cel)) n = WSK.cel;
@@ -4140,7 +4149,7 @@ DYM.addEventListener('pointercancel', puscChwyt);
 addEventListener('keydown', (ev) => { if (ev.key === 'Escape') dymekZamknij(); });
 addEventListener('scroll', () => { if (DYM_N && Math.abs(scrollY - DYM_Y) > 40) dymekZamknij(); }, { passive: true });
 addEventListener('resize', dymekZamknij);
-addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag || TUG.on) return; const nad = (ev.target as HTMLElement).closest('a,button'); document.body.style.cursor = !nad && naSnopie(ev.clientX, ev.clientY) ? 'grab' : naSieci(ev.clientX, ev.clientY) && !nad ? 'pointer' : ''; }, { passive: true });
+addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || OBROT.drag || TUG.on) return; const nad = (ev.target as HTMLElement).closest('a,button,.site-footer'); document.body.style.cursor = !nad && naSnopie(ev.clientX, ev.clientY) ? 'grab' : naSieci(ev.clientX, ev.clientY) && !nad ? 'pointer' : ''; }, { passive: true });
 addEventListener('pageshow', () => { PUSZCZ = 0; kick(); });
 const io = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) e.target.classList.add('in');

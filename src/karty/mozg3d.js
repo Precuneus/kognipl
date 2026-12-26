@@ -13,6 +13,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { rozpakuj } from './zgodnosc.js';
 import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, pierwszy } from './tkanka.js';
 import { krawedz, materialPary } from './krawedz.js';
+import { stronaZaznaczenia, nazwyPlatow } from './atlas-widok.js';
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
@@ -66,7 +67,10 @@ function kontur(a, W, H, prog, x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1) {
 
 // bez mózgu w 3D układ Atlasu wraca do kolumny; klasa stoi też na .at-glowny, bo Firefox do wersji 120 (na Windows 7 i 8.1 ostatni jest
 // 115 ESR) nie zna :has() i odrzuca każdą regułę, która go używa, więc układ nie może pytać o dziecko
-function brak3d(el) {
+// czego brakuje, mówi zdanie w miejscu mózgu, jak w filmach (audyt 2026-12-26: przy zerwanym łączu stały same suwaki)
+export function powiedz(t) { const p = document.querySelector('.at-brak'); if (p) { p.textContent = t; p.hidden = !t; } }
+function brak3d(el, t) {
+  powiedz(t);
   el.classList.add('at-3d-brak');
   el.closest('.at-glowny')?.classList.add('at-bez-3d');
 }
@@ -90,7 +94,10 @@ export async function mozg3d(el) {
   const BIALA = REG.findIndex((r) => r[0] === 'istota biała przodomózgowia') + 1;
   // zaznaczona grupa zapala swoje części na każdym szczeblu, a zaznaczona część tylko swoją grupę, szczebel wyżej (przegląd 2026-11-16:
   // ciało suteczkowate zapalało całe podwzgórze, a samo było 23 % złota)
-  const wyzej = (a, g) => { for (let x = JAK[a], i = 0; x && i < 8; x = JAK[x], i++) if (x === g) return true; return false; };
+  const wLancuchu = (a, g) => { for (let x = JAK[a], i = 0; x && i < 8; x = JAK[x], i++) if (x === g) return true; return false; };
+  // zbiór (jądra podstawy) składa się ze struktur różnych grup (`obszary.js`)
+  const ZBIORY = O.ZBIORY || {};
+  const wyzej = (a, g) => wLancuchu(a, g) || !!(ZBIORY[g] && ZBIORY[g].some((x) => x === a || wLancuchu(a, x)));
   const trafia = (zr, n) => !!zr && !!n && (zr === n || wyzej(zr, n) || JAK[n] === zr);
   // obszar wprost: sam obszar i jego części; grupa zaznaczonej części świeci bladym złotem, więc część nie tonie w niej (przegląd
   // 2026-11-16: jądra przednie wzgórza świeciły obwódką całego wzgórza)
@@ -99,9 +106,9 @@ export async function mozg3d(el) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  } catch (e) { brak3d(el); return; }
+  } catch (e) { brak3d(el, 'Ta przeglądarka nie uruchomiła grafiki 3D, więc nie obrócisz tu mózgu. Przekroje działają bez niej.'); return; }
   let vol, pow;
-  try { [vol, pow] = await Promise.all([gz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el); return; }
+  try { [vol, pow] = await Promise.all([gz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el, 'Nie udało się wczytać danych Atlasu. Odśwież stronę.'); return; }
 
   const dv = new DataView(pow.buffer);
   const nv0 = dv.getUint32(0, true), nf = dv.getUint32(4, true);
@@ -180,7 +187,7 @@ export async function mozg3d(el) {
   let tKlik = 0, tNazwa = 0;
   // widok startowy to też cały mózg: ↻ i dwuklik zdejmują cięcia (`ciecia.js`, zdarzenie `atlas-start`; przegląd 2026-11-16: po
   // cięciach ↻ wracał tylko kamerą, a mózg zostawał pocięty)
-  const odNowa = () => { clearTimeout(tKlik); controls.reset(); zamknij(); schowaj(true, true); siatka.dispatchEvent(new CustomEvent('atlas-start')); };
+  const odNowa = () => { clearTimeout(tKlik); clearTimeout(tObrot); ruszony = false; patrzy = kierunek; controls.reset(); wymiar(); zamknij(); schowaj(true, true); siatka.dispatchEvent(new CustomEvent('atlas-start')); };
   renderer.domElement.addEventListener('dblclick', odNowa);
   const przyciskStart = el.querySelector('.at-3d-start');
   if (przyciskStart) przyciskStart.addEventListener('click', () => odNowa());
@@ -730,12 +737,24 @@ export async function mozg3d(el) {
   }
 
   let czeka = 0;
-  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; renderer.render(scene, camera); ulozKraw(lico, widok() === POROWNANIE); }); };
+  let nazwyP = null;
+  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; renderer.render(scene, camera); ulozKraw(lico, widok() === POROWNANIE); if (nazwyP) nazwyP(); }); };
   const ulozKraw = krawedz({ el, scena, camera, siatka, rysuj });
   // widok startowy mieści mózg w ramce: odległość kamery liczona z szerokości i wysokości ramki, póki czytelnik nie ruszył mózgu
-  let ruszony = false;
-  controls.addEventListener('start', () => { ruszony = true; });
+  let ruszony = false, tObrot = 0;
+  controls.addEventListener('start', () => { ruszony = true; clearTimeout(tObrot); });
   const kierunek = camera.position.clone().sub(controls.target).normalize();
+  // strona, na którą mózg patrzy sam z siebie: widok startowy albo strona zaznaczenia
+  let patrzy = kierunek;
+  // tory stoją przy mózgu z widoku startowego, a obrócony mózg bywa wyższy, więc mieści się między nimi (audyt 2026-12-26: w oknie o szerokości
+  // 700 px płat potyliczny wychodził na oba tory)
+  let tory = null;
+  const ujmij = (w, h) => {
+    let [pg, pp, pd, pl] = pas();
+    if (!pg) [pg, pp, pd, pl] = pole();
+    if (tory && patrzy !== kierunek) { pg = Math.max(pg, tory[0] + 4); pd = Math.max(pd, h - tory[1] + 4); }
+    wpasuj(w, h, pg, pp, pd, pl);
+  };
   function wymiar() {
     const w = scena.clientWidth, h = scena.clientHeight;
     if (!w || !h) return;
@@ -750,13 +769,39 @@ export async function mozg3d(el) {
     bylPoz = poz;
     if (!ruszony) {
       // na komputerze scena ma całą szerokość strony, a mózg mieści się w polu od lewego brzegu strony do kolumny przekrojów
-      if (!pg) wpasuj(w, h, ...pole());
-      else wpasuj(w, h, pg, pp, pd, pl);
-      controls.update(); controls.saveState();
+      ujmij(w, h);
+      controls.update(); if (patrzy === kierunek) controls.saveState();
     }
     rysuj();
   }
   let bylPoz = null;
+  // zaznaczenie z listy, z adresu albo z linku obraca mózg na stronę, od której je widać (`atlas-widok.js`); klik w mózg i w przekrój zaznacza
+  // to, co już widać, więc niczego nie rusza. Następny wybór, który widać od przodu, wraca do widoku startowego
+  let strona = null;
+  function obroc(k, od_razu) {
+    const T = controls.target, w = scena.clientWidth, h = scena.clientHeight; if (!w || !h) return;
+    const stan0 = [camera.position.clone(), T.clone(), camera.view ? [camera.view.offsetX, camera.view.offsetY] : [0, 0]];
+    // kadr końcowy liczy się jak widok startowy, więc obrócony mózg mieści się między suwakami
+    patrzy = k; ruszony = false; ujmij(w, h);
+    const d1 = camera.position.distanceTo(T), o1 = [camera.view.offsetX, camera.view.offsetY], z = stan0[0].clone().sub(stan0[1]), d0 = z.length(); z.normalize();
+    const staw = (q, e) => { camera.position.copy(T).addScaledVector(q, d0 + (d1 - d0) * e); camera.setViewOffset(w, h, stan0[2][0] + (o1[0] - stan0[2][0]) * e, stan0[2][1] + (o1[1] - stan0[2][1]) * e, w, h); controls.update(); rysuj(); };
+    clearTimeout(tObrot); zamknij();
+    const kat = z.angleTo(k);
+    if (od_razu || cicho() || kat < 0.02) { staw(k, 1); return; }
+    // obrót idzie po łuku, z jednym przyspieszeniem i jednym hamowaniem, w około 0,7 s
+    const os = z.clone().cross(k).normalize(), t0 = performance.now(), CZAS = 700;
+    const krok = () => { const u = Math.min(1, (performance.now() - t0) / CZAS), e = u * u * (3 - 2 * u); staw(z.clone().applyAxisAngle(os, kat * e), e); if (u < 1) tObrot = setTimeout(krok, 16); };
+    krok();
+  }
+  function kuWyborowi(od_razu) {
+    if (!strona) return;
+    const plat = stan.tryb === 'platy' && stan.plat && !/limbiczny|wyspowy/.test(stan.plat), siec = stan.tryb === 'sieci' && stan.zaz && stan.lit.size === 1;
+    const teraz = camera.position.clone().sub(controls.target).normalize();
+    if (plat || siec) {
+      const k = strona(plat ? (i) => platPola(allen[i]) === stan.plat : (i) => !!yeo[i] && FAM[yeo[i] - 1].some((n) => stan.lit.has(n)), ruszony ? teraz : null);
+      if (k && k !== teraz && (k !== patrzy || ruszony)) obroc(k, od_razu);
+    } else if (patrzy !== kierunek && !ruszony) obroc(kierunek, od_razu);
+  }
   const pole = () => {
     const rs = scena.getBoundingClientRect(), gl = el.closest('.at-glowny'), kol = gl && gl.querySelector('.at-kol');
     const g = gl ? gl.getBoundingClientRect() : rs, kr = kol ? kol.getBoundingClientRect() : null;
@@ -777,7 +822,7 @@ export async function mozg3d(el) {
     camera.clearViewOffset();
     let d = camera.position.distanceTo(controls.target) || 400, cx = 0, cy = 0;
     for (let k = 0; k < 6; k++) {
-      camera.position.copy(controls.target).addScaledVector(kierunek, d);
+      camera.position.copy(controls.target).addScaledVector(patrzy, d);
       camera.lookAt(controls.target); camera.updateMatrixWorld();
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
       for (let i = 0; i < nv; i += 4) {
@@ -1074,6 +1119,7 @@ export async function mozg3d(el) {
     zStanu(e.detail);
     if (stan.tryb !== byl || !e.detail.wybor) zamknij();
     wszystko();
+    if (!e.detail.klik) kuWyborowi(false);
   });
   // gałka się rusza: płaszczyzny od razu, ściany raz na klatkę
   let licaCzeka = 0;
@@ -1222,7 +1268,7 @@ export async function mozg3d(el) {
   // 3d. keep the 2d brains where they are. Mind to show it well on mobile*): nad mózgiem lewa i prawa, lewa po lewej (jego słowa,
   // 2026-11-17), pod nim przód i tył, z prawej pionowo góra i dół. Końce toru to końce ramki objętości na ekranie; tor za krótki do
   // chwycenia rośnie wokół swojego środka, a brak miejsca na nazwę końca skraca go od tej strony
-  const osie = () => {
+  const osieWidoku = () => {
     const rb = scena.getBoundingClientRect();
     const cx = el.querySelector('.at-cie-x'), cy = el.querySelector('.at-cie-y'), cz = el.querySelector('.at-cie-z');
     if (!rb.width || !cx || !cy || !cz) return;
@@ -1245,6 +1291,7 @@ export async function mozg3d(el) {
     // na telefonie nazwy końców stoją nad górnym torem i pod dolnym, więc mózg dostaje całą szerokość ramki
     const wys = cx.offsetHeight || 28, nad = matchMedia('(max-width:720px)').matches ? 13 : 0;
     const yD = Math.min(D + 8, H - wys - 6 - nad), yG = Math.max(6 + nad, G - 8 - wys);
+    tory = [yG + wys / 2, yD + wys / 2];
     // tor lewa–prawa tak długi jak tor przód–tył (jego słowa, 2026-11-19: *we want to expand the left-right suwak to the length of the
     // przod-tyl one*): oba tory biorą jeden przedział, końce mózgu na osi przód–tył, przycięty nazwami końców obu torów
     const zaY = nad ? 10 : cy.querySelector('.at-za').offsetWidth + 14, zaX = nad ? 10 : cx.querySelector('.at-za').offsetWidth + 14;
@@ -1260,11 +1307,24 @@ export async function mozg3d(el) {
     cz.style.top = oy + gora + 'px'; cz.style.height = Math.max(60, dol - gora) + 'px';
     el.classList.add('at-3d-osie');
   };
-  const odswiez = () => { wymiar(); osie(); };
+  // suwaki stoją przy mózgu z widoku startowego i nie ruszają się, kiedy mózg się obraca (design: wszystko trzyma swoje miejsce), więc ich
+  // miejsce liczy się zawsze z tego widoku, także po zmianie okna przy obróconym mózgu
+  const osie = () => {
+    const w = scena.clientWidth, h = scena.clientHeight;
+    if (!w || !h || (patrzy === kierunek && !ruszony)) { osieWidoku(); return; }
+    const c = camera.position.clone(), T = controls.target.clone(), v = camera.view ? [camera.view.offsetX, camera.view.offsetY] : null, p = patrzy;
+    patrzy = kierunek; ujmij(w, h); camera.updateMatrixWorld(); controls.position0.copy(camera.position); controls.target0.copy(controls.target); osieWidoku();
+    patrzy = p; camera.position.copy(c); controls.target.copy(T); if (v) camera.setViewOffset(w, h, v[0], v[1], w, h); else camera.clearViewOffset(); controls.update();
+  };
+  const odswiez = () => { wymiar(); osie(); if (patrzy !== kierunek && !ruszony) wymiar(); };
   new ResizeObserver(odswiez).observe(scena);
   if (el.closest('.at-glowny') && el.closest('.at-glowny').querySelector('.at-kol')) new ResizeObserver(odswiez).observe(el.closest('.at-glowny').querySelector('.at-kol'));
   if (document.fonts) document.fonts.ready.then(osie);
   wymiar(); osie();
+  strona = stronaZaznaczenia({ pos, nrm, ile: nv0, start: kierunek });
+  nazwyP = nazwyPlatow({ el, scena, camera, kora, pos, nrm, ile: nv0, plat: (i) => platPola(allen[i]), PLATY: Object.keys(PLAT_KOL),
+    widoczne: () => stan.tryb === 'platy' && !stan.plat && !widok() && !['x', 'y', 'z'].some((os) => P.tnie[os][0] || P.tnie[os][1]) });
   wszystko();
+  kuWyborowi(true);
   el.classList.add('at-3d-gotowy');
 }

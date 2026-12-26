@@ -1,0 +1,23 @@
+/* Atlas po audycie całej strony (2026-12-26); reszta jego wyglądu stoi w wiki.css */
+
+/* zdanie przy zaznaczeniu mówi, co robisz, kiedy ta sieć albo ten płat jest aktywny; ciszej niż nazwa, w tym samym wierszu */
+.wk-tu .at-rola{color:#a9a194;margin-left:6px}
+
+/* nazwy płatów na mózgu, tagiem jak w przekrojach */
+.at-3d-platy{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.at-3d-platy[hidden],.at-3d-plat[hidden]{display:none}
+.at-3d-plat{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.88);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:5px 8px}
+@media (max-width:720px){.at-3d-plat{font-size:12px;padding:4px 6px}}
+
+/* czego brakuje, kiedy przeglądarka nie rysuje w 3D albo dane nie dotarły */
+.at-brak{position:absolute;left:0;right:0;top:42%;z-index:6;margin:0 auto;width:fit-content;max-width:460px;padding:12px 20px;text-align:center;font-size:15px;line-height:1.6;color:#cfc8bb;background:rgba(10,10,9,.86);border-radius:2px}
+.at-brak[hidden]{display:none}
+@media (min-width:1001px){.at-brak{right:18%}}
+.at-bez-3d .at-brak{position:static;background:none;width:auto;max-width:none;margin:0 0 18px;padding:0}
+
+/* podpis wyłącznika staje nad paskiem widoków, nieprzezroczysty, więc czyta się go w całości (wcześniej wchodził pod „porównanie”) */
+@media (min-width:1000px){
+  .at-3d .at-mozdzek:hover,.at-3d .at-pien:hover,.at-3d .at-interfejs:hover,.at-3d .at-staly:hover,.at-3d .at-3d-start:hover,.at-3d .at-pelny-ekran:hover,
+  .at-3d .at-mozdzek:focus-visible,.at-3d .at-pien:focus-visible,.at-3d .at-interfejs:focus-visible,.at-3d .at-staly:focus-visible,.at-3d .at-3d-start:focus-visible,.at-3d .at-pelny-ekran:focus-visible{z-index:9}
+  .at-3d .at-podpis,.at-3d .at-3d-start::after,.at-3d .at-pelny-ekran::after{background:#0e0d0b}
+}

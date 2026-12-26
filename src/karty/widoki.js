@@ -6,7 +6,7 @@
 import D from './mozg-widoki.json';
 import O from './objetosc.json';
 import { NETN, netCard, card, slugify, kartaObszaru, INK } from './data.js';
-import { OBSZARY, JAK, wGrupie } from './obszary.js';
+import { OBSZARY, JAK, ZBIORY, wGrupie } from './obszary.js';
 
 export const DANE = D;
 export const OBJ = O;
@@ -41,7 +41,7 @@ const KLUCZOWE = ['zakręt czołowy górny', 'zakręt czołowy środkowy', 'zakr
   'ciało modzelowate', 'jądro ogoniaste', 'wzgórze', 'skorupa', 'gałka blada', 'przedmurze', 'ciało migdałowate', 'hipokamp', 'komora boczna',
   'komora trzecia', 'okolica suteczkowata podwzgórza', 'pasmo wzrokowe', 'sklepienie', 'śródmózgowie', 'podwzgórze', 'istota biała przodomózgowia'];
 // jądra z podręcznika, częste mimo braku kart
-const CZESTE = ['istota czarna', 'istota czarna, część zbita', 'istota czarna, część siatkowata', 'pole brzuszne nakrywki', 'jądro półleżące',
+const CZESTE = ['jądra podstawy', 'istota czarna', 'istota czarna, część zbita', 'istota czarna, część siatkowata', 'pole brzuszne nakrywki', 'jądro półleżące',
   'jądro niskowzgórzowe', 'móżdżek', 'jądra przednie wzgórza', 'jądro przyśrodkowo-grzbietowe wzgórza', 'poduszka wzgórza', 'jądro brzuszne boczne wzgórza',
   'jądro brzuszne tylno-boczne wzgórza', 'jądro brzuszne tylno-przyśrodkowe wzgórza', 'ciało kolankowate boczne', 'ciało kolankowate przyśrodkowe',
   'jądro podstawno-boczne ciała migdałowatego', 'jądra środkowe ciała migdałowatego'];
@@ -55,7 +55,7 @@ export const PLATY = ['płat czołowy', 'płat ciemieniowy', 'płat skroniowy', 
 export const PLAT_KOL = { 'płat czołowy': '#4f86c9', 'płat ciemieniowy': '#c9a43a', 'płat skroniowy': '#4f9e52', 'płat potyliczny': '#c4506f', 'płat limbiczny': '#8762c4', 'płat wyspowy': '#a8743c' };
 // struktury bez płata w układach, które nazywa ontologia Allena; część grupy idzie za swoją grupą
 const POD_KORA = [
-  ['jądra podstawy', ['jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'gałka blada', 'gałka blada brzuszna', 'jądro półleżące', 'przedmurze', 'jądro niskowzgórzowe']],
+  ['jądra podstawy', ['jądra podstawy', 'jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'gałka blada', 'gałka blada brzuszna', 'jądro półleżące', 'przedmurze', 'jądro niskowzgórzowe']],
   ['międzymózgowie', ['wzgórze', 'podwzgórze']],
   ['ciało migdałowate i podstawa przodomózgowia', ['ciało migdałowate', 'rozszerzone ciało migdałowate', 'podstawa przodomózgowia', 'jądra przegrody', 'jądro łożyskowe prążka krańcowego']],
   ['istota biała', ['istota biała przodomózgowia', 'ciało modzelowate', 'spoidło przednie', 'sklepienie', 'pęczek suteczkowo-wzgórzowy', 'pasmo wzrokowe', 'promienistość wzrokowa', 'istota biała tyłomózgowia']],
@@ -83,15 +83,15 @@ export const ALIASY = {
   'gałka blada brzuszna': ['ventral pallidum', 'VeP', 'pallidum brzuszne'],
   'rozszerzone ciało migdałowate': ['extended amygdala', 'EXA'],
   'ciało suteczkowate': ['mammillary body', 'corpus mamillare', 'ciała suteczkowate'],
-  'kora okołooczodołowa': ['OFC', 'orbitofrontal cortex', 'kora oczodołowo-czołowa'],
-  'zakręt czołowy górny': ['superior frontal gyrus', 'SFG'],
-  'zakręt czołowy środkowy': ['middle frontal gyrus', 'MFG'],
-  'zakręt czołowy dolny': ['inferior frontal gyrus', 'IFG'],
+  'kora okołooczodołowa': ['OFC', 'orbitofrontal cortex', 'kora oczodołowo-czołowa', 'kora przedczołowa'],
+  'zakręt czołowy górny': ['superior frontal gyrus', 'SFG', 'kora przedczołowa w przedniej części'],
+  'zakręt czołowy środkowy': ['middle frontal gyrus', 'MFG', 'kora przedczołowa w przedniej części'],
+  'zakręt czołowy dolny': ['inferior frontal gyrus', 'IFG', 'kora przedczołowa'],
   'zakręt czołowy dolny, część trójkątna': ['pars triangularis', 'Broca', 'ośrodek Broki'],
   'zakręt czołowy dolny, część wieczkowa': ['pars opercularis', 'Broca', 'ośrodek Broki'],
   'zakręt przedśrodkowy': ['precentral gyrus', 'M1', 'kora ruchowa pierwszorzędowa'],
-  'zakręt prosty': ['gyrus rectus'],
-  'biegun czołowy': ['frontal pole'],
+  'zakręt prosty': ['gyrus rectus', 'kora przedczołowa'],
+  'biegun czołowy': ['frontal pole', 'kora przedczołowa'],
   'płacik okołośrodkowy, część przednia': ['paracentral lobule'],
   'płacik okołośrodkowy, część tylna': ['paracentral lobule'],
   'zakręt zaśrodkowy': ['postcentral gyrus', 'S1', 'kora somatosensoryczna pierwszorzędowa'],
@@ -109,10 +109,10 @@ export const ALIASY = {
   'zakręt wrzecionowaty, część potyliczna': ['fusiform gyrus', 'FFA'],
   // V1 leży wzdłuż bruzdy ostrogowej na klinku i zakręcie językowatym i sięga bieguna; Allen nie ma osobnej V1 (przegląd 2026-11-11:
   // „kora wzrokowa pierwszorzędowa” przy całym obszarze uczyła, że cały klinek to V1)
-  'biegun potyliczny': ['occipital pole', 'V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
-  'klinek': ['cuneus', 'V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'biegun potyliczny': ['occipital pole', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'klinek': ['cuneus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
   // zakręt językowaty, nazwa anatomiczna gyrus lingualis (jego słowo, 2026-11-11: *jezykowaty ok*); dawna nazwa strony zostaje do szukania
-  'zakręt językowaty': ['zakręt językowy', 'lingual gyrus', 'V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'zakręt językowaty': ['zakręt językowy', 'lingual gyrus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
   'zakręt potyliczny dolny': ['inferior occipital gyrus'],
   'zakręt potyliczny górny': ['superior occipital gyrus'],
   'zakręt obręczy': ['cingulate gyrus'],
@@ -164,7 +164,7 @@ export function listaObszarow(REG, karty) {
   // karty w obszarze i w jego częściach, każda raz, i jego własna karta
   const ile = (i) => new Set([i].concat(REG.map((_, j) => j + 1).filter((j) => wGrupie(JAK, j, i))).flatMap((j) => (karty[j] || []).map((x) => x[1]))).size + (REG[i - 1][1] ? 1 : 0);
   const klucz = (i) => { const k = KLUCZOWE.indexOf(REG[i - 1][0]); return k < 0 ? 1000 + i : k; };
-  const porzadek = (a, b) => ile(b) - ile(a) || klucz(a) - klucz(b);
+  const porzadek = (a, b) => !!ZBIORY[b] - !!ZBIORY[a] || ile(b) - ile(a) || klucz(a) - klucz(b);
   const numery = REG.map((_, j) => j + 1);
   const gdzie = (i) => { const [n, , plat] = REG[i - 1]; return plat || (POD_KORA.find(([, xs]) => xs.includes(n)) || ['inne pod korą'])[0]; };
   const grupy = new Map([...PLATY, ...POD_KORA.map(([g]) => g), 'inne pod korą'].map((g) => [g, []]));
@@ -242,5 +242,5 @@ export function ciecie(os) {
 }
 // dane obszarów dla skryptów Atlasu: struktura Allena ma w objętości numer swojego wpisu, JAK wskazuje jej grupę
 export function regionyAtlasu(REG) {
-  return { REG, A2R: [0].concat(O.obszary.map((_, i) => i + 1)), JAK, RODZAJ: [''].concat(O.obszary.map((r) => r[2])), NAZWY: [''].concat(O.obszary.map((r) => r[1])) };
+  return { REG, ZBIORY, A2R: [0].concat(O.obszary.map((_, i) => i + 1)), JAK, RODZAJ: [''].concat(O.obszary.map((r) => r[2])), NAZWY: [''].concat(O.obszary.map((r) => r[1])) };
 }

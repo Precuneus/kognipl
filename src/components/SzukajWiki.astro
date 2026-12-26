@@ -10,7 +10,7 @@ const { karta = false } = Astro.props;
   <input id="sz-pole" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sz-wyniki" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder={karta ? 'szukaj w wiki' : 'szukaj'} />
   <div class="sz-pudlo" hidden>
     <p class="sz-nic" hidden></p>
-    <ul id="sz-wyniki" role="listbox" aria-label="Karty wiki"></ul>
+    <ul id="sz-wyniki" tabindex="-1" role="listbox" aria-label="Karty wiki"></ul>
   </div>
   <p class="sr-only" role="status"></p>
 </div>

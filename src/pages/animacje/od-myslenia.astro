@@ -46,7 +46,7 @@ const BIB = [
 const opis = 'Postać zastanawia się i mówi „telefon”. Na modelu mózgu obok widać obwód mowy, który prowadzi od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i ust, cały albo z uszkodzeniem, z którym badania wiążą afazję Broki albo afazję Wernickego.';
 ---
 <Base title="Od myślenia do mówienia · Animacje · kogni.pl" activePage="animacje" description={opis}>
-<main class="sym mw">
+<div class="sym mw">
 <h1 class="sr">Animacje, scena Od myślenia do mówienia. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
   <div class="pasek" id="pasek"></div>
@@ -92,7 +92,7 @@ const opis = 'Postać zastanawia się i mówi „telefon”. Na modelu mózgu ob
   </div>
 </section>
 <details class="tel-zwij" open><summary>O modelu i danych</summary><div class="foot sym-zrodla">Predykcje zmierzają w stronę receptorów, a pomiar w przeciwną. Każda struktura mierzy aktywność, która do niej dociera. Część tego pomiaru zgadza się z jej predykcjami, a reszta dociera dalej. Błąd predykcyjny to różnica między pomiarem a predykcjami w danej strukturze. Zaskoczenie to wielkość tego błędu. Im jest większe, tym jaśniej struktura świeci na biało. Scena toczy się znacznie wolniej niż mowa, a czas trwania jej części pochodzi z modelu. Na czerwono widać pomiar, od ucha przez pień mózgu i wzgórze do kory. Film zwalnia, kiedy pomiar przechodzi przez pień mózgu i wzgórze, żeby było widać jego drogę. Według Bastosa i współpracowników błędy predykcyjne powinny docierać w górę hierarchii w szybszym rytmie niż predykcje w dół (Bastos i in. 2012)<!--[s:bastos2012-errors-higher-frequencies]-->. U dwóch makaków wpływy między obszarami kory wzrokowej biegnące w dół hierarchii przebiegały w paśmie beta, około 14–18 Hz, a biegnące w górę w pasmach theta, około 4 Hz, i gamma, około 60–80 Hz (Bastos i in. 2015)<!--[s:bastos2015-gamma-ff-beta-fb]-->. Rytmy są pokazane wolniej, w tej samej proporcji. W tym modelu w górę dociera ta część pomiaru, której nie uwzględniły predykcje, więc to pomiar ma rytm gamma. Badanie makaków dotyczyło samej kory, a animacja w uproszczeniu rysuje ten rytm na całej drodze pomiaru, od receptorów. W hipotezie trasowania predykcyjnego (predictive routing) predykcje hamują drogi przewidzianej bioinformacji, więc wyżej dociera to, czego nie uwzględniły predykcje (Bastos i in. 2020)<!--[s:bastos2020-predictions-inhibit-prepared-pathways]-->. Droga, którą wraca zmiana predykcji, i jej kolejność w czasie pochodzą z modelu. Powierzchnia mózgu powstała z obszarów Allen Human Reference Atlas 3D (CC BY 4.0) i map tkanek szablonu ICBM152 2009c Międzynarodowego Konsorcjum Mapowania Mózgu (ICBM) i Montrealskiego Instytutu Neurologicznego (MNI; Fonov i in. 2011). Z tego atlasu pochodzą też jądra pnia mózgu i wzgórza. Pęczki łukowaty i haczykowaty oraz droga korowo-jądrowa z atlasu dróg HCP-1065, zbudowanego z danych 1065 osób z Human Connectome Project (Yeh 2022, CC BY-SA 4.0), dane konsorcjum WU-Minn, czyli Washington University i University of Minnesota (Van Essen i Ugurbil). Każde narysowane włókno zaczyna się i kończy w miejscach, które łączy jego droga. Włókna wewnątrz płata skroniowego oraz z części wieczkowej do zakrętu przedśrodkowego pochodzą z traktogramu dTOR-985 (Elias i in. 2024)<!--[o:elias2024_dtor985]-->. Przerywane linie pochodzą z modelu, bo te zbiory nie mają tam włókien. Animacja prowadzi te linie przez istotę białą i pień mózgu. Głos dociera do obu uszu. Wiele włókien z jąder ślimakowych przechodzi w pniu mózgu na drugą stronę (Gray 2026)<!--[s:gray2026-ascending-auditory-pathway]-->, więc animacja prowadzi pomiar z jąder ślimakowych każdej strony do przeciwnej półkuli. Droga słowa prowadzi lewą półkulą, bo według Hickoka i Poeppela (2007)<!--[s:hickok2007-ventral-comprehension-dorsal-articulation]--> szlak, który łączy dźwięki mowy z ruchami artykulacyjnymi, należy głównie do niej. Uszkodzenia w scenariuszach zaznaczają w przybliżeniu obszary nazwane w przytoczonych badaniach. Postawa postaci z CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), powstałej ze środków NSF EIA-0196217. Postać, ucho i usta narysowane w przybliżeniu.</div></details>
-</main>
+</div>
 </Base>
 
 <style is:global>
@@ -625,7 +625,7 @@ let predk = 1, zegarR = 0, t = 0, playing = !reduce, last = 0, dirty = true, cze
 const lt = (x) => ((x % LOOP) + LOOP) % LOOP;
 const W = (c) => (iso === null || iso === c ? 1 : 0.06);
 function rozmiar() {
-  for (const [r, c, cam] of [[rB, cB, camB], [rF, cF, camF]]) { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) continue; r.setSize(w, h, false); cam.aspect = w / h;
+  for (const [r, c, cam] of [[rB, cB, camB], [rF, cF, camF]]) { const w = c.clientWidth, h = c.clientHeight; if (!w || !h) continue; r.setSize(w, h, false); cam.aspect = w / h; if (cam === camB) cam.fov = innerWidth > 760 && camB.aspect < 1.3 ? 2 * Math.atan(Math.tan(Math.PI / 12) * 1.3 / camB.aspect) * 180 / Math.PI : 30;
     if (cam === camF && innerWidth > 760) cam.setViewOffset(w, h, Math.round(w * 0.05), -Math.round(h * 0.07), w, h); else cam.clearViewOffset();   // the figure a little left of its window's middle and lower, so the mouth's side view keeps the top right corner
     cam.updateProjectionMatrix(); }
   for (const [m, c] of mats) m.resolution.set(c.clientWidth, c.clientHeight);

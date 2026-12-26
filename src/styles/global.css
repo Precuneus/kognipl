@@ -205,3 +205,8 @@ a { color: inherit; }
 @media (max-width: 768px) {
   .section-title { font-size: 24px; }
 }
+
+/* skok do treści: widać go dopiero pod fokusem, w kroju dymków nad wszystkim (audyt 2026-12-26) */
+.do-tresci{position:fixed;left:16px;top:-60px;z-index:1200;padding:10px 16px;background:#16140f;border:1px solid #f0c060;border-radius:2px;color:#f0c060;font:500 15px/1.2 var(--font-body);text-decoration:none}
+.do-tresci:focus{top:16px}
+#tresc:focus{outline:none}

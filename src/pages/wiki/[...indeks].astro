@@ -13,7 +13,7 @@ export function getStaticPaths() {
   return WIKI_ON ? [{ params: { indeks: undefined } }] : [];
 }
 ---
-<Base title="Wiki · kogni.pl" activePage="wiki" description="Wiki kogni.pl to krajobraz kart kognitywistyki, od światła i receptorów po emocje, pamięć i umysły innych, a pod nim indeks kart według dyscyplin i rodzin.">
+<Base title="Wiki · kogni.pl" activePage="wiki" description="Wiki kogni.pl to krajobraz kart kognitywistyki, od światła i receptorów po emocje, pamięć i umysły innych, a pod nim indeks wszystkich kart.">
   {/* krajobraz się rusza, więc strona ma przełącznik animacji, jak start, Atlas i karty (DESIGN: a reader has to be able to stop it) */}
   <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
   <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>

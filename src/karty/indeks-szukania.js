@@ -25,7 +25,8 @@ const karty = KARTY.map((k) => {
   return {
     h: k.h, u: k.url,
     en: [...plaski(t).matchAll(/\((?:ang|łac|niem)\. ([^);]+)/g)].slice(0, 2).map((m) => m[1].trim()),
-    inne: (SLOWA[k.h] || []).concat(o.filter((x) => x.split(/\s+/).length <= 3)),
+    // rodziny karty z indeksu: „lęk i stres” znajduje karty rodzin Nastrój i lęk oraz Strach i stres (audyt 2026-12-26)
+    inne: (SLOWA[k.h] || []).concat(o.filter((x) => x.split(/\s+/).length <= 3), k.r2.map((r) => r.toLowerCase())),
     dalsze: o.filter((x) => x.split(/\s+/).length > 3).concat(k.ts !== k.h ? [k.ts] : []),
     pyt: (PYTANIA_KART[k.h] || []).concat(PIERWSZE.filter(([, h]) => h === k.h).map(([q]) => q)),
     d: bezNazwy(k.h, k.def),
