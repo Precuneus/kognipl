@@ -1,12 +1,15 @@
 ---
 // Karta wiki w jednym szablonie, ta sama na stronie każdej karty (2026-10-22; od 2026-12-01 także Kognitywistyka, wcześniej artykuł na /wiki/).
-import { template } from '../rocznik/views/karta.js';
 import { BASE, INK, NETN, segs, netCard, backlinks, INDEKS, rodzinaUrl, rodzinaKol } from '../karty/data.js';
 import { KOLOR } from '../karty/mozg.js';
 import '../styles/wiki.css';
 import TerminDymek from './TerminDymek.astro';
 import SzukajWiki from './SzukajWiki.astro';
 import Usmiech from './Usmiech.astro';
+import Wahania from './Wahania.astro';
+import Decyzja from './Decyzja.astro';
+import MozgSieci from './MozgSieci.astro';
+import RycinaStala from './RycinaStala.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
@@ -16,32 +19,85 @@ const ink = INK[k.kol], base = BASE[k.kol];
 const own = Object.keys(NETN).find((kod) => netCard(kod) === k);
 const ownKey = own;
 
-// Ryciny: te same rysunki co na karcie Rocznika (szablon karta.js), w kolorze karty.
-const CAPT = {
-  rp: 'Potencjał gotowości narasta przed wskazaną na zegarze chwilą, w której osoba badana po raz pierwszy poczuła chęć ruchu (W), a ta wypada przed ruchem.',
-  eeg: 'Droga sygnału z kory przez czaszkę i skórę głowy do elektrody.',
-  przyciski: 'Czerwony daje pewne przeżycie, niebieski tylko wtedy, gdy naciśnie go ponad połowa.',
-  karty: 'Karta pasuje do trzech kart wzorcowych naraz, więc regułę trzeba odkryć.',
-  neuron: 'Neuron z dendrytami, ciałem komórki, aksonem i synapsami, obok komórka glejowa.',
+// Teksty rycin, jeden szablon dla wszystkich (Rycina.astro; jego słowo, 2026-12-26). Pytanie stoi na ramie, więc zdanie, które na nie
+// odpowiada, zaczyna się od słów pytania (jego słowa, 2026-12-26: *The answer MUST be „potencjał gotowości TO”*). Podpis mówi, skąd rysunek.
+const RYC: Record<string, { pytanie: string; zdania: string[]; podpis: string; zywa?: boolean }> = {
+  // dwa odczyty na jednym rysunku, standardowy i nasz (jego słowa, 2026-12-26: *you MUST hold both perspectives, standard and ours*)
+  decyzja: { zywa: true,
+    pytanie: 'Kiedy decydujesz o ruchu?',
+    zdania: [
+      'Zgadzasz się ruszać ręką w chwilach, które wybierzesz. Przy każdym ruchu EEG mierzy napięcie na skórze głowy, a krzywa to średnia z 40 ruchów.<!--[s:libet1983-rp-precedes-w]-->',
+      'Po każdym ruchu podajesz z pamięci, gdzie na zegarze była plamka, gdy pojawiła się chęć ruchu. To drugi pomiar, Twój raport.<!--[s:libet1983-rp-precedes-w]-->',
+      'Napięcie zaczyna wyraźnie narastać około 350 ms przed zgłoszoną chęcią. Libet wnioskuje, że ruch może zaczynać się w mózgu nieświadomie, zanim pojawi się chęć, którą pamiętasz.<!--[s:libet1983-rp-precedes-w]-->',
+      'W spójnej kognitywistyce EEG i raport mierzą jedną aktywność. Podajesz chwilę, od której pamiętasz chęć, a decyzja mogła trwać już wcześniej.',
+      'W spójnej kognitywistyce decydujesz, czy i jak ruszysz ręką, już wtedy, gdy zgadzasz się na zadanie. Potem rozstrzyga się tylko, kiedy.',
+      'W spójnej kognitywistyce <b style="--c:#7f9fff">predykcje</b> ruchu schodzą z obszarów dalekich od receptorów do coraz bliższych, aż po rękę, tak jak w mówieniu aż po usta.',
+      'Potencjał gotowości to w spójnej kognitywistyce ten ciąg predykcji, uśredniony z wielu ruchów i zmierzony tylko jako napięcie.',
+      'O ruchu decydujesz w spójnej kognitywistyce już wtedy, gdy zgadzasz się na zadanie. Narastanie, które według Libeta może zaczynać się nieświadomie, to ciąg dalszy tej decyzji, w którym jednej chwili nie da się uchwycić.<!--[s:libet1983-rp-precedes-w]-->',
+    ],
+    podpis: 'Krzywa i paski są schematyczne. Odstęp 350 ms to średnia z serii bez planowania (Libet i in. 1983)<!--[s:libet1983-rp-precedes-w]-->, a czasy obszarów podają Shibasaki i Hallett (2006)<!--[s:shibasaki2006-early-late-bp-sources]-->. Ujęcie spójnej kognitywistyki to propozycja do sprawdzenia. Drogę od myśli do słowa obejrzysz w filmie <a href="/animacje/od-myslenia/">Od myślenia do mówienia</a>.',
+  },
+  wahania: { zywa: true,
+    pytanie: 'Skąd bierze się potencjał gotowości?',
+    zdania: [
+      'Osoba badana ma ruszyć ręką, kiedy zechce.',
+      'W tym modelu aktywność jej mózgu się waha, a kiedy dochodzi do progu, ręka się rusza.<!--[s:schurger2012-model-threshold-crossing]-->',
+      'Osoba badana powtarza ruch, a aktywność dochodzi do progu raz wcześniej, raz później.',
+      'Zestawiamy zapisy prób tak, żeby chwile ruchu się pokryły.',
+      'Dla każdej chwili przed ruchem liczymy <b>średnią</b> z sześciu prób.',
+      'Na długo przed ruchem aktywność jest w każdej próbie inna, a tuż przed nim zawsze blisko progu, więc <b>średnia</b> rośnie.',
+      '<b>Potencjał gotowości</b> to w tym modelu średnia ze spontanicznych wahań, które dochodzą do progu.<!--[s:schurger2012-fluctuations-average-buildup]-->',
+    ],
+    podpis: 'Próby zasymulowane w modelu Schurgera, Sitta i Dehaene\'a (2012)<!--[s:schurger2012-model-threshold-crossing]-->. Spontaniczne wahania w dużej mierze wyznaczają w nim to, co na Ryc. 1 ma nazwę „kiedy”.<!--[s:schurger2012-fluctuations-average-buildup]-->',
+  },
+  eeg: {
+    pytanie: 'Co rejestruje EEG?',
+    zdania: ['EEG rejestruje na skórze głowy napięcie, na które składa się zsynchronizowana aktywność ogromnej liczby komórek kory.<!--[s:buzsaki2012-pyramidal-parallel-dipoles]--><!--[s:buzsaki2012-eeg-smoothed-10cm2]-->'],
+    podpis: 'Schemat (Buzsáki, Anastassiou i Koch 2012)<!--[s:buzsaki2012-pyramidal-parallel-dipoles]-->.',
+  },
+  przyciski: {
+    pytanie: 'Kto przeżyje?',
+    zdania: ['Przeżyje każdy, kto naciśnie <b style="--c:#d0645a">czerwony</b>. Kto naciśnie <b style="--c:#7f9bd8">niebieski</b>, przeżyje tylko wtedy, gdy wybierze go ponad połowa wszystkich.'],
+    podpis: 'Los jednej osoby zależnie od tego, jaka część ludzi naciska niebieski.',
+  },
+  karty: {
+    pytanie: 'Do ilu stosów pasuje dolna karta?',
+    zdania: ['Dolna karta pasuje do trzech stosów, do każdego według innej reguły. Obowiązującą regułę odgadujesz po ocenach „dobrze” i „źle”.'],
+    podpis: 'Układ kart wzorowany na teście sortowania kart z Wisconsin.',
+  },
+  neuron: {
+    pytanie: 'Jak neuron przekazuje bioinformację?',
+    zdania: ['Neuron odbiera bioinformację dendrytami, prowadzi ją aksonem i w synapsach przekazuje następnym komórkom.<!--[s:spielman2020-neuron-dendrites-axon-glia]--><!--[s:spielman2020-synaptic-cleft-receptors]-->'],
+    podpis: 'Neuron i obok niego komórka glejowa, schemat (Spielman i in. 2020)<!--[s:spielman2020-neuron-dendrites-axon-glia]-->.',
+  },
+  // ten sam moduł co na dawnym wpisie zajęć (jego słowo, 2026-11-02: *put the animation of the predictive brain into the predykcje karta*)
+  mozg: { zywa: true,
+    pytanie: 'Dokąd sieci mózgu wysyłają predykcje?',
+    zdania: [
+      'Sieci mózgu, według spójnej kognitywistyki, wysyłają predykcje w stronę receptorów. Naciśnij „zaskoczenie”, a zobaczysz, co się zmienia.',
+      'Kiedy zaskoczenie jest małe, zmieniają się predykcje sieci najbliższych receptorom, aż po sieć grzbietową uwagi.',
+      'Kiedy zaskoczenie jest większe, zmieniają się też predykcje sieci kontroli.',
+      'Kiedy zaskoczenie jest największe, zmieniają się nawet predykcje sieci domyślnej.',
+    ],
+    podpis: 'W spójnej kognitywistyce sieci mózgu układają się według odległości od receptorów. Najbliżej leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Przeciągnij mózg w bok, a zobaczysz jego powierzchnię przyśrodkową.',
+  },
+  usmiech: { zywa: true,
+    pytanie: 'Jak wyjaśnić wymianę uśmiechów?',
+    zdania: [
+      'Wymianę uśmiechów z Olą możesz wyjaśnić naraz pojęciami z czterech dziedzin. Naciśnij dziedzinę, a zobaczysz, co wyjaśnia.',
+      '<b style="--c:#b4aada">Fizyka</b> wyjaśnia, jak światło lampy odbija się od twarzy Oli i wpada do Twojego oka.',
+      '<b style="--c:#9fb7da">Biologia</b> wyjaśnia aktywność Twojego ciała, od pręcików i czopków oka po szlaki wzrokowe w korze.',
+      '<b style="--c:#8fc4bf">Psychologia</b> wyjaśnia, jak po rysach twarzy rozpoznajesz Olę.',
+      '<b style="--c:#b3c39b">Socjologia</b> wyjaśnia, dlaczego na uśmiech odpowiadasz uśmiechem.',
+    ],
+    podpis: 'Schemat sceny opisanej w następnym akapicie.',
+  },
 };
-// Rycina żywa na karcie, ten sam moduł co na wpisie zajęć (jego słowo, 2026-11-02: *put the animation of the predictive brain into the
-// predykcje karta. Remember that updating one animation updates the other one also*): nazwa z ZYWE w `ryciny` karty.
-const ZYWE = {
-  mozg: 'W spójnej kognitywistyce sieci mózgu leżą według odległości od receptorów. Najbliżej leżą sieć wzrokowa i czuciowo-ruchowa, a na drugim końcu głównego gradientu kory sieć domyślna (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. Złota fala to predykcje, które zachodzą w każdej sieci i płyną w stronę receptorów. Na rysunku fala przebiega przez kolejne sieci w stronę receptorów. W drugą stronę biegnie bioinformacja, która odbiega od predykcji, tym dalej od receptorów, im większe jest zaskoczenie. Każde kolejne kliknięcie „zaskoczenie” prowadzi ją o jedną sieć dalej. Przeciągnij mózg w bok, a zobaczysz jego przyśrodkową ścianę.',
-};
-ZYWE.usmiech = 'Widzisz uśmiech Oli. Naciśnij dyscyplinę, a zobaczysz, co wyjaśnia w tym doświadczaniu.';
 const unmark = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
-const FIGKEY = { rp: 'isRp', eeg: 'isEeg', przyciski: 'isPrzyciski', karty: 'isKarty', neuron: 'isNeuron' };
-const svgOf = (name) => {
-  const key = FIGKEY[name]; if (!key) return '';
-  const i = template.indexOf('<sc-if value="{{bk.' + key + '}}"'); if (i < 0) return '';
-  const a = template.indexOf('<svg', i), b = template.indexOf('</svg>', a) + 6;
-  return template.slice(a, b).replace(/\{\{bk\.acc\}\}/g, base);
-};
 const inBody = new Set(k.body.filter((b) => b.fig).map((b) => b.fig));
 const blocksOut = k.body.concat(k.fig.filter((f) => !inBody.has(f)).map((f) => ({ fig: f })));
 let nfig = 0;
-const items = blocksOut.map((b) => b.fig ? (ZYWE[b.fig] ? { zywa: b.fig, fig: 'zywa', cap: 'Ryc. ' + (++nfig) + '. ' + unmark(ZYWE[b.fig]) } : { fig: svgOf(b.fig), cap: CAPT[b.fig] ? 'Ryc. ' + (++nfig) + '. ' + CAPT[b.fig] : '' }) : b).filter((b) => b.t || b.fig || b.tab);
+const items = blocksOut.map((b) => { const f = b.fig && RYC[b.fig]; return !b.fig ? b : f ? { fig: b.fig, zywa: f.zywa, p: { pytanie: f.pytanie, zdania: f.zdania.map(unmark), cap: 'Ryc. ' + (++nfig) + '. ' + unmark(f.podpis) } } : {}; }).filter((b) => b.t || b.fig || b.tab);
 const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journals|\.pdf|pubmed|ncbi/.test(u) ? 1 : 2));
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
@@ -98,9 +154,11 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
         ) : (
           <p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
         )) : (
-          b.zywa === 'usmiech' ? <Usmiech cap={b.cap} />
-          : b.zywa ? <figure class="wk-fig"><div class="wz-zywa" data-zywa={b.zywa}><canvas role="img" aria-label={b.cap}></canvas><button type="button">zaskoczenie</button></div><figcaption>{b.cap}</figcaption></figure>
-          : <figure class="wk-fig"><Fragment set:html={b.fig} /><figcaption>{b.cap}</figcaption></figure>
+          b.fig === 'usmiech' ? <Usmiech {...b.p} />
+          : b.fig === 'wahania' ? <Wahania {...b.p} />
+          : b.fig === 'decyzja' ? <Decyzja {...b.p} />
+          : b.fig === 'mozg' ? <MozgSieci {...b.p} />
+          : <RycinaStala nazwa={b.fig} {...b.p} />
         ))}
         {Astro.slots.has('indeks') && <slot name="indeks" />}
       </section>

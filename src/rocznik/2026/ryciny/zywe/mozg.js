@@ -1,3 +1,4 @@
+import { glosno } from '../../../../karty/rycina.js';
 // Ryc. 5 wpisu 28.10: półkula z kropek, która się obraca (jego słowo, 2026-11-02: *make a brain, show the networks, anchor them in the
 // streams, show the spiral how it works when predicting and how it works in reverse when surprise occurs*), przerysowana z objętości
 // Atlasu (jego słowa, 2026-11-11: *redraw the Ryc 5, make it good quality, show the predictions and surprise, add a graph below
@@ -46,7 +47,10 @@ async function wczytaj(url) {
 }
 
 export function mozg(root) {
-  const cv = root.querySelector('canvas'), btn = root.querySelector('button'), ctx = cv.getContext('2d');
+  const rama = root.closest('.ryc-rama'), cv = root.querySelector('canvas'), btn = rama.querySelector('.ryc-czyn'), graj = rama.querySelector('.ryc-graj'), zdania = [...rama.querySelectorAll('.ryc-zd')], ctx = cv.getContext('2d');
+  // zdanie nad mózgiem: predykcje, a po naciśnięciu „zaskoczenie” sieć, do której dociera bioinformacja (szablon rycin, 2026-12-26; wcześniej
+  // napis nad mózgiem na płótnie)
+  let wraca = 0, stoi = false, stop = 0; const zdanie = (i) => zdania.forEach((e, j) => e.classList.toggle('on', i === j));
   // bez ruchu, kiedy chce tego system albo przełącznik animacji strony (jego słowa, 2026-11-10: *Animations off should switch off all
   // animations*)
   const reduce = document.documentElement.classList.contains('roj-cicho') || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,7 +65,7 @@ export function mozg(root) {
 
   function size() {
     const w = root.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
-    narrow = w < 520; W = w; FS = narrow ? 11.5 : 13;
+    narrow = w < 520; W = w; FS = narrow ? 12 : 13;
     HB = Math.round(w * (narrow ? 0.86 : 0.6)); // mózg
     H = HB + Math.round(narrow ? w * 0.56 : Math.max(170, w * 0.24)); // pod nim graf
     S = (narrow ? w * 0.9 : Math.min(w * 0.7, HB * 1.45)) / 190; // piksele na milimetr: mózg ma około 180 mm od przodu do tyłu
@@ -80,19 +84,19 @@ export function mozg(root) {
 
   function tag(x, y, t, al) {
     ctx.font = '500 ' + FS + 'px ' + font; const w = ctx.measureText(t).width, x0 = al === 'end' ? x - w : al === 'middle' ? x - w / 2 : x;
-    ctx.fillStyle = 'rgba(18,17,13,.9)'; ctx.strokeStyle = 'rgba(214,198,166,.42)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.roundRect(x0 - FS * 0.62, y - FS * 0.95, w + FS * 1.24, FS * 1.5, FS * 0.75); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1c1a14'; ctx.strokeStyle = 'rgba(226,200,150,.45)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x0 - FS * 0.62, y - FS * 1.05, w + FS * 1.24, FS * 1.75, 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#ebe3d3'; ctx.fillText(t, x0, y + FS * 0.12);
     return w + FS * 1.24;
   }
 
   // poziomy fal w danej chwili: front predykcji, front i zasięg zaskoczenia, wygaszenie predykcji w czasie zaskoczenia
   function fale(t) {
-    while (bursts.length && t - bursts[0].t > 4) bursts.shift();
+    while (bursts.length && (reduce ? bursts.length > 1 : t - bursts[0].t > 4)) bursts.shift();
     let zF = -9, zA = 0, zR = 0;
     for (const b of bursts) {
       const dt = Math.max(0, t - b.t), R = ZASIEG[b.reach];
-      if (reduce) { if (dt < 2.5) { zF = 9; zR = Math.max(zR, R); zA = 1; } continue; }
+      if (reduce) { zF = 9; zR = R; zA = 1; continue; }
       const front = -0.3 + dt * 2.4; // poziomy na sekundę
       const a = front < R + 0.25 ? 1 : bell(dt - (R + 0.55) / 2.4, 0.45);
       if (a > zA) { zA = a; zF = Math.min(front, R + 0.25); zR = R; }
@@ -173,6 +177,8 @@ export function mozg(root) {
       items.push({ t: NET[fi].n, q: [bx, by] });
     }
     if (V1) { const q = P(V1[0], V1[1], V1[2]); if (V1[3] * F[0] + V1[4] * F[1] + V1[5] * F[2] < 0.2) items.push({ t: 'V1', q }); }
+    // szlaki mają nazwy przy swoich końcach (wcześniej legenda w rogu)
+    if (!narrow) for (const x of STR) { const k = x.a[x.a.length - 1]; if (k[3] * F[0] + k[4] * F[1] + k[5] * F[2] < 0) items.push({ t: x.n, q: P(k[0], k[1], k[2]) }); }
     const gap = FS * 2.1, pad = FS * 0.7;
     const place = (col, x, al, ymin, ymax) => {
       const ys = col.map((o) => Math.max(ymin, Math.min(ymax, o.q[1])));
@@ -185,8 +191,8 @@ export function mozg(root) {
         tag(x, y, o.t, al);
       });
     };
-    const top = FS * 3.6;
-    place(items.filter((o) => o.q[0] < W / 2).sort((a, b) => a.q[1] - b.q[1]), pad + 2, 'start', top, HB - FS * 5.6);
+    const top = FS * 1.4;
+    place(items.filter((o) => o.q[0] < W / 2).sort((a, b) => a.q[1] - b.q[1]), pad + 2, 'start', top, HB - FS * 1.5);
     place(items.filter((o) => o.q[0] >= W / 2).sort((a, b) => a.q[1] - b.q[1]), W - pad - 2, 'end', top, HB - FS * 1.5);
   }
 
@@ -255,7 +261,7 @@ export function mozg(root) {
     ctx.clearRect(0, 0, W, H);
     const kot = rysujMozg(w);
     const lw = Math.max(1.2, S * 0.45);
-    for (const s of STR) linia(s.a, s.c, lw, s.d, 0.75);
+    if (!narrow) for (const s of STR) linia(s.a, s.c, lw, s.d, 0.75);   // na telefonie bez szlaków, bo ich nazwy zakryłyby mózg, a linia bez nazwy nic nie mówi
     linia(SPI, '#ebe3d3', 1, [2, 6], 0.32);
     if (V1) {
       const v = P(V1[0], V1[1], V1[2]), przod = V1[3] * F[0] + V1[4] * F[1] + V1[5] * F[2] < 0.2;
@@ -264,13 +270,10 @@ export function mozg(root) {
       ctx.globalAlpha = 1;
     }
     etykiety(kot);
-    const lvl = bursts.length ? bursts[bursts.length - 1].reach : 0;
-    tag(W / 2, FS * 1.6, w.zA > 0.15 ? (lvl >= 3 ? 'bioinformacja dociera do sieci domyślnej' : lvl >= 2 ? 'bioinformacja dociera do sieci kontroli' : 'bioinformacja dociera do sieci grzbietowej uwagi') : 'predykcje w każdej sieci płyną ku receptorom', 'middle');
-    ctx.font = '500 ' + FS + 'px ' + font;
-    STR.forEach((s, i) => { const y = HB - FS * 5 + i * FS * 1.7; ctx.setLineDash(s.d); ctx.strokeStyle = s.c; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(4, y); ctx.lineTo(4 + FS * 2, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#cfc8bb'; ctx.fillText(s.n, 4 + FS * 2.6, y + FS * 0.35); });
     graf(w);
   }
-  function loop(now) { if (auto && !reduce) yaw += 0.0025; draw(now); raf = visible ? requestAnimationFrame(loop) : 0; }
+  function loop(now) { if (auto && !reduce) yaw += 0.0025; draw(now); raf = visible && !stoi ? requestAnimationFrame(loop) : 0; }
+  graj.addEventListener('click', () => { stoi = !stoi; graj.dataset.stan = stoi ? 'stoi' : 'gra'; graj.setAttribute('aria-label', stoi ? 'Odtwórz' : 'Pauza'); if (stoi) { stop = performance.now(); clearTimeout(wraca); } else { t0 += performance.now() - stop; if (bursts.length) wraca = setTimeout(() => zdanie(0), 6000); if (!raf) raf = requestAnimationFrame(loop); } });
 
   // linie po bocznej powierzchni: dla punktu (y, z) najbardziej boczna kropka zwrócona na bok
   function poBoku(punkty) {
@@ -306,17 +309,18 @@ export function mozg(root) {
 
   // przeciąganie w poziomie obraca, w pionie przewija stronę (touch-action: pan-y)
   cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; auto = false; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => { if (!drag) return; yaw -= (e.clientX - drag[0]) * 0.01; if (e.pointerType === 'mouse') pitch = Math.max(-0.6, Math.min(0.9, pitch + (e.clientY - drag[1]) * 0.006)); drag = [e.clientX, e.clientY]; if (reduce || !raf) draw(performance.now()); });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; yaw -= (e.clientX - drag[0]) * 0.01; if (e.pointerType === 'mouse') pitch = Math.max(-0.6, Math.min(0.9, pitch + (e.clientY - drag[1]) * 0.006)); drag = [e.clientX, e.clientY]; if (reduce || !raf) draw(stoi ? stop : performance.now()); });
   const up = () => { drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   btn.addEventListener('click', () => {
+    if (stoi) graj.click();
     const t = (performance.now() - t0) / 1000;
-    zasieg = t - ostatniKlik < 6 ? Math.min(ZASIEG.length - 1, zasieg + 1) : 1;
+    zasieg = reduce ? (zasieg % (ZASIEG.length - 1)) + 1 : t - ostatniKlik < 6 ? Math.min(ZASIEG.length - 1, zasieg + 1) : 1;
     ostatniKlik = t;
-    bursts.push({ t, reach: zasieg });
+    glosno(rama); bursts.push({ t, reach: zasieg }); zdanie(zasieg); clearTimeout(wraca); if (!reduce) wraca = setTimeout(() => zdanie(0), 6000);   // bez ruchu stan zostaje do następnego naciśnięcia
     if (!raf) raf = requestAnimationFrame(loop);
   });
-  new ResizeObserver(() => { size(); draw(performance.now()); }).observe(root);
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+  new ResizeObserver(() => { size(); draw(stoi ? stop : performance.now()); }).observe(root);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf && !stoi) raf = requestAnimationFrame(loop); }).observe(cv);
   size();
   wczytaj('/images/2026/ryc5-punkty.bin').then((d) => { D = d; start(); draw(performance.now()); if (!raf) raf = requestAnimationFrame(loop); }).catch(() => { btn.hidden = true; });
 }

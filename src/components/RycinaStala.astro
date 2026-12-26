@@ -1,0 +1,53 @@
+---
+// Ryciny, które stoją (rysunki z Rocznika narysowane na nowo dla szablonu, 2026-12-26: ich napisy leżały w rysunku i na telefonie miały
+// 6 px). Rysunek ma 400 jednostek szerokości, a nazwy są tagami HTML w procentach jego pola, więc trzymają swój rozmiar na każdym ekranie.
+import Rycina from './Rycina.astro';
+interface Props { nazwa: string; pytanie: string; zdania: string[]; cap: string }
+const { nazwa, pytanie, zdania, cap } = Astro.props;
+type Tag = [string, number, number, ('l' | 'r')?];
+// [nazwa, x, y, do której krawędzi przylega] w jednostkach rysunku
+const TAGI: Record<string, { h: number; opis: string; t: Tag[]; pod?: Tag[] }> = {
+  eeg: { h: 252, opis: 'Komórki piramidowe leżą w korze równolegle. Napięcie z ich wspólnej aktywności dochodzi przez czaszkę i skórę głowy do elektrody, a od niej do zapisu.', t: [['elektroda', 48, 34], ['zapis', 392, 12, 'r'], ['skóra głowy', 236, 78, 'l'], ['czaszka', 236, 113, 'l'], ['kora', 236, 150, 'l'], ['komórki piramidowe', 236, 206, 'l']] },
+  przyciski: { h: 214, opis: 'Czerwona linia leży na poziomie „przeżywasz” od 0 do 100 procent. Niebieska leży na poziomie „nie przeżywasz” do 50 procent włącznie, a powyżej na poziomie „przeżywasz”.', t: [['przeżywasz', 0, 48, 'l'], ['nie przeżywasz', 0, 150, 'l'], ['czerwony', 330, 24], ['niebieski', 216, 124]], pod: [['naciska niebieski', 0, 196, 'l'], ['0%', 162, 196], ['50%', 273, 196], ['100%', 384, 196]] },
+  karty: { h: 292, opis: 'Na czterech stosach widać jeden czerwony trójkąt, dwie zielone gwiazdki, trzy żółte krzyżyki i cztery niebieskie koła. Dolna karta ma dwa czerwone koła, więc kolorem pasuje do pierwszego stosu, liczbą do drugiego, a kształtem do czwartego.', t: [['kolor', 92, 146], ['liczba', 176, 146], ['kształt', 300, 146]] },
+  neuron: { h: 212, opis: 'Neuron ma dendryty po lewej, dalej ciało komórki, akson z osłonką i synapsy przy następnej komórce po prawej. Obok leży komórka glejowa.', t: [['dendryty', 44, 196], ['ciało komórki', 146, 146], ['akson z osłonką', 220, 78], ['synapsy', 340, 24], ['komórka glejowa', 250, 184, 'l']] },
+};
+const R = TAGI[nazwa], proc = ([t, x, y, k]: Tag) => ({ t, k, s: `left:${x / 4}%;top:${(y / R.h) * 100}%` });
+const PIRAMIDY = [30, 70, 110, 150, 190];
+const gwiazda = (x: number, y: number, r: number) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * .42 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); }).join('L') + 'Z';
+---
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap}>
+  <div class={'ryc-rys ryc-' + nazwa}>
+    <svg viewBox={'0 0 400 ' + R.h} role="img" aria-label={R.opis}>
+      {nazwa === 'eeg' && <g>
+        <rect x="8" y="66" width="216" height="30" style="fill:#3a2f28" /><rect x="8" y="96" width="216" height="32" style="fill:#2a2824" /><rect x="8" y="134" width="216" height="110" style="fill:#1d1a15" />
+        {PIRAMIDY.map((x) => <g><path class="ciep" d={`M${x + 5} 236V152M${x + 5} 164L${x - 5} 146M${x + 5} 164L${x + 15} 146M${x + 5} 216L${x - 6} 232M${x + 5} 216L${x + 16} 232`} /><path class="pelne" d={`M${x + 5} 194L${x - 4} 216H${x + 14}Z`} /></g>)}
+        <path class="gl kresk" d="M45 146C50 104 82 72 105 62M115 146V68M185 146C180 104 148 72 125 62" />
+        <path class="ciep" d="M125 51C180 24 240 30 292 38" /><circle class="el" cx="115" cy="55" r="10" />
+        <path class="gl" d="M292 38H302L307 26L314 50L321 30L327 44L334 22L341 52L348 34L354 41L361 28L368 45L374 38H392" />
+      </g>}
+      {nazwa === 'przyciski' && <g>
+        <path class="os" d="M162 176H384" /><path class="kr" d="M273 32V176" />
+        <path class="cz" d="M162 44H384" /><path class="ni" d="M162 150H273M273 51H384" /><circle class="ni pelny" cx="273" cy="150" r="4.5" /><circle class="ni pusty" cx="273" cy="51" r="4.5" />
+      </g>}
+      {nazwa === 'karty' && <g>
+        {[14, 112, 210, 308, 161].map((x, i) => <rect class="karta" x={x} y={i === 4 ? 188 : 8} width="78" height="96" rx="4" />)}
+        <path class="kr" d="M53 108L184 184M151 108L198 184M347 108L216 184" />
+        <path style="fill:#c4513f" d="M53 38L70 70H36Z" /><path style="fill:#4f9a55" d={gwiazda(151, 36, 12) + gwiazda(151, 76, 12)} />
+        {[28, 56, 84].map((y) => <path style="fill:#d9a93a" d={`M${245}${' '}${y - 9}h8v5h5v8h-5v5h-8v-5h-5v-8h5z`} />)}
+        {[[333, 38], [361, 38], [333, 74], [361, 74]].map(([x, y]) => <circle style="fill:#4a76bd" cx={x} cy={y} r="9.5" />)}
+        <circle style="fill:#c4513f" cx="200" cy="216" r="10" /><circle style="fill:#c4513f" cx="200" cy="256" r="10" />
+      </g>}
+      {nazwa === 'neuron' && <g>
+        <path class="ciep" d="M74 98L44 62L30 52M44 62L46 42M70 108L30 100L10 104M30 100L16 86M74 118L44 140L24 138M44 140L38 160M82 122L74 156L62 172M74 156L86 172M100 108H322L350 78M322 108H356M322 108L350 140" />
+        {[134, 178, 222, 266].map((x) => <rect class="osl" x={x} y="101" width="38" height="14" rx="7" />)}
+        <circle class="cialo" cx="86" cy="108" r="17" /><circle class="jadro" cx="86" cy="108" r="6" />
+        {[[352, 76], [360, 108], [352, 142]].map(([x, y]) => <circle class="jadro" cx={x} cy={y} r="6" />)}
+        <path class="sas" d="M376 48C368 88 368 128 380 168" />
+        <g transform="translate(30 20)"><path class="glej" d="M196 164L186 146M196 164L206 146M196 164L216 158M196 164L212 180M196 164L190 184M196 164L176 172M196 164L178 156" /><circle class="glejc" cx="196" cy="164" r="6" /></g>
+      </g>}
+    </svg>
+    {R.t.map(proc).map((t) => <span class="ryc-tag" data-k={t.k} style={t.s}>{t.t}</span>)}
+    {(R.pod || []).map(proc).map((t) => <span class="ryc-tag ryc-osx" data-k={t.k} style={t.s}>{t.t}</span>)}
+  </div>
+</Rycina>

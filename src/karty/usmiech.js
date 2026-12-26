@@ -9,6 +9,8 @@
 // zanim uśmiechniesz się Ty. Linia przerywana między oczami to spojrzenie. Twarz Oli jest cała w każdym stanie, a „Ty” zostaje jasne
 // w każdej dyscyplinie, bo wszystkie wyjaśniają jedno doświadczanie, Twoje.
 
+import { glosno } from './rycina.js';
+
 const W = 692, H = 352, U = 190, GORA = 46;
 const KOL = { fizyka: [180, 170, 218], biologia: [159, 183, 218], psychologia: [143, 196, 191], socjologia: [179, 195, 155] };
 const CIEPLY = [235, 227, 211], PREDYKCJE = [96, 150, 224], POMIAR = [226, 104, 92];
@@ -44,8 +46,8 @@ const naDrodze = (s, u) => { const x = Math.max(0, Math.min(1, u)) * (s.length -
 
 export function usmiech(root) {
   if (!root || root.dataset.gra) return; root.dataset.gra = '1';
-  const cv = root.querySelector('canvas'), g = cv.getContext('2d'), tagi = [...root.querySelectorAll('button[data-d]')];
-  const DYS = Object.keys(KOL);
+  const cv = root.querySelector('canvas'), g = cv.getContext('2d'), tagi = [...root.querySelectorAll('button[data-d]')], rama = root.closest('.ryc-rama'), zdaniaR = [...rama.querySelectorAll('.ryc-zd')], graj = rama.querySelector('.ryc-graj');
+  const DYS = Object.keys(KOL), ZDANIE = { fizyka: 1, biologia: 2, psychologia: 3, socjologia: 4 };   // zdanie nad rysunkiem mówi, co wyjaśnia wskazana dziedzina (szablon rycin, 2026-12-26)
   let sk = 1, D = 1, waski = false, szkla = '', al = Object.fromEntries(DYS.map((d) => [d, 1])), kon = 1;
   const rozmiar = () => { const r = cv.getBoundingClientRect(); D = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * D); cv.height = Math.round(r.height * D); sk = r.width / W; waski = innerWidth <= 560; };
   // miejsce punktu głowy na płótnie: Ty po prawej, twarzą w lewo, Ola po lewej, w lustrze
@@ -122,15 +124,16 @@ export function usmiech(root) {
   // stan: '' cała scena, inaczej jedna dyscyplina; akapit pod ryciną zapala zdanie tej samej dyscypliny
   const akapit = (() => { let e = root.closest('figure') || root; do e = e.nextElementSibling; while (e && e.tagName !== 'P'); return e; })(), zdania = {};
   if (akapit) { let teraz = null; for (const n of [...akapit.childNodes]) { const d = n.nodeType === 1 && n.tagName === 'A' && DYS.find((x) => n.getAttribute('href') === '/wiki/' + x + '/'); if (d) { teraz = document.createElement('span'); teraz.className = 'us-z'; zdania[d] = teraz; akapit.insertBefore(teraz, n); } if (teraz) teraz.appendChild(n); } }
-  const ustaw = (d) => { szkla = d === szkla ? '' : d; root.dataset.szkla = szkla; if (akapit) akapit.dataset.szkla = szkla; tagi.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === szkla))); DYS.forEach((x) => zdania[x] && zdania[x].classList.toggle('on', x === szkla)); if (cicho()) { ustal(); rysuj(4.6); } };
+  const ustaw = (d) => { glosno(rama); szkla = d === szkla ? '' : d; root.dataset.szkla = szkla; if (akapit) akapit.dataset.szkla = szkla; tagi.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === szkla))); zdaniaR.forEach((e, i) => e.classList.toggle('on', i === (szkla ? ZDANIE[szkla] : 0))); DYS.forEach((x) => zdania[x] && zdania[x].classList.toggle('on', x === szkla)); if (cicho()) { ustal(); rysuj(4.6); } };
   const ustal = () => { DYS.forEach((x) => { al[x] = !szkla || szkla === x ? 1 : .1; }); kon = szkla ? 0 : 1; };
   tagi.forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); ustaw(b.dataset.d); }));
-  document.addEventListener('click', (e) => { if (szkla && !(akapit && akapit.contains(e.target)) && !(e.target.closest && e.target.closest('.td-w'))) ustaw(szkla); });
+  document.addEventListener('click', (e) => { if (szkla && !graj.contains(e.target) && !(akapit && akapit.contains(e.target)) && !(e.target.closest && e.target.closest('.td-w'))) ustaw(szkla); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && szkla) ustaw(szkla); });
 
-  let widac = false, ost = 0, czas = Number(root.dataset.t || 0), klatki = 0;
+  let widac = false, ost = 0, czas = Number(root.dataset.t || 0), klatki = 0, stoi = false;
+  graj.addEventListener('click', () => { stoi = !stoi; graj.dataset.stan = stoi ? 'stoi' : 'gra'; graj.setAttribute('aria-label', stoi ? 'Odtwórz' : 'Pauza'); });
   const klatka = (now) => { if (!widac) { ost = 0; return; } if (cicho()) { ost = 0; ustal(); rysuj(4.6); setTimeout(() => requestAnimationFrame(klatka), 400); return; }
-    const dt = Math.min(.05, (now - (ost || now)) / 1000); ost = now; czas += dt; const k = 1 - Math.exp(-dt * 7);
+    const dt = Math.min(.05, (now - (ost || now)) / 1000); ost = now; if (!stoi) czas += dt; const k = 1 - Math.exp(-dt * 7);
     DYS.forEach((x) => { al[x] += ((!szkla || szkla === x ? 1 : .1) - al[x]) * k; }); kon += ((szkla ? 0 : 1) - kon) * k; rysuj(czas); klatki++; requestAnimationFrame(klatka); };
   rozmiar(); new ResizeObserver(() => { rozmiar(); if (!widac || cicho()) { ustal(); rysuj(cicho() ? 4.6 : czas); } }).observe(cv);
   if (root.dataset.t) { ustal(); rysuj(Number(root.dataset.t)); if (root.dataset.start) { ustaw(root.dataset.start); ustal(); rysuj(Number(root.dataset.t)); } return; }

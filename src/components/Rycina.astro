@@ -1,0 +1,18 @@
+---
+// Jeden szablon wszystkich rycin wiki (jego słowo, 2026-12-26: *apply this kind of figure presentations to all figures in kogni - they must
+// share the template*): pytanie na ramie, nad rysunkiem zdanie, które na nie odpowiada i od słów pytania się zaczyna, rysunek z nazwami,
+// pod nim sterowanie, jeśli rycina się rusza, a pod ramą podpis ze źródłem. Wygląd: `.ryc` w wiki.css, teksty: RYC w KartaWiki.astro.
+interface Props { pytanie: string; zdania: string[]; cap: string; klasa?: string }
+const { pytanie, zdania, cap, klasa = '' } = Astro.props;
+// jednoliterowe słowo nie zostaje na końcu wiersza, a liczba nie odrywa się od jednostki
+const zwiaz = (z: string) => z.replace(/(^| )([wziouaWZIOUA]) /g, '$1$2\u00a0').replace(/(\d) (ms|s|%|ruch|prób)/g, '$1\u00a0$2');
+---
+<figure class="wk-fig ryc">
+  <div class={'ryc-rama ' + klasa} role="group" aria-label={pytanie}>
+    <span class="ryc-pyt" aria-hidden="true">{pytanie}</span>
+    <div class="ryc-tekst" aria-live="off">{zdania.map((z, i) => <p class={'ryc-zd' + (i ? '' : ' on')} set:html={zwiaz(z)} />)}</div>
+    <div class="ryc-pole"><slot /></div>
+    {Astro.slots.has('gracz') && <div class="ryc-gracz"><slot name="gracz" /></div>}
+  </div>
+  <figcaption set:html={zwiaz(cap)} />
+</figure>

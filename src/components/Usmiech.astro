@@ -1,9 +1,11 @@
 ---
 // Rycina żywa karty Kognitywistyka (usmiech.js): nazwy dyscyplin stoją przy tym, co wyjaśniają, i są przyciskami.
-interface Props { cap: string }
-const { cap } = Astro.props;
+import Rycina from './Rycina.astro';
+import RycinaGraj from './RycinaGraj.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string }
+const { pytanie, zdania, cap } = Astro.props;
 ---
-<figure class="wk-fig us-fig">
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} klasa="us-rama">
   <div class="us">
     <canvas role="img" aria-label="Ola i Ty pod lampą, twarzą w twarz. Światło lampy odbija się od twarzy Oli i wpada do Twojego oka, w Twojej głowie zaczyna się droga wzrokowa, spotykają się Wasze spojrzenia i oboje się uśmiechacie."></canvas>
     <button type="button" data-d="fizyka" aria-pressed="false" style="--c:#b4aada">Fizyka</button>
@@ -12,8 +14,8 @@ const { cap } = Astro.props;
     <button type="button" data-d="biologia" aria-pressed="false" style="--c:#9fb7da">Biologia</button>
     <span class="us-imie us-ola">Ola</span><span class="us-imie us-ty">Ty</span>
   </div>
-  <figcaption>{cap}</figcaption>
-</figure>
+  <RycinaGraj slot="gracz" />
+</Rycina>
 <script>
   // skrypt ryciny wczytuje tylko karta, która ją ma
   const us = document.querySelectorAll('.us');
@@ -22,7 +24,7 @@ const { cap } = Astro.props;
 <style is:inline>
 .us{position:relative;width:100%}
 .us canvas{display:block;width:100%;aspect-ratio:692/352}
-.us button,.us-imie{position:absolute;transform:translate(-50%,-50%);font:500 13px/1.2 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:5px;padding:5px 9px}
+.us button,.us-imie{position:absolute;transform:translate(-50%,-50%);font:500 13px/1.2 Brygada,serif;color:#e2ddd4;background:#1c1a14;border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:5px 9px}
 .us button{cursor:pointer;border-color:var(--c);padding-left:22px}
 .us button::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);box-sizing:border-box;border:1.5px solid var(--c)}
 .us button[aria-pressed="true"]::before{background:var(--c)}
