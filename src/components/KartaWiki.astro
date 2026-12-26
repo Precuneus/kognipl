@@ -35,7 +35,7 @@ const RYC: Record<string, { pytanie: string; zdania: string[]; podpis: string; z
       'Potencjał gotowości to w spójnej kognitywistyce ten ciąg predykcji, uśredniony z wielu ruchów i zmierzony tylko jako napięcie.',
       'O ruchu decydujesz w spójnej kognitywistyce już wtedy, gdy zgadzasz się na zadanie. Narastanie, które według Libeta może zaczynać się nieświadomie, to ciąg dalszy tej decyzji, w którym jednej chwili nie da się uchwycić.<!--[s:libet1983-rp-precedes-w]-->',
     ],
-    podpis: 'Krzywa i paski są schematyczne. Odstęp 350 ms to średnia z serii bez planowania (Libet i in. 1983)<!--[s:libet1983-rp-precedes-w]-->, a czasy obszarów podają Shibasaki i Hallett (2006)<!--[s:shibasaki2006-early-late-bp-sources]-->. Ujęcie spójnej kognitywistyki to propozycja do sprawdzenia. Drogę od myśli do słowa obejrzysz w filmie <a href="/animacje/od-myslenia/">Od myślenia do mówienia</a>.',
+    podpis: 'Krzywa i paski są schematyczne. Odstęp 350 ms to średnia z serii bez planowania (Libet i in. 1983)<!--[s:libet1983-rp-precedes-w]-->, a czasy obszarów podają Shibasaki i Hallett (2006)<!--[s:shibasaki2006-early-late-bp-sources]-->. Strzałki to predykcje, które według Adamsa, Shippa i Fristona (2013) schodzą z wyższych poziomów kory ku mięśniom<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->, a kolejność dodatkowego pola ruchowego i kory przedruchowej wyznaczają tu czasy ich aktywności<!--[s:shibasaki2006-early-late-bp-sources]-->. Ujęcie spójnej kognitywistyki to propozycja do sprawdzenia. Drogę od myśli do słowa obejrzysz w filmie <a href="/animacje/od-myslenia/">Od myślenia do mówienia</a>.',
   },
   wahania: { zywa: true,
     pytanie: 'Skąd bierze się potencjał gotowości?',
@@ -97,7 +97,7 @@ const unmark = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
 const inBody = new Set(k.body.filter((b) => b.fig).map((b) => b.fig));
 const blocksOut = k.body.concat(k.fig.filter((f) => !inBody.has(f)).map((f) => ({ fig: f })));
 let nfig = 0;
-const items = blocksOut.map((b) => { const f = b.fig && RYC[b.fig]; return !b.fig ? b : f ? { fig: b.fig, zywa: f.zywa, p: { pytanie: f.pytanie, zdania: f.zdania.map(unmark), cap: 'Ryc. ' + (++nfig) + '. ' + unmark(f.podpis) } } : {}; }).filter((b) => b.t || b.fig || b.tab);
+const items = blocksOut.map((b) => { const f = b.fig && RYC[b.fig]; return !b.fig ? b : f ? { fig: b.fig, zywa: f.zywa, p: { pytanie: f.pytanie, zdania: f.zdania.map(unmark), cap: 'Ryc. ' + (++nfig) + '. ' + unmark(f.podpis) } } : {}; }).filter((b) => b.t || b.fig || b.tab || b.h);
 const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journals|\.pdf|pubmed|ncbi/.test(u) ? 1 : 2));
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
@@ -141,7 +141,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
       </section>
       <section aria-label="Opis" class="wk-box wk-opis">
         <h2>Opis</h2>
-        {items.map((b) => b.tab ? (
+        {items.map((b) => b.h ? <h3 class="wk-h">{b.h}</h3> : b.tab ? (
           <figure class="wk-tab"><table>
             <caption>{b.tab.podpis}</caption>
             <thead><tr>{b.tab.glowa.map((g) => <th scope="col">{g}</th>)}</tr></thead>
