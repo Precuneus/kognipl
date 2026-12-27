@@ -5,7 +5,7 @@ rodziny:
 - '[[Przekaźnictwo synaptyczne]]'
 - '[[Energia komórki]]'
 sieci: []
-bez_sieci: 'Adenozyna i kofeina działają na neurony i komórki glejowe we wszystkich obszarach mózgu (Ribeiro i Sebastião 2010)<!--[s:ribeiro2010-caffeine-adenosine-antagonist]-->.'
+bez_sieci: 'Komórki całego mózgu mają receptory adenozynowe, więc kofeina może działać w każdym obszarze mózgu, w którym adenozyna stale te receptory uruchamia (Ribeiro i Sebastião 2010)<!--[s:ribeiro2010-caffeine-adenosine-antagonist]-->.'
 ryciny: []
 materiały:
 - tytuł: 'Institute of Human Anatomy, How Caffeine Affects Exercise & Athletic Performance'
