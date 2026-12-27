@@ -27,7 +27,7 @@ rekordy:
 - michael-levin_patterns-beyond-emergence_2RcW65tBxRA
 stan: gotowa
 ---
-Predykcja (ang. prediction) to gotowość żywej komórki na to, co nadejdzie, obecna w jej budowie i w tym, co robi. Neuron ma w błonie [[Receptory jako predykcja komórki|zestaw receptorów]], a działanie przekaźnika zależy całkowicie od receptora (Betts i in. 2022)<!--[s:betts2022-effect-depends-on-receptor]-->, więc ten zestaw to predykcja komórki o tym, jaki przekaźnik nadejdzie. Śluzowiec Physarum polycephalum, jedna komórka bez neuronów, rośnie częściej w stronę oddalonych, cięższych i chemicznie obojętnych przedmiotów, które uginają podłoże (Murugan i in. 2021)<!--[s:murugan2021-physarum-grows-toward-mass]-->. Rośnie więc ku czemuś, czego jeszcze nie dotknął. Taki wzrost można już nazwać predykcją, choć śluzowiec nie ma mózgu.
+Predykcja (ang. prediction) to gotowość żywej komórki na to, co nadejdzie, obecna w jej budowie i w tym, co robi. Neuron ma w błonie [[Receptory jako predykcja komórki|zestaw receptorów]], a działanie przekaźnika zależy całkowicie od receptora (Betts i in. 2022)<!--[s:betts2022-effect-depends-on-receptor]-->, więc ten zestaw to predykcja komórki o tym, jaki przekaźnik nadejdzie. Śluzowiec Physarum polycephalum, jedna komórka bez neuronów, częściej rośnie w stronę trzech oddalonych, chemicznie obojętnych krążków z włókna szklanego niż w stronę jednego, o ile te trzy leżą obok siebie (Murugan i in. 2021)<!--[s:murugan2021-physarum-grows-toward-mass]-->. Rośnie więc ku czemuś, czego jeszcze nie dotknął. Taki wzrost można już nazwać predykcją, choć śluzowiec nie ma mózgu.
 
 ![[mozg.svg]]
 

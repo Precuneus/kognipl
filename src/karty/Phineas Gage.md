@@ -8,7 +8,7 @@ sieci:
 - kod: LIM
   powód: 'Według rekonstrukcji pręt przeciął około 91% objętości lewej bruzdy oczodołowej i rozlegle uszkodził lewy biegun skroniowy (Van Horn i in. 2012)<!--[s:vanhorn2012-gage-left-frontal-damage]-->, a kora okołooczodołowa z przednią częścią płatów skroniowych bywa nazywana siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
 - kod: DMN
-  powód: 'Wybierasz z myślą o skutkach za rok i polegasz przy tym na Modelach Mentalnych przyszłości. Współcześni pacjenci z uszkodzeniem brzuszno-przyśrodkowej kory przedczołowej wybierali w grze kartami tak, jakby kierowały nimi tylko natychmiastowe korzyści (Bechara i in. 1994)<!--[s:bechara1994-oblivious-to-future-consequences]-->, a przyśrodkowa kora przedczołowa to rdzeń sieci domyślnej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
+  powód: 'Wybierasz z myślą o skutkach za rok i polegasz przy tym na Modelach Mentalnych przyszłości. Współcześni pacjenci z uszkodzeniem brzuszno-przyśrodkowej kory przedczołowej wybierali w grze kartami tak, jakby kierowały nimi przede wszystkim natychmiastowe zyski i straty (Bechara i in. 1994)<!--[s:bechara1994-oblivious-to-future-consequences]-->, a przyśrodkowa kora przedczołowa to rdzeń sieci domyślnej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
 bez_sieci: ''
 obszary:
 - kora okołooczodołowa

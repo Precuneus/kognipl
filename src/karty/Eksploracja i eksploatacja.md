@@ -8,7 +8,7 @@ sieci:
 - kod: CN
   powód: 'Grasz w nowej grze i próbujesz opcji, o której jeszcze nic nie wiesz. To aktywność sieci kontroli. Daw i współpracownicy stwierdzili, że przy wyborach eksploracyjnych w grze hazardowej aktywniejsze były kora czołowo-biegunowa i bruzda śródciemieniowa (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
 - kod: DMN
-  powód: 'Zamawiasz w restauracji to samo co ostatnio i przypominasz sobie tamten wieczór. To aktywność sieci domyślnej. Według Dawa i współpracowników przy wyborach eksploatacyjnych, opartych na wartości, aktywność typową dla takich decyzji wykazywały prążkowie i brzuszno-przyśrodkowa kora przedczołowa (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
+  powód: 'Zamawiasz w restauracji to samo co ostatnio i przypominasz sobie tamten wieczór. To aktywność sieci domyślnej. W grze hazardowej Dawa i współpracowników aktywność brzuszno-przyśrodkowej kory przedczołowej była tym większa, im wyżej na tle pozostałych opcji model obliczeniowy wyborów gracza oceniał nagrodę z opcji wybranej (Daw i in. 2006)<!--[s:daw2006-frontopolar-exploration-striatum-exploitation]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

@@ -9,7 +9,7 @@ sieci:
 - kod: DAN
   powód: 'Sięgasz po kubek, który widzisz po prawej. To aktywność sieci grzbietowej uwagi, z rdzeniem w płaciku ciemieniowym górnym i bruździe śródciemieniowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. W modelu Burgessa ramę egocentryczną przetwarza płat ciemieniowy (Burgess 2008)<!--[s:burgess2008-parallel-parietal-hippocampal-retrosplenial]-->.'
 - kod: DMN
-  powód: 'Planujesz drogę przez miasto, które znasz. To aktywność sieci domyślnej. Według metaanalizy Sprenga, Mara i Kim przy nawigacji i przy wspominaniu własnego życia aktywne są te same obszary, między innymi przyśrodkowy płat skroniowy, tylna część zakrętu obręczy i kora retrosplenialna (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
+  powód: 'Planujesz drogę przez miasto, które znasz. To aktywność sieci domyślnej. Według metaanalizy Sprenga, Mara i Kim przy nawigacji i przy wspominaniu własnego życia aktywne są częściowo te same obszary, między innymi przyśrodkowy płat skroniowy, tylna część zakrętu obręczy i kora retrosplenialna (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
 bez_sieci: ''
 obszary:
 - hipokamp

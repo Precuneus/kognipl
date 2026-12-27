@@ -6,7 +6,7 @@ rodziny:
 - '[[Stany zmienione]]'
 sieci:
 - kod: DMN
-  powód: 'Myślisz o sobie sprzed roku i o tym, co zrobisz za rok. To aktywność sieci domyślnej. W badaniu Siegela i współpracowników psylocybina najsilniej zmieniała u zdrowych dorosłych łączność funkcjonalną sieci domyślnej, którą autorzy łączą z poczuciem przestrzeni, czasu i siebie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->.'
+  powód: 'Myślisz o sobie sprzed roku i o tym, co zrobisz za rok. To aktywność sieci domyślnej. Według Andrews-Hanny, Smallwooda i Sprenga mapy jej przyśrodkowo-skroniowej podsieci najsilniej pokrywają się z mapami badań nad pamięcią epizodyczną i myśleniem o własnej przeszłości i przyszłości (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -23,6 +23,10 @@ materiały:
   czas: 59:30–1:00:01 (0:31)
 - tytuł: 'Metzinger 2020: Minimal phenomenal experience'
   url: https://doi.org/10.33735/phimisci.2020.I.46
+- tytuł: 'Andrews-Hanna, Smallwood i Spreng 2014: The default network and self-generated thought'
+  url: https://doi.org/10.1111/nyas.12360
+- tytuł: 'Nour i in. 2016: Ego-dissolution and psychedelics: validation of the Ego-Dissolution Inventory (EDI)'
+  url: https://doi.org/10.3389/fnhum.2016.00269
 - tytuł: 'Siegel i in. 2024: Psilocybin desynchronizes the human brain'
   url: https://doi.org/10.1038/s41586-024-07624-5
 - tytuł: 'Maqueda i in. 2015: Salvinorin-A Induces Intense Dissociative Effects, Blocking External Sensory Perception and Modulating Interoception and Sense of Body Ownership in Humans'
@@ -44,4 +48,4 @@ To zdanie da się zapisać bez zaimka. Georg Christoph Lichtenberg uważał, że
 
 Joscha Bach mówi, że „ja” to szczególna treść, którą można mieć albo nie mieć, bo świadomym da się być bez „ja”, na przykład w [[Marzenia senne|nocnym śnie]] albo w medytacji (Bach 2021)<!--[s:bach2021-self-optional-content]-->. Thomas Metzinger buduje z szesnastu fenomenologicznych opisów „czystej świadomości” u medytujących pojęcie minimalnego doświadczenia fenomenalnego (ang. minimal phenomenal experience). Według jego hipotezy wzorzec, do którego odnoszą się te relacje, to treść modelu predykcyjnego, reprezentacja tonicznej czujności, stałego poziomu czuwania (ang. tonic alertness) (Metzinger 2020)<!--[s:metzinger2020-pure-awareness-mpe]-->. Jedna z osób badanych po [[Psychodeliki i rozpad ja|salwinorynie A]], halucynogenie z szałwii wieszczej, opisała, że świat materialny i odczucie zwykłego siebie wyblakły (Maqueda i in. 2015)<!--[s:maqueda2015-timeline-accordion-report]-->.
 
-Według Michaela Gazzanigi poczucie siebie składa prawdopodobnie [[Interpretator lewej półkuli|interpretator lewej półkuli]] z tego, co dostarczają mu rozproszone sieci obu półkul (Gazzaniga 2005)<!--[s:gazzaniga2005-interpreter-story-self]-->. W badaniu Siegela i współpracowników psylocybina, która wywołuje rozpad ja (ang. ego dissolution), najsilniej zmieniała u zdrowych dorosłych [[Łączność funkcjonalna|łączność funkcjonalną]] [[Sieć domyślna|sieci domyślnej]], czyli zgodność, z jaką aktywność jej obszarów rośnie i spada w czasie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->. Kiedy mówisz „myślę”, czasem w [[Mowa wewnętrzna|mowie wewnętrznej]], pewne jest doświadczanie, które właśnie trwa. „Ja” ukryte w „myślę” to jeden z wielu Modeli Mentalnych siebie. Jednego doświadczasz, kiedy nikt na Ciebie nie patrzy, innego przy przyjaciółce, a jeszcze innego w pracy. Każdy z nich to proces, jak wszystko inne.
+Według Michaela Gazzanigi poczucie siebie składa prawdopodobnie [[Interpretator lewej półkuli|interpretator lewej półkuli]] z tego, co dostarczają mu rozproszone sieci obu półkul (Gazzaniga 2005)<!--[s:gazzaniga2005-interpreter-story-self]-->. Osłabienie poczucia siebie to według Noura i współpracowników kluczowa cecha doświadczenia po [[Psychodeliki i rozpad ja|psychodelikach]] (Nour i in. 2016)<!--[s:nour2016-ego-dissolution-compromised-self]-->. W badaniu Siegela i współpracowników psylocybina, jeden z psychodelików, zmieniała u sześciu zdrowych dorosłych [[Łączność funkcjonalna|łączność funkcjonalną]], czyli zgodność, z jaką aktywność obszarów mózgu rośnie i spada w czasie, najsilniej w [[Sieć domyślna|sieci domyślnej]] (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->. Kiedy mówisz „myślę”, czasem w [[Mowa wewnętrzna|mowie wewnętrznej]], pewne jest doświadczanie, które właśnie trwa. „Ja” ukryte w „myślę” to jeden z wielu Modeli Mentalnych siebie. Jednego doświadczasz, kiedy nikt na Ciebie nie patrzy, innego przy przyjaciółce, a jeszcze innego w pracy. Każdy z nich to proces, jak wszystko inne.

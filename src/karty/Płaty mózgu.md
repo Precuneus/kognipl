@@ -127,7 +127,7 @@ W płacie limbicznym leżą między innymi hipokamp i zakręt obręczy. Hipokamp
 
 ### Wyspa
 
-Wyspa uczestniczy w wielu funkcjach, od przetwarzania zmysłowego i afektywnego po złożone myślenie (Uddin i in. 2017)<!--[s:uddin2017-insula-hidden-lateral-sulcus]-->. Metaanaliza 1768 eksperymentów obrazowych znajduje jej aktywność także przy smaku i przy wsłuchiwaniu się we własne ciało (Kurth i in. 2010)<!--[s:kurth2010-insula-taste-heartbeat]-->. Przednia wyspa obu półkul to, razem z przednią częścią środkowego zakrętu obręczy, rdzeń [[Sieć istotności|sieci istotności]] (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Aktywność prawej przedniej wyspy wiązała się z trafnością, z jaką osoby badane oceniały bicie własnego serca (Critchley i in. 2004)<!--[s:critchley2004-heartbeat-right-anterior-insula]-->.
+Wyspa uczestniczy w wielu funkcjach, od czucia trzewnego i bólu, przez emocje, po uwagę i podejmowanie ryzykownych decyzji (Uddin i in. 2017)<!--[s:uddin2017-insula-hidden-lateral-sulcus]-->. Metaanaliza 1768 eksperymentów obrazowych znajduje jej aktywność także przy smaku i przy wsłuchiwaniu się we własne ciało (Kurth i in. 2010)<!--[s:kurth2010-insula-taste-heartbeat]-->. Przednia wyspa obu półkul to, razem z przednią częścią środkowego zakrętu obręczy, rdzeń [[Sieć istotności|sieci istotności]] (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Aktywność prawej przedniej wyspy wiązała się z trafnością, z jaką osoby badane oceniały bicie własnego serca (Critchley i in. 2004)<!--[s:critchley2004-heartbeat-right-anterior-insula]-->.
 
 ### Płaty i sieci
 

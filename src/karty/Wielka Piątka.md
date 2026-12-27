@@ -4,7 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Osobowość]]'
 sieci: []
-bez_sieci: 'Cechę osobowości można rozumieć jako wynik kwestionariusza, który streszcza zachowanie i doświadczenia z wielu lat, czyli aktywność wielu sieci w wielu sytuacjach. Avinun i współpracownicy badali samą strukturę mózgu, bez aktywności i sieci, a w próbie 1107 studentek i studentów, największej do tego czasu próbie osób niespokrewnionych, związki cech ze strukturą istoty szarej i białej są, jeśli w ogóle istnieją, prawdopodobnie bardzo małe (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.'
+bez_sieci: 'Cechę osobowości można rozumieć jako wynik kwestionariusza, który streszcza zachowanie i doświadczenia z wielu lat, czyli aktywność wielu sieci w wielu sytuacjach. Avinun i współpracownicy badali samą strukturę mózgu, bez aktywności i sieci, u 1107 studentek i studentów (istotę białą u 778). Wnioskują, że związki cech ze strukturą istoty szarej i białej są, jeśli w ogóle istnieją, prawdopodobnie bardzo małe (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.'
 ryciny: []
 materiały:
 - tytuł: 'Vukasović i Bratko 2015: Heritability of personality, a meta-analysis of behavior genetic studies'
@@ -34,6 +34,6 @@ Metaanaliza 62 niezależnych oszacowań z udziałem ponad 100 000 osób w każdy
 
 Średnie wartości cech zmieniają się przez całe życie. W metaanalizie 92 prób podłużnych sumienność i dominacja społeczna, aspekt ekstrawersji, rosną zwłaszcza między 20. a 40. rokiem życia, a neurotyczność w tym samym czasie spada. Otwartość i żywość społeczna, drugi aspekt ekstrawersji, rosną w okresie dorastania i spadają w starości, a ugodowość zmienia się dopiero w starości (Roberts i in. 2006)<!--[s:roberts2006-change-young-adulthood]-->.
 
-W największej do 2020 roku próbie osób niespokrewnionych, 1107 studentek i studentów, Avinun i współpracownicy porównali cechy Wielkiej Piątki z grubością i powierzchnią kory, objętością struktur podkorowych i stanem istoty białej. Znaleźli tylko jeden słaby związek, większej powierzchni zakrętu skroniowego górnego z niższą sumiennością. Wnioskują, że jeśli cechy wiążą się z budową mózgu, to bardzo słabo, a do wykrycia takich związków potrzeba bardzo dużych prób (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.
+Avinun i współpracownicy porównali u 1107 studentek i studentów cechy Wielkiej Piątki z grubością i powierzchnią kory oraz objętością struktur podkorowych, a u 778 z nich także ze stanem istoty białej. Według autorów była to największa do 2020 roku próba niespokrewnionych osób w badaniach tego rodzaju. Znaleźli tylko jeden słaby związek, większej powierzchni zakrętu skroniowego górnego z niższą sumiennością. Wnioskują, że jeśli cechy wiążą się z budową mózgu, to bardzo słabo, a do wykrycia takich związków potrzeba bardzo dużych prób (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.
 
 Kiedy w kwestionariuszu odpowiadasz, czy jesteś osobą staranną, polegasz na [[Modele Mentalne|Modelach Mentalnych]] siebie, ukształtowanych przez to, jak działasz od lat i jak inni na to odpowiadają. Kolejne lata dalej je kształtują. Średnie cech w grupach zmieniają się z wiekiem, więc i Twój wynik może się z czasem przesunąć.

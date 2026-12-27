@@ -25,7 +25,7 @@ rekordy:
 - the-braining-club_systems-neuroscience-evolution_LWbqMPFOgLU
 stan: gotowa
 ---
-Mózg dla ruchu to propozycja Llinása i Roya, według której cały mózg działa w służbie inteligentnego ruchu (ang. intelligent motricity). Poza wydzielaniem gruczołów i napięciem naczyń ruch to według nich jedyny zewnętrzny przejaw działania układu nerwowego. Inteligentny ruch wymaga według nich imperatywu [[Predykcja|predykcji]] (ang. prediction imperative), czyli predykcji skutków ruchu, który dopiero nastąpi (Llinás i Roy 2009)<!--[s:llinas2009-brain-for-intelligent-motricity]-->.
+Mózg dla ruchu to propozycja Llinása i Roya, według której cały mózg działa w służbie inteligentnego ruchu (ang. intelligent motricity). Inteligentny ruch wymaga według nich imperatywu [[Predykcja|predykcji]] (ang. prediction imperative), czyli predykcji skutków ruchu, który dopiero nastąpi (Llinás i Roy 2009)<!--[s:llinas2009-brain-for-intelligent-motricity]-->.
 
 Związek mózgu ze sposobem ruchu może ilustrować żachwa *Botryllus schlosseri*. Jej larwa wykluwa się jako kijanka z dwoma mózgami, czynnym mózgiem larwy i zawiązkiem (ang. rudiment) mózgu dorosłego. Ma też narząd zmysłu wyczuwający światło i grawitację, grzbietowy przewód nerwowy i strunę grzbietową (ang. notochord), elastyczny pręt usztywniający ciało. Pływa, aż znajdzie podłoże pod wodą, przytwierdza się do niego i przeobraża w osiadłe zwierzę, a mózg larwy zostaje wtedy wchłonięty razem ze struną grzbietową, mięśniami i ogonem (Anselmi i in. 2022)<!--[s:anselmi2022-larval-brain-absorbed]-->. Mózg larwy odchodzi więc razem z narządami, którymi larwa pływa, ale osiadła żachwa zachowuje mózg rozwinięty z zawiązka.
 

@@ -10,7 +10,7 @@ sieci:
 - kod: SN
   powód: 'Przed wyborem coś niespodziewanie ściska Cię w środku, czujesz niepokój, a Twoje predykcje obejmują skutki Twojego wyboru. Ten niepokój to aktywność sieci istotności. U zdrowych dorosłych nasilenie lęku, oceniane przed badaniem, wiązało się z łącznością funkcjonalną grzbietowego przedniego zakrętu obręczy (ang. dorsal anterior cingulate cortex), obszaru tej sieci (Seeley i in. 2007)<!--[s:seeley2007-anxiety-dacc-executive-parietal]-->.'
 - kod: CN
-  powód: 'Liczysz, ilu graczy musi nacisnąć niebieski. To aktywność sieci kontroli. U zdrowych dorosłych sprawność w zadaniach wykonawczych wiązała się z łącznością funkcjonalną obszarów tej sieci w bocznej korze ciemieniowej (Seeley i in. 2007)<!--[s:seeley2007-anxiety-dacc-executive-parietal]-->.'
+  powód: 'Liczysz, ilu graczy musi nacisnąć niebieski. To aktywność sieci kontroli. U zdrowych dorosłych sprawność w teście łączenia punktów (ang. Trail Making Test), jednym z zadań wykonawczych, wiązała się z łącznością funkcjonalną obszarów tej sieci w bocznej korze ciemieniowej (Seeley i in. 2007)<!--[s:seeley2007-anxiety-dacc-executive-parietal]-->.'
 bez_sieci: ''
 ryciny:
 - przyciski.svg
