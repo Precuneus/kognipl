@@ -509,6 +509,8 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 .wk-kurs::before{content:'';position:absolute;inset:0;border-radius:2px;background:rgba(240,192,96,.075);box-shadow:inset 0 0 0 1px rgba(240,192,96,.12);opacity:0;transition:opacity 1.2s ease}
 .wk-kurs.lit::before{opacity:1}
 .wk-kurs .wk-p{position:relative;margin:0}
+/* podpis nad akapitem mówi, czyje to odczytanie; litery jak w nagłówku *Opis* */
+.wk-czyje{position:relative;margin:0 0 6px;font-size:15px;font-style:italic;color:#a09888}
 .wk-iskra{position:absolute;z-index:30;border-radius:50%;background:#f0c060;box-shadow:0 0 0 1.5px #0e0d0b,0 0 0 2.5px rgba(240,192,96,.9),0 0 9px 3px rgba(240,192,96,.45);pointer-events:none;opacity:0;transition:transform .12s ease}
 .wk-iskra.widac{opacity:1}
 /* kropka z okiem (src/iskra/oko.js): oko rysuje płótno w środku, sama kropka nie ma już wypełnienia ani obwódki */

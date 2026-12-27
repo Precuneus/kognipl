@@ -293,7 +293,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
         ) : b.t ? (b.przyklad ? (
           <p class="wk-p wk-przyklad">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
         ) : b.kurs ? (
-          <div class="wk-kurs"><p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p></div>
+          <div class="wk-kurs" role="group" aria-labelledby="odczytanie-autora"><p class="wk-czyje" id="odczytanie-autora">Odczytanie autora</p><p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p></div>
         ) : (
           <p class="wk-p">{segs(b.t).map((s) => s.url ? <a href={s.url} title={s.label} data-def={s.def} style={'color:' + s.color}>{s.t}</a> : s.t)}</p>
         )) : (
