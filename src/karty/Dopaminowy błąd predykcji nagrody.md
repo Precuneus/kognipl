@@ -6,7 +6,7 @@ rodziny:
 - '[[Predykcja i aktualizacja]]'
 sieci:
 - kod: SN
-  powód: 'Chce Ci się pić, ale łyk soku nie przynosi ulgi, jaką obejmowała Twoja predykcja, więc zaczyna Cię to niepokoić. W spójnej kognitywistyce to aktywność sieci istotności. Neurony dopaminowe leżą w śródmózgowiu (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->, a według Uddin, Yeo i Sprenga do sieci istotności należą też obszary podkorowe, w tym istota czarna i pole brzuszne nakrywki śródmózgowia (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'
+  powód: 'Chce Ci się pić, ale łyk soku nie przynosi ulgi, jaką obejmowała Twoja predykcja, więc zaczyna Cię to niepokoić. To aktywność sieci istotności. Neurony dopaminowe leżą w śródmózgowiu (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->, a według Uddin, Yeo i Sprenga do sieci istotności należą też obszary podkorowe, w tym istota czarna i pole brzuszne nakrywki śródmózgowia (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'
 bez_sieci: ''
 ryciny:
 - dopamina.svg
@@ -47,4 +47,4 @@ W 2009 roku Masayuki Matsumoto i Okihide Hikosaka zapisali u dwóch małp aktywn
 
 Według przeglądu Ethana Bromberg-Martina, Matsumoto i Hikosaki neurony dopaminowe odpowiadają też na zdarzenia awersyjne i na zdarzenia alarmujące, niespodziewane bodźce o potencjalnie dużym znaczeniu (Bromberg-Martin, Matsumoto i Hikosaka 2010)<!--[s:brombergmartin2010-value-salience-alerting]-->. Część z nich zwiększa aktywność po nagrodzie, a zmniejsza po zdarzeniu awersyjnym, zgodnie z interpretacją Schultza, Dayana i Montague'a. Inne zwiększają ją po obu zdarzeniach, a autorzy wiążą tę aktywność z istotnością motywacyjną (ang. motivational salience).
 
-Ronald Keiflin i Patricia Janak piszą, że nowsze badania przemawiają za przyczynową rolą dopaminowego błędu predykcji w uczeniu się o nagrodach naturalnych, ale przy [[Uzależnienie jako uczenie się|uzależnieniu]] od narkotyków nie sprawdzono jej jeszcze bezpośrednio (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->. Jeśli Twoje neurony dopaminowe działają jak u małp Schultza, pierwsza wygrana w nowej grze pobudza je w chwili wygranej, a po wielu rundach pobudza je już dźwięk, który wygraną zapowiada.
+Ronald Keiflin i Patricia Janak piszą w 2015 roku, że badania przemawiają za przyczynową rolą dopaminowego błędu predykcji w uczeniu się o nagrodach naturalnych, ale przy [[Uzależnienie jako uczenie się|uzależnieniu]] od narkotyków nie sprawdzono jej jeszcze bezpośrednio (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->. Neurony dopaminowe to przy tym jedno z wielu miejsc, w których powstaje błąd predykcyjny, bo powstaje on wszędzie tam, gdzie docierająca bioinformacja różni się od predykcji. Jeśli Twoje neurony dopaminowe działają jak u małp Schultza, pierwsza wygrana w nowej grze pobudza je w chwili wygranej, a po wielu rundach pobudza je już dźwięk, który wygraną zapowiada.

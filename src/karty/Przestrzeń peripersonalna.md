@@ -5,9 +5,9 @@ rodziny:
 - '[[Schemat ciała i narzędzia]]'
 sieci:
 - kod: DAN
-  powód: 'Prowadzisz wzrokiem dłoń do kubka, który stoi tuż obok. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi. Makin, Holmes i Zohary stwierdzili, że u człowieka przestrzeń wokół dłoni mapuje bruzda śródciemieniowa, w części przedniej z udziałem propriocepcji i dotyku (Makin, Holmes i Zohary 2007)<!--[s:makin2007-ips-perihand-space]-->.'
+  powód: 'Prowadzisz wzrokiem dłoń do kubka, który stoi tuż obok. To aktywność sieci grzbietowej uwagi. Makin, Holmes i Zohary stwierdzili, że u człowieka przestrzeń wokół dłoni mapuje bruzda śródciemieniowa, w części przedniej z udziałem propriocepcji i dotyku (Makin, Holmes i Zohary 2007)<!--[s:makin2007-ips-perihand-space]-->.'
 - kod: SMN
-  powód: 'Ktoś nagle macha Ci ręką przed twarzą, a Ty odchylasz głowę. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej. Według Graziana i Cooke''a strefa polisensoryczna (ang. polysensory zone, PZ) leży u makaka w zakręcie przedśrodkowym, a po jej stymulacji elektrycznej makak wykonuje ruchy obronne (Graziano i Cooke 2006)<!--[s:graziano2006-vip-pz-defensive]-->.'
+  powód: 'Ktoś nagle macha Ci ręką przed twarzą, a Ty odchylasz głowę. To aktywność sieci czuciowo-ruchowej. Według Graziana i Cooke''a strefa polisensoryczna (ang. polysensory zone, PZ) leży u makaka w zakręcie przedśrodkowym, a po jej stymulacji elektrycznej makak wykonuje ruchy obronne (Graziano i Cooke 2006)<!--[s:graziano2006-vip-pz-defensive]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -25,6 +25,8 @@ materiały:
   url: https://doi.org/10.1007/s00221-012-3042-7
 - tytuł: 'Kennedy i in. 2009: Personal space regulation by the human amygdala'
   url: https://doi.org/10.1038/nn.2381
+- tytuł: 'Bufacchi i Iannetti 2018: An Action Field Theory of Peripersonal Space'
+  url: https://doi.org/10.1016/j.tics.2018.09.004
 rekordy:
 - Graziano_2006
 - graziano_1999
@@ -34,7 +36,7 @@ rekordy:
 - ted-ed_ian-waterman-touch_X7xOEez75B0
 stan: gotowa
 ---
-Przestrzeń peripersonalna (ang. peripersonal space) to przestrzeń tuż wokół ciała, w której dotyk skóry łączy się z widokiem i dźwiękiem bliskich przedmiotów (Serino 2019)<!--[s:serino2019-pps-shaped-by-tool-use]-->. W mózgu makaka brzuszny obszar śródciemieniowy (ang. ventral intraparietal area, VIP) i połączona z nim strefa polisensoryczna w zakręcie przedśrodkowym (ang. polysensory zone, PZ) mają neurony odpowiadające na bodźce wzrokowe, dotykowe i słuchowe (Graziano i Cooke 2006)<!--[s:graziano2006-vip-pz-defensive]-->. Odpowiadają one zwykle wtedy, gdy przedmiot dotyka skóry, jest tuż przy niej albo szybko się do niej zbliża. Neurony brzusznej kory przedruchowej makaka odpowiadają też na dźwięki w promieniu mniej więcej 30 centymetrów od głowy (Graziano, Reiss i Gross 1999)<!--[s:graziano1999-premotor-sound-30cm]-->. Według Graziana i Cooke'a po stymulacji elektrycznej VIP i PZ makak odsuwa się albo zasłania jak przy obronie, a ruch pojawia się po najwyżej 10 milisekundach od początku stymulacji (Serino 2019)<!--[s:serino2019-stimulation-movements-short-latency]-->.
+Przestrzeń peripersonalna (ang. peripersonal space) to przestrzeń tuż wokół ciała, w której dotyk skóry łączy się z widokiem i dźwiękiem bliskich przedmiotów (Serino 2019)<!--[s:serino2019-pps-shaped-by-tool-use]-->. Nie kończy się nagle, bo odpowiedzi wielu neuronów i zachowanie zmieniają się z odległością stopniowo (Bufacchi i Iannetti 2018)<!--[s:bufacchi2018-graded-not-in-or-out]-->. Należy do [[Rama egocentryczna i allocentryczna|ramy egocentrycznej]], w której przedmioty mają położenie względem części ciała. W mózgu makaka brzuszny obszar śródciemieniowy (ang. ventral intraparietal area, VIP) i połączona z nim strefa polisensoryczna w zakręcie przedśrodkowym (ang. polysensory zone, PZ) mają neurony odpowiadające na bodźce wzrokowe, dotykowe i słuchowe (Graziano i Cooke 2006)<!--[s:graziano2006-vip-pz-defensive]-->. Odpowiadają one zwykle wtedy, gdy przedmiot dotyka skóry, jest tuż przy niej albo szybko się do niej zbliża. Neurony brzusznej kory przedruchowej makaka odpowiadają też na dźwięki w promieniu mniej więcej 30 centymetrów od głowy (Graziano, Reiss i Gross 1999)<!--[s:graziano1999-premotor-sound-30cm]-->. Według Graziana i Cooke'a po stymulacji elektrycznej VIP i PZ makak odsuwa się albo zasłania jak przy obronie, a ruch pojawia się po najwyżej 10 milisekundach od początku stymulacji (Serino 2019)<!--[s:serino2019-stimulation-movements-short-latency]-->.
 
 Graziano i Cooke proponują, że te obszary budują margines bezpieczeństwa wokół ciała i wybierają ruchy obronne. Makin, Holmes i Zohary stwierdzili, że u człowieka przestrzeń wokół dłoni mapuje bruzda śródciemieniowa, w części tylnej głównie na podstawie wzroku, w przedniej na podstawie dotyku dłoni i [[Propriocepcja|propriocepcji]] (ang. proprioception), czyli bioinformacji o położeniu i ruchu ciała (Makin, Holmes i Zohary 2007)<!--[s:makin2007-ips-perihand-space]-->, dlatego strefa przy Twojej dłoni może iść za nią także wtedy, gdy dłoń jest schowana przed wzrokiem. Według Serina zasięg tej przestrzeni może rosnąć, gdy aktywnie działasz [[Narzędzie w schemacie ciała|narzędziem]], a kurczyć się, gdy działanie ograniczają warunki zewnętrzne, ciało albo uszkodzenie mózgu (Serino 2019)<!--[s:serino2019-pps-shaped-by-tool-use]-->. Holmes w ponownej analizie siedmiu eksperymentów z zadaniem zgodności międzyzmysłowej (ang. crossmodal congruency task) w zasadzie potwierdza wcześniejszy wniosek, że używanie narzędzia nie rozszerza tej przestrzeni dosłownie. Efekty były jednak małe, a moc statystyczna niska, więc Holmes wątpi, czy to zadanie w ogóle pozwala sprawdzić tę hipotezę (Holmes 2012)<!--[s:holmes2012-tool-use-not-literal-extension]-->.
 

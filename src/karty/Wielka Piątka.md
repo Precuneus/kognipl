@@ -4,7 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Osobowość]]'
 sieci: []
-bez_sieci: 'W spójnej kognitywistyce cecha osobowości to wynik kwestionariusza, który streszcza zachowanie i doświadczenia z wielu lat, czyli aktywność wielu sieci w wielu sytuacjach. Avinun i współpracownicy badali samą strukturę mózgu, bez aktywności i sieci, a w próbie 1107 studentek i studentów, największej do tego czasu próbie osób niespokrewnionych, związki cech ze strukturą istoty szarej i białej są, jeśli w ogóle istnieją, prawdopodobnie bardzo małe (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.'
+bez_sieci: 'Cechę osobowości można rozumieć jako wynik kwestionariusza, który streszcza zachowanie i doświadczenia z wielu lat, czyli aktywność wielu sieci w wielu sytuacjach. Avinun i współpracownicy badali samą strukturę mózgu, bez aktywności i sieci, a w próbie 1107 studentek i studentów, największej do tego czasu próbie osób niespokrewnionych, związki cech ze strukturą istoty szarej i białej są, jeśli w ogóle istnieją, prawdopodobnie bardzo małe (Avinun i in. 2020)<!--[s:avinun2020-little-brain-structure-evidence]-->.'
 ryciny: []
 materiały:
 - tytuł: 'Vukasović i Bratko 2015: Heritability of personality, a meta-analysis of behavior genetic studies'

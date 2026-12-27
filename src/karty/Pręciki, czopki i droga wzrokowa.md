@@ -8,7 +8,7 @@ rodziny:
 - '[[Światło]]'
 sieci:
 - kod: VIS
-  powód: 'Patrzysz na litery, a droga wzrokowa prowadzi bioinformację z czopków przez ciało kolankowate boczne do pierwszorzędowej kory wzrokowej (V1) (Chapelle 2025)<!--[s:chapelle2025-rgc-lgn-v1]-->. W spójnej kognitywistyce kształt liter to aktywność sieci wzrokowej.'
+  powód: 'Patrzysz na litery, a droga wzrokowa prowadzi bioinformację z czopków przez ciało kolankowate boczne do pierwszorzędowej kory wzrokowej (V1) (Chapelle 2025)<!--[s:chapelle2025-rgc-lgn-v1]-->. Widzenie kształtu liter to aktywność sieci wzrokowej.'
 bez_sieci: ''
 obszary:
 - klinek

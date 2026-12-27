@@ -4,7 +4,7 @@ dyscyplina: psychologia
 rodziny:
 - '[[Intencja i sprawczość]]'
 sieci: []
-bez_sieci: 'Skuteczność aktywacji behawioralnej mierzą skale objawów depresji w badaniach klinicznych z losowym przydziałem. W spójnej kognitywistyce Modele Mentalne, na których polegasz w każdym nawyku, kształtują się w każdej sieci mózgu.'
+bez_sieci: 'Skuteczność aktywacji behawioralnej mierzą skale objawów depresji w badaniach klinicznych z losowym przydziałem. Modele Mentalne, na których polegasz w każdym nawyku, kształtują się prawdopodobnie w każdej sieci mózgu.'
 ryciny: []
 materiały:
 - tytuł: 'HealthyGamerGG, Time Traps You In Regret'
@@ -26,7 +26,7 @@ rekordy:
 - mark-manson_harsh-truths-20s_lwmVAWXQyY4
 stan: gotowa
 ---
-W [[Kognitywistyka|spójnej kognitywistyce]] działanie przed motywacją to kolejność, w której nawyk uruchamia działanie przed chęcią, a intencja pojawia się, gdy nawyki zawodzą. John Dewey, filozof pragmatyzmu, pisał, że istotą nawyku jest nabyta skłonność do sposobów reagowania, szczególna wrażliwość na pewne rodzaje bodźców. Nawyk oznacza według niego wolę (Dewey 1922)<!--[s:dewey1922-habit-means-will]--><!--[s:dewey1922-deliberation-starts-when-action-blocked]-->. Namysł nad tym, co zrobić, zaczyna się według Deweya wtedy, gdy sprawne działanie zostaje zablokowane przez konflikt dawnego nawyku z nowym impulsem. [[Od uwagi do automatyzmu|Nawyk]] to w spójnej kognitywistyce ten sam proces co dążenie do celu, kształtowany tak długo, aż przebiega automatycznie.
+Działanie przed motywacją to kolejność, w której nawyk uruchamia działanie przed chęcią, a intencja pojawia się, gdy nawyki zawodzą. John Dewey, filozof pragmatyzmu, pisał, że istotą nawyku jest nabyta skłonność do sposobów reagowania, szczególna wrażliwość na pewne rodzaje bodźców. Nawyk oznacza według niego wolę (Dewey 1922)<!--[s:dewey1922-habit-means-will]--><!--[s:dewey1922-deliberation-starts-when-action-blocked]-->. Namysł nad tym, co zrobić, zaczyna się według Deweya wtedy, gdy sprawne działanie zostaje zablokowane przez konflikt dawnego nawyku z nowym impulsem. Według Olgierda Borowieckiego [[Od uwagi do automatyzmu|nawyk]] to ten sam proces co dążenie do celu, kształtowany tak długo, aż zacznie przebiegać automatycznie.
 
 Na planowaniu czynności opiera się aktywacja behawioralna (ang. behavioural activation), terapia depresji korzystająca z zasad [[Warunkowanie klasyczne i instrumentalne|warunkowania instrumentalnego]]. Według Ekersa i współpracowników zaplanowane czynności mają na nowo połączyć osobę w depresji z nagrodami, które daje otoczenie (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. Cuijpers, van Straten i Warmerdam w metaanalizie 16 badań z losowym przydziałem, obejmujących 780 osób, znaleźli dla planowania przyjemnych czynności standaryzowaną różnicę 0,87 na jego korzyść wobec warunków kontrolnych i 0,02 wobec terapii poznawczej, więc obie terapie działały podobnie (Cuijpers, van Straten i Warmerdam 2007)<!--[s:cuijpers2007-activity-scheduling-087]-->. W nowszej metaanalizie 26 badań z 1524 osobami Ekers i współpracownicy potwierdzili przewagę nad warunkami kontrolnymi w 25 badaniach z 1088 osobami (standaryzowana różnica średnich, ang. standardized mean difference, SMD = −0,74, gdzie minus oznacza słabsze objawy niż w grupie kontrolnej), przy niskiej jakości większości badań i krótkiej obserwacji (Ekers i in. 2014)<!--[s:ekers2014-ba-smd-074]-->. Skuteczność terapii jest więc udokumentowana, a kolejność, w której krok wyprzedza chęć, pozostaje hipotezą o jej mechanizmie.
 

@@ -7,9 +7,9 @@ rodziny:
 - '[[Mózg języka]]'
 sieci:
 - kod: VIS
-  powód: 'Rozpoznajesz słowo na szyldzie jednym spojrzeniem. W spójnej kognitywistyce to aktywność sieci wzrokowej („Widzę.”). Agrawal i Dehaene stwierdzili, że we wczesnych obszarach wzrokowych, od pierwszorzędowej kory wzrokowej (V1) po V4, aktywność zależała głównie od miejsca litery w polu widzenia, a w obszarze wzrokowym słów od jej pozycji w słowie (Agrawal i Dehaene 2025)<!--[s:agrawal2025-v1v4-retinotopic-vwfa-ordinal]-->.'
+  powód: 'Rozpoznajesz słowo na szyldzie jednym spojrzeniem. To aktywność sieci wzrokowej. Agrawal i Dehaene stwierdzili, że we wczesnych obszarach wzrokowych, od pierwszorzędowej kory wzrokowej (V1) po V4, aktywność zależała głównie od miejsca litery w polu widzenia, a w obszarze wzrokowym słów od jej pozycji w słowie (Agrawal i Dehaene 2025)<!--[s:agrawal2025-v1v4-retinotopic-vwfa-ordinal]-->.'
 - kod: DAN
-  powód: 'Przesuwasz wzrok po linijce tekstu, słowo po słowie. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi („Koordynuję oko i rękę.”). Vogel i współpracownicy znaleźli w spoczynku słabą łączność obszaru wzrokowego słów z obszarami związanymi z czytaniem i silną z obszarami uwagi grzbietowej, a wynik ten interpretują jako znak, że to ogólniejszy obszar wzrokowy, którego używa także czytanie (Vogel i in. 2012)<!--[s:vogel2012-pvwfa-dorsal-attention-connectivity]-->.'
+  powód: 'Przesuwasz wzrok po linijce tekstu, słowo po słowie. To aktywność sieci grzbietowej uwagi. Vogel i współpracownicy znaleźli w spoczynku słabą łączność obszaru wzrokowego słów z obszarami związanymi z czytaniem i silną z obszarami uwagi grzbietowej, a wynik ten interpretują jako znak, że to ogólniejszy obszar wzrokowy, którego używa także czytanie (Vogel i in. 2012)<!--[s:vogel2012-pvwfa-dorsal-attention-connectivity]-->. W próbie 313 osób obszar ten łączył się i z siecią uwagi, i z siecią językową (Chen i in. 2019)<!--[s:chen2019-vwfa-both-networks]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -21,6 +21,8 @@ materiały:
   url: https://doi.org/10.1073/pnas.2507291122
 - tytuł: 'Vogel i in. 2012: The Putative Visual Word Form Area Is Functionally Connected to the Dorsal Attention Network'
   url: https://doi.org/10.1093/cercor/bhr100
+- tytuł: 'Chen i in. 2019: The visual word form area is part of both language and attention circuitry'
+  url: https://doi.org/10.1038/s41467-019-13634-z
 rekordy:
 - saygin_2016
 - agrawal_dehaene_2025
@@ -32,4 +34,4 @@ Zespół Zeynep Saygin zbadał dzieci w wieku 5 lat, zanim nauczyły się czyta�
 
 KOT i TOK mają te same litery, a Ty odróżniasz je od razu, w każdym rozmiarze i każdą czcionką. Agrawal i Dehaene połączyli funkcjonalny rezonans magnetyczny (ang. functional magnetic resonance imaging, fMRI) w polu magnetycznym o indukcji 7 tesli (7 T) z magnetoencefalografią (MEG), żeby prześledzić, jak kolejne obszary kory wzrokowej odpowiadają na położenie litery. We wczesnych obszarach wzrokowych, od pierwszorzędowej kory wzrokowej (V1) po V4, [[Odległość od receptorów|bliżej receptorów]], aktywność zależała głównie od miejsca litery w polu widzenia, a w obszarze wzrokowym słów, dalej od receptorów, od jej pozycji w słowie, pierwszej, drugiej, trzeciej. W MEG zależność od miejsca w polu widzenia pojawiała się 60–200 milisekund (ms) po bodźcu, a od pozycji w słowie 220–450 ms, przy czym położenie całego słowa w polu widzenia liczyło się na każdym etapie (Agrawal i Dehaene 2025)<!--[s:agrawal2025-v1v4-retinotopic-vwfa-ordinal]-->.
 
-Pamiętasz pewnie, jak w pierwszej klasie składało się słowo litera po literze, a dziś rozpoznajesz je jednym spojrzeniem, jak w przejściu [[Od uwagi do automatyzmu|od uwagi do automatyzmu]]. W [[Kognitywistyka|spójnej kognitywistyce]] ta sprawność to aktywność obszaru Twojej kory potyliczno-skroniowej, który połączenia, prawdopodobnie z siecią językową, przygotowały, zanim nauka czytania się zaczęła.
+Pamiętasz pewnie, jak w pierwszej klasie składało się słowo litera po literze, a dziś rozpoznajesz je jednym spojrzeniem, jak w przejściu [[Od uwagi do automatyzmu|od uwagi do automatyzmu]]. Ta sprawność to aktywność obszaru Twojej kory potyliczno-skroniowej. Zanim zaczęła się nauka czytania, przygotowały go do niej połączenia, prawdopodobnie z siecią językową.

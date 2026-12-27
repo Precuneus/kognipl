@@ -5,7 +5,7 @@ rodziny:
 - '[[Nastrój i lęk]]'
 sieci:
 - kod: DMN
-  powód: 'Leżysz w łóżku i wciąż wracasz myślami do kłótni sprzed tygodnia. W spójnej kognitywistyce to aktywność sieci domyślnej.'
+  powód: 'Leżysz w łóżku i wciąż wracasz myślami do kłótni sprzed tygodnia. To aktywność sieci domyślnej.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -31,7 +31,7 @@ stan: gotowa
 ---
 Ruminacja (ang. rumination) to powtarzające się myśli o negatywnych przeżyciach i emocjach, związane z zaburzeniami psychicznymi (Smith, Mason i Lavender 2018)<!--[s:smith2018-rumination-repetitive-thoughts]-->. Bratman i współpracownicy opisują ją jako nieadaptacyjny wzorzec myślenia o sobie, związany z wyższym ryzykiem depresji i innych zaburzeń (Bratman i in. 2015)<!--[s:bratman2015-nature-walk-rumination-sgpfc]-->. Wieczorem wracasz w myślach do porannej rozmowy z szefem i po raz dziesiąty obracasz w głowie jedno zdanie. Psychiatra Alok Kanojia słyszy od pacjentek i pacjentów z depresją, że myśl ucieka im w przeszłość pełną żalu albo w przyszłość, w której widzą beznadzieję (Kanojia 2024)<!--[s:kanojia-depression-future-past]-->.
 
-W [[Kognitywistyka|spójnej kognitywistyce]] myślenie o sobie to aktywność Twojej [[Sieć domyślna|sieci domyślnej]] (ang. default mode network, DMN). U osób z depresją im bardziej aktywność tej sieci przeważała nad aktywnością sieci zajętych zadaniami, tym więcej było ruminacji o objawach depresji (Hamilton i in. 2015)<!--[s:hamilton2015-dmn-dominance-rumination]--><!--[s:hamilton2015-dmn-sgpfc-connectivity]-->. W metaanalizie Hamiltona i współpracowników sieć domyślna miała w depresji silniejszą [[Łączność funkcjonalna|łączność funkcjonalną]] z korą przedczołową leżącą pod przednim zagięciem ciała modzelowatego (ang. subgenual prefrontal cortex), a według nich silniejszej łączności często towarzyszy wyższy poziom ruminacji. W spójnej kognitywistyce ruminacja od środka to krążenie myśli wokół własnej osoby, a z zewnątrz prawdopodobnie aktywność tej sieci.
+Myślenie o sobie to aktywność Twojej [[Sieć domyślna|sieci domyślnej]] (ang. default mode network, DMN). U osób z depresją im bardziej aktywność tej sieci przeważała nad aktywnością sieci zajętych zadaniami, tym więcej było ruminacji o objawach depresji (Hamilton i in. 2015)<!--[s:hamilton2015-dmn-dominance-rumination]--><!--[s:hamilton2015-dmn-sgpfc-connectivity]-->. W metaanalizie Hamiltona i współpracowników sieć domyślna miała w depresji silniejszą [[Łączność funkcjonalna|łączność funkcjonalną]] z korą przedczołową leżącą pod przednim zagięciem ciała modzelowatego (ang. subgenual prefrontal cortex), a według nich silniejszej łączności często towarzyszy wyższy poziom ruminacji. Od środka ruminacja to krążenie myśli wokół własnej osoby, a z zewnątrz prawdopodobnie aktywność tej sieci.
 
 Zdrowe osoby po 90-minutowym spacerze w przyrodzie deklarowały mniej ruminacji i miały niższą aktywność tej samej kory przedczołowej, a u osób, które tyle samo spacerowały w mieście, oba wskaźniki się nie zmieniły (Bratman i in. 2015)<!--[s:bratman2015-nature-walk-rumination-sgpfc]-->.
 

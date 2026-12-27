@@ -6,9 +6,9 @@ rodziny:
 - '[[Propriocepcja i dotyk]]'
 sieci:
 - kod: DAN
-  powód: 'Widzisz dłoń na stole i czujesz, że jest Twoja. W spójnej kognitywistyce to aktywność sieci grzbietowej uwagi („Koordynuję oko i rękę.”). Guterstam i współpracownicy znaleźli u pięciu pacjentów z elektrodami na powierzchni kory, że poczuciu własności gumowej ręki towarzyszyła aktywność kory przedruchowej i kory wzdłuż bruzdy śródciemieniowej (Guterstam i in. 2019)<!--[s:guterstam2019-premotor-intraparietal-highgamma]-->. Według Uddin, Yeo i Sprenga górny płacik ciemieniowy z bruzdą śródciemieniową należy do rdzenia tej sieci (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.'
+  powód: 'Widzisz dłoń na stole i czujesz, że jest Twoja. To między innymi aktywność sieci grzbietowej uwagi. Guterstam i współpracownicy znaleźli u pięciu pacjentów z elektrodami na powierzchni kory, że poczuciu własności gumowej ręki towarzyszyła aktywność kory przedruchowej i kory wzdłuż bruzdy śródciemieniowej (Guterstam i in. 2019)<!--[s:guterstam2019-premotor-intraparietal-highgamma]-->. Według Uddin, Yeo i Sprenga górny płacik ciemieniowy z bruzdą śródciemieniową należy do rdzenia tej sieci (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.'
 - kod: SMN
-  powód: 'Czujesz muśnięcie pędzelka na dłoni schowanej za zasłoną. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej („Czuję ciało i się ruszam.”). Według przeglądu Blankego z iluzoryczną własnością kończyny wiązała się w badaniach obrazowych także aktywność kory ruchowej i somatosensorycznej (Blanke 2012)<!--[s:blanke2012-limb-ownership-pmc-ips-insula]-->, a według Uddin, Yeo i Sprenga ta kora po obu stronach bruzdy środkowej to rdzeń sieci czuciowo-ruchowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->.'
+  powód: 'Czujesz muśnięcie pędzelka na dłoni schowanej za zasłoną. To aktywność sieci czuciowo-ruchowej. Według przeglądu Blankego z iluzoryczną własnością kończyny wiązała się w badaniach obrazowych także aktywność kory ruchowej i somatosensorycznej (Blanke 2012)<!--[s:blanke2012-limb-ownership-pmc-ips-insula]-->, a według Uddin, Yeo i Sprenga ta kora po obu stronach bruzdy środkowej to rdzeń sieci czuciowo-ruchowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->.'
 bez_sieci: ''
 obszary:
 - zakręt przedśrodkowy

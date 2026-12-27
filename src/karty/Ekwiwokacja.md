@@ -25,7 +25,7 @@ stan: gotowa
 ---
 Ekwiwokacja (ang. equivocation) to błąd, w którym jedno słowo albo wyrażenie zmienia znaczenie w trakcie rozumowania, więc wniosek nie wynika z przesłanek (Hansen 2024)<!--[s:hansen-sep-equivocation-definition]--><!--[s:hansen-sep-equivocation-aristotle]-->. Należy do błędów zależnych od języka, które opisał już Arystoteles. Angielskie „end” znaczy „koniec” albo „cel”. W przykładzie Hansena „the end of life” to raz śmierć, a raz szczęście, więc wychodzi, że śmierć to szczęście.
 
-„Ślady zostawił jak”, mówisz nad odciskami kopyt w śniegu. „Kopytami”, odpowiada znajomy, bo w nazwie zwierzęcia usłyszał pytanie. Te dwa znaczenia są od siebie odległe, więc nieporozumienie wyjaśnia się po chwili. Trudniej zauważyć różnicę, kiedy znaczenia są bliskie. W [[Kognitywistyka|spójnej kognitywistyce]] ekwiwokacją jest też spór, w którym dwie osoby nieświadomie używają jednego słowa w różnych znaczeniach. Spierają się na przykład, czy [[Test Turinga|maszyna myśli]], a jednej chodzi o trafne odpowiedzi, drugiej o przeżywanie. Obie mogą mieć rację, a spór trwa.
+„Ślady zostawił jak”, mówisz nad odciskami kopyt w śniegu. „Kopytami”, odpowiada znajomy, bo w nazwie zwierzęcia usłyszał pytanie. Te dwa znaczenia są od siebie odległe, więc nieporozumienie wyjaśnia się po chwili. Trudniej zauważyć różnicę, kiedy znaczenia są bliskie. Ekwiwokacją można nazwać też spór, w którym dwie osoby nieświadomie używają jednego słowa w różnych znaczeniach. Spierają się na przykład, czy [[Test Turinga|maszyna myśli]], a jednej chodzi o trafne odpowiedzi, drugiej o przeżywanie. Obie mogą mieć rację, a spór trwa.
 
 Słowo może też zmienić znaczenie w rozumowaniu jednej osoby. „Maszyna trafnie odpowiada, więc myśli. Kto myśli, ten coś przeżywa. Więc maszyna też coś przeżywa”. W pierwszym zdaniu „myśli” znaczy „trafnie odpowiada”, a w drugim „coś przeżywa”.
 
@@ -35,7 +35,7 @@ Ned Block nazwał świadomość pojęciem mieszańcem (ang. mongrel concept), bo
 
 Wielu uważa, że wolna wola wymaga świadomego zapoczątkowania działania. W [[Eksperyment Libeta|eksperymencie Libeta]] aktywność mózgu poprzedzająca ruch narastała, zanim osoba badana poczuła chęć ruchu, więc wynik odczytywano jako argument przeciw wolnej woli (Schurger i in. 2021)<!--[s:schurger2021-libet-read-against-free-will]--><!--[s:schurger2021-longer-deliberation-few-decisions]-->. Nie każdy rozumie ją w ten sposób. Kto za wolną wolę uważa długi namysł przed ważną decyzją, nie dowie się z tego eksperymentu, czy ją ma. Kto w jednym rozumowaniu przechodzi od pierwszego znaczenia do drugiego, popełnia ekwiwokację.
 
-W nauce bywa też odwrotnie. Jedno zjawisko ma kilka nazw, a badaczki i badacze nie wiedzą, że opisują to samo. Każda dyscyplina ma własny słownik, więc jedno słowo miewa kilka znaczeń, a jedno zjawisko kilka nazw, co według spójnej kognitywistyki przyczynia się do [[Kryzys kognitywistyki|kryzysu kognitywistyki]].
+W nauce bywa też odwrotnie. Jedno zjawisko ma kilka nazw, a badaczki i badacze nie wiedzą, że opisują to samo. Każda dyscyplina ma własny słownik, więc zdarza się jedno i drugie, co prawdopodobnie przyczynia się do [[Kryzys kognitywistyki|kryzysu kognitywistyki]].
 
 Słowo zmienia znaczenie razem z [[Gry językowe|grą językową]], w której pada. Żeby wykryć ekwiwokację, zastąp słowo w każdej przesłance tym znaczeniem, przy którym przesłanka jest prawdziwa. Jeśli wyjdą dwa różne znaczenia, przesłanki łączyło samo brzmienie słowa. W rozmowie warto od razu zapytać, co druga osoba rozumie przez to słowo.
 

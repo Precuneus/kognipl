@@ -6,7 +6,7 @@ rodziny:
 - '[[Plastyczność i połączenia]]'
 sieci:
 - kod: VIS
-  powód: 'Patrzysz na świat. W spójnej kognitywistyce to aktywność Twojej sieci wzrokowej. U kociąt zaszycie jednego oka od urodzenia zmienia, na które oko odpowiadają komórki kory wzrokowej, ale wiele komórek ciała kolankowatego bocznego odpowiada na to oko normalnie (Wiesel i Hubel 1965)<!--[s:wiesel1965-monocular-few-cells-deprived-eye]--><!--[s:wiesel1965-geniculate-normal-cortex-not]-->.'
+  powód: 'Patrzysz na świat. To aktywność Twojej sieci wzrokowej. U kociąt zaszycie jednego oka od urodzenia zmienia, na które oko odpowiadają komórki kory wzrokowej, ale wiele komórek ciała kolankowatego bocznego odpowiada na to oko normalnie (Wiesel i Hubel 1965)<!--[s:wiesel1965-monocular-few-cells-deprived-eye]--><!--[s:wiesel1965-geniculate-normal-cortex-not]-->.'
 bez_sieci: ''
 obszary:
 - klinek
@@ -55,4 +55,4 @@ Podstawowe widzenie zmienia się jednak jeszcze po latach ślepoty. Kalia i wsp�
 
 U dorosłych szczurów plastyczność kory wzrokowej daje się przywrócić (Pizzorusso i in. 2002)<!--[s:pizzorusso2002-chondroitinase-reactivates-od-plasticity]-->. Według autorów okres krytyczny kończy się w tym samym czasie, gdy proteoglikany siarczanu chondroityny układają się w sieci okołoneuronalne (ang. perineuronal nets), a wychowanie w ciemności opóźnia ich powstanie. Kiedy autorzy rozłożyli te proteoglikany w korze wzrokowej dorosłych szczurów enzymem chondroitynazą ABC, pozbawienie jednego oka bodźców znów przesunęło odpowiedzi kory w stronę drugiego oka (ang. ocular dominance shift). Według nich dojrzała macierz zewnątrzkomórkowa (ang. extracellular matrix), do której należą te proteoglikany, hamuje plastyczność zależną od doświadczenia.
 
-Kiedy rozpoznajesz przyjaciółkę po odstępach między jej oczami, nosem i ustami, polegasz na [[Modele Mentalne|Modelach Mentalnych]] twarzy, które kształtowały się z bioinformacji docierającej do Twojej kory wzrokowej od pierwszych miesięcy życia. Twoja wprawa w tym rozpoznawaniu najpewniej wymagała więc widzenia wzorów w tych pierwszych miesiącach.
+Kiedy odróżniasz dwie nieznane twarze, które różnią się tylko odstępami między oczami, nosem i ustami, polegasz na [[Modele Mentalne|Modelach Mentalnych]] twarzy, które kształtowały się z bioinformacji docierającej do Twojej kory wzrokowej od pierwszych miesięcy życia. Twoja wprawa w tym odróżnianiu najpewniej wymagała więc widzenia wzorów w tych pierwszych miesiącach.

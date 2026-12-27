@@ -5,9 +5,9 @@ rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
 sieci:
 - kod: CN
-  powód: 'Odmawiasz papierosa i przypominasz sobie, dlaczego chcesz rzucić. W spójnej kognitywistyce to aktywność sieci kontroli. Według Lewisa u osoby uzależnionej rutyna powtarzana dzień po dniu angażuje korę przedczołową słabiej (Lewis 2016)<!--[s:lewis2016-addiction-skill-less-prefrontal]-->. Rdzeń sieci kontroli to według Uddin, Yeo i Sprenga boczna kora przedczołowa (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
+  powód: 'Odmawiasz papierosa i przypominasz sobie, dlaczego chcesz rzucić. To aktywność sieci kontroli. Według Lewisa u osoby uzależnionej rutyna powtarzana dzień po dniu angażuje korę przedczołową słabiej (Lewis 2016)<!--[s:lewis2016-addiction-skill-less-prefrontal]-->. Rdzeń sieci kontroli to według Uddin, Yeo i Sprenga boczna kora przedczołowa (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
 - kod: LIM
-  powód: 'Na widok butelki w sklepie czujesz, że ciągnie Cię do półki. W spójnej kognitywistyce to aktywność sieci limbicznej. Volkow i współpracownicy znaleźli u osób przyjmujących kokainę niższą dostępność receptorów dopaminowych D2, która szła w parze z niższym metabolizmem kory okołooczodołowej (Volkow i in. 1993)<!--[s:volkow1993-d2-availability-cocaine]-->. Korę okołooczodołową Uddin, Yeo i Spreng zaliczają do obszarów, które Yeo i współpracownicy nazwali siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
+  powód: 'Na widok butelki w sklepie czujesz, że ciągnie Cię do półki. To aktywność sieci limbicznej. Volkow i współpracownicy znaleźli u osób przyjmujących kokainę niższą dostępność receptorów dopaminowych D2, która szła w parze z niższym metabolizmem kory okołooczodołowej (Volkow i in. 1993)<!--[s:volkow1993-d2-availability-cocaine]-->. Korę okołooczodołową Uddin, Yeo i Spreng zaliczają do obszarów, które Yeo i współpracownicy nazwali siecią limbiczną (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

@@ -5,7 +5,7 @@ rodziny:
 - '[[Rekonstrukcja i wyobrażanie]]'
 sieci:
 - kod: DMN
-  powód: 'Przypominasz sobie wczorajszy wieczór, żeby komuś o nim opowiedzieć. W spójnej kognitywistyce to aktywność sieci domyślnej („Ja, przeszłość i przyszłość, inni ludzie.”). Według Andrews-Hanny, Smallwooda i Sprenga przyśrodkowo-skroniowa podsieć sieci domyślnej, z hipokampem i brzuszno-przyśrodkową korą przedczołową, najsilniej odpowiadała w bazie NeuroSynth mapom metaanaliz myślenia o własnej przeszłości i przyszłości oraz pamięci epizodycznej (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
+  powód: 'Przypominasz sobie wczorajszy wieczór, żeby komuś o nim opowiedzieć. To aktywność sieci domyślnej. Według Andrews-Hanny, Smallwooda i Sprenga przyśrodkowo-skroniowa podsieć sieci domyślnej, z hipokampem i brzuszno-przyśrodkową korą przedczołową, najsilniej odpowiadała w bazie NeuroSynth mapom metaanaliz myślenia o własnej przeszłości i przyszłości oraz pamięci epizodycznej (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -42,6 +42,6 @@ McCloskey i Zaragoza twierdzą jednak, że wcześniejsze badania użyły procedu
 
 Według Robin i Moscovitcha wspomnienia nieustannie przekształcają się z czasem i doświadczeniem. Mogą przy tym istnieć naraz w postaci szczegółowej, bogatej we wrażenia zmysłowe, jako ogólny zarys zdarzenia (ang. gist) i jako schemat, czyli ogólna wiedza o tym, jak takie zdarzenia zwykle przebiegają, a to, z której postaci korzystasz, wyznaczają jej dostępność i zadanie (Robin i Moscovitch 2017)<!--[s:robin2017-memories-transform-details-gist-schema]-->. Według hipotezy konstruktywnej symulacji epizodycznej (ang. constructive episodic simulation hypothesis) Schactera i Addis pamięć epizodyczna jest konstruktywna przynajmniej częściowo dlatego, że pozwala symulować [[Wyobrażanie przyszłości|osobistą przyszłość]], składając elementy przeszłych zdarzeń w zdarzenia, które nigdy nie zaszły w tej postaci (Schacter i Addis 2007)<!--[s:schacter2007-constructive-episodic-simulation]-->.
 
-W [[Kognitywistyka|spójnej kognitywistyce]] przypominanie wczorajszego wieczoru to dzisiejsza aktywność, w której polegasz na [[Modele Mentalne|Modelach Mentalnych]], kształtujących się do dziś.
+Przypominanie sobie wczorajszego wieczoru to dzisiejsza aktywność, w której polegasz na [[Modele Mentalne|Modelach Mentalnych]], kształtujących się do dziś.
 
 Wskazówką do rekonstrukcji wczorajszego wieczoru, który komuś opowiadasz, może być słowo w pytaniu, [[Wspomnienia z zapachu|zapach]] albo twarz, przy której aktywują się [[Komórki pojęciowe|komórki pojęciowe]].

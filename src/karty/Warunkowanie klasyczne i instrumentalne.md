@@ -5,7 +5,7 @@ rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
 sieci:
 - kod: SMN
-  powód: 'Słyszysz dzwonek mikrofalówki, a ręka już rusza ku drzwiczkom. W spójnej kognitywistyce to aktywność sieci czuciowo-ruchowej, w której predykcje proprioceptywne zachodzą także w próbie warunkowania klasycznego, w odstępie między bodźcem a tym, co bodziec zapowiada. Ta hipoteza spójnej kognitywistyki czeka na test w funkcjonalnym rezonansie magnetycznym. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje proprioceptywne, a rdzeniowy łuk odruchowy je spełnia (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->.'
+  powód: 'Słyszysz dzwonek mikrofalówki, a ręka już rusza ku drzwiczkom. To aktywność sieci czuciowo-ruchowej. Predykcje proprioceptywne zachodzą w niej prawdopodobnie także w próbie warunkowania klasycznego, w odstępie między bodźcem a tym, co bodziec zapowiada. To hipoteza, która czeka na test w funkcjonalnym rezonansie magnetycznym. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje proprioceptywne, a rdzeniowy łuk odruchowy je spełnia (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -29,6 +29,8 @@ materiały:
   url: https://doi.org/10.1007/s00429-012-0475-5
 - tytuł: 'Keiflin i Janak 2015: Dopamine prediction errors in reward learning and addiction: from theory to neural circuitry'
   url: https://doi.org/10.1016/j.neuron.2015.08.037
+- tytuł: 'Radua i in. 2025: Neural correlates of human fear conditioning and sources of variability in 2199 individuals'
+  url: https://doi.org/10.1038/s41467-025-63078-x
 rekordy:
 - vsauce_scariest-thing_9Vmwsg8Eabo
 - anton-petrov_cells-molecules-memory_aQa0DowQ_oE
@@ -43,4 +45,4 @@ Edward Thorndike zamykał głodne zwierzęta w skrzynkach, z których wydostawa�
 
 U gołębi Browna i Jenkinsa klucz w klatce zapalał się na chwilę, a po nim przychodziło jedzenie, niezależnie od tego, co ptak robił. Gołębie mimo to niezawodnie zaczynały dziobać klucz, pod warunkiem że światło poprzedzało jedzenie. Autorzy nazwali to autokształtowaniem (ang. auto-shaping) dziobania (Brown i Jenkins 1968)<!--[s:brown1968-autoshaping-light-food-pairings]-->. W badaniu Williamsa i Williams gołębie dziobały klucz nawet wtedy, gdy dziobnięcie gasiło klucz i odbierało im jedzenie. Według autorów dziobanie mogą więc wywołać i podtrzymać same związki bodźca z nagrodą, niezależnie od związku ruchu z nagrodą (Williams i Williams 1969)<!--[s:williams1969-pecking-despite-omission]-->. U Browna i Jenkinsa procedura była klasyczna, a ruch wyglądał na wyuczony instrumentalnie.
 
-W [[Kognitywistyka|spójnej kognitywistyce]] warunkowanie klasyczne i instrumentalne to jedna architektura uczenia o różnym udziale ruchu, a dzieli je dopiero projekt eksperymentu. [[Bioinformacja]] z otoczenia, zapalony klucz czy fioletowy kwadrat, uruchamia w tym ujęciu [[Predykcja|predykcje]] proprioceptywne, bo [[Mózg dla ruchu|ruch]] to główna droga zmiany stanu wnętrza ciała. Eksperyment klasyczny odbiera ruchowi wpływ na skutek, a predykcja proprioceptywna zachodzi dalej. W funkcjonalnym rezonansie magnetycznym (fMRI) sieć czuciowo-ruchowa powinna więc w tym ujęciu aktywować się w każdej próbie warunkowania klasycznego, w odstępie między bodźcem a tym, co bodziec zapowiada, tak jak w warunkowaniu instrumentalnym. W tym ujęciu każdy Twój trening to warunkowanie.
+Olgierd Borowiecki ujmuje warunkowanie klasyczne i instrumentalne jako jedną architekturę uczenia się, w której ruch ma różny udział, a dzieli je dopiero projekt eksperymentu. [[Bioinformacja]] z otoczenia, zapalony klucz czy fioletowy kwadrat, uruchamia w tym ujęciu [[Predykcja|predykcje]] proprioceptywne, bo [[Mózg dla ruchu|ruch]] to główna droga zmiany stanu wnętrza ciała. Eksperyment klasyczny odbiera ruchowi wpływ na skutek, a predykcja proprioceptywna zachodzi dalej. W funkcjonalnym rezonansie magnetycznym (fMRI) sieć czuciowo-ruchowa powinna więc w tym ujęciu aktywować się w każdej próbie warunkowania klasycznego, w odstępie między bodźcem a tym, co bodziec zapowiada, tak jak w warunkowaniu instrumentalnym. Dotychczasowe dane tej hipotezy nie rozstrzygają. U 1888 zdrowych osób bodziec zapowiadający coś nieprzyjemnego zwiększał aktywność bocznej kory przedruchowej, a zmniejszał aktywność pierwszorzędowej kory somatosensorycznej (Radua i in. 2025)<!--[s:radua2025-premotor-up-s1-down-salience]-->. Pierwszy z tych wyników może pasować do hipotezy. Drugi do niej nie pasuje, bo kora somatosensoryczna należy do sieci czuciowo-ruchowej. Jeśli hipoteza jest trafna, każdy Twój trening to warunkowanie.

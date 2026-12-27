@@ -6,7 +6,7 @@ rodziny:
 - '[[Mapy przestrzeni]]'
 sieci:
 - kod: DMN
-  powód: 'Przypominasz sobie drogę do kuchni w mieszkaniu z dzieciństwa. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Andrews-Hanna, Smallwood i Spreng zaliczają hipokamp do przyśrodkowo-skroniowej podsieci sieci domyślnej, razem z korą przyhipokampową, korą retrosplenialną (ang. retrosplenial cortex) i brzuszno-przyśrodkową korą przedczołową (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
+  powód: 'Przypominasz sobie drogę do kuchni w mieszkaniu z dzieciństwa. To aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Andrews-Hanna, Smallwood i Spreng zaliczają hipokamp do przyśrodkowo-skroniowej podsieci sieci domyślnej, razem z korą przyhipokampową, korą retrosplenialną (ang. retrosplenial cortex) i brzuszno-przyśrodkową korą przedczołową (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny:
 - siatka.svg
@@ -31,6 +31,8 @@ materiały:
   url: https://www.nobelprize.org/prizes/medicine/2014/press-release/
 - tytuł: 'Moser, Kropff i Moser 2008: Place Cells, Grid Cells, and the Brain''s Spatial Representation System'
   url: https://doi.org/10.1146/annurev.neuro.31.061307.090723
+- tytuł: 'Krupic i in. 2015: Grid cell symmetry is shaped by environmental geometry'
+  url: https://doi.org/10.1038/nature14153
 rekordy:
 - artem-kirsanov_cognitive-maps_9qOaII_PzGY
 - artem-kirsanov_thousand-brains_Dykkubb-Qus
@@ -43,6 +45,6 @@ Komórka miejsca (ang. place cell) to neuron [[Hipokamp|hipokampa]] aktywny w je
 
 Aktywność komórki miejsca rejestruje elektroda w hipokampie szczura, który chodzi swobodnie po pokoju. Ta komórka jest aktywna za każdym razem, gdy zwierzę znajduje się w określonym miejscu pokoju, a inne komórki miejsca w innych miejscach. John O'Keefe opisał takie komórki miejsca w 1971 roku i uznał, że razem tworzą mapę pokoju (Zgromadzenie Noblowskie, 2014)<!--[s:nobel2014-place-cells-room-grid-cells-hexagon]-->.
 
-W 2005 roku zespół May-Britt i Edvarda Moserów opisał w przyśrodkowej korze śródwęchowej (ang. medial entorhinal cortex) komórki siatki (Hafting i in. 2005)<!--[s:hafting2005-grid-cell-vertices-path-integration]-->. Taka komórka jest aktywna za każdym razem, gdy zwierzę mija jeden z wierzchołków regularnej siatki trójkątów równobocznych, która w zapisie obejmuje całe otoczenie. Siatki sąsiednich komórek mają tę samą orientację i te same odstępy, a różnią się położeniem wierzchołków. Siatka jest zakotwiczona w punktach orientacyjnych, ale trwa także po ich zniknięciu, co autorzy łączą z sumowaniem kierunku i długości ruchów zwierzęcia (Hafting i in. 2005)<!--[s:hafting2005-grid-cell-vertices-path-integration]-->.
+W 2005 roku zespół May-Britt i Edvarda Moserów opisał w przyśrodkowej korze śródwęchowej (ang. medial entorhinal cortex) komórki siatki (Hafting i in. 2005)<!--[s:hafting2005-grid-cell-vertices-path-integration]-->. Taka komórka jest aktywna za każdym razem, gdy zwierzę mija jeden z wierzchołków regularnej siatki trójkątów równobocznych, która w zapisie obejmuje całe otoczenie. Siatki sąsiednich komórek mają tę samą orientację i te same odstępy, a różnią się położeniem wierzchołków. Siatka jest zakotwiczona w punktach orientacyjnych, ale trwa także po ich zniknięciu, co autorzy łączą z sumowaniem kierunku i długości ruchów zwierzęcia (Hafting i in. 2005)<!--[s:hafting2005-grid-cell-vertices-path-integration]-->. Siatka zależy jednak od kształtu pomieszczenia. U szczurów w trapezowej zagrodzie traciła na stałe część regularności (Krupic i in. 2015)<!--[s:krupic2015-trapezoid-distorts-grid]-->.
 
 Teorie hipokampa wyrosły z amnezji [[Pacjent H.M.|pacjenta H.M.]] po usunięciu hipokampa i sąsiednich struktur oraz z aktywności neuronów hipokampa szczura związanej z jego położeniem (Buzsáki i Moser 2013)<!--[s:buzsaki2013-two-discoveries-hm-and-place]--><!--[s:buzsaki2013-navigation-memory-same-algorithms]-->. Buzsáki i Moser łączą oba odkrycia hipotezą, według której mechanizmy pamięci i planowania wyewoluowały z mechanizmów nawigacji, a algorytmy neuronalne nawigacji w przestrzeni fizycznej i myślowej są zasadniczo te same. Komórki miejsca i komórki siatki opisano najpierw u szczurów, a potem także u innych gatunków (Buzsáki i Moser 2013)<!--[s:buzsaki2013-place-cells-remap-grid-cells-hold]-->. Jeśli ta hipoteza się utrzyma, algorytmy prowadzące Cię po ciemku przez mieszkanie do kuchni prowadzą Cię też od wspomnienia do wspomnienia i od pojęcia do pojęcia w [[Przestrzenie poznawcze|przestrzeniach poznawczych]].

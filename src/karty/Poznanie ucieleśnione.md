@@ -16,6 +16,8 @@ materiały:
   url: https://doi.org/10.3758/BF03196322
 - tytuł: 'Núñez i in. 2019: What happened to cognitive science?'
   url: https://doi.org/10.1038/s41562-019-0626-2
+- tytuł: 'Morey i in. 2022: A pre-registered, multi-lab non-replication of the action-sentence compatibility effect'
+  url: https://doi.org/10.3758/s13423-021-01927-8
 rekordy:
 - nunez_et_al_2019
 stan: gotowa
@@ -24,7 +26,7 @@ Poznanie ucieleśnione (ang. embodied cognition) to ujęcie, według którego mo
 
 W obrębie pierwszego E Gallagher odróżnia, za Adrianem Alsmithem i Frédérique de Vignemont, ucieleśnienie słabe od mocnego (Gallagher 2023)<!--[s:gallagher2023-weak-strong-embodiment]--><!--[s:gallagher2023-goldman-b-formatted]-->. Mocne ucieleśnienie przypisuje ważną rolę wyjaśniającą samemu ciału poza układem nerwowym, a słabe związanym z ciałem albo sformatowanym przez ciało (ang. body-formatted) reprezentacjom w mózgu. Słabe ucieleśnienie pozostaje według Gallaghera blisko obliczeniowych i reprezentacyjnych modeli umysłu, a mocne te modele odrzuca. Najpełniej rozwinięte ujęcie słabego ucieleśnienia dał według niego Alvin Goldman, u którego główną rolę w poznaniu odgrywają reprezentacje w mózgu sformatowane przez ciało, a samo ciało tylko marginalną. Goldman wyklucza przy tym jako nieistotne dla poznania cechy anatomii, [[Poznanie enaktywne|zależności czuciowo-ruchowe]] (ang. sensorimotor contingencies) i sprzężenia z otoczeniem.
 
-Margaret Wilson rozdziela [[Poznanie 4E|twierdzenia literatury o poznaniu ucieleśnionym]] i ocenia każde z nich osobno (Wilson 2002)<!--[s:wilson2002-six-claims-distinguished]-->. Twierdzenie, że poznanie oderwane od bieżącej sytuacji (ang. off-line cognition) opiera się na mechanizmach ciała, było według niej najrzadziej omawiane w tej literaturze, a może być najlepiej udokumentowane i najmocniejsze z rozdzielonych przez nią twierdzeń.
+Margaret Wilson rozdziela [[Poznanie 4E|twierdzenia literatury o poznaniu ucieleśnionym]] i ocenia każde z nich osobno (Wilson 2002)<!--[s:wilson2002-six-claims-distinguished]-->. Twierdzenie, że poznanie oderwane od bieżącej sytuacji (ang. off-line cognition) opiera się na mechanizmach ciała, było według niej najrzadziej omawiane w tej literaturze, a może być najlepiej udokumentowane i najmocniejsze z rozdzielonych przez nią twierdzeń. To ocena z 2002 roku. Znany jest efekt, w którym zdanie o ruchu od siebie albo do siebie przyspiesza zgodny z nim ruch ręki (ang. action-sentence compatibility effect), ale później w wiarygodnej postaci nie znalazło go żadne z 18 laboratoriów (Morey i in. 2022)<!--[s:morey2022-ace-zero-in-18-labs]-->.
 
 > [!kurs]
 > Badania opisują poznanie ucieleśnione przez aktywność, którą kształtują możliwości percepcyjne i ruchowe ciała. Ta sama aktywność od środka to doświadczanie [[Modele Mentalne|Modeli Mentalnych]], których [[Predykcja|predykcje]] obejmują ciało. W tej aktywności predykcja zachodzi w każdej komórce, a [[Zaskoczenie|błąd predykcyjny]] powstaje wszędzie tam, gdzie docierająca [[Bioinformacja|bioinformacja]] różni się od predykcji. Ten błąd aktualizuje Model Mentalny. Predykcje Modeli Mentalnych obejmują ciało także w poznaniu oderwanym od bieżącej sytuacji, które według Wilson opiera się na mechanizmach ciała.

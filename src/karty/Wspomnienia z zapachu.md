@@ -6,7 +6,7 @@ rodziny:
 - '[[Rekonstrukcja i wyobrażanie]]'
 sieci:
 - kod: DMN
-  powód: 'Zapach przenosi Cię do podstawówki. W spójnej kognitywistyce to aktywność sieci domyślnej („Ja, przeszłość i przyszłość, inni ludzie.”). Według Andrews-Hanny, Smallwooda i Sprenga przyśrodkowo-skroniowa podsieć sieci domyślnej, z hipokampem, najsilniej odpowiadała w bazie NeuroSynth mapom metaanaliz myślenia o własnej przeszłości i pamięci epizodycznej (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
+  powód: 'Zapach przenosi Cię do podstawówki. To aktywność sieci domyślnej. Według Andrews-Hanny, Smallwooda i Sprenga przyśrodkowo-skroniowa podsieć sieci domyślnej, z hipokampem, najsilniej odpowiadała w bazie NeuroSynth mapom metaanaliz myślenia o własnej przeszłości i pamięci epizodycznej (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-subsystem-regions-and-mtl-function]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

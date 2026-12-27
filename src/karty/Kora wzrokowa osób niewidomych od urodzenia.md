@@ -7,7 +7,7 @@ rodziny:
 - '[[Plastyczność i połączenia]]'
 sieci:
 - kod: VIS
-  powód: 'Rozróżniasz palcami bodźce dotykowe po latach ślepoty od wczesnego dzieciństwa. W spójnej kognitywistyce to aktywność także Twojej pierwszorzędowej i drugorzędowej kory wzrokowej (Sadato i in. 1996)<!--[s:sadato1996-braille-v1-activation-blind]-->, rdzenia sieci wzrokowej w płacie potylicznym (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->.'
+  powód: 'Rozróżniasz palcami bodźce dotykowe po latach ślepoty od wczesnego dzieciństwa. To aktywność także Twojej pierwszorzędowej i drugorzędowej kory wzrokowej (Sadato i in. 1996)<!--[s:sadato1996-braille-v1-activation-blind]-->, rdzenia sieci wzrokowej w płacie potylicznym (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->.'
 bez_sieci: ''
 obszary:
 - klinek
@@ -41,10 +41,12 @@ materiały:
   url: https://doi.org/10.1073/pnas.1311041111
 - tytuł: 'Rączy i in. 2019: Orthographic Priming in Braille Reading as Evidence for Task-specific Reorganization in the Ventral Visual Cortex of the Congenitally Blind'
   url: https://doi.org/10.1162/jocn_a_01407
+- tytuł: 'Makin i Krakauer 2023: Against cortical reorganisation'
+  url: https://doi.org/10.7554/eLife.84716
 rekordy: []
 stan: gotowa
 ---
-Kora wzrokowa osób niewidomych od urodzenia to kora [[Płaty mózgu|płata potylicznego]], aktywna u nich, kiedy czytają palcami, pamiętają słowa i rozumieją zdania. Taka zmiana roli kory to plastyczność międzyzmysłowa (ang. cross-modal plasticity).
+Kora wzrokowa osób niewidomych od urodzenia to kora [[Płaty mózgu|płata potylicznego]], aktywna u nich, kiedy czytają palcami, pamiętają słowa i rozumieją zdania. Zmianę roli kory pod wpływem innego zmysłu nazywa się plastycznością międzyzmysłową (ang. cross-modal plasticity). Makin i Krakauer uważają jednak za bardziej prawdopodobne, że kora nie przejmuje tu nowej roli, a tylko nasilają się jej odpowiedzi na bodźce innych zmysłów, obecne już u osób widzących (Makin i Krakauer 2023)<!--[s:makin2023-blind-unmasking-not-new]-->.
 
 Kiedy osoby niewidome od wczesnego dzieciństwa, czytające alfabetem Braille'a, rozróżniały bodźce dotykiem, pozytonowa tomografia emisyjna (ang. positron emission tomography, PET) pokazała aktywność ich pierwszorzędowej (V1) i drugorzędowej kory wzrokowej, ale u osób widzących aktywność tych obszarów spadała (Sadato i in. 1996)<!--[s:sadato1996-braille-v1-activation-blind]-->. Prosty bodziec dotykowy, którego nie trzeba było rozróżniać, nie pobudził kory wzrokowej w żadnej grupie. Według zespołu Cohena ślepota od wczesnego dzieciństwa może włączyć korę wzrokową w przetwarzanie dotyku (Cohen i in. 1997)<!--[s:cohen1997-occipital-tms-braille-errors]-->. Kiedy badacze zakłócali działanie kory potylicznej przezczaszkową stymulacją magnetyczną (ang. transcranial magnetic stimulation, TMS), osoby niewidome od wczesnego dzieciństwa myliły się w rozpoznawaniu dotykiem liter Braille'a i wypukłych liter łacińskich, a litery w dotyku wydawały im się zniekształcone. U osób widzących ta sama stymulacja zostawiała rozpoznawanie dotykiem bez zmian.
 

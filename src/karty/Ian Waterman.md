@@ -33,6 +33,8 @@ materiały:
   url: https://youtu.be/X7xOEez75B0
 - tytuł: 'de Bruin, van Elk i Newen 2012: Reconceptualizing second-person interaction'
   url: https://doi.org/10.3389/fnhum.2012.00151
+- tytuł: 'Adams, Shipp i Friston 2013: Predictions not commands: active inference in the motor system'
+  url: https://doi.org/10.1007/s00429-012-0475-5
 rekordy:
 - ted-ed_ian-waterman-touch_X7xOEez75B0
 stan: gotowa
@@ -42,5 +44,7 @@ Ian Waterman to mężczyzna, który w dorosłym życiu stracił grube włókna c
 W literaturze naukowej opisywany jest jako IW (Miall i in. 2021)<!--[s:miall2021-iw-large-fibre-no-pps-bias]--><!--[s:miall2021-iw-below-collar-conscious-control]-->, a czasem pod nazwiskiem (de Bruin, van Elk i Newen 2012)<!--[s:debruin2012-ian-waterman-deafferentation]-->. Ten sam przypadek opisali w 1992 roku Cole i Sedgwick (Miall i in. 2021)<!--[s:miall2021-iw-acquired-peripheral-large-fibre-loss]-->. Po ponad 16 latach choroby IW czuł poniżej szyi ból, ciepło, zimno i zmęczenie mięśni. Ograniczona pamięć ruchowa pozwalała mu utrzymać postawę albo kontynuować prosty, powtarzalny ruch (Cole i Sedgwick 1992)<!--[s:cole1992-no-novel-movement-without-vision]-->.
 
 Miall i współpracownicy podają, że w zadaniu na czas reakcji u osób kontrolnych wykrywanie bodźca wzrokowego zależało od tego, czy pojawiał się przy dłoniach, czy z dala od nich, ale u IW czasy reakcji nie różniły się między warunkami. Według nich sugeruje to, że jego uwaga nie wyróżnia [[Przestrzeń peripersonalna|przestrzeni peripersonalnej]], tej tuż wokół ciała.
+
+W standardowym ujęciu kora nadal wysyła do jego mięśni polecenia ruchowe, więc ruch bez czucia nie wymaga osobnego wyjaśnienia. Według Adamsa, Shippa i Fristona ruch zaczyna się od [[Predykcja|predykcji]] proprioceptywnych, które spełnia łuk odruchowy, a ten łuk potrzebuje włókien czuciowych, jakie Waterman stracił. Autorzy sami pytają, dlaczego osoby bez takich włókien nadal się poruszają. Ich zdaniem brak bioinformacji z mięśni nie usuwa błędu predykcyjnego. Predykcja nadal schodzi do rdzenia kręgowego i pobudza neurony ruchowe, ale brakuje dokładnej bioinformacji o ułożeniu ciała, z którą można by ją porównać i według której można by ją poprawić, a część tej straty wyrównuje wzrok (Adams, Shipp i Friston 2013)<!--[s:adams2013-deafferented-still-move]-->.
 
 Zamknij oczy i dotknij palcem nosa. Palec znajduje nos, bo polegasz na [[Modele Mentalne|Modelach Mentalnych]] ciała, które kształtują się z bioinformacji od Twoich mięśni i stawów. Kiedy od mięśni i stawów ręki dociera inna bioinformacja, niż zakładają predykcje tych modeli, ta różnica, czyli [[Zaskoczenie|błąd predykcyjny]], je aktualizuje. Ty prowadzisz rękę z zamkniętymi oczami, ale Waterman nauczył się prowadzić ruch wzrokiem, więc jego Modele Mentalne ruchu kształtują się w dużej mierze z bioinformacji od siatkówki.

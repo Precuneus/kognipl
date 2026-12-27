@@ -6,7 +6,7 @@ rodziny:
 - '[[Konstruowanie emocji]]'
 sieci:
 - kod: SN
-  powód: 'Widzisz, jak ktoś bliski niechcący zacina się nożem, a w Tobie coś się ściska. W spójnej kognitywistyce to aktywność sieci istotności, z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Bird i współpracownicy stwierdzili, że przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
+  powód: 'Widzisz, jak ktoś bliski niechcący zacina się nożem, a w Tobie coś się ściska. To aktywność sieci istotności, z rdzeniem w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Bird i współpracownicy stwierdzili, że przy współodczuwaniu cudzego bólu siła aktywności lewej przedniej wyspy pozwalała oszacować stopień aleksytymii, tak samo u osób autystycznych i w grupie kontrolnej (Bird i in. 2010)<!--[s:bird2010-anterior-insula-alexithymia]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

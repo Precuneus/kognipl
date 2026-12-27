@@ -5,7 +5,7 @@ rodziny:
 - '[[Rozumowanie i wnioskowanie]]'
 sieci:
 - kod: CN
-  powód: 'Szukasz rozwiązania nowego problemu w podobnym problemie, który już znasz. W spójnej kognitywistyce to aktywność sieci kontroli („Dążę do celu.”). Hobeika i współpracownicy znaleźli w metaanalizie 27 eksperymentów z zadaniami na analogie lewą rostralno-boczną korę przedczołową (ang. rostrolateral prefrontal cortex) wśród obszarów najbardziej spójnie aktywnych, wyspecjalizowaną w analogiach niezależnie od rodzaju materiału (Hobeika i in. 2016)<!--[s:hobeika2016-left-rlpfc-most-consistent]-->. Według Uddin, Yeo i Sprenga boczna kora przedczołowa, w tym jej część rostralna, należy do rdzenia tej sieci (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
+  powód: 'Szukasz rozwiązania nowego problemu w podobnym problemie, który już znasz. To aktywność sieci kontroli. Hobeika i współpracownicy znaleźli w metaanalizie 27 eksperymentów z zadaniami na analogie lewą rostralno-boczną korę przedczołową (ang. rostrolateral prefrontal cortex) wśród obszarów najbardziej spójnie aktywnych, wyspecjalizowaną w analogiach niezależnie od rodzaju materiału (Hobeika i in. 2016)<!--[s:hobeika2016-left-rlpfc-most-consistent]-->. Według Uddin, Yeo i Sprenga boczna kora przedczołowa, w tym jej część rostralna, należy do rdzenia tej sieci (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

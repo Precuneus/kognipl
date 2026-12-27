@@ -6,7 +6,7 @@ rodziny:
 - '[[Stany zmienione]]'
 sieci:
 - kod: DMN
-  powód: 'Myślisz o sobie sprzed roku i o tym, co zrobisz za rok. W spójnej kognitywistyce to aktywność sieci domyślnej. W badaniu Siegela i współpracowników psylocybina najsilniej zmieniała u zdrowych dorosłych łączność funkcjonalną sieci domyślnej, którą autorzy łączą z poczuciem przestrzeni, czasu i siebie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->.'
+  powód: 'Myślisz o sobie sprzed roku i o tym, co zrobisz za rok. To aktywność sieci domyślnej. W badaniu Siegela i współpracowników psylocybina najsilniej zmieniała u zdrowych dorosłych łączność funkcjonalną sieci domyślnej, którą autorzy łączą z poczuciem przestrzeni, czasu i siebie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -29,6 +29,8 @@ materiały:
   url: https://doi.org/10.1093/ijnp/pyv065
 - tytuł: 'Gazzaniga 2005: Forty-five years of split-brain research and still going strong'
   url: https://doi.org/10.1038/nrn1723
+- tytuł: 'Smith: Self-Consciousness, Stanford Encyclopedia of Philosophy'
+  url: https://plato.stanford.edu/entries/self-consciousness/
 rekordy:
 - 2026-09-30_otwarcie-niewiedza
 - alex-oconnor_cogito_lNdrQ2wf6xs
@@ -36,10 +38,10 @@ rekordy:
 - siegel_2024
 stan: gotowa
 ---
-Cogito bez ja to w [[Kognitywistyka|spójnej kognitywistyce]] kartezjańskie cogito, czyli „myślę, więc jestem”, bez zaimka „ja”, w którym pewne jest tylko trwające doświadczanie. W drugiej medytacji Kartezjusz zapisuje, że zdanie „jestem, istnieję” jest prawdziwe za każdym razem, gdy je wypowiada albo pojmuje umysłem. Zapytany przez samego siebie, jak często, odpowiada, że tak często, jak myśli, bo gdyby całkiem przestał myśleć, mógłby zarazem przestać istnieć (Descartes 1641)<!--[s:descartes1641-i-exist-each-time-i-think]-->. Pewność istnienia Kartezjusz wiąże więc z myśleniem, które trwa teraz.
+Cogito bez ja to kartezjańskie cogito, czyli „myślę, więc jestem”, zapisane bez „ja”, tak że pewne jest w nim doświadczanie, a „ja” już nie. W drugiej medytacji Kartezjusz zapisuje, że zdanie „jestem, istnieję” jest prawdziwe za każdym razem, gdy je wypowiada albo pojmuje umysłem. Zapytany przez samego siebie, jak często, odpowiada, że tak często, jak myśli, bo gdyby całkiem przestał myśleć, mógłby zarazem przestać istnieć (Descartes 1641)<!--[s:descartes1641-i-exist-each-time-i-think]-->. Pewność istnienia Kartezjusz wiąże więc z myśleniem, które trwa teraz.
 
-W spójnej kognitywistyce to zdanie zapisuje się bez zaimka. Zachodzi doświadczanie myślenia, więc istnieje coś, co doświadcza. Zachodzi doświadczanie Twojego [[Modele Mentalne|Modelu Mentalnego]] siebie, więc to coś istnieje, a samo „ja” (ang. self) okazuje się procesem, jak wszystko inne. „Ja” zmienia tu miejsce i z podmiotu, który doświadcza, staje się treścią doświadczania, jednym z Modeli Mentalnych, które w danej chwili trwają.
+To zdanie da się zapisać bez zaimka. Georg Christoph Lichtenberg uważał, że zamiast „myślę” należałoby mówić „myśli się” (Smith 2024)<!--[s:smith-sep-lichtenberg-it-thinks]-->. Olgierd Borowiecki proponuje taki zapis zdania Kartezjusza. Zachodzi doświadczanie myślenia, więc istnieje coś, co doświadcza. Zachodzi też doświadczanie Twojego [[Modele Mentalne|Modelu Mentalnego]] siebie, ale nie wynika z tego, że istnieje niezmienne „ja” (ang. self), bo „ja” to proces, jak wszystko inne. „Ja” zmienia tu miejsce i z podmiotu, który doświadcza, staje się treścią doświadczania, jednym z Modeli Mentalnych, które w danej chwili trwają.
 
 Joscha Bach mówi, że „ja” to szczególna treść, którą można mieć albo nie mieć, bo świadomym da się być bez „ja”, na przykład w [[Marzenia senne|nocnym śnie]] albo w medytacji (Bach 2021)<!--[s:bach2021-self-optional-content]-->. Thomas Metzinger buduje z szesnastu fenomenologicznych opisów „czystej świadomości” u medytujących pojęcie minimalnego doświadczenia fenomenalnego (ang. minimal phenomenal experience). Według jego hipotezy wzorzec, do którego odnoszą się te relacje, to treść modelu predykcyjnego, reprezentacja tonicznej czujności, stałego poziomu czuwania (ang. tonic alertness) (Metzinger 2020)<!--[s:metzinger2020-pure-awareness-mpe]-->. Jedna z osób badanych po [[Psychodeliki i rozpad ja|salwinorynie A]], halucynogenie z szałwii wieszczej, opisała, że świat materialny i odczucie zwykłego siebie wyblakły (Maqueda i in. 2015)<!--[s:maqueda2015-timeline-accordion-report]-->.
 
-Według Michaela Gazzanigi poczucie siebie składa prawdopodobnie [[Interpretator lewej półkuli|interpretator lewej półkuli]] z tego, co dostarczają mu rozproszone sieci obu półkul (Gazzaniga 2005)<!--[s:gazzaniga2005-interpreter-story-self]-->. W badaniu Siegela i współpracowników psylocybina, która wywołuje rozpad ja (ang. ego dissolution), najsilniej zmieniała u zdrowych dorosłych [[Łączność funkcjonalna|łączność funkcjonalną]] [[Sieć domyślna|sieci domyślnej]], czyli zgodność, z jaką aktywność jej obszarów rośnie i spada w czasie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->. Kiedy mówisz „myślę”, czasem w [[Mowa wewnętrzna|mowie wewnętrznej]], pewne jest doświadczanie, które właśnie trwa. „Ja” w tym zdaniu to Model Mentalny siebie, który kształtował się przez całe Twoje życie i na którym polegasz, a w spójnej kognitywistyce proces jak każdy inny.
+Według Michaela Gazzanigi poczucie siebie składa prawdopodobnie [[Interpretator lewej półkuli|interpretator lewej półkuli]] z tego, co dostarczają mu rozproszone sieci obu półkul (Gazzaniga 2005)<!--[s:gazzaniga2005-interpreter-story-self]-->. W badaniu Siegela i współpracowników psylocybina, która wywołuje rozpad ja (ang. ego dissolution), najsilniej zmieniała u zdrowych dorosłych [[Łączność funkcjonalna|łączność funkcjonalną]] [[Sieć domyślna|sieci domyślnej]], czyli zgodność, z jaką aktywność jej obszarów rośnie i spada w czasie (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->. Kiedy mówisz „myślę”, czasem w [[Mowa wewnętrzna|mowie wewnętrznej]], pewne jest doświadczanie, które właśnie trwa. „Ja” ukryte w „myślę” to jeden z wielu Modeli Mentalnych siebie. Jednego doświadczasz, kiedy nikt na Ciebie nie patrzy, innego przy przyjaciółce, a jeszcze innego w pracy. Każdy z nich to proces, jak wszystko inne.

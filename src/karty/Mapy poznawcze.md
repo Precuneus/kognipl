@@ -5,7 +5,7 @@ rodziny:
 - '[[Mapy przestrzeni]]'
 sieci:
 - kod: DMN
-  powód: 'Przechodzisz w myślach dobrze Ci znaną drogę do mieszkania przyjaciółki. W spójnej kognitywistyce to aktywność sieci domyślnej. Spreng, Mar i Kim znaleźli w metaanalizach badań nawigacji, pamięci autobiograficznej, konstruowania innych umysłów (ang. theory of mind) i sieci domyślnej wspólne obszary w przyśrodkowym płacie skroniowym, przedklinku, tylnym zakręcie obręczy, korze retrosplenialnej (ang. retrosplenial cortex) i skrzyżowaniu skroniowo-ciemieniowym (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
+  powód: 'Przechodzisz w myślach dobrze Ci znaną drogę do mieszkania przyjaciółki. To aktywność sieci domyślnej. Spreng, Mar i Kim znaleźli w metaanalizach badań nawigacji, pamięci autobiograficznej, konstruowania innych umysłów (ang. theory of mind) i sieci domyślnej wspólne obszary w przyśrodkowym płacie skroniowym, przedklinku, tylnym zakręcie obręczy, korze retrosplenialnej (ang. retrosplenial cortex) i skrzyżowaniu skroniowo-ciemieniowym (Spreng, Mar i Kim 2009)<!--[s:spreng2009-core-network-memory-prospection-navigation]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
@@ -29,6 +29,8 @@ materiały:
   url: https://discovery.ucl.ac.uk/id/eprint/10103569/
 - tytuł: 'Kaplan i in. 2020: Human hippocampal theta oscillations reflect sequential dependencies during spatial planning'
   url: https://doi.org/10.1080/17588928.2019.1676711
+- tytuł: 'Peer i in. 2021: Structuring Knowledge with Cognitive Maps and Cognitive Graphs'
+  url: https://doi.org/10.1016/j.tics.2020.10.004
 rekordy:
 - artem-kirsanov_cognitive-maps_9qOaII_PzGY
 - mr-science_spiders-not-normal_fIWr69Rc9Dg
@@ -42,4 +44,4 @@ Szczur przez kilka dni przebiega labirynt z pustą skrzynką docelową. Kiedy po
 
 Klasycznym pokazem mapy poznawczej u szczurów stał się labirynt słoneczny (ang. sunburst maze) Tolmana (Duvelle i Grieves 2026)<!--[s:duvelle2026-sunburst-shortcut-17-percent]-->. Szczury wytrenowane na okrężnej trasie do jedzenia zastawały ją zablokowaną i z wachlarza nowych korytarzy najczęściej wybierały korytarz prowadzący niemal wprost ku dawnemu miejscu jedzenia, co Tolman zinterpretował jako mapę całego pokoju (Tolman 1948)<!--[s:tolman1948-sunburst-shortcut]-->. Duvelle i Grieves zebrali około dwunastu replikacji u szczurów, małp sajmiri i ludzi, w których skrót pojawił się w 17% eksperymentów, a w 32% zwierzęta wolały korytarze sąsiadujące z trasą treningową. Według nich sam labirynt słoneczny słabo dowodzi nawigacji z mapą (Duvelle i Grieves 2026)<!--[s:duvelle2026-sunburst-shortcut-17-percent]-->. Wybór objazdu do ofiary, której zwierzę po drodze już nie widzi, badacze opisali u pająka skaczącego [[Planowanie pająka Portia|Portia fimbriata]] (Tarsitano i Jackson 1997)<!--[s:tarsitano1997-portia-detour-lure-out-of-view]-->.
 
-U ludzi szukających najkrótszej trasy w labiryntach oglądanych pierwszy raz moc rytmu theta (od 4 do 8 herców) w hipokampie i przyśrodkowym płacie skroniowym rosła właśnie przy planowaniu trasy przez kolejne rozwidlenia (Kaplan i in. 2020)<!--[s:kaplan2020-theta-planning-novel-mazes]-->. Kiedy w znanej dzielnicy skręcasz w przecznicę, którą idziesz pierwszy raz, polegasz na [[Modele Mentalne|Modelach Mentalnych]] dzielnicy, ukształtowanych przy wcześniejszych spacerach. Trasę składasz wtedy najpewniej z relacji między znanymi Ci miejscami, a pokrewne składanie zdarzeń, które dopiero nadejdą, badaczki i badacze opisują przy [[Wyobrażanie przyszłości|wyobrażaniu przyszłości]].
+U ludzi szukających najkrótszej trasy w labiryntach oglądanych pierwszy raz moc rytmu theta (od 4 do 8 herców) w hipokampie i przyśrodkowym płacie skroniowym rosła właśnie przy planowaniu trasy przez kolejne rozwidlenia (Kaplan i in. 2020)<!--[s:kaplan2020-theta-planning-novel-mazes]-->. Kiedy w znanej dzielnicy skręcasz w przecznicę, którą idziesz pierwszy raz, polegasz na [[Modele Mentalne|Modelach Mentalnych]] dzielnicy, ukształtowanych przy wcześniejszych spacerach. Trasę składasz wtedy najpewniej z relacji między znanymi Ci miejscami. Taką wiedzę o miejscach połączonych odcinkami drogi, bez wspólnego układu współrzędnych, Peer i współpracownicy nazywają grafem poznawczym (ang. cognitive graph) i wyróżniają ją obok mapy poznawczej (Peer i in. 2021)<!--[s:peer2021-cognitive-graph]-->. Podobnie jak trasę składasz też zdarzenia, które dopiero nadejdą, a badaczki i badacze opisują to przy [[Wyobrażanie przyszłości|wyobrażaniu przyszłości]].

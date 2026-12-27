@@ -6,7 +6,7 @@ rodziny:
 - '[[Uwaga]]'
 sieci:
 - kod: DMN
-  powód: 'Siedzisz nad nudnym, ważnym zadaniem, a myśli odpływają do jutra i do innych ludzi. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Mills i współpracownicy znaleźli w jednej próbie dzieci z ADHD w wieku 7–15 lat słabszą niż u rówieśników ujemną łączność między siecią domyślną a sieciami zadaniowymi (Mills i in. 2018)<!--[s:mills2018-reduced-negative-connectivity]-->. Cortese i współpracownicy w metaanalizie 30 badań spoczynkowych z udziałem 1978 osób nie znaleźli w ADHD miejsc, w których słabsza albo silniejsza łączność powtarzałaby się między badaniami (Cortese i in. 2021)<!--[s:cortese2021-no-spatial-convergence]-->.'
+  powód: 'Siedzisz nad nudnym, ważnym zadaniem, a myśli odpływają do jutra i do innych ludzi. To aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Mills i współpracownicy znaleźli w jednej próbie dzieci z ADHD w wieku 7–15 lat słabszą niż u rówieśników ujemną łączność między siecią domyślną a sieciami zadaniowymi (Mills i in. 2018)<!--[s:mills2018-reduced-negative-connectivity]-->. Cortese i współpracownicy w metaanalizie 30 badań spoczynkowych z udziałem 1978 osób nie znaleźli w ADHD miejsc, w których słabsza albo silniejsza łączność powtarzałaby się między badaniami (Cortese i in. 2021)<!--[s:cortese2021-no-spatial-convergence]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

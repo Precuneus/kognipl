@@ -5,7 +5,7 @@ rodziny:
 - '[[Rozwiązywanie problemów i planowanie]]'
 sieci:
 - kod: CN
-  powód: 'Planujesz, w jakiej kolejności przestawić meble, żeby zmieścić szafę. W spójnej kognitywistyce to aktywność sieci kontroli. W metaanalizie 31 zbiorów danych z zadaniem planowania Wieża Londynu (ang. Tower of London) Nitschke i współpracownicy znaleźli obustronny udział środkowej części grzbietowo-bocznej kory przedczołowej i dolnej kory ciemieniowej, a także między innymi przedklinka i jądra ogoniastego (Nitschke i in. 2017)<!--[s:nitschke2017-planning-mid-dlpfc-parietal]-->.'
+  powód: 'Planujesz, w jakiej kolejności przestawić meble, żeby zmieścić szafę. To aktywność sieci kontroli. W metaanalizie 31 zbiorów danych z zadaniem planowania Wieża Londynu (ang. Tower of London) Nitschke i współpracownicy znaleźli obustronny udział środkowej części grzbietowo-bocznej kory przedczołowej i dolnej kory ciemieniowej, a także między innymi przedklinka i jądra ogoniastego (Nitschke i in. 2017)<!--[s:nitschke2017-planning-mid-dlpfc-parietal]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

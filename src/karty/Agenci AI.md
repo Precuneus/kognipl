@@ -6,7 +6,7 @@ rodziny:
 - '[[Uczenie ze wzmocnieniem]]'
 sieci:
 - kod: DMN
-  powód: 'Z zapisów agenta konstruujesz jego zamiary. W spójnej kognitywistyce to aktywność sieci domyślnej, a polegasz przy tym na swoich Modelach Mentalnych innych umysłów. Spośród 526 map metaanalitycznych z bazy NeuroSynth z grzbietowo-przyśrodkową częścią sieci domyślnej najsilniej pokrywają się mapy badań nad konstruowaniem innych umysłów (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->.'
+  powód: 'Z zapisów agenta konstruujesz jego zamiary. To aktywność sieci domyślnej, a polegasz przy tym na swoich Modelach Mentalnych innych umysłów. Spośród 526 map metaanalitycznych z bazy NeuroSynth z grzbietowo-przyśrodkową częścią sieci domyślnej najsilniej pokrywają się mapy badań nad konstruowaniem innych umysłów (Andrews-Hanna, Smallwood i Spreng 2014)<!--[s:andrewshanna2014-dorsal-medial-mentalizing]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

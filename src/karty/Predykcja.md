@@ -4,7 +4,7 @@ dyscyplina: biologia
 rodziny:
 - '[[Predykcja i aktualizacja]]'
 sieci: []
-bez_sieci: 'W spójnej kognitywistyce predykcja zachodzi w każdej komórce mózgu, więc dotyczy wszystkich sieci naraz.'
+bez_sieci: 'Predykcja zachodzi w każdej komórce mózgu, więc dotyczy wszystkich sieci naraz.'
 ryciny:
 - mozg.svg
 materiały:
@@ -19,16 +19,22 @@ materiały:
   url: https://doi.org/10.1038/4580
 - tytuł: 'Betts i in. 2022: Anatomy and Physiology 2e (OpenStax), 12.5 Communication Between Neurons'
   url: https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons
+- tytuł: 'Luczak i Kubo 2022: Predictive Neuronal Adaptation as a Basis for Consciousness'
+  url: https://doi.org/10.3389/fnsys.2021.767461
+- tytuł: 'Adams, Shipp i Friston 2013: Predictions not commands: active inference in the motor system'
+  url: https://doi.org/10.1007/s00429-012-0475-5
 rekordy:
 - michael-levin_patterns-beyond-emergence_2RcW65tBxRA
 stan: gotowa
 ---
-Predykcja (ang. prediction) to w [[Kognitywistyka|spójnej kognitywistyce]] gotowość żywej komórki na to, co nadejdzie, obecna w jej budowie i w tym, co robi. Neuron ma w błonie [[Receptory jako predykcja komórki|zestaw receptorów]], a działanie przekaźnika zależy całkowicie od receptora (Betts i in. 2022)<!--[s:betts2022-effect-depends-on-receptor]-->, więc ten zestaw to predykcja komórki o tym, jaki przekaźnik nadejdzie. Śluzowiec Physarum polycephalum, jedna komórka bez neuronów, rośnie częściej w stronę oddalonych, cięższych i chemicznie obojętnych przedmiotów, które uginają podłoże (Murugan i in. 2021)<!--[s:murugan2021-physarum-grows-toward-mass]-->. W spójnej kognitywistyce taki wzrost to już predykcja, choć śluzowiec nie ma mózgu.
+Predykcja (ang. prediction) to gotowość żywej komórki na to, co nadejdzie, obecna w jej budowie i w tym, co robi. Neuron ma w błonie [[Receptory jako predykcja komórki|zestaw receptorów]], a działanie przekaźnika zależy całkowicie od receptora (Betts i in. 2022)<!--[s:betts2022-effect-depends-on-receptor]-->, więc ten zestaw to predykcja komórki o tym, jaki przekaźnik nadejdzie. Śluzowiec Physarum polycephalum, jedna komórka bez neuronów, rośnie częściej w stronę oddalonych, cięższych i chemicznie obojętnych przedmiotów, które uginają podłoże (Murugan i in. 2021)<!--[s:murugan2021-physarum-grows-toward-mass]-->. Rośnie więc ku czemuś, czego jeszcze nie dotknął. Taki wzrost można już nazwać predykcją, choć śluzowiec nie ma mózgu.
 
 ![[mozg.svg]]
 
-W spójnej kognitywistyce, gdy nadchodzi coś innego, niż zakłada predykcja, w komórce pojawia się różnica, czyli [[Zaskoczenie|błąd predykcyjny]] (ang. prediction error), który aktualizuje predykcję. Neurony kory w hodowli po zablokowaniu hamowania najpierw wyładowywały się częściej, ale w ciągu 48 godzin osłabiły odpowiedź na pojedyncze porcje przekaźnika, a częstość potencjałów czynnościowych wróciła blisko wartości kontrolnych (Turrigiano i in. 1998)<!--[s:turrigiano1998-synaptic-scaling]-->. W spójnej kognitywistyce ten wzrost częstości to błąd predykcyjny komórki, a osłabienie odpowiedzi to prawdopodobnie aktualizacja jej predykcji.
+Gdy nadchodzi coś innego, niż zakłada predykcja, w komórce pojawia się prawdopodobnie różnica, czyli [[Zaskoczenie|błąd predykcyjny]] (ang. prediction error), który aktualizuje predykcję. Neurony kory w hodowli po zablokowaniu hamowania najpierw wyładowywały się częściej, ale w ciągu 48 godzin osłabiły odpowiedź na pojedyncze porcje przekaźnika, a częstość potencjałów czynnościowych wróciła blisko wartości kontrolnych (Turrigiano i in. 1998)<!--[s:turrigiano1998-synaptic-scaling]-->. Autorzy opisują to jako skalowanie synaps, które może chronić częstość potencjałów przed nasyceniem. Wzrost częstości można też odczytać jako ślad błędu predykcyjnego komórki, a osłabienie odpowiedzi jako aktualizację jej predykcji. Podobna jest propozycja Luczaka i Kubo, według której już pojedynczy neuron zmniejsza różnicę między własną predykcją a rzeczywistą aktywnością (Luczak i Kubo 2022)<!--[s:luczak2022-single-neurons-predict]-->.
 
-W spójnej kognitywistyce predykcja zachodzi w każdej komórce. [[Kodowanie predykcyjne|Model kodowania predykcyjnego]] Rao i Ballarda opisuje w symulacji kory wzrokowej, jak obszary dalsze od receptorów wysyłają połączeniami zwrotnymi predykcje aktywności obszarów bliższych, a połączenia wstępujące odsyłają błędy predykcyjne (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]-->.
+Tak szeroko, jako coś, co zachodzi w każdej żywej komórce, rozumie predykcję Olgierd Borowiecki. [[Kodowanie predykcyjne|Model kodowania predykcyjnego]] Rao i Ballarda opisuje w symulacji kory wzrokowej, jak obszary dalsze od receptorów wysyłają połączeniami zwrotnymi predykcje aktywności obszarów bliższych, a połączenia wstępujące odsyłają błędy predykcyjne (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]-->.
+
+Predykcje poruszają też ciałem. Według Adamsa, Shippa i Fristona kora wysyła w dół predykcje tego, co poczuje ciało, a spełnia je [[Propriocepcja|łuk odruchowy]] w rdzeniu kręgowym (Adams, Shipp i Friston 2013)<!--[s:adams2013-proprioceptive-predictions-reflex-arc]--><!--[s:adams2013-conventional-motor-commands]-->. W standardowym ujęciu kora wysyła do mięśni polecenia ruchowe.
 
 Kiedy sięgasz po kubek, Twoja dłoń jest gotowa na jego ciężar, zanim go podniesiesz. Predykcje Twoich [[Modele Mentalne|Modeli Mentalnych]] to predykcje wielu Twoich komórek naraz. Gdy kubek okazuje się lżejszy, błąd predykcyjny aktualizuje te predykcje, zanim zdążysz o tym pomyśleć.

@@ -29,7 +29,7 @@ Szachy, piłkę nożną i zgadywanki łączy słowo „gra”, choć trudno znal
 
 Użycie słów się zmienia, a z nim ich znaczenie. Alan Turing przewidywał, że do końca XX wieku o myślących maszynach będzie można mówić bez sprzeciwu (Turing 1950)<!--[s:turing1950-use-of-words-will-alter]-->. Historia [[Test Turinga|testu Turinga]] pokazuje, jak ludzie zmieniają reguły gry, kiedy maszyna zaczyna w niej wygrywać. Model językowy poznał gry językowe głównie z tekstów, bez działania, w które słowa były wplecione. Czy naprawdę w nie gra, zależy też od tego, czy coś, co nie jest żywe, może mieć sposób życia.
 
-W [[Kognitywistyka|spójnej kognitywistyce]] także [[Kryzys kognitywistyki|kryzys kognitywistyki]] widać w słowach. Dyscypliny używają słów „umysł” i „świadomość” według własnych słowników. Rozmawiają tak, jakby grały w jedną grę, a każda ma swoją.
+W słowach widać także [[Kryzys kognitywistyki|kryzys kognitywistyki]]. Dyscypliny używają słów „umysł” i „świadomość” według własnych słowników. Rozmawiają tak, jakby grały w jedną grę, a każda ma swoją.
 
 > [!kurs]
 > Kiedy słyszysz słowo, polegasz na [[Modele Mentalne|Modelach Mentalnych]] sytuacji, w których było dotąd używane. Ich [[Predykcja|predykcje]] obejmują to, co rozmówczyni zaraz zrobi albo powie. Jeśli używa tego słowa w innej grze niż Ty, predykcja może się nie sprawdzić. [[Zaskoczenie słowem]] pokazuje wtedy, że trzeba ustalić, o której grze mowa, jak na przykład przy słowie „świadomość”.

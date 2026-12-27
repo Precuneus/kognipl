@@ -6,7 +6,7 @@ rodziny:
 - '[[Rozwój dziecka]]'
 sieci:
 - kod: DMN
-  powód: 'Myślisz o mamie, która czeka na Ciebie w domu. W spójnej kognitywistyce to aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Gee i współpracownicy stwierdzili, że przy zdjęciach matki połączenie ciała migdałowatego z korą przedczołową wyglądało u dzieci dojrzalej, jak u nastolatków (Gee i in. 2014)<!--[s:gee2014-maternal-buffering-amygdala-pfc]-->.'
+  powód: 'Myślisz o mamie, która czeka na Ciebie w domu. To aktywność sieci domyślnej z rdzeniem w przyśrodkowej korze przedczołowej, tylnym zakręcie obręczy i tylnej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. Gee i współpracownicy stwierdzili, że przy zdjęciach matki połączenie ciała migdałowatego z korą przedczołową wyglądało u dzieci dojrzalej, jak u nastolatków (Gee i in. 2014)<!--[s:gee2014-maternal-buffering-amygdala-pfc]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
