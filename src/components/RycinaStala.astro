@@ -2,8 +2,8 @@
 // Ryciny, które stoją (rysunki z Rocznika narysowane na nowo dla szablonu, 2026-12-26: ich napisy leżały w rysunku i na telefonie miały
 // 6 px). Rysunek ma 400 jednostek szerokości, a nazwy są tagami HTML w procentach jego pola, więc trzymają swój rozmiar na każdym ekranie.
 import Rycina from './Rycina.astro';
-interface Props { nazwa: string; pytanie: string; zdania: string[]; cap: string }
-const { nazwa, pytanie, zdania, cap } = Astro.props;
+interface Props { nazwa: string; pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]> }
+const { nazwa, pytanie, zdania, cap, dymki } = Astro.props;
 type Tag = [string, number, number, ('l' | 'r')?];
 // [nazwa, x, y, do której krawędzi przylega] w jednostkach rysunku
 const TAGI: Record<string, { h: number; opis: string; t: Tag[]; pod?: Tag[] }> = {
@@ -11,12 +11,16 @@ const TAGI: Record<string, { h: number; opis: string; t: Tag[]; pod?: Tag[] }> =
   przyciski: { h: 214, opis: 'Czerwona linia leży na poziomie „przeżywasz” od 0 do 100 procent. Niebieska leży na poziomie „nie przeżywasz” do 50 procent włącznie, a powyżej na poziomie „przeżywasz”.', t: [['przeżywasz', 0, 48, 'l'], ['nie przeżywasz', 0, 150, 'l'], ['czerwony', 330, 24], ['niebieski', 216, 124]], pod: [['naciska niebieski', 0, 196, 'l'], ['0%', 162, 196], ['50%', 273, 196], ['100%', 384, 196]] },
   karty: { h: 292, opis: 'Na czterech stosach widać jeden czerwony trójkąt, dwie zielone gwiazdki, trzy żółte krzyżyki i cztery niebieskie koła. Dolna karta ma dwa czerwone koła, więc kolorem pasuje do pierwszego stosu, liczbą do drugiego, a kształtem do czwartego.', t: [['kolor', 92, 146], ['liczba', 176, 146], ['kształt', 300, 146]] },
   neuron: { h: 212, opis: 'Neuron ma dendryty po lewej, dalej ciało komórki, akson z osłonką i synapsy przy następnej komórce po prawej. Obok leży komórka glejowa.', t: [['dendryty', 44, 196], ['ciało komórki', 146, 146], ['akson z osłonką', 220, 78], ['synapsy', 340, 24], ['komórka glejowa', 250, 184, 'l']] },
+  odleglosc: { h: 330, opis: 'Trzy drogi zaczynają się na jednej linii, przy receptorze, a każdy krok w prawo to jedna synapsa. Wzrok: czopek, komórka dwubiegunowa, komórka zwojowa, wzgórze, kora wzrokowa V1. Dotyk: zakończenie nerwowe w skórze, rdzeń przedłużony, wzgórze, kora somatosensoryczna S1. Węch: neuron węchowy, opuszka węchowa, kora węchowa.', t: [['czopek', 0, 42, 'l'], ['komórka dwubiegunowa', 116, 92], ['komórka zwojowa', 204, 42], ['wzgórze', 292, 92], ['kora V1', 398, 42, 'r'], ['zakończenie w skórze', 0, 150, 'l'], ['rdzeń przedłużony', 116, 200], ['wzgórze', 202, 150, 'l'], ['kora S1', 292, 200], ['neuron węchowy', 0, 258, 'l'], ['opuszka węchowa', 116, 308], ['kora węchowa', 232, 258]], pod: [['wzrok', 0, 11, 'l'], ['dotyk', 0, 119, 'l'], ['węch', 0, 227, 'l']] },
+  portia: { h: 236, opis: 'Pająk jest na platformie i widzi przynętę po prawej. Obie trasy prowadzą najpierw w lewo, od przynęty. Bliższa kończy się przy pustej miseczce, dalsza zawraca łukiem i dochodzi do przynęty.', t: [['platforma', 206, 157], ['widok', 286, 98], ['przynęta', 360, 165], ['zła trasa', 288, 206, 'l'], ['trasa do przynęty', 198, 28]] },
 };
 const R = TAGI[nazwa], proc = ([t, x, y, k]: Tag) => ({ t, k, s: `left:${x / 4}%;top:${(y / R.h) * 100}%` });
+// odległość: wysokość drogi i liczba synaps na niej, a w MIEJSCA stacje, które są miejscem w mózgu, a nie jedną komórką (kwadrat); nogi pająka: po cztery z każdej strony
+const MIEJSCA = [[3, 4], [1, 2, 3], [1, 2]], DROGI = [[67, 4], [175, 3], [283, 2]], NOGI = [-1, 1].map((s) => [[8, 15, 13], [5, 6, 16], [1, -4, 16], [-2, -14, 13]].map(([a, x, y]) => `M${a} ${s * 4}L${(a + x) / 2 + 2} ${s * y * .8}L${x} ${s * y}`).join('')).join('');
 const PIRAMIDY = [30, 70, 110, 150, 190];
 const gwiazda = (x: number, y: number, r: number) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * .42 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); }).join('L') + 'Z';
 ---
-<Rycina pytanie={pytanie} zdania={zdania} cap={cap}>
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa={dymki ? 'ryc-st' : ''}>
   <div class={'ryc-rys ryc-' + nazwa}>
     <svg viewBox={'0 0 400 ' + R.h} role="img" aria-label={R.opis}>
       {nazwa === 'eeg' && <g>
@@ -46,8 +50,20 @@ const gwiazda = (x: number, y: number, r: number) => 'M' + Array.from({ length: 
         <path class="sas" d="M376 48C368 88 368 128 380 168" />
         <g transform="translate(30 20)"><path class="glej" d="M196 164L186 146M196 164L206 146M196 164L216 158M196 164L212 180M196 164L190 184M196 164L176 172M196 164L178 156" /><circle class="glejc" cx="196" cy="164" r="6" /></g>
       </g>}
+      {nazwa === 'odleglosc' && DROGI.map(([y, n], k) => <g><path class="ciep" d={`M28 ${y}H${28 + n * 88}`} />{Array.from({ length: n }, (_, i) => <g data-d="synapsa"><rect x={58 + i * 88} y={y - 13} width="22" height="26" style="fill:transparent" /><path class="syn" d={`M${66 + i * 88} ${y - 7}v14M${72 + i * 88} ${y - 7}v14`} /></g>)}{Array.from({ length: n + 1 }, (_, i) => MIEJSCA[k].includes(i) ? <rect class={i === n ? 'kora' : 'st'} x={28 + i * 88 - (i === n ? 8 : 6)} y={y - (i === n ? 8 : 6)} width={i === n ? 16 : 12} height={i === n ? 16 : 12} rx="2" /> : <circle class={i ? 'st' : 'rec'} cx={28 + i * 88} cy={y} r="6" />)}</g>)}
+      {nazwa === 'portia' && <g>
+        <circle class="platf" cx="206" cy="118" r="23" /><circle class="platf" cx="366" cy="122" r="25" /><circle class="platf" cx="256" cy="206" r="22" /><path class="kr" d="M232 118H338" />
+        <path class="sl droga" d="M183 118H128M128 118V152Q128 206 182 206H234" /><path class="gl droga" d="M183 118H62Q34 118 34 90V78Q34 50 62 50H330Q366 50 366 97" />
+        <g transform="translate(206 118)"><path class="ciep" d={NOGI} /><ellipse class="pelne" cx="-7" cy="0" rx="9" ry="7" /><circle class="pelne" cx="5" cy="0" r="5.5" /></g>
+        <g transform="translate(366 122) rotate(90)" opacity=".62"><path class="ciep" d={NOGI} /><ellipse class="pelne" cx="-7" cy="0" rx="9" ry="7" /><circle class="pelne" cx="5" cy="0" r="5.5" /></g>
+      </g>}
     </svg>
-    {R.t.map(proc).map((t) => <span class="ryc-tag" data-k={t.k} style={t.s}>{t.t}</span>)}
+    {R.t.map(proc).map((t, i, w) => <span class="ryc-tag" data-n={dymki ? t.t + (w.findIndex((x) => x.t === t.t) < i ? ' 2' : '') : undefined} data-k={t.k} style={t.s}>{t.t}</span>)}
     {(R.pod || []).map(proc).map((t) => <span class="ryc-tag ryc-osx" data-k={t.k} style={t.s}>{t.t}</span>)}
   </div>
 </Rycina>
+<script>
+  // skrypt dymków wczytuje tylko karta z ryciną, która je ma
+  const st = document.querySelectorAll('.ryc-st');
+  if (st.length) import('../karty/dymki.js').then((m) => st.forEach((r) => m.dymki(r)));
+</script>

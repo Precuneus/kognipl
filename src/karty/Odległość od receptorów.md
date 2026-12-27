@@ -13,7 +13,8 @@ sieci:
 - kod: DMN
   powód: 'Myślisz o jutrze, a bioinformacja docierająca teraz waży w tej aktywności najmniej. W spójnej kognitywistyce odległość od receptorów rośnie w stronę sieci domyślnej, która na głównym gradiencie spoczynkowej łączności kory dorosłych leży najdalej od sieci wzrokowej i czuciowo-ruchowej (Margulies i in. 2016)<!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- odleglosc.svg
 materiały:
 - tytuł: 'Blindsight: Blind man can see and avoid obstacles'
   url: https://youtu.be/GwGmWqX0MnM
@@ -63,6 +64,8 @@ rekordy:
 stan: gotowa
 ---
 Odległość od receptorów (ang. distance from receptors) to liczba synaps chemicznych na głównej drodze od receptora zmysłowego do danego obszaru; część połączeń omija główne drogi. Receptor zmysłowy (ang. sensory receptor), komórka odbierająca energię bodźca, taka jak czopek w siatkówce, ma odległość zero. Liczą się tylko [[Synapsa chemiczna i elektryczna|synapsy chemiczne]], miejsca styku komórek, w których jedna wydziela przekaźniki działające na drugą, bo na nich [[Bioinformacja|bioinformacja]] zmienia formę z elektrycznej w chemiczną i z powrotem, jak opisuje podręcznik anatomii i fizjologii OpenStax (Betts i in. 2022)<!--[s:betts2022-chemical-electrical-synapse]--><!--[s:betts2022-cleft-diffusion-key-lock]-->; synapsa elektryczna przekazuje ją w tej samej formie.
+
+![[odleglosc.svg]]
 
 ### Wzrok
 

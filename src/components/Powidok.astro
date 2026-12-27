@@ -1,0 +1,29 @@
+---
+// Rycina żywa karty Powidok (powidok.js): zielony kwadrat obok punktu, po 20 sekundach znika. Plamy nikt nie rysuje, widzi ją tylko osoba,
+// która patrzyła. Pole jest szare, inaczej niż pola innych rycin, bo purpura powidoku na prawie czarnym tle jest niewidoczna.
+import Rycina from './Rycina.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]> }
+const { pytanie, zdania, cap, dymki } = Astro.props;
+---
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="pw">
+  <div class="pw-pole" role="img" aria-label="Szare pole z punktem i zielonym kwadratem obok niego. Po 20 sekundach kwadrat znika i zostaje sam punkt."><i class="pw-kw" data-d="kwadrat"></i><i class="pw-pkt" data-d="punkt"></i></div>
+  <Fragment slot="gracz"><button type="button" class="ryc-czyn pw-b">zaczynam</button><div class="pw-pas" aria-hidden="true"></div></Fragment>
+</Rycina>
+<script>
+  // skrypt ryciny wczytuje tylko karta, która ją ma
+  const pw = document.querySelectorAll('.pw');
+  if (pw.length) import('../karty/powidok.js').then((m) => pw.forEach(m.powidok));
+</script>
+<style is:inline>
+.pw-pole{position:relative;height:290px;margin-top:12px;background:#999;border-radius:2px}
+.pw-kw{position:absolute;left:58%;top:50%;width:112px;height:112px;margin:-56px 0 0 -30px;background:#28af50}
+.pw-pkt{position:absolute;left:34%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#0e0d0b}
+.pw[data-s="2"] .pw-kw,.pw[data-s="3"] .pw-kw{visibility:hidden}
+.pw-pkt::after{content:"";position:absolute;inset:-17px}
+.pw[data-s="1"] .ryc-pole .ryc-cel,.pw[data-s="2"] .ryc-pole .ryc-cel{cursor:default}
+.pw .ryc-gracz{margin:12px 0 0}
+.pw-b{min-width:112px}.pw-b[aria-disabled]{opacity:.45;cursor:default;border-color:rgba(226,200,150,.45);color:#e2ddd4}
+.pw-pas{flex:1;height:6px;border-radius:3px;background:linear-gradient(#f0c060,#f0c060) 0/calc(var(--ile,0)*100%) 100% no-repeat rgba(226,200,150,.2)}
+@media (max-height:430px){.pw-pole{height:220px}}
+@media (max-width:560px){.pw-pole{height:214px}.pw-kw{width:92px;height:92px;margin:-46px 0 0 -22px}}
+</style>

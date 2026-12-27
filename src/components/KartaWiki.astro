@@ -11,6 +11,11 @@ import Decyzja from './Decyzja.astro';
 import MozgSieci from './MozgSieci.astro';
 import RycinaStala from './RycinaStala.astro';
 import Szescian from './Szescian.astro';
+import Powidok from './Powidok.astro';
+import Dopamina from './Dopamina.astro';
+import Siatka from './Siatka.astro';
+import Zraszacz from './Zraszacz.astro';
+import Kreska from './Kreska.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
@@ -94,6 +99,72 @@ const RYC: Record<string, { pytanie: string; zdania: string[]; podpis: string; z
     ],
     podpis: 'Sześcian Neckera, figura dwuznaczna. Dolna linia to Twój raport z patrzenia przez pół minuty. Przeskoki przychodzą spontanicznie, a często także z woli patrzącej osoby (Leopold i Logothetis 1999)<!--[s:leopold1999-reversals-initiated-nonsensory]-->.',
   },
+  // plamy nikt nie rysuje, a zdanie o niej przychodzi, gdy osoba już na nią patrzy (z jego listy rycin, *go with the figures*, 2026-12-27)
+  powidok: { zywa: true,
+    pytanie: 'Co widzisz, kiedy kwadrat znika?',
+    zdania: [
+      'Naciśnij przycisk, a potem patrz na czarny punkt i nie ruszaj oczami. Po 20 sekundach kwadrat zniknie.<!--[s:koenderink2020-afterimage-hues-not-complementary]-->',
+      'Patrz cały czas na punkt.',
+      'Kiedy kwadrat znika, widzisz w jego miejscu purpurową plamę, choć ekran jest tam pusty. Jeśli plamy nie było, spróbuj jeszcze raz i nie ruszaj oczami.<!--[s:koenderink2020-hering-pairs-fail]-->',
+    ],
+    podpis: 'W pomiarze Koenderinka i współpracowników (2020) osoby badane patrzyły na bodziec co najmniej 20 sekund<!--[s:koenderink2020-afterimage-hues-not-complementary]-->. Tryb nocny ekranu zmienia barwy, które tu widzisz.',
+  },
+  dopamina: { zywa: true,
+    pytanie: 'Na co odpowiada neuron dopaminowy?',
+    zdania: [
+      'Zapala się światło, a chwilę później małpa dostaje sok. Patrz na kreski, czyli potencjały czynnościowe jej neuronu.',
+      'Przed treningiem neuron dopaminowy odpowiada na sok krótką serią potencjałów czynnościowych.<!--[s:schultz1997-monkeys-juice-lever-light]-->',
+      'Po wielu próbach światło zapowiada już sok.',
+      'Po treningu neuron odpowiada na światło, bo to ono zapowiada sok, a samego światła nic nie zapowiada.<!--[s:schultz1998-earliest-predictive-stimulus]-->',
+      'Na sok, zgodny z predykcją, neuron już nie odpowiada.<!--[s:schultz1997-response-transfers-to-cs]-->',
+      'Zabierz teraz sok i zobacz, jak odpowie neuron.',
+      'Po treningu światło się zapala, a soku nie ma.',
+      'W chwili, w której sok miał się pojawić, aktywność neuronu spada wyraźnie poniżej spoczynkowej.<!--[s:schultz1997-response-transfers-to-cs]-->',
+      'Neuron dopaminowy odpowiada na zdarzenie związane z nagrodą, lepsze albo gorsze od predykcji, jak piszą Schultz, Dayan i Montague. Lepsze zwiększa aktywność neuronu, a gorsze ją zmniejsza.<!--[s:schultz1997-signed-error-few-aversive]-->',
+    ],
+    podpis: 'Schemat według Schultza, Dayana i Montague\'a (1997)<!--[s:schultz1997-response-transfers-to-cs]-->. Liczba kresek i dokładne odstępy między nimi są umowne.',
+  },
+  siatka: { zywa: true,
+    pytanie: 'Kiedy komórka siatki jest aktywna?',
+    zdania: [
+      'Szczur chodzi po pokoju, a elektroda w jego korze śródwęchowej rejestruje aktywność jednej komórki siatki.',
+      'Każda kropka zaznacza, gdzie był szczur w chwili, gdy ta komórka była aktywna.',
+      'Im dłużej szczur chodzi, tym wyraźniej kropki układają się w skupiska, które leżą w równych odstępach.',
+      'Komórka siatki jest aktywna, kiedy szczur mija miejsca, które układają się w siatkę z trójkątów równobocznych. Na podłodze nie ma żadnej siatki, widać ją dopiero w zapisie.<!--[s:hafting2005-grid-cell-vertices-path-integration]-->',
+    ],
+    podpis: 'Droga szczura, czas i aktywność komórki są zasymulowane, a siatka jest taka jak w opisie zespołu Moserów (Hafting i in. 2005)<!--[s:hafting2005-grid-cell-vertices-path-integration]-->.',
+  },
+  zraszacz: { zywa: true,
+    pytanie: 'Co wnioskujesz, gdy zraszacz działa?',
+    zdania: [
+      'Oto sto dni w ogrodzie. W porze suchej zwykle działa <b style="--c:#7fd6c8">zraszacz</b>, a w deszczowej zwykle pada <b style="--c:#9fb7da">deszcz</b>. Zacznij od pierwszego przycisku.',
+      'Gdy zraszacz działa, wnioskujesz, że to pewnie pora sucha. W takie dni deszcz pada rzadziej niż w całej setce. A gdy to Ty włączysz zraszacz?<!--[s:pearl2012-sprinkler-seeing-doing-imagining]-->',
+      'Gdy zraszacz działa, bo to Ty go włączasz, nie wnioskujesz z tego nic o deszczu. Działa wtedy każdego dnia, a deszczu to nie zmienia.<!--[s:pearl2012-sprinkler-seeing-doing-imagining]-->',
+    ],
+    podpis: 'Dni są wymyślone. Przykład ze zraszaczem podaje w wykładzie Judea Pearl (Pearl 2012)<!--[s:pearl2012-sprinkler-seeing-doing-imagining]-->. Rycina obejmuje dwa szczeble drabiny, widzenie i działanie.',
+  },
+  kreska: { zywa: true,
+    pytanie: 'Dlaczego komórka milknie?',
+    zdania: [
+      'Komórka odpowiada na kreskę w kółku, czyli w swoim polu recepcyjnym. Wydłuż kreskę daleko poza kółko.',
+      'Poza kółkiem nie ma kreski, więc <b style="--c:#7f9fff">predykcja</b> jest mało trafna, a <b style="--c:#ff7a6a">błąd predykcyjny</b> duży. Komórka odpowiada silnie.<!--[s:rao1999-prediction-matches-as-bar-grows]--><!--[s:rao1999-surround-predicts-center]-->',
+      'Im dalej kreska wychodzi poza kółko, tym trafniejsza jest <b style="--c:#7f9fff">predykcja</b>, więc <b style="--c:#ff7a6a">błąd predykcyjny</b> maleje i komórka odpowiada coraz słabiej.<!--[s:rao1999-prediction-matches-as-bar-grows]-->',
+      'Komórka milknie w modelu, bo długa kreska zgadza się z <b style="--c:#7f9fff">predykcją</b> i <b style="--c:#ff7a6a">błąd predykcyjny</b> jest bliski zera. Obszar dalszy od receptorów odbiera też bioinformację z otoczenia kółka, więc jego predykcja jest trafna.<!--[s:rao1999-long-bar-predicted-from-context]--><!--[s:rao1999-surround-predicts-center]-->',
+      'Bez połączeń zwrotnych <b style="--c:#7f9fff">predykcja</b> nie dociera do komórki, ale na krótką kreskę komórka i tak odpowiada silnie. Wydłuż kreskę.',
+      'Bez połączeń zwrotnych <b style="--c:#7f9fff">predykcja</b> nie dociera do komórki, więc komórka odpowiada silnie także na długą kreskę.<!--[s:rao1999-long-bar-predicted-from-context]-->',
+    ],
+    podpis: 'Schemat modelu (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]-->. Czerwone kreski pokazują siłę odpowiedzi umownie.',
+  },
+  odleglosc: {
+    pytanie: 'Ile synaps dzieli korę od receptora?',
+    zdania: ['Korę dzielą od receptora cztery <b style="--c:#f0c060">synapsy</b> na drodze wzrokowej, trzy na dotykowej i dwie na węchowej.<!--[s:lam2025-bipolar-link-glutamate]--><!--[s:chapelle2025-rgc-lgn-v1]--><!--[s:betts2022-dorsal-column-three-neurons]--><!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->'],
+    podpis: 'Policzone są synapsy chemiczne na głównych drogach, od receptora do pierwszego obszaru kory (Lam i Ayoub 2025; Chapelle 2025; Betts i in. 2022)<!--[s:lam2025-bipolar-link-glutamate]--><!--[s:chapelle2025-rgc-lgn-v1]--><!--[s:betts2022-dorsal-column-three-neurons]--><!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->. Kółko to komórka, a kwadrat to obszar mózgu. V1 i S1 to pierwszorzędowa kora wzrokowa i somatosensoryczna.',
+  },
+  portia: {
+    pytanie: 'Którą trasę wybiera pająk?',
+    zdania: ['Pająk częściej wybiera trasę, która prowadzi do przynęty, także wtedy, gdy najpierw musi się od niej oddalić i minąć początek złej trasy. Schodzi z platformy i idzie do wybranej trasy, nie widząc już przynęty.<!--[s:tarsitano1997-portia-detour-lure-out-of-view]--><!--[s:tarsitano1997-two-routes-two-dishes]-->'],
+    podpis: 'Układ tras jest umowny. W badaniu każda trasa kończyła się miseczką. Przy jednej był martwy, wysuszony pająk, czyli przynęta, a druga była pusta (Tarsitano i Jackson 1997)<!--[s:tarsitano1997-portia-detour-lure-out-of-view]--><!--[s:tarsitano1997-two-routes-two-dishes]-->.',
+  },
   usmiech: { zywa: true,
     pytanie: 'Jak wyjaśnić wymianę uśmiechów?',
     zdania: [
@@ -106,11 +177,70 @@ const RYC: Record<string, { pytanie: string; zdania: string[]; podpis: string; z
     podpis: 'Schemat sceny opisanej w następnym akapicie.',
   },
 };
+// Dymki rycin: naciśnięta nazwa albo część rysunku otwiera obok jedno albo dwa zdania i, jeśli jest o niej karta, drzwi do karty (dymki.js).
+// [tytuł, zdanie, adres karty]. Dni zraszacza i całe pory mają zdania w zraszacz.js, bo zależą od stanu ryciny.
+const DYMKI: Record<string, Record<string, string[]>> = {
+  powidok: {
+    'punkt': ['punkt', 'Patrzysz tylko na niego. Kiedy oczy i głowa są nieruchome, obraz kwadratu pada cały czas na to samo miejsce siatkówki.'],
+    'kwadrat': ['kwadrat', 'Bodziec tej próby. W pomiarze Koenderinka i współpracowników bodźce miały 24 odcienie.<!--[s:koenderink2020-afterimage-hues-not-complementary]-->'],
+  },
+  dopamina: {
+    'sw': ['światło', 'Małe światło, które zapala się w każdej próbie.'],
+    'so': ['sok', 'Odrobina soku owocowego podana małpie do ust, czyli nagroda.<!--[s:schultz1997-monkeys-juice-lever-light]-->'],
+    'so0': ['sok', 'W tej chwili sok miał się pojawić.'],
+    'r0': ['przed treningiem', 'Pierwsze próby, w których światło niczego jeszcze małpie nie zapowiada.'],
+    'r1': ['po treningu', 'Próby po wielu powtórzeniach, w których po świetle był sok.'],
+    'r2': ['bez soku', 'Próba po treningu, w której światło się zapala, a soku nie ma.'],
+    'kreski': ['potencjały czynnościowe', 'Każda kreska to jeden potencjał czynnościowy tego neuronu. Im gęściej leżą, tym większa jest jego aktywność.', '/wiki/potencjal-czynnosciowy/'],
+  },
+  siatka: {
+    'szczur': ['szczur', 'Chodzi swobodnie, a elektroda w jego korze śródwęchowej rejestruje aktywność jednej komórki.'],
+    'kropka': ['kropka', 'Tu był szczur w chwili, gdy komórka była aktywna.'],
+    'linie': ['siatka', 'Linie łączą sąsiednie skupiska kropek. Są tylko na rysunku, w pokoju ich nie ma.'],
+    'droga': ['droga szczura', 'Linia zaznacza, którędy szczur szedł od początku zapisu.'],
+    'pokoj': ['pokój', 'Pokój, w którym chodzi szczur, widziany z góry.'],
+    'zegar': ['czas', 'Tyle czasu minęło w symulacji od początku zapisu.'],
+  },
+  zraszacz: {
+  },
+  kreska: {
+    'kreska': ['kreska', 'Leży w polu widzenia, a suwak zmienia jej długość. Kiedy zgadza się z predykcją, robi się w kółku niebieska.'],
+    'pole': ['kółko', 'Pole recepcyjne komórki, czyli fragment pola widzenia, na który komórka odpowiada.'],
+    'szer': ['przerywana ramka', 'Pole recepcyjne obszaru dalszego od receptorów. Obejmuje kółko i jego otoczenie.<!--[s:rao1999-surround-predicts-center]-->'],
+    'kom': ['komórka', 'Komórka kory wzrokowej w modelu. Jej odpowiedź to błąd predykcyjny, wysyłany do obszaru dalszego od receptorów.<!--[s:rao1999-feedback-predictions-feedforward-errors]-->'],
+    'dalszy': ['obszar dalszy od receptorów', 'Obszar kory, który odbiera też bioinformację z otoczenia kółka. Wysyła do komórki predykcję, a dostaje od niej błąd predykcyjny.', '/wiki/odleglosc-od-receptorow/'],
+    'pred': ['predykcja', 'Predykcja aktywności bliżej receptorów, wysyłana połączeniami zwrotnymi. Im trafniejsza, tym grubsza strzałka.', '/wiki/predykcja/'],
+    'blad': ['błąd predykcyjny', 'Różnica między predykcją a rzeczywistą aktywnością. Im większa, tym grubsza strzałka.', '/wiki/zaskoczenie/'],
+    'odp': ['odpowiedź komórki', 'Im gęściej leżą czerwone kreski, tym silniej komórka odpowiada.'],
+  },
+  odleglosc: {
+    'czopek': ['czopek', 'Komórka siatkówki, która odbiera światło. Sama jest receptorem zmysłowym, więc jej odległość to zero.', '/wiki/preciki-czopki-i-droga-wzrokowa/'],
+    'komórka dwubiegunowa': ['komórka dwubiegunowa', 'Odbiera bioinformację od czopka przez pierwszą synapsę tej drogi.<!--[s:lam2025-bipolar-link-glutamate]-->'],
+    'komórka zwojowa': ['komórka zwojowa', 'Jej akson prowadzi z oka aż do wzgórza.<!--[s:chapelle2025-rgc-lgn-v1]-->'],
+    'wzgórze': ['wzgórze', 'Ciało kolankowate boczne wzgórza, którego neurony wysyłają aksony do kory V1.<!--[s:chapelle2025-rgc-lgn-v1]-->'],
+    'kora V1': ['kora V1', 'Pierwszorzędowa kora wzrokowa, pierwszy obszar kory na drodze wzrokowej.', '/wiki/siec-wzrokowa/'],
+    'zakończenie w skórze': ['zakończenie w skórze', 'Zakończenie neuronu czuciowego, które samo odbiera dotyk.'],
+    'rdzeń przedłużony': ['rdzeń przedłużony', 'W jego jądrach kończy się akson neuronu czuciowego ze skóry.<!--[s:betts2022-dorsal-column-three-neurons]-->'],
+    'wzgórze 2': ['wzgórze', 'Stąd trzeci neuron tej drogi wysyła akson do kory S1.<!--[s:betts2022-dorsal-column-three-neurons]-->'],
+    'kora S1': ['kora S1', 'Pierwszorzędowa kora somatosensoryczna w zakręcie zaśrodkowym.<!--[s:betts2022-dorsal-column-three-neurons]-->', '/wiki/mapy-ciala-w-korze/'],
+    'neuron węchowy': ['neuron węchowy', 'Receptor zmysłowy węchu w nosie. Jego akson dochodzi do opuszki węchowej.<!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->'],
+    'opuszka węchowa': ['opuszka węchowa', 'Część jej aksonów prowadzi wprost do kory, z pominięciem wzgórza.<!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->'],
+    'kora węchowa': ['kora węchowa', 'Pierwszorzędowa kora węchowa w płacie skroniowym.<!--[s:betts2022-olfaction-bulb-cortex-no-thalamus]-->'],
+    'synapsa': ['synapsa', 'Miejsce, w którym jedna komórka przekazuje bioinformację następnej. Każda podwójna kreska to jedna synapsa chemiczna.', '/wiki/synapsa-chemiczna-i-elektryczna/'],
+  },
+  portia: {
+    'platforma': ['platforma', 'Walec wysoki na 25 cm, z którego pająk wyrusza.<!--[s:tarsitano1997-two-routes-two-dishes]-->'],
+    'widok': ['widok', 'Tak pająk patrzy na przynętę, zanim zejdzie z platformy.<!--[s:tarsitano1997-portia-detour-lure-out-of-view]-->'],
+    'przynęta': ['przynęta', 'Martwy, wysuszony pająk. Portia poluje na inne pająki.<!--[s:tarsitano1997-portia-detour-lure-out-of-view]-->'],
+    'trasa do przynęty': ['trasa do przynęty', 'Prowadzi najpierw w stronę przeciwną do przynęty i mija początek złej trasy.'],
+    'zła trasa': ['zła trasa', 'Prowadzi do pustej miseczki. Pająki, które ją wybrały, porzucały objazd częściej niż pozostałe.<!--[s:tarsitano1997-portia-detour-lure-out-of-view]-->'],
+  },
+};
 const unmark = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
 const inBody = new Set(k.body.filter((b) => b.fig).map((b) => b.fig));
 const blocksOut = k.body.concat(k.fig.filter((f) => !inBody.has(f)).map((f) => ({ fig: f })));
 let nfig = 0;
-const items = blocksOut.map((b) => { const f = b.fig && RYC[b.fig]; return !b.fig ? b : f ? { fig: b.fig, zywa: f.zywa, p: { pytanie: f.pytanie, zdania: f.zdania.map(unmark), cap: 'Ryc. ' + (++nfig) + '. ' + unmark(f.podpis) } } : {}; }).filter((b) => b.t || b.fig || b.tab || b.h);
+const items = blocksOut.map((b) => { const f = b.fig && RYC[b.fig]; return !b.fig ? b : f ? { fig: b.fig, zywa: f.zywa, p: { pytanie: f.pytanie, zdania: f.zdania.map(unmark), cap: 'Ryc. ' + (++nfig) + '. ' + unmark(f.podpis), dymki: DYMKI[b.fig] && Object.fromEntries(Object.entries(DYMKI[b.fig]).map(([k, v]) => [k, v.map(unmark)])) } } : {}; }).filter((b) => b.t || b.fig || b.tab || b.h);
 const kindOf = (u) => (/youtu\.?be/.test(u) ? 0 : (/doi\.org|frontiersin|journals|\.pdf|pubmed|ncbi/.test(u) ? 1 : 2));
 const kinds = ['Filmy', 'Artykuły', 'Inne'].map((name, q) => ({ name, items: k.l.filter((l) => kindOf(l[1]) === q) })).filter((x) => x.items.length);
 const back = backlinks(k);
@@ -172,6 +302,11 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
           : b.fig === 'decyzja' ? <Decyzja {...b.p} />
           : b.fig === 'mozg' ? <MozgSieci {...b.p} />
           : b.fig === 'szescian' ? <Szescian {...b.p} />
+          : b.fig === 'powidok' ? <Powidok {...b.p} />
+          : b.fig === 'dopamina' ? <Dopamina {...b.p} />
+          : b.fig === 'siatka' ? <Siatka {...b.p} />
+          : b.fig === 'zraszacz' ? <Zraszacz {...b.p} />
+          : b.fig === 'kreska' ? <Kreska {...b.p} />
           : <RycinaStala nazwa={b.fig} {...b.p} />
         ))}
         {Astro.slots.has('indeks') && <slot name="indeks" />}

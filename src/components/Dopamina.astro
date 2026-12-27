@@ -1,0 +1,27 @@
+---
+// Rycina żywa kart Dopaminowy błąd predykcji nagrody i Zaskoczenie (dopamina.js): trzy próby na jednej osi czasu, a sok w trzeciej zabiera
+// osoba, która czyta.
+import Rycina from './Rycina.astro';
+import RycinaGraj from './RycinaGraj.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]> }
+const { pytanie, zdania, cap, dymki } = Astro.props;
+---
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="dp">
+  <canvas role="img" aria-label="Trzy próby na jednej osi czasu, w każdej zapala się światło. Przed treningiem seria potencjałów czynnościowych przychodzi po soku. Po treningu przychodzi po świetle. Bez soku po świetle też jest seria, a w chwili, w której miał przyjść sok, jest przerwa."></canvas>
+  <span class="ryc-tag" data-n="sw" aria-hidden="true">światło</span><span class="ryc-tag" data-n="so" aria-hidden="true">sok</span>
+  <span class="ryc-tag" data-n="r0" aria-hidden="true">przed treningiem</span><span class="ryc-tag" data-n="r1" aria-hidden="true">po treningu</span><span class="ryc-tag" data-n="r2" aria-hidden="true">bez soku</span>
+  <button type="button" class="ryc-czyn dp-b">zabierz sok</button>
+  <RycinaGraj slot="gracz" />
+</Rycina>
+<script>
+  // skrypt ryciny wczytuje tylko karta, która ją ma
+  const dp = document.querySelectorAll('.dp');
+  if (dp.length) import('../karty/dopamina.js').then((m) => dp.forEach(m.dopamina));
+</script>
+<style is:inline>
+.dp canvas{display:block;width:100%;height:330px}
+.dp .ryc-tag[data-n]{transition:opacity .35s}.dp .ryc-tag.nie{opacity:.55}.dp .ryc-tag[data-n=r2].nie{opacity:0;visibility:hidden}
+.dp-b{position:absolute;white-space:nowrap;transform:translate(-50%,-50%)}.dp-b.nie{visibility:hidden}
+.roj-cicho .dp .ryc-graj{display:block}
+@media (max-height:430px){.dp canvas{height:240px}}
+</style>

@@ -7,7 +7,8 @@ sieci:
 - kod: VIS
   powód: 'Po minucie patrzenia na czerwony znak przenosisz wzrok na białą ścianę i widzisz na niej plamę innej barwy. W spójnej kognitywistyce to aktywność sieci wzrokowej. Według Zaidiego i współpracowników odpowiedź odbicia komórek zwojowych dociera do wzgórza i kory jak każda inna seria potencjałów czynnościowych z siatkówki, więc procesy kory, na przykład uwaga wybiórcza, powinny zmieniać powidok (Zaidi i in. 2012)<!--[s:zaidi2012-rebound-spikes-reach-cortex]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- powidok.svg
 materiały:
 - tytuł: 'CrashCourse, Vision: Crash Course Anatomy & Physiology #18'
   url: https://youtu.be/o0DYP-u1rNM?t=448
@@ -26,10 +27,12 @@ rekordy:
 - the-rest-is-science_colour-wheel_rE_5JLeC0kc
 stan: gotowa
 ---
-Powidok (ang. afterimage) to obraz, który widzisz w miejscu bodźca, kiedy po dłuższym patrzeniu bodziec znika, na przykład barwna plama w powidoku barwnym (ang. color afterimage) (Zaidi i in. 2012)<!--[s:zaidi2012-ganglion-rebound-afterimage]-->. Przez co najmniej 20 sekund patrzysz na ekran, w punkt obok zielonego kwadratu. Kwadrat znika, a w jego miejscu na pustym ekranie widzisz purpurową plamę. W badaniu Koenderinka i współpracowników zielony bodziec dawał purpurowy powidok, czerwony niebieski, niebieski czerwonopomarańczowy, a żółty niebieskofioletowy (Koenderink i in. 2020)<!--[s:koenderink2020-hering-pairs-fail]--><!--[s:koenderink2020-afterimage-hues-not-complementary]-->.
+Powidok (ang. afterimage) to obraz, który widzisz w miejscu bodźca, kiedy po dłuższym patrzeniu bodziec znika, na przykład barwna plama w powidoku barwnym (ang. color afterimage) (Zaidi i in. 2012)<!--[s:zaidi2012-ganglion-rebound-afterimage]-->.
+
+![[powidok.svg]]
 
 Według Zaidiego i współpracowników powidok zaczyna się w siatkówce, a procesy kory mogą go zmieniać (Zaidi i in. 2012)<!--[s:zaidi2012-ganglion-rebound-afterimage]-->. U naczelnych komórki zwojowe siatkówki (ang. retinal ganglion cells) każdej klasy adaptują się do długiego bodźca znacznie wolniej, niż adaptują się pręciki i czopki, a po zniknięciu bodźca dają odpowiedź odbicia (ang. rebound response), która może przekazać powidok dalszym neuronom. Tsuchiya i Koch stwierdzili, że powidok słabł o połowę, gdy bodziec wywołujący go w jednym oku tłumiły szybkie błyski pokazywane drugiemu oku. Według autorów w powstawaniu powidoku biorą więc udział struktury, do których dociera [[Bioinformacja|bioinformacja]] z obu oczu (Tsuchiya i Koch 2005)<!--[s:tsuchiya2005-suppressed-adaptor-afterimage-halved]-->.
 
-W pomiarze Koenderinka i współpracowników odcień powidoku odbiegał od barwy dopełniającej (ang. complementary color). Prawie połowa koła barw, od pomarańczu po żółtozieleń, dawała powidoki w wąskim zakresie purpur (Koenderink i in. 2020)<!--[s:koenderink2020-afterimage-hues-not-complementary]-->. Według autorów, gdyby powidoki szły za schematem barw przeciwstawnych Heringa (ang. opponent colors), czerwień i zieleń, a także żółć i błękit, wywoływałyby się nawzajem, tymczasem pomiar daje purpurę po zieleni i błękit po czerwieni (Koenderink i in. 2020)<!--[s:koenderink2020-hering-pairs-fail]-->.
+W pomiarze Koenderinka i współpracowników powidok po zielonym bodźcu był purpurowy, po czerwonym niebieski, po niebieskim czerwonopomarańczowy, a po żółtym niebieskopurpurowy (Koenderink i in. 2020)<!--[s:koenderink2020-hering-pairs-fail]-->. Odcień powidoku odbiegał od barwy dopełniającej (ang. complementary color) bodźca, a prawie połowa koła barw, od pomarańczu przez żółć po żółtozieleń, dawała powidoki w wąskim zakresie purpury (Koenderink i in. 2020)<!--[s:koenderink2020-afterimage-hues-not-complementary]-->. Gdyby barwy powidoków zgadzały się ze schematem barw przeciwstawnych Heringa (ang. opponent colors), powidok po czerwonym bodźcu byłby według autorów zielony, po zielonym czerwony, po żółtym niebieski, a po niebieskim żółty (Koenderink i in. 2020)<!--[s:koenderink2020-hering-pairs-fail]-->.
 
 W [[Kognitywistyka|spójnej kognitywistyce]] doświadczanie barwy to aktywność sieci, która zaczyna się [[Odległość od receptorów|blisko receptorów]], w siatkówce, więc zależy od ostatnich sekund patrzenia. Purpurową plamę widzisz na pustym ekranie, więc sam bodziec jej nie wyjaśnia, podobnie jak [[Kontrolowane halucynacje|halucynacji]] albo przeskoku w [[Percepcja bistabilna|percepcji bistabilnej]].

@@ -1,0 +1,46 @@
+---
+// Rycina żywa karty Kodowanie predykcyjne (kreska.js): kreska wychodzi poza pole recepcyjne, predykcja ją obejmuje i komórka milknie.
+import Rycina from './Rycina.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]> }
+const { pytanie, zdania, cap, dymki } = Astro.props;
+const TAGI: [string, string, number, number, string][] = [['dalszy', 'obszar dalszy od receptorów', 398, 15, 'r'], ['pred', 'predykcja', 226, 82, 'r'], ['blad', 'błąd predykcyjny', 253, 90, 'l'], ['kom', 'komórka', 260, 138, 'l'], ['odp', 'odpowiedź komórki', 0, 190, 'l']];
+---
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="kd">
+  <div class="ryc-rys kr-rys">
+    <svg viewBox="0 0 400 242" role="img" aria-label="Po lewej kreska i kółko, które jest polem recepcyjnym komórki, a wokół nich przerywana ramka, fragment pola widzenia, z którego korzysta obszar dalszy od receptorów. Po prawej komórka, do której z obszaru dalszego od receptorów schodzi predykcja, a z której wychodzi błąd predykcyjny. Na dole biegnie zapis odpowiedzi komórki.">
+      <rect class="kr-szer" data-d="szer" x="2" y="64" width="190" height="80" rx="5"/><path class="kr-do" d="M192 72C206 66 206 42 220 40"/><circle data-d="pole" cx="96" cy="104" r="28" style="fill:transparent;stroke:none"/><path class="kr-kr" d="M4 104H188"/><rect data-d="kreska" x="4" y="94" width="184" height="20" style="fill:transparent;stroke:none"/><path class="kr-pred" d="M70 104H122"/><circle class="kr-pole" cx="96" cy="104" r="28" style="pointer-events:none"/>
+      <path class="kr-do" d="M118 121C140 156 186 150 218 141"/>
+      <path class="kr-dol" d="M236 47V114M231 108l5 6 5-6"/><path class="kr-gora" d="M247 116V49M242.5 55l4.5-6 4.5 6"/><path class="kr-ciach" d="M228 78l12 7M228 87l12 7"/>
+      <rect class="kr-obszar" x="220" y="33" width="42" height="14" rx="3"/><circle class="cialo" cx="238" cy="138" r="17"/><circle class="jadro" cx="238" cy="138" r="6"/>
+      <path class="kr-os" d="M4 225H396"/><path class="kr-imp"/>
+    </svg>
+    {TAGI.map(([n, t, x, y, k]) => <span class="ryc-tag" data-n={n} data-k={k} style={`left:${x / 4}%;top:${(y / 242) * 100}%`} aria-hidden="true">{t}</span>)}
+  </div>
+  <Fragment slot="gracz"><label class="kr-suw"><span>długość kreski</span><input type="range" min="36" max="184" value="44" step="2" /></label><button type="button" class="ryc-czyn"><span>odetnij połączenia zwrotne</span><span>przywróć połączenia zwrotne</span></button></Fragment>
+</Rycina>
+<script>
+  // skrypt ryciny wczytuje tylko karta, która ją ma
+  const kd = document.querySelectorAll('.kd');
+  if (kd.length) import('../karty/kreska.js').then((m) => kd.forEach(m.kreska));
+</script>
+<style is:inline>
+.kr-rys svg .kr-kr{stroke:#e8e2d4;stroke-width:4}.kr-rys svg .kr-pred{stroke:#7f9fff;stroke-width:8;stroke-linecap:butt;opacity:var(--p,0)}
+.kr-rys svg .kr-pole{stroke:#cfc3ac;stroke-width:1.6}.kr-rys svg .kr-do{stroke:rgba(235,227,211,.4);stroke-dasharray:4 5}
+.kr-rys svg .kr-dol{stroke:#7f9fff;stroke-width:calc(1.6px + var(--p,0)*4px)}.kr-rys svg .kr-szer{fill:transparent;stroke:rgba(235,227,211,.4);stroke-dasharray:4 5}.kr-rys svg .cialo{fill:#2b2821;stroke:#cfc3ac;fill-opacity:1}.kr-rys svg .jadro{fill:#cfc3ac}
+.kr-rys svg .kr-gora{stroke:#ff6a58;stroke-width:calc(1px + var(--e,1)*4.5px);opacity:calc(.2 + var(--e,1)*.8)}
+.kr-rys svg .kr-ciach{stroke:#e8e2d4;stroke-width:2.4;opacity:0}.kr-rys svg .kr-obszar{fill:#2b2821;stroke:#cfc3ac;stroke-width:1.5}
+.kr-rys svg .kr-os{stroke:rgba(235,227,211,.2)}.kr-rys svg .kr-imp{stroke:#ff6a58;stroke-width:2.2}
+.kd[data-ciete] .kr-dol{stroke-dasharray:2 6;opacity:.3!important}.kd[data-ciete] .kr-rys svg .kr-ciach{opacity:1}
+.kd .ryc-gracz{flex-wrap:wrap;margin:14px 0 0;gap:12px 20px}
+.kr-suw{flex:1 1 220px;display:flex;align-items:center;gap:12px;font:500 14px/1.2 Brygada,serif;color:#e2ddd4;white-space:nowrap}
+/* suwak rysuje strona, bo Safari na ciemnym tle pokazuje samą gałkę (audyt 2026-12-27) */
+.kr-suw input{flex:1;min-width:90px;height:44px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.kr-suw input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(#f0c060,#f0c060) 0/calc(var(--suw,0)*100%) 100% no-repeat rgba(226,200,150,.45)}
+.kr-suw input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(#f0c060,#f0c060) 0/calc(var(--suw,0)*100%) 100% no-repeat rgba(226,200,150,.45)}
+.kr-suw input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:0;border-radius:50%;background:#f0c060}
+.kr-suw input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#f0c060}
+/* oba napisy leżą w jednym miejscu, więc przycisk trzyma szerokość */
+.kd .ryc-czyn{display:grid;place-items:center}.kd .ryc-czyn span{grid-area:1/1}.kd:not([data-ciete]) .ryc-czyn span:last-child,.kd[data-ciete] .ryc-czyn span:first-child{visibility:hidden}
+@media (max-width:379px){.kd .ryc-tag[data-n=blad]{padding:3px}}
+@media (max-height:430px){.kr-rys{max-width:380px}}
+</style>

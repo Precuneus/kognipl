@@ -8,7 +8,8 @@ sieci:
 - kod: SN
   powód: 'Chce Ci się pić, ale łyk soku nie przynosi ulgi, jaką obejmowała Twoja predykcja, więc zaczyna Cię to niepokoić. W spójnej kognitywistyce to aktywność sieci istotności. Neurony dopaminowe leżą w śródmózgowiu (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->, a według Uddin, Yeo i Sprenga do sieci istotności należą też obszary podkorowe, w tym istota czarna i pole brzuszne nakrywki śródmózgowia (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- dopamina.svg
 materiały:
 - tytuł: 'The Braining Club, Systems Neuroscience Through the Lens of Evolutionary Theory Workshop'
   url: https://youtu.be/LWbqMPFOgLU?t=2333
@@ -34,7 +35,11 @@ stan: gotowa
 ---
 Dopaminowy błąd predykcji nagrody (ang. reward prediction error) to [[Zaskoczenie|błąd predykcyjny]] przy nagrodzie, czyli różnica między otrzymaną nagrodą a jej [[Predykcja|predykcją]] (Watabe-Uchida, Eshel i Uchida 2017)<!--[s:watabeuchida2017-dopamine-calculates-rpe]-->. Według hipotezy, którą przytaczają Keiflin i Janak, sygnalizują go neurony dopaminowe śródmózgowia (Keiflin i Janak 2015)<!--[s:keiflin2015-causal-rpe-natural-reward]-->.
 
-W badaniach, które opisują Schultz, Dayan i Montague, małpa ma dotknąć dźwigni, gdy zapali się małe światło, a nagrodą jest odrobina soku owocowego podana do ust. Przed treningiem większość neuronów dopaminowych odpowiada krótką serią potencjałów czynnościowych po podaniu soku (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-monkeys-juice-lever-light]-->. Po treningu odpowiadają w chwili, gdy zapala się światło, a sam sok zostawia ich aktywność taką jak w spoczynku. Gdy światło się zapala, a sok nie nadchodzi, aktywność spada wyraźnie poniżej spoczynkowej dokładnie w chwili, w której sok miał przyjść (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-response-transfers-to-cs]-->.
+W badaniach, które opisują Schultz, Dayan i Montague, małpa ma dotknąć dźwigni, gdy zapali się małe światło, a nagrodą jest odrobina soku owocowego podana do ust. Przed treningiem większość neuronów dopaminowych odpowiada krótką serią potencjałów czynnościowych po podaniu soku (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-monkeys-juice-lever-light]-->.
+
+![[dopamina.svg]]
+
+Po treningu neurony dopaminowe odpowiadają w chwili, gdy zapala się światło, a sam sok nie zmienia już ich aktywności. Gdy światło się zapala, a małpa nie dostaje soku, aktywność spada wyraźnie poniżej spoczynkowej dokładnie w chwili, w której sok miał się pojawić (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-response-transfers-to-cs]-->.
 
 Wolfram Schultz, Peter Dayan i Read Montague interpretują ten wzorzec jako [[Zaskoczenie|błąd predykcji]] nagrody. Według nich neurony dopaminowe zwiększają aktywność, gdy nagroda jest lepsza od predykcji, utrzymują ją, gdy nagroda zgadza się z predykcją, a zmniejszają, gdy jest gorsza. W badaniach, które opisują, na bodźce zapowiadające zdarzenia awersyjne odpowiadało bardzo niewiele z nich (Schultz, Dayan i Montague 1997)<!--[s:schultz1997-signed-error-few-aversive]-->. Według przeglądu Mitsuko Watabe-Uchidy z zespołem neurony dopaminowe same obliczają różnicę między nagrodą a jej predykcją, łącząc wiele osobnych, nadmiarowych połączeń dochodzących z innych obszarów (Watabe-Uchida, Eshel i Uchida 2017)<!--[s:watabeuchida2017-dopamine-calculates-rpe]-->.
 

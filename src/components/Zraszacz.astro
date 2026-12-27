@@ -1,0 +1,38 @@
+---
+// Rycina żywa karty Drabina przyczynowości (zraszacz.js): sto wymyślonych dni. Kto widzi działający zraszacz, zostaje z częścią dni, a kto
+// go włącza, zmienia każdy dzień. Liczby: w porze suchej zraszacz działa w 40 dniach na 50, a pada w 5, w deszczowej działa w 10, a pada w 35.
+// W obrębie pory jedno nie zależy od drugiego (40·5/50 = 4 i 10·35/50 = 7 dni, w których jest i jedno, i drugie).
+import Rycina from './Rycina.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]> }
+const { pytanie, zdania, cap, dymki } = Astro.props;
+// kolejność dni w porze jest pomieszana na stałe, bez wzoru, który znaczyłby coś jeszcze
+const dni = (zr: number, de: number, oba: number, krok: number) => { const o = Array.from({ length: 50 }, (_, i) => ({ z: i < zr, d: i < oba || (i >= zr && i < zr + de - oba) })); return Array.from({ length: 50 }, (_, i) => o[(i * krok + 7) % 50]); };
+const PORY = [{ n: 'pora sucha', d: dni(40, 5, 4, 17) }, { n: 'pora deszczowa', d: dni(10, 35, 7, 13) }];
+---
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="zr">
+  <div class="zr-pory"><span class="zr-opis" role="img" aria-label="Sto dni, po pięćdziesiąt w porze suchej i deszczowej. W porze suchej zwykle działa zraszacz, a pada rzadko. W deszczowej pada często, a zraszacz działa rzadko."></span>
+    {PORY.map((p) => <div class="zr-pora"><span class="ryc-tag zr-n" data-n={p.n}>{p.n}</span><div class="zr-dni">{p.d.map((x) => <svg data-d={`${p.n}|${x.z ? 1 : 0}|${x.d ? 1 : 0}`} viewBox="0 0 26 26" class:list={[{ z: x.z, d: x.d }]} aria-hidden="true"><rect x=".5" y=".5" width="25" height="25" rx="2"/>{x.d && <path class="deszcz" d="M7 3.5l-2 6M14 3.5l-2 6M21 3.5l-2 6"/>}<path class="woda" d="M10 23.5h6M13 23.5v-4M12 17.5C10.5 12 5.5 12 4 18.5M14 17.5c1.5-5.5 6.5-5.5 8 1M13 16.5v-3.5"/></svg>)}</div></div>)}
+  </div>
+  <p class="zr-ile">deszcz w <b>40</b> ze 100 dni (40%)</p>
+  <Fragment slot="gracz"><button type="button" class="ryc-czyn" data-r="1" aria-pressed="false">widzę, że zraszacz działa</button><button type="button" class="ryc-czyn" data-r="2" aria-pressed="false">włączam zraszacz</button></Fragment>
+</Rycina>
+<script>
+  // skrypt ryciny wczytuje tylko karta, która ją ma
+  const zr = document.querySelectorAll('.zr');
+  if (zr.length) import('../karty/zraszacz.js').then((m) => zr.forEach(m.zraszacz));
+</script>
+<style is:inline>
+.zr-pory{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.zr-opis{position:absolute;width:1px;height:1px;overflow:hidden}
+.zr-pora{position:relative;padding-top:20px}.zr-n{left:0;top:0;transform:translate(0,-50%)}
+.zr-dni{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.zr-dni svg{display:block;width:100%;fill:none;stroke-width:1.7;stroke-linecap:round;transition:opacity .5s}
+.zr-dni rect{fill:#24211a;stroke:none}.zr-dni .deszcz{stroke:#9fb7da}.zr-dni .woda{stroke:#7fd6c8;opacity:0;transition:opacity .5s}
+.zr-dni .z .woda,.zr[data-r="2"] .woda{opacity:1}
+.zr[data-r="1"] .zr-dni svg:not(.z){opacity:.13}
+.zr-ile{margin:14px 0 0;font:500 16px/1.3 Brygada,serif;color:#a09888}.zr-ile b{font-weight:500;color:#9fb7da}
+.zr .ryc-gracz{flex-wrap:wrap;margin:12px 0 0}.zr .ryc-czyn[aria-pressed="true"]{border-color:#f0c060;color:#f0c060}
+.roj-cicho .zr-dni svg,.roj-cicho .zr-dni .woda{transition:none}
+@media (max-width:379px){.zr .zr-pory{gap:14px;margin-top:16px}.zr-ile{margin-top:8px}}
+@media (max-width:560px){.zr-pory{grid-template-columns:1fr;gap:24px}.zr .ryc-czyn{flex:1 1 auto}}
+</style>

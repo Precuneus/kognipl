@@ -10,7 +10,8 @@ sieci:
 - kod: SN
   powód: 'Coś w ciele dzieje się inaczej, niż zakładają Twoje predykcje. W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji i dotyczy głównie wnętrza ciała, dociera aż do sieci istotności, a aktywność tej sieci to prawdopodobnie predykcja skutków błędu predykcyjnego dla ciała.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- dopamina.svg
 materiały:
 - tytuł: 'Rao i Ballard 1999: model kodowania predykcyjnego kory wzrokowej'
   url: https://doi.org/10.1038/4580
@@ -39,7 +40,11 @@ Spójna kognitywistyka przyjmuje, że błąd predykcyjny powstaje już w pojedyn
 
 W modelu [[Kodowanie predykcyjne|kodowania predykcyjnego]] Rao i Ballarda, opisującym obszary kory wzrokowej, połączenia wstępujące przekazują różnicę między predykcją a rzeczywistą aktywnością obszaru bliższego receptorom, a ta różnica aktualizuje oszacowanie bodźca w każdym obszarze (Rao i Ballard 1999)<!--[s:rao1999-feedback-predictions-feedforward-errors]--><!--[s:rao1999-long-bar-predicted-from-context]-->. W symulacji autorów, gdy kreska wychodziła poza wycinek pola widzenia komórki, predykcja z obszaru dalszego od receptorów obejmowała ją dzięki reszcie kreski, więc zaskoczenie było bliskie zera.
 
-[[Dopaminowy błąd predykcji nagrody|Błąd predykcji nagrody]] bywa dodatni albo ujemny, a zaskoczenie, czyli jego wielkość, może być w obu przypadkach takie samo. Schultz, Dayan i Montague opisują neurony dopaminowe zwierzęcia, które po zapaleniu światła naciska dźwignię po nagrodę. Po treningu pobudza je już światło, które zapowiada nagrodę, a sama nagroda przestaje je pobudzać. Gdy nagroda nie nadchodzi, ich aktywność spada poniżej podstawowej dokładnie w chwili, w której miała nadejść (Schultz i in. 1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-signed-error-few-aversive]-->. Według autorów zwiększają aktywność, gdy nagroda jest lepsza od predykcji, nie zmieniają jej, gdy jest taka, jak w predykcji, a zmniejszają, gdy jest gorsza.
+[[Dopaminowy błąd predykcji nagrody|Błąd predykcji nagrody]] bywa dodatni albo ujemny, a zaskoczenie, czyli jego wielkość, może być w obu przypadkach takie samo. Schultz, Dayan i Montague opisują neurony dopaminowe zwierzęcia, które po zapaleniu światła naciska dźwignię po nagrodę.
+
+![[dopamina.svg]]
+
+Po treningu neurony dopaminowe pobudza już światło, które zapowiada nagrodę, a sama nagroda przestaje je pobudzać. Gdy nagrody nie ma, ich aktywność spada poniżej spoczynkowej dokładnie w chwili, w której nagroda miała się pojawić (Schultz i in. 1997)<!--[s:schultz1997-response-transfers-to-cs]--><!--[s:schultz1997-signed-error-few-aversive]-->. Według autorów aktywność tych neuronów zwiększa się, gdy nagroda jest lepsza od predykcji, nie zmienia się, gdy nagroda jest z nią zgodna, a spada, gdy jest gorsza.
 
 W spójnej kognitywistyce bioinformacja, która mocno odbiega od predykcji, dociera aż do [[Sieć brzuszna uwagi|sieci brzusznej uwagi]], gdy dotyczy głównie otoczenia oraz położenia i ruchu ciała, albo do [[Sieć istotności|sieci istotności]], gdy dotyczy głównie wnętrza ciała. Aktywność pierwszej z nich to prawdopodobnie predykcja skutków błędu predykcyjnego dla Twojego planu, a drugiej dla Twojego ciała.
 
