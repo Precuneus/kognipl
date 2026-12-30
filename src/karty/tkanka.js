@@ -22,10 +22,29 @@ export const pierwszy = (p, v) => (p === 'czolowy' ? v < KRAW.x : v > KRAW.y);
 export const jestWidokiem = (w) => w === POROWNANIE || !!WID[w];
 
 const objetosci = {};
-const plik = (n) => fetch(KAT + n + '.bin' + WERSJA).then((r) => { if (!r.ok) throw new Error(n); return rozpakuj(r); });
+const plik = (n, priority) => fetch(KAT + n + '.bin' + WERSJA, priority ? { priority } : {}).then((r) => { if (!r.ok) throw new Error(n); return rozpakuj(r); });
+// Widok otwiera się na ostrych obrazach swoich cięć i na rzadkiej kopii objętości, punkt co 3 mm (`rzadka.py`), a pełna, co 1,5 mm i siedem razy
+// większa, dochodzi w tle: potrzebuje jej dopiero cięcie w ruchu. Rzadka rozciąga się liniowo do pełnej siatki, więc reszta czyta obie tak samo
+function zageszczona(r, [NX, NY, NZ]) {
+  const cx = (NX + 1) >> 1, cy = (NY + 1) >> 1, cz = (NZ + 1) >> 1, NV = NX * NY * NZ, out = new Uint8Array(2 * NV);
+  // punkt pełnej siatki leży o ćwierć pola od swojego punktu rzadkiej, więc bierze trzy czwarte z niego i jedną czwartą z sąsiada
+  const para = (n, m) => { const a = new Int32Array(n), b = new Int32Array(n); for (let i = 0; i < n; i++) { a[i] = i >> 1; b[i] = Math.max(0, Math.min(m - 1, (i >> 1) + (i & 1 ? 1 : -1))); } return [a, b]; };
+  const [xa, xb] = para(NX, cx), [ya, yb] = para(NY, cy), [za, zb] = para(NZ, cz), w = new Float32Array(cx);
+  for (let c = 0, o = 0; c < 2; c++) for (let y = 0; y < NY; y++) for (let z = 0; z < NZ; z++) {
+    const f = c * cx * cy * cz, p = f + (ya[y] * cz + za[z]) * cx, q = f + (ya[y] * cz + zb[z]) * cx, s = f + (yb[y] * cz + za[z]) * cx, t = f + (yb[y] * cz + zb[z]) * cx;
+    for (let x = 0; x < cx; x++) w[x] = (9 * r[p + x] + 3 * r[q + x] + 3 * r[s + x] + r[t + x]) / 16;
+    for (let x = 0; x < NX; x++) out[o++] = 0.75 * w[xa[x]] + 0.25 * w[xb[x]] + 0.5;
+  }
+  return out;
+}
+const pelne = {};
+export function dociagnijTkanke(w, gotowe) {
+  if (w === POROWNANIE) { PARA.forEach((q) => dociagnijTkanke(q, gotowe)); return; }
+  if (!pelne[w]) pelne[w] = plik(w, 'low').then((v) => { WID[w].v = v; ostatniaMapa = []; gotowe(w); }).catch(() => { delete pelne[w]; });
+}
 export function wczytajTkanke(w) {
   if (w === POROWNANIE) return Promise.all(PARA.map(wczytajTkanke));
-  if (!objetosci[w]) objetosci[w] = Promise.all([plik(w), plik(w + '-pole')]).then(([v, f]) => { WID[w].v = v; WID[w].f = new Int8Array(f.buffer, f.byteOffset, f.length); return v; })
+  if (!objetosci[w]) objetosci[w] = Promise.all([plik(w + '-3mm'), plik(w + '-pole')]).then(([r, f]) => { const v = WID[w].v = WID[w].v || zageszczona(r, WID[w].n); WID[w].f = new Int8Array(f.buffer, f.byteOffset, f.length); return v; })
     .catch((e) => { delete objetosci[w]; throw e; });
   return objetosci[w];
 }

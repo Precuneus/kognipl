@@ -1214,6 +1214,8 @@ export async function mozg3d(el) {
   };
   zStanu(siatka.__stan);
   siatka.addEventListener('atlas-widok', () => { zamknij(); cienie(); wszystko(); });
+  // doszła pełna tkanka: ściany i obrysy liczą się na niej jeszcze raz, a włókna, widok i zaznaczenie stoją
+  siatka.addEventListener('atlas-tkanka', () => { lica(true); rysuj(); });
   siatka.addEventListener('atlas-wybor', (e) => {
     // inny widok albo zdjęte zaznaczenie chowa nazwę części, bo nazywała coś, czego już nie ma (przegląd 2026-11-11)
     const byl = stan.tryb;

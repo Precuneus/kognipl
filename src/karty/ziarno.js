@@ -16,7 +16,7 @@ const TAKT = 100; // ms
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
 import { raz, samAtlas, PARAMETRY } from './zgodnosc.js';
-import { jestWidokiem, wczytajTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, KRAW } from './tkanka.js';
+import { jestWidokiem, wczytajTkanke, dociagnijTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, KRAW } from './tkanka.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
 const ZLOTE = '#f0c060'; // zaznaczony obszar, kolor Iskry i fokusu
@@ -1402,7 +1402,19 @@ export async function ziarno() {
     odslon(wybor, 'widok');
     widoki.forEach((v) => { clearTimeout(v.potem); v.potem = 0; plastry(v, v.cel === undefined ? v.mm : v.cel); uloz(v); wspolnota(v); podloz(v); }); tagi(); rysujWszystko();
     mozg.dispatchEvent(new CustomEvent('atlas-widok'));
+    if (w) { clearTimeout(pelnaT); pelnaT = setTimeout(pelna, 2500); }
   }
+  // pełna tkanka przychodzi po otwarciu, a kto wcześniej chwyci cięcie albo mózg, zaczyna jej pobieranie od razu
+  let pelnaT = 0;
+  function pelna() {
+    clearTimeout(pelnaT); if (!widok) return;
+    dociagnijTkanke(widok, (q) => {
+      if (widok !== q && widok !== POROWNANIE) return;
+      widoki.forEach((v) => { v.tkKlucz = v.obrysyMm = ''; v.obrys = null; plastry(v, v.mm); wspolnota(v); podloz(v); }); tagi(); rysujWszystko();
+      mozg.dispatchEvent(new CustomEvent('atlas-tkanka'));
+    });
+  }
+  for (const z of ['pointerdown', 'keydown']) addEventListener(z, (e) => { if (widok && e.target.closest && e.target.closest('.at-cie,.at-3d-scena')) pelna(); }, true);
   zmienWidok = ustawWidok;
   // krawędź w Porównaniu: podczas ruchu przesuwa się sam obraz, a etykiety i obrysy liczą się na nowo, kiedy krawędź stanie
   let klKraw = 0;
