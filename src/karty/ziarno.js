@@ -31,6 +31,22 @@ function cicho() {
 
 // rozmycie pudełkowe trzy razy z rzędu, bliskie gaussowskiemu
 function rozmyj(a, W, H, r) {
+  // poza prostokątem maski i zasięgiem trzech rozmyć są same zera, więc liczy się tylko ten prostokąt
+  let x0 = W, x1 = -1, y0 = H, y1 = -1;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) if (a[i]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y; }
+  if (x1 < 0) return new Float32Array(a.length);
+  x0 = Math.max(0, x0 - 3 * r); x1 = Math.min(W - 1, x1 + 3 * r); y0 = Math.max(0, y0 - 3 * r); y1 = Math.min(H - 1, y1 + 3 * r);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1;
+  if (w < W || h < H) {
+    const c = new Float32Array(w * h), o = new Float32Array(a.length);
+    for (let y = 0; y < h; y++) c.set(a.subarray((y + y0) * W + x0, (y + y0) * W + x0 + w), y * w);
+    const b = rozmyjCale(c, w, h, r);
+    for (let y = 0; y < h; y++) o.set(b.subarray(y * w, y * w + w), (y + y0) * W + x0);
+    return o;
+  }
+  return rozmyjCale(a, W, H, r);
+}
+function rozmyjCale(a, W, H, r) {
   let s = a;
   const t = new Float32Array(a.length);
   for (let p = 0; p < 3; p++) {
@@ -93,7 +109,7 @@ function plaster(vol, O, pole, p, mm) {
 // linia, na której pole przechodzi przez próg, odcinkami po komórkach siatki (marching squares), w jednostkach rysunku
 function kontur(a, W, H, prog, k, x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1) {
   let d = '';
-  const P = (x, y) => (x * k + k / 2).toFixed(1) + ' ' + (y * k + k / 2).toFixed(1);
+  const P = (x, y) => Math.round((x * k + k / 2) * 10) / 10 + ' ' + Math.round((y * k + k / 2) * 10) / 10;
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const v0 = a[y * W + x], v1 = a[y * W + x + 1], v2 = a[(y + 1) * W + x + 1], v3 = a[(y + 1) * W + x];
     const c = (v0 > prog ? 8 : 0) | (v1 > prog ? 4 : 0) | (v2 > prog ? 2 : 0) | (v3 > prog ? 1 : 0);
@@ -494,6 +510,8 @@ export async function ziarno() {
         if (fam.length > 1) dwie[i] = NETS.indexOf(fam[1]) + 1;
       }
     }
+    // udziały sieci liczą się dopiero, kiedy ktoś o nie pyta: ziarno, znaczniki albo wskaźnik; na tkance w czasie ciągnięcia nikt nie pyta
+    const liczRdzen = () => {
     const rdzen = [];
     for (let n = 0; n < N; n++) {
       const a = new Float32Array(L);
@@ -506,7 +524,10 @@ export async function ziarno() {
       const X = rdzen[NETS.indexOf(a)], Z = rdzen[NETS.indexOf(b)];
       for (let i = 0; i < L; i++) Z[i] = Math.max(Z[i], X[i]);
     }
-    Object.assign(v, { FW, FH, lab, kora, rdzen, pl, reg: { W: FW, H: FH, v: rv }, yeo: Y.v, allen: A.v });
+    return rdzen;
+    };
+    Object.defineProperty(v, 'rdzen', { configurable: true, get() { const w = liczRdzen(); Object.defineProperty(v, 'rdzen', { configurable: true, writable: true, value: w }); return w; } });
+    Object.assign(v, { FW, FH, lab, kora, pl, reg: { W: FW, H: FH, v: rv }, yeo: Y.v, allen: A.v });
     if (D) v.par = parceleWidoku(v);
     // linie: brzeg mózgu, granica istoty szarej i białej, brzegi jąder i komór, każde po rozmyciu do gładkiej krawędzi
     let d = kontur(T.v, FW, FH, 127.5, OBJ.krok) + kontur(B.v, FW, FH, 127.5, OBJ.krok);
@@ -528,11 +549,12 @@ export async function ziarno() {
       d += kontur(f, FW, FH, 0.5, OBJ.krok, X0, Y0, X1, Y1);
     }
     v.sciezka.setAttribute('d', d);
-    etykietyPrzekroju(v);
+    v.bezEtykiet = true;
   }
   // etykiety sieci w przekroju: każda sieć z dość dużą korą dostaje znacznik w miejscu najdalszym od swojego brzegu, bez nakładania się;
   // płaty tak samo, każdy swoim przymiotnikiem, widoczne tylko w widoku Płaty
   function etykietyPrzekroju(v) {
+    v.bezEtykiet = false;
     v.pole.querySelectorAll('.wk-nl').forEach((x) => x.remove());
     znaczniki(v, NETS.slice(0, N).map((kod, n) => [kod, kod, (i) => v.rdzen[n][i] > 0.5]), '', 1);
     // płaty są duże, więc ich znacznik staje także na cieńszej korze (przegląd 2026-11-11: przekrój czołowy nie miał żadnego)
@@ -608,8 +630,11 @@ export async function ziarno() {
     const r = v.pole.getBoundingClientRect();
     if (!r.width) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
-    v.cv.width = Math.round(r.width * dpr); v.cv.height = Math.round(r.height * dpr);
+    const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+    if (v.cv.width !== cw || v.cv.height !== ch) { v.cv.width = cw; v.cv.height = ch; }
     v.skala = (r.width / v.VW) * dpr; // piksele płótna na jednostkę rysunku
+    if (widok) { v.ziarna = []; v.bezZiarna = true; return; }
+    v.bezZiarna = false;
     const krok = (ODSTEP * dpr) / v.skala; // odstęp w jednostkach rysunku
     const r2 = los(7 + v.FW);
     v.ziarna = [];
@@ -688,6 +713,7 @@ export async function ziarno() {
     const g = v.cv.getContext('2d');
     g.clearRect(0, 0, v.cv.width, v.cv.height);
     if (widok) { obrysy(v, g); partnerzy(v, g); return; }
+    if (v.bezZiarna) uloz(v);
     const rr = PROMIEN * Math.min(2, devicePixelRatio || 1);
     const wybranyReg = wybor && wybor.typ === 'obszar' ? wybor.n : 0, wybranyPlat = wybor && wybor.typ === 'plat' ? wybor.p : '';
     const grupy = new Map(), wp = wybranaPar();
@@ -943,7 +969,8 @@ export async function ziarno() {
     return wyn;
   }
   function tagi() {
-    const wp = wybor && wybor.typ === 'plat' ? wybor.p : '';
+    const wp = wybor && wybor.typ === 'plat' ? wybor.p : '', widac = (!widok || wybor) && (tryb === 'platy' || tryb === 'sieci');
+    if (widac) widoki.forEach((v) => { if (v.bezEtykiet) etykietyPrzekroju(v); });
     mozg.querySelectorAll('.wk-nl').forEach((t) => {
       const plat = t.classList.contains('wk-nl-plat');
       // na tkance znacznik nazywa tylko zaznaczenie, bo bez niego żadna sieć ani płat nie ma tam barwy

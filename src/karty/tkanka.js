@@ -54,7 +54,7 @@ export function mapaPlastra(w, O, p, mm, prawa, vol) {
     }
     return m;
   }
-  const klucz = w + p + mm + !!prawa, jest = ostatniaMapa.find((m) => m.klucz === klucz);
+  const os0 = p === 'strzalkowy' ? 0 : p === 'czolowy' ? 1 : 2, klucz = w + p + (os0 || Math.abs(mm) < 2 ? '' : Math.sign(mm)) + (!os0 && Math.abs(mm) < 2 ? 'm' + mm : Math.round(((os0 ? mm : -Math.abs(mm)) - O.poczatek[os0]) / O.krok)) + !!prawa, jest = ostatniaMapa.find((m) => m.klucz === klucz);
   if (jest) return jest;
   const [NX, NY, NZ] = O.wymiar, k = O.krok, { v, f, n: [VX, VY, VZ] } = WID[w], NV = VX * VY * VZ;
   const idx = (os, n, x) => Math.max(0, Math.min(n - 1, Math.round((x - O.poczatek[os]) / k)));
@@ -67,14 +67,14 @@ export function mapaPlastra(w, O, p, mm, prawa, vol) {
     const h = p === 'strzalkowy' ? hs : c < NX ? 0 : 1, x = p === 'strzalkowy' ? xs : c < NX ? c : 2 * (NX - 1) - c;
     const y = p === 'strzalkowy' ? NY - 1 - c : p === 'czolowy' ? iy : NY - 1 - r, z = p === 'poziomy' ? iz : NZ - 1 - r;
     const gx = Math.min(GX - 1.001, x / 2), gy = Math.min(GY - 1.001, y / 2), gz = Math.min(GZ - 1.001, z / 2), a = gx | 0, b = gy | 0, e = gz | 0, fx = gx - a, fy = gy - b, fz = gz - e;
-    const q = [0, 0, 0];
+    let q0 = 0, q1 = 0, q2 = 0;
     for (let d = 0; d < 8; d++) {
       const t = (d & 1 ? fx : 1 - fx) * (d & 2 ? fy : 1 - fy) * (d & 4 ? fz : 1 - fz);
       if (!t) continue;
       const j = ((b + (d >> 1 & 1)) * GZ + e + (d >> 2)) * GX + a + (d & 1);
-      for (let o = 0; o < 3; o++) q[o] += t * f[(h * 3 + o) * NG + j];
+      const j0 = h * 3 * NG + j; q0 += t * f[j0]; q1 += t * f[j0 + NG]; q2 += t * f[j0 + 2 * NG];
     }
-    const X = Math.max(0, Math.min(NX - 1, Math.round(x + q[0] / 10 / k))), Y = Math.max(0, Math.min(NY - 1, Math.round(y + q[1] / 10 / k))), Z = Math.max(0, Math.min(NZ - 1, Math.round(z + q[2] / 10 / k)));
+    const X = Math.max(0, Math.min(NX - 1, Math.round(x + q0 / 10 / k))), Y = Math.max(0, Math.min(NY - 1, Math.round(y + q1 / 10 / k))), Z = Math.max(0, Math.min(NZ - 1, Math.round(z + q2 / 10 / k)));
     const i = r * W + c;
     const i0 = (y * NZ + z) * NX + x, i1 = (Y * NZ + Z) * NX + X;
     m.i[i] = w === 'anatomia' && (S[vol[fA + i0]] || S[vol[fA + i1]]) ? i0 : i1; m.h[i] = h;
@@ -125,7 +125,7 @@ export function obrazTkanki(w, p, mm, kto, gotowe, prawa) {
   czeka[kto] = setTimeout(() => {
     const im = new Image();
     im.onload = () => { ostre.set(url, im); if (ostre.size > 48) ostre.delete(ostre.keys().next().value); if (im.naturalWidth) gotowe(); };
-    im.src = url;
+    im.decoding = 'async'; im.src = url;
   }, 110);
   return WID[w].v ? { im: szybki(w, p, n), klucz: url + '~' } : null;
 }
