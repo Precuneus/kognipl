@@ -7,6 +7,7 @@
 // `ziarno.js`. Działa też bez WebGL: wtedy tną się same przekroje.
 // t to położenie gałki liczone od pierwszego końca toru (góra, lewa, przód) do drugiego; gałka 0 stoi zawsze przed gałką 1.
 const TELEFON = matchMedia('(max-width:999px)');
+import { samAtlas } from './zgodnosc.js';
 export function ciecia(siatka) {
   const glowny = siatka && siatka.querySelector('.at-glowny');
   if (!glowny) return;
@@ -62,10 +63,12 @@ export function ciecia(siatka) {
   const ust = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', Math.max(0, w)); r.setAttribute('height', Math.max(0, h)); };
   const lin = (l, xa, ya, xb, yb, widac) => { l.setAttribute('x1', xa); l.setAttribute('y1', ya); l.setAttribute('x2', xb); l.setAttribute('y2', yb); l.style.display = widac ? '' : 'none'; };
   function rysuj(o) {
-    const pion = o.os === 'z', bok = pion ? 'top' : 'left';
+    const pion = false, bok = pion ? 'top' : 'left';
+    o.el.classList.toggle('at-os-tnie', o.t[0] > 0.0005 || o.t[1] < 0.9995);
     o.gal.forEach((g, i) => {
       g.style[bok] = naTorze(o.t[i]);
       const ciete = i ? 1 - o.t[1] : o.t[0], proc = Math.round(ciete * 100);
+      g.classList.toggle('at-tnie', ciete > 0.0005);
       // wartość to położenie gałki na torze, rosnące w prawo i w górę, jak w każdym suwaku; słowa mówią, ile wysokości, szerokości albo
       // długości ramki odcina (audyt 2026-11-16: *N% mózgu* obiecywało część mózgu, a liczba mierzy tor)
       g.setAttribute('aria-valuemin', '0'); g.setAttribute('aria-valuemax', '100'); g.setAttribute('aria-valuenow', String(Math.round((pion ? 1 - o.t[i] : o.t[i]) * 100)));
@@ -96,7 +99,7 @@ export function ciecia(siatka) {
     oglos();
   }
   for (const os in OS) {
-    const o = OS[os], pion = os === 'z';
+    const o = OS[os], pion = false;
     rysuj(o);
     // palec i mysz biorą tor w każdym miejscu; rusza się gałka bliższa wskazanemu miejscu (jego słowa, 2026-11-13: *changing the cut is
     // difficult*)
@@ -168,6 +171,14 @@ export function ciecia(siatka) {
     if (OS.y) { OS.y.t = [0, 1]; rysuj(OS.y); }
     oglos();
   });
+  // szyba chwycona w mózgu w 3D przesuwa swoją gałkę (`mozg3d.js`): j to mniejsza albo większa współrzędna, a pierwszy koniec toru z i y
+  // to większa
+  siatka.addEventListener('atlas-pchnij', (e) => {
+    const { os, j, mm: v, trzyma } = e.detail, o = OS[os], i = os === 'x' ? j : 1 - j;
+    if (!o) return;
+    o.gal.forEach((g, n) => g.classList.toggle('at-trzyma', trzyma && n === i));
+    if (v !== undefined) ustaw(o, i, doT(o, v));
+  });
   // cięcia z adresu (przegląd 2026-12-23: wysłany adres otwierał jedno cięcie od lewej zamiast tych, które nadawca zrobił): na każdej osi
   // najmniejsza i największa współrzędna, między którymi mózg zostaje, null tam, gdzie nic nie tnie
   siatka.addEventListener('atlas-ciecia', (e) => {
@@ -185,6 +196,15 @@ export function ciecia(siatka) {
     if (!o) return;
     o.t = [0, 1]; rysuj(o); oglos();
   });
+  // cięcie, od którego Atlas się zaczyna: dwie ściany, przez środek i przez przód mózgu, y 44, jak na jego zrzucie z 14:14 (*make it open
+  // like this, exactly*; godzinę wcześniej tuż przed obszarem stopy, y −19) (jego słowa, 2026-12-30: *the brain opens with
+  // these slices in 2 planes... and the polaczenie from the foot area launches*)
+  function otwarcie() {
+    OS.x.t = [doT(OS.x, 3), 1]; OS.y.t = [doT(OS.y, 44), 1]; OS.z.t = [0, 1];
+    for (const os in OS) rysuj(OS[os]);
+    plaster(OS.x, 0); plaster(OS.y, 0);
+  }
+  siatka.addEventListener('atlas-otwarcie', () => { otwarcie(); oglos(); });
   // widok startowy (↻, dwuklik) to cały mózg: cięcia wracają na końce torów, a przekroje na miejsca startowe
   siatka.addEventListener('atlas-start', () => {
     for (const os in OS) {
@@ -202,8 +222,10 @@ export function ciecia(siatka) {
   // na komputerze narzut kolumny (podpisy pod przekrojami) mierzy się z niej samej, więc kolumna nie wychodzi poza scenę (audyt
   // 2026-11-16: przy 1100 × 850 wychodziła o 22 px)
   const OBRAZY = (NZ + NY + NZ) * k;
+  // ile z dołu sceny zabierają menu i suwaki pod kolumną przekrojów
+  const kolumnaDol = (g) => { const k = g.querySelector('.at-kol'); return k ? parseFloat(getComputedStyle(k).bottom) || 66 : 66; };
   const skaluj = () => {
-    const szer = glowny.clientWidth, wys = glowny.clientHeight, kol = glowny.querySelector('.at-kol'), cs = kol && getComputedStyle(kol);
+    const dok = glowny.querySelector('.at-dok'), szer = glowny.clientWidth, wys = glowny.clientHeight - ((dok && dok.offsetWidth) || (glowny.closest('.at-pelny') && matchMedia('(min-width:1000px)').matches) ? kolumnaDol(glowny) : 0), kol = glowny.querySelector('.at-kol'), cs = kol && getComputedStyle(kol);
     // odstępy między blokami należą do narzutu kolumny
     const luki = cs ? 2 * (parseFloat(cs.rowGap) || 0) + (parseFloat(cs.paddingTop) || 0) : 0;
     const komputer = matchMedia('(min-width:1000px)').matches && !glowny.querySelector('.at-3d-brak');
@@ -222,6 +244,10 @@ export function ciecia(siatka) {
   };
   skaluj();
   new ResizeObserver(skaluj).observe(glowny);
+  siatka.addEventListener('atlas-przekroje', skaluj);   // kolumna przekrojów pokazana: jej narzut mierzy się dopiero teraz
   siatka.addEventListener('atlas-widok', () => { for (const os in OS) linie(OS[os]); });
+  // goły adres /atlas/ stoi od pierwszej klatki przecięty przez środek (jego słowa, 2026-12-30: *perhaps it can start with an open slice*,
+  // potem *make it load already in the position*; wcześniej gałka zjeżdżała sama i ruszała przekrojem na oczach)
+  if (OS.x && samAtlas()) otwarcie();
   oglos();
 }

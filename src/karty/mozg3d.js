@@ -10,7 +10,7 @@
 // `atlas-wybor` na siatce Atlasu).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { rozpakuj } from './zgodnosc.js';
+import { rozpakuj, raz, samAtlas } from './zgodnosc.js';
 import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, PARA, POROWNANIE, pierwszy } from './tkanka.js';
 import { krawedz, materialPary } from './krawedz.js';
 import { stronaZaznaczenia, nazwyPlatow } from './atlas-widok.js';
@@ -108,7 +108,7 @@ export async function mozg3d(el) {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) { brak3d(el, 'Ta przeglądarka nie uruchomiła grafiki 3D, więc nie obrócisz tu mózgu. Przekroje działają bez niej.'); return; }
   let vol, pow;
-  try { [vol, pow] = await Promise.all([gz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el, 'Nie udało się wczytać danych Atlasu. Odśwież stronę.'); return; }
+  try { [vol, pow] = await Promise.all([raz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el, 'Nie udało się wczytać danych Atlasu. Odśwież stronę.'); return; }
 
   const dv = new DataView(pow.buffer);
   const nv0 = dv.getUint32(0, true), nf = dv.getUint32(4, true);
@@ -163,7 +163,10 @@ export async function mozg3d(el) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 10, 2000);
   camera.up.set(0, 0, 1);
-  camera.position.set(-420, 150, 160);
+  // goły adres patrzy od przodu i lekko z lewej, więc widać obie ściany cięcia; linki do sieci, płatów i obszarów z boku, jak dotąd
+  // tak samo adres z cięciem od lewej i od przodu, bo z boku jedna z dwóch ścian stała prawie krawędzią (przegląd 2026-12-30)
+  const tnijA = new URLSearchParams(location.search).get('tnij') || '', zPrzodu = (/(^|\.)x-?\d+_/.test(tnijA) && /(^|\.)y-?\d*_-?\d/.test(tnijA)) || samAtlas();
+  camera.position.set(...(zPrzodu ? [-125.5, 353.1, 90.5] : [-420, 150, 160]));
   renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
   renderer.localClippingEnabled = true;
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -187,9 +190,11 @@ export async function mozg3d(el) {
   let tKlik = 0, tNazwa = 0;
   // widok startowy to też cały mózg: ↻ i dwuklik zdejmują cięcia (`ciecia.js`, zdarzenie `atlas-start`; przegląd 2026-11-16: po
   // cięciach ↻ wracał tylko kamerą, a mózg zostawał pocięty)
-  const odNowa = () => { clearTimeout(tKlik); clearTimeout(tObrot); ruszony = false; patrzy = kierunek; controls.reset(); wymiar(); zamknij(); schowaj(true, true); siatka.dispatchEvent(new CustomEvent('atlas-start')); };
+  const odNowa = () => { clearTimeout(tKlik); clearTimeout(tObrot); ruszony = false; patrzy = kierunek; bliski = zPrzodu; oba = false; controls.reset(); wymiar(); zamknij(); schowaj(true, true); siatka.dispatchEvent(new CustomEvent('atlas-start'));
+    // ↻ bez cięć otwarcia, na rysunku albo z wybraną siecią, stawia cały mózg, więc kadr jest dla całego
+    setTimeout(() => { if (bliski && !oba) { bliski = false; wymiar(); } }, 30); };
   renderer.domElement.addEventListener('dblclick', odNowa);
-  const przyciskStart = el.querySelector('.at-3d-start');
+  const przyciskStart = wezel('.at-3d-start');
   if (przyciskStart) przyciskStart.addEventListener('click', () => odNowa());
 
   scene.add(new THREE.HemisphereLight(0xfff1dc, 0x0d0b08, 0.7));
@@ -366,7 +371,7 @@ export async function mozg3d(el) {
       if (!rzadGora || tak === !rzadGora.hidden) return;
       const fokus = PRZ.includes(document.activeElement) ? document.activeElement : null;
       // poniżej 1000 px pełny ekran stoi w rzędzie pierwszy, także w kolejności klawiatury (audyt 2026-12-13)
-      if (tak) { domy = PRZ.map((b) => [b, b.parentNode, [...b.parentNode.childNodes].indexOf(b)]).sort((a, b) => a[2] - b[2]); PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); }
+      if (tak) { domy = PRZ.map((b) => [b, b.parentNode, [...b.parentNode.childNodes].indexOf(b)]).sort((a, b) => a[2] - b[2]); PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); else blokAtlasu.appendChild(przyciskPelny); }
       else domy.forEach(([b, dom, n]) => dom.insertBefore(b, dom.childNodes[n] || null));   // od pierwszego miejsca, więc każde następne liczy się na gotowym początku
       rzadGora.hidden = !tak;
       if (fokus) fokus.focus({ preventScroll: true });
@@ -380,17 +385,23 @@ export async function mozg3d(el) {
       rzadGora.classList.toggle('at-dalej', za && rzadGora.scrollLeft + rzadGora.clientWidth < rzadGora.scrollWidth - 4);
     };
     if (rzadGora) { rzadGora.addEventListener('scroll', przewin, { passive: true }); new ResizeObserver(przewin).observe(rzadGora); }
+    // po wyjściu strona stoi tam, gdzie była przed wejściem (audyt 2026-12-30: telefon na boku lądował w źródłach na dole)
+    let bylo = 0;
+    const wrocDoMiejsca = () => { const y = bylo, w = () => scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => { w(); requestAnimationFrame(w); }); setTimeout(w, 120); };
     const pokaz = (tak) => {
+      const byl = blokAtlasu.classList.contains('at-pelny');
       przenies(tak);
       blokAtlasu.classList.toggle('at-pelny', tak); blokAtlasu.classList.toggle('at-nakladka', tak && nakladka);
       document.documentElement.classList.toggle('at-bez-przewijania', tak && nakladka);
       przyciskPelny.setAttribute('aria-pressed', String(tak));
       przyciskPelny.dataset.podpis = tak ? 'zamknij pełny ekran' : 'otwórz pełny ekran';
       uspij(tak); dotykSceny();
+      if (byl && !tak) wrocDoMiejsca();
     };
     const naNakladke = (tak) => { clearTimeout(czeka); nakladka = tak; pokaz(tak); };
     przyciskPelny.addEventListener('click', () => {
       if (blokAtlasu.classList.contains('at-pelny')) { if (nakladka) naNakladke(false); else if (wyjdz) wyjdz.call(document); return; }
+      bylo = scrollY;
       if (!wejdz) { naNakladke(true); return; }
       // przeglądarka osadzona, która na prośbę nie odpowiada wcale, dostaje nakładkę po pół sekundy (audyt 2026-12-13)
       czeka = setTimeout(() => { if (!naEkranie()) naNakladke(true); }, 500);
@@ -690,12 +701,17 @@ export async function mozg3d(el) {
   // ściana cięcia: przekrój w miejscu gałki, na szerokość tego, co z mózgu zostało na dwóch pozostałych osiach; obraz ściany liczy się
   // na nowo tylko wtedy, kiedy jej gałka się ruszyła albo zmieniło się zaznaczenie, a ruch innej osi przycina tylko jej ramę
   const lico = {};
-  const ramka = new THREE.LineBasicMaterial({ color: 0xf0c060, transparent: true, opacity: 0.85 });
+  // tafla: cięcie to szyba, a gałka jest jej uchwytem. Szyba wystaje 5 mm za mózg, jaśnieje na brzegu i niesie jeden skośny odblask
+  const TAFLA = 7;
+  let jasna = '';   // szyba pod wskaźnikiem albo w ręce
+  const taflaMat = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uH: { value: 0 }, uR: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'varying vec2 vU; uniform vec2 uR; uniform float uH; void main(){ vec2 q = abs(vU - 0.5) * uR; vec2 h = uR * 0.5 - 7.0; float d = length(max(q - h, 0.0)) - 7.0; if (d > 0.0) discard; float brzeg = smoothstep(-2.6, -0.2, d), wnetrze = smoothstep(-12.0, 0.0, d); float s = vU.x * uR.x * 0.8 + vU.y * uR.y; float odbl = smoothstep(26.0, 0.0, abs(s - uR.y * 1.15)) * 0.05 + smoothstep(5.0, 0.0, abs(s - uR.y * 1.15 - 36.0)) * 0.04; vec3 c = mix(vec3(0.93, 0.95, 1.0), vec3(1.0, 0.85, 0.55), brzeg * (1.0 - vU.y) * 0.9); float a = brzeg * (0.34 + 0.4 * vU.y + 0.12 * uH) + wnetrze * 0.06 + odbl; vec2 g = abs(vec2((vU.x - 0.5) * uR.x, (1.0 - vU.y) * uR.y - 3.4)); float uchwyt = smoothstep(1.7 + 0.5 * uH, 0.9 + 0.5 * uH, length(vec2(max(g.x - 11.0, 0.0), g.y))); gl_FragColor = vec4(mix(c, vec3(1.0, 0.85, 0.53), uchwyt), max(a, uchwyt)); }' });
   const PRZEKROJ = { x: 'strzalkowy', y: 'czolowy', z: 'poziomy' };
   const usunLico = (id, zTeksturą) => {
     const L = lico[id];
     if (!L) return;
-    scene.remove(L.m, L.r); L.m.geometry.dispose(); L.m.material.dispose(); L.r.geometry.dispose();
+    scene.remove(L.m, L.r); L.m.geometry.dispose(); L.m.material.dispose(); L.r.geometry.dispose(); L.r.material.dispose();
     if (zTeksturą) { L.tx.dispose(); if (L.tx2) L.tx2.dispose(); delete lico[id]; }
   };
   function postawLico(os, j, sila) {
@@ -731,7 +747,12 @@ export async function mozg3d(el) {
     g.setIndex([0, 1, 2, 0, 2, 3]);
     const m = new THREE.Mesh(g, tx2 ? materialPary(tx, tx2, os) : new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
     m.userData.id = id;
-    const r = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3)), ramka);
+    const e = 0.15 * (j ? 1 : -1), E = TAFLA, tg = new THREE.BufferGeometry();
+    const Tp = os === 'z' ? [xa - E, ya - E, v + e, xb + E, ya - E, v + e, xb + E, yb + E, v + e, xa - E, yb + E, v + e] : os === 'y' ? [xa - E, v + e, za - E, xb + E, v + e, za - E, xb + E, v + e, zb + E, xa - E, v + e, zb + E] : [v + e, ya - E, za - E, v + e, yb + E, za - E, v + e, yb + E, zb + E, v + e, ya - E, zb + E];
+    tg.setAttribute('position', new THREE.Float32BufferAttribute(Tp, 3)); tg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); tg.setIndex([0, 1, 2, 0, 2, 3]);
+    const r = new THREE.Mesh(tg, taflaMat()); r.renderOrder = 5;
+    r.userData.id = id; r.material.uniforms.uH.value = jasna === id ? 1 : 0;
+    r.material.uniforms.uR.value.set((os === 'x' ? yb - ya : xb - xa) + 2 * E, (os === 'z' ? yb - ya : zb - za) + 2 * E);
     scene.add(m, r);
     lico[id] = { m, r, tx, tx2, mm: v, ramy: os === 'x' ? [[v, ya, za], [v, yb, zb]] : os === 'y' ? [[xa, v, za], [xb, v, zb]] : [[xa, ya, v], [xb, yb, v]] };
   }
@@ -746,6 +767,20 @@ export async function mozg3d(el) {
   const kierunek = camera.position.clone().sub(controls.target).normalize();
   // strona, na którą mózg patrzy sam z siebie: widok startowy albo strona zaznaczenia
   let patrzy = kierunek;
+  // kierunek otwarcia i jego przybliżenie są zdjęte z jego zrzutu (2026-12-30, *make it open like this, exactly*; kąt 71,3° od lewej, 12,3°
+  // w górę, zgodność do piksela): mózg stoi obrócony ku przodowi, a odległość i środek liczą się dalej od strony UKOS, jak w chwili zrzutu
+  const UKOS = new THREE.Vector3(-318, 339, 121).normalize();
+  // bliższy kadr trzyma się, póki stoją oba cięcia otwarcia. Kiedy któreś zejdzie, na przykład po wyborze obszaru, mózg wraca do rozmiaru,
+  // w którym mieści się cały (przegląd 2026-12-30: kadr połowy mózgu był dla całego za ciasny). Przybliżenie zrobione ręką zostaje
+  let bliski = zPrzodu, oba = false, dStart = 0;
+  const sprawdzKadr = (T) => {
+    const dwa = T.x.some(Boolean) && T.y.some(Boolean);
+    if (dwa) { oba = true; return; }
+    if (!bliski || !oba) return;
+    bliski = oba = false;
+    const v = camera.position.clone().sub(controls.target), d = v.length();
+    if (!ruszony) obroc(patrzy, false); else if (d > dStart * 0.97) obroc(v.normalize(), false);
+  };
   // tory stoją przy mózgu z widoku startowego, a obrócony mózg bywa wyższy, więc mieści się między nimi (audyt 2026-12-26: w oknie o szerokości
   // 700 px płat potyliczny wychodził na oba tory)
   let tory = null;
@@ -770,7 +805,7 @@ export async function mozg3d(el) {
     if (!ruszony) {
       // na komputerze scena ma całą szerokość strony, a mózg mieści się w polu od lewego brzegu strony do kolumny przekrojów
       ujmij(w, h);
-      controls.update(); if (patrzy === kierunek) controls.saveState();
+      controls.update(); if (patrzy === kierunek) { controls.saveState(); if (bliski) dStart = camera.position.distanceTo(controls.target); }
     }
     rysuj();
   }
@@ -797,8 +832,12 @@ export async function mozg3d(el) {
     if (!strona) return;
     const plat = stan.tryb === 'platy' && stan.plat && !/limbiczny|wyspowy/.test(stan.plat), siec = stan.tryb === 'sieci' && stan.zaz && stan.lit.size === 1;
     const teraz = camera.position.clone().sub(controls.target).normalize();
-    if (plat || siec) {
-      const k = strona(plat ? (i) => platPola(allen[i]) === stan.plat : (i) => !!yeo[i] && FAM[yeo[i] - 1].some((n) => stan.lit.has(n)), ruszony ? teraz : null);
+    // połączenie wybrane z listy na całym mózgu: patrzymy od strony jego miejsca
+    const pc = stan.tryb === 'polaczenia' && stan.parcela >= 0 && D && P && !Object.values(P.tnie).flat().some(Boolean) ? [0, 1, 2].map((i) => D.cen[stan.parcela * 3 + i]) : null;
+    if (plat || siec || pc) {
+      let k = strona(pc ? (i) => Math.hypot(pos[i * 3] + Math.abs(pc[0]), pos[i * 3 + 1] - pc[1], pos[i * 3 + 2] - pc[2]) < 16 : plat ? (i) => platPola(allen[i]) === stan.plat : (i) => !!yeo[i] && FAM[yeo[i] - 1].some((n) => stan.lit.has(n)), ruszony && !pc ? teraz : null);
+      // strony liczą się z lewej półkuli, więc miejsce z prawej ogląda ich odbicie
+      if (k && pc && pc[0] > 0) { k = k.clone(); k.x = -k.x; }
       if (k && k !== teraz && (k !== patrzy || ruszony)) obroc(k, od_razu);
     } else if (patrzy !== kierunek && !ruszony) obroc(kierunek, od_razu);
   }
@@ -808,6 +847,8 @@ export async function mozg3d(el) {
     // pas nad mózgiem, pod nim i z prawej trzyma suwaki cięć, a lewy brzeg zostawia miejsce na ↻ i nazwę przodu
     const prawo = kr && kr.width ? rs.right - kr.left + 28 + 84 : rs.right - g.right;
     // 74 px u góry, bo nad torem lewa–prawa stoi przełącznik widoku (2026-12-22)
+    const dok = gl && gl.querySelector('.at-dok');
+    if (dok && dok.offsetWidth) { const b = Math.max(24, g.left - rs.left + 20); return [44, kr && kr.width ? rs.right - kr.left + 24 : rs.width < 1340 ? b + 90 : b, 112, b]; }
     return [74, Math.max(0, prawo), 60, Math.max(0, g.left - rs.left + 56)];
   };
   // poniżej 1000 px mózg wypełnia ramkę między pasami suwaków: kamera mierzy obrys powierzchni na ekranie i odsuwa się, aż zajmie pole
@@ -821,17 +862,21 @@ export async function mozg3d(el) {
     controls.target.copy(T0);
     camera.clearViewOffset();
     let d = camera.position.distanceTo(controls.target) || 400, cx = 0, cy = 0;
+    const kadr = bliski && patrzy === kierunek, wasko = w < 1000, strona0 = kadr && !wasko ? UKOS : patrzy;   // na telefonie i tablecie kadr liczy się od strony, z której patrzymy, bo przesunięta szyba wychodziła za brzeg
     for (let k = 0; k < 6; k++) {
-      camera.position.copy(controls.target).addScaledVector(patrzy, d);
+      camera.position.copy(controls.target).addScaledVector(strona0, d);
       camera.lookAt(controls.target); camera.updateMatrixWorld();
       let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+      // otwarcie kadruje to, co stoi po cięciu, z miejscem na włókna, a nie cały mózg, którego połowy nie widać
       for (let i = 0; i < nv; i += 4) {
+        if (kadr && (wasko ? pos[i * 3] < -6 || pos[i * 3 + 1] > 46 : pos[i * 3] < -34 || pos[i * 3 + 1] > 4)) continue;
         q.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]).project(camera);
         if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x; if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y;
       }
       cx = (x0 + x1) / 2; cy = (y0 + y1) / 2;
       if (k < 5) d = Math.min(controls.maxDistance, Math.max(controls.minDistance, d * Math.max((x1 - x0) / 2 / ihw, (y1 - y0) / 2 / ihh) / 0.96));
     }
+    if (kadr && !wasko) { camera.position.copy(controls.target).addScaledVector(patrzy, d); camera.lookAt(controls.target); camera.updateMatrixWorld(); }
     camera.setViewOffset(w, h, -(icx - cx) * w / 2, (icy - cy) * h / 2, w, h);
   }
   const SCIANY = [['x', 0], ['x', 1], ['y', 0], ['y', 1], ['z', 0], ['z', 1]];
@@ -923,8 +968,8 @@ export async function mozg3d(el) {
       gl.setAttribute('aT', new THREE.Float32BufferAttribute(T, 1));
       gl.setAttribute('aA', new THREE.Float32BufferAttribute(A, 1));
       gl.setAttribute('aD', new THREE.Float32BufferAttribute(DL, 1));
-      const jasne = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 1 } }, true));
-      const cien = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: 0.5 } }, false));
+      const jasne = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: widok() ? 0.42 : 1 } }, true));
+      const cien = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: widok() ? 0.2 : 0.5 } }, false));
       jasne.frustumCulled = cien.frustumCulled = false; cien.renderOrder = 9;
       const gp = new THREE.BufferGeometry();
       gp.setAttribute('position', new THREE.Float32BufferAttribute(PP, 3));
@@ -1121,11 +1166,19 @@ export async function mozg3d(el) {
     wszystko();
     if (!e.detail.klik && !e.detail.stoi) kuWyborowi(false);
   });
+  // cięcia otwarcia wróciły, na przykład po zdjęciu wyboru: wraca też ich kadr
+  siatka.addEventListener('atlas-otwarcie', () => { if (!zPrzodu || bliski) return; bliski = oba = true; if (!ruszony) obroc(kierunek, false); });
+  // cięcie od lewej, które zrobił Atlas, pokazuje swoją ścianę: kiedy patrzymy na nią prawie z krawędzi, mózg obraca się na ukos
+  const naSciane = () => setTimeout(() => {
+    if (!P.tnie.x[0] || P.tnie.y.some(Boolean) || P.tnie.z.some(Boolean)) return;
+    if (camera.position.clone().sub(controls.target).normalize().x > -0.5 || patrzy.x > -0.5) obroc(UKOS, false);
+  }, 0);
+  siatka.addEventListener('atlas-punkt', naSciane); siatka.addEventListener('atlas-ciecia', naSciane);
   siatka.addEventListener('atlas-ku-wyborowi', () => kuWyborowi(false));
   // gałka się rusza: płaszczyzny od razu, ściany raz na klatkę
   let licaCzeka = 0;
   siatka.addEventListener('atlas-pudlo', (e) => {
-    P = e.detail; ustawPlaszczyzny(); rysuj();
+    P = e.detail; ustawPlaszczyzny(); sprawdzKadr(P.tnie); rysuj();
     if (licaCzeka) return;
     licaCzeka = requestAnimationFrame(() => { licaCzeka = 0; lica(false); rysuj(); });
   });
@@ -1224,6 +1277,47 @@ export async function mozg3d(el) {
     const pr = (kula.radius / (camera.position.distanceTo(kula.center) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))) * (r.height / 2);
     if (Math.hypot(e.clientX - cx, e.clientY - cy) > pr * 0.85) e.stopPropagation();
   }, { capture: true, passive: true });
+  // szybę chwyta się tylko za złoty uchwyt na jej górnym brzegu (jego słowa, 2026-12-30: *changing the slide on the brain should work only
+  // in this yellow bar, otherwise it slides when I want to rotate*; wcześniej za całe wolne szkło), a wszędzie indziej przeciągnięcie obraca (
+  // *letting people grab the pane itself and push it through the brain, with the sliders kept for precision*, *show me*)
+  function szklo(e) {
+    const r = renderer.domElement.getBoundingClientRect();
+    mysz.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mysz, camera);
+    for (const h of ray.intersectObjects(Object.values(lico).map((L) => L.r), false)) {
+      // pole uchwytu jest większe niż kreska, a pod palcem jeszcze większe; liczone w milimetrach szyby
+      const id = h.object.userData.id, uR = h.object.material.uniforms.uR.value, palec = e.pointerType === 'touch' || !e.pointerType;
+      if (Math.abs(h.uv.x - 0.5) * uR.x > (palec ? 24 : 17) || (1 - h.uv.y) * uR.y > (palec ? 15 : 9)) continue;
+      if (ray.intersectObject(kora, false).some((q) => q.distance < h.distance - 1 && !usuniete(q.point))) return null;
+      return { id, os: id[0], j: Number(id[1]), p: h.point.clone(), v: lico[id].mm };
+    }
+    return null;
+  }
+  const oswietl = (id) => { if (id === jasna) return; jasna = id; for (const q in lico) lico[q].r.material.uniforms.uH.value = q === id ? 1 : 0; rysuj(); };
+  let trzymam = null;
+  scena.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    const h = szklo(e);
+    if (!h) return;
+    e.stopPropagation(); e.preventDefault();
+    // ruch palca mierzy się wzdłuż osi cięcia widzianej na ekranie; oś patrząca prosto w oko jest krótka, więc dostaje najmniejszą miarę
+    const rr = renderer.domElement.getBoundingClientRect(), ekr = (q) => { const s = q.clone().project(camera); return [s.x * rr.width / 2, -s.y * rr.height / 2]; };
+    const dalej = h.p.clone(); dalej[h.os] += 10;
+    const [ax, ay] = ekr(h.p), [bx, by] = ekr(dalej), dl = Math.hypot(bx - ax, by - ay) || 1;
+    trzymam = { ...h, x: e.clientX, y: e.clientY, ux: (bx - ax) / dl, uy: (by - ay) / dl, miara: Math.max(0.9, dl / 10) };
+    scena.setPointerCapture(e.pointerId); scena.classList.add('at-pcha'); zamknij(); oswietl(h.id);
+    siatka.dispatchEvent(new CustomEvent('atlas-pchnij', { detail: { os: h.os, j: h.j, trzyma: true } }));
+  }, true);
+  scena.addEventListener('pointermove', (e) => {
+    if (!trzymam) return;
+    e.stopPropagation();
+    const q = trzymam, d = ((e.clientX - q.x) * q.ux + (e.clientY - q.y) * q.uy) / q.miara;
+    siatka.dispatchEvent(new CustomEvent('atlas-pchnij', { detail: { os: q.os, j: q.j, mm: q.v + d, trzyma: true } }));
+  }, true);
+  const puscSzklo = (e) => { if (!trzymam) return; e.stopPropagation(); siatka.dispatchEvent(new CustomEvent('atlas-pchnij', { detail: { os: trzymam.os, j: trzymam.j, trzyma: false } })); trzymam = null; scena.classList.remove('at-pcha'); oswietl(''); };
+  scena.addEventListener('pointerup', puscSzklo, true); scena.addEventListener('pointercancel', puscSzklo, true);
+  // palec na szkle pcha szybę, a nie stronę
+  scena.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && szklo(e.touches[0])) e.preventDefault(); }, { passive: false, capture: true });
   let start = null;
   renderer.domElement.addEventListener('pointerdown', (e) => { start = [e.clientX, e.clientY, performance.now()]; });
   renderer.domElement.addEventListener('pointerup', (e) => {
@@ -1254,13 +1348,13 @@ export async function mozg3d(el) {
     if (e.buttons) { zamknij(); return; }
     ostatni = e;
     if (ruch) return;
-    ruch = requestAnimationFrame(() => { ruch = 0; const t = trafienie(ostatni); nazwij(t, ostatni.clientX, ostatni.clientY); if (stan.tryb === 'polaczenia') naHotPar(t && t[2] ? t[2] - 1 : -1); else naHot(t ? A2R[t[0]] || 0 : 0); });
+    ruch = requestAnimationFrame(() => { ruch = 0; if (trzymam) return; const s = szklo(ostatni); oswietl(s ? s.id : ''); scena.classList.toggle('at-na-szkle', !!s); if (s) { zamknij(); naHot(0); return; } const t = trafienie(ostatni); nazwij(t, ostatni.clientX, ostatni.clientY); if (stan.tryb === 'polaczenia') naHotPar(t && t[2] ? t[2] - 1 : -1); else naHot(t ? A2R[t[0]] || 0 : 0); });
   });
   // wskazana struktura jaśnieje w 3D jak w przekrojach (przegląd 2026-11-11), kolory liczą się na nowo tylko przy zmianie
   function naHot(r) { if (stan.tryb === 'sieci' || stan.tryb === 'polaczenia') r = 0; if (r === stan.hot) return; stan.hot = r; koloruj(); rysuj(); }
   // w Połączeniach bez zaznaczenia parcela pod wskaźnikiem jaśnieje; przy zaznaczeniu barwy stoją, a wskazanie tylko nazywa
   function naHotPar(k) { if (k === stan.hotPar) return; stan.hotPar = k; if (stan.parcela < 0) { koloruj(); rysuj(); } }
-  renderer.domElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { zamknij(); naHot(0); naHotPar(-1); } });
+  renderer.domElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { zamknij(); naHot(0); naHotPar(-1); if (!trzymam) oswietl(''); } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') zamknij(); });
   controls.addEventListener('start', zamknij);
   controls.addEventListener('change', rysuj);
@@ -1272,7 +1366,8 @@ export async function mozg3d(el) {
   const osieWidoku = () => {
     const rb = scena.getBoundingClientRect();
     const cx = el.querySelector('.at-cie-x'), cy = el.querySelector('.at-cie-y'), cz = el.querySelector('.at-cie-z');
-    if (!rb.width || !cx || !cy || !cz) return;
+    if (!cx) { el.classList.add('at-3d-osie'); return; }   // suwaki w swoim polu
+    if (!rb.width || !cy || !cz) return;
     const W = rb.width, H = rb.height, ox = scena.offsetLeft, oy = scena.offsetTop;
     const kam = camera.clone();
     kam.position.copy(controls.position0); kam.lookAt(controls.target0); kam.updateMatrixWorld(); kam.updateProjectionMatrix();
@@ -1321,6 +1416,7 @@ export async function mozg3d(el) {
   new ResizeObserver(odswiez).observe(scena);
   if (el.closest('.at-glowny') && el.closest('.at-glowny').querySelector('.at-kol')) new ResizeObserver(odswiez).observe(el.closest('.at-glowny').querySelector('.at-kol'));
   if (document.fonts) document.fonts.ready.then(osie);
+  if (siatka.__pudlo) sprawdzKadr(siatka.__pudlo.tnie);
   wymiar(); osie();
   strona = stronaZaznaczenia({ pos, nrm, ile: nv0, start: kierunek });
   nazwyP = nazwyPlatow({ el, scena, camera, kora, pos, nrm, ile: nv0, plat: (i) => platPola(allen[i]), PLATY: Object.keys(PLAT_KOL),

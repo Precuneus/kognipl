@@ -11,6 +11,7 @@ export function menuScen(root) {
   lista.addEventListener('click', (e) => { if (e.target.closest('button, a')) { otworz(false); btn.focus({ preventScroll: true }); } });   // the focus returns to the button, never to a hidden item
   root.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !lista.hidden) { e.preventDefault(); otworz(false); btn.focus(); return; }
+    if (!lista.hidden && (e.key === 'Home' || e.key === 'End')) { e.preventDefault(); pozycje().at(e.key === 'Home' ? 0 : -1).focus(); return; }
     if (lista.hidden || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
     e.preventDefault(); const it = pozycje(), i = it.indexOf(document.activeElement), d = e.key === 'ArrowDown' ? 1 : -1;
     it[(i < 0 ? 0 : i + d + it.length) % it.length].focus();

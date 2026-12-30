@@ -49,9 +49,24 @@ export function krawedz({ el, scena, camera, siatka, rysuj }) {
     }
     return naj;
   }
+  // Porównanie zaczyna się od dwóch obrazów na każdej ścianie: krawędź, która wypadła poza to, co zostało po cięciu, albo przy samym
+  // jego brzegu, staje w połowie ściany (przegląd 2026-12-30: przy cięciach startowych cała strona MRI była odcięta)
+  let swieze = true;
+  function naSrodek(lico) {
+    let ruch = false;
+    for (const ty of ['y', 'x']) {
+      const id = Object.keys(lico).find((i) => (i[0] === 'y' ? 'x' : 'y') === ty);
+      if (!id) continue;
+      const [lo, hi] = lico[id].ramy, a = NR[ty], sz = hi[a] - lo[a];
+      if (KRAW[ty] < lo[a] + 0.2 * sz || KRAW[ty] > hi[a] - 0.2 * sz) { KRAW[ty] = (lo[a] + hi[a]) / 2; uK[ty].value = KRAW[ty]; ruch = true; }
+    }
+    if (ruch) setTimeout(() => { rysuj(); siatka.dispatchEvent(new CustomEvent('atlas-kraw', { detail: { koniec: true } })); }, 0);
+  }
   function uloz(lico, para) {
     const id = para ? wybierz(lico) : null;
+    if (!para) swieze = true;
     if (!id) { w.hidden = true; L = null; ktora = ''; return; }
+    if (swieze) { swieze = false; naSrodek(lico); }
     if (id !== ktora) { ktora = id; dol = 0; }
     const os = id[0], ty = os === 'y' ? 'x' : 'y', wzd = os === 'z' ? 'x' : 'z', [lo, hi] = lico[id].ramy;
     const a = NR[ty], b = NR[wzd];
@@ -74,7 +89,9 @@ export function krawedz({ el, scena, camera, siatka, rysuj }) {
     const sz = L.hi - L.lo, naMri = Math.abs(zMri - k) / sz, naAn = Math.abs(zAn - k) / sz;
     // róg ściany bywa pod torem cięcia, więc nazwa zatrzymuje się nad dolnym torem i przed pionowym
     const widac = (t) => t && t.offsetHeight && getComputedStyle(t).visibility !== 'hidden', tY = el.querySelector('.at-cie-y'), tZ = el.querySelector('.at-cie-z');
-    const doln = widac(tY) ? tY.offsetTop : scena.offsetTop + scena.clientHeight, praw = widac(tZ) ? tZ.offsetLeft : scena.offsetLeft + scena.clientWidth;
+    // pod sceną na komputerze stoi menu z wierszem nazwy, więc nazwy obrazów zatrzymują się nad nimi
+    const dok = el.closest('.at-glowny') && el.closest('.at-glowny').querySelector('.at-dok'), nadMenu = widac(dok) ? dok.getBoundingClientRect().top - el.getBoundingClientRect().top - 40 : Infinity;
+    const doln = Math.min(nadMenu, !widac(dok) && widac(tY) ? tY.offsetTop : scena.offsetTop + scena.clientHeight), praw = !widac(dok) && widac(tZ) && tZ.offsetLeft > scena.clientWidth / 2 ? tZ.offsetLeft : scena.offsetLeft + scena.clientWidth;
     [[nA, A, -1, naMri], [nB, B, 1, naAn]].forEach(([t, r, s0, ile]) => {
       // połowa węższa niż jej nazwa, na ścianie widzianej z boku, dostaje nazwę po zewnętrznej stronie rogu, żeby nie weszła na drugą
       const s = Math.hypot(r[0] - D[0], r[1] - D[1]) < t.offsetWidth + 20 ? -s0 : s0;

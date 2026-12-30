@@ -243,6 +243,24 @@ html.zgoda-widoczna{scroll-padding-bottom:calc(var(--zgoda-h,64px) + 24px)}
 .at-cie-z .at-gal{left:50%}
 .at-gal:focus-visible{outline:2px solid #f0c060;outline-offset:3px}
 .at-tor:active .at-gal{cursor:grabbing}
+/* szklane suwaki: tor to rurka ze szkła, a złoto w niej to mózg, który zostaje; gałka to wycinek szyby, która tnie mózg w 3D, i dopiero
+   kiedy tnie, ma w sobie złotą linię cięcia, tę samą, co na przekrojach */
+.at-tor::before{box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 42%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.13);border-radius:99px;box-shadow:inset 0 1px 2px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05)}
+.at-cie-z .at-tor::before{background:linear-gradient(90deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 42%,rgba(255,255,255,.09))}
+.at-cie-x .at-tor::before,.at-cie-y .at-tor::before{height:10px;margin-top:-5px}
+.at-cie-z .at-tor::before{width:10px;margin-left:-5px}
+.at-zostaje{opacity:.9;border-radius:99px;background:linear-gradient(180deg,#ffe3a6,#e0a94a 60%,#b98432);box-shadow:0 0 12px rgba(240,192,96,.22)}
+.at-cie-z .at-zostaje{background:linear-gradient(90deg,#ffe3a6,#e0a94a 60%,#b98432)}
+.at-gal{width:14px;height:30px;border-radius:7px;box-sizing:border-box;border:1px solid rgba(255,255,255,.42);background:linear-gradient(165deg,rgba(255,255,255,.42),rgba(255,255,255,.1) 38%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.24));-webkit-backdrop-filter:blur(5px) saturate(1.5) brightness(1.1);backdrop-filter:blur(5px) saturate(1.5) brightness(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -3px 6px rgba(255,255,255,.1),0 3px 10px rgba(0,0,0,.55);transition:width .22s cubic-bezier(.3,1.6,.5,1),height .22s cubic-bezier(.3,1.6,.5,1),border-color .2s}
+.at-cie-z .at-gal{width:30px;height:14px}
+.at-gal::before{content:'';position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;border-radius:2px;background:#ffd987;opacity:0;box-shadow:0 0 6px rgba(240,192,96,.9);transition:opacity .25s}
+.at-cie-z .at-gal::before{left:4px;right:4px;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
+.at-gal.at-tnie::before{opacity:1}.at-gal.at-tnie{border-color:rgba(255,232,186,.75)}
+.at-gal:hover{border-color:rgba(255,255,255,.8)}
+.at-cie-x .at-tor:active .at-gal:focus,.at-cie-y .at-tor:active .at-gal:focus{width:18px;height:36px;border-radius:9px}
+.at-cie-z .at-tor:active .at-gal:focus{width:36px;height:18px;border-radius:9px}
+@media (prefers-reduced-motion:reduce){.at-gal{transition:none}}
+@media (max-width:720px){.at-glowny .at-cie-x .at-koniec-a,.at-glowny .at-cie-x .at-za{bottom:calc(100% + 7px)}.at-glowny .at-cie-y .at-koniec-a,.at-glowny .at-cie-y .at-za{top:calc(100% + 7px)}.at-glowny .at-cie-z .at-koniec-a,.at-glowny .at-cie-z .at-za{left:38px}}
 /* odcięte części przekroju w cieniu, cięcia złotą linią (`ciecia.js`) */
 .at-cie-linie{pointer-events:none}
 .at-cie-cien{fill:rgba(14,13,11,.66)}
@@ -311,7 +329,7 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 .at-widoki.at-pelny .at-przyciski.at-przewija.at-dalej{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
 /* poniżej 1500 px pasek nie mieści rzędu obok tytułu, zaznaczenia, listy i menu trybów, więc rząd bierze własny wiersz u góry (przegląd
    2026-12-13: przy 1024 px zaznaczenie miało 0 px, a menu trybów wyszło za ekran) */
-@media (max-width:1499px){.at-widoki.at-pelny .at-pasek{flex-wrap:wrap}.at-widoki.at-pelny .at-przyciski{order:-1;flex:0 0 100%}}
+@media (max-width:1799px){.at-widoki.at-pelny .at-pasek{flex-wrap:wrap}.at-widoki.at-pelny .at-przyciski{order:-1;flex:0 0 100%}}
 @media (max-width:999px){.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete,.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-kol{margin-top:14px}.at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
 @media (max-width:999px){.at-widoki.at-pelny{padding:12px 20px 24px}.at-widoki.at-pelny > .at-glowny{flex-shrink:0}}
 /* wyłącznik pnia ma stałą szerokość, bo poniżej 1000 px stoi w środku rzędu trzech, a sąsiedzi liczą od niej swoje miejsca */
@@ -399,7 +417,7 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 @media (pointer:coarse){
 .at-cie-x .at-tor,.at-cie-y .at-tor{top:-6px;bottom:-6px}
 .at-cie-z .at-tor{left:-6px;right:-6px}
-.at-gal{width:20px;height:20px}
+.at-gal{width:18px;height:34px;border-radius:9px}.at-cie-z .at-gal{width:34px;height:18px}
 }
 /* widoki domyślny, anatomia i MRI (jego słowa, 2026-12-22): przełącznik w lewym górnym rogu okna mózgu, w kroju wyłączników obok */
 .at-widok{position:absolute;left:12px;top:6px;z-index:5;display:inline-flex;height:34px;box-sizing:border-box;padding:2px;background:rgba(14,13,11,.75);border:1px solid rgba(226,200,150,.45);border-radius:2px}
@@ -534,3 +552,163 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 /* scena zamykająca jako przykład, głosem opowieści: krój nagłówków kursywą, lekko wcięta (jego wybór B, 2026-11-09) */
 .wk-p.wk-przyklad{margin:22px 0 0 20px;font-family:Poltawski,serif;font-style:italic;font-size:20px;line-height:1.6;color:#e2ddd4}
 @media (max-width:720px){.wk-p.wk-przyklad{margin-left:12px;font-size:19px}}
+
+/* interfejs Atlasu ze szkła (jego słowa, 2026-12-30: *rework the interface with ui to implement the same glass there*): przyciski, pola i menu
+   to tafle z tego samego szkła co cięcie, wyłącznik to rurka suwaka w małym, a złoto znaczy to samo co na suwaku: jest, działa, wybrane */
+.at-3d-start,.at-pelny-ekran,.at-mozdzek,.at-pien,.at-interfejs,.at-staly,.at-widok,.at-tryb .sceny-btn,.at-lista select,.at-szukaj input{background:var(--szklo);border:1px solid var(--brzeg);border-radius:11px;box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:border-color .2s,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.at-3d-start,.at-pelny-ekran{border-radius:999px}
+@media (hover:hover){.at-3d-start:hover,.at-pelny-ekran:hover,.at-mozdzek:hover,.at-pien:hover,.at-interfejs:hover,.at-staly:hover,.at-tryb .sceny-btn:hover,.at-lista select:hover,.at-szukaj input:hover{border-color:rgba(255,255,255,.5)}}
+.at-3d-start:active,.at-pelny-ekran:active,.at-mozdzek:active,.at-pien:active,.at-interfejs:active,.at-staly:active{transform:scale(.96)}
+.at-lista select{-webkit-appearance:none;appearance:none;padding-right:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23cfc8bb' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 13px center/10px 6px no-repeat,var(--szklo)}
+.at-lista select option{background:#1c1b18;color:#e2ddd4}
+.at-widok{padding:3px}
+.at-widok button{border-radius:8px;border:1px solid transparent}
+.at-widok button[aria-pressed="true"]{color:#ffd987;background:linear-gradient(170deg,rgba(255,255,255,.26),rgba(255,255,255,.07) 45%,rgba(255,255,255,.15));border-color:rgba(255,232,186,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 7px rgba(0,0,0,.45)}
+.at-tryb .sceny,#at-wyniki{background:linear-gradient(170deg,rgba(52,50,46,.9),rgba(28,27,24,.93));border:1px solid var(--brzeg);border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.at-tryb .sceny button,#at-wyniki [role="option"]{border-radius:9px}
+.at-3d-scena.at-na-szkle,.at-3d-scena.at-na-szkle canvas{cursor:grab}.at-3d-scena.at-pcha,.at-3d-scena.at-pcha canvas{cursor:grabbing}
+.at-3d-scena:not(.at-na-szkle):not(.at-pcha){cursor:move}
+.at-cie-x .at-gal.at-trzyma,.at-cie-y .at-gal.at-trzyma{width:18px;height:36px;border-radius:9px;border-color:#fff}
+.at-cie-z .at-gal.at-trzyma{width:36px;height:18px;border-radius:9px;border-color:#fff}
+@media (prefers-reduced-motion:reduce){.at-widoki *{transition:none!important}}
+
+/* mózg na pierwszym miejscu: scena bierze prawie cały ekran, pod mózgiem stoi jeden dok, a suwaki są ciche, dopóki nie tną */
+.at-dok{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px}
+:root:root .at-dok .at-widok,:root:root .at-dok .at-3d-start,:root:root .at-dok .at-pelny-ekran,:root:root .at-wiec>button{position:relative;inset:auto;margin:0}
+:root:root .at-dok .at-widok{height:42px;border-radius:14px;padding:4px}
+:root:root .at-dok .at-widok button{font-size:14px;padding:0 16px;border-radius:10px}
+:root:root .at-dok .at-3d-start,:root:root .at-dok .at-pelny-ekran,.at-wiecej{width:42px;height:42px}
+:root:root .at-dok .at-3d-start::after,:root:root .at-dok .at-pelny-ekran::after{top:auto;bottom:calc(100% + 8px);left:50%;right:auto;transform:translateX(-50%)}
+:root:root .at-dok .at-widok-opis{left:50%;right:auto;top:auto;bottom:calc(100% + 9px);transform:translateX(-50%);width:max-content;max-width:none;text-align:center;font-size:13px;text-shadow:0 0 6px #0e0d0b,0 0 12px #0e0d0b}
+:root:root .at-dok .at-widok-opis::after{display:none!important}
+.at-wiecej{flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--brzeg);border-radius:999px;background:var(--szklo);box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);cursor:pointer}
+.at-wiecej svg{width:17px;fill:#cfc8bb}.at-wiecej:hover,.at-wiecej[aria-expanded=true]{border-color:rgba(255,255,255,.5)}.at-wiecej[aria-expanded=true] svg{fill:#ffd987}.at-wiecej:focus-visible,.at-prz:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.at-wiec{position:absolute;z-index:3;right:0;bottom:calc(100% + 12px);display:none;flex-direction:column;gap:2px;width:190px;padding:7px;border:1px solid var(--brzeg);border-radius:16px;background:linear-gradient(170deg,rgba(58,55,50,.88),rgba(28,27,24,.93));box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 18px 44px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.at-wiec-otw .at-wiec{display:flex}
+:root:root .at-wiec>button{display:flex;width:100%;height:40px;box-sizing:border-box;align-items:center;justify-content:space-between;padding:0 10px;font:500 14px/1 Brygada,serif;color:#e2ddd4;background:none;border:1px solid transparent;border-radius:10px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
+:root:root .at-wiec>button:hover{background:rgba(255,255,255,.07)}
+:root:root .at-wiec .at-podpis{display:none}
+:root:root .at-wiec .at-staly[data-bez-listy]{display:none}
+.at-prz[aria-checked=true] .at-wl-tor::after{transform:translateX(16px)}
+@media (min-width:1000px){
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(560px,calc(100vh - 178px),980px)}
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d) .at-3d{inset:0}
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-z-prz):not(.at-bez-3d) .at-kol{display:none}
+}
+/* suwak, który nie tnie, jest cienki i przygaszony, a jaśnieje pod wskaźnikiem, pod klawiaturą i kiedy tnie; miejsca nie zmienia */
+.at-cie .at-koniec{opacity:.9}
+/* telefon: ⋯ rozwija wyłączniki pod wyborem obrazu */
+:root:root .at-tel .at-panel .at-wiecej{width:42px;height:42px}
+:root:root .at-tel:not(.at-wiec-otw) .at-panel .at-mozdzek,:root:root .at-tel:not(.at-wiec-otw) .at-panel .at-pien,:root:root .at-tel:not(.at-wiec-otw) .at-panel .at-interfejs,:root:root .at-tel:not(.at-wiec-otw) .at-panel .at-staly{display:none}
+:root:root .at-tel .at-panel .at-widok{max-width:calc(100% - 50px)}
+:root:root .at-tel:not(.at-wiec-otw) .at-panel .at-pelny-ekran{display:none}
+:root:root .at-tel .at-panel .at-pelny-ekran{order:3}
+@media (min-width:1000px){.at-cie-x .at-za,.at-cie-y .at-za{left:calc(100% + 24px)}}
+.at-pelny .at-dok{display:none}
+:root:root .wk-tu:empty{display:none}
+:root:root .at-dok{gap:8px}
+:root:root .at-dok .at-tryb,:root:root .at-dok .at-lista:not(.at-lista-off){flex:none;margin:0}
+:root:root .at-dok .at-tryb .sceny-btn{width:132px;height:42px;font-size:14px;border-radius:14px}
+:root:root .at-dok .at-lista select,:root:root .at-dok .at-szukaj input{width:196px;height:42px;min-height:42px;font-size:14px;border-radius:14px}
+:root:root .at-dok .at-tryb .sceny{left:0;right:auto;top:auto;bottom:calc(100% + 10px)}
+:root:root .at-dok .at-tryb .sceny button{font-size:14px;min-height:40px}
+:root:root .at-dok .at-tryb .sceny-btn .strz{transform:rotate(180deg)}:root:root .at-dok .at-tryb .sceny-btn[aria-expanded=true] .strz{transform:none}
+:root:root .at-dok #at-wyniki{left:0;right:auto;top:auto;bottom:calc(100% + 10px)}
+:root:root .at-dok .at-widok button{padding:0 13px}
+:root:root .at-dok .wk-tu{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:max-content;max-width:min(92vw,900px);margin:0;font-size:14px;text-align:center;text-shadow:0 0 6px #0e0d0b,0 0 12px #0e0d0b}
+.at-nazwane .at-dok .at-widok-opis{visibility:hidden}
+@media (min-width:1000px){
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-pasek{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(560px,calc(100vh - 118px),1040px)}
+}
+@media (min-width:1000px){:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d) .at-przypiete{transform:translate(-56px,-16px)}}
+/* menu sieci i płatów: ta sama tafla co menu trybu */
+.at-wybor{position:relative}
+.at-wybor .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:196px;height:42px;padding:0 13px 0 16px;box-sizing:border-box;font:500 14px/1 Brygada,serif;color:#e2ddd4;background:var(--szklo);border:1px solid var(--brzeg);border-radius:14px;box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);white-space:nowrap;cursor:pointer}
+.at-wybor.at-wybrane .sceny-btn{color:#ffd987}
+.at-wybor .sceny-nazwa{overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.at-wybor .sceny-btn .strz{flex:none;width:10px;height:6px;color:#cfc8bb;transition:transform .2s;transform:rotate(180deg)}.at-wybor .sceny-btn[aria-expanded=true] .strz{transform:none}
+.at-wybor .sceny{position:absolute;left:0;bottom:calc(100% + 10px);z-index:30;display:flex;flex-direction:column;min-width:100%;width:max-content;box-sizing:border-box;padding:4px;background:linear-gradient(170deg,rgba(52,50,46,.9),rgba(28,27,24,.93));border:1px solid var(--brzeg);border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 40px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.at-wybor .sceny[hidden]{display:none}
+.at-wybor .sceny button{display:flex;align-items:center;gap:10px;font:500 14px/1 Brygada,serif;color:#cfc8bb;background:none;border:0;border-radius:9px;padding:0 14px;min-height:40px;text-align:left;white-space:nowrap;cursor:pointer}
+.at-wybor .sceny i{flex:none;width:9px;height:9px;border-radius:50%}
+.at-wybor .sceny button[aria-pressed="true"]{background:rgba(240,192,96,.16);color:#f0c060}
+@media (hover:hover){.at-wybor .sceny-btn:hover{border-color:rgba(255,255,255,.5)}.at-wybor .sceny button:hover{color:#f0c060;background:rgba(240,192,96,.08)}}
+.at-wybor .sceny-btn:focus-visible{outline:2px solid #f0c060;outline-offset:2px}.at-wybor .sceny button:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+:root:root .at-tel .at-wybor .sceny-btn{width:100%;height:44px;font-size:16px;border-radius:11px}
+:root:root .at-tel .at-wybor .sceny{left:auto;right:0}
+:root:root .at-tel .at-wybor .sceny button{min-height:44px;font-size:16px}
+@media (min-width:721px) and (max-width:999px){.at-wybor .sceny{top:calc(100% + 6px);bottom:auto}}
+.at-pelny .at-wybor .sceny{top:calc(100% + 6px);bottom:auto;left:auto;right:0}
+/* mózg pokazuje się raz, gotowy; długie wczytywanie mówi, że trwa */
+.at-glowny:not(.at-gotow):not(.at-bez-3d) .at-3d-scena,.at-glowny:not(.at-gotow):not(.at-bez-3d) .at-cie{opacity:0!important}
+.at-3d-scena{transition:opacity .4s}
+.at-glowny:not(.at-gotow):not(.at-bez-3d) .at-3d::before{content:'wczytuję mózg';position:absolute;left:0;right:0;top:44%;text-align:center;font:italic 400 15px/1 Brygada,serif;color:#a09888;opacity:0;animation:at-czeka .5s 1.2s forwards}
+@keyframes at-czeka{to{opacity:1}}
+/* pole cięć: trzy leżące suwaki w jednej tafli, z prawej strony mózgu, a na telefonie pod nim */
+.at-ciecia{box-sizing:border-box;width:212px;padding:8px 16px 12px;border:1px solid var(--brzeg);border-radius:16px;background:var(--szklo);box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
+.at-bez-ui .at-ciecia{display:none}
+:root:root .at-glowny.at-bez-ui .at-kol{visibility:visible}
+:root:root .at-ciecia .at-cie{position:relative;inset:auto;width:100%;height:52px;margin:0;visibility:visible}
+:root:root .at-ciecia .at-cie .at-koniec-a{position:absolute;left:0;right:auto;top:6px;bottom:auto;transform:none;font-size:13px}
+:root:root .at-ciecia .at-cie .at-za{position:absolute;left:auto;right:0;top:6px;bottom:auto;transform:none;display:block}
+:root:root .at-ciecia .at-cie .at-za .at-koniec{font-size:13px}
+:root:root .at-ciecia .at-cie .at-tor{position:absolute;left:-10px;right:-10px;top:auto;bottom:0;width:auto;height:30px}
+:root:root .at-ciecia .at-cie .at-tor::before{left:0;right:0;top:50%;bottom:auto;width:auto;height:8px;margin:-4px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 42%,rgba(255,255,255,.09))}
+:root:root .at-ciecia .at-cie .at-zostaje{top:50%;height:4px;margin:-2px 0 0;background:linear-gradient(180deg,#ffe3a6,#e0a94a 60%,#b98432)}
+:root:root .at-ciecia .at-cie .at-gal{top:50%;width:13px;height:24px;border-radius:7px}
+:root:root .at-ciecia .at-cie .at-gal::before{left:50%;right:auto;top:4px;bottom:4px;width:2px;height:auto;margin:0 0 0 -1px}
+:root:root .at-ciecia .at-cie .at-gal.at-trzyma,:root:root .at-ciecia .at-tor:active .at-gal:focus{width:16px;height:28px}
+@media (min-width:1000px){
+/* w prawym dolnym rogu ekranu (jego słowa, 2026-12-30: *put them into corner*); węższe okno stawia je nad menu, a przekroje stoją nad nimi */
+.at-ciecia{position:absolute;right:calc(50% - 50vw + 24px);bottom:10px;z-index:5}
+}
+@media (max-width:999px){.at-ciecia{margin:14px auto 0;width:min(100%,520px)}:root:root .at-3d{--pas-g:20px;--pas-p:14px;--pas-d:20px;--pas-l:14px}}
+@media (max-width:720px){:root:root .at-tel .at-ciecia{width:100%;padding:8px 20px 14px}:root:root .at-tel .at-ciecia .at-cie{height:58px}:root:root .at-tel .at-ciecia .at-cie .at-gal{width:18px;height:30px;border-radius:9px}:root:root .at-tel .at-ciecia .at-koniec{font-size:14px!important}}
+@media (min-width:1000px){:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d) .at-kol{bottom:66px}}
+/* pasy przepuszczały palec obok suwaków wokół mózgu; suwaków tam nie ma, a pas zasłaniał uchwyt szyby */
+.at-3d .at-3d-pas{display:none}
+@media (min-width:1000px){
+:root:root .wk.at{padding-top:12px}
+:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(520px,calc(100vh - 70px),1100px)}
+:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:204px;right:calc(50% - 50vw + 24px)}
+}
+@media (min-width:1000px) and (max-width:1339px){.at-ciecia{bottom:66px}:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:258px}}
+@media (min-width:1000px) and (max-width:1339px),(min-width:1000px) and (max-height:799px){:root:root .at-widoki:not(.at-pelny) .at-kol figcaption,:root:root .at-widoki:not(.at-pelny) .at-kol .wk-mm{display:none}}
+@media (min-width:721px) and (max-width:999px){.at-ciecia{margin-top:64px}}
+/* po przeglądzie 2026-12-30 */
+.at-cie .at-tor{transition:opacity .3s}
+.at-cie:not(.at-os-tnie):not(:hover):not(:focus-within) .at-tor{opacity:.5}
+.at-cie .at-koniec{opacity:1;color:#b3ab9e}
+.at-pelny .at-wiecej{display:none!important}
+.at-wybor .sceny,:root:root .at-tryb .sceny{max-height:min(440px,58svh);overflow-y:auto;overscroll-behavior:contain}
+@media (min-width:1000px){
+/* powrót do karty stoi nad sceną, a nie w rzędzie, który spychał menu pod ekran; pasek ciasteczka odsuwa menu od dołu */
+:root:root .wk.at .at-wroc{position:absolute;left:24px;top:52px;z-index:6;margin:0;padding:8px 0}
+.at-wroc:not([hidden])~.at-grid .at-przypiete{margin-top:34px}
+:root:root.zgoda-widoczna .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(440px,calc(100vh - 78px - var(--zgoda-h,0px) - 16px),1100px)}
+}
+@media (min-width:1000px) and (max-width:1339px){.at-wiec{right:165px}}
+@media (min-width:1000px) and (max-width:1339px){:root:root .at-dok .wk-tu{max-width:calc(100vw - 500px)}}
+/* po przeglądzie przed wypchnięciem, 2026-12-30: w pełnym ekranie kolumna przekrojów kończy się nad suwakami; bez grafiki 3D menu stoi
+   w zwykłym biegu strony, pod przekrojami, a suwaki, które tną mózg w 3D, znikają */
+@media (min-width:1000px){
+:root:root .at-widoki.at-pelny .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:226px}
+.at-glowny.at-bez-3d .at-dok{position:static;transform:none;margin:18px auto 0;width:max-content;max-width:100%}
+.at-glowny.at-bez-3d .at-ciecia{display:none}
+}
+@media (min-width:1000px) and (max-width:1339px),(min-width:1000px) and (max-height:799px){
+.at-widoki.at-pelny .at-ciecia{bottom:10px}
+:root:root .at-widoki.at-pelny .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:204px}
+:root:root .at-widoki.at-pelny .at-kol figcaption,:root:root .at-widoki.at-pelny .at-kol .wk-mm{display:none}
+}
+@media (min-width:1340px){:root:root .at-widoki.at-pelny .at-glowny:not(.at-bez-3d) .at-kol{right:16px}}
+/* wyjście z pełnego ekranu stoi samo w prawym górnym rogu, jako × (jego słowa, 2026-12-30: *after the full screen we have no return
+   button, only the esc works*; wcześniej mała ikona w środku rzędu, przy części szerokości pod tekstem) */
+@media (min-width:1000px){
+:root:root .at-widoki.at-pelny>.at-pelny-ekran{position:absolute;top:21px;right:24px;left:auto;bottom:auto;z-index:20;width:42px;height:42px;margin:0;color:#f0c060}
+:root:root .at-widoki.at-pelny>.at-pelny-ekran svg{width:16px;height:16px;stroke-width:1.8}
+:root:root .at-widoki.at-pelny>.at-pelny-ekran::after{top:calc(100% + 8px);bottom:auto;left:auto;right:0;transform:none}
+.at-widoki.at-pelny .at-pasek{padding-right:58px;box-sizing:border-box}
+.at-widoki.at-pelny .at-przyciski .at-widok-opis{display:none}
+}

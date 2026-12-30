@@ -14,6 +14,15 @@ export async function rozpakuj(odp) {
   return gunzip(new Uint8Array(await odp.arrayBuffer()));
 }
 
+// plik, który czytają dwa moduły (objętość mózgu: przekroje i mózg w 3D), idzie po sieci raz; oba tylko z niego czytają
+const RAZ = {};
+export const raz = (url) => (RAZ[url] = RAZ[url] || fetch(url).then((r) => { if (!r.ok) throw new Error(url); return rozpakuj(r); }).catch((e) => { delete RAZ[url]; throw e; }));
+
+// czy to sam adres Atlasu, od którego zaczyna się jego otwarcie: liczą się tylko parametry Atlasu, więc znacznik dopisany do linku przez
+// serwis, na przykład ?fbclid=, niczego nie zmienia (przegląd 2026-12-30)
+export const PARAMETRY = ['widok', 'tnij', 'x', 'y', 'z'];
+export const samAtlas = () => { const q = new URLSearchParams(location.search); return !location.hash && /^\/atlas\/?$/.test(location.pathname) && !PARAMETRY.some((k) => q.has(k)); };
+
 // długości i odległości: podstawy i liczby dodatkowych bitów (RFC 1951, 3.2.5)
 const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
 const LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];

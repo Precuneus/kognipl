@@ -77,19 +77,19 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
       {/* mózg nie stoi w pudełku (jego słowa, 2026-11-11: *do not box it*) */}
       <section aria-label="Atlas Mózgu" class="at-widoki">
         <div class="at-pasek">
-          <h1 class="at-tytul">Atlas Mózgu</h1>
+          <h1 class="at-tytul sr-only">Atlas Mózgu</h1>
           {/* w pełnym ekranie przyciski widoku stoją tu, w jednym rzędzie u góry (jego słowa, 2026-12-13: *In the fullscreen, set every
               interface button to a single row at the top*); `mozg3d.js` przenosi je przy wejściu i odnosi przy wyjściu */}
           <div class="at-przyciski" role="group" aria-label="Widok" hidden></div>
           <p class="wk-tu" aria-live="polite"></p>
           {/* przełącznik stoi w miejscu w obu stanach (design: *a control holds its place*) */}
-          <label class="at-lista" data-tryb="sieci"><span class="sr-only">Sieć</span><select><option value="">wybierz sieć</option><option value="wiele" hidden></option>{sieciListy.map((n) => <option value={n}>{n} · {NETN[n]}</option>)}</select></label>
+          <div class="at-lista" data-tryb="sieci" data-nazwa="Sieć" data-wszystkie="wszystkie sieci"><select hidden><option value="">wybierz sieć</option><option value="wiele" hidden></option>{sieciListy.map((n) => <option value={n}>{n} · {NETN[n]}</option>)}</select></div>
           {/* w trybie Obszary pole szukania w miejscu listy (jego słowo, 2026-11-11: *add the search*): pisanie zawęża obszary po nazwie
               polskiej, angielskiej i po skrócie, puste pole pokazuje całą listę w jej kolejności; strzałki, Enter i Esc jak w liście */}
           {/* w trybie Połączenia to samo pole szukania: obszar z listy zaznacza parcelę w swoim środku (jego słowa, 2026-11-18: *I want the
               connections on the atlas, not the landing page*, potem *ok, start preparing the first option*) */}
           {/* w trybie Płaty lista płatów (jego słowa, 2026-11-11: *we should add płaty to the views*) */}
-          <label class="at-lista at-lista-off" data-tryb="platy"><span class="sr-only">Płat</span><select><option value="">wybierz płat</option>{PLATY.map((p) => <option value={p}>{p}</option>)}</select></label>
+          <div class="at-lista at-lista-off" data-tryb="platy" data-nazwa="Płat" data-wszystkie="wszystkie płaty"><select hidden><option value="">wybierz płat</option>{PLATY.map((p) => <option value={p}>{p}</option>)}</select></div>
           <div class="at-lista at-lista-off at-szukaj" data-tryb="obszary polaczenia">
             <label class="sr-only" for="at-szukaj">Szukaj obszaru</label>
             <input id="at-szukaj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="at-wyniki" autocomplete="off" spellcheck="false" placeholder="szukaj obszaru" data-lista={JSON.stringify(grupy)} />
@@ -113,7 +113,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
             {/* widok: na czym stoją cięcia (jego słowa, 2026-12-22: *we could have the views actually... default / anatomical / mri?*, potem *go*).
                 Odstępstwo od menu trybów obok: trzy słowa stoją na wierzchu, bo czytelnik przełącza je tam i z powrotem w jednym miejscu,
                 a w liście każde porównanie kosztowałoby dwa kliknięcia */}
-            <div class="at-widok" role="group" aria-label="Obraz na cięciach"><button type="button" data-widok="" data-podpis="rysunek Atlasu" aria-pressed="true">domyślny</button><button type="button" data-widok="anatomia" data-podpis="mózg jednego człowieka barwiony na ciała komórek" aria-pressed="false">anatomia</button><button type="button" data-widok="mri" data-podpis="skan uśredniony ze 152 osób" aria-pressed="false">MRI</button><button type="button" data-widok="porownanie" data-podpis="uśredniony skan 152 osób i mózg jednego człowieka" data-uwaga="Bruzda urywa się na krawędzi, bo u tego człowieka biegnie inaczej albo obrazy są przesunięte." aria-pressed="false">porównanie</button><span class="at-widok-opis" aria-live="polite"></span></div>
+            <div class="at-widok" role="group" aria-label="Obraz na cięciach"><button type="button" data-widok="" data-podpis="rysunek Atlasu" aria-pressed="true">rysunek</button><button type="button" data-widok="anatomia" data-podpis="mózg jednego człowieka barwiony na ciała komórek" aria-pressed="false">anatomia</button><button type="button" data-widok="mri" data-podpis="skan uśredniony ze 152 osób" aria-pressed="false">MRI</button><button type="button" data-widok="porownanie" data-podpis="uśredniony skan 152 osób i mózg jednego człowieka" data-uwaga="Bruzda urywa się na krawędzi, bo u tego człowieka biegnie inaczej albo obrazy są przesunięte." aria-pressed="false">porównanie</button><span class="at-widok-opis" aria-live="polite"></span></div>
             {/* czyj to mózg, widać cały czas obok przełącznika (przegląd 2026-12-23: na telefonie mówił o tym tylko drobny druk pod przekrojami, a
                 dymek na komputerze zasłaniał *lewa* i pół suwaka); wskazany przycisk pokazuje tam swój opis, zanim się go wciśnie */}
             {/* powrót do widoku startowego, widoczny zawsze, przed suwakami w kolejności klawiatury (przegląd Atlasu 2026-11-11: po
@@ -125,19 +125,21 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
             <button type="button" class="at-pien" role="switch" aria-checked="true" aria-label="Pień mózgu">pień<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             {/* suwaki i przekroje do schowania, obok móżdżku (jego słowa, 2026-12-08: *add a button to remove the interface and przekroje, next to
                 the one for removing the mozdzek*); cięcia zostają, jak stały */}
-            <button type="button" class="at-interfejs" role="switch" aria-checked="true" aria-label="Suwaki i przekroje">interfejs<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+            <button type="button" class="at-interfejs" role="switch" aria-checked="true" aria-label="Suwaki cięć">suwaki<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             {/* pełny ekran (jego słowa, 2026-12-12: *We need a fullscreen mode there, to press it and expand the interface*): cały blok Atlasu,
                 pasek z listą i scena, na całym ekranie; ten sam przycisk i Esc go zamykają */}
-            <button type="button" class="at-pelny-ekran" aria-pressed="false" aria-label="Pełny ekran" data-podpis="otwórz pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-pe-wyjdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="at-pe-wroc" d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></svg></button>
+            <button type="button" class="at-pelny-ekran" aria-pressed="false" aria-label="Pełny ekran" data-podpis="otwórz pełny ekran"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-pe-wyjdz" d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/><path class="at-pe-wroc" d="M3.2 3.2l9.6 9.6M12.8 3.2l-9.6 9.6"/></svg></button>
             {/* widok trzymany przy wyborze z listy (jego słowa, 2026-12-12: *We want a button where choosing a different structure at the list
                 will not change the view. something like keep the view fixed*): włączony, wybór z listy zapala obszar, a kamera, cięcia i
                 przekroje zostają */}
             <button type="button" class="at-staly" role="switch" aria-checked="false" aria-label="Stały widok przy wyborze z listy">stały widok<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
-            <Fragment set:html={ciecie('x') + ciecie('z') + ciecie('y')} />
             <div class="wk-kody at-3d-nazwa" aria-hidden="true" hidden></div>
           </div>
           {/* przypięte struktury (jego notatki, 2026-11-15: *each with its own toggle*): zaznaczony obszar przypina się chipem, przypięty
               chip pokazuje i chowa bryłę, × odpina; na komputerze w rzędzie nad sceną za ↻ i móżdżkiem, na węższym ekranie pod mózgiem */}
+          {/* suwaki cięć stoją razem w jednym małym polu obok mózgu (jego słowa, 2026-12-30: *the bar and the sliders collide - we need to solve it
+              somehow*; wcześniej wokół mózgu, od 2026-11-16): uchwyt na szybie przesuwa cięcie na mózgu, a suwak zaczyna nowe i ustawia dokładnie */}
+          <div class="at-ciecia" role="group" aria-label="Cięcia"><Fragment set:html={ciecie('x') + ciecie('y') + ciecie('z')} /></div>
           <p class="at-brak" role="status" hidden></p>
           <div class="at-przypiete" role="group" aria-label="Przypięte struktury" hidden></div>
           <div class="at-kol">
@@ -167,6 +169,43 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
         var pole = blok.querySelector('#at-szukaj'), vv = window.visualViewport, nad = function () { blok.style.setProperty('--at-nad', Math.max(130, Math.round(pole.getBoundingClientRect().top - (vv ? vv.offsetTop : 0) - 14)) + 'px'); };
         pole.addEventListener('focus', nad); pole.addEventListener('input', nad); if (vv) { vv.addEventListener('resize', nad); vv.addEventListener('scroll', nad); }
         new MutationObserver(ust).observe(blok, { attributes: true, attributeFilter: ['class'] });
+        // mózg na pierwszym miejscu (jego słowa, 2026-12-30: *it became a bit noisy. The brain should be on the first place*): na komputerze
+        // jeden dok ze szkła pod mózgiem, a wyłączniki czekają za przyciskiem ⋯; na telefonie ⋯ rozwija je w miejscu
+        var N = function (k, t) { var e = document.createElement(t || 'div'); e.className = k; return e; };
+        var dok = N('at-dok'), wiec = N('at-wiec'), wg = N('at-wiecej', 'button'), prz = N('at-prz', 'button'), wid = blok.querySelector('.at-widok');
+        dok.setAttribute('role', 'group'); dok.setAttribute('aria-label', 'Widok mózgu'); wg.type = prz.type = 'button';
+        wg.setAttribute('aria-expanded', 'false'); wg.setAttribute('aria-label', 'Więcej ustawień widoku'); wg.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="13" cy="8" r="1.3"/></svg>';
+        prz.setAttribute('role', 'switch'); prz.setAttribute('aria-checked', 'false'); prz.innerHTML = 'przekroje<span class="at-wl-tor" aria-hidden="true"></span>';
+        prz.addEventListener('click', function () { var t = prz.getAttribute('aria-checked') !== 'true'; prz.setAttribute('aria-checked', t); gl.classList.toggle('at-z-prz', t); document.querySelector('.at-grid').dispatchEvent(new CustomEvent('atlas-przekroje')); });
+        var otworz = function (t) { wg.setAttribute('aria-expanded', t); blok.classList.toggle('at-wiec-otw', t); };
+        wg.addEventListener('click', function () { otworz(wg.getAttribute('aria-expanded') !== 'true'); });
+        document.addEventListener('pointerdown', function (e) { if (!blok.classList.contains('at-tel') && !e.target.closest('.at-wiec,.at-wiecej')) otworz(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wg.getAttribute('aria-expanded') === 'true') { otworz(false); wg.focus(); } });
+        var q = function (s) { return blok.querySelector(s); };
+        // wszystko, czym się wybiera, stoi w jednym menu pod mózgiem: co (sieci, płaty, obszary), która, na jakim obrazie (jego słowa,
+        // 2026-12-30: *sieci and wybierz siec should go to the menu as well, remove the atlas mozgu and sieci wielkoskalowe in the top left*)
+        var szer = matchMedia('(min-width:1000px)'), listy = [].slice.call(pasek.querySelectorAll('.at-lista')), st3 = q('.at-3d-start');
+        var wDoku = [tryb].concat(listy, [wid, st3, q('.at-pelny-ekran'), wg, wiec, tu]), wWiec = [prz, q('.at-interfejs'), q('.at-mozdzek'), q('.at-pien'), q('.at-staly')].filter(Boolean);
+        var uloz = function (dom, el) { var d = [].slice.call(dom.children); if (d.length === el.length && el.every(function (e, n) { return d[n] === e; })) return; el.forEach(function (e) { dom.appendChild(e); }); };
+        var ust2 = function () {
+          var pelny = blok.classList.contains('at-pelny'), tel = blok.classList.contains('at-tel');
+          if (tel) { dok.remove(); if (st3.parentNode !== sc) sc.appendChild(st3); if (wg.parentNode !== panel) panel.insertBefore(wg, q('.at-pelny-ekran').nextSibling); return; }
+          if (pelny || !szer.matches) {
+            wPasku.forEach(function (w) { pasek.appendChild(w); });
+            if (!pelny) { for (var i = domy.length - 1; i >= 0; i--) if (wDoku.indexOf(domy[i]) >= 0 || wWiec.indexOf(domy[i]) >= 0) sc.insertBefore(domy[i], domy[i + 1] && domy[i + 1].parentNode === sc ? domy[i + 1] : null); dok.remove(); }
+            return;
+          }
+          if (dok.parentNode !== gl) gl.insertBefore(dok, sc.nextSibling);
+          uloz(dok, wDoku); uloz(wiec, wWiec);
+        };
+        // nazwa zaznaczenia zastępuje zdanie o obrazie; klasa, a nie :has(:empty), bo Safari nie przelicza go po zmianie (audyt 2026-12-30)
+        var nazwane = function () { var t = !!tu.firstChild; if (t !== blok.classList.contains('at-nazwane')) blok.classList.toggle('at-nazwane', t); };
+        new MutationObserver(nazwane).observe(tu, { childList: true }); nazwane();
+        // anatomia pierwsza, bo od niej Atlas się zaczyna
+        wid.insertBefore(wid.querySelector('[data-widok=""]'), wid.querySelector('[data-widok="mri"]'));
+        ust2(); [mq, szer].forEach(function (m) { if (m.addEventListener) m.addEventListener('change', ust2); else m.addListener(ust2); });
+        new MutationObserver(ust2).observe(dok, { childList: true });
+        new MutationObserver(ust2).observe(blok, { attributes: true, attributeFilter: ['class'] });
       })();
       </script>
       <section aria-label="Karty" class="wk-box at-karty" hidden>
@@ -186,6 +225,22 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
   import { mozg3d } from '../../karty/mozg3d.js';
   import { ciecia } from '../../karty/ciecia.js';
   import { menuScen } from '../../karty/sceny-menu.js';
+  // sieć i płat wybiera się w tym samym menu co tryb (jego słowa, 2026-12-30: *the wybierz siec, why it has a different interface?*; wcześniej
+  // systemowa lista przeglądarki); ukryty select zostaje pamięcią wyboru, którą czyta i pisze `ziarno.js`
+  document.querySelectorAll<HTMLElement>('.at-lista[data-wszystkie]').forEach((l) => {
+    const s = l.querySelector('select')!, grid = document.querySelector<HTMLElement>('.at-grid')!, barwy = JSON.parse(grid.dataset.kolory || '{}');
+    const m = document.createElement('div'); m.className = 'at-wybor sceny-menu';
+    m.innerHTML = '<button class="sceny-btn" type="button" aria-expanded="false"><span class="sr-only">' + l.dataset.nazwa + ' </span><span class="sceny-nazwa"></span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" role="group" aria-label="' + l.dataset.nazwa + '" hidden></div>';
+    const lista = m.querySelector('.sceny')!, nazwa = (o: HTMLOptionElement) => (o.value ? o.textContent!.replace(/^[A-Z]+ · /, '') : l.dataset.wszystkie!);
+    [...s.options].filter((o) => o.value !== 'wiele').forEach((o) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.w = o.value;
+      if (barwy[o.value]) { const k = document.createElement('i'); k.style.background = barwy[o.value]; b.append(k); }
+      b.append(nazwa(o)); b.addEventListener('click', () => { s.value = o.value; s.dispatchEvent(new Event('change')); }); lista.append(b);
+    });
+    l.append(m);
+    const menu = menuScen(m), odswiez = () => { const o = s.selectedOptions[0]; menu.nazwij(o && o.value ? nazwa(o) : s.options[0].textContent!); m.classList.toggle('at-wybrane', !!(o && o.value)); lista.querySelectorAll<HTMLElement>('button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.w === s.value)); }); };
+    s.addEventListener('at-zmiana', odswiez); s.addEventListener('change', odswiez); odswiez();
+  });
   import { iskraKursu } from '../../karty/iskra.js';
   // Atlas nie ma kart (2026-12-01): zaznaczenie zmienia tytuł strony na nazwę zaznaczenia, a karta stoi w wiki, do której prowadzi link
   // w zaznaczeniu nad widokami
