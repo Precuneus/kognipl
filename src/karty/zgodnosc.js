@@ -9,9 +9,32 @@
 
 export async function rozpakuj(odp) {
   if (typeof DecompressionStream !== 'undefined' && odp.body) {
-    return new Uint8Array(await new Response(odp.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    return rozplec(new Uint8Array(await new Response(odp.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));
   }
-  return gunzip(new Uint8Array(await odp.arrayBuffer()));
+  return rozplec(gunzip(new Uint8Array(await odp.arrayBuffer())));
+}
+
+// siatka mózgu zapisana różnicami (`pakuj.py`, nagłówek RZN1) wraca do swoich bajtów, co do jednego; każdy inny plik przechodzi nietknięty
+export function rozplec(b) {
+  if (b[0] !== 82 || b[1] !== 90 || b[2] !== 78 || b[3] !== 49) return b;
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), out = new Uint8Array(dv.getUint32(4, true)), ile = dv.getUint32(8, true);
+  let o = 12 + 8 * ile, q = 0;
+  for (let c = 0; c < ile; c++) {
+    const w = dv.getUint32(12 + 8 * c, true), n = dv.getUint32(16 + 8 * c, true);
+    if (!w) out.set(b.subarray(o, o + n), q);
+    else {
+      const m = n / (3 * w);
+      for (let k = 0; k < 3; k++) for (let i = 0, a = 0, p = o + k * w * m, d = q + k * w; i < m; i++, d += 3 * w) {
+        let z = b[p + i] | b[p + m + i] << 8;
+        if (w === 4) z = (z | b[p + 2 * m + i] << 16 | b[p + 3 * m + i] << 24) >>> 0;
+        a = (a + ((z >>> 1) ^ -(z & 1))) | 0;
+        out[d] = a; out[d + 1] = a >> 8;
+        if (w === 4) { out[d + 2] = a >> 16; out[d + 3] = a >> 24; }
+      }
+    }
+    o += n; q += n;
+  }
+  return out;
 }
 
 // plik, który czytają dwa moduły (objętość mózgu: przekroje i mózg w 3D), idzie po sieci raz; oba tylko z niego czytają

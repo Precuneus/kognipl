@@ -45,7 +45,7 @@ const BIB = [
 ];
 const opis = 'Postać zastanawia się i mówi „telefon”. Na modelu mózgu obok widać obwód mowy, który prowadzi od sieci limbicznej dwiema gałęziami do zakrętu czołowego dolnego i ust, cały albo z uszkodzeniem, z którym badania wiążą afazję Broki albo afazję Wernickego.';
 ---
-<Base title="Od myślenia do mówienia · Animacje · kogni.pl" activePage="animacje" description={opis}>
+<Base title="Od myślenia do mówienia · Animacje · kogni.pl" activePage="animacje" description={opis} dane3d={['kora-2.bin', 'postac.bin?v=20261222', 'drogi.bin?v=20261223c'].map((n) => '/images/animacje/' + n)}>
 <div class="sym mw">
 <h1 class="sr">Animacje, scena Od myślenia do mówienia. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
@@ -154,7 +154,7 @@ async function gz(name) {   // the film's files and the surface it shares with t
   for (const d of ['/images/animacje/']) { try { const r = await fetch(d + name + '.bin' + (WERSJE[name] ? '?v=' + WERSJE[name] : '')); if (r.ok) return await rozpakuj(r); } catch (e) { /* the next folder */ } }
   throw new Error(name); }
 let krb, pcb, drB, ciB, trB;
-try { [krb, pcb, drB, ciB, trB] = await Promise.all([gz('kora'), gz('postac'), gz('mowienie_drogi'), gz('mowienie_ciala'), gz('drogi')]); }
+try { [krb, pcb, drB, ciB, trB] = await Promise.all([gz('kora-2'), gz('postac'), gz('mowienie_drogi'), gz('mowienie_ciala'), gz('drogi')]); }
 catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
 function sciezka(pts) {
   const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1]));
@@ -193,7 +193,7 @@ const aLat = new Float32Array(nv).fill(0.6);
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const rB = renderer(cB), rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 rB.localClippingEnabled = true;

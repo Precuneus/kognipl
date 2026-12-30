@@ -35,7 +35,7 @@ const BIB = [
 ];
 const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową sięgają z kartą w prawej dłoni do szczeliny skrzynki na listy. Na modelu mózgu obok kora wzrokowa przekazuje pomiar szlakiem grzbietowym do kory przedruchowej, a szlakiem brzusznym do hipokampa. Pacjentka D.F. z uszkodzonym szlakiem brzusznym ledwie potrafiła pokazać, jak ustawiona jest szczelina, a kartę wkładała w nią sprawnie.';
 ---
-<Base title="Wkładanie · Animacje · kogni.pl" activePage="animacje" description={opis}>
+<Base title="Wkładanie · Animacje · kogni.pl" activePage="animacje" description={opis} dane3d={['kora-2.bin', 'tracts3.bin?v=20261206', 'drogi.bin?v=20261223c'].map((n) => '/images/animacje/' + n)}>
 <div class="sym">
 <h1 class="sr">Animacje, scena Wkładanie. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
@@ -129,7 +129,7 @@ async function gz(name, v) { // the data files are gzip, served beside the page;
   return rozpakuj(r);
 }
 let krb, dat, tr3, cib, drg, mdr;
-try { [krb, dat, tr3, cib, drg, mdr] = await Promise.all([gz('kora'), gz('szlaki'), gz('tracts3', '20261206'), gz('wkladanie_ciala'), gz('drogi'), gz('mysl_drogi', '20261206')]); }
+try { [krb, dat, tr3, cib, drg, mdr] = await Promise.all([gz('kora-2'), gz('szlaki'), gz('tracts3', '20261206'), gz('wkladanie_ciala'), gz('drogi'), gz('mysl_drogi', '20261206')]); }
 catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych. Odśwież stronę.</div>'); throw e; }
 
 // ---------- the surface, its left hemisphere, and for each vertex its route, the lesions and what each lesion cuts off ----------
@@ -163,7 +163,7 @@ const VOLLEY = `float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/3.
 
 // ---------- brain view ----------
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const cB = $('cB'), rB = renderer(cB); rB.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rB.localClippingEnabled = true;
 const sB = new THREE.Scene();
 const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);

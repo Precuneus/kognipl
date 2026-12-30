@@ -542,6 +542,7 @@ html.roj-cicho .roj-t{opacity:1;transform:none;transition:none}
 import MS from '../karty/mozg-startowy.json';
 // roundRect tam, gdzie go brakuje (Safari przed 16), zanim cokolwiek narysuje plakietkę pod lupą
 import '../karty/zgodnosc.js';
+import { rojGL } from '../karty/roj-gl.js';
 // Iskra: jedno oko i jedno życie w wolnych odcinkach dla całej strony (THREADS/WWW/KOGNIPL/ISKRA.md)
 import { rysujSnop, rysujOko, okoKrok } from '../iskra/oko.js';
 import { nowaWolna, wolnaKrok, ziarno } from '../iskra/wolna.js';
@@ -574,14 +575,25 @@ const kubel = (u: number, v: number) => Math.max(0, Math.min(44, (v / 4) | 0)) *
 const SW_L = (() => { const v = [-.45, -.7, .55], m = Math.hypot(...v); return v.map((a) => a / m); })();
 let JN = 1;
 const P3: any[] = [];
+const RZ: any = { ile: -1, S3: 0, JN: 0, yaw: 0, pitch: 0, wid: [], nr: 0, spis: null, spisN: -1, spisP: 0 };
 function rzutuj() {
   const yaw = OBROT.yaw * LD.w + OBR, pitch = OBROT.pitch * LD.w;
   CY = Math.cos(yaw); SY = Math.sin(yaw); CP = Math.cos(pitch); SP = Math.sin(pitch);
   const glebia = 140 * Math.abs(CY) + 178 * Math.abs(SY);
   KS = Math.min(1, 141 / (141 * Math.abs(CP) + glebia * Math.abs(SP)));
-  ZB.fill(-1e9);
   const K3 = S3 * KS;
   const wnetrze = IS.wn > .001 || ST.mode === 'nurkuje' || ST.mode === 'latarnia' || ROZB.on, un = UNOS.A > .01 || UNOS.A < -.01;
+  // Mózg sam z siebie tylko się kołysze, o ułamek stopnia na klatkę. Miejsce punktu liczy się co klatkę, ale to, co go zasłania i jak pada na
+  // niego światło, dopiero gdy mózg obróci się o ćwierć stopnia, a punkty zasłonięte czekają do tej chwili
+  if (!wnetrze && !un && !ROZB.on && RZ.ile === P3.length && RZ.S3 === S3 && RZ.JN === JN && Math.abs(yaw - RZ.yaw) + Math.abs(pitch - RZ.pitch) < .004) {
+    for (const p of RZ.wid) {
+      const sx = YC - p.Y, sy = ZC - p.Z, sz = -p.X, sz2 = -sx * SY + sz * CY;
+      p.u = 120 + (sx * CY + sz * SY) * K3; p.v = 90 + (sy * CP - sz2 * SP) * K3; p.d3 = sy * SP + sz2 * CP;
+    }
+    kotwice3(); return;
+  }
+  RZ.ile = wnetrze || un || ROZB.on ? -1 : P3.length; RZ.S3 = S3; RZ.JN = JN; RZ.yaw = yaw; RZ.pitch = pitch; RZ.wid = []; RZ.nr++;
+  ZB.fill(-1e9);
   for (const p of P3) {
     if (p.wn && !wnetrze) continue;
     const dA = un && !p.wn && p.tu.includes(UNOS.n) ? UNOS.A : 0;
@@ -598,7 +610,18 @@ function rzutuj() {
     const dz = ZB[kubel(p.u, p.v)] - p.d3;
     p.vis = cl(1 - (dz - 5) / 6) * sm(cl((p.nz + .2) / .4));
     p.j = (.25 + .45 * Math.max(0, p.nx * SW_L[0] + p.ny * SW_L[1] + p.nz * SW_L[2]) + .3 * p.k) * JN;
+    if (p.vis >= .02) RZ.wid.push(p);
   }
+  kotwice3();
+}
+// punkty, które w spokojnej klatce mogą coś narysować: widoczne punkty kory i te spoza kory (kreski, litery); reszta ma `ea` równe zeru
+function spokojne() {
+  if (RZ.spis && RZ.spisN === RZ.nr && RZ.spisP === P.length) return RZ.spis;
+  for (const p of P3) if (p.wn || p.vis < .02) p.ea = 0;
+  RZ.spis = RZ.wid.concat(P.filter((p) => p.X === undefined && !p.ukr)); RZ.spisN = RZ.nr; RZ.spisP = P.length;
+  return RZ.spis;
+}
+function kotwice3() {
   for (const k in KOTW3) { const K = KOTW3[k]; if (!K) continue; const [u, v] = rzut(K[0], K[1], K[2]); KOTWICA[+k] = [u, v]; CENT[+k] = [u, v]; }
 }
 function losujSiec(p: any, r: () => number) {
@@ -3287,6 +3310,7 @@ function rozsun() {
 // kolejność rysowania nie zmienia obrazu.
 const KUB_K = new Map<number, number[]>(), KUB_T = new Map<number, number[]>();
 let KUB_N = 0;
+const ROJGL = rojGL();
 const ROJ_ST: any = { cv: document.createElement('canvas'), g: null, klucz: '', stan: '' };
 // paski linii osnów: każda linia to jej punkty narysowane raz, na szerokość całego toru i wysokość 18 px
 const LIN: any = { klucz: '', paski: [] as HTMLCanvasElement[], h: 18 };
@@ -3566,14 +3590,23 @@ function frame() {
   else if (LINIE) { linieRysuj(staKl); ROJ_ST.stan = stan; }
   else {
   KUB_N = 0;
-  for (const p of P) {
+  const GLJ = ROJGL.jest; if (GLJ) ROJGL.od();
+  // na ekranie startowym, póki żadna zabawa, klik ani oddech nie rusza punktów, punkt kory stoi tam, gdzie go rzut postawił
+  const SPOK = A.k === 'start' && t <= 0 && LD.w > .999 && KLv <= 0 && !SLOWA_FORMA && !(ZD_W > 0) && !(PRZ.tlum > .01) && !(STX.pull.k > .01) && !(STX.zb.k > .01) && !STX.wiatr.length && !(STX.nic.k > .01)
+    && !STX.rip.length && !STX.rip3.length && !ODD.t0 && !(IS.wn > .01) && !(ROZB.wid > .01) && !(LAT.k > .01) && !(LUPA.k > .01);
+  const SPIS = SPOK && RZ.ile === P3.length && TYLKO_MOZG ? spokojne() : P;
+  for (const p of SPIS) {
     if (TYLKO_MOZG && p.X !== undefined && (p.wn ? IS.wn < .01 && ROZB.wid < .01 : p.vis < .02) && !(ZD_W > 0 && p.zj >= 0)) { p.ea = 0; continue; }
-    const s1 = st(A.k, p, lpA, 0), s2 = t > 0 ? st(B.k, p, lpB, 1) : s1, q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
-    let x = s1[0] + (s2[0] - s1[0]) * q, y = s1[1] + (s2[1] - s1[1]) * q, al = s1[2] + (s2[2] - s1[2]) * q, sz = s1[4] + (s2[4] - s1[4]) * q;
+    let x: number, y: number, al: number, sz: number, cr: number, cg: number, cb: number, lit = 0, GL = 0, szk = 1, q = 0;
+    if (SPOK && p.X !== undefined && !p.wn) {
+      const c = p.col; x = BS.cx + (p.u / 240 - .5) * BS.bw; y = BS.cy + (p.v / 180 - .5) * BS.bw * .75; al = (p.net > 1 ? BR_S0 : BR_T0) * jas(p); sz = 1; cr = c[0]; cg = c[1]; cb = c[2];
+    } else {
+    const s1 = st(A.k, p, lpA, 0), s2 = t > 0 ? st(B.k, p, lpB, 1) : s1; q = A.k === 'dyscypliny' ? 1 : cl(t * 1.35 - p.d * .35);
+    x = s1[0] + (s2[0] - s1[0]) * q; y = s1[1] + (s2[1] - s1[1]) * q; al = s1[2] + (s2[2] - s1[2]) * q; sz = s1[4] + (s2[4] - s1[4]) * q;
     // z dyscyplin do osnów punkty nie lecą przez ekran: stoją już na niciach i tylko się rozjaśniają
     if (A.k === 'dyscypliny') al = s2[2] * t;
     const c1 = s1[3], c2 = s2[3];
-    let cr = c1[0] + (c2[0] - c1[0]) * q, cg = c1[1] + (c2[1] - c1[1]) * q, cb = c1[2] + (c2[2] - c1[2]) * q, lit = 0;
+    cr = c1[0] + (c2[0] - c1[0]) * q; cg = c1[1] + (c2[1] - c1[1]) * q; cb = c1[2] + (c2[2] - c1[2]) * q;
     let wzrGl = 0;
     if (p.X !== undefined && !p.wn && LD.w > .005) {
       // ruch kursora, którego mózg jeszcze nie przewiduje: sieć wzrokowa świeci, cała, i gaśnie, kiedy ruch staje się przewidywalny
@@ -3609,7 +3642,7 @@ function frame() {
     // leave the brightness as it is*): w snopie Iskry, w sieci klikniętej, w oddechu i w sieci wzrokowej przy ruchu kursora, którego mózg nie
     // przewiduje. Ciągnięcie, warkocz, podmuch, stuknięcie, uniesienie, lupa, rozbieranie, nurkowanie i puszczony snop tylko ruszają punktami;
     // nić, latarnia, zapalanie i sieć, która zapala się sama, odeszły (przedtem każda z tych zabaw rozjaśniała swoje punkty).
-    let GL = wzrGl > .06 ? .75 * wzrGl : 0;
+    GL = wzrGl > .06 ? .75 * wzrGl : 0;
     if (LD.w > .005 && p.net > 1 && !p.med) {
       // ekran startowy: kawałek sieci ciągnięty przez Iskrę i fala po stuknięciu
       const pu = STX.pull;
@@ -3643,7 +3676,6 @@ function frame() {
         if (band > .02) { x += dx / d * 4.5 * band; y += dy / d * 4.5 * band; }
       }
     }
-    let szk = 1;
     // rozsunięty mózg odsłania struktury pod korą: widać je w ich barwach, póki kawałki są rozsunięte
     if (p.wn && ROZB.wid > .01 && LD.w > .005) { const w = ROZB.wid * LD.w; al = Math.max(al, .32 * w); }
     if (IS.wn > .01 && LD.w > .005 && p.X !== undefined) {
@@ -3693,6 +3725,7 @@ function frame() {
         else { x = LUPA.x + dx * M; y = LUPA.y + dy * M; sz *= 1 + (M - 1) * 1.1; GL = Math.max(GL, .55 * k * Math.min(1, al * 2)); }
       }
     }
+    }
     if (p.X !== undefined) { p.ex = x; p.ey = y; p.ea = MOZG_AKT ? al : 0; }
     if (al < .02 || y < -20 || y > H + 20) continue;
     let sw = 0;
@@ -3714,6 +3747,7 @@ function frame() {
     }
     const r = p.s * (p.net > 1 ? 2.1 : 1.6) * sz, ang = p.a + q * 1.5;
     const kub = kubKlucz(cr, cg, cb, al);
+    if (GLJ) { if (lit > .4) ROJGL.punkt(x, y, -.9, 0, kub); else if (KROPKI && sw < .06 && !(KLv > .2 && wSieci(p, KL.n) && MOZG_AKT)) ROJGL.punkt(x, y, -.8, 0, kub); else ROJGL.punkt(x, y, r, ang, kub); continue; }
     if (lit > .4) { kubDo(KUB_K, kub << 1 | 1).push(x, y); continue; }
     // poza snopem i poza osnowami punkt jest ciemną kropką: rysuje się szybko i nie świeci
     if (KROPKI && sw < .06 && !(KLv > .2 && wSieci(p, KL.n) && MOZG_AKT)) { kubDo(KUB_K, kub << 1).push(x, y); continue; }
@@ -3723,9 +3757,10 @@ function frame() {
     // nieruchomy rój rysuje się raz, do pamięci, a potem każda klatka kładzie go jednym ruchem
     if (ROJ_ST.cv.width !== cv.width || ROJ_ST.cv.height !== cv.height) { ROJ_ST.cv.width = cv.width; ROJ_ST.cv.height = cv.height; }
     const gc = ROJ_ST.g; gc.setTransform(D, 0, 0, D, 0, 0); gc.clearRect(0, 0, W, H); gc.globalCompositeOperation = 'lighter'; gc.lineWidth = 1;
-    kubRysuj(gc); ROJ_ST.klucz = staKl;
+    if (GLJ) ROJGL.rysuj(gc, W, H, D, cv.width, cv.height); else kubRysuj(gc);
+    ROJ_ST.klucz = staKl;
     g.globalAlpha = 1; g.drawImage(ROJ_ST.cv, 0, 0, W, H); ROJ_ST.stan = stan;
-  } else { kubRysuj(g); ROJ_ST.stan = ''; }
+  } else { if (GLJ) ROJGL.rysuj(g, W, H, D, cv.width, cv.height); else kubRysuj(g); ROJ_ST.stan = ''; }
   }
   // nazwy sieci przy sieciach, gdy litery z roju się rozejdą
   if (wS > .02) {

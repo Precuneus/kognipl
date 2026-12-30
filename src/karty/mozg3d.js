@@ -260,8 +260,9 @@ export async function mozg3d(el) {
     for (let f = 0; f < t.length; f += 3) ile[korzen(par, t[f])]++;
     return { par, ile };
   };
-  const BAZA = skladowe(ind);
+  let BAZA = null;
   function bezOkruchow(t) {
+    BAZA = BAZA || skladowe(ind);
     const { par, ile } = skladowe(t), okruch = new Uint8Array(nv), sprawdzony = new Uint8Array(nv);
     for (let f = 0; f < t.length; f += 3) {
       const r = korzen(par, t[f]);
@@ -279,24 +280,17 @@ export async function mozg3d(el) {
     return new Uint32Array(z);
   }
   const schowany = (i, s) => (i < nv0 ? (bity0 ? (bity0[i] & MASKA[s]) > 0 : ((s & 1) && wMozdzku(allen[i])) || ((s & 2) && wPniu(allen[i]))) : wlasc[i] !== s);
+  // powierzchnia bez móżdżku albo pnia, jej normalne i ziarno liczą się dopiero, kiedy ktoś je schowa; wcześniej wszystkie trzy przy otwarciu
   const korIdx = [new THREE.BufferAttribute(ind, 1)];
-  for (let s = 1; s < 4; s++) {
+  const trojkaty = (s) => {
     const t = [];
     for (let f = 0; f < ind.length; f += 3) if (!schowany(ind[f], s) && !schowany(ind[f + 1], s) && !schowany(ind[f + 2], s)) t.push(ind[f], ind[f + 1], ind[f + 2]);
     const cz = s === 1 ? capI : (CZ.find((c) => c.stan === s) || {}).tri || [];
     for (let f = 0; f < cz.length; f++) t.push(cz[f]);
-    korIdx.push(new THREE.BufferAttribute(bezOkruchow(t), 1));
-  }
-  // normalne punktów każdej czapy liczone na powierzchni jej stanu, reszta na całej
-  const nrmW = new Float32Array(nv * 3);
-  for (let s = 1; s < 4; s++) {
-    geo.setIndex(korIdx[s]); geo.computeVertexNormals();
-    const n = geo.getAttribute('normal').array;
-    for (let i = nv0; i < nv; i++) if (wlasc[i] === s) { nrmW[i * 3] = n[i * 3]; nrmW[i * 3 + 1] = n[i * 3 + 1]; nrmW[i * 3 + 2] = n[i * 3 + 2]; }
-  }
+    return new THREE.BufferAttribute(bezOkruchow(t), 1);
+  };
   geo.setIndex(korIdx[0]);
   geo.computeVertexNormals();
-  geo.getAttribute('normal').array.set(nrmW.subarray(nv0 * 3), nv0 * 3);
   const vc = new Float32Array(nv * 3);
   geo.setAttribute('color', new THREE.BufferAttribute(vc, 3));
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, clippingPlanes: plaszczyzny, clipIntersection: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
@@ -318,20 +312,37 @@ export async function mozg3d(el) {
   gg.setAttribute('color', new THREE.BufferAttribute(gc, 3));
   const ziarnaP = new THREE.Points(gg, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true, clippingPlanes: plaszczyzny, clipIntersection: false }));
   scene.add(ziarnaP);
-  const ziaIdx = [0, 1, 2, 3].map((s) => {
+  const ziarnoStanu = (s) => {
     const z = [];
     // ziarno tylko na punktach, które trójkąty stanu biorą, więc okruch nie zostawia po sobie kropek
     const uz = new Uint8Array(nv); if (s) { const t = korIdx[s].array; for (let f = 0; f < t.length; f++) uz[t[f]] = 1; }
     for (let j = 0; j < ng; j++) if (s === 0 ? j * KROK < nv0 : uz[j * KROK]) z.push(j);
     return new THREE.BufferAttribute(new Uint32Array(z), 1);
-  });
+  };
+  const ziaIdx = [ziarnoStanu(0)];
+  function przygotuj(s) {
+    if (korIdx[s]) return;
+    korIdx[s] = trojkaty(s);
+    // normalne punktów czapy liczą się na powierzchni jej stanu, a wszystkie inne zostają z całej
+    const byly = nrm.slice(), teraz = geo.index; geo.setIndex(korIdx[s]); geo.computeVertexNormals(); geo.setIndex(teraz);
+    for (let i = nv0; i < nv; i++) if (wlasc[i] === s) for (let k = 0; k < 3; k++) byly[i * 3 + k] = nrm[i * 3 + k];
+    nrm.set(byly);
+    for (let j = 0; j < ng; j++) { const i = j * KROK; if (i >= nv0 && wlasc[i] === s) for (let k = 0; k < 3; k++) gp[j * 3 + k] = pos[i * 3 + k] + nrm[i * 3 + k] * 0.35; }
+    gg.getAttribute('position').needsUpdate = true;
+    ziaIdx[s] = ziarnoStanu(s);
+  }
   gg.setIndex(ziaIdx[0]);
   const przyciskMozdzek = wezel('.at-mozdzek'), przyciskPien = wezel('.at-pien');
   let bezMozdzku = false, bezPnia = false;
+  // powierzchnie na potem liczą się, kiedy ktoś sięga po wyłączniki, każda osobno, więc samo kliknięcie nie czeka
+  const naZapas = (...ss) => ss.forEach((s, i) => { if (!korIdx[s]) setTimeout(przygotuj, 60 + 300 * i, s); });
+  for (const b of [przyciskMozdzek, przyciskPien]) if (b) for (const z of ['pointerenter', 'focus']) b.addEventListener(z, () => naZapas(1, 2), { once: true });
+  { const m = wezel('.at-wiecej'); if (m) m.addEventListener('click', () => naZapas(1, 2), { once: true }); }
   function schowaj(mozd, pien) {
     const zmiana = bezMozdzku !== !mozd || bezPnia !== !pien; bezMozdzku = !mozd; bezPnia = !pien;
     const s = (bezMozdzku ? 1 : 0) | (bezPnia ? 2 : 0);
-    geo.setIndex(korIdx[s]); gg.setIndex(ziaIdx[s]);
+    if (s && s < 3) naZapas(3);
+    przygotuj(s); geo.setIndex(korIdx[s]); gg.setIndex(ziaIdx[s]);
     if (przyciskMozdzek) przyciskMozdzek.setAttribute('aria-checked', String(mozd));
     if (przyciskPien) przyciskPien.setAttribute('aria-checked', String(pien));
     if (zmiana && typeof lica === 'function') lica(true);
@@ -560,7 +571,8 @@ export async function mozg3d(el) {
       }
     }
     plastry[id] = { T, B, A, Y, PAR };
-    const S = 8, cv = plotno(id + tk, T.W * S, T.H * S), g = cv.getContext('2d');
+    // ściana tkanki w ruchu ma połowę gęstości, bo i tak stoi na niej obraz z objętości co 1,5 mm; pełna wraca, kiedy cięcie stanie
+    const S = tk && wRuchu ? 4 : 8, cv = plotno(id + tk + S, T.W * S, T.H * S), g = cv.getContext('2d');
     // komory też są ścianą: przez dziurę w ścianie widać było od środka ścianę komory na powierzchni 3D, a każdy jej punkt nosi strukturę,
     // której dotyka, więc zaznaczone jądro przy komorze (jądro łożyskowe prążka krańcowego) świeciło plamami za liniami przekroju (jego
     // zrzut, 2026-11-16: *it marks strange structures and they are on top of each other*)
@@ -601,8 +613,8 @@ export async function mozg3d(el) {
         if (schowane || (mapa.szklo[i] && !kom)) { A2.v[i] = 0; Y2.v[i] = 0; if (P2) P2[i] = 0; }
       }
       plastry[id] = Object.assign(plastry[id], { B: B2, A: A2, Y: Y2, PAR: P2 });
-      polozTkanke(g, tk, { T, A: A2, Y: Y2, B: B2, PAR: P2, K, A0: A }, p, mm, id);
-      return tekstura(cv, id + tk);
+      polozTkanke(g, tk, { T, A: A2, Y: Y2, B: B2, PAR: P2, K, A0: A }, p, mm, id, S);
+      return tekstura(cv, id + tk + S);
     }
     for (let i = 0; i < T.v.length; i++) {
       const kom = T.v[i] <= 127 && (RODZAJ[A.v[i]] === 'komora' || K[i]);
@@ -661,7 +673,7 @@ export async function mozg3d(el) {
       for (let i = 0; i < PAR.length; i++) m[i] = PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1) ? 1 : 0;
       g.strokeStyle = BIALE; g.lineWidth = 1.6 / S; g.stroke(new Path2D(kontur(m, T.W, T.H, 0.5)));
     }
-    return tekstura(cv, id + tk);
+    return tekstura(cv, id + tk + S);
   }
   // każda ściana ma jedno płótno i jedną teksturę, które rysuje od nowa, kiedy cięcie się rusza; nowe na każdą klatkę karta zakładała od zera
   const plotna = {}, tekstury = {};
@@ -676,17 +688,24 @@ export async function mozg3d(el) {
   }
   // ściana cięcia w widokach Anatomia i MRI: obraz tkanki przycięty do mózgu, na nim obrys zaznaczenia, jak w płaskich przekrojach. Skan
   // idzie po brzeg mózgu, bez czaszki; mózg z BigBrain ma własne zakręty, więc dostaje 3 mm zapasu, chyba że móżdżek albo pień są schowane
-  function polozTkanke(g, tk, { T, A, Y, B, PAR, K, A0 }, p, mm, id) {
-    const S = 8, W = T.W, H = T.H, mk = S / k;
+  function polozTkanke(g, tk, { T, A, Y, B, PAR, K, A0 }, p, mm, id, S) {
+    const W = T.W, H = T.H, mk = S / k;
     // brzeg mózgu liczony cztery razy gęściej niż pole objętości, bo w jej polach co 1,5 mm szedł schodkami; ciemne tło zamyka ścianę tam,
     // gdzie obraz ma bruzdę albo komorę
-    const zapas = tk === 'anatomia' && !bezMozdzku && !bezPnia ? 2 : 0, R = 4, w4 = W * R, h4 = H * R, pelne = new Uint8Array(W * H), pol = new Float32Array(W * H);
-    for (let i = 0; i < pelne.length; i++) if (T.v[i] > 127 || K[i] || RODZAJ[A0.v[i]] === 'komora') {
+    const zapas = tk === 'anatomia' && !bezMozdzku && !bezPnia ? 2 : 0, R = S / 2, w4 = W * R, h4 = H * R, pelne = new Uint8Array(W * H), pol = new Float32Array(W * H);
+    const jest = new Uint8Array(W * H);
+    for (let i = 0; i < jest.length; i++) if (T.v[i] > 127 || K[i] || RODZAJ[A0.v[i]] === 'komora') jest[i] = 1;
+    for (let i = 0; i < pelne.length; i++) if (jest[i]) {
       const x = i % W, y = (i / W) | 0;
+      // pole otoczone pełnymi nie sięga zapasem dalej niż jego sąsiedzi
+      if (x && y && x < W - 1 && y < H - 1 && jest[i - 1] && jest[i + 1] && jest[i - W] && jest[i + W]) { pelne[i] = 1; continue; }
       for (let dy = -zapas; dy <= zapas; dy++) for (let dx = -zapas; dx <= zapas; dx++) { const xx = x + dx, yy = y + dy; if (dx * dx + dy * dy <= zapas * zapas + 1 && xx >= 0 && yy >= 0 && xx < W && yy < H) pelne[yy * W + xx] = 1; }
     }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) { s += pelne[yy * W + xx]; n++; } } pol[y * W + x] = s / n; }
-    const m = plotno('maska' + p, w4, h4), mg = m.getContext('2d'), im = mg.createImageData(w4, h4), d32 = new Uint32Array(im.data.buffer), PELNA = 0xff0c1012;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (x && y && x < W - 1 && y < H - 1) { pol[i] = (pelne[i - W - 1] + pelne[i - W] + pelne[i - W + 1] + pelne[i - 1] + pelne[i] + pelne[i + 1] + pelne[i + W - 1] + pelne[i + W] + pelne[i + W + 1]) / 9; continue; }
+      let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) { s += pelne[yy * W + xx]; n++; } } pol[y * W + x] = s / n; }
+    const m = plotno('maska' + p + S, w4, h4), mg = m.getContext('2d'), im = mg.createImageData(w4, h4), d32 = new Uint32Array(im.data.buffer), PELNA = 0xff0c1012;
     // środek i pustka to jedna wartość; dokładnie liczy się tylko brzeg
     for (let y = 0; y < h4; y++) for (let x = 0; x < w4; x++) {
       const u = Math.max(0, Math.min(W - 1.001, (x + 0.5) / R - 0.5)), v = Math.max(0, Math.min(H - 1.001, (y + 0.5) / R - 0.5)), a = u | 0, b = v | 0, fu = u - a, fv = v - b, j = b * W + a, i = (y * w4 + x) * 4;
@@ -700,7 +719,7 @@ export async function mozg3d(el) {
     g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, W * S, H * S);
     const o = obrazTkanki(tk, p, mm, id + tk, () => { if (widok() === tk || widok() === POROWNANIE) { postawLico(id[0], Number(id[1]), true); rysuj(); } }, id === 'x0');
     if (o) {
-      const warstwa = plotno('warstwa' + p, W * S, H * S);
+      const warstwa = plotno('warstwa' + p + S, W * S, H * S);
       const h = warstwa.getContext('2d'), ram = ramaTkanki(tk, p, O);
       h.imageSmoothingQuality = 'high'; h.drawImage(o.im, ram[0] * mk, ram[1] * mk, ram[2] * mk, ram[3] * mk);
       h.globalCompositeOperation = 'destination-in'; h.drawImage(m, 0, 0, W * S, H * S);
@@ -716,18 +735,19 @@ export async function mozg3d(el) {
       const f = gladka(jest, W, H);
       if (!f) continue;
       const d = new Path2D(kontur(f, W, H, 0.5));
-      g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / S; g.stroke(d);
-      g.strokeStyle = kolor; g.lineWidth = 2.6 / S; g.stroke(d);
+      g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / 8; g.stroke(d);
+      g.strokeStyle = kolor; g.lineWidth = 2.6 / 8; g.stroke(d);
     }
     if (stan.tryb === 'polaczenia' && stan.parcela >= 0 && PAR) {
       const f = gladka((i) => PAR[i] && PAR[i] - 1 !== stan.parcela && jestWloknem(D, stan.parcela, PAR[i] - 1), W, H);
-      if (f) { const d = new Path2D(kontur(f, W, H, 0.5)); g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / S; g.stroke(d); g.strokeStyle = BIALE; g.lineWidth = 2.6 / S; g.stroke(d); }
+      if (f) { const d = new Path2D(kontur(f, W, H, 0.5)); g.strokeStyle = 'rgba(14,13,11,.6)'; g.lineWidth = 6 / 8; g.stroke(d); g.strokeStyle = BIALE; g.lineWidth = 2.6 / 8; g.stroke(d); }
     }
     g.restore();
   }
   // ściana cięcia: przekrój w miejscu gałki, na szerokość tego, co z mózgu zostało na dwóch pozostałych osiach; obraz ściany liczy się
   // na nowo tylko wtedy, kiedy jej gałka się ruszyła albo zmieniło się zaznaczenie, a ruch innej osi przycina tylko jej ramę
   const lico = {};
+  let wRuchu = false, ruchT = 0, stanie = 0;
   // materiał szyby i ściany zostaje na stałe: wyrzucony z ostatnią szybą zabierał ze sobą shader, a karta kompilowała go od nowa w każdej
   // klatce ciągnięcia, połowę czasu cięcia
   const tafle = {}, sciany = {};
@@ -749,7 +769,7 @@ export async function mozg3d(el) {
   function postawLico(os, j, sila) {
     const id = os + j, v = P[os][j], L = lico[id];
     if (!tnie(os, j)) { usunLico(id, true); return; }
-    const kl = kluczSciany(os, v), nowa = !L || sila || L.kl !== kl;
+    const kl = kluczSciany(os, v), nowa = !L || sila || L.kl !== kl || (L.niska && !wRuchu);
     // w Porównaniu ściana ma dwa obrazy, każdy ze swoimi etykietami i obrysem; `przed` trzyma etykiety pierwszego
     const para = widok() === POROWNANIE;
     let tx, tx2 = null;
@@ -777,7 +797,7 @@ export async function mozg3d(el) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(Pp, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
     g.setIndex([0, 1, 2, 0, 2, 3]);
-    const ms = id + (tx2 ? 'para' : ''), mat1 = sciany[ms] || (sciany[ms] = tx2 ? materialPary(tx, tx2, os) : new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    const niska = nowa ? !!widok() && wRuchu : L.niska, ms = id + (tx2 ? 'para' + niska : ''), mat1 = sciany[ms] || (sciany[ms] = tx2 ? materialPary(tx, tx2, os) : new THREE.MeshBasicMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
     mat1.map = tx;
     const m = new THREE.Mesh(g, mat1);
     m.userData.id = id;
@@ -788,7 +808,7 @@ export async function mozg3d(el) {
     r.userData.id = id; r.material.uniforms.uH.value = jasna === id ? 1 : 0;
     r.material.uniforms.uR.value.set((os === 'x' ? yb - ya : xb - xa) + 2 * E, (os === 'z' ? yb - ya : zb - za) + 2 * E);
     scene.add(m, r);
-    lico[id] = { m, r, tx, tx2, kl, mm: v, ramy: os === 'x' ? [[v, ya, za], [v, yb, zb]] : os === 'y' ? [[xa, v, za], [xb, v, zb]] : [[xa, ya, v], [xb, yb, v]] };
+    lico[id] = { m, r, tx, tx2, kl, niska, mm: v, ramy: os === 'x' ? [[v, ya, za], [v, yb, zb]] : os === 'y' ? [[xa, v, za], [xb, v, zb]] : [[xa, ya, v], [xb, yb, v]] };
   }
 
   let czeka = 0;
@@ -1212,8 +1232,19 @@ export async function mozg3d(el) {
   siatka.addEventListener('atlas-punkt', naSciane); siatka.addEventListener('atlas-ciecia', naSciane);
   siatka.addEventListener('atlas-ku-wyborowi', () => kuWyborowi(false));
   // gałka się rusza: płaszczyzny od razu, ściany raz na klatkę
+  // ruchem jest tylko to, co robi ręka: ↻ i wybór z listy też zmieniają cięcia dwa razy pod rząd, a mają od razu dać pełny obraz. Słucha w fazie
+  // przechwytywania, bo uchwyt szyby zatrzymuje swoje zdarzenia
+  let reka = false, palec = false;
+  addEventListener('pointerdown', (e) => { if (e.isPrimary && e.target.closest && e.target.closest('.at-cie,.at-3d-scena')) reka = palec = true; }, true);
+  addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End)/.test(e.key) && e.target.closest && e.target.closest('.at-gal')) reka = true; }, true);
+  const stanelo = () => { clearTimeout(stanie); ruchT = 0; if (!wRuchu) return; wRuchu = false; licaCzeka = true; rysuj(); };
+  for (const z of ['pointerup', 'pointercancel']) addEventListener(z, (e) => { if (!e.isPrimary) return; reka = palec = false; stanelo(); }, true);
+  addEventListener('keyup', () => { if (palec) return; reka = false; stanelo(); }, true);
   siatka.addEventListener('atlas-pudlo', (e) => {
     P = e.detail; ustawPlaszczyzny(); sprawdzKadr(P.tnie); licaCzeka = true; rysuj();
+    // ruch trwa, póki zmiany idą jedna za drugą; na wolnym telefonie klatka bywa długa, więc przerwa jest szeroka, a puszczony palec kończy ją od razu
+    const t = performance.now(); wRuchu = reka && t - ruchT < 400; ruchT = t;
+    clearTimeout(stanie); stanie = setTimeout(stanelo, 400);
   });
 
   // wskazanie nazywa część pod wskaźnikiem w kroju znacznika przekrojów: w trybie Obszary strukturę Allena i jej płat, w trybie Sieci

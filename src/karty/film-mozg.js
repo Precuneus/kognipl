@@ -52,7 +52,7 @@ export const SWIATLO = `uniform float uGl;
       c += vec3(1.0, 0.83, 0.56)*(0.55*tyl + 0.10)*rim*0.42*mix(ao, 1.0, 0.4);
       return c + alb*zar; }
     float dal(float z){ return mix(1.0, 0.74, smoothstep(uGl - 45.0, uGl + 105.0, z)); }`;
-export const WERSJE = { drogi: '20261223c', kora: '20261222c', postac: '20261222', szlaki: '20261222', myslenie: '20261222', wkladanie_ciala: '20261222', mowienie_ciala: '20261222' };   // a file whose content changed takes a new address, so no browser keeps the old one
+export const WERSJE = { drogi: '20261223c', postac: '20261222', szlaki: '20261222', myslenie: '20261222', wkladanie_ciala: '20261222', mowienie_ciala: '20261222' };   // a file whose content changed takes a new address, so no browser keeps the old one
 export const USZKODZENIE = `vec3 uszkodzone(vec3 c, float us, vec3 p){ float z = 0.5 + 0.5*sin(p.x*1.9 + 2.0*sin(p.y*0.9))*sin(p.z*1.7 + 1.5*sin(p.x*0.7)); return mix(c, mix(vec3(0.40, 0.345, 0.345), vec3(0.58, 0.505, 0.475), z), us); }`;   // tissue lost to a stroke: dark, uneven, below the level of what is whole
 export const ALBEDO = `vec3 tkanka(float t){ return mix(mix(vec3(0.70, 0.615, 0.515), vec3(0.96, 0.90, 0.79), smoothstep(0.3, 0.7, 1.0 - abs(t - 1.0))), vec3(0.56, 0.515, 0.48), smoothstep(1.35, 1.7, t)); }`;   // cortex, cut white matter, cut deep grey
 

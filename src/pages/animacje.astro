@@ -17,7 +17,7 @@ const KARTY_SCEN = {
 const chipy = Object.fromEntries(Object.entries(KARTY_SCEN).map(([sc, h]) => [sc, h.map((n) => KARTY.find((k) => k.h === n)).filter(Boolean)]));
 const opis = 'Postać idzie, sięga po kubek, otwiera szafkę, wstaje z krzesła i budzi się po imprezie. Mózg obok pokazuje model, w którym obszary mózgu wymieniają predykcje i pomiar.';
 ---
-<Base title="Animacje · model predykcji i zaskoczenia w mózgu · kogni.pl" activePage="animacje" description={opis}>
+<Base title="Animacje · model predykcji i zaskoczenia w mózgu · kogni.pl" activePage="animacje" description={opis} dane3d={['kora-2.bin', 'tracts3.bin?v=20261206', 'postac.bin?v=20261222', 'drogi.bin?v=20261223c'].map((n) => '/images/animacje/' + n)}>
 <div class="sym">
 <h1 class="sr">Animacje. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
@@ -137,7 +137,7 @@ function sciezka(pts) {
 }
 
 let krb, tr, pcb, drg;
-try { [krb, tr, pcb, drg] = await Promise.all([gz('kora'), gz('tracts3'), gz('postac'), gz('drogi')]); }
+try { [krb, tr, pcb, drg] = await Promise.all([gz('kora-2'), gz('tracts3'), gz('postac'), gz('drogi')]); }
 catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
 
 // ---------- the body map: five bands along the central sulcus, and one for fibres from elsewhere ----------
@@ -195,7 +195,7 @@ const U = { uDz: { value: 330 }, uT: { value: 0 }, uPred: { value: uPred }, uMea
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { return new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const rB = renderer(cB);
 const rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -224,10 +224,10 @@ const aDoL = new Float32Array(nv);
 atr('aDo', new THREE.BufferAttribute(aDo, 1)); atr('aDoK', new THREE.BufferAttribute(aDoK, 1)); atr('aDoL', new THREE.BufferAttribute(aDoL, 1)); atr('aSmg', new THREE.BufferAttribute(new Float32Array(nv), 1));
 const ss = (a, b, x) => { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 function dojscia(konce, cel) {
-  const C = 8, kl = (x) => Math.floor(x / C), H = new Map();
-  for (let i = 0; i < konce.length; i += 3) { const k = kl(konce[i]) + ',' + kl(konce[i + 1]) + ',' + kl(konce[i + 2]); if (!H.has(k)) H.set(k, []); H.get(k).push(i); }
+  const C = 8, kl = (x) => Math.floor(x / C), klucz = (a, b, c) => ((a + 512) * 1024 + b + 512) * 1024 + c + 512, H = new Map();   // a cell is one number: a million joined strings held the page for a quarter of a second
+  for (let i = 0; i < konce.length; i += 3) { const k = klucz(kl(konce[i]), kl(konce[i + 1]), kl(konce[i + 2])); if (!H.has(k)) H.set(k, []); H.get(k).push(i); }
   for (let v = 0; v < nv; v++) { const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2], cx = kl(x), cy = kl(y), cz = kl(z); let d2 = 1e9;
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const L = H.get((cx + a) + ',' + (cy + b) + ',' + (cz + c));
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const L = H.get(klucz(cx + a, cy + b, cz + c));
       if (L) for (const i of L) { const dx = konce[i] - x, dy = konce[i + 1] - y, dz = konce[i + 2] - z, dd = dx * dx + dy * dy + dz * dz; if (dd < d2) d2 = dd; } }
     cel[v] = Math.max(cel[v], 1 - ss(4, 13, Math.sqrt(d2))); }
 }

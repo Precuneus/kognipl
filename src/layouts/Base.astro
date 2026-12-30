@@ -12,12 +12,13 @@ interface Props {
   activePage?: string;
   rocznik?: string;
   description?: string;
+  dane3d?: string[];
   artykul?: string;
   // klasa strony na body: Firefox do wersji 120 nie zna :has(), więc strona nazywa się sama, zamiast żeby CSS pytał o jej dziecko
   klasa?: string;
 }
 
-const { title = 'kogni.pl', activePage = '', rocznik = '', description = '', klasa, artykul = '' } = Astro.props;
+const { title = 'kogni.pl', activePage = '', rocznik = '', description = '', klasa, artykul = '', dane3d = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 // dane strukturalne dla wyszukiwarek: strona i jej autor na każdej podstronie, na karcie wiki także artykuł (2026-12-23)
@@ -51,6 +52,10 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/fonts/fonts.css">
+  {/* dane filmów ruszają razem ze stroną, za jej skryptami; w Atlasie to samo go spowalniało, więc tam ich nie ma (pomiar 2026-12-30) */}
+  {dane3d.map((u) => <link rel="preload" fetchpriority="low" as="fetch" crossorigin="anonymous" href={u}>)}
+  {/* strona, na której link najeżdża wskaźnik, pobiera się przed kliknięciem; sam plik, bez skryptów, więc licznik nie liczy tego jako odwiedziny */}
+  <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })} />
   <script type="application/ld+json" is:inline set:html={dane} />
   <script is:inline>
     var _paq = window._paq = window._paq || [];

@@ -309,9 +309,26 @@ export async function ziarno() {
     if (bylo) return;
     requestAnimationFrame(() => {
       const m = czeka[p]; delete czeka[p];
+      v.cel = m; clearTimeout(v.potem); v.potem = 0;
       if (Math.abs(m - v.mm) < 0.01) return;
-      plastry(v, m); uloz(v); wspolnota(v); tagi(); podloz(v); rysuj(v);
+      // mózg w 3D idzie za ręką w każdej klatce, a płaski przekrój ustępuje mu miejsca: poza ekranem czeka, aż cięcie stanie, a na wolnym
+      // telefonie rysuje się rzadziej, najwyżej przez ćwierć czasu
+      const teraz = performance.now(), odstep = teraz - klatkaT; klatkaT = teraz; if (reka && odstep > 25 && odstep < 400) wolnych++;
+      const r = v.pole.getBoundingClientRect(), poza = reka && (r.bottom < 0 || r.top > innerHeight), reszta = 3 * (v.koszt || 0) - (performance.now() - (v.kiedy || 0));
+      if (poza) v.potem = setTimeout(przesun, 220, v); else if (reka && wolnych > 2 && v.koszt > 8 && reszta > 0) v.potem = setTimeout(przesun, reszta, v); else przesun(v);
     });
+  }
+  // przekrój czeka tylko wtedy, gdy palec trzyma cięcie; puszczony, dogania mózg od razu
+  // na wolnym telefonie znaczy: trzy klatki tego pociągnięcia trwały dłużej niż 25 ms
+  let reka = false, wolnych = 0, klatkaT = 0;
+  addEventListener('pointerdown', (e) => { if (e.isPrimary && e.target.closest && e.target.closest('.at-cie,.at-3d-scena')) { reka = true; wolnych = 0; } }, true);
+  for (const z of ['pointerup', 'pointercancel']) addEventListener(z, (e) => { if (!e.isPrimary) return; reka = false; widoki.forEach((v) => { if (v.potem) przesun(v); }); }, true);
+  function przesun(v) {
+    clearTimeout(v.potem); v.potem = 0;
+    if (Math.abs(v.cel - v.mm) < 0.01) return;
+    const t = performance.now();
+    plastry(v, v.cel); uloz(v); wspolnota(v); tagi(); podloz(v); rysuj(v);
+    v.kiedy = performance.now(); v.koszt = v.kiedy - t;
   }
   // współrzędne MNI przekrojów: liczba w podpisie przekroju, którą można wpisać, i adres ?x=…&y=…&z=…, który je zapamiętuje
   // liczby całe, jak współrzędne szczytów w artykułach
@@ -345,7 +362,7 @@ export async function ziarno() {
         if (!s) continue;
         // adres i pole czytają to samo położenie, przekroju, a nie suwaka, którego siatka stoi 0,2 mm obok (przegląd 2026-12-15: ?x=-1.5
         // dawało w polu −2, a w adresie -1)
-        const mm = zywe[OS_P[os]] ? zywe[OS_P[os]].mm : Number(s.value);
+        const w = zywe[OS_P[os]], mm = w ? (w.cel === undefined ? w.mm : w.cel) : Number(s.value);
         if (Math.abs(mm - Number(s.defaultValue)) > 0.25) wlasne = true;
         q.set(os, naMM(mm).replace('\u2212', '-'));
       }
@@ -1383,7 +1400,7 @@ export async function ziarno() {
     if (w) otworz();
     else if (otwarte) { if (otwarte === pudlo()) mozg.dispatchEvent(new CustomEvent('atlas-zamknij')); otwarte = ''; }
     odslon(wybor, 'widok');
-    widoki.forEach((v) => { plastry(v, v.mm); uloz(v); wspolnota(v); podloz(v); }); tagi(); rysujWszystko();
+    widoki.forEach((v) => { clearTimeout(v.potem); v.potem = 0; plastry(v, v.cel === undefined ? v.mm : v.cel); uloz(v); wspolnota(v); podloz(v); }); tagi(); rysujWszystko();
     mozg.dispatchEvent(new CustomEvent('atlas-widok'));
   }
   zmienWidok = ustawWidok;
@@ -1392,7 +1409,7 @@ export async function ziarno() {
   mozg.addEventListener('atlas-kraw', (e) => {
     if (widok !== POROWNANIE) return;
     if (!klKraw) klKraw = requestAnimationFrame(() => { klKraw = 0; widoki.forEach(podloz); });
-    if (e.detail.koniec) { widoki.forEach((v) => { v.krKlucz = KRAW.x.toFixed(1) + KRAW.y.toFixed(1); plastry(v, v.mm); wspolnota(v); }); tagi(); rysujWszystko(); }
+    if (e.detail.koniec) { widoki.forEach((v) => { v.krKlucz = KRAW.x.toFixed(1) + KRAW.y.toFixed(1); clearTimeout(v.potem); v.potem = 0; plastry(v, v.cel === undefined ? v.mm : v.cel); wspolnota(v); }); tagi(); rysujWszystko(); }
   });
   // mózg pokazuje się raz, gotowy: w swoim miejscu, z cięciem i obrazem, na którym stoi
   { const g3 = mozg.querySelector('.at-glowny'), e3 = mozg.querySelector('.at-3d'), t0 = performance.now(), gotow = () => { if (!g3 || !e3) return; const jest = e3.classList.contains('at-3d-brak') || (e3.classList.contains('at-3d-gotowy') && ((widok === chceWidok && (!goly || D)) || performance.now() - t0 > 12000)); if (jest) requestAnimationFrame(() => requestAnimationFrame(() => g3.classList.add('at-gotow'))); else setTimeout(gotow, 60); }; gotow(); }
