@@ -40,7 +40,7 @@ const opis = 'Zdrowa osoba, pacjentka D.F. i osoba z ataksją wzrokową sięgaj�
 <h1 class="sr">Animacje, scena Wkładanie. Model predykcji i zaskoczenia w mózgu</h1>
 <div class="app laduje">
   <div class="pasek" id="pasek"></div>
-  <div class="stage tytuly" id="stage">
+  <div class="stage tytuly" id="stage" style="--sym-tekst:107px">
     <div class="view" id="vB"><div class="tag side strona on" id="strona">lewa półkula<span>, bo kartę trzyma prawa dłoń, a pomiar z oczu dociera do obu półkul</span></div><button id="bView" class="glif" aria-label="Widok startowy">↻<span class="at-podpis" aria-hidden="true">przywróć widok startowy</span></button><div class="rog" role="group" aria-label="Widok"><button id="bNazwy" class="sw" role="switch" aria-checked="true">Nazwy<span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button></div><canvas id="cB" tabindex="0" aria-label="Lewa półkula, oczy i droga wzrokowa. Pierwszorzędowa kora wzrokowa (V1) przekazuje pomiar szlakiem grzbietowym do bruzdy śródciemieniowej i kory przedruchowej, a szlakiem brzusznym do kory skroniowej dolnej i hipokampa."></canvas><svg id="link" aria-hidden="true"></svg><div id="tags"></div></div>
     <div class="view" id="vF"><div class="sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="sceny"><span class="sceny-nazwa">Wkładanie</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><nav class="sceny" id="sceny" aria-label="Scena" hidden><a href="/animacje/#chod">Chodzenie</a><a href="/animacje/#kubek">Sięganie</a><a href="/animacje/#kuchnia">Otwieranie</a><a href="/animacje/#wstawac">Wstawanie</a><a href="/animacje/#mysl">Poranek po imprezie</a><a href="/animacje/wkladanie/" aria-current="page">Wkładanie</a><a href="/animacje/od-myslenia/">Od myślenia do mówienia</a></nav></div><canvas id="cS" aria-label="Obraz, który dociera do oczu osoby, skrzynka na listy ze szczeliną i prawa dłoń z kartą, w rogu ocena ustawienia szczeliny."></canvas><canvas id="cO" aria-hidden="true"></canvas><span class="tag on narozny" tabindex="0" data-opis="Obraz, który dociera do oczu osoby z kartą w prawej dłoni. Między próbami szczelina skrzynki na listy obraca się w ciemności.">widok oczami osoby</span><span class="tag on narozny prawy" id="tOc" tabindex="0" data-opis="Druga próba części Pacjentka D.F., osobna od wkładania. D.F. obraca kartę w powietrzu przy sobie, pokazując, jak ustawiona jest szczelina. Przerywana linia pokazuje jej ocenę, ciągła złota linia szczelinę.">ocena ustawienia, osobna próba</span>
     <div class="chips" id="chips">
@@ -130,7 +130,7 @@ async function gz(name, v) { // the data files are gzip, served beside the page;
 }
 let krb, dat, tr3, cib, drg, mdr;
 try { [krb, dat, tr3, cib, drg, mdr] = await Promise.all([gz('kora-2'), gz('szlaki'), gz('tracts3', '20261206'), gz('wkladanie_ciala'), gz('drogi'), gz('mysl_drogi', '20261206')]); }
-catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych. Odśwież stronę.</div>'); throw e; }
+catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych. Odśwież stronę.</div>'); throw e; }
 
 // ---------- the surface, its left hemisphere, and for each vertex its route, the lesions and what each lesion cuts off ----------
 const KORA = czytajKore(krb), { nL, nv, pos, ind, allen, czesc: czescK, tkan } = KORA;
@@ -163,7 +163,7 @@ const VOLLEY = `float obw(float u){ return u < 0.0 ? 0.0 : 1.45*(1.0 - exp(-u/3.
 
 // ---------- brain view ----------
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const cB = $('cB'), rB = renderer(cB); rB.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rB.localClippingEnabled = true;
 const sB = new THREE.Scene();
 const camB = new THREE.PerspectiveCamera(30, 1, 10, 3000); camB.up.set(0, 0, 1);

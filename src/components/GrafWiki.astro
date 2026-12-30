@@ -58,7 +58,8 @@ import SzukajWiki from './SzukajWiki.astro';
 .gw-nurt{stroke:#f0c060;stroke-opacity:.62;stroke-width:2.2;stroke-dasharray:.1 9}.gw-nurt.gw-cienki{stroke-opacity:.34;stroke-width:1.7}
 /* światło: cienkie nitki od całego brzegu ekranu, każda do swojego receptora */
 .gw-fala{stroke-width:1;stroke-opacity:.26}
-.gw-zywe .gw-nurt{animation:gw-nurt 1.5s linear infinite}.gw-zywe .gw-fala{animation:gw-fala 1.8s linear infinite}
+/* 30 klatek na sekundę: przesunięcia poniżej pół piksela oko nie widzi, a mapa rysuje się o połowę rzadziej */
+.gw-zywe .gw-nurt{animation:gw-nurt 1.5s steps(45) infinite}.gw-zywe .gw-fala{animation:gw-fala 1.8s steps(54) infinite}
 @keyframes gw-nurt{to{stroke-dashoffset:-18.2}}
 @keyframes gw-fala{to{transform:translateX(22px)}}
 .gw-zywe .gw-fala.gw-wgore{animation-name:gw-falaw}@keyframes gw-falaw{to{transform:translateY(-22px)}}

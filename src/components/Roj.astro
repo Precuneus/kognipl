@@ -491,6 +491,8 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
   .roj-st{padding:52vh 20px 8vh 20px!important;align-items:flex-start;justify-content:flex-start!important}
   .roj-st.start{padding:0!important}
 .roj-sieci-lista{position:absolute;left:16px;right:16px;top:66vh;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+/* nazwy sieci pokazują się dopiero w swoim miejscu pod mózgiem, które liczy `size()`; wcześniej zjeżdżały o 134 px pod palcem */
+.roj-sieci-lista:not([style*='top']){visibility:hidden}
 .roj-sieci-lista button{font:500 13px/1 Brygada,serif;color:#ebe3d3;background:rgba(18,17,13,.9);border:1px solid var(--c);border-radius:2px;padding:10px 14px;min-height:40px;cursor:pointer}
 .roj-sieci-lista button:focus-visible{outline:2px solid #f0c060;outline-offset:3px}
   .roj a.roj-btn,.roj span.roj-btn{font-size:22px}

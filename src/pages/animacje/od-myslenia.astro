@@ -155,7 +155,7 @@ async function gz(name) {   // the film's files and the surface it shares with t
   throw new Error(name); }
 let krb, pcb, drB, ciB, trB;
 try { [krb, pcb, drB, ciB, trB] = await Promise.all([gz('kora-2'), gz('postac'), gz('mowienie_drogi'), gz('mowienie_ciala'), gz('drogi')]); }
-catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
+catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
 function sciezka(pts) {
   const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + pts[i].distanceTo(pts[i - 1]));
   const L = c[c.length - 1] || 1;
@@ -193,7 +193,7 @@ const aLat = new Float32Array(nv).fill(0.6);
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const rB = renderer(cB), rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
 rB.localClippingEnabled = true;

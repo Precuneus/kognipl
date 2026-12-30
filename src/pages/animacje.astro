@@ -87,6 +87,7 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { menuScen } from '../karty/sceny-menu.js';
+import { szybkiPromien } from '../karty/promien.js';
 import { pelnyEkran } from '../karty/pelny-ekran.js';
 import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, wstegi, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO } from '../karty/film-mozg.js';
 import { postacNaScenie, dlon as palceDloni, ramie, CHWYTY, KUBEK_R, DRAZEK_R } from '../karty/film-postac.js';
@@ -138,7 +139,7 @@ function sciezka(pts) {
 
 let krb, tr, pcb, drg;
 try { [krb, tr, pcb, drg] = await Promise.all([gz('kora-2'), gz('tracts3'), gz('postac'), gz('drogi')]); }
-catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
+catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Nie udało się wczytać danych modelu. Odśwież stronę.</div>'); throw e; }
 
 // ---------- the body map: five bands along the central sulcus, and one for fibres from elsewhere ----------
 const PASMA = [0.12, 0.25, 0.42, 0.62];              // leg | trunk | arm | hand | face
@@ -195,7 +196,7 @@ const U = { uDz: { value: 330 }, uT: { value: 0 }, uPred: { value: uPred }, uMea
 // ---------- brain view ----------
 const cB = $('cB'), cF = $('cF');
 // three.js needs WebGL 2; where the browser cannot start it (an old graphics driver, remote desktop, acceleration switched off) the panel says so, as it does for missing data
-function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
+function renderer(canvas) { try { const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.debug.checkShaderErrors = false; return r; } catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdjacentHTML('beforeend', '<div class="err">Ta przeglądarka nie uruchomiła grafiki 3D potrzebnej modelowi. Włącz w jej ustawieniach akcelerację sprzętową albo otwórz stronę w innej przeglądarce lub na innym komputerze.</div>'); throw e; } }
 const rB = renderer(cB);
 const rF = renderer(cF);
 for (const r of [rB, rF]) r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
@@ -473,6 +474,7 @@ function obrysuj() {
 function wybierz(t) { const ten = t && wybor && t.kod === wybor.kod && t.h === wybor.h; wybor = !t || ten ? null : t; obrysuj(); lica(); }
 // what lies under a point of the brain view: the cortex inside the box, or a cut face where it holds tissue, whichever is nearer
 const ray = new THREE.Raycaster(), NDC = new THREE.Vector2(), trafKora = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+szybkiPromien(trafKora);   // the ray asks boxes of neighbouring triangles first, as in the Atlas; asking all of them took 10 ms a frame
 function traf(cx, cy) {
   const r = cB.getBoundingClientRect(); if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return null;
   NDC.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(NDC, camB);

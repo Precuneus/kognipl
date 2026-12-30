@@ -51,6 +51,8 @@ const dane = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  {/* kroje, którymi stoi tekst, idą razem ze stroną: znalezione dopiero w fonts.css przychodziły po pierwszym obrazie i przesuwały akapity o 30–55 px */}
+  {['poltawski-nowy-normal-latin', 'brygada-1918-normal-latin', 'brygada-1918-normal-latin-ext'].map((k) => <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={'/fonts/' + k + '.woff2'}>)}
   <link rel="stylesheet" href="/fonts/fonts.css">
   {/* dane filmów ruszają razem ze stroną, za jej skryptami; w Atlasie to samo go spowalniało, więc tam ich nie ma (pomiar 2026-12-30) */}
   {dane3d.map((u) => <link rel="preload" fetchpriority="low" as="fetch" crossorigin="anonymous" href={u}>)}
