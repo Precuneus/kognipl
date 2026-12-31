@@ -430,32 +430,6 @@ export async function ziarno() {
     if (i >= 0) przezPole(i, h, k >= 400);
     else if (D) tnieSamo(() => wpiszCiecia({ x: D.cen[k * 3], y: D.cen[k * 3 + 1], z: D.cen[k * 3 + 2] }));
   }
-  // to samo miejsce w drugiej półkuli: parcela, która zajmuje najwięcej pól odbicia parceli (drugi przegląd 2026-12-06: jedno pole najbliższe
-  // środka trafiało w pofałdowanej parceli w sąsiedni zakręt); struktura pod korą ma swoją parę
-  function drugaPolkula(k) {
-    if (k >= 400) return k < 407 ? k + 7 : k - 7;
-    const h = k < 200 ? 0 : 1;
-    {
-      const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, v0 = (k % 200) + 1, ch = h ? D.R : D.L, inny = h ? D.L : D.R, ile = new Map();
-      for (let j = 0; j < NV; j++) if (ch[j] === v0) { const w = inny[j]; if (w && w <= 200) ile.set(w, (ile.get(w) || 0) + 1); }
-      let w = 0, n = 0;
-      ile.forEach((c, x) => { if (c > n) { n = c; w = x; } });
-      if (w) return (h ? 0 : 200) + w - 1;
-    }
-    let i = punktParceli(k);
-    if (i < 0) {
-      // parcela, której odbicie nie sięga: pole siatki najbliższe jej środka
-      const [NX, NY, NZ] = OBJ.wymiar, kr = OBJ.krok, [X0, Y0, Z0] = OBJ.poczatek;
-      const xi = Math.round((-Math.abs(D.cen[k * 3]) - X0) / kr), yi = Math.round((D.cen[k * 3 + 1] - Y0) / kr), zi = Math.round((D.cen[k * 3 + 2] - Z0) / kr);
-      for (let r = 0; r <= 4 && i < 0; r++) for (let dy = -r; dy <= r && i < 0; dy++) for (let dz = -r; dz <= r && i < 0; dz++) for (let dx = -r; dx <= r && i < 0; dx++) {
-        const x = xi + dx, y = yi + dy, z = zi + dz, j = (y * NZ + z) * NX + x;
-        if (x >= 0 && y >= 0 && z >= 0 && x < NX && y < NY && z < NZ && (h ? D.L : D.R)[j]) i = j;
-      }
-      if (i < 0) return -1;
-    }
-    const v = (h ? D.L : D.R)[i];
-    return !v ? -1 : v <= 200 ? (h ? 0 : 200) + v - 1 : 400 + (h ? 0 : 7) + v - 201;
-  }
   // wyłącznik *stały widok* (jego słowa, 2026-12-12: *choosing a different structure at the list will not change the view*): włączony,
   // wybór z listy zapala obszar, a cięcia, przekroje i kamera zostają (`mozg3d.js` przełącza go). Od kiedy sieć i płat z listy obracają mózg,
   // działa też w Sieciach i Płatach, więc włączony zostaje tam widoczny (2026-12-26)
@@ -939,20 +913,6 @@ export async function ziarno() {
 
   // --- atlas: przełącznik, zaznaczenie, panel nad tytułem, adres
   const tu = ATLAS ? document.querySelector('.wk-tu') : null;
-  let polkulaZ = null;
-  if (tu) tu.addEventListener('click', (e) => {
-    const b = e.target.closest('.at-polk button');
-    if (!b || !wybor || wybor.typ !== 'parcela' || b.getAttribute('aria-pressed') === 'true') return;
-    // drugi klik wraca do parceli, z której przyszedł: odbicie łączy kilka parcel z jedną, więc bez pamięci powrót trafiał w sąsiadkę
-    const zPamieci = !!(polkulaZ && polkulaZ.do === wybor.k), k2 = zPamieci ? polkulaZ.z : drugaPolkula(wybor.k);
-    if (k2 < 0) return;
-    // przekroje zostają w tym samym miejscu, odbitym na drugą półkulę (drugi przegląd 2026-12-06: pole nowej parceli przesuwało je do 9 mm)
-    const i0 = zPamieci ? punktParceli(k2) : punktParceli(wybor.k), h2 = Number(b.dataset.h);
-    polkulaZ = { z: wybor.k, do: k2 };
-    wybierz({ typ: 'parcela', k: k2 });
-    if (i0 >= 0) przezPole(i0, h2, k2 >= 400); else doParceli(k2);
-    const nb = tu.querySelector('.at-polk button[data-h="' + h2 + '"]'); if (nb) nb.focus({ preventScroll: true });
-  });
   const karty = ATLAS ? document.querySelector('.at-karty') : null;
   const przyciski = ATLAS ? [...document.querySelectorAll('.at-tryb [data-tryb]')] : [];
   // listy wyboru klawiaturą i czytnikiem ekranu, jedna w każdym trybie: obszary w trybie Obszary (audyt Atlasu, 2026-11-10), sieci
@@ -1005,11 +965,9 @@ export async function ziarno() {
       // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
       if (!D) { tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
       const kody = sieciParceli(wybor.k);
-      // półkula: przełącznik *lewa | prawa* na początku wiersza, w stałym miejscu, przenosi zaznaczenie na to samo miejsce w drugiej półkuli
-      // i z powrotem (drugi przegląd 2026-12-06; wcześniej słowo półkuli w środku wiersza, które przesuwało się z nazwą i wyglądało jak link)
-      if (polkulaZ && polkulaZ.do !== wybor.k) polkulaZ = null;
-      const hz = D.meta.parcele[wybor.k][0], seg = (s, h) => '<button type="button" data-h="' + h + '" aria-pressed="' + (hz === h) + '">' + s + '</button>';
-      tu.innerHTML = '<span class="at-polk" role="group" aria-label="półkula">' + seg('lewa', 0) + seg('prawa', 1) + '</span><span>' + esc(nazwaParceli(wybor.k)) + '</span>' + kody.map((n) => ' · ' + link(URL[n], kodKrotki(n))).join('');
+      // struktura i półkula tylko dla czytnika ekranu: nazwę niesie już przycisk listy w menu, a na telefonie pole szukania
+      const hz = D.meta.parcele[wybor.k][0];
+      tu.innerHTML = '<span class="sr-only">' + esc(nazwaParceli(wybor.k)) + (hz ? ', prawa półkula' : ', lewa półkula') + '</span>' + kody.map((n) => link(URL[n], kodKrotki(n))).join(' · ');
       const lista = [];
       kody.forEach((n) => (KARTY_SIECI[n] || []).forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push([x[0], x[1], x[2] || KOL[n]]); }));
       if (karty) {
@@ -1313,7 +1271,7 @@ export async function ziarno() {
       const wez = (n) => {
         otworz(false);
         if (!n) { wybierz(null); szukaj.value = ''; return; }
-        // w Połączeniach obszar z listy zaznacza parcelę, która zajmuje najwięcej jego pól (lewa półkula; prawa przełącznikiem w wierszu), a
+        // w Połączeniach obszar z listy zaznacza parcelę, która zajmuje najwięcej jego pól (lewa półkula; prawa kliknięciem w mózg), a
         // przekroje przechodzą przez nią (drugi przegląd 2026-12-06; wcześniej parcela w punkcie najbliższym środka obszaru, który w zakręcie
         // przedśrodkowym trafiał w sieć grzbietową uwagi zamiast w korę ruchową)
         if (tryb === 'polaczenia') {
