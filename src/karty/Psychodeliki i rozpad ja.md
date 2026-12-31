@@ -5,7 +5,7 @@ rodziny:
 - '[[Stany zmienione]]'
 sieci:
 - kod: DMN
-  powód: 'Na chwilę tracisz poczucie, gdzie kończysz się Ty, a zaczyna świat. To prawdopodobnie luźniejsza współpraca obszarów sieci domyślnej. Siegel i współpracownicy stwierdzili, że psylocybina zmieniała połączenia funkcjonalne najsilniej w sieci domyślnej (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->, a według Dossa i współpracowników salwinoryna A w szczycie działania osłabiała łączność w tej sieci (Doss i in. 2020)<!--[s:doss2020-salvinorin-dmn-attenuation]-->. W zestawieniu danych 342 osób po klasycznych psychodelikach dowody na osłabienie łączności wewnątrz sieci były jednak ograniczone i wybiórcze, a najbardziej powtarzalnie rosła łączność wybranych par podsieci, z których jedna leży daleko od receptorów, a druga blisko nich (Girn i in. 2026)<!--[s:girn2026-between-up-within-limited]-->.'
+  powód: 'Na chwilę tracisz poczucie, gdzie Ty się kończysz, a świat zaczyna. To prawdopodobnie luźniejsza współpraca obszarów sieci domyślnej. Siegel i współpracownicy stwierdzili, że psylocybina zmieniała połączenia funkcjonalne najsilniej w sieci domyślnej (Siegel i in. 2024)<!--[s:siegel2024-psilocybin-fc-dmn]-->, a według Dossa i współpracowników salwinoryna A w szczycie działania osłabiała łączność w tej sieci (Doss i in. 2020)<!--[s:doss2020-salvinorin-dmn-attenuation]-->. W zestawieniu danych 342 osób po klasycznych psychodelikach dowody na osłabienie łączności wewnątrz sieci były jednak ograniczone i wybiórcze, a najbardziej powtarzalnie rosła łączność wybranych par podsieci, z których jedna leży daleko od receptorów, a druga blisko nich (Girn i in. 2026)<!--[s:girn2026-between-up-within-limited]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:
