@@ -156,6 +156,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   <!-- ekran startowy (jego słowo, 2026-10-23): nagłówek ten sam co na innych stronach, mózg pośrodku i klikalny; rój formuje z logo kreski do Story i od Story do Animacje, a do historii wchodzi się tylko nim -->
   <section class="roj-st start" data-k="start" aria-label="Start">
     <button type="button" class="roj-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="roj-anim-tor" aria-hidden="true"></span></button>
+    <script is:inline>if(document.documentElement.classList.contains('roj-cicho'))document.querySelector('.roj-anim').setAttribute('aria-checked','false')</script>
     <a class="roj-btn roj-story" href={story ? '#czesc' : STORY_URL} tabindex="-1" aria-hidden="true">Story</a>
     {/* na telefonie sieci są za małe, by trafić je palcem, więc pod mózgiem stoją ich nazwy; dotknięcie robi to samo co kliknięcie sieci (jego, 2026-11-05: *build ... the start screen on phone*) */}
     {/* jedyne zdanie ekranu startowego, nagłówek strony z linkiem do karty (jego słowo, 2026-12-23: *update*, nad „Mózg ogląda mózg, czyli kognitywistyka.”) */}
@@ -295,6 +296,17 @@ body.roj-strona .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
 .roj-anim[aria-checked="true"] .roj-anim-tor{background:rgba(240,192,96,.16)}
 .roj-anim[aria-checked="true"] .roj-anim-tor::after{transform:translateX(16px);background:var(--zloto)}
 .roj-anim:focus-visible{outline:1px solid var(--zloto);outline-offset:4px}
+/* złoto toru to osobna warstwa, bo gradient nie przechodzi płynnie w gradient: zapala się i gaśnie, kiedy gałka jedzie. Przełącznik porusza
+   się także przy wyłączaniu, kiedy cała reszta strony już stoi; przy ograniczonym ruchu w systemie przeskakuje */
+:root:root:root .roj-anim[aria-checked]>.roj-anim-tor{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.roj-anim-tor::before{content:'';position:absolute;inset:-1px;border-radius:99px;background:linear-gradient(180deg,#ffe3a6,#e0a94a 60%,#b98432);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 10px rgba(240,192,96,.2);opacity:0}
+.roj-anim[aria-checked="true"] .roj-anim-tor::before{opacity:1}
+:root:root:root .roj-anim[aria-checked]>.roj-anim-tor::after{background:linear-gradient(165deg,#fff,rgba(236,232,224,.82) 45%,rgba(255,255,255,.95));opacity:.45}
+:root:root:root .roj-anim[aria-checked="true"]>.roj-anim-tor::after{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  html:root .roj .roj-anim .roj-anim-tor::before{transition:opacity .32s ease!important}
+  html:root .roj .roj-anim .roj-anim-tor::after{transition:transform .32s cubic-bezier(.3,.7,.3,1),opacity .32s ease!important}
+}
 /* palec trafia w 44 px: niewidoczne pole wokół przełącznika, rysunek bez zmian (audyt karty 2026-11-09) */
 .roj-anim::before{content:'';position:absolute;inset:-7px -4px}
 html.roj-cicho .roj *{animation:none!important}
@@ -668,15 +680,24 @@ const MB = { cx: 0, cy: 0, bw: 0 };
 let ROZM_N = 0, TGL = 0;
 let LAB = 20, W = 0, H = 0, D = 1, MOB = false, SEC: any[] = [], LN: any = null, PETLA = false, AKT = 0;
 // bez ruchu: ustawienie systemu albo przełącznik na ekranie startowym (klasę stawia skrypt w znaczniku)
-const CICHO = document.documentElement.classList.contains('roj-cicho');
+let CICHO = document.documentElement.classList.contains('roj-cicho');
 // PAN: jak daleko ekran solipsysty przejechał w prawo (0 do 1); OSN_OP: jak bardzo ekran osnów przeniknął las
 let PAN = 0, OSN_OP = 1, SNOP_A = 0;
 {
   const b = document.querySelector('.roj-anim') as HTMLButtonElement | null;
   if (b) {
     b.setAttribute('aria-checked', String(!CICHO));
-    // przełączenie przeładowuje stronę; miejsce w historii wraca po przeładowaniu
-    b.addEventListener('click', () => { try { localStorage.setItem('kogni-animacje', CICHO ? 'on' : 'off'); sessionStorage.setItem('kogni-anim-y', String(scrollY)); } catch (e) {} location.reload(); });
+    b.addEventListener('click', () => {
+      try { localStorage.setItem('kogni-animacje', CICHO ? 'on' : 'off'); } catch (e) {}
+      // strona startowa przełącza się w miejscu, więc przycisk nie znika na czas ładowania (jego słowa, 2026-12-31: *the button disappears
+      // for a momment*); historia przeładowuje się, bo jej ekrany układają się raz, przy otwarciu, a miejsce w niej wraca po przeładowaniu
+      if (STORY) { try { sessionStorage.setItem('kogni-anim-y', String(scrollY)); } catch (e) {} location.reload(); return; }
+      CICHO = !CICHO;
+      document.documentElement.classList.toggle('roj-cicho', CICHO);
+      b.setAttribute('aria-checked', String(!CICHO));
+      zabawaOdNowa(performance.now());
+      kick();
+    });
   }
 }
 const P: any[] = [], CENT: Record<number, number[]> = {};
@@ -1130,6 +1151,21 @@ const ST: any = { t0: 0, ph: 'spi', mode: '', mt: 0, m0: 0, n: 0, px: 0, py: 0, 
 // investigate*, potem *okay, implement!*; przedtem podlatywała do stojącego kursora i puszczała go powyżej 100 px, więc drżała przy nim
 // przez 8 s, a każde drgnięcie ręki zaczynało te 8 s od nowa). Ręka drży: kursor stoi, póki nie odejdzie o 8 px od kotwicy (ax, ay, ts).
 // Przywykła (nuda) zostaje, póki kursor nie odejdzie o 24 px od miejsca, w którym przywykła (nx, ny).
+const ST0 = { ...ST };
+// przełącznik na stronie startowej: przerwana zabawa znika w całości, mózg stoi złożony i bez jej świateł, a po włączeniu Iskra zaczyna
+// nową z miejsca, w którym stoi, bez snu w kropce; zegar światła liczy swoje 40 s od przełączenia, jak od otwarcia strony
+function zabawaOdNowa(now: number) {
+  for (const k in ST) delete ST[k];
+  Object.assign(ST, ST0, { t0: now, ph: 'leci' });
+  Object.assign(ODD, { t0: 0, nast: 0, kon: now, otw: now, lim: 0, gw: 0, sx: 0, sy: 0, sw: 0, nagroda: false, wymus: '' }); ODD.env.fill(0);
+  Object.assign(STX, { rip: [], rip3: [], wiatr: [] }); STX.pull.k = STX.pull.puszcza = STX.zb.k = STX.nic.k = 0; STX.zb.set.clear();
+  Object.assign(ZM, { i: -1, s: 0, t0: 0, lid: 0 }); Object.assign(WSK, { i: 0, cel: 0, gra: false, joy: 0 });
+  Object.assign(CH, { A: null, schowana: false }); Object.assign(PRZ, { kol: [], P: 0, zask: -1e9, tlum: 0 });
+  LUPA.k = 0; LUPA.zyw = false; UNOS.A = UNOS.k = LAT.k = 0;
+  ROZB.s.fill(0); ROZB.off.forEach((o: number[]) => o.fill(0)); ROZB.on = false; ROZB.wid = ROZB.sw = 0;
+  LOD.length = 0; OBROT.vy = OBROT.vp = 0;
+  Object.assign(IS, { vx: 0, vy: 0, sq: 0, sqv: 0, kuc: 0, wn: 0, zakryta: 0, mach: 0, hura: 0, zdz: 0, splosz: 0 });
+}
 const MYSZ: any = { x: -1e4, y: -1e4, t: -1e9, v: 0, typ: '', ax: -1e4, ay: -1e4, ts: -1e9, nuda: false, nx: -1e4, ny: -1e4 };
 addEventListener('pointermove', (ev) => {
   const n = performance.now(), dtm = Math.max(1, n - MYSZ.t);
