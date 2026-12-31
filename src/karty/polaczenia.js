@@ -35,13 +35,14 @@ export function wczytajPolaczenia(url) {
 }
 
 // włókna parceli (jego słowa, 2026-12-06: *I like the preview, build it*): plik parceli z traktogramu dTOR-985 (Elias i in. 2024), dla
-// każdego partnera, którego traktogram łączy, a potwierdza macierz albo nazwany pęczek HCP-1065, do 12 najbardziej środkowych włókien po
-// 16 punktów od parceli na zewnątrz i liczba włókien pary w traktogramie; liczy go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje
-// się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> Float32Array (n x 16 x 3, milimetry MNI), z `liczba`: Map partner -> włókna
+// każdego partnera, którego traktogram łączy, a potwierdza macierz albo nazwany pęczek HCP-1065, do 24 włókien po
+// 32 punkty od parceli na zewnątrz i liczba włókien pary w traktogramie; liczy go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje
+// się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> Float32Array (n x 32 x 3, milimetry MNI), z `liczba`: Map partner -> włókna
+export const PUNKTY = 32;
 const wlokien = new Map(), gotowe = new Map();
 export function wczytajWlokna(url, k) {
   if (!wlokien.has(k)) {
-    wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna/' + k + '.bin')).then((b) => {
+    wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna-2/' + k + '.bin')).then((b) => {
       const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
       const m = dv.getUint16(0, true), ile = [], par = [], lic = new Map();
       let o = 2;
@@ -49,13 +50,13 @@ export function wczytajWlokna(url, k) {
       const out = new Map();
       out.liczba = lic;
       for (let i = 0; i < m; i++) {
-        const a = new Float32Array(ile[i] * 48);
+        const w = PUNKTY * 3, a = new Float32Array(ile[i] * w);
         for (let s = 0; s < ile[i]; s++) {
           let x = dv.getInt16(o, true), y = dv.getInt16(o + 2, true), z = dv.getInt16(o + 4, true); o += 6;
-          a[s * 48] = x / 2; a[s * 48 + 1] = y / 2; a[s * 48 + 2] = z / 2;
-          for (let p = 1; p < 16; p++) {
+          a[s * w] = x / 4; a[s * w + 1] = y / 4; a[s * w + 2] = z / 4;
+          for (let p = 1; p < PUNKTY; p++) {
             x += dv.getInt8(o); y += dv.getInt8(o + 1); z += dv.getInt8(o + 2); o += 3;
-            a[s * 48 + p * 3] = x / 2; a[s * 48 + p * 3 + 1] = y / 2; a[s * 48 + p * 3 + 2] = z / 2;
+            a[s * w + p * 3] = x / 4; a[s * w + p * 3 + 1] = y / 4; a[s * w + p * 3 + 2] = z / 4;
           }
         }
         out.set(par[i], a);
@@ -72,6 +73,8 @@ export function wczytajWlokna(url, k) {
 // gałkę bladą z korą ruchową i oba wzgórza ze sobą)
 export const jestWloknem = (D, a, b) => (a < 400 && b < 400 && D.sasiad[a].has(b)) || !!(gotowe.get(a) && gotowe.get(a).has(b));
 export const wloknaGotowe = (k) => gotowe.has(k);
+// partnerzy parceli z liczbą włókien w traktogramie, z pliku, który już przyszedł
+export const wloknaZnane = (k) => (gotowe.get(k) || {}).liczba || new Map();
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
 export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h * 7 + v - 201);

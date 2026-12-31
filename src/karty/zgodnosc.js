@@ -43,7 +43,7 @@ export const raz = (url) => (RAZ[url] = RAZ[url] || fetch(url).then((r) => { if 
 
 // czy to sam adres Atlasu, od którego zaczyna się jego otwarcie: liczą się tylko parametry Atlasu, więc znacznik dopisany do linku przez
 // serwis, na przykład ?fbclid=, niczego nie zmienia (przegląd 2026-12-30)
-export const PARAMETRY = ['widok', 'tnij', 'x', 'y', 'z'];
+export const PARAMETRY = ['widok', 'tnij', 'x', 'y', 'z', 'razem', 'szklo', 'kat'];
 export const samAtlas = () => { const q = new URLSearchParams(location.search); return !location.hash && /^\/atlas\/?$/.test(location.pathname) && !PARAMETRY.some((k) => q.has(k)); };
 
 // długości i odległości: podstawy i liczby dodatkowych bitów (RFC 1951, 3.2.5)
