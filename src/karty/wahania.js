@@ -11,7 +11,7 @@
 // chwili trwają, jak u autorów. Próby dłuższe niż OKNO są losowane jeszcze raz. Linie są wygładzone (GLADKO), a w ostatnich 0,2 s
 // doprowadzone do progu, a średnia liczy się z tych linii.
 
-import { glosno } from './rycina.js';
+import { glosno, naRuch } from './rycina.js';
 
 const I = .11, K = .5, C = .1, DT = .001, PROG = .298, OKNO = 10, PROB = 40, RZEDY = 6, KROK = 25, GLADKO = 4, OKNO_SR = 4.5;
 const CZEKANIE = [4.7, 5.5, 6.4, 7.3, 8.2, 9.3];   // sześć prób różni się czasem do ruchu; stoją od najkrótszej, więc żadna ręka nie leży na linii z rzędu nad nią
@@ -106,5 +106,7 @@ export function wahania(root) {
   if (cicho()) czas = KONIEC; if (root.dataset.t) { czas = Number(root.dataset.t); gra = false; }
   uloz(); rysuj(czas); przycisk(); new ResizeObserver(() => { uloz(); rysuj(czas); }).observe(cv);
   if (root.dataset.t) return;
+  let przed = 0;
+  naRuch((c) => { if (c) { przed = czas; czas = KONIEC; } else { czas = przed; if (czas < KONIEC) gra = true; } rysuj(czas); rusz(); });
   new IntersectionObserver((es) => { widac = es[0].isIntersecting; if (widac) rusz(); }, { threshold: .5 }).observe(root);
 }

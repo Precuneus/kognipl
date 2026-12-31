@@ -15,7 +15,7 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
 
 {/* przełącznik animacji jak na kartach: wybór czytelnika wygrywa z ustawieniem systemu; klasa staje na html, zanim ruszy skrypt strony */}
 <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
-<aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
+<aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button><script is:inline>if(document.documentElement.classList.contains('roj-cicho'))document.querySelector('.wk-anim').setAttribute('aria-checked','false')</script></aside>
 
 <div class="ostronie">
   <h1>Nie ma takiej strony</h1>
@@ -54,7 +54,7 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
   // mózg świeci cały, a Iskra zostaje w logo.
   const fig = document.querySelector('.fren') as HTMLElement | null;
   if (fig) {
-    const cicho = document.documentElement.classList.contains('roj-cicho');
+    let cicho = document.documentElement.classList.contains('roj-cicho');
     // Iskra jak na kartach: kropka `.wk-iskra` w dokumencie, wielkości kropki w logo, która znika, póki Iskra jest poza nią
     const knot = document.querySelector('.rocznik-knot') as HTMLElement | null, isk = document.createElement('span');
     isk.className = 'wk-iskra'; isk.setAttribute('aria-hidden', 'true'); document.body.appendChild(isk);
@@ -180,35 +180,41 @@ const ZDOLNOSCI: [string, number, number, boolean][] = [
       else { IS.cel = knot ? doRyciny(knot) : P(.5, -.3); koniec = true; }
       IS.T = 420 + Math.min(1, Math.hypot(IS.cel[0] - IS.x, IS.cel[1] - IS.y) / bw) * 380;
     }
-    let widac = false;
+    let widac = false, biegnie = false;
     function klatka(now: number) {
       const dt = Math.min(.033, (now - (ost || now)) / 1000); ost = now;
+      if (cicho) { ost = 0; biegnie = false; return; }
       iskra(now); const lec = polowki(dt); rysuj(now);
       // po powrocie Iskry do logo i spadnięciu połówek ziarno staje
-      if (stoi && !lec) { ost = 0; return; }
-      if (widac) requestAnimationFrame(klatka); else ost = 0;
+      if (stoi && !lec) { ost = 0; biegnie = false; return; }
+      if (widac) requestAnimationFrame(klatka); else { ost = 0; biegnie = false; }
     }
+    const rusz = () => { if (cicho || !widac || stoi || biegnie) return; if (!start) start = performance.now(); biegnie = true; requestAnimationFrame(klatka); };
     rozmiar();
-    if (cicho) {
+    const naDnie = () => {
       // bez ruchu: stan końcowy od razu
       const now = performance.now(); start = now - 1e6;
-      KOL.forEach((i) => pekaj(i, now - 1e5)); nr = KOL.length; koniec = true;
+      KOL.slice(nr).forEach((i) => pekaj(i, now - 1e5)); KOL.forEach((i) => { SP[i] = now - 1e5; }); nr = KOL.length; koniec = true;
       // nazwy leżą obok siebie w rzędach od dna, każda pęknięta na pół z małą szczeliną
       let kx = W * .06, rz = 0;
       for (let j = 0; j < POL.length; j += 2) {
         const a = POL[j], b = POL[j + 1], w = a.el.offsetWidth || 60;
         if (kx + w + 10 > W * .94) { kx = W * .06; rz++; }
         a.x = b.x = kx + w / 2; a.x -= 3; b.x += 3; a.y = b.y = H - 14 - a.h / 2 - rz * (a.h + 10);
-        a.rot = -4; b.rot = 5; a.lezy = b.lezy = true; kx += w + 16;
+        a.rot = -4; b.rot = 5; a.lezy = b.lezy = true; a.ustawiona = b.ustawiona = false; kx += w + 16;
       }
-      polowki(0); IS.faza = 'w_logo'; stoi = true; rysuj(now);
-    } else {
-      new IntersectionObserver((es) => {
-        // rusza, kiedy głowa jest przynajmniej do połowy na ekranie, więc nie gra pod krawędzią okna
-        widac = es[0].isIntersecting;
-        if (widac && !stoi) { if (!start) start = performance.now(); requestAnimationFrame(klatka); }
-      }, { threshold: .55 }).observe(fig);
-    }
+      polowki(0); IS.faza = 'w_logo'; stoi = true; isk.classList.remove('widac'); if (knot) knot.style.visibility = ''; rysuj(now);
+    };
+    // przełącznik włączony w miejscu puszcza całą scenę od początku: nazwy wracają na głowę, a Iskra zaczyna w logo
+    const odNowa = () => {
+      POL.forEach((q) => q.el.remove()); POL.length = 0; SP.fill(-1);
+      tagi.forEach((t) => { t.style.visibility = ''; t.classList.remove('spadl'); });
+      nr = 0; ost = 0; stoi = koniec = false; IS.faza = 'czeka'; start = 0; rozmiar(); rysuj(performance.now()); rusz();
+    };
+    if (cicho) naDnie();
+    // rusza, kiedy głowa jest przynajmniej do połowy na ekranie, więc nie gra pod krawędzią okna
+    new IntersectionObserver((es) => { widac = es[0].isIntersecting; rusz(); }, { threshold: .55 }).observe(fig);
+    document.addEventListener('kogni-ruch', () => { cicho = document.documentElement.classList.contains('roj-cicho'); oko.cichy(cicho); if (cicho) naDnie(); else odNowa(); });
     addEventListener('resize', () => { rozmiar(); if (cicho || !widac || stoi) rysuj(performance.now()); if (IS.faza !== 'czeka' && IS.faza !== 'w_logo') postaw(); });
   }
 </script>

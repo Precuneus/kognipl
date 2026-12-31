@@ -135,6 +135,8 @@ export function okoWSpanie(span, cicho = false) {
   rys();
   return {
     I,
+    // przełącznik Animacje: oko staje od razu albo znów się rusza
+    cichy(b) { cicho = b; cancelAnimationFrame(raf); raf = 0; ozyw(); },
     // spojrzenie w kierunku ang (radiany, 0 w prawo, w dół dodatnie) z siłą 0..1; daleki przeskok mruga
     patrz(ang, amt = .8) {
       const tx = Math.cos(ang) * amt, ty = Math.sin(ang) * amt;

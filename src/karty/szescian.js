@@ -1,4 +1,4 @@
-import { glosno, cicho } from './rycina.js';
+import { glosno, cicho, naRuch } from './rycina.js';
 // Rycina karty Percepcja bistabilna: raport z pół minuty patrzenia na sześcian Neckera. Duży sześcian nie zmienia się nigdy, także po
 // naciśnięciu, bo rycina pokazuje właśnie to, że przeskok zachodzi u patrzącej osoby.
 const CZAS = 30, Y = { rysunek: 16, 0: 67, 1: 129 };
@@ -27,5 +27,6 @@ export function szescian(root) {
     zdanie(raport.length > 1 ? 2 : 1); klatka();
   }));
   graj.dataset.stan = 'od-nowa'; graj.setAttribute('aria-label', 'Od początku'); graj.addEventListener('click', () => { glosno(root); odNowa(); guziki[0].focus({ preventScroll: true }); });
+  naRuch((c) => { clearInterval(zegar); if (!start || koniec) return; if (c) zegar = setInterval(klatka, 1000); else klatka(); });
   new ResizeObserver(rysuj).observe(tor);
 }

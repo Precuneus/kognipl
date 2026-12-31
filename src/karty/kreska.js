@@ -1,4 +1,4 @@
-import { glosno, cicho, gl } from './rycina.js';
+import { glosno, cicho, gl, naRuch } from './rycina.js';
 import { dymki } from './dymki.js';
 // Rycina karty Kodowanie predykcyjne: kreskę wydłuża osoba, która czyta. Predykcja schodzi cały czas, przy krótkiej kresce słaba, a im
 // więcej kreski jest w otoczeniu kółka, tym silniejsza, jak na Fig. 3c Rao i Ballarda (1999, s. 82), bo obszar dalszy od receptorów
@@ -29,5 +29,7 @@ export function kreska(root) {
   // po odcięciu dymki obszaru i predykcji mówią, że połączenia są odcięte
   const T = JSON.parse(root.dataset.dymki); dymki(root, { klucze: ['kreska', 'pole', 'szer'], teksty: (k) => T[k] && (ciete && (k === 'dalszy' || k === 'pred') ? [T[k][0], (k === 'pred' ? 'Predykcja aktywności bliżej receptorów.' : 'Obszar kory, który odbiera też bioinformację z otoczenia kółka.') + ' Teraz połączenia zwrotne są odcięte, więc predykcja nie dociera do komórki.', T[k][2]] : T[k]) });
   for (let i = 0; i < 80; i++) krok(.06); zapis(); stan();
-  new IntersectionObserver((es) => { widac = es[0].isIntersecting; if (widac && !biegnie && !cicho()) { biegnie = true; requestAnimationFrame(klatka); } }, { threshold: .3 }).observe(root);
+  const rusz = () => { if (widac && !biegnie && !cicho()) { biegnie = true; requestAnimationFrame(klatka); } };
+  naRuch((c) => { if (c) stan(); else rusz(); });
+  new IntersectionObserver((es) => { widac = es[0].isIntersecting; rusz(); }, { threshold: .3 }).observe(root);
 }

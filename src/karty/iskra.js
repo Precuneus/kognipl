@@ -8,19 +8,33 @@
 // akapitu kursu od nowa po każdej zmianie karty
 import { okoWSpanie } from '../iskra/oko.js';
 
-export function iskraKursu({ zmienna = false } = {}) {
-  const cicho = document.documentElement.classList.contains('roj-cicho');
-  // przełącznik działa także na kartach bez akapitu kursu, gdzie rusza się tylko ziarno mózgu
+export function iskraKursu(opcje = {}) {
+  const html = document.documentElement;
+  // przełącznik działa także na kartach bez akapitu kursu, gdzie rusza się tylko ziarno mózgu. Strona zmienia się w miejscu, bez
+  // przeładowania, więc przycisk nie znika (jego słowa, 2026-12-31: *the button disappears for a momment*, potem *same for other subpages*):
+  // klasa na html zatrzymuje style, a zdarzenie `kogni-ruch` mówi rycinom, krajobrazowi i Atlasowi, żeby stanęły albo ruszyły
   const btn = document.querySelector('.wk-anim');
+  let iskra = lot(opcje);
   if (btn) {
-    btn.setAttribute('aria-checked', String(!cicho));
+    btn.setAttribute('aria-checked', String(!html.classList.contains('roj-cicho')));
     btn.addEventListener('click', () => {
-      try { localStorage.setItem('kogni-animacje', cicho ? 'on' : 'off'); } catch (e) {}
-      location.reload();
+      const cicho = html.classList.toggle('roj-cicho');
+      try { localStorage.setItem('kogni-animacje', cicho ? 'off' : 'on'); } catch (e) {}
+      btn.setAttribute('aria-checked', String(!cicho));
+      iskra = lot(opcje, iskra.koniec());
+      document.dispatchEvent(new CustomEvent('kogni-ruch'));
     });
   }
+  return () => iskra.odswiez();
+}
+
+// jedno życie Iskry, z ruchem albo bez; koniec() sprząta po nim i mówi, czy siedziała przy akapicie, skąd następne zaczyna
+function lot({ zmienna = false } = {}, przyAkapicie = false) {
+  const cicho = document.documentElement.classList.contains('roj-cicho');
   let kurs = document.querySelector('.wk-kurs');
-  if (!kurs && !zmienna) return () => {};
+  if (!kurs && !zmienna) return { odswiez() {}, koniec: () => false };
+  const zycie = new AbortController(), signal = zycie.signal;
+  const koniec = () => { const przy = where === 'kurs' || where === 'lot'; zycie.abort(); clearTimeout(blinkT); cancelAnimationFrame(flying); is.remove(); if (knot) knot.style.visibility = ''; return przy && widacAkapit(); };
   const knot = document.querySelector('.rocznik-knot');
 
   const is = document.createElement('span');
@@ -42,7 +56,7 @@ export function iskraKursu({ zmienna = false } = {}) {
   let pos = home();
   const place = (p) => { pos = p; is.style.left = (p[0] - S / 2) + 'px'; is.style.top = (p[1] - S / 2) + 'px'; };
 
-  let blinkT = 0;
+  let blinkT = 0, flying = 0;
   const blink = () => oko.mrugnij();
   const blinks = () => {
     clearTimeout(blinkT);
@@ -66,14 +80,13 @@ export function iskraKursu({ zmienna = false } = {}) {
       else if (!inView && (scrollY < 60 || !kurs) && where === 'kurs') at('home');
       else if (where === 'kurs') place(perch());
     };
-    addEventListener('scroll', still, { passive: true });
-    addEventListener('resize', () => { if (where === 'kurs') place(perch()); });
+    addEventListener('scroll', still, { passive: true, signal });
+    addEventListener('resize', () => { if (where === 'kurs') place(perch()); }, { signal });
     still();
-    return () => { kurs = document.querySelector('.wk-kurs'); if (kurs) kurs.classList.add('lit'); still(); };
+    return { koniec, odswiez() { kurs = document.querySelector('.wk-kurs'); if (kurs) kurs.classList.add('lit'); still(); } };
   }
 
   place(home());
-  let flying = 0;
   const fly = (to, done) => {
     cancelAnimationFrame(flying);
     const from = pos.slice();
@@ -99,7 +112,7 @@ export function iskraKursu({ zmienna = false } = {}) {
     is.classList.add('widac');
     blink();
     setTimeout(() => blink(), 320);
-    setTimeout(() => fly(perch(), () => { where = 'kurs'; if (kurs) kurs.classList.add('lit'); wAkapit(); blinks(); }), 650);
+    setTimeout(() => signal.aborted || fly(perch(), () => { where = 'kurs'; if (kurs) kurs.classList.add('lit'); wAkapit(); blinks(); }), 650);
   };
   const back = () => {
     where = 'lot';
@@ -109,20 +122,22 @@ export function iskraKursu({ zmienna = false } = {}) {
 
   let tick = 0;
   const check = () => {
-    tick = 0;
+    tick = 0; if (signal.aborted) return;
     const inView = widacAkapit();
     if (inView && where === 'home') leave();
     else if (!inView && (scrollY < 60 || !kurs) && where === 'kurs') back();
   };
-  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
-  addEventListener('resize', () => { if (where === 'kurs') place(perch()); else if (where === 'home') place(home()); });
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true, signal });
+  addEventListener('resize', () => { if (where === 'kurs') place(perch()); else if (where === 'home') place(home()); }, { signal });
+  if (przyAkapicie) { where = 'kurs'; place(perch()); is.classList.add('widac'); if (knot) knot.style.visibility = 'hidden'; kurs.classList.add('lit'); wAkapit(); blinks(); }
+  else if (kurs) kurs.classList.remove('lit');
   check();
   // nowa karta: Iskra przelatuje na jej akapit kursu albo wraca do logo, kiedy karta go nie ma
-  return () => {
+  return { koniec, odswiez() {
     const nowy = document.querySelector('.wk-kurs');
     if (nowy === kurs) return;
     kurs = nowy;
     if (where === 'kurs') { if (kurs && widacAkapit()) { kurs.classList.add('lit'); fly(perch()); } else back(); }
     else check();
-  };
+  } };
 }

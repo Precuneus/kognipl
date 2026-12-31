@@ -178,7 +178,6 @@ export async function ziarno() {
   // 2026-11-16: jądra przednie wzgórza świeciły obwódką całego wzgórza)
   const wprost = (zr, n) => !!zr && !!n && (zr === n || wyzej(zr, n));
   const objetosc = OBJ && mozg.querySelector('.wk-zywy') ? wczytajObjetosc(OBJ.url).catch(() => null) : null;
-  const stoi = cicho();
   const hot = new Set();
   let tryb = 'sieci', wybor = null, hotReg = 0, hotPlat = '', hotPar = -1;
   // Obszary i Połączenia otwierają się na zapalonym przykładzie (jego słowa, 2026-12-26: *fix the obszary and polaczenia, revert the rule*;
@@ -1190,7 +1189,7 @@ export async function ziarno() {
     if (goly) {
       const ruszyl = () => { if (tryb === 'polaczenia' && !wybor) zPolaczeniami().then((d) => { if (d && tryb === 'polaczenia' && !wybor) { wybierz({ typ: 'parcela', k: PIERWSZA }, true, 'tryb'); if (!poza) adres(); } }); };
       ustawTryb('polaczenia'); wybierz(null, true, 'tryb');
-      const g3 = mozg.querySelector('.at-glowny'), mo = new MutationObserver(() => { if (g3.classList.contains('at-gotow')) { mo.disconnect(); setTimeout(ruszyl, stoi ? 0 : 700); } });
+      const g3 = mozg.querySelector('.at-glowny'), mo = new MutationObserver(() => { if (g3.classList.contains('at-gotow')) { mo.disconnect(); setTimeout(ruszyl, cicho() ? 0 : 700); } });
       if (g3.classList.contains('at-gotow')) ruszyl(); else mo.observe(g3, { attributes: true, attributeFilter: ['class'] });
     }
     // współrzędne z adresu, ?x=-42&y=-60&z=30 w milimetrach MNI, ustawiają przekroje po zaznaczeniu, więc link pokazuje to samo cięcie
@@ -1403,7 +1402,6 @@ export async function ziarno() {
     if (ostatni && ostatni.palec && !e.target.closest('.wk-pole')) schowaj(ostatni.v);
   });
 
-  if (stoi) return;
   let widac = true;
   // timer stoi, kiedy żaden widok nie jest na ekranie
   const naEkranie = new Set();
@@ -1413,7 +1411,7 @@ export async function ziarno() {
   }
   const r3 = los(11);
   setInterval(() => {
-    if (!widac || document.hidden || widok || tryb !== 'sieci') return; // w trybie obszarów kolor ziarna nie zależy od sieci, więc płótno stoi
+    if (!widac || document.hidden || widok || tryb !== 'sieci' || cicho()) return; // w trybie obszarów kolor ziarna nie zależy od sieci, więc płótno stoi
     for (const v of widoki) for (const z of v.ziarna) if (z.k && r3() < ZMIANA) losuj(v, z, r3);
     if (ostatni && !ostatni.palec) {
       // lista pod nieruchomym wskaźnikiem nadąża za wagami; po stuknięciu stoi

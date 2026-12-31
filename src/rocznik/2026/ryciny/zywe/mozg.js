@@ -1,4 +1,4 @@
-import { glosno } from '../../../../karty/rycina.js';
+import { glosno, naRuch } from '../../../../karty/rycina.js';
 // Ryc. 5 wpisu 28.10: półkula z kropek, która się obraca (jego słowo, 2026-11-02: *make a brain, show the networks, anchor them in the
 // streams, show the spiral how it works when predicting and how it works in reverse when surprise occurs*), przerysowana z objętości
 // Atlasu (jego słowa, 2026-11-11: *redraw the Ryc 5, make it good quality, show the predictions and surprise, add a graph below
@@ -59,7 +59,7 @@ export function mozg(root) {
   let wraca = 0, stoi = false, stop = 0; const zdanie = (i) => zdania.forEach((e, j) => e.classList.toggle('on', i === j));
   // bez ruchu, kiedy chce tego system albo przełącznik animacji strony (jego słowa, 2026-11-10: *Animations off should switch off all
   // animations*)
-  const reduce = document.documentElement.classList.contains('roj-cicho') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let reduce = document.documentElement.classList.contains('roj-cicho') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const font = getComputedStyle(root).fontFamily;
   let D = null, W = 0, H = 0, HB = 0, S = 1, FS = 13, narrow = false;
   let yaw = -0.3, pitch = 0.16, drag = null, auto = true, t0 = performance.now(), visible = true, raf = 0;
@@ -329,6 +329,7 @@ export function mozg(root) {
     glosno(rama); const pop = bursts[bursts.length - 1]; bursts.length = 0; bursts.push({ t, reach: zasieg, od: pop && zasieg > 1 ? ZASIEG[pop.reach] : -9 }); zdanie(zasieg); clearTimeout(wraca); if (!reduce) wraca = setTimeout(() => zdanie(0), 6000);   // bez ruchu stan zostaje do następnego naciśnięcia
     if (!raf) raf = requestAnimationFrame(loop);
   });
+  naRuch((c) => { reduce = c; clearTimeout(wraca); if (!c) { bursts.length = 0; zasieg = 0; ostatniKlik = -99; zdanie(0); } if (stoi) draw(stop); else if (!raf && visible) raf = requestAnimationFrame(loop); });
   new ResizeObserver(() => { size(); draw(stoi ? stop : performance.now()); }).observe(root);
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf && !stoi) raf = requestAnimationFrame(loop); }).observe(cv);
   size();

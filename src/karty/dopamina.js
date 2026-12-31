@@ -1,4 +1,4 @@
-import { glosno, cicho } from './rycina.js';
+import { glosno, cicho, naRuch } from './rycina.js';
 import { dymki } from './dymki.js';
 // Rycina kart Dopaminowy błąd predykcji nagrody i Zaskoczenie: trzy próby pod sobą na jednej osi czasu, więc chwila światła i chwila soku
 // leżą w tych samych dwóch kolumnach. Dwie pierwsze biegną same, w trzeciej sok zabiera osoba, która czyta. Każda kreska to jeden potencjał
@@ -52,6 +52,7 @@ export function dopamina(root) {
   graj.addEventListener('click', () => { if (cicho()) { glosno(root); gra = true; krokCicho(faza === 4 ? 0 : faza === 2 ? 4 : kc + 1); return; } if (faza === 4) { glosno(root); gra = true; p = [0, 0, 0]; na(0); } else gra = !biegnie; przycisk(); rusz(); });
   // płótno: światło i sok w swoich kolumnach, kreski na linii próby, która już biegła
   dymki(root, { klucze: ['kreski'], gdzie: (x, y) => { const i = Math.floor((y - GORA) / RZ), w = (y - Y(i)) / q; if (i < 0 || i > 2 || !p[i]) return null; if (w < 42) return Math.abs(x - SW * W) < 22 ? 'sw' : Math.abs(x - SO * W) < 22 && p[i] >= SO ? (i < 2 ? 'so' : 'so0') : null; return w < 90 && x < p[i] * W ? 'kreski' : null; } });
+  naRuch((c) => { if (c) { if (faza !== 2 && faza !== 4) krokCicho([0, 2, 3, 4][faza]); else przycisk(); } else { gra = true; if (faza < 2 || faza === 3) { p[faza === 3 ? 2 : faza] = 0; na(faza); } else przycisk(); rusz(); } });
   uloz(); if (cicho()) krokCicho(0); else na(0); new ResizeObserver(() => { uloz(); rysuj(); }).observe(cv);
   new IntersectionObserver((es) => { widac = es[0].isIntersecting; if (widac) rusz(); }, { threshold: .5 }).observe(root);
 }

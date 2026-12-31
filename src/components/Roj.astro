@@ -286,6 +286,9 @@ html.roj-blok{overscroll-behavior:none}
    (jego słowo, 2026-11-02, o logo; 2026-11-16: *story should keep the menu above after clicking, it should disappear only when the page is scrolled down*) */
 body.roj-strona .rocznik-head.roj-glowa-trzyma{position:sticky;top:0;z-index:20;transition:opacity .35s ease}
 body.roj-strona .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
+/* przytrzymany nagłówek leży na przełączniku, więc klik obok jego nazw idzie do przełącznika (2026-12-31) */
+body.roj-strona .rocznik-head.roj-glowa-trzyma{pointer-events:none}
+body.roj-strona .rocznik-head.roj-glowa-trzyma a{pointer-events:auto}
 /* na telefonie nazwy sieci spod mózgu gasną przy wejściu w historię, zanim przejadą pod przytrzymanym menu (render 2026-11-16) */
 .roj-wchodzi .roj-sieci-lista{opacity:0;pointer-events:none;transition:opacity .25s ease}
 /* przełącznik animacji w prawym górnym rogu, na wysokości logo; stoi na ekranie przez całą historię (jego słowo, 2026-10-22) */
@@ -296,17 +299,6 @@ body.roj-strona .rocznik-head.roj-glowa-trzyma.znika{opacity:0}
 .roj-anim[aria-checked="true"] .roj-anim-tor{background:rgba(240,192,96,.16)}
 .roj-anim[aria-checked="true"] .roj-anim-tor::after{transform:translateX(16px);background:var(--zloto)}
 .roj-anim:focus-visible{outline:1px solid var(--zloto);outline-offset:4px}
-/* złoto toru to osobna warstwa, bo gradient nie przechodzi płynnie w gradient: zapala się i gaśnie, kiedy gałka jedzie. Przełącznik porusza
-   się także przy wyłączaniu, kiedy cała reszta strony już stoi; przy ograniczonym ruchu w systemie przeskakuje */
-:root:root:root .roj-anim[aria-checked]>.roj-anim-tor{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08));box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-.roj-anim-tor::before{content:'';position:absolute;inset:-1px;border-radius:99px;background:linear-gradient(180deg,#ffe3a6,#e0a94a 60%,#b98432);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 0 10px rgba(240,192,96,.2);opacity:0}
-.roj-anim[aria-checked="true"] .roj-anim-tor::before{opacity:1}
-:root:root:root .roj-anim[aria-checked]>.roj-anim-tor::after{background:linear-gradient(165deg,#fff,rgba(236,232,224,.82) 45%,rgba(255,255,255,.95));opacity:.45}
-:root:root:root .roj-anim[aria-checked="true"]>.roj-anim-tor::after{opacity:1}
-@media (prefers-reduced-motion:no-preference){
-  html:root .roj .roj-anim .roj-anim-tor::before{transition:opacity .32s ease!important}
-  html:root .roj .roj-anim .roj-anim-tor::after{transition:transform .32s cubic-bezier(.3,.7,.3,1),opacity .32s ease!important}
-}
 /* palec trafia w 44 px: niewidoczne pole wokół przełącznika, rysunek bez zmian (audyt karty 2026-11-09) */
 .roj-anim::before{content:'';position:absolute;inset:-7px -4px}
 html.roj-cicho .roj *{animation:none!important}
@@ -689,12 +681,12 @@ let PAN = 0, OSN_OP = 1, SNOP_A = 0;
     b.setAttribute('aria-checked', String(!CICHO));
     b.addEventListener('click', () => {
       try { localStorage.setItem('kogni-animacje', CICHO ? 'on' : 'off'); } catch (e) {}
-      // strona startowa przełącza się w miejscu, więc przycisk nie znika na czas ładowania (jego słowa, 2026-12-31: *the button disappears
-      // for a momment*); historia przeładowuje się, bo jej ekrany układają się raz, przy otwarciu, a miejsce w niej wraca po przeładowaniu
-      if (STORY) { try { sessionStorage.setItem('kogni-anim-y', String(scrollY)); } catch (e) {} location.reload(); return; }
+      // strona przełącza się w miejscu, więc przycisk nie znika na czas ładowania (jego słowa, 2026-12-31: *the button disappears for a
+      // momment*, potem *same for other subpages*)
       CICHO = !CICHO;
       document.documentElement.classList.toggle('roj-cicho', CICHO);
       b.setAttribute('aria-checked', String(!CICHO));
+      if (STORY) historiaPrzelacz(performance.now());
       zabawaOdNowa(performance.now());
       kick();
     });
@@ -1165,6 +1157,20 @@ function zabawaOdNowa(now: number) {
   ROZB.s.fill(0); ROZB.off.forEach((o: number[]) => o.fill(0)); ROZB.on = false; ROZB.wid = ROZB.sw = 0;
   LOD.length = 0; OBROT.vy = OBROT.vp = 0;
   Object.assign(IS, { vx: 0, vy: 0, sq: 0, sqv: 0, kuc: 0, wn: 0, zakryta: 0, mach: 0, hura: 0, zdz: 0, splosz: 0 });
+}
+// historia: wyłączona staje na gotowych scenach, solipsysta z przeciętymi słowami i las tam, gdzie stał; włączona rusza z tego miejsca
+function historiaPrzelacz(now: number) {
+  Object.assign(SK, { na: -1, cs: -1, air: false, on: false, spin: 0, kreci: 0, hamuj: 0, nic: 2, cel: 2 });
+  if (CICHO) {
+    if (SCR) { const y = SCR.to; SCR = null; jedzDo(y); }
+    for (const n of SIECI_L) if (START[n]) START[n] = Math.min(START[n], now - 5000);
+    if (LASD.t0) LASD.st = (now - LASD.t0) / 1000;
+    if (SOL.t0) zakonczSol();
+    for (const e of [ock, ockBrz, ockSlad]) if (e) for (const a of e.getAnimations()) { try { a.finish(); } catch (err) { a.cancel(); } }
+  } else {
+    if (LASD.t0) { LASD.st = LASD.st || 0; LASD.t0 = now - LASD.st * 1000; lasStart(); }
+    snopStart();
+  }
 }
 const MYSZ: any = { x: -1e4, y: -1e4, t: -1e9, v: 0, typ: '', ax: -1e4, ay: -1e4, ts: -1e9, nuda: false, nx: -1e4, ny: -1e4 };
 addEventListener('pointermove', (ev) => {
@@ -2261,7 +2267,7 @@ function solKlasy(now: number) {
 const snop = $('.roj-sol-snop'), SNOP_K: number[] = [];
 let SNOP_ON = false, SNOP_T0 = 0, SOL_WID = false;
 function snopKrok(now: number) {
-  if (!SOL_WID) { SNOP_ON = false; return; }
+  if (!SOL_WID || CICHO) { SNOP_ON = false; return; }
   if (!SNOP_K.length) {
     const b = solP.getBoundingClientRect(), ox = b.left + b.width * .66, oy = b.top + b.height * .39;
     solSlowa.forEach((w) => { const r = w.getBoundingClientRect(); SNOP_K.push(Math.atan2(r.top + r.height / 2 - oy, r.left + r.width * .2 - ox)); });
@@ -2317,7 +2323,8 @@ async function ockStart() {
   ock.animate([{ transform: A, opacity: 0 }, { transform: A, opacity: 1, offset: .25 }, { transform: B, opacity: 1 }], { duration: 1500 * ockTempo(), easing: 'cubic-bezier(.4,0,.25,1)' });
   ockStan(cx, cy, true); ock.style.transform = B;
   await czekaj(1500);
-  sol.classList.add('brzytwa'); await czekaj(350);
+  if (OCK.koniec) return;
+  sol.classList.add('brzytwa'); await czekaj(350); if (OCK.koniec) return;
   // 2. jeden ruch: tor przez środki liter, słowo po słowie z góry na dół, każde w poprzek; „inne umysły” omija bokiem
   const [hx, hy] = ockReka(cx, cy), P: number[][] = [[hx - 20, hy]];
   const kiedy: [HTMLElement, number][] = []; let bok = 'R';
@@ -2343,13 +2350,13 @@ async function ockStart() {
   ockSlad.setAttribute('d', 'M' + P.map((pt) => pt[0].toFixed(1) + ' ' + pt[1].toFixed(1)).join(' L'));
   ockSlad.style.strokeDasharray = String(RAZEM);
   ockSlad.animate([{ strokeDashoffset: RAZEM, opacity: .95 }, { strokeDashoffset: 0, opacity: .95 }], { duration: T, delay: T / .86 * .07, easing: 'linear', fill: 'forwards' })
-    .finished.then(() => ockSlad.animate([{ opacity: .95 }, { opacity: 0 }], { duration: 900, fill: 'forwards' }));
+    .finished.then(() => ockSlad.animate([{ opacity: .95 }, { opacity: 0 }], { duration: CICHO ? 0 : 900, fill: 'forwards' }));
   // słowo pęka, gdy ostrze przejdzie jego środek
   for (const [w, i] of kiedy) setTimeout(() => w.classList.add('ciete'), (T / .86) * (((dl[i - 1] + dl[i]) / 2) / RAZEM * .86 + .07));
-  await new Promise((ok) => setTimeout(ok, T / .86));
+  await new Promise((ok) => setTimeout(ok, T / .86)); if (OCK.koniec) return;
   slowa.forEach((o) => o.w.classList.add(o.zost ? 'zostaje' : 'ciete'));
   await czekaj(300);
-  ockKoniec();
+  if (!OCK.koniec) ockKoniec();
 }
 // zostaje samo „inne umysły”: Ockham staje przy nim z opuszczoną brzytwą, a inne umysły zapalają świece
 function ockKoniec(odRazu = false) {
@@ -2364,7 +2371,7 @@ function ockOdRazu() {
   OCK.start = true; ockZrodlo.classList.add('lit'); sol.classList.add('ockham', 'brzytwa'); ockKoniec(true);
   // świeca od razu na „inne umysły”
   if (!SNOP_K.length) { const b = solP.getBoundingClientRect(), ox = b.left + b.width * .66, oy = b.top + b.height * .39; solSlowa.forEach((w) => { const r = w.getBoundingClientRect(); SNOP_K.push(Math.atan2(r.top + r.height / 2 - oy, r.left + r.width * .2 - ox)); }); }
-  const iz = solSlowa.findIndex((w) => w.classList.contains('zostaje-w')); if (iz >= 0) snop.style.transform = 'rotate(' + SNOP_K[iz].toFixed(4) + 'rad)';
+  const iz = solSlowa.findIndex((w) => w.classList.contains('zostaje-w')); if (iz >= 0) { SNOP_A = SNOP_K[iz]; snop.style.transform = 'rotate(' + SNOP_A.toFixed(4) + 'rad)'; }
 }
 // Las: pnie i istoty w trzech wymiarach; kamera jedzie w prawo z ekranem solipsysty, potem z torem osnów, bez szwu między nimi
 const las = $('.roj-las'), LAS = JSON.parse((document.getElementById('roj-las-d') || { textContent: '{"i":[],"p":[]}' }).textContent || '{"i":[],"p":[]}');
@@ -2454,12 +2461,12 @@ function lasRysuj(now: number): boolean {
   if (!STORY) return false;
   const { zr, orr, p, c, X } = lasKamera();
   // las widać od chwili, gdy zostają inne umysły, aż ekran osnów odjedzie w górę; nad ekranem solipsysty gaśnie
-  const wej = LASD.t0 ? (CICHO ? 1 : sm(cl((now - LASD.t0) / 1400))) : 0, op = wej * cl(1 - zr.top / (H * .3)) * cl(orr.bottom / H);
+  const wej = LASD.t0 ? (CICHO || LASD.st !== undefined ? 1 : sm(cl((now - LASD.t0) / 1400))) : 0, op = wej * cl(1 - zr.top / (H * .3)) * cl(orr.bottom / H);
   // kiedy ekran osnów przeniknie las do końca, lasu już nie ma i jego pętla staje (przedtem biegła przez cały ekran osnów)
   const opS = c >= 1 ? '0' : op.toFixed(3);
   if (las.style.opacity !== opS) las.style.opacity = opS;
   if (op < .003 || c >= 1) return false;
-  const t = CICHO ? 0 : (now - LASD.t0) / 1000, D = DROGA(), mh = H * (MOB ? .095 : .125), zrodla: number[][] = [];
+  const t = CICHO ? LASD.st || 0 : (now - LASD.t0) / 1000, D = DROGA(), mh = H * (MOB ? .095 : .125), zrodla: number[][] = [];
   for (const s of istoty) {
     const d = s.d;
     // błądzenie: w bok i w głąb, każda istota swoim rytmem; idzie w stronę, w którą się porusza
@@ -3968,7 +3975,6 @@ function zaprzyj(on: boolean) {
   BLOK = on; document.documentElement.classList.toggle('roj-blok', on);
   for (const e of OSLONA) (e as any).inert = on;
 }
-{ let y = 0; try { y = +(sessionStorage.getItem('kogni-anim-y') || 0); sessionStorage.removeItem('kogni-anim-y'); } catch (e) {} if (y > 2) { scrollTo(0, y); WSZEDL = true; } }
 if (location.hash) WSZEDL = true;
 if (HISTORIA && scrollY < 3 && !location.hash) zaprzyj(true);
 function nudgeStory() {

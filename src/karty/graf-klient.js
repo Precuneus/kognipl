@@ -5,7 +5,7 @@
 const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 // zapisany wybór przełącznika Animacje wygrywa, a bez niego ustawienie systemu, jak w ziarno.js
-const cicho = () => { let z = null; try { z = localStorage.getItem('kogni-animacje'); } catch (e) {} return z ? z === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
+const cicho = () => { if (document.documentElement.classList.contains('roj-cicho')) return true; let z = null; try { z = localStorage.getItem('kogni-animacje'); } catch (e) {} return z ? z === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches; };
 const f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2), zakres = (a, v, b) => Math.max(a, Math.min(b, v));
 // gładka linia przez punkty
 const linia = (P, zamknieta) => { const n = P.length, Q = (i) => (zamknieta ? P[(i + n) % n] : P[zakres(0, i, n - 1)]); let d = `M${f1(P[0][0])},${f1(P[0][1])}`;
@@ -296,7 +296,8 @@ function grafSzeroki(root) {
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (pin >= 0) { const i = pin, k = klaw; hide(); if (k) { if (T[i].g.style.display === 'none' && rodzinaKarty[i] >= 0) trzymaj(rodzinaKarty[i]); T[i].g.focus({ preventScroll: true }); } } else if (lit >= 0 || rodz >= 0) { const f = rodz, w = labG.contains(document.activeElement); hide(); if (w && f >= 0 && F[f]) F[f].g.focus({ preventScroll: true }); } });
 
   // ruch: światło dochodzi do receptorów, a drogami biegnie nurt; stoi przy wyłączonych animacjach i poza ekranem
-  if (!cicho()) new IntersectionObserver((es) => tlo.classList.toggle('gw-zywe', es[0].isIntersecting)).observe(root);
+  let naEkranie = false; const nurt = () => tlo.classList.toggle('gw-zywe', naEkranie && !cicho());
+  new IntersectionObserver((es) => { naEkranie = es[0].isIntersecting; nurt(); }).observe(root); document.addEventListener('kogni-ruch', nurt);
   const start = () => { uloz(); draw(); if (SZ && L.ramaS) (window.requestIdleCallback || setTimeout)(() => { if (Z.k > 0.99 && lit < 0) domy(); }); };
   // nazwy mierzone pismem strony: układ czeka na nie najwyżej pół sekundy, a gdy pismo przyjdzie później, mierzy je i układa jeszcze raz.
   // Pismo trzeba zamówić, bo zanim ktoś go użyje, przeglądarka mówi, że wszystkie są wczytane, i nazwy miały ramki mierzone pismem zastępczym

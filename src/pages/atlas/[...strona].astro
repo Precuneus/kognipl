@@ -64,7 +64,7 @@ const opis = glowna || !k ? 'W atlasie mózgu 3D na kogni.pl obracasz mózg i tn
 ---
 <Base title={tytul} activePage="atlas" description={opis}>
   <script is:inline>(function(){var z=null;try{z=localStorage.getItem('kogni-animacje')}catch(e){}var c=z?z==='off':matchMedia('(prefers-reduced-motion: reduce)').matches;if(c)document.documentElement.classList.add('roj-cicho')})();</script>
-  <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button></aside>
+  <aside aria-label="Animacje"><button type="button" class="wk-anim" role="switch" aria-checked="true"><span class="tel-nie">Animacje</span><span class="tel-tak">ruch</span><span class="wk-anim-tor" aria-hidden="true"></span></button><script is:inline>if(document.documentElement.classList.contains('roj-cicho'))document.querySelector('.wk-anim').setAttribute('aria-checked','false')</script></aside>
   <article class="wk at" style="--ink:#f0c060;--base:#c89a3c">
     {/* drzwi w obie strony: karta prowadzi do Atlasu linkiem pod listą sieci, Atlas wraca do karty, z której przyszedł czytelnik (design:
         *Every door swings both ways*); bez karty w poprzedniej stronie link się nie pokazuje i nie zajmuje miejsca. Ścieżka Wiki › Atlas

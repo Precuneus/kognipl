@@ -4,6 +4,9 @@ export function glosno(rama) { const t = rama.querySelector('.ryc-tekst'); t.set
 // rycina w krokach: zdanie na każdy krok, pasek z częścią na każde zdanie, pauza i ↻ (wspólne od 2026-12-26; `wahania.js` ma swoje).
 // trwa: ile sekund ma każdy krok; rysuj(t): obraz w chwili t; znowu(): co odnowić przy ↻. Historia zostaje na ostatnim kroku.
 export const cicho = () => document.documentElement.classList.contains('roj-cicho') || (() => { let z = null; try { z = localStorage.getItem('kogni-animacje'); } catch (e) {} return z ? z === 'off' : matchMedia('(prefers-reduced-motion: reduce)').matches; })();
+// przełącznik Animacje działa bez przeładowania (jego słowa, 2026-12-31: *same for other subpages*): `iskra.js` ogłasza zmianę, a rycina
+// staje na gotowym obrazie albo rusza dalej z miejsca, w którym stanęła
+export const naRuch = (f) => document.addEventListener('kogni-ruch', () => f(cicho()));
 export const gl = (a, b, t) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 export const mix = (a, b, u) => a + (b - a) * u;
 export function kroki(root, { trwa, rysuj, uloz, znowu }) {
@@ -22,5 +25,7 @@ export function kroki(root, { trwa, rysuj, uloz, znowu }) {
   if (cicho()) czas = KONIEC; if (root.dataset.t) { czas = Number(root.dataset.t); gra = false; }
   uloz(); klatkaW(); przycisk(); new ResizeObserver(() => { uloz(); klatkaW(); }).observe(root.querySelector('canvas'));
   if (root.dataset.t) return;
+  let przed = cicho() ? 0 : -1;
+  naRuch((c) => { if (c) { przed = czas; czas = KONIEC; } else { czas = Math.max(0, przed); if (czas < KONIEC) gra = true; } klatkaW(); rusz(); });
   new IntersectionObserver((es) => { widac = es[0].isIntersecting; if (widac) rusz(); }, { threshold: .5 }).observe(root);
 }

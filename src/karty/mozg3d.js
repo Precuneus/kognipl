@@ -1043,6 +1043,8 @@ export async function mozg3d(el) {
     if (cicho()) wzrost.t0 = performance.now() - (koniec + 1) * 1000;
     rosnij();
   }
+  // przełącznik Animacje: wyłączony stawia włókna od razu, włączony puszcza je od nowa
+  document.addEventListener('kogni-ruch', () => { if (!lukiGrupa || wzrost.k < 0) return; wzrost.t0 = performance.now() - (cicho() ? (wzrost.koniec + 1) * 1000 : 0); rosnij(); });
   function rosnij() {
     if (wzrost.petla) return;
     const krok = () => {
