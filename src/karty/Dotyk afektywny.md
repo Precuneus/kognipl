@@ -6,7 +6,7 @@ rodziny:
 - '[[Interocepcja]]'
 sieci:
 - kod: SN
-  powód: 'Ktoś bliski niespodziewanie zaczyna powoli głaskać Cię po przedramieniu i robi Ci się przyjemnie. Według Olgierda Borowieckiego taka bioinformacja, mocno odbiegająca od predykcji i dotycząca głównie wnętrza ciała, dociera prawdopodobnie aż do sieci istotności. Rdzeń tej sieci leży w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Crucianelli, Enmalm i Ehrsson zaliczają dotyk afektywny do interocepcji, bo obejmują nią także bioinformację z cienkich włókien skóry (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->.'
+  powód: 'Ktoś bliski niespodziewanie zaczyna powoli głaskać Cię po przedramieniu i robi Ci się przyjemnie. Taka bioinformacja, mocno odbiegająca od predykcji i dotycząca głównie wnętrza ciała, dociera prawdopodobnie aż do sieci istotności. Rdzeń tej sieci leży w przedniej wyspie i w przedniej części środkowego zakrętu obręczy obu półkul (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mcin-core-salience]-->. Crucianelli, Enmalm i Ehrsson zaliczają dotyk afektywny do interocepcji, bo obejmują nią także bioinformację z cienkich włókien skóry (Crucianelli, Enmalm i Ehrsson 2022)<!--[s:crucianelli2022-affective-touch-independent-submodality]-->.'
 bez_sieci: ''
 ryciny: []
 materiały:

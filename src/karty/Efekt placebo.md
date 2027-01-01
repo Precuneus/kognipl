@@ -5,7 +5,7 @@ rodziny:
 - '[[Ból i placebo]]'
 sieci:
 - kod: VAN
-  powód: 'Gorąca płytka nagle parzy Cię w przedramię i przerywa to, co robisz. Według Olgierda Borowieckiego bioinformacja, która mocno odbiega od predykcji, dociera prawdopodobnie aż do sieci brzusznej uwagi, kiedy coś przerywa plan, a do sieci istotności, kiedy coś zagraża ciału. Zunhammer i współpracownicy stwierdzili, że placebo obniża aktywność bólową słabo, ale szeroko, zwłaszcza w obszarach, które autorzy zaliczają do sieci brzusznej uwagi, ze środkową wyspą (Zunhammer i in. 2021)<!--[s:zunhammer2021-small-reductions-van-smn]-->.'
+  powód: 'Gorąca płytka nagle parzy Cię w przedramię i przerywa to, co robisz. Bioinformacja, która mocno odbiega od predykcji, dociera prawdopodobnie aż do sieci brzusznej uwagi, kiedy coś przerywa plan, a do sieci istotności, kiedy coś zagraża ciału. Zunhammer i współpracownicy stwierdzili, że placebo obniża aktywność bólową słabo, ale szeroko, zwłaszcza w obszarach, które autorzy zaliczają do sieci brzusznej uwagi, ze środkową wyspą (Zunhammer i in. 2021)<!--[s:zunhammer2021-small-reductions-van-smn]-->.'
 - kod: SMN
   powód: 'Czujesz ciało i się ruszasz. To aktywność sieci czuciowo-ruchowej, kory ruchowej i somatosensorycznej po obu stronach bruzdy środkowej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. Według Zunhammera i współpracowników podobny spadek aktywności bólowej przy placebo obejmuje sieć czuciowo-ruchową z tylną wyspą (Zunhammer i in. 2021)<!--[s:zunhammer2021-small-reductions-van-smn]-->.'
 - kod: CN

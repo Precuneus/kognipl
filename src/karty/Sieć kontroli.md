@@ -35,7 +35,7 @@ rekordy:
 - seeley_2007
 stan: gotowa
 ---
-Sieć kontroli (ang. control network) to w taksonomii Uddin, Yeo i Sprenga boczna sieć czołowo-ciemieniowa (ang. lateral frontoparietal network). Ma rdzeń w bocznej korze przedczołowej (ang. lateral prefrontal cortex) i w przedniej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Według Uddin, Yeo i Sprenga w korze przedczołowej rdzeń biegnie wzdłuż zakrętu czołowego środkowego i obejmuje grzbietowo-boczną korę przedczołową (ang. dorsolateral prefrontal cortex), a w dolnym płaciku ciemieniowym (ang. inferior parietal lobule) sięga do bruzdy śródciemieniowej (ang. intraparietal sulcus). W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci kontroli to „Dążę do celu”.
+Sieć kontroli (ang. control network) to w taksonomii Uddin, Yeo i Sprenga boczna sieć czołowo-ciemieniowa (ang. lateral frontoparietal network). Ma rdzeń w bocznej korze przedczołowej (ang. lateral prefrontal cortex) i w przedniej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Według Uddin, Yeo i Sprenga w korze przedczołowej rdzeń biegnie wzdłuż zakrętu czołowego środkowego i obejmuje grzbietowo-boczną korę przedczołową (ang. dorsolateral prefrontal cortex), a w dolnym płaciku ciemieniowym (ang. inferior parietal lobule) sięga do bruzdy śródciemieniowej (ang. intraparietal sulcus). W [[Sieci wielkoskalowe|modelu ośmiu sieci]] rola sieci kontroli to „Dążę do celu”.
 
 ![[siec-cn.svg]]
 
