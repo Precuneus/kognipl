@@ -100,7 +100,7 @@ import { rozpakuj } from '../../karty/zgodnosc.js';
 import O from '../../karty/objetosc.json';
 import { menuScen } from '../../karty/sceny-menu.js';
 import { pelnyEkran } from '../../karty/pelny-ekran.js';
-import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, wstegi, rownyRuch, WERSJE, EKRAN, PODN, OKNO as OTWOR, SWIATLO, ALBEDO, USZKODZENIE, CIALO_V } from '../../karty/film-mozg.js';
+import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, wstegi, rownyRuch, WERSJE, EKRAN, PODN, OKNO as OTWOR, SWIATLO, ALBEDO, USZKODZENIE, CIALO_V, poKompilacji } from '../../karty/film-mozg.js';
 import { rozmiesc, kreska, wypelnij, spoczynek, narracja, rozdziel, miejsceDwoch } from '../../karty/film-nazwy.js';
 
 const gora = () => { const h = document.querySelector('.rocznik-header, header'), s = document.querySelector('.sym'), p = document.getElementById('pasek'); s.style.setProperty('--sym-gora', (h ? Math.ceil(h.getBoundingClientRect().height) : 64) + 'px'); if (p) s.style.setProperty('--sym-pasek', Math.ceil(p.getBoundingClientRect().height) + 'px'); };
@@ -633,6 +633,8 @@ if (!play) { ustawGraj(false); t = 100; }   // paused, the model shows the measu
 document.querySelectorAll('.view .tag.narozny').forEach((e) => { const on = () => { rogOpis = e.dataset.opis; }, off = () => { rogOpis = null; };
   e.addEventListener('pointerenter', on); e.addEventListener('focus', on); e.addEventListener('pointerleave', off); e.addEventListener('blur', off); });
 document.addEventListener('keydown', (e) => { if (!seq || !e.target.closest || e.target.closest('#os') || (e.code !== 'ArrowRight' && e.code !== 'ArrowLeft')) return; ustawSc(sc + (e.code === 'ArrowRight' ? 1 : -1)); ustawSeq(true); });
+// the space bar pauses, as in the other films; here it ran the page down and left the film playing (audit 2027-01-01)
+document.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); ustawGraj(!play); } });
 // the brain: a press names a structure in the nearer column and rims it in gold; a second press on it lets it go
 let wcis = null;
 cB.addEventListener('pointerdown', (e) => { wcis = [e.clientX, e.clientY]; });
@@ -717,7 +719,7 @@ function klatka(now) {
   { const a = sc === 0 ? 'Doświadczanie' : 'Przebieg próby', c = sc === 0 ? 'widok oczami osoby' : 'obraz, który dociera do oczu', el = $('tytF'), w = document.querySelector('#vF .tag.narozny:not(.prawy)'); if (el.textContent !== a) { el.textContent = a; $('exF').classList.toggle('opis', sc !== 0); } if (w && w.firstChild.nodeValue !== c) w.firstChild.nodeValue = c; }
 }
 window.__model = { czas(x) { t = x; }, graj: ustawGraj, proba(k) { nr = k; nowaProba(); }, get T() { return { ...T }; }, get t() { return t; }, get J() { return J; }, get ocena() { return trial.ocena; } };   // the scene's clock for a check from outside, as the main page keeps
-requestAnimationFrame(klatka);
+poKompilacji([[rB, sB, camB], [rE, sE, camE]]).then(() => requestAnimationFrame(klatka));
 gotowe = true; document.querySelector('.app').classList.remove('laduje');
 for (const b of kolejka.splice(0)) { if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }   // the early marks undone, the presses made for real in their order
 </script>

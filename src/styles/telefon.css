@@ -371,3 +371,15 @@
 :root:root.at-telefon .zgoda:not(.zgoda-dol){display:none}
 :root:root.at-telefon .zgoda{position:static;bottom:auto;margin:28px 0 0;max-width:none;padding:12px 20px;border:0;border-top:1px solid rgba(180,155,100,.2);border-radius:0}
 :root:root.at-telefon.zgoda-widoczna body{padding-bottom:var(--dol)}
+
+/* telefon powiększony do 200 %: okno ma wtedy około 196 px i słowa menu wchodziły na siebie, a „Nie” wychodziło za ekran (audyt 2027-01-01) */
+@media (max-width:290px){
+  :root:root .dolne{padding:0 2px}
+  :root:root .dolne a{font-size:12px;padding:0 1px}
+  :root:root .zgoda{flex-direction:column;align-items:stretch;gap:6px;padding:7px 10px;font-size:12px}
+  :root:root .zgoda-btn button{flex:1 1 0;min-height:36px}
+  :root:root .rocznik-logo{left:10px;font-size:17px}
+  :root:root .wk-anim,:root:root .roj-anim{right:4px;font-size:0;gap:0}
+  :root:root .at-zakladki button{font-size:12px;padding-left:2px;padding-right:2px}
+  :root:root .at-zak-kropki{display:none}
+}

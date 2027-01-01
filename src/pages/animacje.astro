@@ -89,7 +89,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { menuScen } from '../karty/sceny-menu.js';
 import { szybkiPromien } from '../karty/promien.js';
 import { pelnyEkran } from '../karty/pelny-ekran.js';
-import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, wstegi, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO } from '../karty/film-mozg.js';
+import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, wstegi, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO, poKompilacji } from '../karty/film-mozg.js';
 import { postacNaScenie, dlon as palceDloni, ramie, CHWYTY, KUBEK_R, DRAZEK_R } from '../karty/film-postac.js';
 import { rozmiesc, kreska, wypelnij, zegarFilmu, spoczynek, narracja, rozdziel, miejsceDwoch } from '../karty/film-nazwy.js';
 import { rzeczyNaScenie, DREWNO, POSCIEL } from '../karty/film-rzeczy.js';
@@ -145,6 +145,10 @@ catch (e) { $('vB').closest('.app').classList.add('sym-brak'); $('vB').insertAdj
 const PASMA = [0.12, 0.25, 0.42, 0.62];              // leg | trunk | arm | hand | face
 const pasmo = (s) => (s < 0 ? 5 : s < PASMA[0] ? 0 : s < PASMA[1] ? 1 : s < PASMA[2] ? 2 : s < PASMA[3] ? 3 : 4);
 
+// the page breathes between the heavy steps, so a tap or a scroll is answered while the model is built (2027-01-01: two freezes of about a second on a laptop, four times
+// that on a slow phone). Only before the first listener of the cuts: later a hand could call a part that does not stand yet
+const oddech = () => new Promise((r) => setTimeout(r));
+await oddech();
 // ---------- surface ----------
 const KORA = czytajKore(krb), { nL, nv, pos, ind, allen, siec, mapa, czesc: czescK, tkan } = KORA;
 const aB = new Float32Array(nv), aN = new Float32Array(nv);
@@ -208,7 +212,9 @@ const ctl = new OrbitControls(camB, cB); ctl.target.copy(target); ctl.enableDamp
 // on a phone a finger moving up or down over the brain scrolls the page and one moving sideways turns the brain; in full screen the brain takes the finger whole
 const dotykB = () => { cB.style.touchAction = matchMedia('(max-width:760px),(max-height:430px)').matches && !document.querySelector('.sym .app').classList.contains('sym-pelny') ? 'pan-y' : 'none'; }; dotykB(); addEventListener('resize', dotykB);
 
-const GEO = geometriaKory(KORA), { geo, atr } = GEO, { pole, naPola } = polaRegionow(KORA, GEO);
+await oddech();
+const GEO = geometriaKory(KORA), { geo, atr } = GEO; await oddech();
+const { pole, naPola } = polaRegionow(KORA, GEO); await oddech();
 const aSel = new Float32Array(nv); atr('aSel', new THREE.BufferAttribute(aSel, 1));
 // the cortex of the kitchen's loops: dorsolateral prefrontal and orbitofrontal for the goal loop, the medial back of the
 // superior frontal gyrus, where the supplementary motor area lies, for the habit loop (Alexander, DeLong and Strick 1986)
@@ -232,6 +238,7 @@ function dojscia(konce, cel) {
       if (L) for (const i of L) { const dx = konce[i] - x, dy = konce[i + 1] - y, dz = konce[i + 2] - z, dd = dx * dx + dy * dy + dz * dz; if (dd < d2) d2 = dd; } }
     cel[v] = Math.max(cel[v], 1 - ss(4, 13, Math.sqrt(d2))); }
 }
+await oddech();
 { const konce = [];   // the corticospinal tract and the superior thalamic radiation reach the cortex; the lemniscus ends in the thalamus
   for (const [name, v] of Object.entries(T)) { if (name.startsWith('ML')) continue; let q = 0;
     v.cnt.forEach((c, li) => { if (name.startsWith('TR_S') || li % 2 === 0) { const a = q * 3, b = (q + c - 1) * 3, e = v.pts[a + 2] > v.pts[b + 2] ? a : b; konce.push(v.pts[e] / 10, v.pts[e + 1] / 10, v.pts[e + 2] / 10); } q += c; }); }
@@ -288,6 +295,7 @@ const kora = new THREE.Mesh(geo, new THREE.ShaderMaterial({
 }));
 let czesciKlatka = () => {};   // the parts are set on the scene once the film's planes stand
 // fibres: one draw for all; beta runs down each fibre toward the receptors, gamma up it, each weighted by the fibre's band
+await oddech();
 { const P = [], D = [], B = [], H = [], K = [], I = [], Ln = []; let base = 0;
   for (const [name, v] of Object.entries(T)) { const kind = name.startsWith('CST') ? 0 : name.startsWith('ML') ? 1 : 2, h = name.endsWith('_R') ? 1 : 0; let q = 0;
     v.cnt.forEach((c, li) => { if (kind < 2 && li % 2) { q += c; return; }   // every second fibre: the bundle stays a bundle, and a single fibre can be followed
@@ -350,6 +358,7 @@ ST.nts = MED.clone().add(new THREE.Vector3(0, 2.5, 2)); sfery.nts = kula(ST.nts,
     aReg[i] = (a === 76 || a === 83) ? 4 : (m > 0.42 && m < 0.62) ? 5 : Math.hypot(x - c.x, pos[i * 3 + 1] - c.y, pos[i * 3 + 2] - c.z) < 12 ? 3 : aNaw[i] ? 2 : aCel[i] ? 1 : (a === 4 || a === 108 || a === 109) ? 7 : aN[i] ? 6 : 0; }
   geo.setAttribute('aReg', new THREE.BufferAttribute(aReg, 1)); }
 
+await oddech();
 // ---------- the cuts and the regions, from the Atlas (his words, 2026-11-20: *can we add the cuts from the atlas so that the white matter
 // connections will stay there and we can slice the brain from different angles. And to have different regions clickable*) ----------
 // The Atlas's box: each axis has a track with two knobs, the brain stays between them. The cuts clip the cortex only; the tracts and the
@@ -2537,7 +2546,7 @@ window.__model = { get film() { if (!GR.cum || GR.sc !== scena) graczBuduj(); co
     for (const k of ['pm', 'nts', 'shell', 'core', 'sncD', 'sncX', 'sncV', 'band', 'mcau', 'lpp']) { const p = miejsceM(k); if (p) o[k] = [[r1(p.x), r1(p.y), r1(p.z)]]; } return o; }, get trasyM() { return MYR && MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres')); }, gdzieM(id) { const p = MY_C && miejsceM(id); return p && [p.x, p.y, p.z].map(Math.round); }, tnij(os, a, b) { wczytajObjetosc(); OSIE[os].t = [a, b]; OSIE[os].rys(); lica(); }, wybierz, traf, get wybor() { return wybor; }, objetosc: wczytajObjetosc, scena: (x) => ustawScene(x), get stacje() { return ekranStacji; }, get stageRect() { return SR; }, idz(x) { t = x; dirty = true; }, graj: ustawGraj, czesc: ustawCzesc, poza, stany, LOOP, TD, TT, get t() { return t; }, uMeas, uPred, get kuchnia() { return KUD; } };
 rozmiar();
 if (reduce) Promise.race([Promise.all([wczytajKuchnie(), wczytajPetle(), wczytajRegiony(), document.fonts ? document.fonts.ready : null]), new Promise((r) => setTimeout(r, 8000))]).then(() => requestAnimationFrame(klatka));   // for a reader who set less motion the first frame waits for the data, so nothing is painted late
-else { requestAnimationFrame(klatka); setTimeout(wczytajPetle, 2500); document.querySelector('.sym .sceny-btn').addEventListener('pointerdown', () => wczytajKuchnie(), { once: true }); }   // the kitchen's bodies are fetched when the menu is first pressed or their scene chosen (before: on a timer for every visitor, 316 kB, with the volume's 552 kB)
+else { poKompilacji([[rB, sB, camB], [rF, sF, camF]]).then(() => requestAnimationFrame(klatka)); setTimeout(wczytajPetle, 2500); document.querySelector('.sym .sceny-btn').addEventListener('pointerdown', () => wczytajKuchnie(), { once: true }); }   // the kitchen's bodies are fetched when the menu is first pressed or their scene chosen (before: on a timer for every visitor, 316 kB, with the volume's 552 kB)
 gotowe = true; document.querySelector('.sym .app').classList.remove('laduje');
 for (const b of kolejka.splice(0)) { if (b.classList.contains('sc')) b.setAttribute('aria-pressed', 'false'); else if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }   // the early marks undone, the presses made for real in their order
 })();

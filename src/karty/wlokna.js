@@ -36,7 +36,7 @@ export function wstegi(THREE, wl) {
     if (j < p - 1) { ix[q++] = v; ix[q++] = v + 1; ix[q++] = v + 2; ix[q++] = v + 1; ix[q++] = v + 3; ix[q++] = v + 2; }
     v += 2;
   } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(ps, 3)); g.setAttribute('aK', new THREE.BufferAttribute(kr, 4, true)); g.setAttribute('aT', new THREE.BufferAttribute(at, 1)); g.setAttribute('aS', new THREE.BufferAttribute(as, 1)); g.setAttribute('color', new THREE.BufferAttribute(co, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeBoundingSphere();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(ps, 3)); g.setAttribute('aK', new THREE.BufferAttribute(kr, 4, true)); g.setAttribute('aT', new THREE.BufferAttribute(at, 1)); g.setAttribute('aS', new THREE.BufferAttribute(as, 1)); g.setAttribute('color', new THREE.BufferAttribute(co, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1));; g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, -18, 8), 130);   // cały mózg; liczona z punktów kosztowała przy każdej siatce
   return g;
 }
 // W: { r, matowe, swiatlo }; uPx: pół najmniejszej szerokości na ekranie, w milimetrach na milimetr odległości, żeby cienkie włókno nie rwało się na

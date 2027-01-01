@@ -297,7 +297,7 @@ html.zgoda-widoczna{scroll-padding-bottom:calc(var(--zgoda-h,64px) + 24px)}
 .at-pelny-ekran .at-pe-wroc,.at-pelny-ekran[aria-pressed="true"] .at-pe-wyjdz{display:none}
 .at-pelny-ekran[aria-pressed="true"] .at-pe-wroc{display:inline}
 .at-pelny-ekran::after{content:attr(data-podpis);left:auto;right:0;transform:none;bottom:auto;top:calc(100% + 8px)}
-.at-pelny-ekran:hover{color:#f0c060}
+@media (hover:hover){.at-pelny-ekran:hover{color:#f0c060}}
 .at-pelny-ekran:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 @media (hover:hover){.at-pelny-ekran:hover::after{opacity:1}}
 .at-pelny-ekran:focus-visible::after{opacity:1}

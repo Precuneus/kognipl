@@ -123,7 +123,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import O from '../../karty/objetosc.json';
 import { menuScen } from '../../karty/sceny-menu.js';
 import { pelnyEkran } from '../../karty/pelny-ekran.js';
-import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO, USZKODZENIE } from '../../karty/film-mozg.js';
+import { czytajKore, geometriaKory, uniformyKory, mozgNaScenie, polaRegionow, rownyRuch, WERSJE, EKRAN, PODN, OKNO, SWIATLO, ALBEDO, USZKODZENIE, poKompilacji } from '../../karty/film-mozg.js';
 import { postacNaScenie, dlon, ramaDloni } from '../../karty/film-postac.js';
 import { przedpokoj, zewnatrz, kameraOka, krokOka } from '../../karty/film-oko.js';
 import { rozmiesc, kreska, wypelnij, zegarFilmu, spoczynek, narracja, rozdziel, miejsceDwoch } from '../../karty/film-nazwy.js';
@@ -803,7 +803,7 @@ addEventListener('resize', miejsceNapisu); if (document.fonts && document.fonts.
 if (document.fonts) document.fonts.addEventListener('loadingdone', () => { for (const e of Object.values(tagEls)) e._sz = 0; dirty = true; });   // a face that arrives after the first names were measured
 window.__model = { get film() { if (GR.tryb !== tryb) graczBuduj(); const r = (x) => +GR.real(x).toFixed(2); return { tot: r(LOOP), napisy: CZ().map((c) => [c.a, r(c.a), rozdziel(c.e)[0]]), oko: [[r(WYJSCIE[0]) + WYJSCIE[1], r(WYJSCIE[0]) + WYJSCIE[1] + WYJSCIE[2], 1]], mozg: GR.ruchy.filter((m) => m.sek > 0).map((m) => [Math.max(r(m.a), r(m.b) - m.sek * 1.2), r(m.b)]) }; }, scen: (x) => GR.scen(x), czas(x) { t = x; dirty = true; }, tryb(m) { ustawTryb(m); znaczScn(); }, graj: ustawGraj, get t() { return t; }, get trasy() { return MYR.map((r) => r.id + (r.luk ? ' arc' : ' fibres ' + (r.U.length / 3))); }, miejsca: MIEJSCA };
 graczBuduj(); zAdresu(); adresy = true; ustawGraj(playing); miejsceNapisu(); rozmiar();
-requestAnimationFrame(klatka);
+poKompilacji([[rB, sB, camB], [rF, sF, camF]]).then(() => requestAnimationFrame(klatka));
 gotowe = true; document.querySelector('.sym .app').classList.remove('laduje');
 for (const b of kolejka.splice(0)) { if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); else if (b.classList.contains('chip')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); b.click(); }
 })();

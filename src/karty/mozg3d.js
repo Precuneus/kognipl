@@ -906,7 +906,7 @@ export async function mozg3d(el) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     // obrót palcem idzie za wysokością sceny (OrbitControls liczy pełny obrót na jej wysokość), więc na niskiej scenie telefonu ten sam
     // ruch palca obraca mózg tyle, ile ruch myszy na komputerze (jego słowa, 2026-11-13: *the navigation is somewhat off*)
-    const [pg, pp, pd, pl] = pas(), poz = w > h;
+    const [pg, pp, pd, pl] = pas(), poz = innerWidth > innerHeight;   // okno, nie scena: w pełnym ekranie scena jest wyższa niż szersza i obrócony mózg wracał do widoku startowego (student, 2027-01-01)
     controls.rotateSpeed = pg ? Math.min(1, (h - pg - pd) / 600) : 1;
     // obrót telefonu stawia mózg od nowa w widoku startowym nowej ramki: przybliżenie z pionu urywało go w poziomie
     if (pg && bylPoz !== null && poz !== bylPoz && ruszony && !kadrStoi) { ruszony = false; zamknij(); }
@@ -1019,7 +1019,9 @@ export async function mozg3d(el) {
   // struktura pod korą i obszar to bryła z objętości, ta sama, którą przypina chip
   let wybrane = null, wybraneKl = '';
   const bryly = new Map();
-  const zdejmijCalosc = () => { if (wybrane) { scene.remove(wybrane); wybrane.children.forEach((m) => m.material.dispose()); wybrane = null; } wybraneKl = ''; };
+  // Materiały wyboru i włókien nie są zwalniane: zwolniony ostatni materiał zabiera ze sobą program karty graficznej, a ta kompilowała go od nowa przy każdym naciśnięciu
+  // „od” i „między”, 60 do 130 ms na laptopie (2027-01-01). Własne shadery włókien stoją po jednym na rodzaj (`staly`), bo three.js trzyma je w pamięci, póki się ich nie zwolni
+  const zdejmijCalosc = () => { if (wybrane) { scene.remove(wybrane); wybrane = null; } wybraneKl = ''; };
   function calosc() {
     const co = stan.tryb === 'sieci' ? (stan.zaz ? [...stan.lit].sort().map((kod) => [{ typ: 'siec', kody: [kod] }, KOL[kod]]) : []) : stan.tryb === 'platy' ? (stan.plat ? [[{ typ: 'plat', p: stan.plat }, PLAT_KOL[stan.plat]]] : []) : stan.tryb === 'drogi' ? (stan.droga ? [[{ typ: 'droga', d: stan.droga }, ZLOTE]] : []) : stan.tryb === 'obszary' ? (stan.obszar ? [[{ typ: 'obszar', n: stan.obszar }, ZLOTE]] : []) : stan.parcela >= 0 && D ? [[stan.miejsce || { typ: 'parcela', k: stan.parcela, ks: [...stan.ks] }, ZLOTE]] : [];
     // co jest w zestawie, stoi już samo, więc wybór nie rysuje się na nim drugi raz
@@ -1075,7 +1077,8 @@ export async function mozg3d(el) {
     mat.transparent = o < 1; mat.depthWrite = o >= 1; if (byl !== mat.transparent) mat.needsUpdate = true;
     kora.renderOrder = o < 1 ? 21 : 0; kora.visible = o > 0; glebia.visible = o < 1 && o > 0;
     ziarnaP.material.transparent = o < 1; ziarnaP.material.opacity = o; ziarnaP.renderOrder = o < 1 ? 22 : 0; ziarnaP.visible = !w && o > 0;
-    if (lukiGrupa) lukiGrupa.children.forEach((c) => { if (c.userData.pelny) c.material.uniforms.uO.value = c.userData.pelny * o * o; if (c.renderOrder === 0 || c.renderOrder === 8) c.renderOrder = o < 1 ? 8 : 0; });
+    if (lukiGrupa && lukiGrupa.userData.cien && o > 0.3) lukiGrupa.userData.cien();
+    if (lukiGrupa) lukiGrupa.children.forEach((c) => { if (c.userData.pelny) { c.material.uniforms.uO.value = c.userData.pelny * o * o; c.visible = o > 0.3; } if (c.renderOrder === 0 || c.renderOrder === 8) c.renderOrder = o < 1 ? 8 : 0; });
     for (const id in lico) { szkloSciany(lico[id].m.material); lico[id].m.renderOrder = o < 1 ? 1 : 0; lico[id].r.renderOrder = o < 1 ? 25 : 5; }
     cienie();
   }
@@ -1170,7 +1173,7 @@ export async function mozg3d(el) {
   // the connections between and from works cause they are apparently off*). Włókno między dwoma miejscami idzie od barwy jednego do barwy drugiego w obu
   // trybach, więc przejście z `od` do `miedzy` gasi resztę, a te zostają
   function luki() {
-    if (lukiGrupa) { scene.remove(lukiGrupa); lukiGrupa.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); lukiGrupa = null; }
+    if (lukiGrupa) { scene.remove(lukiGrupa); lukiGrupa.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); lukiGrupa = null; }
     const M = stan.miejsca, jedno = M.length === 1; partnerzyZaz = null;
     if (stan.tryb !== 'polaczenia' || !M.length || !D) { wzrost.k = ''; return; }
     const g = new THREE.Group();
@@ -1190,9 +1193,24 @@ export async function mozg3d(el) {
     }).catch(() => {});   // błąd mówi `ziarno.js`
     if (szk < 1) calosc();
   }
+  // mózg mieści się w jednej kuli, a three.js liczył ją z setek tysięcy punktów przy każdej nowej siatce włókien
+  const KULA = new THREE.Sphere(SRODEK.clone(), 130);
+  const MATERIALY = new Map(), staly = (k, zrob) => { if (!MATERIALY.has(k)) MATERIALY.set(k, zrob()); return MATERIALY.get(k); };
+  // linie włókien w jednej siatce odcinków; aD to długość od początku w milimetrach, z której shader tnie kreski łuku, a włókno ma −1 i rysuje się ciągłą linią
+  function odcinki(xs) {
+    let n = 0; for (const x of xs) n += x.p - 1;
+    const P = new Float32Array(n * 6), T = new Float32Array(n * 2), A = new Float32Array(n * 2), Z = new Float32Array(n * 2); let q = 0;
+    for (const { L, od, p, t, a, luk } of xs) { let dr = 0, t0 = t(0); for (let i = 0; i < p - 1; i++, q++) {
+      const o = (od + i) * 3, kr = luk ? Math.hypot(L[o + 3] - L[o], L[o + 4] - L[o + 1], L[o + 5] - L[o + 2]) : 0, t1 = t((i + 1) / (p - 1));
+      for (let c = 0; c < 6; c++) P[q * 6 + c] = L[o + c];
+      T[q * 2] = t0; T[q * 2 + 1] = t1; t0 = t1; A[q * 2] = A[q * 2 + 1] = a; Z[q * 2] = luk ? dr : -1; Z[q * 2 + 1] = luk ? dr + kr : -1; dr += kr; } }
+    const g = new THREE.BufferGeometry(); for (const [k, v, i] of [['position', P, 3], ['aT', T, 1], ['aA', A, 1], ['aD', Z, 1]]) g.setAttribute(k, new THREE.BufferAttribute(v, i));
+    g.boundingSphere = KULA; return g;
+  }
   function wyrosnij(g, wiazki, M, co) {
     const C = D.cen, jedno = M.length === 1, a = new THREE.Vector3(), b = new THREE.Vector3(), m = new THREE.Vector3();
-    const P = [], T = [], A = [], DL = [], PP = [], PT = [], PS = [], PC = [], wl = [], LUK = 32, tk = widok();
+    const PP = [], PT = [], PS = [], PC = [], wl = [], LUK = 32, tk = widok();
+    const luki = [];
     // barwa włókna: przy jednym miejscu w rysunku od ciepłej bieli do barwy sieci, w której leży drugi koniec, na tkance kość, na skanie jasna biel; przy
     // kilku barwa miejsca, a między dwoma od jednej do drugiej
     const kSiec = (y) => new THREE.Color(y && O.sieci[y - 1] && O.sieci[y - 1][1].length ? KOL[O.sieci[y - 1][1][0]] : '#efe6d4'), kStart = new THREE.Color('#d9cdb8'), kTk = new THREE.Color(tk === 'mri' ? '#c3ccd6' : '#d2bb99'), barwy = M.map((x) => new THREE.Color(x.kolor));
@@ -1209,38 +1227,26 @@ export async function mozg3d(el) {
       const wst = w.wstecz && !luk, strona = (u) => (wst ? 1 - u : u), para = kon >= 0, k0 = jedno ? (tk ? kTk : kStart) : barwy[pocz], k1 = para ? barwy[kon] : jedno ? (tk ? kTk : kSiec(w.siec)) : k0;
       let ex = 0, ey = 0, ez = 0;
       lista.forEach(([p0, np], l) => {
-        // łuk zapisuje w aD swoją długość od początku w milimetrach, z której shader tnie kreski; włókno ma −1 i rysuje się ciągłą linią
-        let dr = 0;
-        for (let i = 0; i < np - 1; i++) {
-          const o = (p0 + i) * 3, kr = luk ? Math.hypot(L[o + 3] - L[o], L[o + 4] - L[o + 1], L[o + 5] - L[o + 2]) : 0;
-          P.push(L[o], L[o + 1], L[o + 2], L[o + 3], L[o + 4], L[o + 5]); T.push(kiedy(strona(i / (np - 1))), kiedy(strona((i + 1) / (np - 1)))); A.push(alfa, alfa); DL.push(luk ? dr : -1, luk ? dr + kr : -1); dr += kr;
-        }
+        if (luk) luki.push({ L, od: p0, p: np, t: kiedy, a: alfa, luk: true });
         const z0 = (wst ? p0 : p0 + np - 1) * 3; ex += L[z0]; ey += L[z0 + 1]; ez += L[z0 + 2];
-        if (!luk) { const jas = 0.72 + ((l * 41 + r * 17) % 100) / 360; wl.push({ L, od: p0, p: np, t: (u) => kiedy(strona(u)), k: (x, c) => { const y = strona(x), u = para ? y : Math.min(1, Math.max(0, (y - 0.15) / 0.5)); c[0] = (k0.r + (k1.r - k0.r) * u) * jas; c[1] = (k0.g + (k1.g - k0.g) * u) * jas; c[2] = (k0.b + (k1.b - k0.b) * u) * jas; } }); }
+        if (!luk) { const jas = 0.72 + ((l * 41 + r * 17) % 100) / 360; wl.push({ L, od: p0, p: np, a: alfa, t: (u) => kiedy(strona(u)), k: (x, c) => { const y = strona(x), u = para ? y : Math.min(1, Math.max(0, (y - 0.15) / 0.5)); c[0] = (k0.r + (k1.r - k0.r) * u) * jas; c[1] = (k0.g + (k1.g - k0.g) * u) * jas; c[2] = (k0.b + (k1.b - k0.b) * u) * jas; } }); }
       });
       if (M[pocz].kand.length === 1 && lista.length) { const n = lista.length; PP.push(ex / n, ey / n, ez / n); PT.push(dl + 1.5); PS.push(s); PC.push(k1.r, k1.g, k1.b); }
       koniec = Math.max(koniec, dl + 2);
     });
-    if (P.length) {
-      const gl = new THREE.BufferGeometry();
-      gl.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-      gl.setAttribute('aT', new THREE.Float32BufferAttribute(T, 1));
-      gl.setAttribute('aA', new THREE.Float32BufferAttribute(A, 1));
-      gl.setAttribute('aD', new THREE.Float32BufferAttribute(DL, 1));
-      // włókno odsłonięte przez cięcie albo szkło ma światło i grubość; łuk bez włókien zostaje kreskowaną linią, a cień linii prześwituje przez korę
-      if (wl.length) { const rury = naPiksel(new THREE.Mesh(wstegi(THREE, wl), matWlokien('#ffffff', uT))); rury.renderOrder = -3; rury.frustumCulled = false; g.add(rury); }
-      const jasne = new THREE.LineSegments(gl, material(VL, FL.replace('discard;', 'discard; if (vD < 0.0) discard;'), { uT, uO: { value: tk ? 0.42 : 1 } }, true));
-      const cien = new THREE.LineSegments(gl, material(VL, FL, { uT, uO: { value: tk ? 0.1 : 0.24 } }, false));
-      cien.userData.pelny = tk ? 0.1 : 0.24;   // przez szkło widać same włókna, więc cień gaśnie razem z mózgiem
-      jasne.frustumCulled = cien.frustumCulled = false; cien.renderOrder = 9; g.add(jasne, cien);
-    }
+    // włókno odsłonięte przez cięcie albo szkło ma światło i grubość; łuk bez włókien to kreskowana linia
+    if (wl.length) { const rury = naPiksel(new THREE.Mesh(wstegi(THREE, wl), matWlokien('#ffffff', uT))); rury.renderOrder = -3; rury.frustumCulled = false; g.add(rury); }
+    if (luki.length) { const jasne = new THREE.LineSegments(odcinki(luki), staly('luk' + (tk ? 1 : 0), () => material(VL, FL, { uT, uO: { value: tk ? 0.42 : 1 } }, true))); jasne.frustumCulled = false; g.add(jasne); }
+    // cień linii prześwituje przez korę; przez szkło widać same włókna, więc cień gaśnie razem z mózgiem, a przy dużym szkle nie powstaje wcale (`poziomSzkla`)
+    const pelny = tk ? 0.1 : 0.24;
+    g.userData.cien = () => { g.userData.cien = null; const cien = new THREE.LineSegments(odcinki(wl.concat(luki)), staly('cien', () => material(VL, FL, { uT, uO: { value: pelny } }, false))); cien.userData.pelny = pelny; cien.frustumCulled = false; cien.renderOrder = 9; g.add(cien); };
     if (PP.length) {
       const gp = new THREE.BufferGeometry();
       gp.setAttribute('position', new THREE.Float32BufferAttribute(PP, 3));
       gp.setAttribute('aT', new THREE.Float32BufferAttribute(PT, 1));
       gp.setAttribute('aS', new THREE.Float32BufferAttribute(PS, 1)); gp.setAttribute('aC', new THREE.Float32BufferAttribute(PC, 3));
-      const konce = new THREE.Points(gp, material(VP, FP, { uT, uPx: { value: renderer.getPixelRatio() } }, false));
-      konce.frustumCulled = false; konce.renderOrder = 10; g.add(konce);
+      const konce = new THREE.Points(gp, staly('konce', () => material(VP, FP, { uT, uPx: { value: renderer.getPixelRatio() } }, false)));
+      gp.boundingSphere = KULA; konce.frustumCulled = false; konce.renderOrder = 10; g.add(konce);
     }
     // te same miejsca po innej zmianie stanu nie rosną od nowa, a z `od` do `miedzy` nic nowego nie przybywa, więc włókna stoją
     const klucz = M.map((x) => x.id).sort().join('+');
@@ -1530,7 +1536,7 @@ export async function mozg3d(el) {
     m.material.transparent = true; m.material.opacity = w.typ === 'parcela' || w.typ === 'obszar' ? 0.3 : 0.45; m.material.depthWrite = false; m.layers.disable(1);
   }
   function zestawNaScenie() {
-    for (const p of piny) { scene.remove(p.m); p.m.material.dispose(); if (p.cien) { scene.remove(p.cien); p.cien.material.dispose(); } }
+    for (const p of piny) { scene.remove(p.m); if (p.cien) scene.remove(p.cien); }
     piny.length = 0;
     stan.zestaw.forEach((q, i) => {
       const f = forma(q.w); if (!f) return;
@@ -1564,12 +1570,15 @@ export async function mozg3d(el) {
   siatka.addEventListener('atlas-widok', () => { zamknij(); cienie(); wszystko(); });
   // doszła pełna tkanka: ściany i obrysy liczą się na niej jeszcze raz, a włókna, widok i zaznaczenie stoją
   siatka.addEventListener('atlas-tkanka', () => { srodek.zapomnij(); poziomSzkla(); lica(true); rysuj(); });
+  let bylStan = '';
   siatka.addEventListener('atlas-wybor', (e) => {
     // inny widok albo zdjęte zaznaczenie chowa nazwę części, bo nazywała coś, czego już nie ma (przegląd 2026-11-11)
-    const byl = stan.tryb;
-    zStanu(e.detail);
-    if (stan.tryb !== byl || !e.detail.wybor) zamknij();
-    wszystko();
+    const byl = stan.tryb, d = e.detail, teraz = JSON.stringify([d.tryb, d.lit, d.wybor, d.wPolu, (d.zestaw || []).map((q) => [q.id, q.kolor, q.widac])]);
+    zStanu(d);
+    if (stan.tryb !== byl || !d.wybor) zamknij();
+    // „od” i „między” zmieniają same włókna, więc kora, bryły i ściany cięć stoją, jak stały
+    if (teraz === bylStan && stan.tryb === 'polaczenia' && D) { luki(); rysuj(); } else wszystko();
+    bylStan = D ? teraz : '';
     // po wyborze czytelnika adres niesie kamerę także wtedy, gdy ręka jej nie ruszyła: link do kilku miejsc otwierał się z innej strony (audyt 2026-12-31)
     if (e.detail.wlasny && (e.detail.wybor || stan.zestaw.length)) { ruszyl = true; siatka.dispatchEvent(new CustomEvent('atlas-kadr')); }
     if (!e.detail.klik && !e.detail.stoi) kuWyborowi(false);

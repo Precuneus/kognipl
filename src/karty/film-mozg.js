@@ -114,3 +114,6 @@ export function wstegi(linie, szer = 1.5) { const g0 = linie.geometry, ix = g0.i
 // a body inside the brain, a nucleus or the insula: the cortex's light on a bone tone, tinted by the flow that reaches it
 export const CIALO_V = 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalMatrix*normal; vV = -mv.xyz; gl_Position = projectionMatrix*mv; }';
 export const normalnaV = 'vec3 n = normalize(vN), v = normalize(vV); if (dot(n, v) < 0.0) n = -n;';
+// Programy karty graficznej kompilują się przed pierwszą klatką, a strona w tym czasie odpowiada na dotyk; wcześniej pierwsza klatka czekała na każdy z nich po kolei,
+// na laptopie około 0,4 s (2027-01-01). pary: [renderer, scena, kamera]; po 2,5 s klatka rusza tak czy inaczej
+export const poKompilacji = (pary) => Promise.race([Promise.all(pary.map(async ([r, s, k]) => r.compileAsync(s, k))), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {});

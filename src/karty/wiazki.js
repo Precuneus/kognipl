@@ -36,7 +36,7 @@ function konce(D, O, vol, i, j, w) {
 // jest mówi, czy koniec w parceli p, strukturze a i sieci y leży w tym miejscu.
 // Wynik: wiazki, od najsilniejszej, { L, wl: [[pierwszy punkt, punkty]], wstecz, pocz, kon, partner, siec, s, luk }, gdzie pocz i kon to numery miejsc na
 // początku i na końcu, kon −1, kiedy włókno kończy się poza wybranymi; ile: liczba wiązek każdego miejsca; partnerzy: co leży na drugim końcu włókien
-// każdego miejsca, Map koniec -> włókna w traktogramie
+// każdego miejsca, Map koniec -> włókna w traktogramie; wlasne: to samo dla końców, które leżą w samym miejscu, a drugim końcem sięgają innego wybranego
 const PALEC = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
 export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   const cale = M.some((m) => m.duze || m.szuka) ? await wczytajCale(url) : null, K = new Set(M.filter((m) => !m.duze).flatMap((m) => m.kand));
@@ -46,7 +46,7 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
     ile.forEach(([t, n], k) => { if (t > 1 && t >= 0.08 * n) K.add(k); });
   }
   const pliki = await Promise.all([...K].map((k) => wczytajWlokna(url, k).then((W) => [k, W])));
-  const W = new Map(pliki), byly = new Map(), wynik = [], partnerzy = M.map(() => new Map()), ile = M.map(() => 0);
+  const W = new Map(pliki), byly = new Map(), wynik = [], partnerzy = M.map(() => new Map()), wlasne = M.map(() => new Map()), ile = M.map(() => 0);
   const gdzie = (e) => { let g = byly.get(e); if (!g) { const x = rozloz(e); g = []; M.forEach((m, i) => { if (m.jest(...x)) g.push(i); }); byly.set(e, g); } return g; };
   // miejsce w miejscu, zakręt w swoim płacie: koniec nosi barwę mniejszego z nich
   const mniejsze = (xs) => xs.reduce((p, i) => (p < 0 || M[i].rozmiar < M[p].rozmiar ? i : p), -1);
@@ -57,7 +57,9 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
       const p = gdzie(a[l]), q = gdzie(b[l]); if (!p.length && !q.length) continue;
       const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x)); if (!tu.length && !tam.length) continue;
       if (w) { for (const x of tu) partnerzy[x].set(b[l], (partnerzy[x].get(b[l]) || 0) + liczba / a.length); for (const x of tam) partnerzy[x].set(a[l], (partnerzy[x].get(a[l]) || 0) + liczba / a.length); }
-      const laczy = (tu.length && q.length) || (tam.length && p.length); if (pokaz === 'miedzy' && !laczy) continue;
+      const laczy = (tu.length && q.length) || (tam.length && p.length);
+      if (w && laczy) { for (const x of p) wlasne[x].set(a[l], (wlasne[x].get(a[l]) || 0) + liczba / a.length); for (const x of q) wlasne[x].set(b[l], (wlasne[x].get(b[l]) || 0) + liczba / a.length); }
+      if (pokaz === 'miedzy' && !laczy) continue;
       const wstecz = !p.length, e1 = mniejsze(tu.length ? tu : p), e2 = mniejsze(tam.length ? tam : q), pocz = wstecz ? e2 : e1, kon = laczy ? e2 : -1, kl = pocz + ',' + kon;
       if (!gr.has(kl)) gr.set(kl, { L: w && w.L, wl: [], wstecz, pocz, kon, a: wstecz ? j : i, partner: wstecz ? i : j, s, luk: !w, ma: new Set(), sieci: new Map(), liczba });
       const g = gr.get(kl); (laczy ? p.concat(q) : tu.concat(tam)).forEach((x) => g.ma.add(x)); { const y = (wstecz ? a[l] : b[l]) % 32; g.sieci.set(y, (g.sieci.get(y) || 0) + 1); } g.wl.push(w ? [w.od[l], w.od[l + 1] - w.od[l]] : null);
@@ -101,12 +103,13 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   // obu trybach stało ich tyle samo
   const przytnij = (xs, sufit) => { const razem = xs.reduce((n, g) => n + g.ile, 0); for (const g of xs) { if (razem > sufit) g.ile = Math.max(1, Math.round(g.ile * sufit / razem)); g.wl.length = g.ile; } };
   przytnij(zost.filter((g) => g.kon >= 0), palec ? 1000 : 2400); przytnij(zost.filter((g) => g.kon < 0), palec ? (jedno ? 1500 : 600) : jedno ? 3600 : 1400);
-  return { wiazki: zost, ile, partnerzy };
+  return { wiazki: zost, ile, partnerzy, wlasne };
 }
 
 // ten sam zestaw miejsc liczy się raz, choć biorą go i mózg w 3D, i przekroje z listą pod mózgiem
 const PAMIEC = new WeakMap();
 export function wiazkiMiejsc(x) {
   if (!PAMIEC.has(x.M)) PAMIEC.set(x.M, new Map());
-  const p = PAMIEC.get(x.M); if (!p.has(x.pokaz)) p.set(x.pokaz, policz(x)); return p.get(x.pokaz);
+  const p = PAMIEC.get(x.M); if (!p.has(x.pokaz)) p.set(x.pokaz, policz(x).catch((e) => { p.delete(x.pokaz); throw e; }));   // po błędzie następne naciśnięcie próbuje od nowa
+  return p.get(x.pokaz);
 }

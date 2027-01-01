@@ -40,9 +40,12 @@ export function wczytajPolaczenia(url) {
 // kolejności, że kilka pierwszych pokazuje cały pęczek, i liczba włókien pary w traktogramie; liczą go `wlokna_gesto.py` i `wlokna_pliki.py` w potoku
 // rysunków Atlasu. Wczytuje się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> { L, od, n }, gdzie L trzyma punkty w milimetrach MNI,
 // a od numery pierwszych punktów n włókien partnera, z `liczba`: Map partner -> włókna
-const wlokien = new Map();
+const wlokien = new Map(), ILE_W_PAMIECI = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? 70 : 200;
 export function wczytajWlokna(url, k) {
-  if (!wlokien.has(k)) {
+  // plik rozpakowany zajmuje do pół megabajta, a wszystkie ponad sto pięćdziesiąt, więc w pamięci zostają ostatnio używane; starszy przychodzi drugi raz z pamięci przeglądarki
+  if (wlokien.has(k)) { const o = wlokien.get(k); wlokien.delete(k); wlokien.set(k, o); return o; }
+  while (wlokien.size >= ILE_W_PAMIECI) wlokien.delete(wlokien.keys().next().value);
+  {
     wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna-3/' + k + '.bin')).then((b) => {
       const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), m = dv.getUint16(0, true), out = new Map(), lic = new Map(); let o = 2, n = 0;
       const par = []; for (let i = 0; i < m; i++, o += 5) { const j = dv.getUint16(o, true), ile = dv.getUint8(o + 2); par.push([j, n, ile]); n += ile; lic.set(j, dv.getUint16(o + 3, true)); }
