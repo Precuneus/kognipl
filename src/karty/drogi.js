@@ -15,6 +15,8 @@ export const jestDroga = (kod) => !!PO[kod];
 export const nazwaDrogi = (kod) => (PO[kod] || { nazwa: '' }).nazwa;
 // nazwa angielska i struktury, w których leży najwięcej końców drogi (liczy je `drogi.py`; droga, która kończy się w zbyt wielu miejscach, ich nie ma)
 export const angielskaDrogi = (kod) => (PO[kod] || { en: '' }).en;
+// droga, która przewodzi w jedną stronę: jej włókna stoją w pliku od początku do końca (`drogi.py`, źródła kierunku w przypisie na stronie Atlasu)
+export const jednokierunkowa = (kod) => !!(PO[kod] && PO[kod].kier);
 export const konceDrogi = (kod) => (PO[kod] || { konce: '' }).konce;
 const wczytane = {}, czeka = {};
 export const droga = (kod) => wczytane[kod] || null;

@@ -14,7 +14,7 @@ import { rozpakuj, raz, samAtlas } from './zgodnosc.js';
 import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, objetoscWidoku } from './tkanka.js';
 import { szybkiPromien } from './promien.js';
 import { wnetrze } from './wnetrze.js';
-import { wczytajDroge, droga, wDrodze, nazwaDrogi, rysowana } from './drogi.js';
+import { wczytajDroge, droga, wDrodze, nazwaDrogi, rysowana, jednokierunkowa } from './drogi.js';
 import { PRZYSTANKI, ZRODLA, BARWA_POSREDNIEJ, BARWA_WSPOLNA, TRASY, ZWYKLE } from './petla.js';
 import { wstegi, matWstegi } from './wlokna.js';
 import { podpisy } from './podpisy.js';
@@ -187,6 +187,10 @@ export async function mozg3d(el) {
   // na telefonie i tablecie palec w pionie przewija stronę, a w bok obraca mózg; w pełnym ekranie mózg bierze palec w całości
   const waski = matchMedia('(max-width:999px)'), dotykSceny = () => { scena.style.touchAction = renderer.domElement.style.touchAction = waski.matches && !el.closest('.at-pelny') ? 'pan-y' : 'none'; };
   dotykSceny(); waski.addEventListener('change', dotykSceny);
+  // palec, który na mózgu zaczął przewijać stronę, zdążył go przechylić o kilka stopni: kamera wraca tam, gdzie stała (audyt 2027-01-01)
+  let przedPalcem = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') przedPalcem = przedPalcem && !e.isPrimary ? null : [camera.position.clone(), controls.target.clone()]; }, { capture: true });
+  renderer.domElement.addEventListener('pointercancel', () => { if (!przedPalcem) return; camera.position.copy(przedPalcem[0]); controls.target.copy(przedPalcem[1]); przedPalcem = null; controls.update(); rysuj(); });
   controls.target.set(0, -17, 5);
   const T0 = controls.target.clone();
   // poniżej 1000 px płótno zajmuje całą ramkę, więc przybliżony mózg przechodzi pod suwakami zamiast urywać się w kwadracie; pasy suwaków
@@ -406,6 +410,8 @@ export async function mozg3d(el) {
     let domy = [];   // miejsca sprzed wejścia: na telefonie inne niż na komputerze
     const przenies = (tak) => {
       if (!rzadGora || tak === !rzadGora.hidden) return;
+      // na telefonie pełny ekran trzyma ten sam układ z zakładkami, a znak wyjścia stoi tam, gdzie wejścia
+      if (tak && blokAtlasu.classList.contains('at-tel')) { poPelnym(); return; }
       const fokus = PRZ.includes(document.activeElement) ? document.activeElement : null;
       // poniżej 1000 px pełny ekran stoi w rzędzie pierwszy, także w kolejności klawiatury (audyt 2026-12-13)
       if (tak) { domy = PRZ.map((b) => [b, b.parentNode, [...b.parentNode.childNodes].indexOf(b)]).sort((a, b) => a[2] - b[2]); PRZ.forEach((b) => rzadGora.appendChild(b)); if (matchMedia('(max-width:999px)').matches) rzadGora.prepend(przyciskPelny); else blokAtlasu.appendChild(przyciskPelny); }
@@ -1003,7 +1009,7 @@ export async function mozg3d(el) {
   }
   const SCIANY = [['x', 0], ['x', 1], ['y', 0], ['y', 1], ['z', 0], ['z', 1]];
   const lica = (sila) => SCIANY.forEach(([os, j]) => postawLico(os, j, sila));
-  function wszystko() { koloruj(); zestawNaScenie(); calosc(); przystanki(); lica(true); luki(); rysuj(); }
+  function wszystko() { koloruj(); zestawNaScenie(); calosc(); przystanki(); swiatloDrog(); lica(true); luki(); rysuj(); }
   // Wybrane w całości: kiedy mózg staje się szkłem, wybór stoi za nim cały, bez cięć. Sieć, płat i parcela kory to płat samej powierzchni,
   // struktura pod korą i obszar to bryła z objętości, ta sama, którą przypina chip
   let wybrane = null, wybraneKl = '';
@@ -1088,6 +1094,10 @@ export async function mozg3d(el) {
     suwakSzkla.value = zLinku ? zLinku[0] : samAtlas() ? 20 : 50;
     if (zLinku || samAtlas()) siatka.__szklo = Number(suwakSzkla.value);
     setTimeout(naSuwaku, 0);
+    // palec, który zaczął na suwaku, a poszedł w górę albo w dół, przewija stronę i zostawia szkło, jak stało (audyt 2027-01-01)
+    let szkloPrzed = suwakSzkla.value;
+    suwakSzkla.addEventListener('pointerdown', () => { szkloPrzed = suwakSzkla.value; }, { capture: true });
+    suwakSzkla.addEventListener('pointercancel', () => { suwakSzkla.value = szkloPrzed; suwakSzkla.dispatchEvent(new Event('input')); });
     suwakSzkla.addEventListener('input', () => { cancelAnimationFrame(tOdsl); naSuwaku(); siatka.__szklo = Number(suwakSzkla.value); siatka.dispatchEvent(new CustomEvent('atlas-kadr')); });
   }
 
@@ -1147,7 +1157,7 @@ export async function mozg3d(el) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(ps, 3)); g.setAttribute('normal', new THREE.BufferAttribute(ns, 3)); g.setAttribute('aT', new THREE.BufferAttribute(at, 1)); g.setAttribute('color', new THREE.BufferAttribute(co, 3)); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.computeBoundingSphere();
     return g;
   }
-  const matWlokien = (kolor, uCzas) => matWstegi(THREE, kolor, WLOKNO[widok()] || WLOKNO[''], uCzas, uPx);
+  const matWlokien = (kolor, uCzas, uMoc, uS) => matWstegi(THREE, kolor, WLOKNO[widok()] || WLOKNO[''], uCzas, uPx, uMoc, uS);
   let lukiGrupa = null;
   const wzrost = { k: -1, t0: 0, koniec: 0, petla: 0 };
   function luki() {
@@ -1393,8 +1403,9 @@ export async function mozg3d(el) {
     const D0 = droga(kod); if (!D0) return null;
     if (rysowana(kod)) { const g = rurkiPetli(kod); rurki.set(kod, g); return g; }
     // pierwsza połowa pliku pokazuje cały pęczek w obu półkulach, więc telefon bierze ją samą
-    const { n, L, od } = D0, wl = [];
-    for (let i = 0; i < (PALEC ? n / 2 : n); i++) { const op = ((i * 73) % 100) / 400, jas = 0.7 + ((i * 41) % 100) / 330; wl.push({ L, od: od[i], p: od[i + 1] - od[i], t: (u) => Math.min(u, 1 - u) * 2 + op, k: (u, c) => { c[0] = c[1] = c[2] = jas; } }); }
+    // droga, która przewodzi w jedną stronę, rośnie od swojego początku, inne z obu końców, bo dyfuzja nie mówi, w którą stronę biegnie aktywność
+    const { n, L, od } = D0, wl = [], kier = jednokierunkowa(kod);
+    for (let i = 0; i < (PALEC ? n / 2 : n); i++) { const op = ((i * 73) % 100) / 400, jas = 0.7 + ((i * 41) % 100) / 330; wl.push({ L, od: od[i], p: od[i + 1] - od[i], s: kier ? ((i * 37) % 100) / 12 : 0, t: kier ? (u) => u + op : (u) => Math.min(u, 1 - u) * 2 + op, k: (u, c) => { c[0] = c[1] = c[2] = jas; } }); }
     const g = wstegi(THREE, wl);
     rurki.set(kod, g); return g;
   }
@@ -1486,8 +1497,27 @@ export async function mozg3d(el) {
     klatkaDrog = requestAnimationFrame(krok);
   }
   document.addEventListener('kogni-ruch', () => { for (const w of wzrostDrog.values()) { w.u.value = cicho() ? 9 : 0; w.t0 = performance.now(); } rosnaDrogi(); rysuj(); });
+  // Przepływ w drogach, których kierunek jest znany z anatomii (jego *ok for both*, 2027-01-01, o świetle w drogach, każda ze swoim źródłem): kiedy droga
+  // już stoi, światło biegnie nią od początku do końca. Drogi, które przewodzą w obie strony, świecą równo
+  const uMocDrog = { value: 0 }, uDrogaSw = { value: 0 };
+  let klatkaSw = 0, tSw = 0;
+  const drogiZeSwiatlem = () => [stan.tryb === 'drogi' ? stan.droga : '', ...stan.zestaw.filter((q) => q.widac && q.w.typ === 'droga').map((q) => q.w.d)].filter((k) => k && jednokierunkowa(k));
+  function swiatloDrog() {
+    if (cicho()) { uMocDrog.value = 0; return; }
+    if (klatkaSw || !drogiZeSwiatlem().length) return;
+    tSw = performance.now(); klatkaSw = requestAnimationFrame(krokSwiatla);
+  }
+  function krokSwiatla(t) {
+    klatkaSw = 0; const ks = drogiZeSwiatlem(); if (!ks.length || cicho()) { uMocDrog.value = 0; if (cicho()) rysuj(); return; }
+    klatkaSw = requestAnimationFrame(krokSwiatla);
+    const dt = Math.min(t - tSw, 100); if (dt < (PALEC ? 31 : 14)) return; tSw = t;
+    const rb = scena.getBoundingClientRect(); if (document.hidden || rb.bottom < 0 || rb.top > innerHeight) return;
+    const stoja = ks.every((k) => czasDrogi(k).u.value > 1.3); uMocDrog.value += ((stoja ? 1 : 0) - uMocDrog.value) * (1 - Math.exp(-dt / 350));
+    uDrogaSw.value = (uDrogaSw.value + dt * 0.042) % 48; rysuj();
+  }
+  document.addEventListener('kogni-ruch', () => swiatloDrog());
   // na tkance barwa drogi schodzi ku kości, żeby pęczek wyglądał na część preparatu, a nie na naklejkę
-  const matDrogi = (kod, kolor) => rysowana(kod) ? matPetli(ZLOTE, czasDrogi(kod).u) : matWlokien(widok() === 'anatomia' ? '#' + new THREE.Color(kolor).lerp(new THREE.Color('#dcc7a8'), 0.4).getHexString() : kolor, czasDrogi(kod).u);
+  const matDrogi = (kod, kolor) => rysowana(kod) ? matPetli(ZLOTE, czasDrogi(kod).u) : matWlokien(widok() === 'anatomia' ? '#' + new THREE.Color(kolor).lerp(new THREE.Color('#dcc7a8'), 0.4).getHexString() : kolor, czasDrogi(kod).u, ...(jednokierunkowa(kod) ? [uMocDrog, uDrogaSw] : []));
   function forma(w) {
     if (w.typ === 'droga') {
       const g = rurkiDrogi(w.d);

@@ -135,6 +135,58 @@
 :root:root .at-panel .at-pelny-ekran{width:42px;flex:none}:root:root .at-panel .at-mozdzek,:root:root .at-panel .at-pien,:root:root .at-panel .at-interfejs{font-size:13.5px;width:auto;flex:1 1 auto;justify-content:space-between;gap:6px;padding:0 7px 0 9px}
 :root:root .at-panel .at-pelny-ekran::after{left:auto;right:0}:root:root .at-bez-3d .at-panel .at-mozdzek,:root:root .at-bez-3d .at-panel .at-pien,:root:root .at-bez-3d .at-panel .at-interfejs,:root:root .at-bez-3d .at-panel .at-pelny-ekran,:root:root .at-panel:empty{display:none}
 :root:root .at-tel .at-glowny:not(.at-bez-3d) .at-przypiete,:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-kol{margin-top:0}
+/* Mózg z listą zostaje na ekranie, póki pod nim jest coś, co go zmienia, a to leży w trzech zakładkach (2027-01-01) */
+:root:root .at-tel .at-glowny:not(.at-bez-3d){--mozg-h:min(88vw,46svh);gap:0 16px}
+:root:root .at-widoki.at-tel .at-glowny:not(.at-bez-3d) .at-3d:not(.at-3d-brak){position:sticky;top:0;z-index:6;height:var(--mozg-h);max-height:none;aspect-ratio:auto;background:#0e0d0b;--pas-g:12px;--pas-d:12px}
+:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-pasek{position:sticky;top:var(--mozg-h);z-index:7;padding:2px 0 10px;background:linear-gradient(#0e0d0b 84%,rgba(14,13,11,0))}
+/* zdanie o wyborze stoi pod zakładkami, bo bywa na jedną linię i na cztery, a zakładki mają jedno miejsce */
+:root:root .at-tel .at-glowny>.wk-tu{flex:0 0 100%;order:0;margin:12px 0 0;min-height:24px;font-size:15px;line-height:1.45;text-align:left}
+:root:root .at-tel .at-3d>.at-interfejs{display:none}
+:root:root .at-tel .at-3d>.at-3d-start,:root:root .at-tel .at-3d>.at-pelny-ekran{position:absolute;inset:auto;right:14px;left:auto;transform:none;width:42px;height:42px;margin:0}
+:root:root .at-tel .at-3d>.at-3d-start{top:8px}:root:root .at-tel .at-3d>.at-pelny-ekran{top:58px}
+:root:root .at-tel .at-3d>.at-pelny-ekran::after,:root:root .at-tel .at-3d>.at-3d-start::after{display:none}
+.at-zakl{flex:0 0 100%;box-sizing:border-box;min-width:0;border:1px solid var(--brzeg);border-radius:16px;background:var(--szklo);box-shadow:var(--polysk)}
+.at-zakladki{display:flex;padding:4px;gap:2px;border-bottom:1px solid rgba(255,255,255,.09)}
+.at-zakladki button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:none;font:500 15px/1 Brygada,serif;color:#b3ab9e}
+.at-zakladki button[aria-selected="true"]{background:rgba(240,192,96,.16);color:#ffd987}
+.at-zakladki button:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+.at-zak-kropki{display:inline-flex;gap:3px}.at-zak-kropki i{width:8px;height:8px;border-radius:50%;background:var(--c)}.at-zak-kropki i:nth-child(n+4){display:none}
+/* strzałka pokazuje, dokąd otwiera się lista */
+:root:root .at-tel .at-tryb .strz{transform:rotate(180deg)}:root:root .at-tel .at-tryb [aria-expanded="true"] .strz{transform:none}
+.at-zak-p{box-sizing:border-box;min-height:196px;padding:8px 14px 14px}.at-zak-p[hidden]{display:none}
+:root:root .at-zakl .at-panel{margin:0;flex:none}
+:root:root .at-widoki.at-tel .at-zakl .at-panel .at-widok{max-width:none;width:100%;height:44px}
+:root:root .at-zakl .at-panel .at-widok button{font-size:15px}
+/* opis obrazu stoi w wolnym miejscu na dole zakładki, więc suwak i wyłączniki się nie ruszają */
+:root:root .at-zakl .at-panel:has(.at-widok-opis:not(:empty)) .at-widok{margin-bottom:0}:root:root .at-widoki.at-tel .at-zakl .at-panel .at-widok-opis{top:calc(100% + 110px);left:2px}
+.at-zak-rzad{display:flex;gap:8px;margin-top:6px}
+:root:root .at-widoki.at-tel .at-zak-rzad>button{position:relative;inset:auto;transform:none;flex:1 1 0;justify-content:space-between;height:44px;margin:0;padding:0 10px 0 13px;font-size:14px}
+:root:root .at-zak-rzad .at-podpis{display:none}
+/* suwak w jednym wierszu: nazwa końca, tor, nazwa drugiego końca */
+:root:root .at-tel .at-zakl .at-szklo{height:46px;margin:6px 0 0;padding:0;align-items:center;font-size:14px}
+:root:root .at-tel .at-zakl .at-szklo input{left:112px;right:auto;top:8px;bottom:auto;width:calc(100% - 168px)}
+:root:root .at-tel .at-zakl .at-ciecia{position:static;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;display:flex;flex-direction:column;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* trzy suwaki mieszczą się pod mózgiem bez przewijania, więc zamek widoku stoi za nimi */
+:root:root .at-tel .at-zakl .at-ciecia .at-staly{order:2;width:100%;margin:4px 0 0;padding:0 2px;height:44px}
+:root:root .at-tel .at-zakl .at-ciecia .at-cie{flex:none;height:44px}
+:root:root .at-tel .at-zakl .at-ciecia .at-cie .at-koniec-a{top:50%;bottom:auto;transform:translateY(-50%)}
+:root:root .at-tel .at-zakl .at-ciecia .at-cie .at-za{top:50%;bottom:auto;transform:translateY(-50%)}
+:root:root .at-tel .at-zakl .at-ciecia .at-cie .at-tor{left:58px;right:58px;top:3px;bottom:3px;height:40px}
+:root:root .at-tel .at-zakl .at-kol{margin:14px 0 0}
+/* ten sam układ na tablecie w pionie: lista bierze resztę rzędu i otwiera się w górę, nad mózg */
+:root:root .at-tel .at-pasek .at-lista{margin-left:0;width:auto}:root:root .at-tel .at-tryb .sceny-btn{width:100%}:root:root .at-tel .at-wybor .sceny{top:auto;bottom:calc(100% + 6px)}
+:root:root .at-tel .at-zakl .at-przypiete{position:static;width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* uwaga stoi pod przyciskami, więc żaden nie ucieka spod palca */
+:root:root .at-tel .at-zakl .at-pin-brak{order:3;margin-top:8px}:root:root .at-tel .at-zakl .at-wyb-gora{min-height:0;justify-content:flex-end;order:2}:root:root .at-tel .at-zakl .at-wyb-gora span{display:none}
+:root:root .at-tel .at-zakl .at-pin-czysc{min-height:40px;font-size:14px}
+:root:root .at-tel .at-zakl .at-wyb-lista{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+:root:root .at-tel .at-zakl .at-wyb-lista .at-pin{flex:none}
+:root:root .at-tel .at-zakl .at-wyb-pol{flex-direction:row;gap:8px;margin-top:10px}
+:root:root .at-tel .at-zakl .at-wyb-pol button{flex:1 1 0;min-height:62px;padding:8px 11px;font-size:14px}
+:root:root .at-tel .at-glowny>.at-laczy{flex:0 0 100%;box-sizing:border-box;margin:14px 0 0}
+/* pełny ekran na telefonie: ten sam układ, a mózg bierze całą resztę wysokości */
+:root:root .at-widoki.at-tel.at-pelny{padding:0 20px 16px}
+:root:root .at-widoki.at-tel.at-pelny .at-glowny:not(.at-bez-3d){--mozg-h:max(50svh,calc(100svh - 322px))}
 /* palec w górę i w dół przewija stronę także nad mózgiem i torami, w bok obraca mózg i tnie; pionowy tor bierze się za gałkę */
 :root:root .at-tel .at-tor{touch-action:pan-y}
 :root:root .at-tel .at-cie-z .at-gal{touch-action:none}
@@ -253,12 +305,19 @@
 :root:root .at-widoki.at-tel .at-panel .at-widok-opis{font-size:11.5px}
 :root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok button{font-size:11.5px;padding:0 2px}
 :root:root .at-widoki.at-tel.at-pelny .at-przyciski .at-widok-opis{display:none}
-:root:root .at-tel .at-przypiete,:root:root .at-tel .at-kol{grid-column:1/-1}
-:root:root .at-tel .at-tryb .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
+:root:root .at-widoki.at-tel .at-glowny:not(.at-bez-3d){--mozg-h:calc(100svh - 62px);grid-template-rows:auto;align-items:start}
+:root:root .at-widoki.at-tel .at-glowny:not(.at-bez-3d) .at-3d:not(.at-3d-brak){top:6px;grid-row:1/9;align-self:start}
+:root:root .at-tel .at-glowny:not(.at-bez-3d) .at-pasek{position:relative;top:auto;background:none;padding:8px 0 0}
+:root:root .at-tel .at-glowny>.wk-tu{grid-column:2;grid-row:3;margin:0}:root:root .at-tel .at-zakl{grid-column:2;grid-row:2}
+:root:root .at-tel .at-glowny>.at-laczy{grid-column:2;grid-row:4;margin:0;padding:14px}
+:root:root .at-zakladki button{font-size:14px;padding:0 3px;gap:5px}.at-zak-kropki i:nth-child(n+3){display:none}
+:root:root .at-tel .strz,:root:root .at-tel .at-tryb .strz{transform:none}:root:root .at-tel [aria-expanded="true"] .strz{transform:rotate(180deg)}
+:root:root .at-tel .at-zakl .at-panel .at-widok button{font-size:13px}
+:root:root .at-widoki.at-tel.at-pelny .at-glowny:not(.at-bez-3d){--mozg-h:100svh}
+:root:root .at-tel .at-tryb .sceny,:root:root .at-tel .at-wybor .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
 :root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%;width:auto}
 :root:root .at-tel .at-tryb .sceny-btn{width:100%}
 :root:root .at-tel #at-wyniki{width:286px;max-height:52svh}
-:root:root .at-widoki.at-tel.at-pelny .at-glowny .at-3d:not(.at-3d-brak){height:calc(100svh - 40px)}
 /* film: teksty drobniejsze, a lista scen w dwóch kolumnach, bo jedna nie mieści się na wysokość ekranu; okno osoby przestaje ją przycinać */
 :root:root .sym #vF{overflow:visible;container-type:normal}
 :root:root .sym #vF .sceny-menu{z-index:9}
