@@ -14,7 +14,7 @@ import { rozpakuj, raz, samAtlas } from './zgodnosc.js';
 import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, objetoscWidoku } from './tkanka.js';
 import { szybkiPromien } from './promien.js';
 import { wnetrze } from './wnetrze.js';
-import { wczytajDroge, droga, wDrodze, nazwaDrogi, rysowana, jednokierunkowa } from './drogi.js';
+import { wczytajDroge, droga, wDrodze, nazwaDrogi, rysowana, szkic, jednokierunkowa } from './drogi.js';
 import { PRZYSTANKI, ZRODLA, BARWA_POSREDNIEJ, BARWA_WSPOLNA, TRASY, ZWYKLE } from './petla.js';
 import { wstegi, matWstegi } from './wlokna.js';
 import { podpisy } from './podpisy.js';
@@ -1427,7 +1427,21 @@ export async function mozg3d(el) {
   // przystanki pod korą świecą razem z pętlą, przezroczyste, więc linia przechodzi przez nie na oczach; jądro, które jest mniej aktywne, przygasa
   let przystG = null, plynie = 0, tPlyn = 0;
   const ciala = [], znaki = [], petla = { trasa: '', krok: -1, t: 0 };
+  // rysunek dróg ciała migdałowatego ma przy sobie ciało migdałowate, podwzgórze i jądro łożyskowe, bo bez nich linie zaczynały się i kończyły w pustym miejscu
+  const PRZY_SZKICU = ['ciało migdałowate', 'podwzgórze', 'jądro łożyskowe prążka krańcowego'].map((x) => REG.findIndex((q) => q[0] === x) + 1), szkicC = new Map();
+  function cialoSzkicu() {
+    const tak = (stan.tryb === 'drogi' && szkic(stan.droga) && !stan.zestaw.some((q) => q.w.typ === 'droga' && q.w.d === stan.droga && !q.widac)) || stan.zestaw.some((q) => q.widac && q.w.typ === 'droga' && szkic(q.w.d));
+    for (const n of PRZY_SZKICU) {
+      if (tak && !szkicC.has(n)) {
+        if (!bryly.has(n)) bryly.set(n, bryla(n)); const b = bryly.get(n); if (!b) continue;
+        const q = new THREE.Mesh(b, new THREE.MeshStandardMaterial({ color: '#d9cdb8', roughness: 0.6, metalness: 0, emissive: '#d9cdb8', emissiveIntensity: 0.3, transparent: true, opacity: n === PRZY_SZKICU[0] ? 0.45 : 0.26, depthWrite: false })); q.renderOrder = 3; scene.add(q); szkicC.set(n, q);
+      }
+      // struktura, którą ktoś wybrał, stoi już w swojej barwie
+      if (szkicC.has(n)) szkicC.get(n).visible = tak && !stan.zestaw.some((q) => q.widac && (q.w.n === n || q.w.zListy === n));
+    }
+  }
   function przystanki() {
+    cialoSzkicu();
     const tak = petlaWidac();
     if (tak && !przystG && droga('petla')) {
       przystG = new THREE.Group(); scene.add(przystG);

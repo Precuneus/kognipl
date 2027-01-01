@@ -4,13 +4,16 @@
 import { rozpakuj } from './zgodnosc.js';
 import DROGI from './drogi.json';
 import { PETLA, zrobPetle } from './petla.js';
+import { MIGD, zrobMigd } from './migdal.js';
 import { czytajWlokna } from './wlokna.js';
 
 const KAT = '/images/mozg-widoki/drogi-2/';
-const META = [...DROGI, PETLA];
+const META = [...DROGI, PETLA, MIGD];
 const PO = Object.fromEntries(META.map((m) => [m.kod, m]));
 export const LISTA_DROG = META;
 export const rysowana = (kod) => !!(PO[kod] && PO[kod].rysunek);
+// szkic: droga narysowana ręką, ale bez świateł i podpisów pętli; stoi na mózgu jak każda inna
+export const szkic = (kod) => !!(PO[kod] && PO[kod].szkic);
 export const jestDroga = (kod) => !!PO[kod];
 export const nazwaDrogi = (kod) => (PO[kod] || { nazwa: '' }).nazwa;
 // nazwa angielska i struktury, w których leży najwięcej końców drogi (liczy je `drogi.py`; droga, która kończy się w zbyt wielu miejscach, ich nie ma)
@@ -23,6 +26,7 @@ export const droga = (kod) => wczytane[kod] || null;
 export function wczytajDroge(kod, O) {
   if (!PO[kod]) return Promise.reject(new Error(kod));
   if (PO[kod].rysunek) return Promise.resolve(wczytane[kod] || (wczytane[kod] = zrobPetle(O)));
+  if (PO[kod].szkic) return Promise.resolve(wczytane[kod] || (wczytane[kod] = zrobMigd(O)));
   if (!czeka[kod]) czeka[kod] = fetch(KAT + kod + '.bin').then((r) => { if (!r.ok) throw new Error(kod); return rozpakuj(r); }).then((b) => {
     const d = new DataView(b.buffer, b.byteOffset, b.byteLength), n = d.getUint16(0, true), { L, od, dalej } = czytajWlokna(b, 2, n); let o = dalej;
     const [NX, NY, NZ] = O.wymiar, M = new Uint8Array((2 * NX - 1) * NY * NZ);

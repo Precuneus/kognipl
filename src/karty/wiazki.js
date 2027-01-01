@@ -33,7 +33,8 @@ function konce(D, O, vol, i, j, w) {
 
 // M: miejsca { id, kand, duze, szuka, rozmiar, jest(p, a, y) }: kand to parcele, z których miejsce czyta pliki, duze to sieć i płat, które biorą włókna z
 // jednego lekkiego pliku całego mózgu, szuka to miejsce w korze prawej półkuli, które z tego pliku dowiaduje się, czyje włókna jeszcze się w nim kończą, a
-// jest mówi, czy koniec w parceli p, strukturze a i sieci y leży w tym miejscu.
+// jest mówi, czy koniec w parceli p, strukturze a i sieci y leży w tym miejscu. Miejsce pod korą może mieć jeszcze drugi(p, a, y): włókno liczy się w nim tylko
+// wtedy, kiedy jego drugi koniec leży w korze, z którą łączy to miejsce anatomia (`anatomia.js`), bo koniec w głębi mózgu bywa przypadkowy.
 // Wynik: wiazki, od najsilniejszej, { L, wl: [[pierwszy punkt, punkty]], wstecz, pocz, kon, partner, siec, s, luk }, gdzie pocz i kon to numery miejsc na
 // początku i na końcu, kon −1, kiedy włókno kończy się poza wybranymi; ile: liczba wiązek każdego miejsca; partnerzy: co leży na drugim końcu włókien
 // każdego miejsca, Map koniec -> włókna w traktogramie; wlasne: to samo dla końców, które leżą w samym miejscu, a drugim końcem sięgają innego wybranego
@@ -51,10 +52,11 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   // miejsce w miejscu, zakręt w swoim płacie: koniec nosi barwę mniejszego z nich
   const mniejsze = (xs) => xs.reduce((p, i) => (p < 0 || M[i].rozmiar < M[p].rozmiar ? i : p), -1);
   // jedna para parcel, włókna od i do j; te same dwa końce w tych samych miejscach to włókno wewnątrz nich, więc nie jest ich połączeniem
+  const zAnatomia = (xs, drugi) => (xs.some((x) => M[x].drugi) ? xs.filter((x) => !M[x].drugi || M[x].drugi(...rozloz(drugi))) : xs);
   const para = (i, j, w, a, b, s, liczba) => {
     const gr = new Map();
     for (let l = 0; l < a.length; l++) {
-      const p = gdzie(a[l]), q = gdzie(b[l]); if (!p.length && !q.length) continue;
+      const p = zAnatomia(gdzie(a[l]), b[l]), q = zAnatomia(gdzie(b[l]), a[l]); if (!p.length && !q.length) continue;
       const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x)); if (!tu.length && !tam.length) continue;
       if (w) { for (const x of tu) partnerzy[x].set(b[l], (partnerzy[x].get(b[l]) || 0) + liczba / a.length); for (const x of tam) partnerzy[x].set(a[l], (partnerzy[x].get(a[l]) || 0) + liczba / a.length); }
       const laczy = (tu.length && q.length) || (tam.length && p.length);

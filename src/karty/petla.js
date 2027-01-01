@@ -21,7 +21,7 @@ const DALEJ = [SK, [-25, -5, 3], [-21, -6, -1], GB, [-14.5, -8.5, -4.5], [-11.5,
 const POSREDNIA = [SK, [-25, -5.4, 6.4], GZ, [-18.8, -10, 1.6], [-16.4, -12.2, -2], [-13.4, -13, -5.4], [-10.6, -13, -7.6], NW, [-10.4, -10.2, -9.2], [-12.6, -8.2, -9.4], [-15.2, -5.8, -8.6], [-17.6, -5.4, -6.4], [-18.4, -6.4, -4]];
 
 export const PETLA = {
-  kod: 'petla', nazwa: 'pętla ruchowa jąder podstawy', en: 'basal ganglia motor loop', grupa: 'rysunek pętli', rysunek: true,
+  kod: 'petla', nazwa: 'pętla ruchowa jąder podstawy', en: 'basal ganglia motor loop', grupa: 'rysunki', rysunek: true,
   konce: '', gdzie: ['skorupa', 'gałka blada, część wewnętrzna', 'gałka blada, część zewnętrzna', 'jądro niskowzgórzowe', 'jądro brzuszne boczne wzgórza'], par: [],
 };
 // podpisy przy linii: miejsce, nazwa, co robi z następnym przystankiem i struktura, która świeci razem z pętlą. Jedne połączenia hamują, inne
@@ -49,9 +49,9 @@ export const ZRODLA = [{ p: DOPLYWY[1][0], n: 'kora przedruchowa' }, { p: DOPLYW
 // 2027-01-01: złota pętla z niebieskim odcinkiem wyglądała jak jedna droga ze ślepym zaułkiem). Te same barwy noszą nazwy dróg pod mózgiem
 export const BARWA_POSREDNIEJ = '#86bdf0', BARWA_WSPOLNA = '#eadfca';
 
-const PKT = 360;
+export const PKT = 360;
 // krzywa Catmulla-Roma przez punkty, w PKT równych krokach długości
-function krzywa(q) {
+export function krzywa(q) {
   const g = [], a = [q[0].map((x, i) => 2 * x - q[1][i]), ...q, q[q.length - 1].map((x, i) => 2 * x - q[q.length - 2][i])];
   for (let s = 1; s < a.length - 2; s++) for (let u = 0; u < 24; u++) {
     const t = u / 24; g.push([0, 1, 2].map((i) => 0.5 * (2 * a[s][i] + (a[s + 1][i] - a[s - 1][i]) * t + (2 * a[s - 1][i] - 5 * a[s][i] + 4 * a[s + 1][i] - a[s + 2][i]) * t * t + (3 * a[s][i] - a[s - 1][i] - 3 * a[s + 1][i] + a[s + 2][i]) * t * t * t)));
