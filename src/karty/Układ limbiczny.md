@@ -28,6 +28,10 @@ materiały:
   url: https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control
 - tytuł: 'Spielman i in. 2020: Psychology 2e (OpenStax), 3.4 The Brain and Spinal Cord'
   url: https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord
+- tytuł: 'Ousdal i in. 2008: The human amygdala is involved in general behavioral relevance detection'
+  url: https://doi.org/10.1016/j.neuroscience.2008.07.066
+- tytuł: 'Pessoa i Adolphs 2010: Emotion processing and the amygdala: from a low road to many roads of evaluating biological significance'
+  url: https://doi.org/10.1038/nrn2920
 - tytuł: 'Rolls 2019: The cingulate cortex and limbic systems for emotion, action, and memory'
   url: https://doi.org/10.1007/s00429-019-01945-2
 - tytuł: "Pessoa i Hof 2015: From Paul Broca's great limbic lobe to the limbic system"
@@ -36,8 +40,6 @@ materiały:
   url: https://doi.org/10.1038/nrn3785
 - tytuł: 'Feinstein i in. 2011: The Human Amygdala and the Induction and Experience of Fear'
   url: https://doi.org/10.1016/j.cub.2010.11.042
-- tytuł: 'Feinstein i in. 2013: Fear and panic in humans with bilateral amygdala damage'
-  url: https://doi.org/10.1038/nn.3323
 - tytuł: 'Squire i Wixted 2011: The cognitive neuroscience of human memory since H.M.'
   url: https://doi.org/10.1146/annurev-neuro-061010-113720
 - tytuł: 'Lindquist i in. 2012: The brain basis of emotion: a meta-analytic review'
@@ -57,11 +59,13 @@ materiały:
 stan: gotowa
 ---
 
-Układ limbiczny (ang. limbic system) to zbiór struktur mózgu związanych z emocjami, pamięcią i zachowaniem (Betts i in. 2022)<!--[s:betts2022-limbic-system-collection]--><!--[s:betts2022-limbic-lobe-members-edge]-->. [[Hipokamp]], ciało migdałowate (ang. amygdala) i podwzgórze (ang. hypothalamus) należą do najważniejszych z nich (Spielman i in. 2020)<!--[s:spielman2020-limbic-system-three-structures]-->. Podręcznik anatomii zalicza do płata limbicznego także zakręt obręczy (ang. cingulate gyrus), fałd kory. Edmund Rolls proponuje jednak zamiast jednego układu trzy, bo na przykład ciało migdałowate i hipokamp mają różne połączenia i funkcje (Rolls 2019)<!--[s:rolls2019-limbic-structures-differ-no-single-system]--><!--[s:rolls2019-three-limbic-systems]-->.
+Układ limbiczny (ang. limbic system) to zbiór struktur mózgu związanych z emocjami, pamięcią i zachowaniem (Betts i in. 2022)<!--[s:betts2022-limbic-system-collection]--><!--[s:betts2022-limbic-lobe-members-edge]-->. [[Hipokamp]], ciało migdałowate (ang. amygdala) i podwzgórze (ang. hypothalamus) należą do najważniejszych z nich (Spielman i in. 2020)<!--[s:spielman2020-limbic-system-three-structures]-->. Według podręcznika anatomii hipokamp, ciało migdałowate i zakręt obręczy (ang. cingulate gyrus) tworzą płat limbiczny połączony z podwzgórzem. Edmund Rolls proponuje jednak zamiast jednego układu trzy, bo na przykład ciało migdałowate i hipokamp mają różne połączenia i funkcje (Rolls 2019)<!--[s:rolls2019-limbic-structures-differ-no-single-system]--><!--[s:rolls2019-three-limbic-systems]-->.
 
 ![[uklad-limbiczny.svg]]
 
-Ciało migdałowate to skupisko neuronów w głębi płata skroniowego, po jednym w każdej półkuli. Kiedy boisz się na przykład psa, ciało migdałowate pobudza podwzgórze, a podwzgórze uruchamia reakcję walki lub ucieczki i wydzielanie hormonów stresu (Betts i in. 2022)<!--[s:betts2022-amygdala-hypothalamus-fight-or-flight]-->. Hipokamp, położony tuż za ciałem migdałowatym, jest kluczowy dla pamięci zdarzeń i nawigacji w przestrzeni (Strange i in. 2014)<!--[s:strange2014-mtl-curved-episodic-navigation]--><!--[s:strange2014-anterior-amygdala-posterior-rsc-uncus]-->. Zakręt obręczy biegnie łukiem nad ciałem modzelowatym, które łączy obie półkule. Według Rollsa przednia część zakrętu odbiera bioinformację o nagrodach i karach z [[Kora okołooczodołowa|kory okołooczodołowej]], a tylna bioinformację o przestrzeni z kory ciemieniowej (Rolls 2019)<!--[s:rolls2019-anterior-reward-posterior-space]-->.
+Ciało migdałowate to skupisko neuronów w głębi płata skroniowego, po jednym w każdej półkuli. Według Pessoi i Adolphsa pomaga wychwycić z docierającej bioinformacji to, co najważniejsze dla Twoich celów (Pessoa i Adolphs 2010)<!--[s:pessoa2010-amygdala-most-relevant-to-goals]-->. W badaniu zespołu Olgi Ousdal reagowało nawet na zwykłą literę „t”, przy której badani mieli nacisnąć przycisk inną ręką niż przy pozostałych literach (Ousdal i in. 2008)<!--[s:ousdal2008-amygdala-plain-letter-relevant]-->. Zagrożenie jest często najważniejsze. Kiedy boisz się na przykład psa, ciało migdałowate pobudza podwzgórze, a podwzgórze uruchamia reakcję walki lub ucieczki i wydzielanie hormonów stresu (Betts i in. 2022)<!--[s:betts2022-amygdala-hypothalamus-fight-or-flight]-->.
+
+Hipokamp, położony tuż za ciałem migdałowatym, jest kluczowy dla pamięci zdarzeń i nawigacji w przestrzeni (Strange i in. 2014)<!--[s:strange2014-mtl-curved-episodic-navigation]--><!--[s:strange2014-anterior-amygdala-posterior-rsc-uncus]-->. Zakręt obręczy biegnie łukiem nad ciałem modzelowatym, które łączy obie półkule. Według Rollsa przednia część zakrętu odbiera bioinformację o nagrodach i karach z [[Kora okołooczodołowa|kory okołooczodołowej]], a tylna część bioinformację o przestrzeni z kory ciemieniowej (Rolls 2019)<!--[s:rolls2019-anterior-reward-posterior-space]-->.
 
 Nazwa pochodzi od łacińskiego słowa limbus, czyli brzeg. W 1878 roku Paul Broca opisał u ssaków wielki płat limbiczny (Pessoa i Hof 2015)<!--[s:pessoa2015-broca-great-limbic-lobe-1878]--><!--[s:pessoa2015-papez-maclean-limbic-system-1952]-->. Ten płat leży po wewnętrznej stronie półkuli, wzdłuż jej brzegu, a Broca wiązał go z węchem. James Papez zaproponował w 1937 roku obwód emocji, złożony między innymi z zakrętu obręczy, podwzgórza, hipokampa i przedniej części wzgórza. Paul MacLean rozwinął ten pomysł, dodał do płata Broki struktury pod korą i w 1952 roku nazwał tę całość układem limbicznym. W jego ujęciu to mózg emocjonalny, który działa w dużej mierze niezależnie od mózgu racjonalnego.
 
@@ -69,7 +73,7 @@ Luiz Pessoa i Patrick Hof, którzy opisali tę historię, uważają podział na 
 
 Pierwszy z trzech układów w propozycji Rollsa to układ emocji, złożony z ciała migdałowatego, kory okołooczodołowej i przedniej części zakrętu obręczy (Rolls 2019)<!--[s:rolls2019-three-limbic-systems]-->. Hipokamp, sąsiednia kora i tylna część tego zakrętu tworzą drugi układ, pamięci zdarzeń. Trzeci, w samym zakręcie obręczy, ma służyć uczeniu się, co wynika z działań.
 
-U dwojga pacjentów uszkodzenie ciała migdałowatego i uszkodzenie hipokampa miały różne skutki. [[Pacjentka S.M.]], z uszkodzeniem obu ciał migdałowatych, nie okazała strachu przed wężami ani w nawiedzonym domu, ale wpadła w panikę po wdechu powietrza z 35% dwutlenku węgla (Feinstein i in. 2011; Feinstein i in. 2013)<!--[s:feinstein2011-sm-no-fear-snakes-spiders-haunted-house]--><!--[s:feinstein2011-sm-memory-normal-range]--><!--[s:feinstein2013-co2-evokes-fear-and-panic]-->. Jej wyniki w standardowych testach pamięci mieściły się w normie. Pacjent R.B. po niedokrwieniu mózgu miał uszkodzone oba hipokampy i trwałe, umiarkowanie ciężkie zaburzenie pamięci (Squire i Wixted 2011)<!--[s:squire2011-hippocampus-sufficient-rb-ca1]-->.
+Skutki uszkodzeń zgadzają się z podziałem Rollsa. Pacjent R.B. po uszkodzeniu obu hipokampów miał trwałe zaburzenie pamięci (Squire i Wixted 2011)<!--[s:squire2011-hippocampus-sufficient-rb-ca1]-->. [[Pacjentka S.M.]], z uszkodzeniem obu ciał migdałowatych, nie okazała strachu ani przy wężach, ani w nawiedzonym domu, ale jej wyniki w standardowych testach pamięci mieściły się w normie (Feinstein i in. 2011)<!--[s:feinstein2011-sm-no-fear-snakes-spiders-haunted-house]--><!--[s:feinstein2011-sm-memory-normal-range]-->. Ciało migdałowate i hipokamp należą w tym podziale do różnych układów, więc uszkodzenie jednego nie musi zaburzać drugiego.
 
 Jedna emocja to aktywność wielu obszarów, także poza układem limbicznym, a jeden obszar bywa aktywny przy wielu emocjach. Model statystyczny zespołu Tora Wagera rozpoznawał z trafnością 66% (zgadywanie dałoby 20%), której z pięciu emocji badanie dotyczy (Wager i in. 2015)<!--[s:wager2015-categories-configurations-networks]-->. Wzorce aktywności, po których je rozpoznawał, obejmowały wiele układów w korze i pod nią. W metaanalizie zespołu Kristen Lindquist aktywność ciała migdałowatego rosła przy percepcji strachu i przy innych emocjach (Lindquist i in. 2012)<!--[s:lindquist2012-no-specific-localization]-->. Według [[Teoria emocji konstruowanych|teorii emocji konstruowanych]] emocja powstaje tak samo jak każda inna percepcja (Barrett 2017)<!--[s:barrett2017-emotion-constructed-like-perception]-->.
 

@@ -28,7 +28,7 @@ const S = {
   // wglebi: bryła schowana w innej, w ostatnim kroku widać ją na wskroś (jądro środkowe w ciele migdałowatym)
   LIMB: { wglebi: 3, wazne: { 1: ['h', 'a', 'z'], 2: ['h', 'a', 'p'] }, t: { h: [-27, -24, -13, 62, 93], a: [-24, -7, -13, 30, 93], z: [-6, 6, 36, 20, 8], p: [-5, -5, -11, 74, 9] }, el: .06, barwy: [['#f0b64e', '#6fa8d6', '#c77fbe'], ['', '#6fa8d6', ''], ['#f0b64e', '#e58e76', null], ['#f0b64e', '#e58e76', '#a9b26f'], ['#f0b64e', null, '#a9b26f'], ['#f0b64e', '#e58e76', null], ['#f0b64e', '#9ccf8e', null], ['#f0b64e', '#6fa8d6', null], ['', '#e58e76', '']] },
   // karta Układ nagrody: obwód z biegnącym światłem. gasnie: bryły przygaszone w kroku, żeby świeciło samo jądro półleżące
-  NAG: { wazne: { 1: ['s'] }, t: { k: [-24, 34, -18, 18, 91], s: [-10, 10, -8, 32, 8], w: [-6, -16, 8, 62, 8], m: [-7, -18, -13, 66, 94] }, bezroli: true, gasnie: { 1: [0, 2, 3] } },
+  NAG: { wazne: { 2: ['s'] }, t: { k: [-24, 34, -18, 18, 91], s: [-10, 10, -8, 32, 8], w: [-6, -16, 8, 62, 8], m: [-7, -18, -13, 66, 94] }, bezroli: true, gasnie: { 2: [0, 2, 3] } },
   DAN: { t: { k: [-28, -2, 54, 22, 8], s: [-15, 0, 20, 20, 92], w: [-8, -13, 8, 58, 94], d: [-26, -62, 58, 80, 9] }, u: [-30, -72, 40, 24], str: -1 },
 };
 const TRWA = [10, 8, 9], B = [0, 10, 18, 27], CEL = [0, -20, 3], AD = '/images/karty/sieci/';
