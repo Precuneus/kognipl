@@ -774,3 +774,7 @@ html[data-petla="b"][data-petla-krok="1"] .at-kroki[data-droga="b"] li:nth-child
 .at-laczy h3{margin:18px 0 2px;font:600 15px/1.5 Brygada,serif}.at-laczy h3 .at-ang{font-weight:400;color:#a9a194}.at-kroki-skad{margin:0;font:400 16px/1.9 Brygada,serif;color:#e2ddd4}.at-kroki-skad .wk-chip{margin-left:4px;padding:5px 11px;font-size:13.5px}.at-kroki{margin:0;padding:0 0 0 22px;font:400 16px/1.9 Brygada,serif;color:#e2ddd4}.at-kroki li::marker{color:#b3ab9e}.at-kroki .wk-chip{margin-left:4px;padding:5px 11px;font-size:13.5px}
 .at-wyb-lista{--g:0px;--d:0px;-webkit-mask-image:linear-gradient(transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent);mask-image:linear-gradient(transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent)}.at-wyb-lista.at-dalej{--d:34px}.at-wyb-lista.at-wyzej{--g:34px}
 .at-pin-brak a{color:#ffd987;text-decoration:underline;text-underline-offset:3px}
+
+/* nazwa miejsca, do którego prowadzą same niepewne włókna (jego słowa, 2027-01-01: *fainter lines for the connections we are not sure*) */
+.at-laczy .wk-chip.at-blada { opacity: 0.65; }
+.at-laczy .wk-chip.at-blada:hover, .at-laczy .wk-chip.at-blada:focus-visible { opacity: 1; }

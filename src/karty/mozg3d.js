@@ -23,7 +23,7 @@ import { podpisy } from './podpisy.js';
 import { podpisySzkicu } from './podpisy-szkicu.js';
 import { stronaZaznaczenia, nazwyPlatow } from './atlas-widok.js';
 import { wiazkiMiejsc, rozloz } from './wiazki.js';
-import { wczytajPolaczenia, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, dodajPrzedmurze, nrPod, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
 const CIEMNY = '#3a352d'; // powierzchnia bez koloru
@@ -231,11 +231,12 @@ export async function mozg3d(el) {
   // first option*): parcele wczytują się przy pierwszym wejściu w tryb; vpar to parcela każdego punktu powierzchni (indeks w macierzy)
   let D = null, vpar = null;
   const POL_URL = siatka.dataset.polaczenia || '';
-  const nazwaParceli = (k) => { const m = D && D.meta.parcele[k]; if (!m) return ''; return k >= 400 ? D.meta.pod[(k - 400) % 7] : NAZWY[m[1]] || ''; };
+  const nazwaParceli = (k) => { const m = D && D.meta.parcele[k]; if (!m) return ''; return k >= 400 ? D.meta.pod[nrPod(k)] : NAZWY[m[1]] || ''; };
   const sieciParceli = (k) => { const m = D && D.meta.parcele[k]; return m && m[2] ? O.sieci[m[2] - 1][1] : []; };
   function zPolaczeniami() {
     if (!POL_URL || D) return;
     wczytajPolaczenia(POL_URL).then((d) => {
+      dodajPrzedmurze(d, O, NAZWY, vol);
       if (D) return;
       D = d; vpar = new Int16Array(nv);
       for (let i = 0; i < nv; i++) vpar[i] = indeks(D.wierz[i < nv0 ? i : bliskoW[i - nv0]], pos[i * 3] < 0 ? 0 : 1);
@@ -526,7 +527,8 @@ export async function mozg3d(el) {
   // szk: ile mózgu widać, 1 pełny, 0 sam wybór; ściany cięć gasną razem z powierzchnią
   let szk = 1;
   const uSc = { value: 1 };
-  const szkloSciany = (m) => { const pelna = uSc.value >= 1; m.opacity = uSc.value; m.depthWrite = !pelna && uSc.value > 0.5; const a = m.depthWrite ? 0.3 : 0; if (m.alphaTest !== a) { m.alphaTest = a; m.needsUpdate = true; } };
+  let sciGlebia = false;   // blade włókna idą po ścianach cięć, więc ściana musi zasłonić te, które leżą za nią (audyt, 2027-01-01: na pełnej ścianie znikały wszystkie)
+  const szkloSciany = (m) => { const pelna = uSc.value >= 1; m.opacity = uSc.value; m.depthWrite = (!pelna || sciGlebia) && uSc.value > 0.5; const a = m.depthWrite ? 0.3 : 0; if (m.alphaTest !== a) { m.alphaTest = a; m.needsUpdate = true; } };
   // przekroje na ścianach cięć: ten sam plaster co w płaskich przekrojach, z ziarnem w trybie Atlasu
   const [NX, NY, NZ] = O.wymiar, k = O.krok, x0 = O.poczatek[0] - k / 2, Wmm = (2 * NX - 1) * k;
   const yTop = O.poczatek[1] + (NY - 0.5) * k, zTop = O.poczatek[2] + (NZ - 0.5) * k, zBot = O.poczatek[2] - k / 2, yBot = O.poczatek[1] - k / 2;
@@ -1184,7 +1186,7 @@ export async function mozg3d(el) {
   // trybach, więc przejście z `od` do `miedzy` gasi resztę, a te zostają
   function luki() {
     if (lukiGrupa) { scene.remove(lukiGrupa); lukiGrupa.traverse((o) => { if (o.geometry) o.geometry.dispose(); }); lukiGrupa = null; }
-    const M = stan.miejsca, jedno = M.length === 1; partnerzyZaz = null;
+    const M = stan.miejsca, jedno = M.length === 1; partnerzyZaz = null; sciGlebia = false;
     if (stan.tryb !== 'polaczenia' || !M.length || !D) { wzrost.k = ''; return; }
     const g = new THREE.Group();
     // kropka mówi, gdzie leży miejsce z jednej parceli, i stoi w nim samym (do 2027-01-01 w środku parceli, więc dla trzonu jądra ogoniastego w jego głowie);
@@ -1217,9 +1219,10 @@ export async function mozg3d(el) {
     const g = new THREE.BufferGeometry(); for (const [k, v, i] of [['position', P, 3], ['aT', T, 1], ['aA', A, 1], ['aD', Z, 1]]) g.setAttribute(k, new THREE.BufferAttribute(v, i));
     g.boundingSphere = KULA; return g;
   }
+  const BLADE_MOC = 0.5;   // jego słowa, 2027-01-01: *they seem too faint, not going to be visible with the brain on*, przy 0.2; przy 0.65 blade zlewają się z pewnymi
   function wyrosnij(g, wiazki, M, co) {
     const C = D.cen, jedno = M.length === 1, a = new THREE.Vector3(), b = new THREE.Vector3(), m = new THREE.Vector3();
-    const PP = [], PT = [], PS = [], PC = [], wl = [], LUK = 32, tk = widok();
+    const PP = [], PT = [], PS = [], PC = [], wl = [], blade = [], LUK = 32, tk = widok();
     const luki = [];
     // barwa włókna: przy jednym miejscu w rysunku od ciepłej bieli do barwy sieci, w której leży drugi koniec, na tkance kość, na skanie jasna biel; przy
     // kilku barwa miejsca, a między dwoma od jednej do drugiej
@@ -1239,17 +1242,19 @@ export async function mozg3d(el) {
       lista.forEach(([p0, np], l) => {
         if (luk) luki.push({ L, od: p0, p: np, t: kiedy, a: alfa, luk: true });
         const z0 = (wst ? p0 : p0 + np - 1) * 3; ex += L[z0]; ey += L[z0 + 1]; ez += L[z0 + 2];
-        if (!luk) { const jas = 0.72 + ((l * 41 + r * 17) % 100) / 360; wl.push({ L, od: p0, p: np, a: alfa, t: (u) => kiedy(strona(u)), k: (x, c) => { const y = strona(x), u = para ? y : Math.min(1, Math.max(0, (y - 0.15) / 0.5)); c[0] = (k0.r + (k1.r - k0.r) * u) * jas; c[1] = (k0.g + (k1.g - k0.g) * u) * jas; c[2] = (k0.b + (k1.b - k0.b) * u) * jas; } }); }
+        if (!luk) { const jas = 0.72 + ((l * 41 + r * 17) % 100) / 360; (w.blada ? blade : wl).push({ L, od: p0, p: np, a: alfa, t: (u) => kiedy(strona(u)), k: (x, c) => { const y = strona(x), u = para ? y : Math.min(1, Math.max(0, (y - 0.15) / 0.5)); c[0] = (k0.r + (k1.r - k0.r) * u) * jas; c[1] = (k0.g + (k1.g - k0.g) * u) * jas; c[2] = (k0.b + (k1.b - k0.b) * u) * jas; } }); }
       });
-      if (M[pocz].kand.length === 1 && lista.length) { const n = lista.length; PP.push(ex / n, ey / n, ez / n); PT.push(dl + 1.5); PS.push(s); PC.push(k1.r, k1.g, k1.b); }
+      if (M[pocz].kand.length === 1 && lista.length && !w.blada) { const n = lista.length; PP.push(ex / n, ey / n, ez / n); PT.push(dl + 1.5); PS.push(s); PC.push(k1.r, k1.g, k1.b); }
       koniec = Math.max(koniec, dl + 2);
     });
     // włókno odsłonięte przez cięcie albo szkło ma światło i grubość; łuk bez włókien to kreskowana linia
     if (wl.length) { const rury = naPiksel(new THREE.Mesh(wstegi(THREE, wl), matWlokien('#ffffff', uT))); rury.renderOrder = -3; rury.frustumCulled = false; g.add(rury); }
+    // włókno bez potwierdzenia poza skanem prześwituje (`NIEPEWNE` w `wiazki.js`)
+    if (blade.length) { const mb = matWlokien('#ffffff', uT); mb.transparent = true; mb.blending = THREE.NormalBlending; mb.opacity = BLADE_MOC; sciGlebia = true; const b2 = naPiksel(new THREE.Mesh(wstegi(THREE, blade), mb)); b2.renderOrder = 2; b2.frustumCulled = false; g.add(b2); }
     if (luki.length) { const jasne = new THREE.LineSegments(odcinki(luki), staly('luk' + (tk ? 1 : 0), () => material(VL, FL, { uT, uO: { value: tk ? 0.42 : 1 } }, true))); jasne.frustumCulled = false; g.add(jasne); }
     // cień linii prześwituje przez korę; przez szkło widać same włókna, więc cień gaśnie razem z mózgiem, a przy dużym szkle nie powstaje wcale (`poziomSzkla`)
     const pelny = tk ? 0.1 : 0.24;
-    g.userData.cien = () => { g.userData.cien = null; const cien = new THREE.LineSegments(odcinki(wl.concat(luki)), staly('cien', () => material(VL, FL, { uT, uO: { value: pelny } }, false))); cien.userData.pelny = pelny; cien.frustumCulled = false; cien.renderOrder = 9; g.add(cien); };
+    g.userData.cien = () => { g.userData.cien = null; const cien = new THREE.LineSegments(odcinki(wl.concat(blade.map((x) => ({ ...x, a: x.a * BLADE_MOC })), luki)), staly('cien', () => material(VL, FL, { uT, uO: { value: pelny } }, false))); cien.userData.pelny = pelny; cien.frustumCulled = false; cien.renderOrder = 9; g.add(cien); };
     if (PP.length) {
       const gp = new THREE.BufferGeometry();
       gp.setAttribute('position', new THREE.Float32BufferAttribute(PP, 3));
@@ -1549,7 +1554,7 @@ export async function mozg3d(el) {
       if (!bryly.has(n)) bryly.set(n, bryla(n));
       g = bryly.get(n);
       // struktura pod korą z Połączeń leży w jednej półkuli, a bryła ma obie
-      if (g && (w.typ === 'parcela' || (w.str !== undefined && w.str !== 2))) { const px = g.getAttribute('position').array, z = g.index.array, t = [], prawa = w.typ === 'obszar' ? !!w.str : w.k >= 407, b = g; for (let i = 0; i < z.length; i += 3) if (px[z[i] * 3] > 0 === prawa) t.push(z[i], z[i + 1], z[i + 2]); g = new THREE.BufferGeometry(); g.setAttribute('position', b.getAttribute('position')); g.setAttribute('normal', b.getAttribute('normal')); g.setIndex(t); }
+      if (g && (w.typ === 'parcela' || (w.str !== undefined && w.str !== 2))) { const px = g.getAttribute('position').array, z = g.index.array, t = [], prawa = w.typ === 'obszar' ? !!w.str : !!stronaPar(w.k), b = g; for (let i = 0; i < z.length; i += 3) if (px[z[i] * 3] > 0 === prawa) t.push(z[i], z[i + 1], z[i + 2]); g = new THREE.BufferGeometry(); g.setAttribute('position', b.getAttribute('position')); g.setAttribute('normal', b.getAttribute('normal')); g.setIndex(t); }
     } else {
       if (w.typ === 'parcela' && !vpar) return null;
       const jest = new Uint8Array(nv), z = geo.index.array, t = [];

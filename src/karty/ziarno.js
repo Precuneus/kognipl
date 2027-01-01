@@ -14,7 +14,7 @@ const ZMIANA = 0.1; // część ziaren losowana na nowo w każdym takcie, więc 
 const TAKT = 100; // ms
 // sieć jest w miejscu, kiedy jej udział przekracza 1/7, jak u Yeo i in. 2014 (s:yeo2014-association-multi-network-sensorimotor-isolated)
 const PROG = 1 / 7;
-import { wczytajPolaczenia, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
+import { wczytajPolaczenia, dodajPrzedmurze, nrPod, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
 import { wiazkiMiejsc, rozloz } from './wiazki.js';
 import { raz, samAtlas, PARAMETRY } from './zgodnosc.js';
 import { BARWA_POSREDNIEJ } from './petla.js';
@@ -217,7 +217,7 @@ export async function ziarno() {
   // kawałek zakrętu, którego całość już stoi w polu, też tam jest (przegląd 2026-12-31: zakręt przedśrodkowy stał w polu jako „część 1” i „część 2”)
   const nrMiejsca = (w) => w.zListy || (w.typ === 'obszar' ? w.n : 0), obieStrony = (w) => (nrMiejsca(w) ? zestaw.find((q) => q.w.str === 2 && nrMiejsca(q.w) === nrMiejsca(w)) : null);   // obszar, który stoi po obu stronach, obejmuje swoją lewą i prawą
   const wZestawie = (w) => pozycje(w).length > 0 && pozycje(w).every((p) => !!obieStrony(p) || zestaw.some((q) => q.id === idPoz(p) || (kawalek(p) && !kawalek(q.w) && parceleW(q.w).includes(p.k))));
-  const cale = (w) => { if (!w || !kawalek(w) || w.k < 400 || !D) return w; const n = REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1; return n ? { typ: 'parcela', k: w.k, zListy: n, str: w.k < 407 ? 0 : 1 } : w; };
+  const cale = (w) => { if (!w || !kawalek(w) || w.k < 400 || !D) return w; const n = REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1; return n ? { typ: 'parcela', k: w.k, zListy: n, str: stronaPar(w.k) } : w; };
   const terazPudlo = () => JSON.stringify(mozg.__pudlo || null);
   const tnieSamo = (f) => {
     const przed = terazPudlo(), P = mozg.__pudlo, caly = !P || !Object.values(P.tnie).flat().some(Boolean);
@@ -289,7 +289,7 @@ export async function ziarno() {
   let D = null;
   const wybranaPar = () => (wybor && wybor.typ === 'parcela' ? wybor.k : -1);
   const sieciParceli = (k) => { const m = D && D.meta.parcele[k]; return m && m[2] ? OBJ.sieci[m[2] - 1][1] : []; };
-  const nazwaParceli = (k) => { const m = D && D.meta.parcele[k]; if (!m) return ''; return k >= 400 ? D.meta.pod[(k - 400) % 7] : OBJ.NAZWY[m[1]] || ''; };
+  const nazwaParceli = (k) => { const m = D && D.meta.parcele[k]; if (!m) return ''; return k >= 400 ? D.meta.pod[nrPod(k)] : OBJ.NAZWY[m[1]] || ''; };
   const BEZ_POLACZEN = 'Nie udało się wczytać połączeń. Odśwież stronę.';
   // na telefonie pole wybranych stoi pod zakładką, więc o włóknach, które idą dłużej niż chwilę, mówi napis na mózgu (student, 2027-01-01: widział sam hipokamp i nic
   // poza nim)
@@ -298,6 +298,7 @@ export async function ziarno() {
   function zPolaczeniami() {
     if (!POL_URL || !OBJ) return Promise.resolve(null);
     return wczytajPolaczenia(POL_URL).then((d) => {
+      dodajPrzedmurze(d, OBJ, OBJ.NAZWY, vol);
       if (!D) {
         D = d;
         for (const q of zestaw) { if (q.w.zListy && q.w.k < 0) q.w.k = parcelaObszaru(d, q.w.zListy, q.w.str); q.w = cale(q.w); q.id = idPoz(q.w); }
@@ -441,8 +442,8 @@ export async function ziarno() {
   // pole parceli najbliższe jej środka na siatce Atlasu (indeks pola, −1 bez pól); prawa półkula z kanału prawego, jak ją rysuje odbicie
   function punktParceli(k) {
     if (!D || !OBJ || k < 0) return -1;
-    const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
-    const v = k < 400 ? (k % 200) + 1 : 201 + (k - 400) % 7, ch = h ? D.R : D.L;
+    const [NX, NY, NZ] = OBJ.wymiar, NV = NX * NY * NZ, h = stronaPar(k);
+    const v = k < 400 ? (k % 200) + 1 : 201 + nrPod(k), ch = h ? D.R : D.L;
     let n = 0, sx = 0, sy = 0, sz = 0, best = -1, bd = Infinity;
     for (let i = 0; i < NV; i++) if (ch[i] === v) { const t = (i / NX) | 0; sx += i % NX; sz += t % NZ; sy += (t / NZ) | 0; n++; }
     if (!n) return -1;
@@ -462,7 +463,7 @@ export async function ziarno() {
   // parcela z adresu: przekroje przechodzą przez jej pole najbliższe środka, jak obszar z listy (przegląd 2026-12-06: otwarty adres
   // #polaczenie-… zostawiał przekroje na cięciach startowych)
   function doParceli(k) {
-    const i = punktParceli(k), h = k < 200 || (k >= 400 && k < 407) ? 0 : 1;
+    const i = punktParceli(k), h = stronaPar(k);
     if (i >= 0) przezPole(i, h, k >= 400);
     else if (D) tnieSamo(() => wpiszCiecia({ x: D.cen[k * 3], y: D.cen[k * 3 + 1], z: D.cen[k * 3 + 2] }));
   }
@@ -1023,7 +1024,7 @@ export async function ziarno() {
       // struktura pod korą: mówi, czego na obrazie brakuje, bo traktografia nie rozróżnia tam końca włókna od przejścia, a pusty mózg czytało się jak
       // brak połączeń (jego pytanie, 2026-12-31: *skorupa and jadro ogoniaste have no connections?*), i prowadzi do kart, które opisują resztę
       if (wybor.k >= 400) {
-        const nr = REG.findIndex((x) => x[0] === nazwaParceli(wybor.k)) + 1, moje = nr ? KARTY_OBSZARU[nr] || [] : [], ma = MA_WLOKNA.includes((wybor.k - 400) % 7), imie = wybor.zListy ? REG[wybor.zListy - 1][0] : nazwaParceli(wybor.k), slowa = SLOWA[imie];
+        const nr = REG.findIndex((x) => x[0] === nazwaParceli(wybor.k)) + 1, moje = nr ? KARTY_OBSZARU[nr] || [] : [], ma = MA_WLOKNA.includes(nrPod(wybor.k)), imie = wybor.zListy ? REG[wybor.zListy - 1][0] : nazwaParceli(wybor.k), slowa = SLOWA[imie];
         moje.forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push(x); });
         const PETLI = ['skorupa', 'gałka blada', 'gałka blada, część zewnętrzna', 'gałka blada, część wewnętrzna', 'wzgórze', 'jądro brzuszne boczne wzgórza'].includes(imie) ? link('/atlas/#droga-petla', 'narysowana pętla') : '';
         const kj = moje.find((x) => x[0] === 'Drogi jąder podstawy');
@@ -1082,7 +1083,7 @@ export async function ziarno() {
   const stronaWyboru = (w, t) => (w && w.typ === 'droga' ? '' : !w ? (t === 'sieci' || t === 'polaczenia' || t === 'drogi' ? STRONY.sieci : STRONY.obszary) : w.typ === 'parcela' ? '' : w.typ === 'plat' ? STRONY.platy || STRONY.obszary : w.typ === 'siec' ? (w.kody.length === 1 ? STRONY.siec[w.kody[0]] : '') : STRONY.obszar[w.n]) || '';
   const kartyWyboru = (w, t) => (w && w.typ === 'parcela' ? sieciParceli(w.k).map((n) => STRONY.siec[n]).filter(Boolean) : w && w.typ === 'siec' && w.kody.length > 1 ? w.kody.map((n) => STRONY.siec[n]).filter(Boolean) : [stronaWyboru(w, t)].filter(Boolean));
   // struktury pod korą, które mają włókna: ciało migdałowate, jądro ogoniaste, hipokamp, skorupa, wzgórze (`wlokna_pliki.py`)
-  const MA_WLOKNA = [1, 2, 3, 5, 6];
+  const MA_WLOKNA = [1, 2, 3, 5, 6, 7];
   const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) + (rysowana(w.d) || szkic(w.d) ? ' (rysunek)' : '') : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) + LITERA[(w.zListy ? w.str : stronaPar(w.k)) || 0] : REG[w.n - 1][0] + (tryb === 'polaczenia' && parceleW(w).length ? LITERA[regionW(w).str] : ''));
   const barwaPoz = (w) => (w.typ === 'siec' ? KOL[w.kody[0]] : w.typ === 'plat' ? PLAT_KOL[w.p] : w.typ === 'droga' && rysowana(w.d) ? ZLOTE : PIN_KOL.slice().sort((a, b) => zestaw.filter((q) => q.kolor === a).length - zestaw.filter((q) => q.kolor === b).length)[0]);
   // jedno miejsce, które jest też bieżącym wyborem, nosi złoto wyboru; przy kilku każde trzyma swoją barwę, bo inaczej *ta żółta* co chwilę byłaby inna
@@ -1158,7 +1159,7 @@ export async function ziarno() {
   }
   // Co leży na drugim końcu włókien zaznaczonego miejsca i które z nazwanych dróg się w nim kończą
   const laczy = ATLAS ? document.querySelector('.at-laczy') : null;
-  const cosPrzycisk = (id, nazwa) => '<button type="button" class="wk-chip" data-lacz="' + id + '">' + esc(nazwa) + '</button>';
+  const cosPrzycisk = (id, nazwa, blada) => '<button type="button" class="wk-chip' + (blada ? ' at-blada' : '') + '" data-lacz="' + id + '">' + esc(nazwa) + '</button>';
   const idKonca = (n, s, k) => { const i = REG.findIndex((x) => x[0] === n); return i < 0 ? 'p' + (k + 1) : ['o-', 'r-', 'b-'][s] + REG[i][4]; };
   function spis() {
     if (!laczy) return;
@@ -1181,9 +1182,9 @@ export async function ziarno() {
     if (laczone) {
       const gr = wlk.M.map((m, i) => {
         const q = wszystkieMiejsca().find((x) => x.id === m.id), po = new Map(); if (!q) return '';
-        wlk.wlasne[i].forEach((ile, e) => { const [j, a] = rozloz(e), n = j >= 400 ? nazwaParceli(j) : OBJ.NAZWY[a] || nazwaParceli(j), o = po.get(n) || { n, ile: 0, s: stronaPar(j), k: j }; o.ile += ile; po.set(n, o); });
+        wlk.wlasne[i].forEach((ile, e) => { const [j, a] = rozloz(e), n = j >= 400 ? nazwaParceli(j) : OBJ.NAZWY[a] || nazwaParceli(j), o = po.get(n) || { n, ile: 0, s: stronaPar(j), k: j, pewna: false }; o.ile += ile; if (wlk.pewniWlasni[i].has(e)) o.pewna = true; po.set(n, o); });
         const xs = [...po.values()].filter((o) => o.n).sort((a, b) => b.ile - a.ile).slice(0, 12); if (xs.length < 2) return '';
-        return '<div class="at-laczy-gr"><h3><i style="background:' + m.kolor + '"></i>' + esc(nazwaPoz(q.w)) + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk(idKonca(o.n, o.s, o.k), o.n)).join('') + '</div></div>';
+        return '<div class="at-laczy-gr"><h3><i style="background:' + m.kolor + '"></i>' + esc(nazwaPoz(q.w)) + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk(idKonca(o.n, o.s, o.k), o.n, !o.pewna)).join('') + '</div></div>';
       }).join('');
       if (gr) h += '<h2>Struktury na końcach włókien łączących wybrane miejsca</h2>' + gr;
     }
@@ -1192,18 +1193,18 @@ export async function ziarno() {
       // struktura, w której leży drugi koniec włókna, a nie ta, której parcela ma najwięcej; te same struktury półkuli liczą się razem, a płat i sieć, które
       // leżą po obu stronach, biorą obie półkule razem. Struktura stoi pod każdą siecią, w której leży co najmniej 15 % jej włókien, tak jak w wierszu obszaru;
       // wcześniej pod jedną, więc fioletowe włókna sieci domyślnej nie miały na liście swojej grupy (audyt, 2027-01-01)
-      const po = new Map(), strW = w.typ === 'siec' || w.typ === 'plat' ? 0 : (regionW(w) || { str: stronaPar(w.k) }).str, obie = w.typ === 'siec' || w.typ === 'plat' || strW === 2, moja = strW;
-      naKoncu.forEach((ile, e) => { const [j, a, y] = rozloz(e), n = j >= 400 ? nazwaParceli(j) : OBJ.NAZWY[a] || nazwaParceli(j), kl = n + (obie ? '' : '|' + stronaPar(j)), sieci = y && OBJ.sieci[y - 1] ? OBJ.sieci[y - 1][1] : [], o = po.get(kl) || { n, s: obie ? moja : stronaPar(j), ile: 0, k: j, naj: 0, sieci: new Map() }, sc = sieci[0] || (j >= 400 ? '' : '-'); o.ile += ile; o.sieci.set(sc, (o.sieci.get(sc) || 0) + ile); if (ile > o.naj) { o.naj = ile; o.k = j; } po.set(kl, o); });
+      const pewni = wlk.pewni[wlk.M.findIndex((m) => m.id === idPoz(w))], po = new Map(), strW = w.typ === 'siec' || w.typ === 'plat' ? 0 : (regionW(w) || { str: stronaPar(w.k) }).str, obie = w.typ === 'siec' || w.typ === 'plat' || strW === 2, moja = strW;
+      naKoncu.forEach((ile, e) => { const [j, a, y] = rozloz(e), n = j >= 400 ? nazwaParceli(j) : OBJ.NAZWY[a] || nazwaParceli(j), kl = n + (obie ? '' : '|' + stronaPar(j)), sieci = y && OBJ.sieci[y - 1] ? OBJ.sieci[y - 1][1] : [], o = po.get(kl) || { n, s: obie ? moja : stronaPar(j), ile: 0, k: j, naj: 0, sieci: new Map(), pewna: false }, sc = sieci[0] || (j >= 400 ? '' : '-'); o.ile += ile; if (pewni.has(e)) o.pewna = true; o.sieci.set(sc, (o.sieci.get(sc) || 0) + ile); if (ile > o.naj) { o.naj = ile; o.k = j; } po.set(kl, o); });
       const gr = new Map(); [...po.values()].filter((o) => o.n && !(w.typ === 'parcela' && o.n === (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) && o.s === moja)).filter((o, _, a) => o.ile >= 0.005 * a.reduce((s, x) => s + x.ile, 0)).sort((a, b) => b.ile - a.ile).forEach((o) => { const naj = Math.max(...o.sieci.values()); o.sieci.forEach((ile, sc) => { if (ile < 0.15 * o.ile && ile < naj) return; if (!gr.has(sc)) gr.set(sc, []); gr.get(sc).push({ ...o, tu: ile }); }); });
       gr.forEach((xs) => xs.sort((a, b) => b.tu - a.tu));
-      if (gr.size) h += '<h2>' + (kogo ? kogo + 'na drugim końcu włókien' : 'Na drugim końcu włókien') + '</h2>' + [...gr].map(([kod, xs]) => '<div class="at-laczy-gr"><h3>' + (kod && kod !== '-' ? '<i style="background:' + KOL[kod] + '"></i>' + esc(NAZWA[kod]) : xs.some((o) => o.k >= 400) ? 'pod korą' : '<i style="background:#efe6d4"></i>sieć skroniowo-ciemieniowa') + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk(idKonca(o.n, o.s, o.k), o.n + (o.s === moja ? '' : o.s ? ' P' : ' L'))).join('') + '</div></div>').join('');
+      if (gr.size) h += '<h2>' + (kogo ? kogo + 'na drugim końcu włókien' : 'Na drugim końcu włókien') + '</h2>' + [...gr].map(([kod, xs]) => '<div class="at-laczy-gr"><h3>' + (kod && kod !== '-' ? '<i style="background:' + KOL[kod] + '"></i>' + esc(NAZWA[kod]) : xs.some((o) => o.k >= 400) ? 'pod korą' : '<i style="background:#efe6d4"></i>sieć skroniowo-ciemieniowa') + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk(idKonca(o.n, o.s, o.k), o.n + (o.s === moja ? '' : o.s ? ' P' : ' L'), !o.pewna)).join('') + '</div></div>').join('');
     }
     const nr = laczone ? 0 : moje[0], drogi = !nr ? [] : drogiTu(w, nr, ks);
     // część struktury, jedno jądro wzgórza albo trzon hipokampa: drogi, które Atlas przypisuje całości, stoją pod jej nazwą, bo nie wiadomo, czy sięgają tej części
     const wCalosci = !nr || kawalek(w) || (drogi.length && rodzajMiejsca(nr) === 'kora') ? [] : LISTA_DROG.filter((d) => !drogi.includes(d)).map((d) => [d, d.gdzie.find((x) => { const q = REG.findIndex((y) => y[0] === x) + 1; return q && wyzej(nr, q); })]).filter(([d, x]) => x && (!przodkowie(nr).includes('wzgórze') || (DROGI_JADRA[REG[nr - 1][0]] || []).includes(d.kod)));
     if (drogi.length) h += '<h2>' + (kogo ? kogo + 'drogi, które tu sięgają' : 'Drogi, które tu sięgają') + '</h2><div class="wk-chips">' + drogi.map((d) => cosPrzycisk('d-' + d.kod, d.nazwa)).join('') + '</div>';
     if (wCalosci.length) h += '<h2>' + (kogo ? kogo + 'drogi' : 'Drogi') + ' całej struktury (' + esc([...new Set(wCalosci.map(([, x]) => x))].join(', ')) + ')</h2><div class="wk-chips">' + wCalosci.map(([d]) => cosPrzycisk('d-' + d.kod, d.nazwa)).join('') + '</div>';
-    if ((h || laczone || (w && w.typ === 'droga')) && w && ((w.typ === 'droga' && !rysowana(w.d) && !szkic(w.d) && !bryla(w.d)) || (w.typ !== 'droga' && tryb === 'polaczenia' && (laczone || (naKoncu && naKoncu.size) || drogi.concat(wCalosci.map(([d]) => d)).some((d) => !rysowana(d.kod) && !d.szkic && !d.bryla))))) h += '<p class="at-laczy-skad">Włókna komputer odtworzył z obrazów dyfuzyjnego MRI. Nie widać po nich, w którą stronę aktywność biegnie.' + (w.typ === 'parcela' && w.zListy && w.k >= 400 && MA_WLOKNA.includes((w.k - 400) % 7) && REG[w.zListy - 1][0] !== nazwaParceli(w.k) ? ' Część końców włókien jest niepewna, więc włókno, które w Atlasie kończy się tutaj, w mózgu może się kończyć obok.' : '') + '</p>';
+    if ((h || laczone || (w && w.typ === 'droga')) && w && ((w.typ === 'droga' && !rysowana(w.d) && !szkic(w.d) && !bryla(w.d)) || (w.typ !== 'droga' && tryb === 'polaczenia' && (laczone || (naKoncu && naKoncu.size) || drogi.concat(wCalosci.map(([d]) => d)).some((d) => !rysowana(d.kod) && !d.szkic && !d.bryla))))) h += '<p class="at-laczy-skad">Włókna komputer odtworzył z obrazów dyfuzyjnego MRI. Nie widać po nich, w którą stronę aktywność biegnie.' + (wlk && tryb === 'polaczenia' && w.typ !== 'droga' && wlk.wiazki.some((x) => x.blada) ? ' Blade włókna są niepewne, bo Atlas nie ma dla nich potwierdzenia poza skanem. Krótkich włókien Atlas tak nie sprawdza.' : '') + (w.typ === 'parcela' && w.zListy && w.k >= 400 && MA_WLOKNA.includes(nrPod(w.k)) && (nrPod(w.k) === 7 || REG[w.zListy - 1][0] !== nazwaParceli(w.k)) ? ' Część końców włókien jest niepewna, więc włókno, które w Atlasie kończy się tutaj, w mózgu może się kończyć obok.' : '') + '</p>';
     if (wybor && wybor.typ === 'droga' && szkic(wybor.d)) h += '<p class="at-laczy-skad">' + SZKICE[wybor.d].skad + '</p>';
     if (wybor && wybor.typ === 'droga' && bryla(wybor.d)) h += '<p class="at-laczy-skad">' + (wybor.d === 'om' ? 'Atlas pokazuje kształt tego pęczka. Jego włókna zobaczysz w drogach ' + link('/atlas/#droga-cst', 'korowo-rdzeniowej') + ', ' + link('/atlas/#droga-cbt', 'korowo-jądrowej') + ' i ' + link('/atlas/#droga-cptf', 'czołowo-mostowej') + '.' : bryla(wybor.d) === 'linia' ? 'Linia biegnie środkiem tego pęczka. Atlas nie pokazuje jego włókien.' : 'Atlas pokazuje kształt tego pęczka, ale nie pokazuje jego włókien.') + '</p>';
     laczy.innerHTML = h; laczy.hidden = !h;
@@ -1346,7 +1347,7 @@ export async function ziarno() {
     const toSamo = ['sn', 'van'].every((x) => M.some((q) => q.id === x));
     if (toSamo) t = 'Sieć istotności i sieć brzuszna uwagi zajmują na tej mapie to samo miejsce.';
     if (tryb === 'polaczenia' && co && zW.length && pary.ile >= 0 && pary.pokaz === co) {
-      const kim = pary.bez.map((id) => zW.find((q) => q.id === id)).filter(Boolean), sa = (q) => parcelaW(q.w) >= 400 && !MA_WLOKNA.includes((parcelaW(q.w) - 400) % 7), imiona = (xs) => xs.map((q) => nazwaPoz(q.w)).join(', ');
+      const kim = pary.bez.map((id) => zW.find((q) => q.id === id)).filter(Boolean), sa = (q) => parcelaW(q.w) >= 400 && !MA_WLOKNA.includes(nrPod(parcelaW(q.w))), imiona = (xs) => xs.map((q) => nazwaPoz(q.w)).join(', ');
       const glebokie = zW.every((q) => parcelaW(q.w) >= 400);
       if (co === 'miedzy' && !pary.ile) t = toSamo && zW.length === 2 ? t : glebokie && !(zW.length === 2 && wSobie(zW[0].w, zW[1].w)) ? 'Między tymi strukturami Atlas nie rysuje włókien, bo ich końce są niepewne.' : kim.every(sa) ? 'Atlas nie rysuje włókien tych miejsc, bo ich końce są niepewne.' : zW.length === 2 && wSobie(zW[0].w, zW[1].w) ? 'Jedno z tych miejsc leży w drugim, a włókien między nimi Atlas nie ma.' : 'Między tymi miejscami Atlas nie pokazuje włókien.';
       else if (co === 'miedzy' && wlk && wlk.samLuk) t = 'Między tymi miejscami Atlas nie pokazuje włókien. Przerywana linia oznacza połączenie z macierzy łączności, dla którego nie ma włókien.';
@@ -1585,7 +1586,7 @@ export async function ziarno() {
       if (sciezka === STRONY.sieci && (h === '#polaczenia' || mp)) {
         const k = mp ? Number(mp[1]) - 1 : -1;
         // sam adres #polaczenia był trybem z menu; zestaw z linku dalej otwiera się z włóknami
-        return { w: k >= 0 && k < 414 ? { typ: 'parcela', k } : null, t: k >= 0 || new URLSearchParams(location.search).get('razem') ? 'polaczenia' : 'obszary' };
+        return { w: k >= 0 && k < 416 ? { typ: 'parcela', k } : null, t: k >= 0 || new URLSearchParams(location.search).get('razem') ? 'polaczenia' : 'obszary' };
       }
       if (sciezka === STRONY.sieci && (ms || mo)) {
         if (ms) { const kody = ms[1].split('+').map((x) => x.toUpperCase()).filter((x) => WSZYSTKIE.includes(x)); if (kody.length) return { w: { typ: 'siec', kody }, t: 'sieci' }; }
@@ -1659,7 +1660,7 @@ export async function ziarno() {
     for (const id0 of (new URLSearchParams(location.search).get('razem') || '').split('.').filter(Boolean).slice(0, 24)) {
       const id = id0.replace(/!$/, '');
       const kod = id.toUpperCase(), n = /^[orb]-/.test(id) ? REG.findIndex((x) => x[4] === id.slice(2)) + 1 : 0, p = id.startsWith('l-') ? PLATY.find((x) => platAdres(x) === id.slice(2)) : '', k = /^p\d+$/.test(id) ? Number(id.slice(1)) - 1 : -1;
-      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? (id[0] === 'r' ? { typ: 'parcela', k: -1, zListy: n, str: 1 } : { typ: 'obszar', n, str: id[0] === 'b' ? 2 : 0 }) : p ? { typ: 'plat', p } : k >= 0 && k < 414 ? { typ: 'parcela', k } : null;
+      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? (id[0] === 'r' ? { typ: 'parcela', k: -1, zListy: n, str: 1 } : { typ: 'obszar', n, str: id[0] === 'b' ? 2 : 0 }) : p ? { typ: 'plat', p } : k >= 0 && k < 416 ? { typ: 'parcela', k } : null;
       if (w) { wstaw(w); if (id0 !== id) { const q = zestaw.find((x) => x.id === id); if (q) q.widac = false; } }
     }
     if (zestaw.some((q) => q.w.typ === 'parcela')) zPolaczeniami();

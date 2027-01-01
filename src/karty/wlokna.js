@@ -45,6 +45,8 @@ export function wstegi(THREE, wl) {
 const ZERO = { value: 0 };
 export function matWstegi(THREE, kolor, W, uCzas, uPx, uMoc = ZERO, uS = ZERO) {
   const m = new THREE.MeshStandardMaterial({ color: kolor, vertexColors: true, roughness: W.matowe, metalness: 0, side: THREE.DoubleSide }); m.forceSinglePass = true;
+  // bez mieszania barw, żeby włókno pewne i blade, które prześwituje, szły jednym programem karty graficznej: osobny powstawał dopiero pod palcem
+  m.blending = THREE.NoBlending;
   m.onBeforeCompile = (s) => {
     s.uniforms.uT = uCzas; s.uniforms.uR = { value: W.r }; s.uniforms.uSw = { value: W.swiatlo }; s.uniforms.uPx = uPx; s.uniforms.uMoc = uMoc; s.uniforms.uS = uS;
     s.vertexShader = 'attribute float aT; attribute float aS; attribute vec4 aK; varying float vS; uniform float uR; uniform float uPx; varying float vT; varying float vX; varying vec3 vBok; varying vec3 vKu;\n' + s.vertexShader.replace('#include <project_vertex>',

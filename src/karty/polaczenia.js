@@ -23,13 +23,14 @@ export function wczytajPolaczenia(url) {
     const cen10 = kopia16(NP * 3, Int16Array), ei = kopia16(ne, Uint16Array), ej = kopia16(ne, Uint16Array);
     const bajty = (n) => { const a = b.subarray(o, o + n); o += n; return a; };
     const ew = bajty(ne), L = bajty(NV), R = bajty(NV), wierz = bajty(nv), fc = bajty(NP * NP);
-    const cen = new Float32Array(NP * 3);
+    const cen = new Float32Array((NP + 2) * 3);
     for (let i = 0; i < NP * 3; i++) cen[i] = cen10[i] / 10;
     // partnerzy włókien każdej parceli: [indeks, siła 0..1]
     const wlokna = Array.from({ length: NP }, () => []);
     for (let e = 0; e < ne; e++) { const w = ew[e] / 255; wlokna[ei[e]].push([ej[e], w]); wlokna[ej[e]].push([ei[e], w]); }
     const sasiad = Array.from({ length: NP }, () => new Map());
     wlokna.forEach((xs, i) => xs.forEach(([j, w]) => sasiad[i].set(j, w)));
+    wlokna.push([], []); sasiad.push(new Map(), new Map());
     return { NV, nv, NP, cen, L, R, wierz, fc, wlokna, sasiad, meta };
   });
   return obietnica;
@@ -60,10 +61,10 @@ export function wczytajWlokna(url, k) {
 
 // włókna całego mózgu w jednym lekkim pliku, dla sieci i płatów: z każdej pary parcel od jednego do czterech włókien, więcej z silniejszej (jego słowa,
 // 2027-01-01: *rethink how the connections between and from works*; płat z plików swoich parcel to do 130 plików i 5 MB, a ten ma 0,6 MB). Pisze go
-// `wlokna_caly.py`. Wynik: pary { i, j, L, od, n, liczba, s }, włókna od i do j
+// `wlokna_caly.py`; z przedmurzem jest w `caly-2.bin`, a `caly.bin` zostaje dla strony otwartej na starszym skrypcie. Wynik: pary { i, j, L, od, n, liczba, s }, włókna od i do j
 let caly = null;
 export function wczytajCale(url) {
-  if (!caly) caly = gz(url.replace(/[^/]*$/, 'wlokna-3/caly.bin')).then((b) => {
+  if (!caly) caly = gz(url.replace(/[^/]*$/, 'wlokna-3/caly-2.bin')).then((b) => {
     const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), m = dv.getUint16(0, true), par = []; let o = 2, n = 0, naj = 1;
     for (let q = 0; q < m; q++, o += 7) { const ile = dv.getUint8(o + 4), liczba = dv.getUint16(o + 5, true); par.push([dv.getUint16(o, true), dv.getUint16(o + 2, true), n, ile, liczba]); n += ile; naj = Math.max(naj, liczba); }
     const { L, od } = czytajWlokna(b, o, n);
@@ -72,10 +73,24 @@ export function wczytajCale(url) {
   return caly;
 }
 // półkula parceli, 0 lewa i 1 prawa
-export const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) ? 0 : 1);
+// 414 i 415 to przedmurze, którego macierz nie zna, więc jego włókna przychodzą z samego traktogramu; pisze je `przedmurze.py` w potoku rysunków Atlasu
+export const PRZEDMURZE = 414;
+export const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) || k === PRZEDMURZE ? 0 : 1);
+export const nrPod = (k) => (k >= PRZEDMURZE ? 7 : (k - 400) % 7);
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
-export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h * 7 + v - 201);
+export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : v === 208 ? PRZEDMURZE + h : 400 + h * 7 + v - 201);
+
+// przedmurze dostaje w kanałach półkul własną wartość, a jego włókna stoją w plikach 414 i 415
+export function dodajPrzedmurze(D, O, NAZWY, vol) {
+  if (D.meta.pod.length > 7) return D;
+  const a = NAZWY.indexOf('przedmurze'), [NX, NY, NZ] = O.wymiar, [X0, Y0, Z0] = O.poczatek, NV = NX * NY * NZ, s = [0, 0, 0]; let n = 0;
+  const L = D.L.slice(), R = D.R.slice();
+  for (let i = 0; i < NV; i++) if (vol[2 * NV + i] === a) { L[i] = R[i] = 208; s[0] += X0 + (i % NX) * O.krok; s[1] += Y0 + Math.floor(i / (NX * NZ)) * O.krok; s[2] += Z0 + (Math.floor(i / NX) % NZ) * O.krok; n++; }
+  D.L = L; D.R = R; D.meta.pod.push('przedmurze');
+  for (const h of [0, 1]) { D.meta.parcele[PRZEDMURZE + h] = [h, a, 0]; D.cen.set([(h ? -1 : 1) * s[0] / n, s[1] / n, s[2] / n], (PRZEDMURZE + h) * 3); }
+  return D;
+}
 
 // plaster parcel: jak plaster objętości, z prawą półkulą z kanału prawego (Atlas rysuje prawą półkulę jako odbicie lewej, a parcele
 // prawej półkuli to parcele prawej półkuli w miejscach tego odbicia); wartość to indeks w macierzy + 1, 0 bez parceli
@@ -108,7 +123,7 @@ export const KREM = '#f6e7cf';
 export const BIALE = 'rgba(250,248,242,0.95)';
 
 // jak blisko aktywność dwóch parcel idzie razem, 0..1 na skali barwy: z (ujemne zero) od 0,08 do 0,58
-export const razem = (D, a, b) => { const z = (D.fc[a * D.NP + b] / 255) * D.meta.skala_razem; return Math.max(0, Math.min(1, (z - 0.08) / 0.5)); };
+export const razem = (D, a, b) => { if (a >= D.NP || b >= D.NP) return 0; const z = (D.fc[a * D.NP + b] / 255) * D.meta.skala_razem; return Math.max(0, Math.min(1, (z - 0.08) / 0.5)); };
 // to samo słowami we wskazaniu, na trzech stopniach skali barwy (przegląd 2026-12-06: klucz barw pod tytułem był legendą, a jasne i ciemne
 // plamy kory zostawały nieczytelne); poniżej najniższego stopnia nic
 export const razemSlowa = (D, a, b) => { const r = razem(D, a, b); return r >= 0.66 ? 'silna aktywność razem' : r >= 0.33 ? 'umiarkowana aktywność razem' : r >= 0.1 ? 'słaba aktywność razem' : ''; };

@@ -55,6 +55,7 @@ export const TYLKO_DROGI = ['jądro półleżące', 'gałka blada', 'gałka blad
 
 // jedno zdanie o miejscu, z którego Atlas nie ma czego narysować
 export const SLOWA = {
+  'przedmurze': 'U makaka niemal cała kora, poza pierwszorzędową korą wzrokową i polem 1 kory czuciowej, wysyła włókna do przedmurza.',   // [s:hou2026-claustrum-nearly-all-cortex]
   'ciało kolankowate przyśrodkowe': 'To stacja drogi słuchowej. Jej włókna biegną do kory słuchowej w zakręcie Heschla, ale skan ich nie pokazał.',   // [s:betts2022-auditory-pathway-relays]
   'jądro przyśrodkowo-grzbietowe wzgórza': 'Włókna między tym jądrem a korą przedczołową biegną w obie strony, ale na skanie prawie żadne się w nim nie kończy.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]
   'jądra przednie wzgórza': 'Przez te jądra ciała suteczkowate łączą się z zakrętem obręczy, ale skan nie pokazał tych włókien.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]

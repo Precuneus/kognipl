@@ -3,7 +3,12 @@
 // `od` to włókna, które z wybranego miejsca wychodzą, `miedzy` to te z nich, które kończą się w innym wybranym miejscu, więc `miedzy` zawsze zawiera się
 // w `od`. Wcześniej miejscem był tylko obszar, a włókna brał z całej swojej parceli: płat i sieć w polu nie liczyły się wcale, więc przy trzech miejscach
 // przycisk „między” był szary, a z trzonu jądra ogoniastego wychodziły włókna, z których cztery na pięć kończą się w jego głowie.
-import { wczytajWlokna, wczytajCale, stronaPar, indeks } from './polaczenia.js';
+import { wczytajWlokna, wczytajCale, stronaPar, indeks, PRZEDMURZE } from './polaczenia.js';
+import BLADE from './blade.json';
+// Pary parcel, dla których Atlas nie ma potwierdzenia poza skanem (jego słowa, 2027-01-01: *we can go with the fainter lines for the connections we are not sure*): włókno
+// między parcelami odległymi o co najmniej 60 mm, którego nie znają ani znaczniki u makaka przeniesione na mózg człowieka (Huang i in. 2026), ani sekcje ludzkich
+// mózgów, i włókno przez środek mózgu, które kończy się dalej niż 30 mm od miejsca naprzeciwko; spis pisze `niepewne.py` w potoku rysunków Atlasu
+const NIEPEWNE = new Set(BLADE), niepewna = (i, j) => i < 400 && j < 400 && NIEPEWNE.has(Math.min(i, j) * 400 + Math.max(i, j));
 
 // Koniec włókna to parcela, struktura i sieć w miejscu, w którym dotyka narysowanego mózgu, w jednej liczbie (`rozloz` ją rozkłada). Po lewej i pod korą to
 // najbliższe pole własnej parceli. Prawa półkula jest na rysunku odbiciem lewej, a jej włókna kończą się tam, gdzie kończą się naprawdę, więc jej kora
@@ -13,7 +18,7 @@ KROKI.sort((a, b) => a[3] - b[3]);
 const zloz = (p, a, y) => (p * 256 + a) * 32 + y;
 export const rozloz = (e) => [Math.floor(e / 8192), Math.floor(e / 32) % 256, e % 32];
 function koniec(D, O, vol, k, x, y, z) {
-  const [NX, NY, NZ] = O.wymiar, [X0, Y0, Z0] = O.poczatek, kr = O.krok, str = stronaPar(k), ch = str ? D.R : D.L, v = k < 400 ? (k % 200) + 1 : 201 + (k - 400) % 7, NV = NX * NY * NZ, czyjekolwiek = k < 400 && str === 1;
+  const [NX, NY, NZ] = O.wymiar, [X0, Y0, Z0] = O.poczatek, kr = O.krok, str = stronaPar(k), ch = str ? D.R : D.L, v = k < 400 ? (k % 200) + 1 : k >= PRZEDMURZE ? 208 : 201 + (k - 400) % 7, NV = NX * NY * NZ, czyjekolwiek = k < 400 && str === 1;
   const xi = Math.round((-Math.abs(x) - X0) / kr), yi = Math.round((y - Y0) / kr), zi = Math.round((z - Z0) / kr);
   for (const [a, b, c, d] of KROKI) {
     if (d > 16) break;
@@ -46,26 +51,28 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
     for (const w of cale) { if (!stronaPar(w.i) && !stronaPar(w.j)) continue; const [a, b] = konce(D, O, vol, w.i, w.j, w); for (let l = 0; l < w.n; l++) { policzKoniec(w.i, a[l]); policzKoniec(w.j, b[l]); } }
     ile.forEach(([t, n], k) => { if (t > 1 && t >= 0.08 * n) K.add(k); });
   }
-  const pliki = await Promise.all([...K].map((k) => wczytajWlokna(url, k).then((W) => [k, W])));
-  const W = new Map(pliki), byly = new Map(), wynik = [], partnerzy = M.map(() => new Map()), wlasne = M.map(() => new Map()), ile = M.map(() => 0);
+  const zPrzedmurzem = [0, 1].map((h) => ([...K].some((k) => k < 400 && stronaPar(k) === h) && !K.has(PRZEDMURZE + h) ? wczytajWlokna(url, PRZEDMURZE + h) : null)), pliki = await Promise.all([...K].map((k) => wczytajWlokna(url, k).then((W) => [k, W])));
+  const W = new Map(pliki), byly = new Map(), wynik = [], partnerzy = M.map(() => new Map()), pewni = M.map(() => new Set()), pewniWlasni = M.map(() => new Set()), wlasne = M.map(() => new Map()), ile = M.map(() => 0);
   const gdzie = (e) => { let g = byly.get(e); if (!g) { const x = rozloz(e); g = []; M.forEach((m, i) => { if (m.jest(...x)) g.push(i); }); byly.set(e, g); } return g; };
   // miejsce w miejscu, zakręt w swoim płacie: koniec nosi barwę mniejszego z nich
   const mniejsze = (xs) => xs.reduce((p, i) => (p < 0 || M[i].rozmiar < M[p].rozmiar ? i : p), -1);
   // jedna para parcel, włókna od i do j; te same dwa końce w tych samych miejscach to włókno wewnątrz nich, więc nie jest ich połączeniem
   const zAnatomia = (xs, drugi) => (xs.some((x) => M[x].drugi) ? xs.filter((x) => !M[x].drugi || M[x].drugi(...rozloz(drugi))) : xs);
   const para = (i, j, w, a, b, s, liczba) => {
-    const gr = new Map();
+    const gr = new Map(), blada = niepewna(i, j);
     for (let l = 0; l < a.length; l++) {
       const p = zAnatomia(gdzie(a[l]), b[l]); let q = zAnatomia(gdzie(b[l]), a[l]); if (!p.length && !q.length) continue;
       const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x));
       // miejsce po obu stronach ma też włókna między swoimi półkulami: oba końce leżą w nim, ale po dwóch stronach; „między” mówi o różnych miejscach, więc je pomija
       if (!tu.length && !tam.length) { const wSobie = pokaz === 'miedzy' || stronaPar(i) === stronaPar(j) ? [] : p.filter((x) => M[x].obie); if (!wSobie.length) continue; tu.push(...wSobie); q = []; }   // nowa lista, bo `gdzie` oddaje tę samą przy każdym pytaniu
+      if (w && !blada) { for (const x of tu) pewni[x].add(b[l]); for (const x of tam) pewni[x].add(a[l]); }
       if (w) { for (const x of tu) partnerzy[x].set(b[l], (partnerzy[x].get(b[l]) || 0) + liczba / a.length); for (const x of tam) partnerzy[x].set(a[l], (partnerzy[x].get(a[l]) || 0) + liczba / a.length); }
       const laczy = (tu.length && q.length) || (tam.length && p.length);
+      if (w && laczy && !blada) { for (const x of p) pewniWlasni[x].add(a[l]); for (const x of q) pewniWlasni[x].add(b[l]); }
       if (w && laczy) { for (const x of p) wlasne[x].set(a[l], (wlasne[x].get(a[l]) || 0) + liczba / a.length); for (const x of q) wlasne[x].set(b[l], (wlasne[x].get(b[l]) || 0) + liczba / a.length); }
       if (pokaz === 'miedzy' && !laczy) continue;
       const wstecz = !p.length, e1 = mniejsze(tu.length ? tu : p), e2 = mniejsze(tam.length ? tam : q), pocz = wstecz ? e2 : e1, kon = laczy ? e2 : -1, kl = pocz + ',' + kon;
-      if (!gr.has(kl)) gr.set(kl, { L: w && w.L, wl: [], wstecz, pocz, kon, a: wstecz ? j : i, partner: wstecz ? i : j, s, luk: !w, ma: new Set(), sieci: new Map(), liczba });
+      if (!gr.has(kl)) gr.set(kl, { L: w && w.L, wl: [], wstecz, pocz, kon, a: wstecz ? j : i, partner: wstecz ? i : j, s, luk: !w, blada, ma: new Set(), sieci: new Map(), liczba });
       const g = gr.get(kl); (laczy ? p.concat(q) : tu.concat(tam)).forEach((x) => g.ma.add(x)); { const y = (wstecz ? a[l] : b[l]) % 32; g.sieci.set(y, (g.sieci.get(y) || 0) + 1); } g.wl.push(w ? [w.od[l], w.od[l + 1] - w.od[l]] : null);
     }
     for (const g of gr.values()) { g.siec = [...g.sieci].sort((x, y) => y[1] - x[1])[0][0]; g.male = [...g.ma].some((x) => !M[x].duze); if (g.luk && !g.male) continue; g.ma.forEach((x) => ile[x]++); wynik.push(g); }
@@ -76,10 +83,15 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   const sila = (k, j, liczba) => { const [w, n] = miara(k); return D.sasiad[k].has(j) ? D.sasiad[k].get(j) / w : Math.log1p(liczba || 1) / n; };
   const srodekParceli = (k) => zloz(k, D.meta.parcele[k][1], D.meta.parcele[k][2] || 0);
   for (const [k, X] of W) {
-    for (const [j, w] of X) { if (K.has(j) && j < k) continue; const [a, b] = konce(D, O, vol, k, j, w), n = X.liczba.get(j) || 1; para(k, j, w, a, b, K.has(j) ? Math.max(sila(k, j, n), sila(j, k, n)) : sila(k, j, n), n); }
+    for (const [j, w] of X) { if (K.has(j) && j < k && k < PRZEDMURZE) continue; const [a, b] = konce(D, O, vol, k, j, w), n = X.liczba.get(j) || 1; para(k, j, w, a, b, K.has(j) ? Math.max(sila(k, j, n), sila(j, k, n)) : sila(k, j, n), n); }
     // para kory, którą łączy macierz, a traktogram nie: przerywany łuk od środka do środka; ze strukturą pod korą bez łuku, bo macierz łączy tam to samo, co
     // traktografia myli (drugi przegląd 2026-12-06: łuki gałki bladej biegły do kory ruchowej)
     if (k < 400) for (const [j] of D.wlokna[k]) if (j < 400 && !X.has(j) && !(K.has(j) && j < k)) para(k, j, null, [srodekParceli(k)], [srodekParceli(j)], sila(k, j), 0);
+  }
+  // przedmurza nie ma w plikach kory, więc miejsce w korze pyta o nie plik przedmurza swojej półkuli; siła pary jak u każdego partnera spoza macierzy
+  for (const h of [0, 1]) {
+    const X = await zPrzedmurzem[h]; if (!X) continue;
+    for (const k of K) { const w = k < 400 && stronaPar(k) === h && X.get(k); if (!w) continue; const [a, b] = konce(D, O, vol, PRZEDMURZE + h, k, w), n = X.liczba.get(k) || 1; para(PRZEDMURZE + h, k, w, a, b, Math.log1p(n) / miara(k)[1], n); }
   }
   if (cale) for (const w of cale) if (!K.has(w.i) && !K.has(w.j)) { const [a, b] = konce(D, O, vol, w.i, w.j, w); para(w.i, w.j, w, a, b, w.s, w.liczba); }
   // ile włókien z wiązki: te, które łączą dwa wybrane miejsca, stoją w obu trybach tak samo gęsto; reszta tym rzadziej, im więcej miejsc i parceli, bo inaczej
@@ -108,7 +120,7 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   const przytnij = (xs, sufit) => { const razem = xs.reduce((n, g) => n + g.ile, 0); for (const g of xs) { if (razem > sufit) g.ile = Math.max(1, Math.round(g.ile * sufit / razem)); g.wl.length = g.ile; } };
   przytnij(zost.filter((g) => g.kon >= 0), palec ? 1000 : 2400); przytnij(zost.filter((g) => g.kon < 0), palec ? (jedno ? 1500 : 600) : jedno ? 3600 : 1400);
   // same przerywane łuki: macierz podaje połączenie, a traktogram nie ma dla niego ani jednego włókna
-  return { wiazki: zost, ile, partnerzy, wlasne, samLuk: zost.length > 0 && zost.every((g) => g.luk) };
+  return { wiazki: zost, ile, partnerzy, pewni, pewniWlasni, wlasne, samLuk: zost.length > 0 && zost.every((g) => g.luk) };
 }
 
 // ten sam zestaw miejsc liczy się raz, choć biorą go i mózg w 3D, i przekroje z listą pod mózgiem
