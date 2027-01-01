@@ -41,7 +41,7 @@ const KLUCZOWE = ['zakręt czołowy górny', 'zakręt czołowy środkowy', 'zakr
   'ciało modzelowate', 'jądro ogoniaste', 'wzgórze', 'skorupa', 'gałka blada', 'przedmurze', 'ciało migdałowate', 'hipokamp', 'komora boczna',
   'komora trzecia', 'okolica suteczkowata podwzgórza', 'pasmo wzrokowe', 'sklepienie', 'śródmózgowie', 'podwzgórze', 'istota biała przodomózgowia'];
 // jądra z podręcznika, częste mimo braku kart
-const CZESTE = ['jądra podstawy', 'istota czarna', 'istota czarna, część zbita', 'istota czarna, część siatkowata', 'pole brzuszne nakrywki', 'jądro półleżące',
+const CZESTE = ['zakręt czołowy górny, część tylna', 'wodociąg mózgu', 'komora czwarta', 'jądra podstawy', 'istota czarna', 'istota czarna, część zbita', 'istota czarna, część siatkowata', 'pole brzuszne nakrywki', 'jądro półleżące',
   'jądro niskowzgórzowe', 'móżdżek', 'jądra przednie wzgórza', 'jądro przyśrodkowo-grzbietowe wzgórza', 'poduszka wzgórza', 'jądro brzuszne boczne wzgórza',
   'jądro brzuszne tylno-boczne wzgórza', 'jądro brzuszne tylno-przyśrodkowe wzgórza', 'ciało kolankowate boczne', 'ciało kolankowate przyśrodkowe',
   'jądro podstawno-boczne ciała migdałowatego', 'jądra środkowe ciała migdałowatego'];
@@ -55,17 +55,21 @@ export const PLATY = ['płat czołowy', 'płat ciemieniowy', 'płat skroniowy', 
 export const PLAT_KOL = { 'płat czołowy': '#4f86c9', 'płat ciemieniowy': '#c9a43a', 'płat skroniowy': '#4f9e52', 'płat potyliczny': '#c4506f', 'płat limbiczny': '#8762c4', 'płat wyspowy': '#a8743c' };
 // struktury bez płata w układach, które nazywa ontologia Allena; część grupy idzie za swoją grupą
 const POD_KORA = [
+  // pierwsze po płatach, blisko hipokampa: stało w 56. wierszu i nikt go nie znajdował (jego pytanie, 2027-01-01: *cialo migdalowate which is "hidden"?*)
+  ['ciało migdałowate i podstawa przodomózgowia', ['ciało migdałowate', 'rozszerzone ciało migdałowate', 'podstawa przodomózgowia', 'jądra przegrody', 'jądro łożyskowe prążka krańcowego']],
   ['jądra podstawy', ['jądra podstawy', 'jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'gałka blada', 'gałka blada brzuszna', 'jądro półleżące', 'przedmurze', 'jądro niskowzgórzowe']],
   ['międzymózgowie', ['wzgórze', 'podwzgórze']],
-  ['ciało migdałowate i podstawa przodomózgowia', ['ciało migdałowate', 'rozszerzone ciało migdałowate', 'podstawa przodomózgowia', 'jądra przegrody', 'jądro łożyskowe prążka krańcowego']],
-  ['istota biała', ['istota biała przodomózgowia', 'ciało modzelowate', 'spoidło przednie', 'sklepienie', 'pęczek suteczkowo-wzgórzowy', 'pasmo wzrokowe', 'promienistość wzrokowa', 'istota biała tyłomózgowia']],
-  ['komory', ['komora boczna', 'komora trzecia', 'komora czwarta', 'kanał środkowy rdzenia przedłużonego']],
-  ['pień mózgu', ['śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki', 'konar środkowy móżdżku', 'konar dolny móżdżku']],
+  ['pień mózgu', ['śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki']],
   // móżdżek jako całość, grupa Allena (CB), z częściami za nią; trzy konary móżdżku razem w pniu, gdzie Allen stawia górny przy śródmózgowiu
   // (przegląd 2026-11-11: nie było jednej odpowiedzi na pytanie o sieci móżdżku, a konary stały w dwóch grupach)
   ['móżdżek', ['móżdżek', 'robak móżdżku', 'część przyrobakowa móżdżku', 'część boczna półkuli móżdżku', 'jądra głębokie móżdżku']],
-  ['węchomózgowie i kora bezziarnista', ['opuszka węchowa', 'jądro węchowe przednie', 'kora gruszkowata', 'pasmo węchowe', 'kora wyspowa bezziarnista czołowa', 'kora wyspowa bezziarnista skroniowa', 'próg wyspy']],
+  ['węchomózgowie i kora bezziarnista', ['opuszka węchowa', 'jądro węchowe przednie', 'kora gruszkowata', 'kora wyspowa bezziarnista czołowa', 'kora wyspowa bezziarnista skroniowa', 'próg wyspy']],
+  // komory to przestrzenie z płynem, punkty orientacyjne, więc stoją na końcu, z wodociągiem, którym się łączą
+  ['komory', ['komora boczna', 'komora trzecia', 'wodociąg mózgu', 'komora czwarta', 'kanał środkowy rdzenia przedłużonego']],
 ];
+// Istota biała jest w Drogach, a nie na liście Obszarów (jego *ok*, 2027-01-01): pięć pęczków stało w obu trybach pod jedną nazwą i z dwoma obrazami. Adresy
+// tych struktur działają dalej, bo karta Istota szara i istota biała otwiera jedną z nich, a na mózgu można je wskazać
+const istotaBiala = (i) => i <= O.obszary.length && O.obszary[i - 1][2] === 'biala';
 // Szukanie obszaru (jego słowo, 2026-11-11: *add the search*): obok polskiej nazwy obszar znajduje się po nazwie angielskiej i po
 // skrócie, którego używają podręczniki i karty (OFC, ACC, Broca, Heschl, V1 jak na kartach: klinek, zakręt językowaty, biegun potyliczny)
 export const ALIASY = {
@@ -85,11 +89,13 @@ export const ALIASY = {
   'ciało suteczkowate': ['mammillary body', 'corpus mamillare', 'ciała suteczkowate'],
   'kora okołooczodołowa': ['OFC', 'orbitofrontal cortex', 'kora oczodołowo-czołowa', 'kora przedczołowa'],
   'zakręt czołowy górny': ['superior frontal gyrus', 'SFG', 'kora przedczołowa w przedniej części'],
-  'zakręt czołowy środkowy': ['middle frontal gyrus', 'MFG', 'kora przedczołowa w przedniej części'],
+  'zakręt czołowy górny, część tylna': ['dodatkowe pole ruchowe', 'SMA', 'pre-SMA', 'supplementary motor area', 'kora przedruchowa', 'premotor cortex'],
+  'zakręt czołowy górny, część przednia': ['kora przedczołowa', 'prefrontal cortex'],
+  'zakręt czołowy środkowy': ['middle frontal gyrus', 'MFG', 'kora przedczołowa w przedniej części', 'grzbietowo-boczna kora przedczołowa', 'DLPFC', 'dorsolateral prefrontal cortex'],
   'zakręt czołowy dolny': ['inferior frontal gyrus', 'IFG', 'kora przedczołowa'],
   'zakręt czołowy dolny, część trójkątna': ['pars triangularis', 'Broca', 'ośrodek Broki'],
   'zakręt czołowy dolny, część wieczkowa': ['pars opercularis', 'Broca', 'ośrodek Broki'],
-  'zakręt przedśrodkowy': ['precentral gyrus', 'M1', 'kora ruchowa pierwszorzędowa'],
+  'zakręt przedśrodkowy': ['precentral gyrus', 'M1', 'kora ruchowa pierwszorzędowa', 'kora motoryczna', 'primary motor cortex'],
   'zakręt prosty': ['gyrus rectus', 'kora przedczołowa'],
   'biegun czołowy': ['frontal pole', 'kora przedczołowa'],
   'płacik okołośrodkowy, część przednia': ['paracentral lobule'],
@@ -120,6 +126,10 @@ export const ALIASY = {
   'zakręt obręczy, część tylna': ['posterior cingulate', 'PCC'],
   'hipokamp': ['hippocampus', 'formacja hipokampa'],
   'zakręt przyhipokampowy': ['parahippocampal gyrus', 'PHG'],
+  // Allen dzieli tu zakręty, a nie pola, więc kora śródwęchowa nie ma swojego wpisu (jego pytanie, 2027-01-01: *there is no kora śródwęchowa in the atlas?*)
+  'zakręt przyhipokampowy, część przednia': ['kora śródwęchowa', 'entorhinal cortex', 'EC'],
+  'zakręt otaczający': ['kora śródwęchowa', 'entorhinal cortex', 'ambient gyrus'],
+  'zakręt okołowęchowy': ['kora okołowęchowa', 'perirhinal cortex'],
   'wyspa': ['insula', 'kora wyspy'],
   'ciało migdałowate': ['amygdala'],
   'wzgórze': ['thalamus'],
@@ -169,9 +179,10 @@ export function listaObszarow(REG, karty) {
   const numery = REG.map((_, j) => j + 1);
   const gdzie = (i) => { const [n, , plat] = REG[i - 1]; return plat || (POD_KORA.find(([, xs]) => xs.includes(n)) || ['inne pod korą'])[0]; };
   const grupy = new Map([...PLATY, ...POD_KORA.map(([g]) => g), 'inne pod korą'].map((g) => [g, []]));
-  numery.filter((i) => !JAK[i]).forEach((i) => grupy.get(gdzie(i)).push(i));
+  const osobno = (i) => REG[i - 1][0] === 'wodociąg mózgu';   // Allen kładzie go w śródmózgowiu, a to część komór
+  numery.filter((i) => (!JAK[i] || osobno(i)) && !istotaBiala(i)).forEach((i) => grupy.get(gdzie(i)).push(i));
   // część stoi za swoją grupą, a jej części za nią
-  const zCzesciami = (i) => [i, ...numery.filter((j) => JAK[j] === i).sort(porzadek).flatMap(zCzesciami)];
+  const zCzesciami = (i) => [i, ...numery.filter((j) => JAK[j] === i && !osobno(j) && !istotaBiala(j)).sort(porzadek).flatMap(zCzesciami)];
   // obszar częsty (jego słowa, 2026-11-16: *group the regions on the list... from the common in the section at the top... and the secondary
   // obscure regions in a block below*): jeden z 40 obszarów rysunków, obszar z kartą albo z kartami, które w nim leżą, albo jądro
   // z podręcznika (CZESTE); reszta schodzi do bloku pod nim, w tych samych grupach, część z nazwą swojej grupy

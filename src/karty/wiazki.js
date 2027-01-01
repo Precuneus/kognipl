@@ -105,7 +105,8 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   // obu trybach stało ich tyle samo
   const przytnij = (xs, sufit) => { const razem = xs.reduce((n, g) => n + g.ile, 0); for (const g of xs) { if (razem > sufit) g.ile = Math.max(1, Math.round(g.ile * sufit / razem)); g.wl.length = g.ile; } };
   przytnij(zost.filter((g) => g.kon >= 0), palec ? 1000 : 2400); przytnij(zost.filter((g) => g.kon < 0), palec ? (jedno ? 1500 : 600) : jedno ? 3600 : 1400);
-  return { wiazki: zost, ile, partnerzy, wlasne };
+  // same przerywane łuki: macierz podaje połączenie, a traktogram nie ma dla niego ani jednego włókna
+  return { wiazki: zost, ile, partnerzy, wlasne, samLuk: zost.length > 0 && zost.every((g) => g.luk) };
 }
 
 // ten sam zestaw miejsc liczy się raz, choć biorą go i mózg w 3D, i przekroje z listą pod mózgiem

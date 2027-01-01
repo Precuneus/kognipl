@@ -15,9 +15,12 @@ import { ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy, obje
 import { szybkiPromien } from './promien.js';
 import { wnetrze } from './wnetrze.js';
 import { wczytajDroge, droga, wDrodze, nazwaDrogi, rysowana, szkic, jednokierunkowa } from './drogi.js';
+import { SZKICE } from './szkice.js';
+import { podzielObjetosc, czesc } from './podzial.js';
 import { PRZYSTANKI, ZRODLA, BARWA_POSREDNIEJ, BARWA_WSPOLNA, TRASY, ZWYKLE } from './petla.js';
 import { wstegi, matWstegi } from './wlokna.js';
 import { podpisy } from './podpisy.js';
+import { podpisySzkicu } from './podpisy-szkicu.js';
 import { stronaZaznaczenia, nazwyPlatow } from './atlas-widok.js';
 import { wiazkiMiejsc, rozloz } from './wiazki.js';
 import { wczytajPolaczenia, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
@@ -122,6 +125,7 @@ export async function mozg3d(el) {
   let vol, pow;
   try { [vol, pow] = await Promise.all([raz(O.url), gz(el.dataset.powierzchnia)]); } catch (e) { brak3d(el, 'Nie udało się wczytać danych Atlasu. Odśwież stronę.'); return; }
 
+  podzielObjetosc(vol, O);
   const dv = new DataView(pow.buffer);
   const nv0 = dv.getUint32(0, true), nf = dv.getUint32(4, true);
   let o = 8;
@@ -170,6 +174,7 @@ export async function mozg3d(el) {
     yeo.set(z.y, b); allen.set(z.a, b); bliskoW.set(z.b, b - nv0); wlasc.fill(z.stan, b, b + z.n);
     for (let i = 0; i < z.n * 3; i++) pos[b * 3 + i] = z.p[i] / 10;
   }
+  for (let i = 0; i < nv; i++) allen[i] = czesc(allen[i], pos[i * 3 + 1]);
 
   const scena = el.querySelector('.at-3d-scena');
   const scene = new THREE.Scene();
@@ -235,6 +240,9 @@ export async function mozg3d(el) {
       D = d; vpar = new Int16Array(nv);
       for (let i = 0; i < nv; i++) vpar[i] = indeks(D.wierz[i < nv0 ? i : bliskoW[i - nv0]], pos[i * 3] < 0 ? 0 : 1);
       wszystko();
+      // miejsce z adresu czekało na parcele, więc dopiero teraz wiadomo, z której strony je oglądać (audyt, 2027-01-01: prawy zakręt otwierał się za mózgiem);
+      // adres z kamerą nadawcy trzyma jego kąt
+      if (!KAT0 && !ruszyl && stan.tryb === 'polaczenia') kuWyborowi(true);
     }).catch(() => {});
   }
   // pudło cięć: na każdej osi mózg zostaje między dwiema gałkami; płaszczyzna zostawia punkty, których odległość jest nieujemna
@@ -864,10 +872,10 @@ export async function mozg3d(el) {
   }
 
   let czeka = 0;
-  let nazwyP = null, podpisyP = null;
+  let nazwyP = null, podpisyP = null, podpisyS = null;
   // ściany liczą się tuż przed rysowaniem, w tej samej klatce, więc szyba i jej obraz ruszają się razem
   let licaCzeka = false;
-  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; if (licaCzeka) { licaCzeka = false; lica(false); } tloDali(); srodek.rysuj(widok(), mgla, P); renderer.render(scene, camera); if (nazwyP) nazwyP(); if (podpisyP) podpisyP(); }); };
+  const rysuj = () => { if (czeka) return; czeka = requestAnimationFrame(() => { czeka = 0; if (licaCzeka) { licaCzeka = false; lica(false); } tloDali(); srodek.rysuj(widok(), mgla, P); renderer.render(scene, camera); if (nazwyP) nazwyP(); if (podpisyP) podpisyP(); if (podpisyS) podpisyS(); }); };
   // widok startowy mieści mózg w ramce: odległość kamery liczona z szerokości i wysokości ramki, póki czytelnik nie ruszył mózgu
   let ruszony = false, tObrot = 0;
   controls.addEventListener('start', () => { ruszony = true; clearTimeout(tObrot); });
@@ -1029,7 +1037,7 @@ export async function mozg3d(el) {
     const kl = nowe.length ? nowe.map(([w]) => klucz(w)).join('+') + '|' + korIdx.indexOf(geo.index) + (vpar ? 'v' : '') + (stan.tryb === 'drogi' ? widok() : '') : '';
     if (kl !== wybraneKl) {
       zdejmijCalosc(); wybraneKl = kl;
-      nowe.forEach(([w, kolor], i) => { const f = forma(w); if (!f) return; if (!wybrane) { wybrane = new THREE.Group(); scene.add(wybrane); } const m = siatkaFormy(f, kolor); przepusc(m, w); m.renderOrder = -2 + i * 0.01; wybrane.add(m); });
+      nowe.forEach(([w, kolor], i) => { const f = forma(w); if (!f) return; if (!wybrane) { wybrane = new THREE.Group(); scene.add(wybrane); } const m = siatkaFormy(f, kolor); m.renderOrder = (przepusc(m, w) || -2) + i * 0.01; wybrane.add(m); });
     }
     poziomSzkla();
   }
@@ -1080,6 +1088,7 @@ export async function mozg3d(el) {
     if (lukiGrupa && lukiGrupa.userData.cien && o > 0.3) lukiGrupa.userData.cien();
     if (lukiGrupa) lukiGrupa.children.forEach((c) => { if (c.userData.pelny) { c.material.uniforms.uO.value = c.userData.pelny * o * o; c.visible = o > 0.3; } if (c.renderOrder === 0 || c.renderOrder === 8) c.renderOrder = o < 1 ? 8 : 0; });
     for (const id in lico) { szkloSciany(lico[id].m.material); lico[id].m.renderOrder = o < 1 ? 1 : 0; lico[id].r.renderOrder = o < 1 ? 25 : 5; }
+    for (const p of piny) if (p.m.userData.zWloknami) p.m.visible = p.widac && o < 1;
     cienie();
   }
   // zestaw odsłania się sam: pierwsze dołożone miejsce rozjaśnia pełny mózg, bo pod korą nie byłoby go widać
@@ -1381,14 +1390,18 @@ export async function mozg3d(el) {
   // droga: cienkie włókna w jednej siatce. Rosną z obu końców ku środkowi, bo dyfuzja nie mówi, w którą stronę biegnie aktywność
   const rurki = new Map(), wzrostDrog = new Map();
   let klatkaDrog = 0;
+  const nrReg = (x) => REG.findIndex((q) => q[0] === x) + 1;
   function rurkiDrogi(kod) {
     if (rurki.has(kod)) return rurki.get(kod);
     const D0 = droga(kod); if (!D0) return null;
+    if (D0.bryla) { const n = nrReg(D0.bryla); if (!bryly.has(n)) bryly.set(n, bryla(n)); rurki.set(kod, bryly.get(n)); return bryly.get(n); }
     if (rysowana(kod)) { const g = rurkiPetli(kod); rurki.set(kod, g); return g; }
     // pierwsza połowa pliku pokazuje cały pęczek w obu półkulach, więc telefon bierze ją samą
     // droga, która przewodzi w jedną stronę, rośnie od swojego początku, inne z obu końców, bo dyfuzja nie mówi, w którą stronę biegnie aktywność
     const { n, L, od } = D0, wl = [], kier = jednokierunkowa(kod);
-    for (let i = 0; i < (PALEC ? n / 2 : n); i++) { const op = ((i * 73) % 100) / 400, jas = 0.7 + ((i * 41) % 100) / 330; wl.push({ L, od: od[i], p: od[i + 1] - od[i], s: kier ? ((i * 37) % 100) / 12 : 0, t: kier ? (u) => u + op : (u) => Math.min(u, 1 - u) * 2 + op, k: (u, c) => { c[0] = c[1] = c[2] = jas; } }); }
+    // koniec włókna, który wystaje ponad powierzchnię narysowanego mózgu, odpada do pierwszego punktu w środku, nie dalej niż pięć punktów, czyli 8 mm
+    const wMozgu = (q) => { const c = [Math.round((-Math.abs(L[q * 3]) - O.poczatek[0]) / O.krok), Math.round((L[q * 3 + 1] - O.poczatek[1]) / O.krok), Math.round((L[q * 3 + 2] - O.poczatek[2]) / O.krok)], f = 2 * NX * NY * NZ, a = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < NX && y < NY && z < NZ && vol[f + (y * NZ + z) * NX + x]; return a(c[0], c[1], c[2]) && a(c[0] - 1, c[1], c[2]) && a(c[0], c[1] - 1, c[2]) && a(c[0], c[1] + 1, c[2]) && a(c[0], c[1], c[2] + 1); };
+    for (let i = 0; i < (PALEC ? n / 2 : n); i++) { let p0 = od[i], p1 = od[i + 1] - 1; if (!szkic(kod) && n > 60) { for (let q = 0; q < 5 && p1 - p0 > 8 && !wMozgu(p0); q++) p0++; for (let q = 0; q < 5 && p1 - p0 > 8 && !wMozgu(p1); q++) p1--; } const op = ((i * 73) % 100) / 400, jas = 0.7 + ((i * 41) % 100) / 330; wl.push({ L, od: p0, p: p1 - p0 + 1, s: kier ? ((i * 37) % 100) / 12 : 0, t: kier ? (u) => u + op : (u) => Math.min(u, 1 - u) * 2 + op, k: (u, c) => { c[0] = c[1] = c[2] = jas; } }); }
     const g = wstegi(THREE, wl);
     rurki.set(kod, g); return g;
   }
@@ -1427,17 +1440,22 @@ export async function mozg3d(el) {
   // przystanki pod korą świecą razem z pętlą, przezroczyste, więc linia przechodzi przez nie na oczach; jądro, które jest mniej aktywne, przygasa
   let przystG = null, plynie = 0, tPlyn = 0;
   const ciala = [], znaki = [], petla = { trasa: '', krok: -1, t: 0 };
-  // rysunek dróg ciała migdałowatego ma przy sobie ciało migdałowate, podwzgórze i jądro łożyskowe, bo bez nich linie zaczynały się i kończyły w pustym miejscu
-  const PRZY_SZKICU = ['ciało migdałowate', 'podwzgórze', 'jądro łożyskowe prążka krańcowego'].map((x) => REG.findIndex((q) => q[0] === x) + 1), szkicC = new Map();
+  // rysunek ma przy sobie struktury, które łączy, bo bez nich linie zaczynały się i kończyły w pustym miejscu, a włókna ciała modzelowatego jego lity łuk,
+  // bo z boku nie widać na nich mostu między półkulami (student, 2027-01-01)
+  const PRZY_DRODZE = { ...Object.fromEntries(Object.entries(SZKICE).map(([k, s]) => [k, s.obok])), cc: [['ciało modzelowate', 0.5]] }, cialaObok = new Map();
   function cialoSzkicu() {
-    const tak = (stan.tryb === 'drogi' && szkic(stan.droga) && !stan.zestaw.some((q) => q.w.typ === 'droga' && q.w.d === stan.droga && !q.widac)) || stan.zestaw.some((q) => q.widac && q.w.typ === 'droga' && szkic(q.w.d));
-    for (const n of PRZY_SZKICU) {
-      if (tak && !szkicC.has(n)) {
-        if (!bryly.has(n)) bryly.set(n, bryla(n)); const b = bryly.get(n); if (!b) continue;
-        const q = new THREE.Mesh(b, new THREE.MeshStandardMaterial({ color: '#d9cdb8', roughness: 0.6, metalness: 0, emissive: '#d9cdb8', emissiveIntensity: 0.3, transparent: true, opacity: n === PRZY_SZKICU[0] ? 0.45 : 0.26, depthWrite: false })); q.renderOrder = 3; scene.add(q); szkicC.set(n, q);
+    const wZ = (k) => stan.zestaw.find((q) => q.w.typ === 'droga' && q.w.d === k);
+    for (const [kod, xs] of Object.entries(PRZY_DRODZE)) {
+      const z = wZ(kod), tak = z ? z.widac : stan.tryb === 'drogi' && stan.droga === kod;
+      for (const [nazwa, moc] of xs) {
+        const n = nrReg(nazwa), kl = kod + n;
+        if (tak && !cialaObok.has(kl)) {
+          if (!bryly.has(n)) bryly.set(n, bryla(n)); const pol = (SZKICE[kod] || {}).strona && forma({ typ: 'obszar', n, str: 0, gleb: true }), b = pol ? pol.g : bryly.get(n); if (!b) continue;
+          const q = new THREE.Mesh(b, new THREE.MeshStandardMaterial({ color: '#d9cdb8', roughness: 0.6, metalness: 0, emissive: '#d9cdb8', emissiveIntensity: 0.3, transparent: true, opacity: moc, depthWrite: false })); q.renderOrder = 3; scene.add(q); cialaObok.set(kl, q);
+        }
+        // struktura, którą ktoś wybrał, stoi już w swojej barwie
+        if (cialaObok.has(kl)) cialaObok.get(kl).visible = tak && !stan.zestaw.some((q) => q.widac && (q.w.n === n || q.w.zListy === n));
       }
-      // struktura, którą ktoś wybrał, stoi już w swojej barwie
-      if (szkicC.has(n)) szkicC.get(n).visible = tak && !stan.zestaw.some((q) => q.widac && (q.w.n === n || q.w.zListy === n));
     }
   }
   function przystanki() {
@@ -1519,35 +1537,40 @@ export async function mozg3d(el) {
     if (w.typ === 'droga') {
       const g = rurkiDrogi(w.d);
       if (!g) wczytajDroge(w.d, O).then(() => { if (stan.droga === w.d || stan.zestaw.some((q) => q.w.d === w.d)) wszystko(); }).catch(() => {});
-      return g ? { g, n: 0, droga: w.d } : null;
+      const D0 = droga(w.d); return !g ? null : D0 && D0.bryla ? { g, n: nrReg(D0.bryla) } : { g, n: 0, droga: w.d };
     }
     const st = Math.max(0, korIdx.indexOf(geo.index)), kl = w.typ + (w.kody ? w.kody[0] : w.ks ? w.ks.join('.') : w.p || (w.n ? w.n + '/' + (w.str ?? '') : w.k)) + '|' + st;
     if (formy.has(kl)) return formy.get(kl);
-    // obszar kory w Połączeniach to powłoka jego powierzchni, a struktura pod korą bryła, obie po jednej stronie
-    const powloka = w.typ === 'obszar' && w.str !== undefined && !w.gleb;
-    let g = null, n = w.typ === 'obszar' && !powloka ? w.n : 0;
+    // obszar przy włóknach to ta sama bryła, co w Obszarach, tylko po jednej stronie; do 2027-01-01 kora stała wtedy jako cienka powłoka i znikała (`przepusc`)
+    let g = null, n = w.typ === 'obszar' ? w.n : 0;
     if (w.typ === 'parcela' && w.k >= 400) n = REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1;
     if (n) {
       if (!bryly.has(n)) bryly.set(n, bryla(n));
       g = bryly.get(n);
       // struktura pod korą z Połączeń leży w jednej półkuli, a bryła ma obie
       if (g && (w.typ === 'parcela' || w.str !== undefined)) { const px = g.getAttribute('position').array, z = g.index.array, t = [], prawa = w.typ === 'obszar' ? !!w.str : w.k >= 407, b = g; for (let i = 0; i < z.length; i += 3) if (px[z[i] * 3] > 0 === prawa) t.push(z[i], z[i + 1], z[i + 2]); g = new THREE.BufferGeometry(); g.setAttribute('position', b.getAttribute('position')); g.setAttribute('normal', b.getAttribute('normal')); g.setIndex(t); }
-    } else if (w.typ !== 'obszar' || powloka) {
+    } else {
       if (w.typ === 'parcela' && !vpar) return null;
       const jest = new Uint8Array(nv), z = geo.index.array, t = [];
-      for (let i = 0; i < nv; i++) jest[i] = (powloka ? (pos[i * 3] > 0) === !!w.str && wprost(A2R[allen[i]], w.n) : w.typ === 'siec' ? yeo[i] && FAM[yeo[i] - 1].includes(w.kody[0]) : w.typ === 'plat' ? platPola(allen[i]) === w.p : w.ks ? w.ks.includes(vpar[i]) : vpar[i] === w.k) ? 1 : 0;
+      for (let i = 0; i < nv; i++) jest[i] = (w.typ === 'siec' ? yeo[i] && FAM[yeo[i] - 1].includes(w.kody[0]) : w.typ === 'plat' ? platPola(allen[i]) === w.p : w.ks ? w.ks.includes(vpar[i]) : vpar[i] === w.k) ? 1 : 0;
       for (let i = 0; i < z.length; i += 3) if (jest[z[i]] && jest[z[i + 1]] && jest[z[i + 2]]) t.push(z[i], z[i + 1], z[i + 2]);
       if (t.length) { g = new THREE.BufferGeometry(); g.setAttribute('position', geo.getAttribute('position')); g.setAttribute('normal', geo.getAttribute('normal')); g.setIndex(new THREE.Uint32BufferAttribute(t, 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, -18, 8), 130); }
     }
     const f = g ? { g, n } : null; formy.set(kl, f); return f;
   }
   const siatkaFormy = (f, kolor) => { const m = f.droga ? naPiksel(new THREE.Mesh(f.g, matDrogi(f.droga, kolor))) : new THREE.Mesh(f.g, new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.5, metalness: 0, emissive: kolor, emissiveIntensity: 0.1, side: f.n ? THREE.FrontSide : THREE.DoubleSide })); m.layers.enable(1); if (f.droga) { m.userData.droga = f.droga; rosnaDrogi(); if (rysowana(f.droga)) m.add(przezSzklo(f.g, m.material)); } return m; };
-  // w Połączeniach miejsce przepuszcza włókna, które się w nim kończą: pełny zakręt zasłaniał je wszystkie
+  // Przy włóknach wybrane miejsca stoją dalej, w swojej barwie i przezroczyste, więc widać i miejsce, i włókna, które się w nim kończą (jego słowa, 2027-01-01:
+  // *we should have the regions still shown, now only the polaczenia are visible*; wcześniej powłoka o kryciu 0,3 malowana przed ścianą cięcia, więc ściana ją
+  // zasłaniała). Miejsce maluje się po ścianach i włóknach, a przed szkłem kory. Dziecko bez barwy kładzie najpierw samą głębię, inaczej fałdy bryły prześwitują
+  // przez siebie i robią plamy. Pełny mózg maluje miejsce na swojej powierzchni, więc bryła wtedy znika (`poziomSzkla`)
+  const samaGlebia = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
   function przepusc(m, w) {
-    if (stan.tryb !== 'polaczenia' || w.typ === 'droga') return;
-    // jądro pod korą zostaje pełne, bo jest małe i leży tam, gdzie włókna się kończą; zakręt to cienka powłoka nad nimi
-    if ((w.typ === 'parcela' && w.k >= 400) || w.gleb) return;
-    m.material.transparent = true; m.material.opacity = w.typ === 'parcela' || w.typ === 'obszar' ? 0.3 : 0.45; m.material.depthWrite = false; m.layers.disable(1);
+    if (stan.tryb !== 'polaczenia' || w.typ === 'droga') return 0;
+    // jądro pod korą zostaje pełne, bo jest małe i leży tam, gdzie włókna się kończą
+    if ((w.typ === 'parcela' && w.k >= 400) || w.gleb) return 0;
+    m.material.transparent = true; m.material.opacity = w.typ === 'obszar' ? 0.52 : 0.45; m.layers.disable(1); m.userData.zWloknami = true;
+    const q = new THREE.Mesh(m.geometry, samaGlebia); q.renderOrder = 8.9; m.add(q);
+    return 9;
   }
   function zestawNaScenie() {
     for (const p of piny) { scene.remove(p.m); if (p.cien) scene.remove(p.cien); }
@@ -1555,9 +1578,9 @@ export async function mozg3d(el) {
     stan.zestaw.forEach((q, i) => {
       const f = forma(q.w); if (!f) return;
       const m = siatkaFormy(f, q.kolor); m.visible = q.widac;
-      przepusc(m, q.w); m.renderOrder = -1 + i * 0.01; if (f.n && q.w.typ === 'obszar' && q.w.str === undefined) m.userData.n = f.n;
+      m.renderOrder = (przepusc(m, q.w) || -1) + i * 0.01; if (f.n && q.w.typ === 'obszar' && q.w.str === undefined) m.userData.n = f.n;
       let cien = null;
-      if (f.n) { cien = new THREE.Mesh(f.g, new THREE.MeshBasicMaterial({ color: q.kolor, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false })); cien.renderOrder = 10; scene.add(cien); }
+      if (f.n && !m.userData.zWloknami) { cien = new THREE.Mesh(f.g, new THREE.MeshBasicMaterial({ color: q.kolor, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false })); cien.renderOrder = 10; scene.add(cien); }
       scene.add(m); piny.push({ id: q.id, n: m.userData.n || 0, m, cien, widac: q.widac });
     });
     cienie();
@@ -1887,7 +1910,10 @@ export async function mozg3d(el) {
   if (siatka.__pudlo) sprawdzKadr(siatka.__pudlo.tnie);
   wymiar(); osie();
   strona = stronaZaznaczenia({ pos, nrm, ile: nv0, start: kierunek });
-  podpisyP = podpisy({ el, scena, camera, przystanki: PRZYSTANKI, zrodla: ZRODLA, pola: () => { const g = el.closest('.at-glowny'), rb = el.getBoundingClientRect(); if (!g || getComputedStyle(g.querySelector('.at-ciecia')).position !== 'absolute') return []; return ['.at-przypiete', '.at-ciecia', '.at-kol'].map((q) => g.querySelector(q)).filter((e) => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map((e) => { const r = e.getBoundingClientRect(); return [r.left - rb.left, r.top - rb.top, r.right - rb.left, r.bottom - rb.top]; }); }, ramka: () => { const [g, , d] = pas(); if (g) return [g, 6, d, 6]; const [pg, pr, pd, pl] = pole(); return [pg, Math.min(pr, 60), pd, pl - 12]; }, kierunki: () => el.classList.contains('at-3d-gotowy') && !el.closest('.at-bez-ui'), petla: petlaWidac, teraz: () => petla });
+  const miejsceNaPodpisy = { pola: () => { const g = el.closest('.at-glowny'), rb = el.getBoundingClientRect(); if (!g || getComputedStyle(g.querySelector('.at-ciecia')).position !== 'absolute') return []; return ['.at-przypiete', '.at-ciecia', '.at-kol'].map((q) => g.querySelector(q)).filter((e) => e && e.offsetWidth && getComputedStyle(e).visibility !== 'hidden').map((e) => { const r = e.getBoundingClientRect(); return [r.left - rb.left, r.top - rb.top, r.right - rb.left, r.bottom - rb.top]; }); }, ramka: () => { const [g, , d] = pas(); if (g) return [g, 6, d, 6]; const [pg, pr, pd, pl] = pole(); return [pg, Math.min(pr, 60), pd, pl - 12]; } };
+  podpisyP = podpisy({ el, scena, camera, przystanki: PRZYSTANKI, zrodla: ZRODLA, ...miejsceNaPodpisy, kierunki: () => el.classList.contains('at-3d-gotowy') && !el.closest('.at-bez-ui'), petla: petlaWidac, teraz: () => petla });
+  // rysunek bieżący albo ostatni z pola; przy dwóch naraz nazwy obu leżałyby na sobie
+  podpisyS = podpisySzkicu({ el, scena, camera, ...miejsceNaPodpisy, ktory: () => (el.closest('.at-bez-ui') ? '' : [...stan.zestaw.filter((q) => q.widac && q.w.typ === 'droga').map((q) => q.w.d), stan.tryb === 'drogi' ? stan.droga : ''].filter((k) => k && szkic(k)).pop() || '') });
   nazwyP = nazwyPlatow({ el, scena, camera, kora, pos, nrm, ile: nv0, plat: (i) => platPola(allen[i]), PLATY: Object.keys(PLAT_KOL),
     widoczne: () => stan.tryb === 'platy' && !stan.plat && !widok() && !['x', 'y', 'z'].some((os) => P.tnie[os][0] || P.tnie[os][1]) });
   wszystko();
