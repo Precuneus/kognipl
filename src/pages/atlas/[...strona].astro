@@ -157,8 +157,9 @@ const opis = glowna || !k ? 'Atlas mózgu 3D online na kogni.pl. Obracasz mózg,
           <div class="at-ciecia" role="group" aria-label="Cięcia i widok">
             {/* zamek widoku nad suwakami (jego słowa, 2026-12-31: *we need a button for locking the view, maybe above the sliders? so that choosing
                 a different area from the list will not change the slice*; od 2026-12-12 wyłącznik *stały widok* w rzędzie, od 2026-12-30 za ⋯):
-                zamknięty, wybór z listy zapala miejsce, a cięcia, przekroje i kamera zostają */}
-            <button type="button" class="at-staly" role="switch" aria-checked="false" aria-label="Zablokuj widok przy wyborze z listy"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-kabl" d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6"/></svg><span>zablokuj widok</span><span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
+                zamknięty, wybór z listy zapala miejsce, a cięcia, przekroje i kamera zostają. Od początku zamknięty (jego słowa, 2027-01-01: *make the
+                default view blocked*) */}
+            <button type="button" class="at-staly" role="switch" aria-checked="true" aria-label="Zablokuj widok przy wyborze z listy"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="at-kabl" d="M5 7V5a3 3 0 0 1 6 0v2"/><rect x="3.2" y="7" width="9.6" height="6.6" rx="1.6"/></svg><span>zablokuj widok</span><span class="at-wl-tor" aria-hidden="true"></span><span class="at-podpis" aria-hidden="true"></span></button>
             {/* szklany mózg (jego słowa, 2026-12-31: *we need an option to make a brain glossy? transparent? so that we can adjust how transparent the
                 brain is, and the selected structure / network will remain visible. so we could see only the structure when needed*) */}
             <label class="at-szklo"><span aria-hidden="true">przezroczysty</span><span aria-hidden="true">pełny</span><input type="range" min="0" max="100" value="50" step="1" aria-label="Przezroczystość mózgu" /></label>
