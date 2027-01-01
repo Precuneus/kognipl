@@ -11,7 +11,8 @@ sieci:
 - kod: DAN
   powód: 'U wszystkich 12 osób ze ślepowidzeniem w badaniu Ajiny i współpracowników droga z ciała kolankowatego bocznego do obszaru MT+, omijająca V1, była zachowana (Ajina i in. 2015)<!--[s:ajina2015-v1-damage-residual-vision]-->, a MT+ należy do rdzenia sieci grzbietowej uwagi (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- siec-vis.svg
 materiały:
 - tytuł: 'Uddin, Yeo i Spreng 2019: Towards a universal taxonomy of macro-scale functional human brain networks'
   url: https://doi.org/10.1007/s10548-019-00744-6
@@ -50,6 +51,8 @@ rekordy:
 stan: gotowa
 ---
 Sieć wzrokowa (ang. visual network) to kora [[Płaty mózgu|płata potylicznego]], czyli pierwszorzędowa kora wzrokowa (ang. primary visual cortex, V1) i otaczająca ją dalsza kora wzrokowa (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-on-core-occipital]-->. W spoczynku, kiedy leżysz w skanerze, aktywność tych obszarów rośnie i spada razem (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Do V1 [[Bioinformacja|bioinformacja]] z siatkówki dociera przez ciało kolankowate boczne wzgórza (ang. lateral geniculate nucleus) (Chapelle 2025)<!--[s:chapelle2025-rgc-lgn-v1]-->, a według Uddin, Yeo i Sprenga samo ciało kolankowate prawdopodobnie należy do tej sieci.
+
+![[siec-vis.svg]]
 
 W podziale kory 1000 dorosłych na siedem [[Sieci wielkoskalowe|sieci wielkoskalowych]] według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, sieć wzrokowa razem z [[Sieć czuciowo-ruchowa|czuciowo-ruchową]] obejmuje korę zmysłową i ruchową, połączoną głównie lokalnie, w sumie 35% powierzchni kory (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]--><!--[s:yeo2011-sensory-motor-35-percent]-->. Na [[Gradient główny kory|głównym gradiencie kory]] (ang. principal gradient), osi porządkującej obszary kory według ich wzorców łączności funkcjonalnej, obie zajmują koniec najdalszy od [[Sieć domyślna|sieci domyślnej]] (Margulies i in. 2016)<!--[s:margulies2016-principal-gradient-abstraction]--><!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->. W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci wzrokowej to „Widzę”.
 

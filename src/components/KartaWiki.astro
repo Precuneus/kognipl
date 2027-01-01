@@ -16,6 +16,7 @@ import Dopamina from './Dopamina.astro';
 import Siatka from './Siatka.astro';
 import Zraszacz from './Zraszacz.astro';
 import Kreska from './Kreska.astro';
+import Siec3D from './Siec3D.astro';
 interface Props { k: any }
 const { k } = Astro.props;
 const ink = INK[k.kol], base = BASE[k.kol];
@@ -236,7 +237,74 @@ const DYMKI: Record<string, Record<string, string[]>> = {
     'zła trasa': ['zła trasa', 'Prowadzi do pustej miseczki. Pająki, które ją wybrały, porzucały objazd częściej niż pozostałe.<!--[s:tarsitano1997-portia-detour-lure-out-of-view]-->'],
   },
 };
-const unmark = (t) => String(t || '').replace(/<!--\[s:[^\]]*\]-->/g, '');
+// Ryciny otwierające ośmiu kart sieci, jeden kształt dla wszystkich (jego słowa, 2026-12-30: *lets make the networks figures, same shape, for
+// everything*, i 2027-01-01: *the networks - yes, we want this*). Tu stoją ich teksty, a rysuje je `siec3d.js`. Trzy zdania każdej: gdzie i kiedy,
+// od środka, po uszkodzeniu, każde z karty tej sieci. Dymki jak w DYMKI.
+const WZ = ['wzgórze', 'Skupisko jąder w środku mózgu.'];
+const dod = (t: string) => ' <span class="s3-dod">' + t + '</span>';
+const podpisSieci = (strefa: string, zr: string) => 'Mózg obrócisz, przeciągając go. Obszary pochodzą z <a href="/atlas/">Atlasu</a>, a włókna kory z traktogramu dTOR-985 (Elias i in. 2024)<!--[o:elias2024_dtor985]-->. ' + strefa + 'Rola w cudzysłowie pochodzi z <a href="/wiki/sieci-wielkoskalowe/">modelu ośmiu sieci</a>, który czeka na sprawdzenie. Uszkodzenie i pozostałe włókna są narysowane schematycznie. Źródła: ' + zr + '.';
+const STREFA = 'Światło biegnie z kory do prążkowia i ze wzgórza do kory, jak w obwodach opisanych u naczelnych (Alexander, DeLong i Strick 1986)<!--[s:alexander1986-motor-loop-through-vlo]--><!--[s:alexander1986-prefrontal-loop-through-va-md]-->. Między obszarami kory biegnie w obie strony, bo traktogram nie pokazuje kierunku. Miejsca sieci w prążkowiu są przybliżone, według łączności funkcjonalnej (Choi, Yeo i Buckner 2012)<!--[s:choi2012-seven-network-striatal-zones]-->. ';
+
+const SIECI_RYC: Record<string, { kod: string; rola: string; pytanie: string; zdania: string[]; podpis: string; dymki: Record<string, string[]> }> = {
+  'siec-dmn': { kod: 'DMN', rola: 'Ja, przeszłość i przyszłość, inni ludzie', pytanie: 'Kiedy sieć domyślna jest aktywna?',
+    zdania: [
+      '<b>Sieć domyślna</b> jest aktywna między innymi wtedy, gdy wspominasz, wyobrażasz sobie przyszłość albo myślisz o innych ludziach.<!--[s:spreng2009-core-network-memory-prospection-navigation]-->' + dod('Obszary tej sieci, także hipokamp, łączą się ze sobą, z jądrem ogoniastym i ze wzgórzem.'),
+      'Od środka ta aktywność to wczorajsza rozmowa z bratem, którą przypominasz sobie w autobusie, i słowa, które powiesz mu jutro.',
+      'Po obustronnym uszkodzeniu hipokampa wyobrażone sceny czterech z pięciu badanych rozpadały się na fragmenty.<!--[s:hassabis2007-amnesics-imagine-fragmented-scenes]-->'],
+    podpis: podpisSieci(STREFA, 'Spreng, Mar i Kim 2009; Uddin, Yeo i Spreng 2019<!--[s:uddin2019-mfpn-core-and-limbic]-->; Hassabis i in. 2007'),
+    dymki: { k: ['przyśrodkowa kora przedczołowa', 'Kora za czołem, na ścianie między półkulami.'], s: ['jądro ogoniaste', 'Część prążkowia. Jego wewnętrzna ściana łączy się z siecią domyślną.<!--[s:choi2012-default-medial-caudate-wall]-->', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['hipokamp', 'Leży w głębi płata skroniowego. Należy do jednej z podsieci sieci domyślnej.<!--[s:andrewshanna2010-core-and-two-subsystems]-->', '/wiki/hipokamp/'] } },
+  'siec-sn': { kod: 'SN', rola: 'Coś zagraża schematowi ciała', pytanie: 'Kiedy sieć istotności jest aktywna?',
+    zdania: [
+      '<b>Sieć istotności</b> jest aktywna, kiedy wyodrębniasz to, co ważne, na przykład bicie własnego serca.<!--[s:uddin2019-mcin-core-salience]--><!--[s:critchley2004-heartbeat-right-anterior-insula]-->' + dod('Obszary tej sieci łączą się ze sobą, ze skorupą i ze wzgórzem.'),
+      'Od środka ta aktywność to serce, które po biegu wciąż wali, i strach, z którym szukasz palcami tętna.',
+      'Po udarze czołowo-wyspowym badani śledzili bicie własnego serca gorzej niż osoby zdrowe.<!--[s:garciacordero2016-bvftd-accuracy-overestimate]-->'],
+    podpis: podpisSieci(STREFA, 'Uddin, Yeo i Spreng 2019; Critchley i in. 2004; García-Cordero i in. 2016'),
+    dymki: { k: ['przednia wyspa', 'Kora schowana w głębi bruzdy bocznej.'], s: ['skorupa', 'Część prążkowia. Zaznaczony jest jej tył, po wewnętrznej stronie.', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['ciało migdałowate i podwzgórze', 'Jądro środkowe ciała migdałowatego i podwzgórze należą do sieci istotności.<!--[s:uddin2019-mcin-core-salience]-->'] } },
+  'siec-lim': { kod: 'LIM', rola: 'Coś mnie przyciąga albo odpycha', pytanie: 'Kiedy sieć limbiczna jest aktywna?',
+    zdania: [
+      '<b>Sieć limbiczna</b> jest aktywna, kiedy coś przyciąga Cię albo odpycha.' + dod('Obszary tej sieci łączą się ze sobą, z jądrem półleżącym i ze wzgórzem.'),
+      'Od środka ta aktywność to ciastko na półce, które rano przyciąga Cię od progu, a po obiedzie już prawie wcale.',
+      'Po usunięciu kory okołooczodołowej i sąsiedniej kory czołowej pacjent E.V.R. miał w testach ponadprzeciętną inteligencję, ale zawodził w domu i w pracy.<!--[s:eslinger1985-evr-superior-intelligence]-->'],
+    podpis: podpisSieci(STREFA, 'Girn i in. 2024<!--[s:girn2024-limbic-part-of-extended-dn]-->; Rudebeck i Murray 2014<!--[s:rudebeck2014-ofc-predicts-specific-outcomes]-->; Eslinger i Damasio 1985; Haber i Knutson 2010'),
+    dymki: { k: ['kora okołooczodołowa', 'Kora na spodzie płata czołowego, tuż nad oczami.', '/wiki/kora-okolooczodolowa/'], s: ['jądro półleżące', 'Część prążkowia z przodu i na dole. Należy do układu nagrody.<!--[s:haber2010-circuit-stations]--><!--[s:knutson2001-nacc-of-ventral-striatum]-->'], w: WZ, d: ['biegun skroniowy', 'Przedni koniec płata skroniowego, za okiem.'] } },
+  'siec-smn': { kod: 'SMN', rola: 'Czuję ciało i się ruszam', pytanie: 'Kiedy sieć czuciowo-ruchowa jest aktywna?',
+    zdania: [
+      '<b>Sieć czuciowo-ruchowa</b> jest aktywna, kiedy czujesz ciało i się ruszasz.<!--[s:uddin2019-pn-core-motor-somatosensory]-->' + dod('Obszary tej sieci łączą się ze sobą, ze skorupą i ze wzgórzem, do którego bioinformacja dociera z ciała.'),
+      'Od środka ta aktywność to ręce, które podrywają się w górę, bo ciężki z wyglądu karton jest pusty.',
+      'Ian Waterman stracił propriocepcję od linii kołnierzyka w dół, więc prowadzi swoje ruchy wzrokiem.<!--[s:miall2021-iw-acquired-peripheral-large-fibre-loss]-->'],
+    podpis: podpisSieci(STREFA, 'Uddin, Yeo i Spreng 2019; Miall i in. 2021; Betts i in. 2022'),
+    dymki: { k: ['kora ruchowa i czuciowa', 'Kora tuż przed bruzdą środkową i tuż za nią.', '/wiki/mapy-ciala-w-korze/'], p: ['dodatkowe pole ruchowe', 'Kora ruchowa na ścianie między półkulami.'], s: ['skorupa', 'Część prążkowia. Jej tylna część, po zewnętrznej stronie, łączy się z tą siecią.<!--[s:choi2012-motor-lateral-ventral-attention-medial-posterior-putamen]-->', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['z ciała', 'Droga bioinformacji o dotyku i ułożeniu ciała. W rdzeniu przedłużonym przechodzi na drugą stronę.<!--[s:betts2022-dorsal-column-three-neurons]--><!--[s:betts2022-dorsal-column-crosses-in-medulla]-->', '/wiki/propriocepcja/'] } },
+  'siec-van': { kod: 'VAN', rola: 'Coś przerywa plan', pytanie: 'Kiedy sieć brzuszna uwagi jest aktywna?',
+    zdania: [
+      '<b>Sieć brzuszna uwagi</b> jest aktywna, kiedy wykrywasz coś ważnego, zwłaszcza wyrazistego albo zaskakującego.<!--[s:corbetta2002-ventral-network-circuit-breaker]--><!--[s:corbetta2002-van-circuit-breaker]-->' + dod('Obszary tej sieci łączą się ze sobą, ze skorupą i ze wzgórzem.'),
+      'Od środka ta aktywność to huk tacy w kawiarni, który odrywa Cię od książki.',
+      'Po uszkodzeniu prawej półkuli pacjentka P.S. mówiła, że dwa rysunki domu są identyczne, choć na jednym lewa strona płonęła.<!--[s:marshall1988-burning-house-preference]-->'],
+    podpis: podpisSieci(STREFA, 'Corbetta i Shulman 2002; Marshall i Halligan 1988'),
+    dymki: { k: ['dolna kora czołowa', 'Dolna część płata czołowego, z boku głowy.'], s: ['skorupa', 'Część prążkowia. Jej tylna część, po wewnętrznej stronie, łączy się z tą siecią.<!--[s:choi2012-motor-lateral-ventral-attention-medial-posterior-putamen]-->', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['skrzyżowanie skroniowo-ciemieniowe', 'Miejsce nad uchem, w którym płat skroniowy styka się z ciemieniowym.'] } },
+  'siec-cn': { kod: 'CN', rola: 'Dążę do celu', pytanie: 'Kiedy sieć kontroli jest aktywna?',
+    zdania: [
+      '<b>Sieć kontroli</b> jest aktywna, kiedy dążysz do celu, a dotychczasowe zasady już nie wystarczają.<!--[s:miller2001-active-maintenance-goals]--><!--[s:miller2001-pfc-critical-when-mappings-change]-->' + dod('Obszary tej sieci łączą się ze sobą, z jądrem ogoniastym, skorupą i wzgórzem.'),
+      'Od środka ta aktywność to chwila, w której po przeprowadzce zawracasz spod starego domu i jedziesz do nowego.',
+      'Po uszkodzeniu kory przedczołowej pacjenci dalej sortowali karty według starej reguły, chociaż obowiązywała już nowa.<!--[s:miller2001-wcst-rule-change-pfc]-->'],
+    podpis: podpisSieci(STREFA, 'Uddin, Yeo i Spreng 2019<!--[s:uddin2019-lfpn-core-lateral-pfc]-->; Miller i Cohen 2001'),
+    dymki: { k: ['boczna kora przedczołowa', 'Kora za czołem, z boku głowy.'], s: ['jądro ogoniaste i skorupa', 'Części prążkowia. Pas przez ich środek łączy się z siecią kontroli.<!--[s:choi2012-frontoparietal-central-band]-->', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['dolny płacik ciemieniowy', 'Kora z boku głowy, nad uchem. Przednia część płacika należy do rdzenia tej sieci.<!--[s:uddin2019-lfpn-core-lateral-pfc]-->'] } },
+  'siec-vis': { kod: 'VIS', rola: 'Widzę', pytanie: 'Kiedy sieć wzrokowa jest aktywna?',
+    zdania: [
+      '<b>Sieć wzrokowa</b> jest aktywna, kiedy widzisz.<!--[s:uddin2019-on-core-occipital]-->' + dod('Obszary tej sieci łączą się ze sobą i ze wzgórzem, do którego bioinformacja dociera z oka.'),
+      'Od środka ta aktywność to ruda kurtka na peronie, w której przez chwilę widzisz przyjaciółkę, a potem kogoś obcego.',
+      'Po uszkodzeniu części kory wzrokowej pacjentka D.F. z trudem oceniała ustawienie szczeliny, ale kartę wkładała w nią tak sprawnie jak osoby zdrowe.<!--[s:goodale1992-df-slot-card-areas-18-19]-->'],
+    podpis: podpisSieci('Światło biegnie ze wzgórza do kory, a między obszarami kory w obie strony, bo traktogram nie pokazuje kierunku. ', 'Uddin, Yeo i Spreng 2019; Goodale i Milner 1992; Milner i Goodale 2008<!--[s:milner2008-df-ventral-lo-lesion]-->; Chapelle 2025; Betts i in. 2022'),
+    dymki: { k: ['pierwszorzędowa kora wzrokowa, V1', 'Kora z samego tyłu mózgu. Bioinformacja z siatkówki dociera do niej przez wzgórze.<!--[s:chapelle2025-rgc-lgn-v1]-->'], w: ['ciało kolankowate boczne', 'Część wzgórza. Większość włókien z siatkówki kończy się tutaj.<!--[s:chapelle2025-rgc-lgn-v1]-->'], d: ['z oka', 'Nerwy wzrokowe obu oczu. Część ich włókien przechodzi na drugą stronę mózgu.<!--[s:betts2022-medial-retina-decussates-chiasm]-->'] } },
+  'siec-dan': { kod: 'DAN', rola: 'Koordynuję oko i rękę', pytanie: 'Kiedy sieć grzbietowa uwagi jest aktywna?',
+    zdania: [
+      '<b>Sieć grzbietowa uwagi</b> jest aktywna, kiedy wybierasz cel i prowadzisz do niego wzrok i rękę.<!--[s:corbetta2002-van-circuit-breaker]--><!--[s:andersen2014-optic-ataxia-ppc-misreaching]-->' + dod('Obszary tej sieci łączą się ze sobą, z jądrem ogoniastym i ze wzgórzem.'),
+      'Od środka ta aktywność to piłeczka, którą śledzisz wzrokiem, i rakietka tam, gdzie piłeczka będzie za chwilę.',
+      'W ataksji wzrokowej, po uszkodzeniu tylnej kory ciemieniowej, ręka sięga obok widzianego celu.<!--[s:andersen2014-optic-ataxia-ppc-misreaching]-->'],
+    podpis: podpisSieci(STREFA, 'Uddin, Yeo i Spreng 2019<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->; Corbetta i Shulman 2002; Karnath i Perenin 2005<!--[s:karnath2005-oa-overlap-occipito-parietal-junction]-->; Andersen i in. 2014'),
+    dymki: { k: ['czołowe pole ruchów oczu', 'Mały obszar z tyłu płata czołowego. Jego miejsce u człowieka jest przypuszczalne.<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->'], s: ['jądro ogoniaste', 'Część prążkowia, zaznaczony jest jej trzon. Prążkowie łączy się z tą siecią słabo.<!--[s:choi2012-dorsal-attention-weak-striatal-correlations]--><!--[s:choi2012-dorsal-attention-small-posterior-putamen]-->', '/wiki/drogi-jader-podstawy/'], w: WZ, d: ['górny płacik ciemieniowy', 'Kora na górze i z tyłu głowy.'] } },
+};
+const unmark = (t) => String(t || '').replace(/<!--\[[so]:[^\]]*\]-->/g, '');
+for (const [n, r] of Object.entries(SIECI_RYC)) { RYC[n] = { pytanie: r.pytanie, zdania: r.zdania, podpis: r.podpis, zywa: true }; DYMKI[n] = r.dymki; }
 const inBody = new Set(k.body.filter((b) => b.fig).map((b) => b.fig));
 const blocksOut = k.body.concat(k.fig.filter((f) => !inBody.has(f)).map((f) => ({ fig: f })));
 let nfig = 0;
@@ -307,6 +375,7 @@ const doAtlasu = k.atlas ? k.atlas.sciezka : nets.length === 1 && nets[0].to && 
           : b.fig === 'siatka' ? <Siatka {...b.p} />
           : b.fig === 'zraszacz' ? <Zraszacz {...b.p} />
           : b.fig === 'kreska' ? <Kreska {...b.p} />
+          : SIECI_RYC[b.fig] ? <Siec3D {...b.p} kod={SIECI_RYC[b.fig].kod} rola={SIECI_RYC[b.fig].rola} kolor={KOLOR[SIECI_RYC[b.fig].kod]} />
           : <RycinaStala nazwa={b.fig} {...b.p} />
         ))}
         {Astro.slots.has('indeks') && <slot name="indeks" />}

@@ -1,0 +1,36 @@
+---
+// Rycina otwierająca karty sieci (siec3d.js): szklany mózg Atlasu z jedną siecią, obracany palcem. Zanim wczyta się mózg, i tam, gdzie przeglądarka nie
+// ma grafiki 3D, stoi jego zdjęcie. Teksty: SIECI_RYC w KartaWiki.astro.
+import Rycina from './Rycina.astro';
+import RycinaGraj from './RycinaGraj.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]>; kod: string; rola: string; kolor: string }
+const { pytanie, zdania, cap, dymki = {}, kod, rola, kolor } = Astro.props;
+const A = '/images/karty/sieci/' + kod;
+---
+<div class="s3-oslona" data-siec={kod} data-kolor={kolor} style={'--ink:' + kolor}>
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="s3 s3-gdzie">
+  <picture><source media="(max-width:560px)" srcset={A + '-telefon.webp'} /><img class="s3-obraz" src={A + '.webp'} alt="" loading="lazy" decoding="async" /></picture>
+  <canvas tabindex="0" role="img" aria-label={'Przezroczysty mózg z obszarami sieci w jej kolorze i świecącymi włóknami. Strzałki go obracają.'}></canvas>
+  <svg class="s3-lin" aria-hidden="true">{Object.keys(dymki).map(() => <g><line /><circle r="3" /></g>)}</svg>
+  {Object.entries(dymki).map(([n, d]) => <span class="ryc-tag" data-n={n} aria-hidden="true">{d[0]}</span>)}
+  <p class="s3-rola" aria-hidden="true">„{rola}”</p>
+  <Fragment slot="gracz"><RycinaGraj /><div class="ryc-os">{zdania.map((z, i) => <button type="button" aria-label={'Krok ' + (i + 1) + ' z ' + zdania.length + '. ' + z.replace(/<span[^]*$/, '').replace(/<[^>]+>/g, '')}></button>)}</div><button type="button" class="s3-wroc" tabindex="-1" aria-label="Wróć do widoku z początku">↻</button></Fragment>
+</Rycina>
+</div>
+<script>
+  // mózg wczytuje się, kiedy czytelnik się do niego zbliża
+  document.querySelectorAll('.s3-oslona').forEach((o) => { const r = o.querySelector('.ryc-rama'); Object.assign(r.dataset, { siec: o.dataset.siec, kolor: o.dataset.kolor });
+    const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); import('../karty/siec3d.js').then((m) => m.siec3d(r)); }, { rootMargin: '300px' }); io.observe(o); });
+</script>
+<style is:inline>
+.s3 .ryc-pole{aspect-ratio:1.5;overflow:hidden}.s3 canvas,.s3-obraz,.s3-lin{position:absolute;inset:0;display:block;width:100%;height:100%}
+.s3-obraz{object-fit:contain;transition:opacity .5s}.s3 canvas{opacity:0;transition:opacity .5s;cursor:grab;touch-action:pan-y pinch-zoom}.s3 canvas:active{cursor:grabbing}.s3 canvas:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+.s3-jest canvas{opacity:1}.s3-jest .s3-obraz{opacity:0}
+.s3-lin{pointer-events:none}.s3-lin line{stroke:#e2ddd4;stroke-opacity:.7}.s3-lin circle{fill:#fff}
+.s3 .ryc-tag{left:0;top:0}.s3 .ryc-tag,.s3-lin{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.s3-jest.s3-gdzie .ryc-tag,.s3-jest.s3-gdzie .s3-lin{opacity:1;visibility:visible}
+.s3-dod{display:block;margin-top:.3em;font-size:.86em;color:#b3ab9b}
+.s3-rola{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;font:italic 500 19px/1.25 Poltawski,Georgia,serif;color:var(--ink);opacity:0;transition:opacity .5s;pointer-events:none}.s3-rola.on{opacity:1}
+.s3-wroc{flex:none;width:34px;height:34px;padding:0;border:0;background:none;font:400 20px/34px Brygada,serif;color:#e2ddd4;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.s3-wroc.jest{opacity:1;visibility:visible}.s3-wroc:hover{color:#f0c060}
+.roj-cicho .s3 .ryc-graj{display:none}
+@media (max-width:560px){.s3 .ryc-pole{aspect-ratio:.88}.s3-rola{font-size:16px}.s3-wroc{width:44px;height:44px;line-height:44px}}
+</style>

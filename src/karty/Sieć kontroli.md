@@ -13,7 +13,8 @@ sieci:
 - kod: DAN
   powód: 'Inna część obszarów sieci kontroli łączy się w spoczynku bardziej z siecią grzbietową uwagi (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-aligns-default-or-attention]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- siec-cn.svg
 materiały:
 - tytuł: 'Kolb 2021: Brenda Milner: pioneer of the study of the human frontal lobes'
   url: https://doi.org/10.3389/fnhum.2021.786167
@@ -35,6 +36,8 @@ rekordy:
 stan: gotowa
 ---
 Sieć kontroli (ang. control network) to w taksonomii Uddin, Yeo i Sprenga boczna sieć czołowo-ciemieniowa (ang. lateral frontoparietal network). Ma rdzeń w bocznej korze przedczołowej (ang. lateral prefrontal cortex) i w przedniej części dolnego płacika ciemieniowego (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-lfpn-core-lateral-pfc]-->. Według Uddin, Yeo i Sprenga w korze przedczołowej rdzeń biegnie wzdłuż zakrętu czołowego środkowego i obejmuje grzbietowo-boczną korę przedczołową (ang. dorsolateral prefrontal cortex), a w dolnym płaciku ciemieniowym (ang. inferior parietal lobule) sięga do bruzdy śródciemieniowej (ang. intraparietal sulcus). W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci kontroli to „Dążę do celu”.
+
+![[siec-cn.svg]]
 
 Earl Miller i Jonathan Cohen proponują, że kontrola poznawcza (ang. cognitive control) wynika z utrzymywania w korze przedczołowej wzorców aktywności, które odpowiadają celom i środkom ich osiągnięcia (Miller i Cohen 2001)<!--[s:miller2001-active-maintenance-goals]-->. Według nich te wzorce kierują przepływem aktywności w innych obszarach mózgu tak, że bodźce, stany wewnętrzne i działania wiążą się ze sobą, jak wymaga bieżące zadanie. Pacjenci Brendy Milner z uszkodzeniem kory przedczołowej uczyli się pierwszej reguły w [[Test sortowania kart|teście sortowania kart z Wisconsin]], ale po jej zmianie sortowali dalej według starej (Milner 1963, za: Miller i Cohen 2001)<!--[s:miller2001-wcst-rule-change-pfc]-->. U zdrowych osób w skanerze środkowa część grzbietowo-bocznej kory przedczołowej zwiększała aktywność przy informacji zwrotnej o ułożeniu karty, zarówno pozytywnej, jak i negatywnej (Monchi i in. 2001)<!--[s:monchi2001-dlpfc-feedback-vlpfc-shift]-->. W badaniu Cheina i Schneidera po przećwiczeniu zadania słabła aktywność sieci obszarów obejmującej między innymi grzbietową korę przedczołową i korę ciemieniową obu półkul (Chein i Schneider 2005)<!--[s:chein2005-practice-reduces-control-network]-->. Autorzy uznają tę sieć za układ niezależny od rodzaju zadania, który wspiera wykonanie zadania nowego, ale nie przećwiczonego.
 

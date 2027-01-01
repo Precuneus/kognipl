@@ -11,7 +11,8 @@ sieci:
 - kod: DMN
   powód: 'W jednym badaniu z użyciem wieloechowego fMRI większość kory okołooczodołowej i przedniej kory skroniowej łączyła się z siecią domyślną (Girn i in. 2024)<!--[s:girn2024-limbic-part-of-extended-dn]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- siec-lim.svg
 materiały:
 - tytuł: 'Girn i in. 2024: The "limbic network," comprising orbitofrontal and anterior temporal cortex, is part of an extended default network'
   url: https://doi.org/10.1162/netn_a_00385
@@ -36,7 +37,11 @@ rekordy:
 - uddin_yeo_spreng_2019
 stan: gotowa
 ---
-Sieć limbiczna (ang. limbic network) to w podziale Yeo i współpracowników [[Kora okołooczodołowa|kora okołooczodołowa]] (ang. orbitofrontal cortex) oraz bieguny skroniowe (ang. temporal poles) i brzuszna przednia część [[Płaty mózgu|płatów skroniowych]] obu półkul (Girn i in. 2024)<!--[s:girn2024-limbic-part-of-extended-dn]-->. Yeo i współpracownicy wyodrębnili ją wśród siedmiu [[Sieci wielkoskalowe|sieci wielkoskalowych]] kory 1000 dorosłych, pogrupowanej według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, mierzonej [[Skaner MRI|funkcjonalnym rezonansem magnetycznym]] (ang. functional magnetic resonance imaging, fMRI) (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Nazwa „limbiczna” to jedna z ich umownych etykiet (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-group-combines-van-salience]-->. Sieć limbiczna to co innego niż układ limbiczny (ang. limbic system), który podręcznik anatomii opisuje jako zbiór struktur związanych z emocjami, pamięcią i zachowaniem (Betts i in. 2022)<!--[s:betts2022-limbic-system-collection]-->.
+Sieć limbiczna (ang. limbic network) to w podziale Yeo i współpracowników [[Kora okołooczodołowa|kora okołooczodołowa]] (ang. orbitofrontal cortex) oraz bieguny skroniowe (ang. temporal poles) i brzuszna przednia część [[Płaty mózgu|płatów skroniowych]] obu półkul (Girn i in. 2024)<!--[s:girn2024-limbic-part-of-extended-dn]-->.
+
+![[siec-lim.svg]]
+
+Yeo i współpracownicy wyodrębnili sieć limbiczną wśród siedmiu [[Sieci wielkoskalowe|sieci wielkoskalowych]] kory 1000 dorosłych, pogrupowanej według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, mierzonej [[Skaner MRI|funkcjonalnym rezonansem magnetycznym]] (ang. functional magnetic resonance imaging, fMRI) (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Nazwa „limbiczna” to jedna z ich umownych etykiet (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-group-combines-van-salience]-->. Sieć limbiczna to co innego niż układ limbiczny (ang. limbic system), który podręcznik anatomii opisuje jako zbiór struktur związanych z emocjami, pamięcią i zachowaniem (Betts i in. 2022)<!--[s:betts2022-limbic-system-collection]-->.
 
 Obszary sieci limbicznej dają w zwykłym fMRI słaby sygnał (Girn i in. 2024)<!--[s:girn2024-limbic-part-of-extended-dn]-->. Stosunek sygnału do szumu (ang. signal-to-noise ratio, SNR) jest w danych Yeo i współpracowników niski w przedniej części dolnego i przyśrodkowego płata skroniowego oraz w korze okołooczodołowej. Autorzy zaznaczają, że tę zmienność SNR trzeba brać pod uwagę przy interpretacji wyników, na przykład braku obszaru o niskim SNR w sieci (Yeo i in. 2011)<!--[s:yeo2011-low-snr-ofc-anterior-temporal]-->. Girn i współpracownicy zbadali te obszary w danych z fMRI wieloechowego (ang. multi-echo fMRI) o wysokim czasowym stosunku sygnału do szumu i z pokryciem całego mózgu. Większość kory okołooczodołowej i przedniej kory skroniowej łączyła się u nich z [[Sieć domyślna|siecią domyślną]], najsilniej lewy biegun skroniowy, brzuszna przednia kora skroniowa i przyśrodkowa kora okołooczodołowa. Według autorów wyniki przemawiają za włączeniem tych obszarów do rozszerzonej sieci domyślnej. Taksonomia Uddin, Yeo i Sprenga również włącza je do sieci domyślnej (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-mfpn-core-and-limbic]-->. [[Sieci wielkoskalowe|Model ośmiu sieci]] Olgierda Borowieckiego zachowuje sieć limbiczną jako osobną sieć, bo w jej stronę rośnie udział wartości, czyli tego, co przyciąga albo odpycha. Sieć brzuszną uwagi Yeo i współpracowników ten model dzieli na dwie, [[Sieć brzuszna uwagi|sieć brzuszną uwagi]] i [[Sieć istotności|sieć istotności]]. W tym modelu rola sieci limbicznej to „Coś mnie przyciąga albo odpycha”.
 

@@ -11,7 +11,8 @@ sieci:
 - kod: DAN
   powód: 'Koordynujesz oko i rękę. To aktywność sieci grzbietowej uwagi, z górnym płacikiem ciemieniowym w rdzeniu (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- siec-smn.svg
 materiały:
 - tytuł: 'TED-Ed, The man who lost his sense of touch'
   url: https://youtu.be/X7xOEez75B0?t=0
@@ -36,7 +37,11 @@ rekordy:
 - Yeo_2011
 stan: gotowa
 ---
-Sieć czuciowo-ruchowa (ang. somatomotor network) to kora ruchowa (ang. motor cortex) i kora somatosensoryczna po obu stronach bruzdy środkowej (ang. central sulcus) (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->. Yeo i współpracownicy podzielili korę 1000 dorosłych na siedem [[Sieci wielkoskalowe|sieci wielkoskalowych]] według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, mierzonej [[Skaner MRI|funkcjonalnym rezonansem magnetycznym]] (ang. functional magnetic resonance imaging, fMRI) (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]--><!--[s:yeo2011-somatomotor-auditory-insula]-->. U Yeo i współpracowników do tej sieci należą też kora słuchowa i tylna część wyspy, ale autorzy zaliczają to do możliwych artefaktów, bo sygnał fMRI może się rozmywać między sąsiednimi zakrętami. W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci czuciowo-ruchowej to „Czuję ciało i się ruszam”. W podziale działania na warstwy mikro, mezo i makro, który jest propozycją do sprawdzenia, sieć czuciowo-ruchowa należy do warstwy [[Mikro - wykonanie|mikro]], czyli wykonania ruchu w oparciu o bioinformację o położeniu i ruchu ciała oraz z otoczenia w tej chwili.
+Sieć czuciowo-ruchowa (ang. somatomotor network) to kora ruchowa (ang. motor cortex) i kora somatosensoryczna po obu stronach bruzdy środkowej (ang. central sulcus) (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-pn-core-motor-somatosensory]-->.
+
+![[siec-smn.svg]]
+
+Yeo i współpracownicy podzielili korę 1000 dorosłych na siedem [[Sieci wielkoskalowe|sieci wielkoskalowych]] według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie, mierzonej [[Skaner MRI|funkcjonalnym rezonansem magnetycznym]] (ang. functional magnetic resonance imaging, fMRI) (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]--><!--[s:yeo2011-somatomotor-auditory-insula]-->. U Yeo i współpracowników do sieci czuciowo-ruchowej należą też kora słuchowa i tylna część wyspy, ale autorzy zaliczają to do możliwych artefaktów, bo sygnał fMRI może się rozmywać między sąsiednimi zakrętami. W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci czuciowo-ruchowej to „Czuję ciało i się ruszam”. W podziale działania na warstwy mikro, mezo i makro, który jest propozycją do sprawdzenia, sieć czuciowo-ruchowa należy do warstwy [[Mikro - wykonanie|mikro]], czyli wykonania ruchu w oparciu o bioinformację o położeniu i ruchu ciała oraz z otoczenia w tej chwili.
 
 W spoczynku wolne wahania sygnału fMRI w obszarach [[Mapy ciała w korze|kory ruchowej i somatosensorycznej]] aktywnych przy ruchu dłoni szły zgodnie ze sobą, co Biswal i współpracownicy uznali za przejaw [[Łączność funkcjonalna|łączności funkcjonalnej]] mózgu (Biswal i in. 1995)<!--[s:biswal1995-resting-motor-correlation]-->. Na [[Gradient główny kory|głównym gradiencie kory]] (ang. principal gradient), osi porządkującej obszary kory według ich wzorców łączności funkcjonalnej, sieć czuciowo-ruchowa leży razem z [[Sieć wzrokowa|wzrokową]] na końcu najdalszym od [[Sieć domyślna|sieci domyślnej]] (Margulies i in. 2016)<!--[s:margulies2016-principal-gradient-abstraction]--><!--[s:margulies2016-dmn-far-end-from-sensorimotor]-->.
 

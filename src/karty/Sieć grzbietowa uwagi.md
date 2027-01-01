@@ -11,7 +11,8 @@ sieci:
 - kod: VAN
   powód: 'Kiedy coś wytrąca Cię z planu, według Corbetty i Shulmana sieć brzuszna uwagi przerywa bieżący wybór sieci grzbietowej uwagi i kieruje uwagę na istotne zdarzenie (Corbetta i Shulman 2002)<!--[s:corbetta2002-circuit-breaker-proposal]-->.'
 bez_sieci: ''
-ryciny: []
+ryciny:
+- siec-dan.svg
 materiały:
 - tytuł: 'Corbetta i Shulman 2002: Control of goal-directed and stimulus-driven attention in the brain'
   url: https://doi.org/10.1038/nrn755
@@ -37,7 +38,11 @@ rekordy:
 - uddin_yeo_spreng_2019
 stan: gotowa
 ---
-Sieć grzbietowa uwagi (ang. dorsal attention network) to górny płacik ciemieniowy (ang. superior parietal lobule) sięgający w bruzdę śródciemieniową (ang. intraparietal sulcus), razem z obszarem MT+ (ang. middle temporal complex) i przypuszczalnym czołowym polem ruchów oczu (ang. frontal eye fields, FEF) (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. Obszar MT+ jest czuły na ruch (Hasson i in. 2008)<!--[s:hasson2008-trw-hierarchy]-->. Yeo i współpracownicy wyodrębnili sieć grzbietową uwagi wśród siedmiu [[Sieci wielkoskalowe|sieci wielkoskalowych]] kory według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Uddin, Yeo i Spreng podają, że w badaniach fMRI w spoczynku nazywa się ją układem grzbietowej uwagi (ang. dorsal attention system), za Foxem i współpracownikami, albo siecią grzbietowej uwagi, za Yeo i współpracownikami (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci grzbietowej uwagi to „Koordynuję oko i rękę”. W podziale działania na warstwy mikro, mezo i makro, który jest propozycją do sprawdzenia, sieć grzbietowa uwagi należy do warstwy [[Mikro - wykonanie|mikro]], czyli wykonania ruchu, razem z [[Sieć czuciowo-ruchowa|siecią czuciowo-ruchową]] i [[Sieć wzrokowa|wzrokową]].
+Sieć grzbietowa uwagi (ang. dorsal attention network) to górny płacik ciemieniowy (ang. superior parietal lobule) sięgający w bruzdę śródciemieniową (ang. intraparietal sulcus), razem z obszarem MT+ (ang. middle temporal complex) i przypuszczalnym czołowym polem ruchów oczu (ang. frontal eye fields, FEF) (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. Obszar MT+ jest czuły na ruch (Hasson i in. 2008)<!--[s:hasson2008-trw-hierarchy]-->.
+
+![[siec-dan.svg]]
+
+Yeo i współpracownicy wyodrębnili sieć grzbietową uwagi wśród siedmiu [[Sieci wielkoskalowe|sieci wielkoskalowych]] kory według [[Łączność funkcjonalna|łączności funkcjonalnej]] (ang. functional connectivity), czyli zgodności, z jaką aktywność obszarów rośnie i spada w czasie (Yeo i in. 2011)<!--[s:yeo2011-seven-network-parcellation]-->. Uddin, Yeo i Spreng podają, że w badaniach fMRI w spoczynku nazywa się ją układem grzbietowej uwagi (ang. dorsal attention system), za Foxem i współpracownikami, albo siecią grzbietowej uwagi, za Yeo i współpracownikami (Uddin, Yeo i Spreng 2019)<!--[s:uddin2019-dfpn-core-spl-ips-fef]-->. W [[Sieci wielkoskalowe|modelu ośmiu sieci]] Olgierda Borowieckiego rola sieci grzbietowej uwagi to „Koordynuję oko i rękę”. W podziale działania na warstwy mikro, mezo i makro, który jest propozycją do sprawdzenia, sieć grzbietowa uwagi należy do warstwy [[Mikro - wykonanie|mikro]], czyli wykonania ruchu, razem z [[Sieć czuciowo-ruchowa|siecią czuciowo-ruchową]] i [[Sieć wzrokowa|wzrokową]].
 
 Według przeglądu Corbetty i Shulmana układ grzbietowy obejmujący części kory śródciemieniowej i górnej kory czołowej uczestniczy w przygotowaniu i stosowaniu odgórnego (ang. top-down) wyboru bodźców i reakcji kierowanego celem. Według nich [[Sieć brzuszna uwagi|sieć brzuszna uwagi]] przerywa jak bezpiecznik (ang. circuit breaker) jego bieżący wybór i kieruje uwagę na istotne zdarzenie (Corbetta i Shulman 2002)<!--[s:corbetta2002-van-circuit-breaker]--><!--[s:corbetta2002-circuit-breaker-proposal]-->, ale Geng i Vossel znajdują dla takiego wczesnego przerwania mało bezpośrednich dowodów (Geng i Vossel 2013)<!--[s:geng2013-tpj-no-early-interrupt]-->.
 
