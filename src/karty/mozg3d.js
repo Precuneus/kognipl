@@ -471,7 +471,7 @@ export async function mozg3d(el) {
   const swieci = (y) => (stan.tryb === 'drogi' || (widok() && !stan.zaz) ? [] : y && FAM[y - 1].some((k) => stan.lit.has(k)) ? FAM[y - 1] : []);
   const krem = new THREE.Color(KREM);
   // zaznaczone miejsce w Połączeniach: obszar z listy w swoich granicach i po swojej stronie, parcela kliknięta na mózgu cała
-  const wZaznaczonym = () => { const q = stan.miejsce; return q && q.typ === 'obszar' ? (k, a) => k >= 0 && stronaPar(k) === q.str && wprost(A2R[a], q.n) : (k) => stan.ks.has(k); };
+  const wZaznaczonym = () => { const q = stan.miejsce; return q && q.typ === 'obszar' ? (k, a) => k >= 0 && (q.str === 2 || stronaPar(k) === q.str) && wprost(A2R[a], q.n) : (k) => stan.ks.has(k); };
   function koloruj() {
     // miejsce, które stoi w polu ze swoją barwą, nie dostaje złota na powierzchni
     const wZest = stan.wPolu, wZaz = wZaznaczonym();
@@ -567,7 +567,7 @@ export async function mozg3d(el) {
   const coZestawu = (A, Y, B, PAR, p, mm) => (stan.droga && !stan.zestaw.some((q) => q.w.d === stan.droga) ? [{ widac: true, w: { typ: 'droga', d: stan.droga }, kolor: ZLOTE }] : []).concat(stan.zestaw).filter((q) => q.widac && (q.w.typ !== 'droga' || droga(q.w.d))).map(({ w, kolor }) => {
     if (w.typ === 'droga') return [wDrodze(w.d, O, p, mm), kolor];
     const kora = (i) => B.v[i] < 128 && RODZAJ[A.v[i]] === 'kora';
-    return [w.typ === 'siec' ? (i) => kora(i) && Y.v[i] && FAM[Y.v[i] - 1].includes(w.kody[0]) : w.typ === 'plat' ? (i) => kora(i) && platPola(A.v[i]) === w.p : w.typ === 'obszar' ? (i) => A.v[i] && wprost(A2R[A.v[i]], w.n) && (w.str === undefined || (PAR && PAR[i] && stronaPar(PAR[i] - 1) === w.str)) : (i) => PAR && (w.ks ? w.ks.includes(PAR[i] - 1) : PAR[i] - 1 === w.k), kolor];
+    return [w.typ === 'siec' ? (i) => kora(i) && Y.v[i] && FAM[Y.v[i] - 1].includes(w.kody[0]) : w.typ === 'plat' ? (i) => kora(i) && platPola(A.v[i]) === w.p : w.typ === 'obszar' ? (i) => A.v[i] && wprost(A2R[A.v[i]], w.n) && (w.str === undefined || w.str === 2 || (PAR && PAR[i] && stronaPar(PAR[i] - 1) === w.str)) : (i) => PAR && (w.ks ? w.ks.includes(PAR[i] - 1) : PAR[i] - 1 === w.k), kolor];
   });
   const kreslZestaw = (g, W, H, A, Y, B, PAR, p, mm) => {
     g.lineJoin = g.lineCap = 'round';
@@ -1088,7 +1088,8 @@ export async function mozg3d(el) {
     if (lukiGrupa && lukiGrupa.userData.cien && o > 0.3) lukiGrupa.userData.cien();
     if (lukiGrupa) lukiGrupa.children.forEach((c) => { if (c.userData.pelny) { c.material.uniforms.uO.value = c.userData.pelny * o * o; c.visible = o > 0.3; } if (c.renderOrder === 0 || c.renderOrder === 8) c.renderOrder = o < 1 ? 8 : 0; });
     for (const id in lico) { szkloSciany(lico[id].m.material); lico[id].m.renderOrder = o < 1 ? 1 : 0; lico[id].r.renderOrder = o < 1 ? 25 : 5; }
-    for (const p of piny) if (p.m.userData.zWloknami) p.m.visible = p.widac && o < 1;
+    // w pełnym mózgu bryłę obszaru zastępuje jej cień na korze, a płat i sieć, które leżą na powierzchni, zostają; bez tego miejsca znikały, a włókna stały (2027-01-01)
+    for (const p of piny) if (p.m.userData.zWloknami) p.m.visible = p.widac && (o < 1 || !p.cien || !!w);
     cienie();
   }
   // zestaw odsłania się sam: pierwsze dołożone miejsce rozjaśnia pełny mózg, bo pod korą nie byłoby go widać
@@ -1548,7 +1549,7 @@ export async function mozg3d(el) {
       if (!bryly.has(n)) bryly.set(n, bryla(n));
       g = bryly.get(n);
       // struktura pod korą z Połączeń leży w jednej półkuli, a bryła ma obie
-      if (g && (w.typ === 'parcela' || w.str !== undefined)) { const px = g.getAttribute('position').array, z = g.index.array, t = [], prawa = w.typ === 'obszar' ? !!w.str : w.k >= 407, b = g; for (let i = 0; i < z.length; i += 3) if (px[z[i] * 3] > 0 === prawa) t.push(z[i], z[i + 1], z[i + 2]); g = new THREE.BufferGeometry(); g.setAttribute('position', b.getAttribute('position')); g.setAttribute('normal', b.getAttribute('normal')); g.setIndex(t); }
+      if (g && (w.typ === 'parcela' || (w.str !== undefined && w.str !== 2))) { const px = g.getAttribute('position').array, z = g.index.array, t = [], prawa = w.typ === 'obszar' ? !!w.str : w.k >= 407, b = g; for (let i = 0; i < z.length; i += 3) if (px[z[i] * 3] > 0 === prawa) t.push(z[i], z[i + 1], z[i + 2]); g = new THREE.BufferGeometry(); g.setAttribute('position', b.getAttribute('position')); g.setAttribute('normal', b.getAttribute('normal')); g.setIndex(t); }
     } else {
       if (w.typ === 'parcela' && !vpar) return null;
       const jest = new Uint8Array(nv), z = geo.index.array, t = [];
@@ -1562,7 +1563,7 @@ export async function mozg3d(el) {
   // Przy włóknach wybrane miejsca stoją dalej, w swojej barwie i przezroczyste, więc widać i miejsce, i włókna, które się w nim kończą (jego słowa, 2027-01-01:
   // *we should have the regions still shown, now only the polaczenia are visible*; wcześniej powłoka o kryciu 0,3 malowana przed ścianą cięcia, więc ściana ją
   // zasłaniała). Miejsce maluje się po ścianach i włóknach, a przed szkłem kory. Dziecko bez barwy kładzie najpierw samą głębię, inaczej fałdy bryły prześwitują
-  // przez siebie i robią plamy. Pełny mózg maluje miejsce na swojej powierzchni, więc bryła wtedy znika (`poziomSzkla`)
+  // przez siebie i robią plamy. W pełnym mózgu zostaje sam jego cień na korze (`poziomSzkla`)
   const samaGlebia = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
   function przepusc(m, w) {
     if (stan.tryb !== 'polaczenia' || w.typ === 'droga') return 0;
@@ -1580,7 +1581,7 @@ export async function mozg3d(el) {
       const m = siatkaFormy(f, q.kolor); m.visible = q.widac;
       m.renderOrder = (przepusc(m, q.w) || -1) + i * 0.01; if (f.n && q.w.typ === 'obszar' && q.w.str === undefined) m.userData.n = f.n;
       let cien = null;
-      if (f.n && !m.userData.zWloknami) { cien = new THREE.Mesh(f.g, new THREE.MeshBasicMaterial({ color: q.kolor, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false })); cien.renderOrder = 10; scene.add(cien); }
+      if (f.n) { cien = new THREE.Mesh(f.g, new THREE.MeshBasicMaterial({ color: q.kolor, transparent: true, opacity: 0.42, depthTest: false, depthWrite: false })); cien.renderOrder = 10; scene.add(cien); }
       scene.add(m); piny.push({ id: q.id, n: m.userData.n || 0, m, cien, widac: q.widac });
     });
     cienie();
@@ -1824,7 +1825,7 @@ export async function mozg3d(el) {
       if (!t) return;
       let w = null;
       const jadro = t[0] && nazwane(t[0]) && A2R[t[0]] ? A2R[t[0]] : 0;
-      if (stan.tryb === 'polaczenia') { if (t[2]) w = { typ: 'parcela', k: t[2] - 1 }; }
+      if (stan.tryb === 'polaczenia') { const n = t[0] ? A2R[t[0]] : 0; if (n) w = { typ: 'obszar', n, ...(t[2] ? { str: stronaPar(t[2] - 1) } : {}) }; else if (t[2]) w = { typ: 'parcela', k: t[2] - 1 }; }
       else if (jadro && stan.tryb !== 'obszary') w = { typ: 'obszar', n: jadro };
       else if (stan.tryb === 'platy') { const p = platPola(t[0]); if (p) w = { typ: 'plat', p }; }
       else if (stan.tryb === 'obszary') { const r = t[0] ? A2R[t[0]] : 0; if (r) w = { typ: 'obszar', n: r }; }

@@ -627,7 +627,7 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 @media (min-width:1000px){
 :root:root .wk.at{padding-top:12px}
 :root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(520px,calc(100vh - 70px),1100px)}
-:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:298px;right:calc(50% - 50vw + 24px)}
+:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:298px;right:calc(50% - 50vw + 42px)}/* podpis jest szerszy od przekroju i przy 1440 px wychodził za ekran (audyt, 2027-01-01) */
 }
 @media (min-width:1000px) and (max-width:1339px){.at-ciecia{bottom:66px}:root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:352px}}
 @media (min-width:1000px) and (max-width:1339px),(min-width:1000px) and (max-height:799px){:root:root .at-widoki:not(.at-pelny) .at-kol figcaption,:root:root .at-widoki:not(.at-pelny) .at-kol .wk-mm{display:none}}
@@ -733,6 +733,8 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 .at-wyb-lista{display:flex;flex-direction:column;gap:2px;margin:2px 0 0;padding:0;list-style:none;max-height:min(252px,34vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .at-wyb-lista .at-pin{display:flex;align-items:center;margin:0;border-radius:10px}
 .at-pin .at-pin-pokaz{min-height:34px;padding:5px 4px 5px 8px;border-radius:10px;font-size:14px;line-height:1.2}
+/* długie słowo, przyhipokampowy, wchodziło pod literę strony (audyt, 2027-01-01) */
+.at-pin .at-pin-pokaz>span{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .at-pin-pokaz i{flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:2px solid var(--c);background:var(--c)}
 .at-pin-luzny .at-pin-pokaz i{background:none}
 .at-pin .at-pin-x{width:32px;height:34px;min-height:0;justify-content:center;padding:0;border-radius:10px;font-size:16px}

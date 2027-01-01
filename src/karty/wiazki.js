@@ -56,8 +56,10 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   const para = (i, j, w, a, b, s, liczba) => {
     const gr = new Map();
     for (let l = 0; l < a.length; l++) {
-      const p = zAnatomia(gdzie(a[l]), b[l]), q = zAnatomia(gdzie(b[l]), a[l]); if (!p.length && !q.length) continue;
-      const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x)); if (!tu.length && !tam.length) continue;
+      const p = zAnatomia(gdzie(a[l]), b[l]); let q = zAnatomia(gdzie(b[l]), a[l]); if (!p.length && !q.length) continue;
+      const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x));
+      // miejsce po obu stronach ma też włókna między swoimi półkulami: oba końce leżą w nim, ale po dwóch stronach; „między” mówi o różnych miejscach, więc je pomija
+      if (!tu.length && !tam.length) { const wSobie = pokaz === 'miedzy' || stronaPar(i) === stronaPar(j) ? [] : p.filter((x) => M[x].obie); if (!wSobie.length) continue; tu.push(...wSobie); q = []; }   // nowa lista, bo `gdzie` oddaje tę samą przy każdym pytaniu
       if (w) { for (const x of tu) partnerzy[x].set(b[l], (partnerzy[x].get(b[l]) || 0) + liczba / a.length); for (const x of tam) partnerzy[x].set(a[l], (partnerzy[x].get(a[l]) || 0) + liczba / a.length); }
       const laczy = (tu.length && q.length) || (tam.length && p.length);
       if (w && laczy) { for (const x of p) wlasne[x].set(a[l], (wlasne[x].get(a[l]) || 0) + liczba / a.length); for (const x of q) wlasne[x].set(b[l], (wlasne[x].get(b[l]) || 0) + liczba / a.length); }

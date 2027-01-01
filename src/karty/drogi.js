@@ -23,7 +23,7 @@ const BRYLY = [
   // wzdłuż tej osi
 ].map((x) => ({ konce: '', gdzie: [], par: [], ...x, bryla: true }));
 // Ciało modzelowate kończy się w prawie całej korze, a spis wymieniał trzy zakręty i nie mówił, że łączy półkule (student, 2027-01-01)
-const META0 = [...DROGI.map((d) => (d.kod === 'cc' ? { ...d, konce: 'lewa półkula – prawa półkula', bezSpisu: true } : d)), ...BRYLY, PETLA, ...DROGI_SZKICOW], GRUPY = [...new Set(META0.map((m) => m.grupa))], META = GRUPY.flatMap((g) => META0.filter((m) => m.grupa === g));
+const META0 = [...DROGI.map((d) => (d.kod === 'cc' ? { ...d, konce: 'łączy lewą półkulę z prawą', bezSpisu: true } : d)), ...BRYLY, PETLA, ...DROGI_SZKICOW], GRUPY = [...new Set(META0.map((m) => m.grupa))], META = GRUPY.flatMap((g) => META0.filter((m) => m.grupa === g));
 const PO = Object.fromEntries(META.map((m) => [m.kod, m]));
 export const LISTA_DROG = META;
 export const rysowana = (kod) => !!(PO[kod] && PO[kod].rysunek);
