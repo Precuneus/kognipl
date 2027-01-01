@@ -4,6 +4,7 @@
 // jak blisko jej aktywność idzie z aktywnością każdej innej. Plik liczy `polaczenia.py` w potoku rysunków Atlasu; wczytuje się raz, kiedy
 // czytelnik pierwszy raz otworzy tryb Połączenia, a przekroje i mózg w 3D biorą tę samą obietnicę.
 import { rozpakuj } from './zgodnosc.js';
+import { czytajWlokna } from './wlokna.js';
 let obietnica = null;
 
 async function gz(url) {
@@ -35,32 +36,19 @@ export function wczytajPolaczenia(url) {
 }
 
 // włókna parceli (jego słowa, 2026-12-06: *I like the preview, build it*): plik parceli z traktogramu dTOR-985 (Elias i in. 2024), dla
-// każdego partnera, którego traktogram łączy, a potwierdza macierz albo nazwany pęczek HCP-1065, do 24 włókien po
-// 32 punkty od parceli na zewnątrz i liczba włókien pary w traktogramie; liczy go `wlokna_pliki.py` w potoku rysunków Atlasu. Wczytuje
-// się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> Float32Array (n x 32 x 3, milimetry MNI), z `liczba`: Map partner -> włókna
-export const PUNKTY = 32;
+// każdego partnera, którego traktogram łączy, a potwierdza macierz albo nazwany pęczek HCP-1065, do 40 włókien od parceli na zewnątrz, w takiej
+// kolejności, że kilka pierwszych pokazuje cały pęczek, i liczba włókien pary w traktogramie; liczą go `wlokna_gesto.py` i `wlokna_pliki.py` w potoku
+// rysunków Atlasu. Wczytuje się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> { L, od, n }, gdzie L trzyma punkty w milimetrach MNI,
+// a od numery pierwszych punktów n włókien partnera, z `liczba`: Map partner -> włókna
 const wlokien = new Map(), gotowe = new Map();
 export function wczytajWlokna(url, k) {
   if (!wlokien.has(k)) {
-    wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna-2/' + k + '.bin')).then((b) => {
-      const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
-      const m = dv.getUint16(0, true), ile = [], par = [], lic = new Map();
-      let o = 2;
-      for (let i = 0; i < m; i++) { par.push(dv.getUint16(o, true)); ile.push(dv.getUint8(o + 2)); lic.set(par[i], dv.getUint16(o + 3, true)); o += 5; }
-      const out = new Map();
+    wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna-3/' + k + '.bin')).then((b) => {
+      const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), m = dv.getUint16(0, true), out = new Map(), lic = new Map(); let o = 2, n = 0;
+      const par = []; for (let i = 0; i < m; i++, o += 5) { const j = dv.getUint16(o, true), ile = dv.getUint8(o + 2); par.push([j, n, ile]); n += ile; lic.set(j, dv.getUint16(o + 3, true)); }
+      const W = n ? czytajWlokna(b, o, n) : { L: new Float32Array(0), od: new Uint32Array(1) };
+      for (const [j, a, ile] of par) out.set(j, { L: W.L, od: W.od.subarray(a, a + ile + 1), n: ile });
       out.liczba = lic;
-      for (let i = 0; i < m; i++) {
-        const w = PUNKTY * 3, a = new Float32Array(ile[i] * w);
-        for (let s = 0; s < ile[i]; s++) {
-          let x = dv.getInt16(o, true), y = dv.getInt16(o + 2, true), z = dv.getInt16(o + 4, true); o += 6;
-          a[s * w] = x / 4; a[s * w + 1] = y / 4; a[s * w + 2] = z / 4;
-          for (let p = 1; p < PUNKTY; p++) {
-            x += dv.getInt8(o); y += dv.getInt8(o + 1); z += dv.getInt8(o + 2); o += 3;
-            a[s * w + p * 3] = x / 4; a[s * w + p * 3 + 1] = y / 4; a[s * w + p * 3 + 2] = z / 4;
-          }
-        }
-        out.set(par[i], a);
-      }
       gotowe.set(k, out);
       return out;
     }).catch(() => new Map()));

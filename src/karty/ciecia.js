@@ -7,7 +7,6 @@
 // `ziarno.js`. Działa też bez WebGL: wtedy tną się same przekroje.
 // t to położenie gałki liczone od pierwszego końca toru (góra, lewa, przód) do drugiego; gałka 0 stoi zawsze przed gałką 1.
 const TELEFON = matchMedia('(max-width:999px)');
-import { samAtlas } from './zgodnosc.js';
 export function ciecia(siatka) {
   const glowny = siatka && siatka.querySelector('.at-glowny');
   if (!glowny) return;
@@ -196,7 +195,7 @@ export function ciecia(siatka) {
     if (!o) return;
     o.t = [0, 1]; rysuj(o); oglos();
   });
-  // cięcie, od którego Atlas się zaczyna: dwie ściany, przez środek i przez przód mózgu, y 44, jak na jego zrzucie z 14:14 (*make it open
+  // cięcie, na którym tkanka i skan stoją pod gołym adresem, kiedy nic nie jest wybrane (do 2027-01-01 także otwarcie Atlasu): dwie ściany, przez środek i przez przód mózgu, y 44, jak na jego zrzucie z 14:14 (*make it open
   // like this, exactly*; godzinę wcześniej tuż przed obszarem stopy, y −19) (jego słowa, 2026-12-30: *the brain opens with
   // these slices in 2 planes... and the polaczenie from the foot area launches*)
   function otwarcie() {
@@ -246,8 +245,5 @@ export function ciecia(siatka) {
   new ResizeObserver(skaluj).observe(glowny);
   siatka.addEventListener('atlas-przekroje', skaluj);   // kolumna przekrojów pokazana: jej narzut mierzy się dopiero teraz
   siatka.addEventListener('atlas-widok', () => { for (const os in OS) linie(OS[os]); });
-  // goły adres /atlas/ stoi od pierwszej klatki przecięty przez środek (jego słowa, 2026-12-30: *perhaps it can start with an open slice*,
-  // potem *make it load already in the position*; wcześniej gałka zjeżdżała sama i ruszała przekrojem na oczach)
-  if (OS.x && samAtlas()) otwarcie();
   oglos();
 }

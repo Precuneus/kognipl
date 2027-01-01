@@ -16,6 +16,7 @@ const TAKT = 100; // ms
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, wloknaZnane, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
 import { raz, samAtlas, PARAMETRY } from './zgodnosc.js';
+import { BARWA_POSREDNIEJ } from './petla.js';
 import { jestDroga, nazwaDrogi, angielskaDrogi, konceDrogi, wczytajDroge, wDrodze, droga, LISTA_DROG, rysowana } from './drogi.js';
 import { jestWidokiem, wczytajTkanke, dociagnijTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy } from './tkanka.js';
 const SZARE = 'rgba(226,221,212,0.13)';
@@ -212,12 +213,9 @@ export async function ziarno() {
     // na tkance i na skanie mózg zostaje przecięty, więc cięcie zaznaczenia wraca na miejsce otwarcia, zamiast znikać
     if (widok && goly) { if (samo && terazPudlo() === samo) { mozg.dispatchEvent(new CustomEvent('atlas-otwarcie')); samo = terazPudlo(); } return; }
     if (samo && terazPudlo() === samo) mozg.dispatchEvent(new CustomEvent('atlas-start')); samo = ''; };
-  // połączenie, od którego Atlas się zaczyna: zakręt przedśrodkowy po prawej (jego zrzut, 2026-12-30: *make it open like this, exactly*)
-  const PIERWSZA = 260;
-  // co cięcia otwarcia (x 3, y 44) zasłaniają: sieć i płat, bo większa ich część leży w zdjętej połowie, i połączenie, którego miejsce tam leży.
-  // Wybrane z listy pokazują się na całym mózgu; cięcie, które czytelnik zrobił sam, i kliknięte miejsce, które już widać, zostają
-  // (przegląd 2026-12-30: po wyborze płata czołowego zostawał na mózgu sam jego brzeg)
-  const zasloniete = (w) => !!w && (w.typ === 'siec' || w.typ === 'plat' || (w.typ === 'parcela' && !!D && w.k !== PIERWSZA && !(D.cen[w.k * 3] >= 3 && D.cen[w.k * 3] <= 14 && D.cen[w.k * 3 + 1] <= 44)));
+  // sieć, płat i parcela wybrane po obszarze, od którego Atlas się zaczyna, pokazują się na całym mózgu, bo jego cięcie zdejmuje połowę lewej półkuli;
+  // cięcie, które czytelnik zrobił sam, zostaje (przegląd 2026-12-30: po wyborze płata czołowego zostawał na mózgu sam jego brzeg)
+  const zasloniete = (w) => !!w && (w.typ === 'siec' || w.typ === 'plat' || w.typ === 'parcela');
   const wGlebi = (w) => !!w && w.typ === 'plat' && /wyspowy|limbiczny/.test(w.p);
   let samoGleb = false;   // stoi cięcie, które odsłoniło płat w głębi
   // jakie cięcie pokazuje wybór: na anatomii i na rysunku cały mózg, bo wybór ma barwę na powierzchni; płat wyspowy i limbiczny leżą w głębi,
@@ -251,8 +249,8 @@ export async function ziarno() {
   // przełącznik widoku odpowiada od pierwszej chwili: klik przed wczytaniem objętości czeka na nią (audyt 2026-12-22)
   const guzikiWidoku = [...document.querySelectorAll('.at-widok button')];
   const wAdresie = (new URLSearchParams(location.search).get('widok') || '').replace('porownanie', 'anatomia');   // widok zdjęty 2026-12-31, stare linki zostają
-  // każdy adres Atlasu bez obrazu otwiera rysunek, a mózg stoi w połowie przezroczysty (jego słowa, 2026-12-31: *make the default view loading at
-  // przezroczysty 50% and rysunek*; wcześniej, od 2026-12-30, goły adres /atlas/ zaczynał się od pełnej tkanki)
+  // każdy adres Atlasu bez obrazu otwiera rysunek (jego słowa, 2026-12-31: *make the default view loading at przezroczysty 50% and rysunek*;
+  // wcześniej, od 2026-12-30, goły adres /atlas/ zaczynał się od pełnej tkanki)
   const goly = ATLAS && samAtlas();
   otwieram = goly;
   let chceWidok = jestWidokiem(wAdresie) ? wAdresie : '', zmienWidok = null, tBledu = 0, otwarte = '';   // otwarte: pudło cięcia, które otworzył sam widok tkanki
@@ -942,9 +940,9 @@ export async function ziarno() {
   const wyniki = ATLAS ? document.querySelector('#at-wyniki') : null;
   const link = (url, html) => (url ? '<a href="' + esc(url) + '">' + html + '</a>' : '<span>' + html + '</span>');
   const kodHtml = (n) => '<b style="color:' + KOL[n] + '">' + n + '</b> ' + esc(NAZWA[n] || '');
-  // przy kilku sieciach i przy obszarze sam kod, nazwa dla czytnika ekranu: wiersz zaznaczenia mieści się w dwóch liniach (przegląd
-  // Atlasu 2026-11-11: długie zaznaczenie zajmowało trzy do pięciu linii i spychało mózg)
-  const kodKrotki = (n) => '<b style="color:' + KOL[n] + '">' + n + '</b><span class="sr-only"> ' + esc(NAZWA[n] || '') + '</span>';
+  // przy kilku sieciach i przy obszarze sama nazwa (jego słowa, 2027-01-01: *ok for both*, o *sieć czuciowo-ruchowa* w miejscu kodu SMN, którego dwoje
+  // studentów z rzędu nie znało; wcześniej sam kod, dla wszystkich sieci, żeby wiersz był krótszy)
+  const kodKrotki = (n) => '<b style="color:' + KOL[n] + '">' + esc(NAZWA[n] || n) + '</b>';
   // sieci obszaru: te, które zajmują co najmniej 15 % jego kory w całej objętości; sieć Yeo wspólna dwóm sieciom strony liczy się
   // w obu
   const SIECI_OBSZARU = new Map();
@@ -972,6 +970,10 @@ export async function ziarno() {
       t.style.display = (!widok || wybor) && (plat ? tryb === 'platy' && (!wp || t.dataset.k === wp) : tryb === 'sieci' && LIT.has(t.dataset.k)) ? '' : 'none';
     });
   }
+  // nazwy obu dróg narysowanej pętli w barwach ich linii
+  // pętla trzyma swoje barwy także obok innych miejsc, bo w barwie z pola jej droga bezpośrednia bywała niebieska jak pośrednia (audyt 2027-01-01)
+  const barwaBezposredniej = () => ZLOTE;
+  const nazwyDrog = (a, i, b) => '<b data-droga="b" style="color:' + barwaBezposredniej() + '">' + a + '</b>' + i + '<b data-droga="p" style="color:' + BARWA_POSREDNIEJ + '">' + b + '</b>';
   function panel() {
     if (!tu) return;
     // wiersz nad tytułem ma zawsze swoją wysokość, więc widoki nie skaczą (audyt Atlasu, 2026-11-10); bez zaznaczenia nazywa kartę
@@ -979,7 +981,7 @@ export async function ziarno() {
     if (!wybor) { const p = PRZEGLAD[tryb === 'platy' || tryb === 'obszary' ? 'platy' : tryb === 'sieci' ? 'sieci' : ''];
       tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
     if (wybor.typ === 'droga') {
-      tu.innerHTML = '<span>' + esc(nazwaDrogi(wybor.d)) + '</span> <span class="at-ang">(ang. <span lang="en">' + esc(angielskaDrogi(wybor.d)) + '</span>)</span>' + rola(rysowana(wybor.d) ? 'rysunek drogi bezpośredniej według badań anatomicznych' : konceDrogi(wybor.d)); if (karty) karty.hidden = true;
+      tu.innerHTML = '<span>' + esc(nazwaDrogi(wybor.d)) + '</span> <span class="at-ang">(ang. <span lang="en">' + esc(angielskaDrogi(wybor.d)) + '</span>)</span>' + (rysowana(wybor.d) ? ' <span class="at-rola">rysunek ' + nazwyDrog('drogi bezpośredniej', ' i ', 'drogi pośredniej') + '</span>' : rola(konceDrogi(wybor.d))); if (karty) karty.hidden = true;
     } else if (wybor.typ === 'parcela') {
       // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart (klucz barw zszedł w przeglądzie 2026-12-06 jako legenda;
       // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
@@ -997,7 +999,7 @@ export async function ziarno() {
         moje.forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push(x); });
         const PETLI = ['skorupa', 'gałka blada', 'wzgórze'].includes(nazwaParceli(wybor.k)) ? link('/atlas/#droga-petla', 'narysowana pętla') : '';
         const kj = moje.find((x) => x[0] === 'Drogi jąder podstawy');
-        tu.innerHTML += '<span class="at-rola">' + (ma ? 'Atlas rysuje tylko włókna między tym miejscem a korą' : 'włókien tego miejsca Atlas nie rysuje, bo ich końce są niepewne') + (kj ? (ma ? ', resztę opisuje karta ' : PETLI ? ', jego połączenia opisuje karta ' : ', a jego połączenia opisuje karta ') + link(kj[1], 'Drogi jąder podstawy') + (PETLI ? ', a część ruchową pokazuje ' + PETLI : '') : PETLI ? ', a połączenie z gałką bladą pokazuje ' + PETLI : '') + '</span>';
+        tu.innerHTML += '<span class="at-rola">' + (ma ? 'Atlas rysuje tylko włókna między tym miejscem a korą' + (nazwaParceli(wybor.k) === 'hipokamp' ? ', a ' + link('/atlas/#droga-fx', 'sklepienie') + ' łączy hipokamp z podwzgórzem' : '') : 'włókien tego miejsca Atlas nie rysuje, bo ich końce są niepewne') + (kj ? (ma ? ', resztę opisuje karta ' : PETLI ? ', jego połączenia opisuje karta ' : ', a jego połączenia opisuje karta ') + link(kj[1], 'Drogi jąder podstawy') + (PETLI ? ', a część ruchową pokazuje ' + PETLI : '') : PETLI ? ', a połączenie z gałką bladą pokazuje ' + PETLI : '') + '</span>';
       }
       if (karty) {
         karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, c]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + c + '">' + esc(h) + '</a>').join('');
@@ -1052,7 +1054,7 @@ export async function ziarno() {
   // struktury pod korą, które mają włókna: jądro ogoniaste, hipokamp, skorupa, wzgórze (`wlokna_pliki.py`)
   const MA_WLOKNA = [2, 3, 5, 6];
   const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) + (rysowana(w.d) ? ' (rysunek)' : '') : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) + ((w.zListy ? w.str : stronaPar(w.k)) ? ' P' : ' L') : REG[w.n - 1][0] + (tryb === 'polaczenia' && parceleW(w).length ? (stronaPola() ? ' P' : ' L') : ''));
-  const barwaPoz = (w) => (w.typ === 'siec' ? KOL[w.kody[0]] : w.typ === 'plat' ? PLAT_KOL[w.p] : PIN_KOL.slice().sort((a, b) => zestaw.filter((q) => q.kolor === a).length - zestaw.filter((q) => q.kolor === b).length)[0]);
+  const barwaPoz = (w) => (w.typ === 'siec' ? KOL[w.kody[0]] : w.typ === 'plat' ? PLAT_KOL[w.p] : w.typ === 'droga' && rysowana(w.d) ? ZLOTE : PIN_KOL.slice().sort((a, b) => zestaw.filter((q) => q.kolor === a).length - zestaw.filter((q) => q.kolor === b).length)[0]);
   // jedno miejsce, które jest też bieżącym wyborem, nosi złoto wyboru; przy kilku każde trzyma swoją barwę, bo inaczej *ta żółta* co chwilę byłaby inna
   const barwaTeraz = (q) => ((q.w.typ === 'obszar' || q.w.typ === 'parcela' || q.w.typ === 'droga') && zestaw.length === 1 && tenSam(q.w, wybor) ? ZLOTE : q.kolor);
   const wstaw = (w) => pozycje(cale(w)).forEach((p) => { const id = idPoz(p); if (wZestawie(p)) return; if (!kawalek(p)) { const ks = parceleW(p); zestaw = zestaw.filter((q) => !(kawalek(q.w) && ks.includes(q.w.k))); } zestaw.push({ id, w: p, kolor: barwaPoz(p), widac: true }); });
@@ -1084,7 +1086,8 @@ export async function ziarno() {
     let h = '';
     if (wybor && wybor.typ === 'droga') {
       const krok = (n, t) => { const i = REG.findIndex((x) => x[0] === n) + 1; return i ? cosPrzycisk('o' + i, t) : t; };
-      if (rysowana(wybor.d)) h += '<h2>Pętla krok po kroku</h2><ol class="at-kroki"><li>Kora ruchowa, przedruchowa, czuciowa i dodatkowe pole ruchowe pobudzają skorupę. ' + krok('skorupa', 'skorupa') + '</li><li>Skorupa hamuje wewnętrzną część gałki bladej. ' + krok('gałka blada, część wewnętrzna', 'gałka blada, część wewnętrzna') + '</li><li>Gałka blada hamuje wzgórze, przednią część jego jądra brzusznego bocznego. ' + krok('jądro brzuszne boczne wzgórza', 'jądro brzuszne boczne wzgórza') + '</li><li>Wzgórze pobudza dodatkowe pole ruchowe.</li></ol><p class="at-laczy-skad">Aktywna skorupa hamuje gałkę bladą, więc ta słabiej hamuje wzgórze. To droga bezpośrednia. Drogę pośrednią, przez jądro niskowzgórzowe, opisuje karta <a href="/wiki/drogi-jader-podstawy/">Drogi jąder podstawy</a>.</p>';
+      const barwaPetli = barwaBezposredniej();
+      if (rysowana(wybor.d)) h += '<h2>Pętla krok po kroku</h2><p class="at-kroki-skad">Kora ruchowa, przedruchowa, czuciowa i dodatkowe pole ruchowe pobudzają skorupę. ' + krok('skorupa', 'skorupa') + ' Każda droga zaczyna się w innych neuronach skorupy. Kroki opisują, co się zmienia, kiedy kora mocniej pobudza neurony danej drogi.</p><h3 data-droga="b" style="color:' + barwaPetli + '">Droga bezpośrednia <span class="at-ang">(ang. <span lang="en">direct pathway</span>)</span></h3><ol class="at-kroki" data-droga="b"><li>Skorupa mocniej hamuje wewnętrzną część gałki bladej. ' + krok('gałka blada, część wewnętrzna', 'gałka blada, część wewnętrzna') + '</li><li>Część wewnętrzna słabiej hamuje wzgórze, przednią część jego jądra brzusznego bocznego. ' + krok('jądro brzuszne boczne wzgórza', 'jądro brzuszne boczne wzgórza') + '</li><li>Wzgórze mocniej pobudza dodatkowe pole ruchowe.</li></ol><h3 data-droga="p" style="color:' + BARWA_POSREDNIEJ + '">Droga pośrednia <span class="at-ang">(ang. <span lang="en">indirect pathway</span>)</span></h3><ol class="at-kroki" data-droga="p"><li>Skorupa mocniej hamuje zewnętrzną część gałki bladej. ' + krok('gałka blada, część zewnętrzna', 'gałka blada, część zewnętrzna') + '</li><li>Część zewnętrzna słabiej hamuje jądro niskowzgórzowe. ' + krok('jądro niskowzgórzowe', 'jądro niskowzgórzowe') + '</li><li>Jądro niskowzgórzowe mocniej pobudza wewnętrzną część gałki bladej.</li><li>Część wewnętrzna mocniej hamuje wzgórze.</li><li>Wzgórze słabiej pobudza dodatkowe pole ruchowe.</li></ol><p class="at-laczy-skad">To klasyczny schemat. Karta <a href="/wiki/drogi-jader-podstawy/">Drogi jąder podstawy</a> opisuje badania, które go potwierdzają, oraz te, które go podważają.</p>';
       const xs = rysowana(wybor.d) ? [] : (LISTA_DROG.find((d) => d.kod === wybor.d) || { gdzie: [] }).gdzie.map((x) => REG.findIndex((y) => y[0] === x) + 1).filter(Boolean);
       if (xs.length) h += '<h2>Struktury na końcach drogi</h2><div class="wk-chips">' + xs.map((n) => cosPrzycisk('o' + n, REG[n - 1][0])).join('') + '</div>';
     }
@@ -1189,7 +1192,7 @@ export async function ziarno() {
     if (wyniki) wyniki.querySelectorAll('.at-plus').forEach((b) => b.classList.toggle('at-jest', zestaw.some((q) => q.id === b.dataset.id)));
   }
   // pętla łączy skorupę, wewnętrzną część gałki bladej i wzgórze jednej półkuli, więc odsyłamy do niej tylko przy co najmniej dwóch z nich po jednej stronie
-  const PRZY_PETLI = { skorupa: 1, 'gałka blada': 2, 'gałka blada, część wewnętrzna': 2, 'wzgórze': 3, 'jądro brzuszne boczne wzgórza': 3, 'jądro brzuszne przednie wzgórza': 3 };
+  const PRZY_PETLI = { skorupa: 1, 'gałka blada': 2, 'gałka blada, część wewnętrzna': 2, 'gałka blada, część zewnętrzna': 4, 'jądro niskowzgórzowe': 5, 'wzgórze': 3, 'jądro brzuszne boczne wzgórza': 3, 'jądro brzuszne przednie wzgórza': 3 };
   const wJednejPetli = (M) => { const x = M.map((q) => { const n = q.w.zListy || q.w.n, k = parcelaW(q.w); return [PRZY_PETLI[n ? REG[n - 1][0] : nazwaParceli(k)], stronaPar(k)]; }); return x.every(([p]) => p) && new Set(x.map(([p]) => p)).size > 1 && new Set(x.map(([, s]) => s)).size === 1; };
   const wiecejWierszy = () => { if (lista) { lista.classList.toggle('at-dalej', lista.scrollTop + lista.clientHeight < lista.scrollHeight - 6); lista.classList.toggle('at-wyzej', lista.scrollTop > 6); } };
   if (lista) lista.addEventListener('scroll', wiecejWierszy, { passive: true });
@@ -1390,12 +1393,11 @@ export async function ziarno() {
     }
     if (zestaw.some((q) => q.w.typ === 'parcela')) zPolaczeniami();
     zAdresu();
-    // goły adres zaczyna się w Połączeniach: kiedy mózg już stoi, włókna wyrastają z parceli PIERWSZA
+    // goły adres otwiera Obszary z hipokampem, tak jak wybrany z listy, z jednym cięciem od lewej (jego słowa, 2027-01-01: *make the starting page of
+    // atlas full brain, rysunek, 20% opacity*, zaraz potem *or not full brain, regions -> hippocamp*; wcześniej Połączenia z włóknami zakrętu przedśrodkowego na przeciętym mózgu)
     if (goly) {
-      const ruszyl = () => { if (tryb === 'polaczenia' && !wybor) zPolaczeniami().then((d) => { if (d && tryb === 'polaczenia' && !wybor) { wybierz({ typ: 'parcela', k: PIERWSZA }, true, 'tryb'); if (!poza) adres(); } }); };
-      ustawTryb('polaczenia'); wybierz(null, true, 'tryb');
-      const g3 = mozg.querySelector('.at-glowny'), mo = new MutationObserver(() => { if (g3.classList.contains('at-gotow')) { mo.disconnect(); setTimeout(ruszyl, cicho() ? 0 : 700); } });
-      if (g3.classList.contains('at-gotow')) ruszyl(); else mo.observe(g3, { attributes: true, attributeFilter: ['class'] });
+      const n = REG.findIndex((x) => x[0] === 'hipokamp') + 1;
+      ustawTryb('obszary'); wybierz({ typ: 'obszar', n }, true, 'tryb'); doObszaru(n);
     }
     // współrzędne z adresu, ?x=-42&y=-60&z=30 w milimetrach MNI, ustawiają przekroje po zaznaczeniu, więc link pokazuje to samo cięcie
     if (vol) {
@@ -1539,6 +1541,9 @@ export async function ziarno() {
     // które tryb pokazywał przy wejściu, zeszły, bo wchodziły do pola, choć nikt ich nie wybrał (audyt 2026-12-31)
     przejdz = (t) => {
       if (t === tryb) return;
+      // obszar, od którego Atlas się zaczyna, idzie za czytelnikiem do Połączeń (audyt 2027-01-01: gubiły go i zostawał pusty mózg), a w Sieciach,
+      // Płatach i Drogach ustępuje miejsca ich barwom
+      if (t === 'polaczenia' && wybor) samWybor = true;
       const w = samWybor ? wybor : null, obszar = !!w && (w.typ === 'obszar' || (w.typ === 'parcela' && !!w.zListy));
       const pasuje = !!w && (t === 'obszary' ? obszar : t === 'polaczenia' ? w.typ === 'obszar' || w.typ === 'parcela' : w.typ === { sieci: 'siec', platy: 'plat', drogi: 'droga' }[t]);
       if (w && !pasuje) wstaw(w);
@@ -1618,7 +1623,7 @@ export async function ziarno() {
   for (const z of ['pointerdown', 'keydown']) addEventListener(z, (e) => { if (widok && e.target.closest && e.target.closest('.at-cie,.at-3d-scena')) pelna(); }, true);
   zmienWidok = ustawWidok;
   // mózg pokazuje się raz, gotowy: w swoim miejscu, z cięciem i obrazem, na którym stoi
-  { const g3 = mozg.querySelector('.at-glowny'), e3 = mozg.querySelector('.at-3d'), t0 = performance.now(), gotow = () => { if (!g3 || !e3) return; const jest = e3.classList.contains('at-3d-brak') || (e3.classList.contains('at-3d-gotowy') && ((widok === chceWidok && (!goly || D)) || performance.now() - t0 > 12000)); if (jest) requestAnimationFrame(() => requestAnimationFrame(() => g3.classList.add('at-gotow'))); else setTimeout(gotow, 60); }; gotow(); }
+  { const g3 = mozg.querySelector('.at-glowny'), e3 = mozg.querySelector('.at-3d'), t0 = performance.now(), gotow = () => { if (!g3 || !e3) return; const jest = e3.classList.contains('at-3d-brak') || (e3.classList.contains('at-3d-gotowy') && (widok === chceWidok || performance.now() - t0 > 12000)); if (jest) requestAnimationFrame(() => requestAnimationFrame(() => g3.classList.add('at-gotow'))); else setTimeout(gotow, 60); }; gotow(); }
   if (chceWidok || wAdresie) ustawWidok(chceWidok, chceWidok === wAdresie || wAdresie === 'rysunek');
 
   let palec = false;
