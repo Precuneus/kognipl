@@ -1,0 +1,32 @@
+---
+// Rycina o soczewkach (soczewki3d.js): jeden mózg i trzy soczewki, każda z innym podziałem. Teksty: KartaWiki.astro.
+import Rycina from './Rycina.astro';
+import RycinaGraj from './RycinaGraj.astro';
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]>; nazwy: string[]; czesci: unknown[]; kolory: { platy: string[]; sieci: string[]; nagroda: string } }
+const { pytanie, zdania, cap, dymki, nazwy, czesci, kolory } = Astro.props;
+---
+<div class="so-oslona" data-kolory={JSON.stringify(kolory)} data-czesci={JSON.stringify(czesci)}>
+<Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="so">
+  <picture><source media="(max-width:560px)" srcset="/images/karty/sieci/SOCZEWKI-telefon.webp" /><img class="so-obraz" src="/images/karty/sieci/SOCZEWKI.webp" alt="" loading="lazy" decoding="async" /></picture>
+  <canvas tabindex="0" role="img" aria-label="Szary mózg, a nad nim soczewka, w której widać jego podział w kolorach. Dwie inne soczewki czekają obok. Strzałki obracają mózg, a z klawiszem Shift przesuwają soczewkę."></canvas>
+  <svg class="so-ram" aria-hidden="true"><defs><linearGradient id="so-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e3bb" /><stop offset=".45" stop-color="#a98a4d" /><stop offset="1" stop-color="#5d4a26" /></linearGradient></defs>
+    {nazwy.map(() => <g class="so-l"><path class="so-uchw" d="M74 74L128 128" /><circle class="so-ob" r="103" /><path class="so-blik" d="M-82 -38A90 90 0 0 1 -30 -85" /></g>)}</svg>
+  <svg class="so-nici" aria-hidden="true">{Array.from({ length: 14 }, () => <g class="so-nic"><line /><circle r="2.6" /></g>)}</svg>
+  {Array.from({ length: 14 }, () => <span class="so-tag" aria-hidden="true"></span>)}
+  {nazwy.map((z) => <button type="button" class="so-sl" aria-label={'Soczewka: ' + z}></button>)}
+  {nazwy.map((z) => <span class="so-naz" aria-hidden="true">{z}</span>)}
+  <Fragment slot="gracz"><RycinaGraj /><div class="ryc-os">{zdania.map((z, i) => <button type="button" aria-label={'Krok ' + (i + 1) + ' z ' + zdania.length + '. ' + z.replace(/<[^>]+>/g, '')}></button>)}</div></Fragment>
+</Rycina>
+</div>
+<script>
+  document.querySelectorAll('.so-oslona').forEach((o) => { const r = o.querySelector('.ryc-rama'); r.dataset.kolory = o.dataset.kolory; r.dataset.czesci = o.dataset.czesci;
+    const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); import('../karty/soczewki3d.js').then((m) => m.soczewki3d(r)); }, { rootMargin: '300px' }); io.observe(o); });
+</script>
+<style is:inline>
+.so .ryc-pole{aspect-ratio:1.5;overflow:hidden}.so canvas,.so-obraz,.so-ram,.so-nici{position:absolute;inset:0;display:block;width:100%;height:100%}
+.so canvas{opacity:0;transition:opacity .5s;touch-action:pan-y pinch-zoom}.so .ryc-ukryty[hidden]{display:none}.so-obraz{object-fit:contain;transition:opacity .5s}.so-jest canvas{opacity:1}.so-jest .so-obraz{opacity:0}.so canvas:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+.so-ram{pointer-events:none;opacity:0}.so-jest .so-ram{opacity:1}.so-ob{fill:none;stroke:url(#so-m);stroke-width:calc(5px*var(--g,1))}.so-uchw{stroke-dasharray:var(--d,90) 200;fill:none;stroke:url(#so-m);stroke-linecap:round;stroke-width:calc(9px*var(--g,1))}.so-blik{fill:none;stroke:#fff;stroke-opacity:.34;stroke-linecap:round;stroke-width:calc(2.5px*var(--g,1))}
+.so-sl{position:absolute;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.so-sl:focus-visible{outline:2px solid #f0c060;outline-offset:5px}.so-sl[aria-current]{border:1.5px dashed rgba(226,221,212,.35);cursor:default}
+.so-nici{pointer-events:none}.so-nic{opacity:0;transition:opacity .25s}.so-jest .so-nic.on{opacity:1}.so-nic line{stroke:#f1e9d9;stroke-opacity:.85;stroke-width:1.2}.so-nic circle{fill:#fff}.so-tag{position:absolute;left:0;top:0;padding:2px 7px 3px;border:1px solid rgba(208,178,112,.55);border-radius:3px;background:rgba(18,16,12,.82);font:500 13px/1.25 Poltawski,Georgia,serif;color:#f1e9d9;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}.so-jest .so-tag.on{opacity:1}.so-naz{position:absolute;transform:translateX(-50%);white-space:nowrap;font:500 15px/1.2 Poltawski,Georgia,serif;color:#b3ab9b;pointer-events:none;transition:color .4s;visibility:hidden}.so-ust .so-naz{visibility:visible}.so-wasko .so-naz{white-space:normal;width:min-content;text-align:center}.so-naz.on{color:#f3ead8}.s3 .so-ram{opacity:0}.s3-jest .so-ram{opacity:1}.so-stoi .so-ob,.so-stoi .so-uchw{stroke:url(#so-m2)}.so-stoi .so-l{opacity:.5;transition:opacity .5s}.so-stoi .so-l.on{opacity:1}.so-stoi .so-l.on .so-ob{filter:drop-shadow(0 0 9px rgba(240,192,96,.95))}.so-gasi,.so-gasi[aria-current]{border:0;background:rgba(13,13,13,.55);transition:background .5s;cursor:pointer}.so-gasi.on{background:none}
+@media (max-width:560px){.so .ryc-pole{aspect-ratio:.86}.s3-oslona[data-kolory] .ryc-pole{aspect-ratio:.8}.so-naz{font-size:13px}.so-tag{font-size:11.5px;padding:1px 6px 2px}}
+</style>

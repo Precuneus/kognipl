@@ -3,23 +3,27 @@
 // ma grafiki 3D, stoi jego zdjęcie. Teksty: SIECI_RYC w KartaWiki.astro.
 import Rycina from './Rycina.astro';
 import RycinaGraj from './RycinaGraj.astro';
-interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]>; kod: string; rola: string; kolor: string }
-const { pytanie, zdania, cap, dymki = {}, kod, rola, kolor } = Astro.props;
+interface Props { pytanie: string; zdania: string[]; cap: string; dymki?: Record<string, string[]>; kod: string; rola: string; kolor: string; soczewki?: { nazwy: string[]; kolory: unknown } }
+const { pytanie, zdania, cap, dymki = {}, kod, rola, kolor, soczewki } = Astro.props;
 const A = '/images/karty/sieci/' + kod;
 ---
-<div class="s3-oslona" data-siec={kod} data-kolor={kolor} style={'--ink:' + kolor}>
+<div class="s3-oslona" data-siec={kod} data-kolor={kolor} data-kolory={soczewki && JSON.stringify(soczewki.kolory)} style={'--ink:' + kolor}>
 <Rycina pytanie={pytanie} zdania={zdania} cap={cap} dymki={dymki} klasa="s3 s3-gdzie">
   <picture><source media="(max-width:560px)" srcset={A + '-telefon.webp'} /><img class="s3-obraz" src={A + '.webp'} alt="" loading="lazy" decoding="async" /></picture>
-  <canvas tabindex="0" role="img" aria-label={'Przezroczysty mózg z obszarami sieci w jej kolorze i świecącymi włóknami. Strzałki go obracają.'}></canvas>
+  <canvas tabindex="0" role="img" aria-label={'Przezroczysty mózg z zaznaczonymi obszarami, o których mówi zdanie nad nim. Strzałki go obracają.'}></canvas>
   <svg class="s3-lin" aria-hidden="true">{Object.keys(dymki).map(() => <g><line /><circle r="3" /></g>)}</svg>
   {Object.entries(dymki).map(([n, d]) => <span class="ryc-tag" data-n={n} aria-hidden="true">{d[0]}</span>)}
+  {soczewki && <svg class="so-ram so-stoi" aria-hidden="true"><defs><linearGradient id="so-m2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e3bb" /><stop offset=".45" stop-color="#a98a4d" /><stop offset="1" stop-color="#5d4a26" /></linearGradient></defs>
+    {soczewki.nazwy.map(() => <g class="so-l"><path class="so-uchw" d="M74 74L128 128" /><circle class="so-ob" r="103" /><path class="so-blik" d="M-82 -38A90 90 0 0 1 -30 -85" /></g>)}</svg>}
+  {soczewki && soczewki.nazwy.map((z) => <button type="button" class="so-sl so-gasi" aria-label={'Soczewka: ' + z}></button>)}
+  {soczewki && soczewki.nazwy.map((z) => <span class="so-naz" aria-hidden="true">{z}</span>)}
   <p class="s3-rola" aria-hidden="true">„{rola}”</p>
   <Fragment slot="gracz"><RycinaGraj /><div class="ryc-os">{zdania.map((z, i) => <button type="button" aria-label={'Krok ' + (i + 1) + ' z ' + zdania.length + '. ' + z.replace(/<span[^]*$/, '').replace(/<[^>]+>/g, '')}></button>)}</div><button type="button" class="s3-wroc" tabindex="-1" aria-label="Wróć do widoku z początku">↻</button></Fragment>
 </Rycina>
 </div>
 <script>
   // mózg wczytuje się, kiedy czytelnik się do niego zbliża
-  document.querySelectorAll('.s3-oslona').forEach((o) => { const r = o.querySelector('.ryc-rama'); Object.assign(r.dataset, { siec: o.dataset.siec, kolor: o.dataset.kolor });
+  document.querySelectorAll('.s3-oslona').forEach((o) => { const r = o.querySelector('.ryc-rama'); Object.assign(r.dataset, { siec: o.dataset.siec, kolor: o.dataset.kolor }); if (o.dataset.kolory) r.dataset.kolory = o.dataset.kolory;
     const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); import('../karty/siec3d.js').then((m) => m.siec3d(r)); }, { rootMargin: '300px' }); io.observe(o); });
 </script>
 <style is:inline>
@@ -28,6 +32,7 @@ const A = '/images/karty/sieci/' + kod;
 .s3-jest canvas{opacity:1}.s3-jest .s3-obraz{opacity:0}
 .s3-lin{pointer-events:none}.s3-lin line{stroke:#e2ddd4;stroke-opacity:.7}.s3-lin circle{fill:#fff}
 .s3 .ryc-tag{left:0;top:0}.s3 .ryc-tag,.s3-lin{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.s3-jest.s3-gdzie .ryc-tag,.s3-jest.s3-gdzie .s3-lin{opacity:1;visibility:visible}
+.s3-lin g{transition:opacity .4s}.s3-lin .s3-blado,.s3-jest.s3-gdzie .ryc-tag.s3-blado{opacity:.36}
 .s3-dod{display:block;margin-top:.3em;font-size:.86em;color:#b3ab9b}
 .s3-rola{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;font:italic 500 19px/1.25 Poltawski,Georgia,serif;color:var(--ink);opacity:0;transition:opacity .5s;pointer-events:none}.s3-rola.on{opacity:1}
 .s3-wroc{flex:none;width:34px;height:34px;padding:0;border:0;background:none;font:400 20px/34px Brygada,serif;color:#e2ddd4;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.s3-wroc.jest{opacity:1;visibility:visible}.s3-wroc:hover{color:#f0c060}
