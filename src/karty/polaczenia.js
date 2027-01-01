@@ -40,7 +40,7 @@ export function wczytajPolaczenia(url) {
 // kolejności, że kilka pierwszych pokazuje cały pęczek, i liczba włókien pary w traktogramie; liczą go `wlokna_gesto.py` i `wlokna_pliki.py` w potoku
 // rysunków Atlasu. Wczytuje się przy pierwszym zaznaczeniu parceli. Wynik: Map partner -> { L, od, n }, gdzie L trzyma punkty w milimetrach MNI,
 // a od numery pierwszych punktów n włókien partnera, z `liczba`: Map partner -> włókna
-const wlokien = new Map(), gotowe = new Map();
+const wlokien = new Map();
 export function wczytajWlokna(url, k) {
   if (!wlokien.has(k)) {
     wlokien.set(k, gz(url.replace(/[^/]*$/, 'wlokna-3/' + k + '.bin')).then((b) => {
@@ -49,20 +49,27 @@ export function wczytajWlokna(url, k) {
       const W = n ? czytajWlokna(b, o, n) : { L: new Float32Array(0), od: new Uint32Array(1) };
       for (const [j, a, ile] of par) out.set(j, { L: W.L, od: W.od.subarray(a, a + ile + 1), n: ile });
       out.liczba = lic;
-      gotowe.set(k, out);
       return out;
-    }).catch(() => new Map()));
+    }).catch((e) => { wlokien.delete(k); throw e; }));   // plik, który nie doszedł, to błąd do powiedzenia, a nie miejsce bez włókien
   }
   return wlokien.get(k);
 }
 
-// partner włókien: z macierzy albo, gdy plik parceli już przyszedł, z traktogramu potwierdzonego nazwanym pęczkiem (przegląd 2026-12-06);
-// para ze strukturą pod korą tylko z pliku, bo w macierzy są te same artefakty co w traktografii (drugi przegląd 2026-12-06: łuki łączyły
-// gałkę bladą z korą ruchową i oba wzgórza ze sobą)
-export const jestWloknem = (D, a, b) => (a < 400 && b < 400 && D.sasiad[a].has(b)) || !!(gotowe.get(a) && gotowe.get(a).has(b));
-export const wloknaGotowe = (k) => gotowe.has(k);
-// partnerzy parceli z liczbą włókien w traktogramie, z pliku, który już przyszedł
-export const wloknaZnane = (k) => (gotowe.get(k) || {}).liczba || new Map();
+// włókna całego mózgu w jednym lekkim pliku, dla sieci i płatów: z każdej pary parcel od jednego do czterech włókien, więcej z silniejszej (jego słowa,
+// 2027-01-01: *rethink how the connections between and from works*; płat z plików swoich parcel to do 130 plików i 5 MB, a ten ma 0,6 MB). Pisze go
+// `wlokna_caly.py`. Wynik: pary { i, j, L, od, n, liczba, s }, włókna od i do j
+let caly = null;
+export function wczytajCale(url) {
+  if (!caly) caly = gz(url.replace(/[^/]*$/, 'wlokna-3/caly.bin')).then((b) => {
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), m = dv.getUint16(0, true), par = []; let o = 2, n = 0, naj = 1;
+    for (let q = 0; q < m; q++, o += 7) { const ile = dv.getUint8(o + 4), liczba = dv.getUint16(o + 5, true); par.push([dv.getUint16(o, true), dv.getUint16(o + 2, true), n, ile, liczba]); n += ile; naj = Math.max(naj, liczba); }
+    const { L, od } = czytajWlokna(b, o, n);
+    return par.map(([i, j, a, ile, liczba]) => ({ i, j, L, od: od.subarray(a, a + ile + 1), n: ile, liczba, s: Math.log1p(liczba) / Math.log1p(naj) }));
+  }).catch((e) => { caly = null; throw e; });
+  return caly;
+}
+// półkula parceli, 0 lewa i 1 prawa
+export const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) ? 0 : 1);
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
 export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : 400 + h * 7 + v - 201);
