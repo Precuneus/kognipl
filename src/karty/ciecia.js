@@ -191,9 +191,9 @@ export function ciecia(siatka) {
   // powrót z widoku tkanki do rysunku zamyka cięcie, które widok otworzył, a przekroje zostają w swoich miejscach (audyt 2026-12-22: wracały
   // na miejsca startowe i mijały zaznaczony obszar)
   siatka.addEventListener('atlas-zamknij', () => {
-    const o = OS.x;
-    if (!o) return;
-    o.t = [0, 1]; rysuj(o); oglos();
+    // obraz tkanki otwiera mózg jednym cięciem albo, na starcie /atlas/, dwoma, a przed nim nie stało żadne
+    for (const os in OS) { OS[os].t = [0, 1]; rysuj(OS[os]); }
+    oglos();
   });
   // cięcie, na którym tkanka i skan stoją pod gołym adresem, kiedy nic nie jest wybrane (do 2027-01-01 także otwarcie Atlasu): dwie ściany, przez środek i przez przód mózgu, y 44, jak na jego zrzucie z 14:14 (*make it open
   // like this, exactly*; godzinę wcześniej tuż przed obszarem stopy, y −19) (jego słowa, 2026-12-30: *the brain opens with

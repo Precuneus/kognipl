@@ -119,11 +119,32 @@
 :root:root .at-tel .at-lista select,:root:root .at-tel .at-szukaj input,:root:root .at-tel .at-tryb .sceny-btn{height:44px;min-height:44px;font-size:16px}
 :root:root .at-tel .at-pasek .at-lista select,:root:root .at-tel .at-szukaj input{width:100%}
 :root:root .at-tel .at-lista select{padding:0 30px 0 10px;text-overflow:ellipsis}
-:root:root .at-tel #at-wyniki{left:auto;right:0;width:min(420px,calc(100vw - 40px));top:auto;bottom:calc(100% + 6px);max-height:min(320px,var(--at-nad,44svh))}
-:root:root .at-tel #at-wyniki [role="option"]{padding:11px 10px;font-size:15px}
-/* lista otwiera się w górę, nad mózg: pod nią stoi menu strony, a klawiatura zabiera dół ekranu */
-:root:root .at-tel .at-tryb .sceny{width:max(100%,200px);top:auto;bottom:calc(100% + 6px)}
+/* każda lista to arkusz od dolnej krawędzi mózgu do dołu ekranu, nad menu strony; `--ark` liczy skrypt strony. Mózg zostaje cały, kiedy się wybiera
+   (wcześniej lista otwierała się w górę i go zakrywała; jego nagranie, 2027-01-01) */
+/* przy otwartej liście palec na mózgu tylko go obraca, więc strona pod listą stoi */
+:root:root .at-tel.at-ark-otw :is(.at-3d,.at-3d-scena,.at-3d-scena canvas){touch-action:none!important}
+:root:root .at-tel #at-wyniki,:root:root .at-tel .sceny,:root:root .at-tel .at-ark{-webkit-tap-highlight-color:transparent}:root:root .at-tel #at-wyniki [role="option"]:active,:root:root .at-tel .sceny button:active{background:rgba(240,192,96,.14)}
+/* poniżej 16 px Safari przybliża stronę przy dotknięciu pola i tak ją zostawia */
+:root:root .at-tel .wk-mm-pole{font-size:16px}
+:root:root .at-tel .at-pole{display:block}:root:root .at-tel .at-ark{display:none}
+/* długa nazwa stoi w dwóch wierszach, bo ucięta nie różniła jądra podstawno-bocznego od podstawno-przyśrodkowego */
+:root:root .at-tel .at-wybor .sceny-nazwa{white-space:normal;text-align:left;font-size:15px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+:root:root .at-widoki.at-tel.at-ark-otw .at-glowny.at-glowny .at-pasek.at-pasek{z-index:200}
+:root:root .at-tel .at-tryb .sceny:not([hidden]),:root:root .at-tel .at-wybor .sceny:not([hidden]),:root:root .at-tel.at-ark-szuka .at-ark{display:flex;flex-direction:column;position:fixed;z-index:40;left:0;right:0;top:var(--ark,50svh);bottom:0;width:auto;min-width:0;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));border:solid var(--brzeg);border-width:1px 0 0;border-radius:16px 16px 0 0;background:#1d1c19;box-shadow:0 -14px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain}
+:root:root .at-tel .at-ark-gora{display:flex;flex:none;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;height:48px;padding-left:14px;background:#1d1c19;font:italic 400 15px/1 Brygada,serif;color:#bdb5a6;touch-action:none}
+:root:root .at-tel .at-ark .at-ark-x,:root:root .at-tel .at-ark-gora .at-ark-x.at-ark-x.at-ark-x{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:11px;background:none;font:400 24px/1 Brygada,serif;color:#cfc8bb}
+:root:root .at-tel .at-tryb .sceny>button{flex:none}:root:root .at-tel .at-wybor .sceny>*{flex:none}
+/* uchwyt mówi, że arkusz da się pociągnąć w dół */
+:root:root .at-tel .at-ark-gora::before,:root:root .at-tel.at-ark-szuka .at-ark::before{content:'';position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:rgba(255,255,255,.22)}
+:root:root .at-tel.at-ark-szuka.at-ark-pisze .at-ark::before{display:none}
+/* szukanie: pole i × w jednym rzędzie, lista pod nimi; przy pisaniu arkusz zajmuje to, co zostawia klawiatura */
+:root:root .at-tel.at-ark-szuka .at-ark{touch-action:none;flex-flow:row wrap;align-content:flex-start;gap:0 4px;overflow:hidden;padding-top:16px}
+:root:root .at-tel .at-ark input{flex:1 1 0;min-width:0;border-radius:11px;touch-action:none}
+:root:root .at-tel .at-ark #at-wyniki{position:static;flex:0 0 100%;width:auto;height:calc(100% - 50px);max-height:none;box-sizing:border-box;margin:6px 0 0;padding:0 0 8px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overscroll-behavior:contain}
+:root:root .at-tel .at-ark #at-wyniki [role="option"]{padding:12px 14px;font-size:16px}:root:root .at-tel .at-ark #at-wyniki .at-w-grupa{padding-left:14px}
+:root:root .at-tel.at-ark-szuka.at-ark-pisze .at-ark{top:var(--vv-t,0px);bottom:auto;height:var(--vv-h,100svh);padding:8px 14px 0;border-width:0;border-radius:0}
 :root:root .at-tel .at-tryb .sceny button{min-height:46px;font-size:16px}
+@media (max-height:600px){:root:root .at-tel .at-tryb .sceny>button{min-height:39px}:root:root .at-tel .at-ark-gora{height:44px}}
 :root:root .at-tel .at-pasek .wk-tu{order:0;font-size:15px;min-height:24px}
 :root:root .at-panel{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:0 0 6px}
 :root:root .at-panel[hidden]{display:none}
@@ -152,7 +173,7 @@
 .at-zakladki button:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
 .at-zak-kropki{display:inline-flex;gap:3px}.at-zak-kropki i{width:8px;height:8px;border-radius:50%;background:var(--c)}.at-zak-kropki i:nth-child(n+4){display:none}
 /* strzałka pokazuje, dokąd otwiera się lista */
-:root:root .at-tel .at-tryb .strz{transform:rotate(180deg)}:root:root .at-tel .at-tryb [aria-expanded="true"] .strz{transform:none}
+:root:root .at-tel .at-wybor .strz{transform:none}
 .at-zak-p{box-sizing:border-box;min-height:196px;padding:8px 14px 14px}.at-zak-p[hidden]{display:none}
 :root:root .at-zakl .at-panel{margin:0;flex:none}
 :root:root .at-widoki.at-tel .at-zakl .at-panel .at-widok{max-width:none;width:100%;height:44px}
@@ -173,13 +194,13 @@
 :root:root .at-tel .at-zakl .at-ciecia .at-cie .at-za{top:50%;bottom:auto;transform:translateY(-50%)}
 :root:root .at-tel .at-zakl .at-ciecia .at-cie .at-tor{left:58px;right:58px;top:3px;bottom:3px;height:40px}
 :root:root .at-tel .at-zakl .at-kol{margin:14px 0 0}
-/* ten sam układ na tablecie w pionie: lista bierze resztę rzędu i otwiera się w górę, nad mózg */
-:root:root .at-tel .at-pasek .at-lista{margin-left:0;width:auto}:root:root .at-tel .at-tryb .sceny-btn{width:100%}:root:root .at-tel .at-wybor .sceny{top:auto;bottom:calc(100% + 6px)}
+/* ten sam układ na tablecie w pionie: lista bierze resztę rzędu */
+:root:root .at-tel .at-pasek .at-lista{margin-left:0;width:auto}:root:root .at-tel .at-tryb .sceny-btn{width:100%}
 :root:root .at-tel .at-zakl .at-przypiete{position:static;width:100%;margin:0;padding:0;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* uwaga stoi pod przyciskami, więc żaden nie ucieka spod palca */
-:root:root .at-tel .at-zakl .at-pin-brak{order:3;margin-top:8px}:root:root .at-tel .at-zakl .at-wyb-gora{min-height:0;justify-content:flex-end;order:2}:root:root .at-tel .at-zakl .at-wyb-gora span{display:none}
+:root:root .at-tel .at-zakl .at-pin-brak{order:2;margin-top:6px}:root:root .at-tel .at-zakl .at-wyb-gora{min-height:0;justify-content:flex-end;order:3}:root:root .at-tel .at-zakl .at-wyb-gora span{display:none}
 :root:root .at-tel .at-zakl .at-pin-czysc{min-height:40px;font-size:14px}
-:root:root .at-tel .at-zakl .at-wyb-lista{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -14px;padding:0 14px;scrollbar-width:none}
+:root:root .at-tel .at-zakl .at-wyb-lista{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -14px;padding:0 14px;scrollbar-width:none;--l:0px;--p:0px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--p)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--l),#000 calc(100% - var(--p)),transparent)}
 :root:root .at-tel .at-zakl .at-wyb-lista .at-pin{flex:none}
 :root:root .at-tel .at-zakl .at-wyb-pol{flex-direction:row;gap:8px;margin-top:10px}
 :root:root .at-tel .at-zakl .at-wyb-pol button{flex:1 1 0;min-height:62px;padding:8px 11px;font-size:14px}
@@ -311,13 +332,14 @@
 :root:root .at-tel .at-glowny>.wk-tu{grid-column:2;grid-row:3;margin:0}:root:root .at-tel .at-zakl{grid-column:2;grid-row:2}
 :root:root .at-tel .at-glowny>.at-laczy{grid-column:2;grid-row:4;margin:0;padding:14px}
 :root:root .at-zakladki button{font-size:14px;padding:0 3px;gap:5px}.at-zak-kropki i:nth-child(n+3){display:none}
-:root:root .at-tel .strz,:root:root .at-tel .at-tryb .strz{transform:none}:root:root .at-tel [aria-expanded="true"] .strz{transform:rotate(180deg)}
 :root:root .at-tel .at-zakl .at-panel .at-widok button{font-size:13px}
 :root:root .at-widoki.at-tel.at-pelny .at-glowny:not(.at-bez-3d){--mozg-h:100svh}
-:root:root .at-tel .at-tryb .sceny,:root:root .at-tel .at-wybor .sceny,:root:root .at-tel #at-wyniki{top:calc(100% + 6px);bottom:auto}
+/* arkusz bierze prawą kolumnę, a przy szukaniu z klawiaturą cały ekran */
+:root:root .at-tel .at-tryb .sceny:not([hidden]),:root:root .at-tel .at-wybor .sceny:not([hidden]),:root:root .at-tel.at-ark-szuka .at-ark{top:0;left:auto;width:322px;border-width:0 0 0 1px;border-radius:0}
+:root:root .at-tel.at-ark-szuka.at-ark-pisze .at-ark{left:0;width:auto}
+:root:root .at-tel .at-ark-gora::before,:root:root .at-tel.at-ark-szuka .at-ark::before{display:none}:root:root .at-tel.at-ark-szuka .at-ark{padding-top:8px}
 :root:root .at-tel .at-tryb,:root:root .at-tel .at-pasek .at-lista{flex:0 0 100%;width:auto}
 :root:root .at-tel .at-tryb .sceny-btn{width:100%}
-:root:root .at-tel #at-wyniki{width:286px;max-height:52svh}
 /* film: teksty drobniejsze, a lista scen w dwóch kolumnach, bo jedna nie mieści się na wysokość ekranu; okno osoby przestaje ją przycinać */
 :root:root .sym #vF{overflow:visible;container-type:normal}
 :root:root .sym #vF .sceny-menu{z-index:9}
@@ -343,3 +365,9 @@
 :root:root .sym #vF .chip .fala{display:none}
 :root:root .sym .tag.widok-f,:root:root .sym #vF .tag.narozny:not(.prawy){display:none}
 }
+
+/* w Atlasie pytanie stoi na końcu strony: nad menu zakrywało zakładki, czyli wszystko, czym się tu pracuje, i odpowiedź, że włókien nie ma (przegląd
+   2027-01-01). Bez odpowiedzi ciasteczka i tak nie ma, a na innych stronach pas stoi jak stał */
+:root:root.at-telefon .zgoda:not(.zgoda-dol){display:none}
+:root:root.at-telefon .zgoda{position:static;bottom:auto;margin:28px 0 0;max-width:none;padding:12px 20px;border:0;border-top:1px solid rgba(180,155,100,.2);border-radius:0}
+:root:root.at-telefon.zgoda-widoczna body{padding-bottom:var(--dol)}

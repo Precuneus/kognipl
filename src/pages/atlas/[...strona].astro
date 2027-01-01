@@ -95,13 +95,19 @@ const opis = glowna || !k ? 'Atlas mózgu 3D online na kogni.pl. Obracasz mózg,
           {/* w trybie Drogi lista dróg istoty białej w grupach (jego słowa, 2026-12-31: *We lack white matter tracts. we should add them*) */}
           <div class="at-lista at-lista-off" data-tryb="drogi" data-nazwa="Droga" data-wszystkie="bez zaznaczenia"><select hidden><option value="">wybierz drogę</option>{[...new Set(DROGI.map((d) => d.grupa))].map((g) => <optgroup label={g}>{DROGI.filter((d) => d.grupa === g).map((d) => <option value={d.kod}>{d.nazwa}</option>)}</optgroup>)}</select></div>
           <div class="at-lista at-lista-off at-szukaj" data-tryb="obszary polaczenia">
-            <label class="sr-only" for="at-szukaj">Szukaj obszaru</label>
-            <input id="at-szukaj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="at-wyniki" autocomplete="off" spellcheck="false" placeholder="szukaj obszaru" data-lista={JSON.stringify(grupy)} />
-            <ul id="at-wyniki" tabindex="-1" role="listbox" aria-label="Obszary" hidden></ul>
+            {/* na telefonie pole jest przyciskiem z nazwą, jak w innych trybach, a szukanie i lista stoją w arkuszu pod mózgiem, więc klawiatura wychodzi
+                dopiero po dotknięciu szukania (jego słowa, 2027-01-01: *the search sometimes jumps and covers the screen*) */}
+            <div class="at-wybor at-pole"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="at-arkusz"><span class="sr-only">Obszar </span><span class="sceny-nazwa">wybierz obszar</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+            <div class="at-ark" id="at-arkusz">
+              <label class="sr-only" for="at-szukaj">Szukaj obszaru</label>
+              <input id="at-szukaj" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="at-wyniki" autocomplete="off" autocorrect="off" autocapitalize="off" enterkeyhint="search" spellcheck="false" placeholder="szukaj obszaru" data-lista={JSON.stringify(grupy)} />
+              <button type="button" class="at-ark-x" aria-label="Zamknij listę">×</button>
+              <ul id="at-wyniki" tabindex="-1" role="listbox" aria-label="Obszary" hidden></ul>
+            </div>
           </div>
           {/* tryby w menu rozwijanym (jego słowa, 2026-12-13: *make the sieci, polaczenia, platy etc a dropdown menu*), jak menu scen Animacji:
               przycisk nazywa tryb złotem z ▾, lista trybów pod nim */}
-          <div class="at-tryb sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="at-tryby"><span class="sr-only">Tryb </span><span class="sceny-nazwa">Sieci</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" id="at-tryby" role="group" aria-label="Co zaznacza klik" hidden><button type="button" data-tryb="sieci" aria-pressed="true">Sieci</button><button type="button" data-tryb="platy" aria-pressed="false">Płaty</button><button type="button" data-tryb="obszary" aria-pressed="false">Obszary</button><button type="button" data-tryb="polaczenia" aria-pressed="false">Połączenia</button><button type="button" data-tryb="drogi" aria-pressed="false">Drogi</button></div></div>
+          <div class="at-tryb sceny-menu"><button class="sceny-btn" type="button" aria-expanded="false" aria-controls="at-tryby"><span class="sr-only">Tryb </span><span class="sceny-nazwa">Sieci</span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" id="at-tryby" role="group" aria-label="Co zaznacza klik" hidden><div class="at-ark-gora"><span>Tryb</span><button type="button" class="at-ark-x" aria-label="Zamknij listę">×</button></div><button type="button" data-tryb="sieci" aria-pressed="true">Sieci</button><button type="button" data-tryb="platy" aria-pressed="false">Płaty</button><button type="button" data-tryb="obszary" aria-pressed="false">Obszary</button><button type="button" data-tryb="polaczenia" aria-pressed="false">Połączenia</button><button type="button" data-tryb="drogi" aria-pressed="false">Drogi</button></div></div>
         </div>
         {/* mózg w 3D jest ryciną centralną (jego słowa, 2026-11-11: *make the brain with the sliders central. We want to have this as a central
             figure... and... somehow show the slices relative to this brain*, potem *can we make C and possible to rotate?*) */}
@@ -191,19 +197,48 @@ const opis = glowna || !k ? 'Atlas mózgu 3D online na kogni.pl. Obracasz mózg,
         setTimeout(function () { blok.classList.add('at-gotowe'); }, 4000);
         var B = ['.at-widok', '.at-mozdzek', '.at-pien'].map(function (q) { return sc.querySelector(q); }).filter(Boolean);
         var domy = [].slice.call(sc.childNodes), wPasku = [].slice.call(pasek.childNodes), tryb = pasek.querySelector('.at-tryb'), tu = pasek.querySelector('.wk-tu');
+        // pytanie o ciasteczko idzie na telefonie na koniec strony, a na szerszym ekranie wraca na swoje miejsce (`telefon.css`)
+        var pyt = document.querySelector('.zgoda'), poPyt = pyt && pyt.nextSibling, gotowa = false, zgoda = function () { if (!pyt || !gotowa) return; var t = blok.classList.contains('at-tel'); pyt.classList.toggle('zgoda-dol', t); if (t) document.body.appendChild(pyt); else if (poPyt && pyt.nextSibling !== poPyt) poPyt.parentNode.insertBefore(pyt, poPyt); };
         var ust = function () {
           if (blok.classList.contains('at-pelny') || mq.matches === blok.classList.contains('at-tel')) return;
-          blok.classList.toggle('at-tel', mq.matches);
+          blok.classList.toggle('at-tel', mq.matches); document.documentElement.classList.toggle('at-telefon', mq.matches);
           if (mq.matches) { gl.insertBefore(pasek, sc.nextSibling); gl.insertBefore(zakl, pasek.nextSibling); gl.insertBefore(tu, zakl.nextSibling); panel.appendChild(B[0]); wylacz.appendChild(B[1]); wylacz.appendChild(B[2]); karty.forEach(function (k) { k.co.forEach(function (e) { k.t.appendChild(e); }); }); zLaczy(); pasek.insertBefore(tryb, pasek.querySelector('.at-lista')); }
           else { for (var i = domy.length - 1; i >= 0; i--) if (B.indexOf(domy[i]) >= 0) sc.insertBefore(domy[i], domy[i + 1] || null); wPasku.forEach(function (w) { pasek.appendChild(w); }); [pole3, ciecia].forEach(function (e) { gl.insertBefore(e, brak); }); gl.insertBefore(kol, brak.nextSibling); ciecia.insertBefore(szklo, szkloPo); zLaczy(); zakl.remove(); blok.insertBefore(pasek, pierwszy); }
+          zgoda(); blok.dispatchEvent(new CustomEvent('at-uklad'));
         };
-        ust(); document.addEventListener('DOMContentLoaded', zLaczy); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
-        var pole = blok.querySelector('#at-szukaj'), vv = window.visualViewport, nad = function () {
-          // lista kończy się pod nagłówkiem strony, który leży nad nią: pierwszy wynik stał pod logo i palec otwierał stronę główną (audyt 2027-01-01)
-          var h = document.querySelector('.rocznik-head'), dol = h && !blok.classList.contains('at-pelny') ? h.getBoundingClientRect().bottom : 0;
-          blok.style.setProperty('--at-nad', Math.max(110, Math.round(pole.getBoundingClientRect().top - Math.max(vv ? vv.offsetTop : 0, dol) - 14)) + 'px');
+        ust(); document.addEventListener('DOMContentLoaded', function () { gotowa = true; zLaczy(); zgoda(); }); if (mq.addEventListener) mq.addEventListener('change', ust); else mq.addListener(ust);
+        // każda lista na telefonie to arkusz od dolnej krawędzi mózgu do dołu ekranu, więc mózg widać, kiedy się wybiera; przy szukaniu arkusz bierze
+        // dokładnie to, co zostawia klawiatura (jego nagranie, 2027-01-01: Safari przewijało stronę do pola, a lista zakrywała resztę mózgu)
+        var vv = window.visualViewport, zmierz = function () {
+          if (!blok.classList.contains('at-ark-otw')) return;
+          blok.style.setProperty('--ark', Math.round(Math.max(60, Math.min(sc.getBoundingClientRect().bottom, innerHeight - 250))) + 'px');
+          blok.style.setProperty('--vv-t', Math.round(vv ? vv.offsetTop : 0) + 'px'); blok.style.setProperty('--vv-h', Math.round(vv ? vv.height : innerHeight) + 'px');
+          // Safari przewija stronę pod listą, która sama nie ma czego przewijać (WebKit 243452), więc taka lista nie bierze przeciągnięcia
+          [].forEach.call(blok.querySelectorAll('.at-pasek .sceny:not([hidden]),#at-wyniki'), function (l) { l.style.touchAction = l.scrollHeight > l.clientHeight + 1 ? '' : 'none'; });
         };
-        pole.addEventListener('focus', nad); pole.addEventListener('input', nad); if (vv) { vv.addEventListener('resize', nad); vv.addEventListener('scroll', nad); }
+        blok.addEventListener('lista-otwarta', function (e) { var o = !!e.detail && blok.classList.contains('at-tel'); blok.classList.toggle('at-ark-otw', o); zakl.inert = o; zmierz(); });
+        // arkusz zamyka też pociągnięcie w dół za jego nagłówek, jak w aplikacjach telefonu
+        var chwyt = null, pusc = function () { if (!chwyt) return; var c = chwyt; chwyt = null; c.a.style.transform = ''; if (c.d > 60) blok.dispatchEvent(new CustomEvent('at-zamknij')); };
+        blok.addEventListener('touchstart', function (e) { pusc(); var a = e.target.closest('.at-pasek .sceny,.at-ark'); if (!a || e.touches.length > 1 || !blok.classList.contains('at-ark-otw') || blok.classList.contains('at-ark-pisze') || a.getBoundingClientRect().top < 1 || e.target.closest('#at-wyniki,.at-ark-x') || (a.classList.contains('sceny') && !e.target.closest('.at-ark-gora'))) return; chwyt = { a: a, y: e.touches[0].clientY, d: 0 }; }, { passive: true });
+        blok.addEventListener('touchmove', function (e) { if (!chwyt) return; chwyt.d = Math.max(0, e.touches[0].clientY - chwyt.y); chwyt.a.style.transform = chwyt.d > 6 ? 'translateY(' + chwyt.d + 'px)' : ''; }, { passive: true });
+        blok.addEventListener('touchend', pusc); blok.addEventListener('touchcancel', function () { if (chwyt) chwyt.d = 0; pusc(); });
+        // krótkie pociągnięcie po liście, która nie ma czego przewijać, Safari może policzyć jako stuknięcie i wybrać wiersz
+        var od = null, droga = 0;
+        blok.addEventListener('touchstart', function (e) { od = [e.touches[0].clientX, e.touches[0].clientY]; droga = 0; }, { passive: true });
+        blok.addEventListener('touchmove', function (e) { if (od) droga = Math.max(droga, Math.hypot(e.touches[0].clientX - od[0], e.touches[0].clientY - od[1])); }, { passive: true });
+        // drugie stuknięcie tuż po tym, które zamknęło listę, trafiało w to, co pod nią leżało (przegląd 2027-01-01)
+        var klik = -1e4, zamkniete = -1e4, gdzie = [0, 0];
+        blok.addEventListener('lista-otwarta', function (e) { if (!e.detail && performance.now() - klik < 80) zamkniete = performance.now(); });
+        document.addEventListener('click', function (e) { if (e.detail && blok.classList.contains('at-tel') && performance.now() - zamkniete < 350 && Math.hypot(e.clientX - gdzie[0], e.clientY - gdzie[1]) < 30) { e.preventDefault(); e.stopPropagation(); return; } klik = performance.now(); gdzie = [e.clientX, e.clientY]; }, true);
+        blok.addEventListener('click', function (e) { var d = droga; droga = 0; if (d > 12 && blok.classList.contains('at-ark-otw') && e.target.closest('.at-pasek .sceny,.at-ark')) { e.preventDefault(); e.stopPropagation(); } }, true);
+        // rząd wybranych gaśnie na tym brzegu, za którym coś jeszcze stoi
+        var brzegi = function () { lista.style.setProperty('--l', lista.scrollLeft > 4 ? '30px' : '0px'); lista.style.setProperty('--p', lista.scrollWidth - lista.clientWidth - lista.scrollLeft > 4 ? '30px' : '0px'); };
+        lista.addEventListener('scroll', brzegi, { passive: true }); new MutationObserver(brzegi).observe(lista, { childList: true }); rzad.addEventListener('click', brzegi);
+        // spis wyników skraca się przy pisaniu, a to, czy jest co przewijać, liczy się od nowa
+        new MutationObserver(zmierz).observe(qb('#at-wyniki'), { childList: true });
+        // mózg schodzi też wtedy, gdy zmienia się długość tego, co pod nim
+        if (window.ResizeObserver) new ResizeObserver(zmierz).observe(gl);
+        addEventListener('scroll', zmierz, { passive: true }); addEventListener('resize', zmierz); if (vv) { vv.addEventListener('resize', zmierz); vv.addEventListener('scroll', zmierz); }
         new MutationObserver(ust).observe(blok, { attributes: true, attributeFilter: ['class'] });
         // mózg na pierwszym miejscu (jego słowa, 2026-12-30: *it became a bit noisy. The brain should be on the first place*): na komputerze
         // jeden dok ze szkła pod mózgiem, a wyłączniki czekają za przyciskiem ⋯; na telefonie ⋯ rozwija je w miejscu
@@ -267,7 +302,7 @@ const opis = glowna || !k ? 'Atlas mózgu 3D online na kogni.pl. Obracasz mózg,
   document.querySelectorAll<HTMLElement>('.at-lista[data-wszystkie]').forEach((l) => {
     const s = l.querySelector('select')!, grid = document.querySelector<HTMLElement>('.at-grid')!, barwy = JSON.parse(grid.dataset.kolory || '{}');
     const m = document.createElement('div'); m.className = 'at-wybor sceny-menu';
-    m.innerHTML = '<button class="sceny-btn" type="button" aria-expanded="false"><span class="sr-only">' + l.dataset.nazwa + ' </span><span class="sceny-nazwa"></span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" role="group" aria-label="' + l.dataset.nazwa + '" hidden></div>';
+    m.innerHTML = '<button class="sceny-btn" type="button" aria-expanded="false"><span class="sr-only">' + l.dataset.nazwa + ' </span><span class="sceny-nazwa"></span><svg class="strz" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sceny" role="group" aria-label="' + l.dataset.nazwa + '" hidden><div class="at-ark-gora"><span>' + l.dataset.nazwa + '</span><button type="button" class="at-ark-x" aria-label="Zamknij listę">×</button></div></div>';
     const lista = m.querySelector('.sceny')!, nazwa = (o: HTMLOptionElement) => (o.value ? o.textContent!.replace(/^[A-Z]+ · /, '') : l.dataset.wszystkie!);
     let grupa = '';
     [...s.options].filter((o) => o.value !== 'wiele').forEach((o) => {

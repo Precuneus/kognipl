@@ -111,7 +111,8 @@ export function szukajWiki(root) {
   // lista zostaje, gdy ręka idzie do zapalonych kart w grafie, a znika, gdy idzie gdzie indziej
   document.addEventListener('pointerdown', (e) => { if (otwarta() && !root.contains(e.target) && !(gw && gw.contains(e.target))) otworz(false); });
   // na karcie lista znika razem z fokusem, także po „Gotowe” na klawiaturze telefonu
-  root.addEventListener('focusout', (e) => { if (e.relatedTarget ? !root.contains(e.relatedTarget) : !gw) otworz(false); });
+  // Safari oddaje fokus przodkowi pola, kiedy palec dotyka czegoś, co go nie bierze: to znaczy tyle, co fokus donikąd (2027-01-01)
+  root.addEventListener('focusout', (e) => { const c = e.relatedTarget; if (c && !c.contains(root) ? !root.contains(c) : !gw) otworz(false); });
   if (gw) gw.addEventListener('graf-pusty', () => otworz(false));
   try { if (history.state && history.state.szukaj) pole.value = history.state.szukaj; } catch (e) {}
 }

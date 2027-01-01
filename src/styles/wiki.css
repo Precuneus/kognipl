@@ -125,6 +125,8 @@ html.zgoda-widoczna{scroll-padding-bottom:calc(var(--zgoda-h,64px) + 24px)}
 .at-szukaj input:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 #at-wyniki{position:absolute;z-index:10;top:calc(100% + 6px);right:0;width:max(100%,330px);max-height:min(420px,60vh);overflow:auto;margin:0;padding:6px;list-style:none;background:#16140f;border:1px solid rgba(180,155,100,.32);border-radius:2px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
 #at-wyniki[hidden]{display:none}
+/* części arkusza z telefonu (`telefon.css`) nie mają na komputerze własnego miejsca */
+.at-pole,.at-ark-gora,.at-ark-x{display:none}.at-ark{display:contents}
 #at-wyniki [role="option"]{padding:7px 10px;border-radius:2px;font-size:13.5px;line-height:1.35;color:#e2ddd4;cursor:pointer}
 #at-wyniki [role="option"]:hover,#at-wyniki .at-w-akt{background:rgba(240,192,96,.14)}
 #at-wyniki [aria-selected="true"]{color:#f0c060}
@@ -591,7 +593,6 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 @media (hover:hover){.at-wybor .sceny-btn:hover{border-color:rgba(255,255,255,.5)}.at-wybor .sceny button:hover{color:#f0c060;background:rgba(240,192,96,.08)}}
 .at-wybor .sceny-btn:focus-visible{outline:2px solid #f0c060;outline-offset:2px}.at-wybor .sceny button:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
 :root:root .at-tel .at-wybor .sceny-btn{width:100%;height:44px;font-size:16px;border-radius:11px}
-:root:root .at-tel .at-wybor .sceny{left:auto;right:0}
 :root:root .at-tel .at-wybor .sceny button{min-height:44px;font-size:16px}
 @media (min-width:721px) and (max-width:999px){.at-wybor .sceny{top:calc(100% + 6px);bottom:auto}}
 .at-pelny .at-wybor .sceny{top:calc(100% + 6px);bottom:auto;left:auto;right:0}
@@ -702,7 +703,7 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 
 /* Drogi (2026-12-31): nagłówki grup w liście i końce drogi za jej nazwą */
 .at-wybor .at-w-naglowek{padding:12px 14px 5px;font:italic 400 13px/1.2 Brygada,serif;color:#bdb5a6}.at-wybor .at-w-naglowek::first-letter{text-transform:uppercase}
-@media (max-width:720px){:root:root .at-tel .at-wybor .sceny{max-width:calc(100vw - 40px);max-height:min(400px,42svh)}:root:root .at-tel .at-wybor .sceny button[data-w]{white-space:normal}}
+:root:root .at-tel .at-wybor .sceny button[data-w]{white-space:normal}
 
 /* z czym łączy się zaznaczone miejsce, słowami (2026-12-31): nagłówek grupy to sieć w swojej barwie, nazwa dokłada miejsce do wybranych */
 .at-laczy h2:not(:first-child){margin-top:22px}

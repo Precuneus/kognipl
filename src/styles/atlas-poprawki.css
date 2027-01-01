@@ -2,6 +2,7 @@
 
 /* zdanie przy zaznaczeniu mówi, co robisz, kiedy ta sieć albo ten płat jest aktywny; ciszej niż nazwa, w tym samym wierszu */
 .wk-tu .at-rola{color:#a9a194;margin-left:6px}
+.wk-tu>.sr-only:first-child+.at-rola{margin-left:0}
 
 /* nazwy płatów na mózgu, tagiem jak w przekrojach */
 .at-3d-platy{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}

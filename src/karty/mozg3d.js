@@ -1782,6 +1782,9 @@ export async function mozg3d(el) {
     // palec drży bardziej niż mysz, więc stuknięcie znosi 12 px ruchu
     const palec = e.pointerType === 'touch';
     if (Math.hypot(e.clientX - sx, e.clientY - sy) > (palec ? 12 : 5) || performance.now() - t0 > 600) return;
+    // na telefonie stuknięcie w mózg zamyka otwartą listę i niczego nie wybiera, a obrót ją zostawia (przegląd 2027-01-01: student zamykał listę
+    // i gubił wybrany hipokamp)
+    if (renderer.domElement.closest('.at-ark-otw')) { renderer.domElement.dispatchEvent(new CustomEvent('at-zamknij', { bubbles: true })); return; }
     // w Drogach klik bierze drogę, której włókno leży pod wskaźnikiem
     if (stan.tryb === 'drogi') {
       const kod = drogaPod(e);

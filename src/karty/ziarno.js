@@ -1246,8 +1246,15 @@ export async function ziarno() {
     mozg.classList.toggle('at-obszary', t !== 'sieci');
     // w Połączeniach w miejscu listy stoi szukanie obszaru: wybrany obszar zaznacza parcelę w swoim środku
     listy.forEach((l) => l.classList.toggle('at-lista-off', !l.dataset.tryb.split(' ').includes(t)));
-    if (szukaj) szukaj.placeholder = t === 'polaczenia' ? 'szukaj miejsca' : 'szukaj obszaru';
+    if (szukaj) { szukaj.placeholder = t === 'polaczenia' ? 'szukaj miejsca' : 'szukaj obszaru'; if (szukaj.labels && szukaj.labels[0]) szukaj.labels[0].textContent = t === 'polaczenia' ? 'Szukaj miejsca' : 'Szukaj obszaru'; nazwijPole(); }
     if (t === 'polaczenia') zPolaczeniami(); else brakPolaczen(false);
+  }
+  // na telefonie nazwa wyboru stoi na przycisku, a pole w arkuszu służy tylko pisaniu
+  const telefon = () => !!szukaj && !!szukaj.closest('.at-tel');
+  function nazwijPole() {
+    const b = document.querySelector('.at-pole'), t = nazwaWSzukaniu();
+    if (b) { b.querySelector('.sr-only').textContent = tryb === 'polaczenia' ? 'Miejsce ' : 'Obszar '; b.querySelector('.sceny-nazwa').textContent = t || (tryb === 'polaczenia' ? 'wybierz miejsce' : 'wybierz obszar'); b.classList.toggle('at-wybrane', !!t); }
+    if (telefon()) { if (wyniki.hidden) szukaj.value = ''; } else if (document.activeElement !== szukaj || wyniki.hidden) szukaj.value = t;
   }
   const nazwaWSzukaniu = () => (wybor && wybor.typ === 'obszar' ? REG[wybor.n - 1][0] : wybor && wybor.typ === 'parcela' ? (wybor.zListy ? REG[wybor.zListy - 1][0] : nazwaParceli(wybor.k)) : '');
   // obrys drogi na przekrojach czeka na jej plik
@@ -1263,7 +1270,7 @@ export async function ziarno() {
     (w && w.typ === 'siec' ? w.kody : zestaw.length && !w ? [] : WSZYSTKIE).forEach((n) => LIT.add(n));
     widoki.forEach(wspolnota);
     tagi(); panel(); if (!bezAdresu) { adres(); zapiszCiecia(); }
-    if (szukaj && document.activeElement !== szukaj) szukaj.value = nazwaWSzukaniu();
+    if (szukaj) nazwijPole();
     // kilka sieci naraz (z karty wiki) lista nazywa kodami (przegląd Atlasu 2026-11-11: lista mówiła *wybierz sieć* nad pięcioma
     // zaznaczonymi sieciami)
     if (wybierajSiec) {
@@ -1435,7 +1442,18 @@ export async function ziarno() {
       // nazwa grupy listy niesie po | inne nazwy do szukania; część znajduje się też po nazwie swojej grupy w Allenie (*wzgórze* znajduje jądra wzgórza)
       const WPISY = LISTA.flatMap(([gi, xs]) => { const [g, ...gInne] = gi.split('|'); return xs.map(([n, i, inne, czesty, nad]) => ({ n, i, g, inne, czesty, nad, pn: plasko(n), pi: inne.map(plasko), pg: plasko([g, ...gInne, nad || ''].join(' ')) })); });
       let aktywny = -1, widac = [];
-      const otworz = (tak) => { wyniki.hidden = !tak; szukaj.setAttribute('aria-expanded', String(tak)); if (!tak) { szukaj.removeAttribute('aria-activedescendant'); aktywny = -1; } };
+      const otworz = (tak) => { wyniki.hidden = !tak; szukaj.setAttribute('aria-expanded', String(tak)); if (!tak) { szukaj.removeAttribute('aria-activedescendant'); aktywny = -1; } arkusz(tak); };
+      // arkusz na telefonie: przycisk z nazwą go otwiera, × zamyka, a klawiatura wychodzi dopiero po dotknięciu szukania
+      const blokA = szukaj.closest('.at-widoki'), poleA = document.querySelector('.at-pole .sceny-btn'), ark = document.querySelector('.at-ark');
+      let strona = 0, dodane = false;
+      const arkusz = (tak) => {
+        if (poleA.getAttribute('aria-expanded') === String(tak && telefon())) return;
+        poleA.setAttribute('aria-expanded', String(tak && telefon())); blokA.classList.toggle('at-ark-szuka', tak && telefon());
+        poleA.dispatchEvent(new CustomEvent('lista-otwarta', { bubbles: true, detail: tak && telefon() }));
+        if (!tak) { dodane = false; szukaj.value = ''; if (document.activeElement === szukaj) szukaj.blur(); }
+      };
+      // element listy na widoku przewija listę, nigdy stronę
+      const doWidoku = (el, srodek) => { const a = el.getBoundingClientRect(), b = wyniki.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) wyniki.scrollTop += srodek ? a.top - b.top - (b.height - a.height) / 2 : a.top < b.top ? a.top - b.top : a.bottom - b.bottom; };
       const drogiPo = (q) => (q.length < 3 ? [] : LISTA_DROG.filter((d) => plasko(d.nazwa + ' ' + d.en).includes(q)));
       const opcjaDrogi = (d) => '<li role="option" id="at-w-d-' + d.kod + '" data-d="' + d.kod + '" aria-selected="false">' + esc(d.nazwa) + ' <span class="at-w-pod">drogi</span><span class="at-plus' + (zestaw.some((q) => q.id === 'd-' + d.kod) ? ' at-jest' : '') + '" data-id="d-' + d.kod + '" aria-hidden="true"></span></li>';
       const bezParceli = (x) => tryb === 'polaczenia' && !!D && !parceleObszaru(D, x.i).length;
@@ -1477,7 +1495,7 @@ export async function ziarno() {
         otworz(true);
         aktywny = -1;
         const zaz = wyniki.querySelector('[aria-selected="true"]');
-        if (zaz) zaz.scrollIntoView({ block: 'nearest' }); else wyniki.scrollTop = 0;
+        if (zaz) doWidoku(zaz, telefon()); else wyniki.scrollTop = 0;
       };
       const zaznaczAktywny = (k) => {
         const el = wyniki.querySelectorAll('[role="option"]');
@@ -1485,16 +1503,17 @@ export async function ziarno() {
         aktywny = (k + el.length) % el.length;
         el.forEach((o, j) => o.classList.toggle('at-w-akt', j === aktywny));
         szukaj.setAttribute('aria-activedescendant', el[aktywny].id);
-        el[aktywny].scrollIntoView({ block: 'nearest' });
+        doWidoku(el[aktywny]);
       };
       // + w wierszu albo Shift i Enter: miejsce dochodzi do zestawu, a lista zostaje otwarta na następne
       const dolaczZListy = (n) => {
+        if (telefon()) { dodane = !!szukaj.value; szukaj.blur(); }   // klawiatura schodzi, więc widać, co + dołożył
         if (tryb === 'polaczenia') { dolaczObszar(n); return; }
         if (tryb !== 'obszary') ustawTryb('obszary');
         dolacz({ typ: 'obszar', n });
       };
       // droga znaleziona w szukaniu otwiera swój tryb
-      const wezDroge = (d, plus) => { if (plus) { dolacz({ typ: 'droga', d }); return; } otworz(false); szukaj.blur(); ustawTryb('drogi'); wybierz({ typ: 'droga', d }); };
+      const wezDroge = (d, plus) => { if (plus) { if (telefon()) { dodane = !!szukaj.value; szukaj.blur(); } dolacz({ typ: 'droga', d }); return; } otworz(false); szukaj.blur(); ustawTryb('drogi'); wybierz({ typ: 'droga', d }); };
       const wez = (n) => {
         otworz(false);
         if (!n) { wybierz(null); szukaj.value = ''; return; }
@@ -1506,17 +1525,36 @@ export async function ziarno() {
             const str = samWybor || zestaw.length ? stronaPola() : 0, k = parcelaObszaru(d, n, str);
             if (k < 0) return;
             wybierz({ typ: 'parcela', k, zListy: n, str }); if (!stalyWidok()) doParceli(k);
-            szukaj.value = nazwaWSzukaniu();
+            nazwijPole();
           });
           return;
         }
         if (tryb !== 'obszary') ustawTryb('obszary');
         hotReg = 0;
         wybierz({ typ: 'obszar', n });
-        szukaj.value = REG[n - 1][0];
+        nazwijPole();
         if (!stalyWidok()) doObszaru(n);
       };
-      szukaj.addEventListener('focus', () => { szukaj.select(); pokazWyniki(); });
+      poleA.addEventListener('click', (e) => { if (!wyniki.hidden) { otworz(false); return; } pokazWyniki(); if (!e.detail && !matchMedia('(pointer: coarse)').matches) szukaj.focus({ preventScroll: true }); });   // klik z VoiceOver też niesie detail 0
+      // × i puste miejsca arkusza nie zabierają fokusu polu: arkusz uciekał spod palca, zanim naciśnięcie się policzyło
+      ark.addEventListener('mousedown', (e) => { if (telefon() && e.target !== szukaj) e.preventDefault(); });
+      ark.querySelector('.at-ark-x').addEventListener('click', (e) => { otworz(false); if (!e.detail || !matchMedia('(pointer: coarse)').matches) poleA.focus({ preventScroll: true }); });   // po dotyku fokus zostawiał na przycisku złotą obwódkę, a VoiceOver bez niego gubi miejsce
+      // Safari przewija stronę do pola, które dostaje fokus pod klawiaturą, więc pole idzie na górę ekranu, zanim go dostanie
+      let dotyk = null;
+      szukaj.addEventListener('touchstart', (e) => { const t = e.touches[0]; dotyk = [t.clientX, t.clientY]; }, { passive: true });
+      szukaj.addEventListener('touchend', (e) => {
+        const t = e.changedTouches[0]; if (!telefon() || document.activeElement === szukaj || !dotyk) return;
+        if (e.cancelable) e.preventDefault(); if (Math.hypot(t.clientX - dotyk[0], t.clientY - dotyk[1]) > 12) return;   // pociągnięcie za pole rusza arkusz i nie jest dotknięciem
+        pisz(); szukaj.focus({ preventScroll: true });
+      }, { passive: false });
+      const pisz = () => { if (blokA.classList.contains('at-ark-pisze')) return; strona = scrollY; blokA.classList.add('at-ark-pisze'); if (dodane) { dodane = false; szukaj.value = ''; pokazWyniki(); } };
+      const poPisaniu = () => { blokA.classList.remove('at-ark-pisze'); const y = strona, wroc = () => { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); }; wroc(); setTimeout(wroc, 300); };
+      // klawiatura schowana bez „Gotowe” (gest na Androidzie) zostawia fokus w polu: okno wraca do pełnej wysokości, więc kończy się i pisanie
+      if (window.visualViewport) { let niskie = false; visualViewport.addEventListener('resize', () => { if (!blokA.classList.contains('at-ark-pisze')) { niskie = false; return; } const n = visualViewport.height < innerHeight - 120; if (niskie && !n) szukaj.blur(); niskie = n; }); }
+      document.addEventListener('pointerdown', (e) => { if (telefon() && !wyniki.hidden && !ark.contains(e.target) && !poleA.contains(e.target) && !e.target.closest('.at-3d')) otworz(false); });
+      blokA.addEventListener('at-uklad', () => { otworz(false); nazwijPole(); });
+      blokA.addEventListener('at-zamknij', () => { if (telefon() && !wyniki.hidden) otworz(false); });
+      szukaj.addEventListener('focus', () => { if (telefon()) { pisz(); if (wyniki.hidden) pokazWyniki(); return; } szukaj.select(); pokazWyniki(); });
       // po wyborze fokus zostaje w polu, więc klik w pole otwiera listę jeszcze raz
       szukaj.addEventListener('click', () => { if (wyniki.hidden) { szukaj.select(); pokazWyniki(); } });
       szukaj.addEventListener('input', pokazWyniki);
@@ -1527,12 +1565,12 @@ export async function ziarno() {
           const el = wyniki.querySelectorAll('[role="option"]'), o = el[aktywny] || (szukaj.value.trim() ? el[0] : null);
           if (o && o.getAttribute('aria-disabled') === 'true') return;
           if (o && o.dataset.d) wezDroge(o.dataset.d, e.shiftKey); else if (o && e.shiftKey && Number(o.dataset.n)) dolaczZListy(Number(o.dataset.n)); else if (o) wez(Number(o.dataset.n));
-        } else if (e.key === 'Escape') { e.preventDefault(); otworz(false); szukaj.value = nazwaWSzukaniu(); }
+        } else if (e.key === 'Escape') { e.preventDefault(); const t = telefon(); otworz(false); if (t) poleA.focus({ preventScroll: true }); else szukaj.value = nazwaWSzukaniu(); }
       });
       // klik w wynik nie zabiera fokusu polu, więc lista nie znika przed wyborem
       wyniki.addEventListener('mousedown', (e) => e.preventDefault());
-      wyniki.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (!o || o.getAttribute('aria-disabled') === 'true') return; if (o.dataset.d) { wezDroge(o.dataset.d, e.shiftKey || e.target.closest('.at-plus')); return; } const n = Number(o.dataset.n); if (n && (e.shiftKey || e.target.closest('.at-plus'))) dolaczZListy(n); else wez(n); });
-      szukaj.addEventListener('blur', () => { otworz(false); szukaj.value = nazwaWSzukaniu(); });
+      wyniki.addEventListener('click', (e) => { const o = e.target.closest('[role="option"]'); if (!o || o.getAttribute('aria-disabled') === 'true') return; if (o.dataset.d) { wezDroge(o.dataset.d, e.shiftKey || e.target.closest('.at-plus')); return; } const n = Number(o.dataset.n); if (n && (e.shiftKey || e.target.closest('.at-plus'))) dolaczZListy(n); else wez(n); if (telefon() && !e.detail && wyniki.hidden) poleA.focus({ preventScroll: true }); });
+      szukaj.addEventListener('blur', () => { if (telefon()) { poPisaniu(); return; } otworz(false); szukaj.value = nazwaWSzukaniu(); });
     }
     if (wybierajSiec) wybierajSiec.addEventListener('change', () => { const k = wybierajSiec.value; if (k !== 'wiele') wybierz(k ? { typ: 'siec', kody: [k] } : null, false, 'lista'); });
     if (wybierajDroge) wybierajDroge.addEventListener('change', () => { const d = wybierajDroge.value; wybierz(d ? { typ: 'droga', d } : null, false, 'lista'); });
@@ -1578,7 +1616,9 @@ export async function ziarno() {
     if (wybor && wybor.typ === 'obszar') { doObszaru(wybor.n); return; }
     if (goly && zasloniete(wybor)) mozg.dispatchEvent(new CustomEvent('atlas-ciecia', { detail: cieciaWyboru(wybor) }));
     else if (goly) mozg.dispatchEvent(new CustomEvent('atlas-otwarcie')); else doPunktu(ciecieMM('strzalkowy'), ciecieMM('czolowy'), ciecieMM('poziomy'));
-    if (goly) samo = pudlo(); else otwarte = pudlo();
+    if (goly) samo = pudlo();
+    // cięcie, którego nikt nie wybrał, zamyka powrót do rysunku także po wejściu na /atlas/ (przegląd 2027-01-01: po Płatach zostawało)
+    if (!goly || !wybor) otwarte = pudlo();
   }
   // ↻ i dwuklik zdejmują cięcia, a widok tkanki otwiera mózg z powrotem w miejscu startowym
   mozg.addEventListener('atlas-start', () => setTimeout(() => { if (widok) otworz(); }, 0));
