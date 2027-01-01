@@ -203,7 +203,7 @@ const OCKHAM = `<svg class="postac" viewBox="0 0 100 222" aria-hidden="true"><pa
   </section>
   <section class="roj-st poziom" data-k="osnowy" aria-label="Dyscypliny: socjologia, psychologia, biologia, fizyka, informatyka">
     <div class="roj-lepki"><div class="roj-tor">
-      {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - ' + WYS(k, j) + 'vh)'}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
+      {GRUPY.map((g, k) => g.slowa.map((w, j) => <span class="roj-slowo-osn" data-k={k} style={'--k:' + g.kolor + ';left:' + (35 + 240 * (j + .5) / g.slowa.length).toFixed(1) + 'vw;top:calc(' + YN_VH[k] + 'vh - 24px - var(--w,' + WYS(k, j) + 'vh))'} data-gesto={g.slowa.length > 5 ? j % 2 : undefined}>{[...w].map((z) => z === ' ' ? ' ' : <span class="zn">{z}</span>)}</span>))}
       <p class="roj-duze roj-spojrzenie"><span class="sr-only">{T.spojrzenie}</span>{SPOJ.map((w, k) => <span class="roj-spoj-w" aria-hidden="true" style={'--x:' + SPOJ_X[k] + ';top:calc(' + YN_VH[k] + 'vh - 2.9em);--i:' + k}>{w}</span>)}</p>
     </div>
     {GRUPY.map((g, k) => <div class="roj-mnich" data-k={k} style={'left:' + MNICH_X[k] + 'vw;top:calc(' + YN_VH[k] + 'vh - var(--mh))'}><div class="roj-mnich-c plonie" set:html={postac('m' + k, g.kolor)} /><span class="roj-mnich-nazwa" style={'color:' + g.kolor}>{BADACZ[g.nazwa] || g.nazwa}</span></div>)}
@@ -526,6 +526,9 @@ html.roj-cicho .roj-st.lepkie .roj-t.roj-mierz,html.roj-cicho .roj-st.lepkie .ro
   .roj-t p,.roj-lista li{font-size:15px}
   .roj-t p{text-shadow:0 0 4px #000,0 0 10px #000,0 0 18px #000}
   .roj-slowo-osn{font-size:11px}
+  /* dziesięć słów psychologii ma na telefonie po 94 px i wchodziły na siebie, więc stoją na przemian w dwóch rzędach (audyt 2027-01-01) */
+  .roj-slowo-osn[data-gesto="0"]{--w:0px}
+  .roj-slowo-osn[data-gesto="1"]{--w:16px}
   .roj-st.poziom{--mh:9.5vh}
   .roj .roj-ku-plotnu{width:18vw}
   .roj-cien{left:auto;right:-4px;top:-70px;height:90px}

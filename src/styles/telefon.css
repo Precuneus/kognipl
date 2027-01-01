@@ -100,7 +100,7 @@
 :root:root .gw{height:max(568px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 6px))!important;max-height:820px!important}
 
 :root:root .at.wk{padding-top:4px}
-:root:root .at-pin button{min-height:40px;font-size:14px}
+:root:root .at-pin button{min-height:40px;font-size:14px}:root:root .at-pin .at-pin-str{min-width:36px}
 :root:root .at-koniec{font-size:13px}
 :root:root .at-karty{margin-top:12px}
 :root:root .wk-zrodlo-mozg{text-align:left;font-size:14px;line-height:1.6;margin:0 0 16px;color:#a09888}
@@ -382,4 +382,36 @@
   :root:root .wk-anim,:root:root .roj-anim{right:4px;font-size:0;gap:0}
   :root:root .at-zakladki button{font-size:12px;padding-left:2px;padding-right:2px}
   :root:root .at-zak-kropki{display:none}
+  /* Atlas: tryb i lista w jednym rzędzie po połowie, suwak szkła pod swoimi słowami (miał tu zerową szerokość), wyłączniki i przyciski jeden pod drugim */
+  :root:root .at-tel .at-pasek{gap:6px}
+  :root:root .at-tel .at-tryb{width:calc(50% - 3px)}
+  :root:root .at-tel .at-pasek .at-lista,:root:root .at-tel .at-pasek .at-pole{flex:1 1 calc(50% - 3px);min-width:0}
+  :root:root .at-tel .at-pasek .sceny-btn.sceny-btn{gap:3px;padding:0 7px;font-size:12px}
+  :root:root .at-tel .at-pasek .sceny-nazwa.sceny-nazwa{font-size:12px}
+  :root:root .at-zak-p{padding:8px}
+  :root:root .at-zakl .at-panel .at-widok button{font-size:12px;padding:0 1px}
+  :root:root .at-zakl .at-szklo{flex-wrap:wrap!important;justify-content:space-between;height:auto!important;gap:0 6px}
+  :root:root .at-zakl .at-szklo span{font-size:12px!important}
+  :root:root .at-zakl .at-szklo input{order:3;flex:1 1 100%!important;width:100%!important}
+  :root:root .at-zakl :is(.at-zak-rzad,.at-wyb-pol){display:flex!important;flex-direction:column!important;gap:6px}
+  :root:root .at-zakl :is(.at-zak-rzad,.at-wyb-pol)>*{flex:none!important;width:100%!important;box-sizing:border-box}
+  /* suwaki cięć miały między słowami 22 px toru, więc słowa stoją nad nim */
+  :root:root .at-zakl .at-cie.at-cie{height:54px!important;padding-top:22px!important;box-sizing:border-box}
+  :root:root .at-zakl .at-cie .at-tor{left:10px!important;right:10px!important;top:14px!important;bottom:auto!important}
+  :root:root .at-zakl .at-cie>:is(.at-koniec-a,.at-za){top:2px!important;bottom:auto!important;transform:none!important}
+  :root:root .at-tel .at-3d>.at-3d-start,:root:root .at-tel .at-3d>.at-pelny-ekran{width:34px;height:34px;right:8px}
+  :root:root .at-tel .at-3d>.at-pelny-ekran{top:48px}
+  :root:root .at-3d-kier{font-size:11px}
+  /* Animacje: pasek czasu w swoim rzędzie, a zegar, tempo i pełny ekran pod nim; słowa w oknach mniejsze, wyłącznik nazw bez słowa */
+  :root:root .sym .app:not(.sym-pelny) .gracz,:root:root .sym .gracz{flex-wrap:wrap;justify-content:space-between;gap:4px 6px}
+  :root:root .sym .gracz .os{order:-2;flex:1 1 84px}
+  :root:root .sym .gracz>:not(.os,button,.tempo-m){order:-1;font-size:11px}
+  :root:root .sym .gracz .glif{width:36px;min-width:36px;height:36px}
+  :root:root .sym .gracz .sw{height:36px;font-size:12px}
+  :root:root .sym .rog .sw{font-size:0;gap:0;padding:0 5px}
+  :root:root .sym .tag:is(.narozny,.widok-f),:root:root .sym #bView{display:none!important}
+  :root:root .sym .tag.side{font-size:9px!important;padding:2px 4px!important}
+  :root:root .sym #vF .chip.chip{font-size:9px;gap:3px;padding:2px 4px}
+  :root:root .sym .stage .ex.ex-f{padding-left:0}
+  :root:root .sym .ex-f .ex-tyt,:root:root .sym .ex-f .ex-t{position:static;display:block;width:auto;margin:0;padding:0}
 }

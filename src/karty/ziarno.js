@@ -198,7 +198,7 @@ export async function ziarno() {
   { const q = new URLSearchParams(location.search).get('pokaz'); if (ATLAS && q === 'miedzy') jakie = 'miedzy'; else if (ATLAS && q === 'brak') jakie = ''; }
   { const s = /^\d{1,3}$/.exec(new URLSearchParams(location.search).get('szklo') || ''); if (ATLAS && s) mozg.__szklo = Math.min(100, Number(s[0])); }
   const PIN_KOL = ['#9fd0e0', '#e6a58c', '#b9d48c', '#e8d8b0', '#c9a8e0', '#e8b8d0', '#8fd6b8', '#d8b878', '#7fa8f0', '#f09aa8', '#a6e080', '#b9bccb', '#5fc7c7', '#d58fe0'];
-  const idPoz = (w) => (w.typ === 'droga' ? 'd-' + w.d : w.typ === 'siec' ? w.kody[0].toLowerCase() : w.typ === 'plat' ? 'l-' + platAdres(w.p) : w.typ === 'parcela' && !w.zListy ? 'p' + (w.k + 1) : (w.str ? 'r-' : 'o-') + REG[(w.zListy || w.n) - 1][4]);
+  const idPoz = (w) => (w.typ === 'droga' ? 'd-' + w.d : w.typ === 'siec' ? w.kody[0].toLowerCase() : w.typ === 'plat' ? 'l-' + platAdres(w.p) : w.typ === 'parcela' && !w.zListy ? 'p' + (w.k + 1) : (w.typ === 'parcela' && w.str ? 'r-' : 'o-') + REG[(w.zListy || w.n) - 1][4]);
   const pozycje = (w) => (!w ? [] : w.typ === 'siec' ? w.kody.map((kod) => ({ typ: 'siec', kody: [kod] })) : [w]);
   const kawalek = (w) => w.typ === 'parcela' && !w.zListy;
   // kawałek zakrętu, którego całość już stoi w polu, też tam jest (przegląd 2026-12-31: zakręt przedśrodkowy stał w polu jako „część 1” i „część 2”)
@@ -1067,7 +1067,7 @@ export async function ziarno() {
   const kartyWyboru = (w, t) => (w && w.typ === 'parcela' ? sieciParceli(w.k).map((n) => STRONY.siec[n]).filter(Boolean) : w && w.typ === 'siec' && w.kody.length > 1 ? w.kody.map((n) => STRONY.siec[n]).filter(Boolean) : [stronaWyboru(w, t)].filter(Boolean));
   // struktury pod korą, które mają włókna: jądro ogoniaste, hipokamp, skorupa, wzgórze (`wlokna_pliki.py`)
   const MA_WLOKNA = [2, 3, 5, 6];
-  const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) + (rysowana(w.d) ? ' (rysunek)' : '') : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) + ((w.zListy ? w.str : stronaPar(w.k)) ? ' P' : ' L') : REG[w.n - 1][0] + (tryb === 'polaczenia' && parceleW(w).length ? (stronaPola() ? ' P' : ' L') : ''));
+  const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) + (rysowana(w.d) ? ' (rysunek)' : '') : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) + ((w.zListy ? w.str : stronaPar(w.k)) ? ' P' : ' L') : REG[w.n - 1][0] + (tryb === 'polaczenia' && parceleW(w).length ? (regionW(w).str ? ' P' : ' L') : ''));
   const barwaPoz = (w) => (w.typ === 'siec' ? KOL[w.kody[0]] : w.typ === 'plat' ? PLAT_KOL[w.p] : w.typ === 'droga' && rysowana(w.d) ? ZLOTE : PIN_KOL.slice().sort((a, b) => zestaw.filter((q) => q.kolor === a).length - zestaw.filter((q) => q.kolor === b).length)[0]);
   // jedno miejsce, które jest też bieżącym wyborem, nosi złoto wyboru; przy kilku każde trzyma swoją barwę, bo inaczej *ta żółta* co chwilę byłaby inna
   const barwaTeraz = (q) => ((q.w.typ === 'obszar' || q.w.typ === 'parcela' || q.w.typ === 'droga') && zestaw.length === 1 && tenSam(q.w, wybor) ? ZLOTE : q.kolor);
@@ -1169,7 +1169,7 @@ export async function ziarno() {
   // Miejsce, od którego idą włókna (`wiazki.js`): sieć, płat, obszar z listy po swojej stronie albo parcela kliknięta na mózgu. Włókno należy do niego, kiedy
   // leży w nim jego koniec, w tych samych granicach, w jakich miejsce stoi na mózgu. Obszar czyta pliki parcel, których co najmniej dziesiąta część w nim
   // leży albo które zajmują co najmniej jego dziesiątą część
-  const regionW = (w) => (!w ? null : w.typ === 'obszar' ? { n: w.n, str: stronaPola() } : w.typ === 'parcela' && w.zListy ? { n: w.zListy, str: w.str || 0 } : null);
+  const regionW = (w) => (!w ? null : w.typ === 'obszar' ? { n: w.n, str: w.str ?? stronaPola() } : w.typ === 'parcela' && w.zListy ? { n: w.zListy, str: w.str || 0 } : null);
   const polaW = (w) => { const o = regionW(w); if (o) return (k, r) => k >= 0 && stronaPar(k) === o.str && wprost(r, o.n); const ks = parceleW(w); return (k) => ks.includes(k); };
   const rodzina = (y) => { const f = y && OBJ.sieci[y - 1] ? OBJ.sieci[y - 1][1].slice() : []; for (const { sieci: [a, b] } of WSP) if (f.includes(a) && !f.includes(b)) f.push(b); return f; };
   const pamiecMiejsc = new Map();
@@ -1213,10 +1213,10 @@ export async function ziarno() {
   // Miejsce z listy to cały obszar, więc niesie wszystkie swoje parcele, a miejsce kliknięte na mózgu jedną (anatom, 2026-12-31: z zakrętu przedśrodkowego
   // stał na mózgu sam dolny skrawek, więc wyglądało, jakby reszta zakrętu nie łączyła się ze skorupą ani ze wzgórzem; wcześniej tego wieczoru Atlas
   // dobierał jedną parcelę, która łączy się z największą liczbą pozostałych miejsc)
-  const parceleW = (w) => { const n = w.typ === 'obszar' ? w.n : w.typ === 'parcela' ? w.zListy : 0; if (n && D) { const p = parceleObszaru(D, n, w.typ === 'obszar' ? stronaPola() : w.str || 0); if (p.length) return p; } return w.typ === 'parcela' && w.k >= 0 ? [w.k] : []; };
+  const parceleW = (w) => { const n = w.typ === 'obszar' ? w.n : w.typ === 'parcela' ? w.zListy : 0; if (n && D) { const p = parceleObszaru(D, n, w.typ === 'obszar' ? w.str ?? stronaPola() : w.str || 0); if (p.length) return p; } return w.typ === 'parcela' && w.k >= 0 ? [w.k] : []; };
   // strona, po której leżą miejsca w polu: do prawego zakrętu przedśrodkowego z otwarcia lista dokładała lewą skorupę, a między nimi nie ma włókien
   // (audyt 2026-12-31: pierwsza próba pokazywała fałszywy brak połączeń)
-  const stronaPola = () => { const p = zestaw.map((q) => q.w).concat(wybor || []).filter((w) => w.typ === 'parcela').map((w) => (w.zListy ? w.str || 0 : stronaPar(w.k))); return p.length && p.every(Boolean) ? 1 : 0; };
+  const stronaPola = () => { const p = zestaw.map((q) => q.w).concat(wybor || []).filter((w) => w.typ === 'parcela' || (w.typ === 'obszar' && w.str !== undefined)).map((w) => (w.typ === 'obszar' || w.zListy ? w.str || 0 : stronaPar(w.k))); return p.length && p.every(Boolean) ? 1 : 0; };
   async function dolaczObszar(n) {
     const d = await zPolaczeniami(); if (!d) return;
     const str = stronaPola(), k = parcelaObszaru(d, n, str); if (k < 0) return;
@@ -1243,7 +1243,9 @@ export async function ziarno() {
     const akt = document.activeElement, fk = akt && lista.contains(akt) ? [akt.dataset.id, akt.className, [...lista.children].indexOf(akt.closest('li'))] : null, bylo = lista.children.length;
     lista.innerHTML = M.map((q) => {
       const imie = nazwaPoz(q.w), takich = M.filter((x) => nazwaPoz(x.w) === imie), nz = esc(imie + (takich.length > 1 ? ', część ' + (takich.indexOf(q) + 1) : ''));
-      return '<li class="at-pin' + (q.luzne && zestaw.length ? ' at-pin-luzny' : '') + '"><button type="button" class="at-pin-pokaz" data-id="' + q.id + '" aria-pressed="' + q.widac + '" data-podpis="' + (q.widac ? 'schowaj' : 'pokaż') + '"><i style="--c:' + (q.luzne ? q.kolor : barwaTeraz(q)) + '"></i><span>' + nz + '</span></button>'
+      const druga = drugaStrona(q.w), lit = / [LP]$/.exec(imie), prawa = lit && lit[0] === ' P', bezLit = druga && lit ? esc(imie.slice(0, -2)) : nz;
+      return '<li class="at-pin' + (q.luzne && zestaw.length ? ' at-pin-luzny' : '') + '"><button type="button" class="at-pin-pokaz" data-id="' + q.id + '" aria-pressed="' + q.widac + '" data-podpis="' + (q.widac ? 'schowaj' : 'pokaż') + '"><i style="--c:' + (q.luzne ? q.kolor : barwaTeraz(q)) + '"></i><span>' + bezLit + (bezLit !== nz ? '<span class="sr-only">, ' + (prawa ? 'prawa' : 'lewa') + ' półkula</span>' : '') + '</span></button>'
+        + (bezLit !== nz ? '<button type="button" class="at-pin-str" data-id="' + q.id + '" aria-label="' + bezLit + (prawa ? ' P' : ' L') + ', zmień na ' + (prawa ? 'lewą' : 'prawą') + ' półkulę" data-podpis="' + (prawa ? 'zmień na lewą' : 'zmień na prawą') + '">' + (prawa ? 'P' : 'L') + '</button>' : '')
         + (q.luzne && zestaw.length ? '<button type="button" class="at-pin-zostaw at-plus" data-id="' + q.id + '" aria-label="Zostaw w wybranych: ' + nz + '" data-podpis="zostaw w wybranych"></button>' : '')
         + '<button type="button" class="at-pin-x" data-id="' + q.id + '" aria-label="Usuń: ' + nz + '" data-podpis="usuń">×</button></li>';
     }).join('');
@@ -1309,6 +1311,7 @@ export async function ziarno() {
     }
     const id = b.dataset.id, q = zestaw.find((x) => x.id === id), l = luzne().find((x) => x.id === id);
     if (b.classList.contains('at-pin-czysc')) { zestaw = []; jakie = 'od'; skadTryb = ''; wybierz(null, false, 'dodaj'); }
+    else if (b.classList.contains('at-pin-str')) { const nowe = zmienStrone(id), f = nowe && lista.querySelector('.at-pin-str[data-id="' + nowe + '"]'); if (f) f.focus({ preventScroll: true }); return; }   // drugie naciśnięcie w tym samym miejscu wraca
     else if (b.classList.contains('at-pin-zostaw')) { wstaw(l.w); wybierz(wybor, false, 'dodaj'); }
     else if (b.classList.contains('at-pin-x')) { if (q) zdejmij([id]); else { const kody = wybor.typ === 'siec' ? wybor.kody.filter((x) => x.toLowerCase() !== id) : []; wybierz(kody.length ? { typ: 'siec', kody } : null, false, 'dodaj'); }
       if (!zestaw.length && !wybor && (jakie !== 'od' || skadTryb)) { jakie = 'od'; skadTryb = ''; wybierz(null, false, 'dodaj'); } }
@@ -1352,8 +1355,28 @@ export async function ziarno() {
   function drogiDoczytaj() {
     for (const w of [wybor, ...zestaw.map((q) => q.w)]) if (w && w.typ === 'droga' && !droga(w.d)) wczytajDroge(w.d, OBJ).then(() => { widoki.forEach((v) => { v.obrysyMm = ''; }); rysujWszystko(); }).catch(() => {});
   }
+  // Miejsce trzyma swoją półkulę. Wcześniej obszar przyniesiony z innego trybu albo z linku brał ją za każdym razem od reszty pola, więc lewe miejsce obok prawego
+  // przeskakiwało na prawą stronę po powrocie z innego trybu, a wysłany link pokazywał co innego niż ekran nadawcy (2027-01-01)
+  function ustalStrony() {
+    if (tryb !== 'polaczenia' || !D || !zestaw.some((q) => q.w.typ === 'obszar')) return;
+    const s = stronaPola();
+    for (const q of zestaw) if (q.w.typ === 'obszar') { const str = q.w.str ?? s, k = parcelaObszaru(D, q.w.n, str); if (k >= 0) { q.w = { typ: 'parcela', k, zListy: q.w.n, str }; q.id = idPoz(q.w); } }
+    zestaw = zestaw.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i);
+  }
+  // litera L albo P przy nazwie przenosi miejsce do drugiej półkuli (jego słowa, 2027-01-01: *ok for all 3*, o literze L, która zmienia się w P; z listy trafiało się tylko
+  // w lewą, a na telefonie prawa była nieosiągalna). Barwa i wiersz zostają; bieżący wybór zachowuje się jak wybrany z listy, więc cięcia i kamera idą za nim
+  const drugaStrona = (w) => { const o = D && tryb === 'polaczenia' ? regionW(w) : null, str = o && !o.str ? 1 : 0, k = o ? parcelaObszaru(D, o.n, str) : -1; if (k < 0) return null; const d = { typ: 'parcela', k, zListy: o.n, str }; return wszystkieMiejsca().some((x) => x.id === idPoz(d)) ? null : d; };
+  function zmienStrone(id) {
+    const q = wszystkieMiejsca().find((x) => x.id === id), w = q && drugaStrona(q.w); if (!w) return '';
+    // kawałek zaznaczony w tym miejscu idzie z nim, a kawałki z pola, które leżą w miejscu po nowej stronie, wchodzą do niego
+    const z = zestaw.find((x) => x.id === id), biezacy = !!wybor && (idPoz(wybor) === id || (kawalek(wybor) && parceleW(q.w).includes(wybor.k)));
+    if (z) { z.w = w; z.id = idPoz(w); const ks = parceleW(w); zestaw = zestaw.filter((x) => !(kawalek(x.w) && ks.includes(x.w.k))); }
+    wybierz(biezacy ? w : wybor, false, biezacy ? 'lista' : 'dodaj');
+    if (biezacy && !stalyWidok()) doMiejsca(w);
+    return idPoz(w);
+  }
   function wybierz(w, bezAdresu, skad = '') {
-    w = cale(w);
+    ustalStrony(); w = cale(w);
     if (skad !== 'dodaj') samWybor = !!w && skad !== 'tryb'; else if (!w) samWybor = false; else if (wZestawie(w)) samWybor = true;
     wybor = w;
     LIT.clear();
@@ -1379,7 +1402,7 @@ export async function ziarno() {
     // stan zostaje też na siatce, żeby mózg w 3D, który wczytuje się dłużej, zaczął od bieżącego zaznaczenia
     if (ATLAS) {
       const nazwa = !w ? '' : w.typ === 'droga' ? nazwaDrogi(w.d) : w.typ === 'obszar' ? REG[w.n - 1][0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) : w.kody.join(' · ');
-      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik', stoi: skad === 'dodaj' || ((skad === 'lista' || skad === 'tryb') && stalyWidok()), ks: w && w.typ === 'parcela' ? parceleW(w) : [], miejsce: w && w.typ === 'parcela' && D ? postacW(w) : null, zazId: w ? idPoz(w) : '', wPolu: zestaw.length > 1 && !!w && wZestawie(w), zestaw: zestaw.map((q) => ({ id: q.id, w: tryb === 'polaczenia' || q.w.typ === 'parcela' ? postacW(q.w) : q.w, kolor: barwaTeraz(q), widac: q.widac })), pokaz: rysuje(), przyklad: !!w && !samWybor, wlasny: !bezAdresu && skad !== 'tryb', miejsca: tryb === 'polaczenia' && D ? wszystkieMiejsca().filter((q) => q.widac && zWloknami(q.w)).map((q) => ({ ...miejsceW(q.w), id: q.id, kolor: q.luzne ? q.kolor : barwaTeraz(q) })) : [] };
+      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik', stoi: skad === 'dodaj' || ((skad === 'lista' || skad === 'tryb') && stalyWidok()), ks: w && w.typ === 'parcela' ? parceleW(w) : [], miejsce: w && w.typ === 'parcela' && D ? postacW(w) : null, zazId: w ? idPoz(w) : '', wPolu: zestaw.length > 1 && !!w && wZestawie(w), zestaw: zestaw.map((q) => ({ id: q.id, w: tryb === 'polaczenia' || q.w.typ === 'parcela' ? postacW(q.w) : q.w.typ === 'obszar' ? { typ: 'obszar', n: q.w.n } : q.w, kolor: barwaTeraz(q), widac: q.widac })), pokaz: rysuje(), przyklad: !!w && !samWybor, wlasny: !bezAdresu && skad !== 'tryb', miejsca: tryb === 'polaczenia' && D ? wszystkieMiejsca().filter((q) => q.widac && zWloknami(q.w)).map((q) => ({ ...miejsceW(q.w), id: q.id, kolor: q.luzne ? q.kolor : barwaTeraz(q) })) : [] };
       mozg.__stan = detail;
       policzWlokna(detail); chipy(); spis();
       odslon(w, skad);
@@ -1388,7 +1411,7 @@ export async function ziarno() {
   }
   // w jakiej postaci miejsce stoi na mózgu w Połączeniach: obszar z listy w swoich granicach i po swojej stronie, tak jak w Obszarach, a parcela kliknięta na
   // mózgu cała (do 2027-01-01 obszar stał jako jego parcele, więc trzon jądra ogoniastego wyglądał jak całe jądro)
-  const postacW = (w) => { const o = regionW(w), ks = o || w.typ === 'parcela' ? parceleW(w) : []; return !ks.length ? w : o ? { typ: 'obszar', n: o.n, str: o.str, gleb: ks.every((k) => k >= 400) } : { typ: 'parcela', k: ks[0], ks }; };
+  const postacW = (w) => { const o = regionW(w), ks = o || w.typ === 'parcela' ? parceleW(w) : []; return !ks.length ? (w.typ === 'obszar' ? { typ: 'obszar', n: w.n } : w) : o ? { typ: 'obszar', n: o.n, str: o.str, gleb: ks.every((k) => k >= 400) } : { typ: 'parcela', k: ks[0], ks }; };
   const tenSam = (a, b) => a && b && a.typ === b.typ && (a.typ === 'droga' ? a.d === b.d : a.typ === 'obszar' ? a.n === b.n : a.typ === 'plat' ? a.p === b.p : a.typ === 'parcela' ? a.k === b.k && (a.zListy || 0) === (b.zListy || 0) && (a.str || 0) === (b.str || 0) : a.kody.join() === b.kody.join());
   function kliknij(v, e) {
     if (tryb === 'drogi') return;   // drogę wybiera się z listy albo klikiem w jej włókna
@@ -1489,7 +1512,7 @@ export async function ziarno() {
     for (const id0 of (new URLSearchParams(location.search).get('razem') || '').split('.').filter(Boolean).slice(0, 24)) {
       const id = id0.replace(/!$/, '');
       const kod = id.toUpperCase(), n = /^[or]-/.test(id) ? REG.findIndex((x) => x[4] === id.slice(2)) + 1 : 0, p = id.startsWith('l-') ? PLATY.find((x) => platAdres(x) === id.slice(2)) : '', k = /^p\d+$/.test(id) ? Number(id.slice(1)) - 1 : -1;
-      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? (id[0] === 'r' ? { typ: 'parcela', k: -1, zListy: n, str: 1 } : { typ: 'obszar', n }) : p ? { typ: 'plat', p } : k >= 0 && k < 414 ? { typ: 'parcela', k } : null;
+      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? (id[0] === 'r' ? { typ: 'parcela', k: -1, zListy: n, str: 1 } : { typ: 'obszar', n, str: 0 }) : p ? { typ: 'plat', p } : k >= 0 && k < 414 ? { typ: 'parcela', k } : null;
       if (w) { wstaw(w); if (id0 !== id) { const q = zestaw.find((x) => x.id === id); if (q) q.widac = false; } }
     }
     if (zestaw.some((q) => q.w.typ === 'parcela')) zPolaczeniami();
@@ -1692,12 +1715,14 @@ export async function ziarno() {
       const pasuje = !!w && (t === 'obszary' ? obszar : t === 'polaczenia' ? w.typ === 'obszar' || w.typ === 'parcela' : w.typ === { sieci: 'siec', platy: 'plat', drogi: 'droga' }[t]);
       if (w && !pasuje) wstaw(w);
       ustawTryb(t); skadTryb = ''; hotReg = 0; hotPlat = '';
-      if (t !== 'polaczenia') for (const q of zestaw) if (q.w.zListy && !q.w.str) q.w = { typ: 'obszar', n: q.w.zListy };
+      if (t !== 'polaczenia') for (const q of zestaw) if (q.w.zListy && !q.w.str) q.w = { typ: 'obszar', n: q.w.zListy, str: 0 };
       if (!pasuje) { wybierz(null, false, zestaw.length ? 'dodaj' : 'tryb'); if (!zestaw.length && !stalyWidok()) zdejmijSamo(); return; }
-      if (t === 'obszary' && w.zListy) { wybierz({ typ: 'obszar', n: w.zListy }, false, 'dodaj'); return; }
+      // prawe miejsce z pola stoi już w swoim wierszu, więc nie dokłada drugiego jako wybór
+      if (t === 'obszary' && w.zListy && w.str && wZestawie(w)) { wybierz(null, false, 'dodaj'); return; }
+      if (t === 'obszary' && w.zListy) { wybierz({ typ: 'obszar', n: w.zListy, str: w.str || 0 }, false, 'dodaj'); return; }
       if (t !== 'polaczenia' || w.typ !== 'obszar') { wybierz(w, false, 'dodaj'); return; }
       if (!D) zaczekaj();
-      zPolaczeniami().then((d) => { if (!d || tryb !== 'polaczenia' || wybor !== w) { koniecCzekania(); return; } const str = stronaPola(), k = parcelaObszaru(d, w.n, str); wybierz(k < 0 ? w : { typ: 'parcela', k, zListy: w.n, str }, false, 'dodaj'); });
+      zPolaczeniami().then((d) => { if (!d || tryb !== 'polaczenia' || wybor !== w) { koniecCzekania(); return; } const str = w.str ?? stronaPola(), k = parcelaObszaru(d, w.n, str); wybierz(k < 0 ? w : { typ: 'parcela', k, zListy: w.n, str }, false, 'dodaj'); });
     };
     przyciski.forEach((b) => b.addEventListener('click', () => przejdz(b.dataset.tryb)));
     for (const z of ['click', 'change']) document.removeEventListener(z, zaWczesnie, true);
