@@ -2,11 +2,14 @@
 // visulised in the glossy atlas*, potem *okay, go*): nazwane pęczki z HCP-1065 (Yeh 2022), po 130 włókien na półkulę, i miejsce każdej drogi na
 // siatce Atlasu do obrysu na przekrojach. Pliki pisze `drogi.py` obok skryptów objętości; droga wczytuje się dopiero, kiedy ktoś ją wybierze.
 import { rozpakuj } from './zgodnosc.js';
-import META from './drogi.json';
+import DROGI from './drogi.json';
+import { PETLA, zrobPetle } from './petla.js';
 
 const KAT = '/images/mozg-widoki/drogi/';
+const META = [...DROGI, PETLA];
 const PO = Object.fromEntries(META.map((m) => [m.kod, m]));
 export const LISTA_DROG = META;
+export const rysowana = (kod) => !!(PO[kod] && PO[kod].rysunek);
 export const jestDroga = (kod) => !!PO[kod];
 export const nazwaDrogi = (kod) => (PO[kod] || { nazwa: '' }).nazwa;
 // nazwa angielska i struktury, w których leży najwięcej końców drogi (liczy je `drogi.py`; droga, która kończy się w zbyt wielu miejscach, ich nie ma)
@@ -16,6 +19,7 @@ const wczytane = {}, czeka = {};
 export const droga = (kod) => wczytane[kod] || null;
 export function wczytajDroge(kod, O) {
   if (!PO[kod]) return Promise.reject(new Error(kod));
+  if (PO[kod].rysunek) return Promise.resolve(wczytane[kod] || (wczytane[kod] = zrobPetle(O)));
   if (!czeka[kod]) czeka[kod] = fetch(KAT + kod + '.bin').then((r) => { if (!r.ok) throw new Error(kod); return rozpakuj(r); }).then((b) => {
     const d = new DataView(b.buffer, b.byteOffset, b.byteLength), n = d.getUint16(0, true), p = d.getUint16(2, true), L = new Float32Array(n * p * 3);
     let o = 4;

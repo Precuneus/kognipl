@@ -317,7 +317,6 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 .at-widoki.at-pelny .at-przyciski .at-pelny-ekran{width:34px}
 .at-widoki.at-pelny .at-przyciski{flex:0 1 auto;min-width:0;padding:2px}
 .at-widoki.at-pelny .at-pasek .wk-tu{min-width:160px}
-.at-widoki.at-pelny .at-przyciski .at-przypiete{position:static;flex:none;flex-wrap:nowrap;justify-content:flex-start;margin:0;gap:6px}
 /* rząd za szeroki na ekran przewija się w bok, a jego prawy brzeg gaśnie, póki dalej coś stoi (przegląd 2026-12-13: na telefonie
    *interfejs* i *stały widok* stały poza ekranem bez znaku, że są) */
 .at-widoki.at-pelny .at-przyciski.at-przewija{overflow-x:auto;scrollbar-width:thin}
@@ -361,24 +360,19 @@ html.at-bez-przewijania,html.at-bez-przewijania body{overflow:hidden}
 /* tam kolumna przekrojów zaczyna się pod dwoma rzędami wyłączników, bo trzeci zasłaniał wierzch przekroju poziomego (render 2026-12-13) */
 @media (min-width:721px) and (max-width:999px){.at-glowny:not(.at-bez-3d) .at-przypiete,.at-glowny:not(.at-bez-3d) .at-kol{margin-top:var(--pod-rzedami,66px)}.at-glowny:not(.at-bez-3d) .at-przypiete:not([hidden]) ~ .at-kol{margin-top:0}}
 /* przypięte struktury: chipy w kroju znaczników, kropka w barwie bryły; nowy obszar do przypięcia w przerywanej ramce */
-.at-przypiete{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;flex:0 0 100%;order:0}
 .at-przypiete[hidden]{display:none}
-.at-pin{display:inline-flex;align-items:stretch;border:1px solid rgba(226,200,150,.45);border-radius:2px;background:rgba(14,13,11,.75)}
-.at-pin button,.at-pin-nowy{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;font:500 12.5px/1 Brygada,serif;color:#e2ddd4;background:none;border:0;border-radius:2px;padding:6px 6px 6px 11px;cursor:pointer}
+.at-pin button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:30px;font:500 12.5px/1 Brygada,serif;color:#e2ddd4;background:none;border:0;border-radius:2px;padding:6px 6px 6px 11px;cursor:pointer}
 .at-pin .at-pin-x{padding:6px 11px 6px 4px;font-size:15px;color:#cfc8bb}
-.at-pin-pokaz i{flex:none;width:9px;height:9px;border-radius:50%}
 .at-pin-pokaz[aria-pressed="false"]{color:#8d867a}
 .at-pin-pokaz[aria-pressed="false"] i{opacity:.3}
-.at-pin-nowy{padding:6px 11px;color:#cfc8bb;background:rgba(14,13,11,.75);border:1px dashed rgba(226,200,150,.55)}
-.at-pin button:hover,.at-pin-nowy:hover{color:#f0c060}
-.at-pin button:focus-visible,.at-pin-nowy:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
-.at-pin button::after,.at-pin-nowy::after{content:attr(data-podpis);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
-@media (hover:hover){.at-pin button:hover::after,.at-pin-nowy:hover::after{opacity:1}}
-.at-pin button:focus-visible::after,.at-pin-nowy:focus-visible::after{opacity:1}
+.at-pin button:hover{color:#f0c060}
+.at-pin button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+.at-pin button::after{content:attr(data-podpis);position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font:500 12px/1 Brygada,serif;color:#e2ddd4;background:rgba(14,13,11,.9);border:1px solid rgba(226,200,150,.45);border-radius:2px;padding:4px 7px;pointer-events:none;opacity:0;z-index:6}
+@media (hover:hover){.at-pin button:hover::after{opacity:1}}
+.at-pin button:focus-visible::after{opacity:1}
 /* na komputerze w rzędzie nad sceną, za ↻, móżdżkiem i interfejsem (--pin-l mierzy `mozg3d.js`), do kolumny przekrojów;
    chip do przypięcia stoi pierwszy, przypięte za nim, a gdy się nie mieszczą, schodzą do drugiego wiersza i scena schodzi z nimi */
-@media (min-width:1000px){.at-glowny:not(.at-bez-3d) .at-przypiete{position:absolute;top:0;left:var(--pin-l,300px);right:var(--kol-w,200px);z-index:3;justify-content:flex-start;align-items:center;min-height:34px}}
-.at-pin,.at-pin-nowy{max-width:100%}.at-pin .at-pin-pokaz{flex:1 1 auto;min-width:0}.at-pin .at-pin-x{flex:none}.at-pin button,.at-pin-nowy{text-align:left}
+.at-pin{max-width:100%}.at-pin .at-pin-pokaz{flex:1 1 auto;min-width:0}.at-pin .at-pin-x{flex:none}.at-pin button{text-align:left}
 /* nazwa części pod wskaźnikiem na mózgu w 3D, w kroju znacznika przekrojów, nad suwakami i przekrojami */
 .wk-kody.at-3d-nazwa{z-index:6}
 /* bez WebGL albo bez objętości mózg w 3D znika, a przekroje z suwakami stoją same */
@@ -583,7 +577,6 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 :root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-pasek{position:absolute;width:1px;height:1px;min-height:0;margin:0;overflow:hidden;clip-path:inset(50%)}
 :root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(560px,calc(100vh - 118px),1040px)}
 }
-@media (min-width:1000px){:root:root .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d) .at-przypiete{transform:translate(-56px,-16px)}}
 /* menu sieci i płatów: ta sama tafla co menu trybu */
 .at-wybor{position:relative}
 .at-wybor .sceny-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:196px;height:42px;padding:0 13px 0 16px;box-sizing:border-box;font:500 14px/1 Brygada,serif;color:#e2ddd4;background:var(--szklo);border:1px solid var(--brzeg);border-radius:14px;box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);white-space:nowrap;cursor:pointer}
@@ -647,7 +640,6 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 @media (min-width:1000px){
 /* powrót do karty stoi nad sceną, a nie w rzędzie, który spychał menu pod ekran; pasek ciasteczka odsuwa menu od dołu */
 :root:root .wk.at .at-wroc{position:absolute;left:24px;top:52px;z-index:6;margin:0;padding:8px 0}
-.at-wroc:not([hidden])~.at-grid .at-przypiete{margin-top:34px}
 :root:root.zgoda-widoczna .at-widoki:not(.at-tel):not(.at-pelny) .at-glowny:not(.at-bez-3d){height:clamp(440px,calc(100vh - 78px - var(--zgoda-h,0px) - 16px),1100px)}
 }
 @media (min-width:1000px) and (max-width:1339px){.at-wiec{right:165px}}
@@ -705,11 +697,7 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 :root:root .at-wybor .sceny .at-plus[aria-pressed="true"],#at-wyniki .at-plus.at-jest{color:#ffd987;background:rgba(240,192,96,.16)}
 @media (hover:hover){:root:root .at-wybor .sceny .at-plus:hover,#at-wyniki .at-plus:hover{color:#ffd987;background:rgba(255,255,255,.09)}}
 #at-wyniki [role="option"]{position:relative;padding-right:46px!important}#at-wyniki .at-plus{position:absolute;right:4px;top:50%;height:30px;transform:translateY(-50%)}
-.at-pin,.at-pin-nowy,.at-pin-czysc{border:1px solid var(--brzeg);border-radius:99px;background:var(--szklo);box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
-.at-pin-nowy{border-style:dashed}.at-pin button{border-radius:99px}
-.at-pin-czysc{min-height:30px;padding:6px 12px;font:500 12.5px/1 Brygada,serif;color:#b3ab9e;cursor:pointer}.at-pin-czysc:hover{color:#ffd987}.at-pin-czysc:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
-.at-pin-brak{font:italic 400 13px/1.3 Brygada,serif;color:#b3ab9e}
-@media (max-width:720px){:root:root .at-wybor .sceny .at-plus,#at-wyniki .at-plus{width:44px;height:44px}#at-wyniki [role="option"]{padding-right:54px!important}:root:root .at-pin-czysc{min-height:40px;font-size:14px}}
+@media (max-width:720px){:root:root .at-wybor .sceny .at-plus,#at-wyniki .at-plus{width:44px;height:44px}#at-wyniki [role="option"]{padding-right:54px!important}}
 @media (max-width:999px){.at-przypiete:not([hidden])~.at-ciecia{margin-top:14px}}
 
 /* Drogi (2026-12-31): nagłówki grup w liście i końce drogi za jej nazwą */
@@ -724,18 +712,52 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 @media (hover:hover){.at-laczy .wk-chip:hover{color:#ffd987;border-color:rgba(240,192,96,.6)}}
 .at-laczy .wk-chip:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 @media (max-width:720px){.at-laczy-gr{grid-template-columns:minmax(0,1fr);gap:2px}.at-laczy-gr h3{min-height:30px}}
-.at-pin .at-pin-x{min-width:32px;justify-content:center;padding:6px 8px 6px 2px}
 /* niskie okno: pole suwaków urosło o zamek i szkło, więc przekroje stoją obok niego, a nie nad nim (audyt 2026-12-31) */
 @media (min-width:1000px) and (max-height:899px){
 :root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:66px;right:calc(50% - 50vw + 252px)}
 :root:root .at-widoki.at-pelny .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:16px;right:252px}
 }
-/* telefon w pełnym ekranie: wybrane miejsca mają własny rząd pod listami, zamiast stać za brzegiem przewijanego rzędu */
-@media (max-width:999px){.at-widoki.at-pelny .at-przyciski{flex-wrap:wrap}:root:root .at-widoki.at-pelny .at-przyciski .at-przypiete{flex:0 0 100%;flex-wrap:wrap;height:auto}}
-/* pełny ekran na komputerze: wybrane miejsca i zdanie o włóknach zawijają się przed krzyżykiem, zamiast wchodzić pod niego (2026-12-31) */
-@media (min-width:1000px){.at-widoki.at-pelny .at-przyciski{flex-wrap:wrap;row-gap:8px;padding-right:64px;box-sizing:border-box}.at-widoki.at-pelny .at-przyciski .at-przypiete{flex:0 1 auto;flex-wrap:wrap;height:auto;min-width:0}.at-widoki.at-pelny .at-przyciski .at-pin-brak{white-space:normal}}
 /* drobny druk w dwóch szpaltach: wiersz miał na laptopie 191 liter */
 @media (min-width:1000px){.wk-zrodlo-mozg{max-width:930px;margin-left:auto;margin-right:auto;text-align:left;columns:2;column-gap:40px}}
 #at-wyniki [role="option"].at-w-puste{color:#7d766a;cursor:default}#at-wyniki [role="option"].at-w-puste:hover{background:none}
 .at-laczy-skad{margin:18px 0 0;font:400 13.5px/1.5 Brygada,serif;color:#a9a194}
 .at-laczy-kogo{font-style:normal;color:#cfc8bb}.at-laczy-kogo::after{content:' · ';white-space:pre}
+/* pole wybranych miejsc (jego słowa, 2026-12-31: *make a box on the left with selected regions visible*): ta sama tafla co pole suwaków, po drugiej
+   stronie mózgu. Przyciski stoją na dole, a lista rośnie w górę, więc przycisk nie ucieka spod ręki */
+.at-przypiete{box-sizing:border-box;display:flex;flex-direction:column;width:232px;padding:10px 12px 12px;border:1px solid var(--brzeg);border-radius:16px;background:var(--szklo);box-shadow:var(--polysk);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}
+.at-bez-3d .at-przypiete{margin:0 auto 14px}
+.at-wyb-gora{display:flex;align-items:center;justify-content:space-between;min-height:28px;padding:0 4px;font:500 13px/1 Brygada,serif;letter-spacing:.04em;color:#b3ab9e}
+.at-pin-czysc{min-height:28px;margin-right:-4px;padding:4px 8px;border:0;border-radius:9px;background:none;font:500 13px/1 Brygada,serif;color:#b3ab9e;cursor:pointer}.at-pin-czysc[hidden]{display:none}
+.at-pin-czysc:hover{color:#ffd987}.at-pin-czysc:focus-visible{outline:2px solid #f0c060;outline-offset:-2px}
+.at-wyb-lista{display:flex;flex-direction:column;gap:2px;margin:2px 0 0;padding:0;list-style:none;max-height:min(252px,34vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.at-wyb-lista .at-pin{display:flex;align-items:center;margin:0;border-radius:10px}
+.at-pin .at-pin-pokaz{min-height:34px;padding:5px 4px 5px 8px;border-radius:10px;font-size:14px;line-height:1.2}
+.at-pin-pokaz i{flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:2px solid var(--c);background:var(--c)}
+.at-pin-luzny .at-pin-pokaz i{background:none}
+.at-pin .at-pin-x{width:32px;height:34px;min-height:0;justify-content:center;padding:0;border-radius:10px;font-size:16px}
+.at-pin .at-pin-zostaw{width:30px;height:34px;min-height:0;justify-content:center;padding:0;border-radius:10px;color:#b3ab9e}
+.at-pin .at-pin-zostaw::after{display:none}
+@media (hover:hover){.at-wyb-lista .at-pin:hover{background:rgba(255,255,255,.06)}}
+.at-pin button::after{z-index:9}.at-pin .at-pin-pokaz::after,.at-pin .at-pin-x::after{display:none}
+.at-pin-brak{margin:6px 0 0;padding:0 4px;font:italic 400 13px/1.35 Brygada,serif;color:#b3ab9e}.at-pin-brak[hidden]{display:none}
+.at-wyb-pol{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.at-wyb-pol button{min-height:44px;padding:7px 12px;border:1px solid var(--brzeg);border-radius:12px;background:rgba(255,255,255,.05);font:500 13.5px/1.25 Brygada,serif;text-align:left;color:#e2ddd4;cursor:pointer;transition:background .2s,color .2s}
+.at-wyb-pol button[aria-pressed="true"]{background:rgba(240,192,96,.18);border-color:rgba(240,192,96,.6);color:#ffd987}
+.at-wyb-pol button[aria-disabled="true"]{color:#8d867a;border-color:rgba(255,255,255,.1);background:none;cursor:default}
+@media (hover:hover){.at-wyb-pol button:not([aria-disabled="true"]):hover{border-color:rgba(255,255,255,.5)}}
+.at-wyb-pol button:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
+@media (min-width:1000px){
+.at-glowny:not(.at-bez-3d) .at-przypiete{position:absolute;left:calc(50% - 50vw + 24px);bottom:10px;z-index:5}
+.at-glowny.at-bez-ui .at-przypiete{display:none}
+}
+@media (min-width:1000px) and (max-width:1339px){.at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d) .at-przypiete{bottom:66px}}
+@media (max-width:999px){.at-przypiete{width:min(100%,520px);margin-left:auto;margin-right:auto;flex:0 0 100%}.at-wyb-lista{flex-direction:row;flex-wrap:wrap;gap:6px;max-height:none}.at-wyb-lista .at-pin{border:1px solid var(--brzeg);border-radius:12px}.at-pin .at-pin-pokaz{min-height:42px}.at-pin .at-pin-x,.at-pin .at-pin-zostaw{width:42px;height:42px}.at-wyb-pol button{min-height:48px;font-size:15px}.at-wyb-gora,.at-pin-czysc{font-size:14px}.at-pin-czysc{min-height:42px}}
+/* przód, tył i strony przy mózgu oraz podpisy narysowanej pętli */
+.at-3d-podpisy{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}.at-3d-podpisy[hidden],.at-3d-podpisy [hidden]{display:none}
+.at-3d-podpisy svg{position:absolute;inset:0;width:100%;height:100%}.at-3d-podpisy line{stroke:rgba(236,226,206,.6);stroke-width:1}.at-3d-podpisy circle{fill:#ffd987}
+.at-3d-kier{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px/1 Brygada,serif;letter-spacing:.04em;color:#cfc8bb;background:rgba(14,13,11,.72);border-radius:7px;padding:5px 8px}
+.at-glowny:not(.at-gotow) .at-3d-podpisy{visibility:hidden}
+.at-3d-stop{display:flex;flex-direction:column;align-items:center;gap:4px}.at-3d-stop small{font:italic 400 12.5px/1 Brygada,serif;color:#ffd987}
+.at-kroki{margin:0;padding:0 0 0 22px;font:400 16px/1.9 Brygada,serif;color:#e2ddd4}.at-kroki li::marker{color:#b3ab9e}.at-kroki .wk-chip{margin-left:4px;padding:5px 11px;font-size:13.5px}
+.at-wyb-lista{--g:0px;--d:0px;-webkit-mask-image:linear-gradient(transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent);mask-image:linear-gradient(transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent)}.at-wyb-lista.at-dalej{--d:34px}.at-wyb-lista.at-wyzej{--g:34px}
+.at-pin-brak a{color:#ffd987;text-decoration:underline;text-underline-offset:3px}

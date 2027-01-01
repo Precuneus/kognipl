@@ -100,7 +100,7 @@
 :root:root .gw{height:max(568px,calc(100svh - 54px - var(--pod-naglowkiem) - var(--dol) - 6px))!important;max-height:820px!important}
 
 :root:root .at.wk{padding-top:4px}
-:root:root .at-pin button,:root:root .at-pin-nowy{min-height:40px;font-size:14px}
+:root:root .at-pin button{min-height:40px;font-size:14px}
 :root:root .at-koniec{font-size:13px}
 :root:root .at-karty{margin-top:12px}
 :root:root .wk-zrodlo-mozg{text-align:left;font-size:14px;line-height:1.6;margin:0 0 16px;color:#a09888}

@@ -16,7 +16,7 @@ const TAKT = 100; // ms
 const PROG = 1 / 7;
 import { wczytajPolaczenia, wczytajWlokna, jestWloknem, wloknaGotowe, wloknaZnane, plasterParcel, razem, razemSlowa, indeks, RAZEM, BIALE } from './polaczenia.js';
 import { raz, samAtlas, PARAMETRY } from './zgodnosc.js';
-import { jestDroga, nazwaDrogi, angielskaDrogi, konceDrogi, wczytajDroge, wDrodze, droga, LISTA_DROG } from './drogi.js';
+import { jestDroga, nazwaDrogi, angielskaDrogi, konceDrogi, wczytajDroge, wDrodze, droga, LISTA_DROG, rysowana } from './drogi.js';
 import { jestWidokiem, wczytajTkanke, dociagnijTkanke, ramaTkanki, obrazTkanki, gladka, mapaPlastra, zMapy, parceleZMapy } from './tkanka.js';
 const SZARE = 'rgba(226,221,212,0.13)';
 const JASNE = 'rgba(226,221,212,0.42)'; // obszar pod wskaźnikiem w trybie obszarów
@@ -183,7 +183,6 @@ export async function ziarno() {
   let tryb = 'sieci', wybor = null, hotReg = 0, hotPlat = '', hotPar = -1;
   // Obszary i Połączenia otwierają się na zapalonym przykładzie (jego słowa, 2026-12-26: *fix the obszary and polaczenia, revert the rule*;
   // wcześniej na szarym mózgu bez zaznaczenia, który dwoje oceniających wzięło za pusty ekran). Przykład nie wchodzi w adres
-  const PRZYKLAD_OBSZAR = 'hipokamp', PRZYKLAD_PARCELA = 'zakręt czołowy dolny, część wieczkowa';
   // pudło po cięciu, które zrobiło samo zaznaczenie (przykład, obszar z listy, z adresu albo z linku). Zmiana trybu zdejmuje takie cięcie, bo
   // czytelnik go nie zrobił, a cięcia, które sam ustawił suwakiem, zostają (audyt 2026-12-26: po jednym kliknięciu w przykład w innym trybie
   // zostawało pół mózgu, a cięcie klinka zasłaniało zapaloną parcelę Połączeń)
@@ -191,11 +190,18 @@ export async function ziarno() {
   // Kilka miejsc naraz (jego słowa, 2026-12-31: *we want to create the option to pick several regions to have visible*, potem *implement the
   // several regions at once*): zestaw trzyma sieci, płaty, obszary i parcele, każde w swojej barwie, a zwykły wybór chodzi obok niego jak dotąd
   let zestaw = [], samWybor = false;
+  // włókna od wybranych miejsc (`od`), tylko między nimi (`miedzy`) albo żadne (jego słowa, 2026-12-31: *pokaż połączenia od wybranych obszarów and
+  // pokaż połączenia między wybranymi obszarami*); drugi klik w ten sam przycisk oddaje tryb, z którego czytelnik przyszedł
+  let jakie = 'od', skadTryb = '';
+  { const q = new URLSearchParams(location.search).get('pokaz'); if (ATLAS && q === 'miedzy') jakie = 'miedzy'; else if (ATLAS && q === 'brak') jakie = ''; }
   { const s = /^\d{1,3}$/.exec(new URLSearchParams(location.search).get('szklo') || ''); if (ATLAS && s) mozg.__szklo = Math.min(100, Number(s[0])); }
-  const PIN_KOL = ['#9fd0e0', '#e6a58c', '#b9d48c', '#e8d8b0', '#c9a8e0', '#e8b8d0', '#8fd6b8', '#d8b878'];
-  const idPoz = (w) => (w.typ === 'droga' ? 'd-' + w.d : w.typ === 'siec' ? w.kody[0].toLowerCase() : w.typ === 'plat' ? 'l-' + platAdres(w.p) : w.typ === 'parcela' ? 'p' + (w.k + 1) : 'o-' + REG[w.n - 1][4]);
+  const PIN_KOL = ['#9fd0e0', '#e6a58c', '#b9d48c', '#e8d8b0', '#c9a8e0', '#e8b8d0', '#8fd6b8', '#d8b878', '#7fa8f0', '#f09aa8', '#a6e080', '#b9bccb', '#5fc7c7', '#d58fe0'];
+  const idPoz = (w) => (w.typ === 'droga' ? 'd-' + w.d : w.typ === 'siec' ? w.kody[0].toLowerCase() : w.typ === 'plat' ? 'l-' + platAdres(w.p) : w.typ === 'parcela' && !w.zListy ? 'p' + (w.k + 1) : (w.str ? 'r-' : 'o-') + REG[(w.zListy || w.n) - 1][4]);
   const pozycje = (w) => (!w ? [] : w.typ === 'siec' ? w.kody.map((kod) => ({ typ: 'siec', kody: [kod] })) : [w]);
-  const wZestawie = (w) => pozycje(w).length > 0 && pozycje(w).every((p) => zestaw.some((q) => q.id === idPoz(p)));
+  const kawalek = (w) => w.typ === 'parcela' && !w.zListy;
+  // kawałek zakrętu, którego całość już stoi w polu, też tam jest (przegląd 2026-12-31: zakręt przedśrodkowy stał w polu jako „część 1” i „część 2”)
+  const wZestawie = (w) => pozycje(w).length > 0 && pozycje(w).every((p) => zestaw.some((q) => q.id === idPoz(p) || (kawalek(p) && !kawalek(q.w) && parceleW(q.w).includes(p.k))));
+  const cale = (w) => { if (!w || !kawalek(w) || w.k < 400 || !D) return w; const n = REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1; return n ? { typ: 'parcela', k: w.k, zListy: n, str: w.k < 407 ? 0 : 1 } : w; };
   const terazPudlo = () => JSON.stringify(mozg.__pudlo || null);
   const tnieSamo = (f) => {
     const przed = terazPudlo(), P = mozg.__pudlo, caly = !P || !Object.values(P.tnie).flat().some(Boolean);
@@ -223,7 +229,7 @@ export async function ziarno() {
     return { x: [w.typ === 'parcela' && D ? Math.min(3, Math.round(D.cen[w.k * 3])) : -5, null] };
   };
   function odslon(w, skad) {
-    if (!mozg.__pudlo || otwieram || skad === 'klik' || skad === 'tryb' || skad === 'dodaj' || stalyWidok() || (w && (w.typ === 'obszar' || w.typ === 'droga'))) return;
+    if (!mozg.__pudlo || otwieram || skad === 'klik' || skad === 'tryb' || skad === 'dodaj' || (skad === 'widok' && zestaw.length) || stalyWidok() || (w && (w.typ === 'obszar' || w.typ === 'droga'))) return;
     const teraz = terazPudlo(), cale = !Object.values(mozg.__pudlo.tnie).flat().some(Boolean);
     if (!goly) {
       // Atlas z linku: płat w głębi też dostaje swoje cięcie, a następny wybór je zdejmuje; cięcie czytelnika zostaje
@@ -245,11 +251,11 @@ export async function ziarno() {
   // przełącznik widoku odpowiada od pierwszej chwili: klik przed wczytaniem objętości czeka na nią (audyt 2026-12-22)
   const guzikiWidoku = [...document.querySelectorAll('.at-widok button')];
   const wAdresie = (new URLSearchParams(location.search).get('widok') || '').replace('porownanie', 'anatomia');   // widok zdjęty 2026-12-31, stare linki zostają
-  // goły adres /atlas/ zaczyna się od tkanki, przekrojonej przez środek (jego słowa, 2026-12-30: *we could start with the anatomical view of
-  // the brain - more intuitive and more... trustworthy*); link do sieci, płata albo obszaru otwiera rysunek jak dotąd
+  // każdy adres Atlasu bez obrazu otwiera rysunek, a mózg stoi w połowie przezroczysty (jego słowa, 2026-12-31: *make the default view loading at
+  // przezroczysty 50% and rysunek*; wcześniej, od 2026-12-30, goły adres /atlas/ zaczynał się od pełnej tkanki)
   const goly = ATLAS && samAtlas();
   otwieram = goly;
-  let chceWidok = jestWidokiem(wAdresie) ? wAdresie : goly ? 'anatomia' : '', zmienWidok = null, tBledu = 0, otwarte = '';   // otwarte: pudło cięcia, które otworzył sam widok tkanki
+  let chceWidok = jestWidokiem(wAdresie) ? wAdresie : '', zmienWidok = null, tBledu = 0, otwarte = '';   // otwarte: pudło cięcia, które otworzył sam widok tkanki
   const wcisnij = (w, czeka) => guzikiWidoku.forEach((b) => { const ten = b.dataset.widok === w; b.setAttribute('aria-pressed', String(ten)); if (ten && czeka) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); });
   // opis obrazu obok przełącznika: wskazany przycisk, błąd wczytania albo widok, który stoi; rysunek opisu nie potrzebuje
   const opisWidoku = document.querySelector('.at-widok-opis');
@@ -267,6 +273,7 @@ export async function ziarno() {
   const POL_URL = mozg.dataset.polaczenia || '';
   const czekaWl = new Set();
   let D = null;
+  const wybranePar = () => (wybor && wybor.typ === 'parcela' ? parceleW(wybor) : []);
   const wybranaPar = () => (wybor && wybor.typ === 'parcela' ? wybor.k : -1);
   const sieciParceli = (k) => { const m = D && D.meta.parcele[k]; return m && m[2] ? OBJ.sieci[m[2] - 1][1] : []; };
   const nazwaParceli = (k) => { const m = D && D.meta.parcele[k]; if (!m) return ''; return k >= 400 ? D.meta.pod[(k - 400) % 7] : OBJ.NAZWY[m[1]] || ''; };
@@ -277,6 +284,8 @@ export async function ziarno() {
     return wczytajPolaczenia(POL_URL).then((d) => {
       if (!D) {
         D = d;
+        for (const q of zestaw) { if (q.w.zListy && q.w.k < 0) q.w.k = parcelaObszaru(d, q.w.zListy, q.w.str); q.w = cale(q.w); q.id = idPoz(q.w); }
+        zestaw = zestaw.filter((q, i, a) => a.findIndex((x) => x.id === q.id) === i);
         widoki.forEach((v) => { if (v.zywy) v.par = parceleWidoku(v); });
         // zaznaczenie z adresu czekało na parcele: karta jego sieci i wiersz zaznaczenia stają teraz
         if (wybor && wybor.typ === 'parcela') wybierz(wybor, true); else if (zestaw.length) wybierz(wybor, true, 'dodaj'); else { panel(); rysujWszystko(); }
@@ -357,7 +366,7 @@ export async function ziarno() {
   mozg.addEventListener('atlas-pudlo', () => { const P = mozg.__pudlo; if (caly && P && Object.values(P.tnie).flat().some(Boolean)) caly = false; });
   mozg.addEventListener('atlas-start', () => { caly = false; });
   // sam adres /atlas/ znaczy otwarcie, więc rysunek bez zaznaczenia musi się w nim nazwać
-  const widokWAdresie = (q, sciezka, hash) => { if (widok) q.set('widok', widok); else if (sciezka === STRONY.sieci && !hash && !PARAMETRY.some((k) => k !== 'widok' && q.has(k))) q.set('widok', 'rysunek'); else q.delete('widok'); if (zestaw.length) q.set('razem', zestaw.map((x) => x.id + (x.widac ? '' : '!')).join('.')); else q.delete('razem'); if (mozg.__szklo !== undefined) q.set('szklo', String(mozg.__szklo)); else q.delete('szklo'); if (mozg.__kat) q.set('kat', mozg.__kat); else if (mozg.__kat === '') q.delete('kat'); return q; };
+  const widokWAdresie = (q, sciezka, hash) => { if (widok) q.set('widok', widok); else if (sciezka === STRONY.sieci && !hash && !PARAMETRY.some((k) => k !== 'widok' && q.has(k))) q.set('widok', 'rysunek'); else q.delete('widok'); if (zestaw.length) q.set('razem', zestaw.map((x) => x.id + (x.widac ? '' : '!')).join('.')); else q.delete('razem'); if (mozg.__szklo !== undefined) q.set('szklo', String(mozg.__szklo)); else q.delete('szklo'); if (mozg.__kat) q.set('kat', mozg.__kat); else if (mozg.__kat === '') q.delete('kat'); if (tryb === 'polaczenia' && jakie !== 'od') q.set('pokaz', jakie || 'brak'); else q.delete('pokaz'); const bez = ['mozdzek', 'pien'].filter((x) => { const b = document.querySelector('.at-' + x); return b && b.getAttribute('aria-checked') === 'false'; }).join('.'); if (bez) q.set('bez', bez); else q.delete('bez'); return q; };
   function zapiszCiecia() {
     if (!ATLAS || zapis || otwieram || (poza && samo && terazPudlo() === samo)) return;
     zapis = setTimeout(() => {
@@ -382,7 +391,7 @@ export async function ziarno() {
         return os + (lo ? Math.round(P[os][0]) : '') + '_' + (hi ? Math.round(P[os][1]) : '');
       }).join('.') : '';
       // na tkance mózg bez cięć też jest wyborem, bo widok otworzyłby go przeciętego
-      if (tnij) q.set('tnij', tnij); else if ((widok || wlasne) && P && !Object.values(P.tnie).flat().some(Boolean)) q.set('tnij', 'brak'); else q.delete('tnij');
+      if (tnij) q.set('tnij', tnij); else if ((widok || wlasne || wybor || zestaw.length) && P && !Object.values(P.tnie).flat().some(Boolean)) q.set('tnij', 'brak'); else q.delete('tnij');
       widokWAdresie(q, location.pathname, location.hash);
       const n = q.toString(), teraz = location.search.replace(/^\?/, '');
       if (n !== teraz) history.replaceState(history.state, '', location.pathname + (n ? '?' + n : '') + location.hash);
@@ -680,7 +689,7 @@ export async function ziarno() {
     const siec = (kod, kol) => { const n = NETS.indexOf(kod); if (n >= 0 && n < N) co.push(['s' + n, (i) => v.kora[i] > 0 && (v.lab[i] === n + 1 || v.rdzen[n][i] > 0.4), kol]); };
     if (tryb === 'drogi' && wybor && wybor.typ === 'droga' && !wZestawie(wybor)) { const f = wDrodze(wybor.d, OBJ, v.zywy, v.mm); if (f) co.push(['d' + wybor.d, f, ZLOTE]); }
     if (sam || tryb === 'drogi') { /* rysunek ma swoje ziarno, obrys dostaje tylko zestaw */ }
-    else if (tryb === 'polaczenia') { if (v.par) { if (wp >= 0) co.push(['p' + wp, (i) => v.par[i] - 1 === wp, ZLOTE]); else if (hotPar >= 0) co.push(['p' + hotPar, (i) => v.par[i] - 1 === hotPar, BIALE]); } }
+    else if (tryb === 'polaczenia') { if (v.par) { if (wp >= 0) { const ks = wybranePar(); co.push(['p' + ks.join('.'), (i) => ks.includes(v.par[i] - 1), ZLOTE]); } else if (hotPar >= 0) co.push(['p' + hotPar, (i) => v.par[i] - 1 === hotPar, BIALE]); } }
     else if (tryb === 'platy') for (const p of new Set([hotPlat, wybor && wybor.typ === 'plat' ? wybor.p : ''])) { if (p) { const j = PLATY.indexOf(p) + 1; co.push(['l' + j, (i) => v.pl[i] === j, PLAT_KOL[p]]); } }
     else if (tryb === 'obszary') { const n = wybor && wybor.typ === 'obszar' ? wybor.n : 0; if (hotReg !== n) reg(hotReg, BIALE); reg(n, ZLOTE); }
     else new Set([...(wybor ? LIT : []), ...hot]).forEach((kod) => siec(kod, KOL[kod]));
@@ -689,7 +698,7 @@ export async function ziarno() {
       const w = q.w, b = barwaTeraz(q);
       if (w.typ === 'droga') { const f = wDrodze(w.d, OBJ, v.zywy, v.mm); if (f) co.push(['d' + w.d, f, b]); } else if (w.typ === 'siec') siec(w.kody[0], b); else if (w.typ === 'obszar') reg(w.n, b);
       else if (w.typ === 'plat') { const j = PLATY.indexOf(w.p) + 1; if (v.pl) co.push(['l' + j, (i) => v.pl[i] === j, b]); }
-      else if (v.par) co.push(['p' + w.k, (i) => v.par[i] - 1 === w.k, b]);
+      else if (v.par) { const ks = parceleW(w); co.push(['p' + ks.join('.'), (i) => ks.includes(v.par[i] - 1), b]); }
     }
     const kl = widok + v.mm;
     if (v.obrysyMm !== kl) { v.obrysyMm = kl; v.obrysyM = new Map(); }
@@ -711,7 +720,7 @@ export async function ziarno() {
     if (v.bezZiarna) uloz(v);
     const rr = PROMIEN * Math.min(2, devicePixelRatio || 1);
     const wybranyReg = wybor && wybor.typ === 'obszar' ? wybor.n : 0, wybranyPlat = wybor && wybor.typ === 'plat' ? wybor.p : '';
-    const grupy = new Map(), wp = wybranaPar();
+    const grupy = new Map(), wp = wybranaPar(), ksW = wybranePar();
     for (const z of v.ziarna) {
       let kolor;
       if (tryb === 'polaczenia') {
@@ -720,7 +729,7 @@ export async function ziarno() {
         const p = D && v.par ? v.par[z.i] - 1 : -1;
         if (p < 0) continue;
         if (wp >= 0) {
-          if (p === wp) kolor = ZLOTE;
+          if (ksW.includes(p)) kolor = ZLOTE;
           else kolor = RAZEM[Math.round(razem(D, wp, p) * (RAZEM.length - 1))];
         } else kolor = p === hotPar ? JASNE : SZARE;
       } else if (tryb === 'platy') {
@@ -756,7 +765,7 @@ export async function ziarno() {
     if ((zestaw.length || tryb === 'drogi') && v.reg) obrysy(v, g, true);
   }
   function partnerzy(v, g) {
-    const wp = wybranaPar();
+    const wp = wybranaPar(), ksP = wybranePar();
     // partnerzy włókien zaznaczonej parceli: cienki biały obrys ich miejsc w przekroju (obwódka każdego ziarna zalewała przekrój bielą)
     if (tryb === 'polaczenia' && wp >= 0 && v.par) {
       // plik włókien parceli dokłada partnerów, których macierz nie ma; przekroje rysują się od nowa, kiedy przyjdzie
@@ -764,7 +773,7 @@ export async function ziarno() {
       const klucz = widok + wp + ':' + v.mm + ':' + (wloknaGotowe(wp) ? 1 : 0);
       if (!v.obrys || v.obrys.klucz !== klucz) {
         const L = v.FW * v.FH, m = new Float32Array(L);
-        for (let i = 0; i < L; i++) m[i] = v.par[i] && v.par[i] - 1 !== wp && jestWloknem(D, wp, v.par[i] - 1) ? 1 : 0;
+        for (let i = 0; i < L; i++) m[i] = v.par[i] && !ksP.includes(v.par[i] - 1) && jestWloknem(D, wp, v.par[i] - 1) ? 1 : 0;
         v.obrys = { klucz, d: new Path2D(kontur(rozmyj(m, v.FW, v.FH, 1), v.FW, v.FH, 0.5, OBJ.krok)) };
       }
       g.save(); g.setTransform(v.skala, 0, 0, v.skala, 0, 0);
@@ -970,7 +979,7 @@ export async function ziarno() {
     if (!wybor) { const p = PRZEGLAD[tryb === 'platy' || tryb === 'obszary' ? 'platy' : tryb === 'sieci' ? 'sieci' : ''];
       tu.innerHTML = ''; if (karty) karty.hidden = true; return; }
     if (wybor.typ === 'droga') {
-      tu.innerHTML = '<span>' + esc(nazwaDrogi(wybor.d)) + '</span> <span class="at-ang">(ang. <span lang="en">' + esc(angielskaDrogi(wybor.d)) + '</span>)</span>' + rola(konceDrogi(wybor.d)); if (karty) karty.hidden = true;
+      tu.innerHTML = '<span>' + esc(nazwaDrogi(wybor.d)) + '</span> <span class="at-ang">(ang. <span lang="en">' + esc(angielskaDrogi(wybor.d)) + '</span>)</span>' + rola(rysowana(wybor.d) ? 'rysunek drogi bezpośredniej według badań anatomicznych' : konceDrogi(wybor.d)); if (karty) karty.hidden = true;
     } else if (wybor.typ === 'parcela') {
       // parcela: struktura, w której leży, półkula i jej sieci jako linki do kart (klucz barw zszedł w przeglądzie 2026-12-06 jako legenda;
       // wskazanie mówi słowami, jak blisko aktywność idzie razem). Karty jej sieci pod kartą
@@ -986,8 +995,9 @@ export async function ziarno() {
       if (wybor.k >= 400) {
         const nr = REG.findIndex((x) => x[0] === nazwaParceli(wybor.k)) + 1, moje = nr ? KARTY_OBSZARU[nr] || [] : [], ma = MA_WLOKNA.includes((wybor.k - 400) % 7);
         moje.forEach((x) => { if (!lista.some((y) => y[1] === x[1])) lista.push(x); });
+        const PETLI = ['skorupa', 'gałka blada', 'wzgórze'].includes(nazwaParceli(wybor.k)) ? link('/atlas/#droga-petla', 'narysowana pętla') : '';
         const kj = moje.find((x) => x[0] === 'Drogi jąder podstawy');
-        tu.innerHTML += '<span class="at-rola">' + (ma ? 'widać tylko włókna między tym miejscem a korą' : 'włókien tego miejsca Atlas nie rysuje, bo ich końce są niepewne') + (kj ? (ma ? ', resztę opisuje karta ' : ', a jego połączenia opisuje karta ') + link(kj[1], 'Drogi jąder podstawy') : '') + '</span>';
+        tu.innerHTML += '<span class="at-rola">' + (ma ? 'Atlas rysuje tylko włókna między tym miejscem a korą' : 'włókien tego miejsca Atlas nie rysuje, bo ich końce są niepewne') + (kj ? (ma ? ', resztę opisuje karta ' : PETLI ? ', jego połączenia opisuje karta ' : ', a jego połączenia opisuje karta ') + link(kj[1], 'Drogi jąder podstawy') + (PETLI ? ', a część ruchową pokazuje ' + PETLI : '') : PETLI ? ', a połączenie z gałką bladą pokazuje ' + PETLI : '') + '</span>';
       }
       if (karty) {
         karty.querySelector('.wk-chips').innerHTML = lista.sort((a, b) => a[0].localeCompare(b[0], 'pl')).map(([h, u, c]) => '<a href="' + esc(u) + '" class="wk-chip" style="--c:' + c + '">' + esc(h) + '</a>').join('');
@@ -1041,13 +1051,14 @@ export async function ziarno() {
   const kartyWyboru = (w, t) => (w && w.typ === 'parcela' ? sieciParceli(w.k).map((n) => STRONY.siec[n]).filter(Boolean) : w && w.typ === 'siec' && w.kody.length > 1 ? w.kody.map((n) => STRONY.siec[n]).filter(Boolean) : [stronaWyboru(w, t)].filter(Boolean));
   // struktury pod korą, które mają włókna: jądro ogoniaste, hipokamp, skorupa, wzgórze (`wlokna_pliki.py`)
   const MA_WLOKNA = [2, 3, 5, 6];
-  const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? nazwaParceli(w.k) + (w.k < 200 || (w.k >= 400 && w.k < 407) ? ' L' : ' P') : REG[w.n - 1][0]);
+  const nazwaPoz = (w) => (w.typ === 'droga' ? nazwaDrogi(w.d) + (rysowana(w.d) ? ' (rysunek)' : '') : w.typ === 'siec' ? NAZWA[w.kody[0]] || w.kody[0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? (w.zListy ? REG[w.zListy - 1][0] : nazwaParceli(w.k)) + ((w.zListy ? w.str : stronaPar(w.k)) ? ' P' : ' L') : REG[w.n - 1][0] + (tryb === 'polaczenia' && parceleW(w).length ? (stronaPola() ? ' P' : ' L') : ''));
   const barwaPoz = (w) => (w.typ === 'siec' ? KOL[w.kody[0]] : w.typ === 'plat' ? PLAT_KOL[w.p] : PIN_KOL.slice().sort((a, b) => zestaw.filter((q) => q.kolor === a).length - zestaw.filter((q) => q.kolor === b).length)[0]);
   // jedno miejsce, które jest też bieżącym wyborem, nosi złoto wyboru; przy kilku każde trzyma swoją barwę, bo inaczej *ta żółta* co chwilę byłaby inna
   const barwaTeraz = (q) => ((q.w.typ === 'obszar' || q.w.typ === 'parcela' || q.w.typ === 'droga') && zestaw.length === 1 && tenSam(q.w, wybor) ? ZLOTE : q.kolor);
-  const wstaw = (w) => pozycje(w).forEach((p) => { const id = idPoz(p); if (!zestaw.some((q) => q.id === id)) zestaw.push({ id, w: p, kolor: barwaPoz(p), widac: true }); });
+  const wstaw = (w) => pozycje(cale(w)).forEach((p) => { const id = idPoz(p); if (wZestawie(p)) return; if (!kawalek(p)) { const ks = parceleW(p); zestaw = zestaw.filter((q) => !(kawalek(q.w) && ks.includes(q.w.k))); } zestaw.push({ id, w: p, kolor: barwaPoz(p), widac: true }); });
   // + dokłada miejsce i to, co czytelnik wybrał przed nim; drugi raz zdejmuje. Cięcia i kamera zostają
   function dolacz(w) {
+    w = cale(w);
     if (!w) return;
     if (wZestawie(w)) { zdejmij(pozycje(w).map(idPoz)); return; }
     const pierwsze = !zestaw.length;
@@ -1072,123 +1083,152 @@ export async function ziarno() {
     if (!laczy) return;
     let h = '';
     if (wybor && wybor.typ === 'droga') {
-      const xs = (LISTA_DROG.find((d) => d.kod === wybor.d) || { gdzie: [] }).gdzie.map((x) => REG.findIndex((y) => y[0] === x) + 1).filter(Boolean);
+      const krok = (n, t) => { const i = REG.findIndex((x) => x[0] === n) + 1; return i ? cosPrzycisk('o' + i, t) : t; };
+      if (rysowana(wybor.d)) h += '<h2>Pętla krok po kroku</h2><ol class="at-kroki"><li>Kora ruchowa, przedruchowa, czuciowa i dodatkowe pole ruchowe pobudzają skorupę. ' + krok('skorupa', 'skorupa') + '</li><li>Skorupa hamuje wewnętrzną część gałki bladej. ' + krok('gałka blada, część wewnętrzna', 'gałka blada, część wewnętrzna') + '</li><li>Gałka blada hamuje wzgórze, przednią część jego jądra brzusznego bocznego. ' + krok('jądro brzuszne boczne wzgórza', 'jądro brzuszne boczne wzgórza') + '</li><li>Wzgórze pobudza dodatkowe pole ruchowe.</li></ol><p class="at-laczy-skad">Aktywna skorupa hamuje gałkę bladą, więc ta słabiej hamuje wzgórze. To droga bezpośrednia. Drogę pośrednią, przez jądro niskowzgórzowe, opisuje karta <a href="/wiki/drogi-jader-podstawy/">Drogi jąder podstawy</a>.</p>';
+      const xs = rysowana(wybor.d) ? [] : (LISTA_DROG.find((d) => d.kod === wybor.d) || { gdzie: [] }).gdzie.map((x) => REG.findIndex((y) => y[0] === x) + 1).filter(Boolean);
       if (xs.length) h += '<h2>Struktury na końcach drogi</h2><div class="wk-chips">' + xs.map((n) => cosPrzycisk('o' + n, REG[n - 1][0])).join('') + '</div>';
     }
     // bez bieżącego wyboru spis mówi o ostatnim miejscu zestawu
     const ost = [...zestaw].reverse().find((q) => q.widac && (q.w.typ === 'parcela' || (q.w.typ === 'obszar' && tryb === 'obszary')));
-    const w = wybor || (ost ? ost.w : null), kogo = zestaw.length && w ? '<span class="at-laczy-kogo">' + esc(nazwaPoz(w)) + '</span>' : '', moje = !w ? [] : w.typ === 'obszar' ? [w.n] : w.typ === 'parcela' && D ? [REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1] : [];
-    if (w && w.typ === 'parcela' && D && wloknaGotowe(w.k)) {
+    const w = wybor || (ost ? ost.w : null), kogo = zestaw.length && w ? '<span class="at-laczy-kogo">' + esc(nazwaPoz(w)) + '</span>' : '', moje = !w ? [] : w.typ === 'obszar' ? [w.n] : w.typ === 'parcela' && D ? [w.zListy || REG.findIndex((x) => x[0] === nazwaParceli(w.k)) + 1] : [];
+    const ks = w ? parceleW(w) : [];
+    if (w && w.typ === 'parcela' && D && ks.every(wloknaGotowe)) {
       // parcele tej samej struktury i półkuli liczą się razem; na przycisku stoi najsilniejsza z nich
-      const lic = wloknaZnane(w.k), str = (k) => (k < 200 || (k >= 400 && k < 407) ? 0 : 1), po = new Map(), moja = str(w.k);
+      const lic = new Map(), str = (k) => (k < 200 || (k >= 400 && k < 407) ? 0 : 1), po = new Map(), moja = str(w.k);
+      ks.forEach((x) => wloknaZnane(x).forEach((ile, j) => lic.set(j, (lic.get(j) || 0) + ile)));
       lic.forEach((ile, j) => { const kl = nazwaParceli(j) + '|' + str(j), sieci = sieciParceli(j), o = po.get(kl) || { n: nazwaParceli(j), s: str(j), ile: 0, k: j, naj: 0, siec: '' }; o.ile += ile; if (ile > o.naj) { o.naj = ile; o.k = j; o.siec = sieci[0] || (j >= 400 ? '' : '-'); } po.set(kl, o); });
       const gr = new Map(); [...po.values()].filter((o) => o.n && !(o.n === nazwaParceli(w.k) && o.s === moja)).sort((a, b) => b.ile - a.ile).slice(0, 30).forEach((o) => { if (!gr.has(o.siec)) gr.set(o.siec, []); gr.get(o.siec).push(o); });
-      if (gr.size) h += '<h2>' + (kogo ? kogo + 'na drugim końcu włókien' : 'Na drugim końcu włókien') + '</h2>' + [...gr].map(([kod, xs]) => '<div class="at-laczy-gr"><h3>' + (kod && kod !== '-' ? '<i style="background:' + KOL[kod] + '"></i>' + esc(NAZWA[kod]) : xs.some((o) => o.k >= 400) ? 'pod korą' : '<i style="background:#efe6d4"></i>sieć skroniowo-ciemieniowa') + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk('p' + (o.k + 1), o.n + (o.s === moja ? '' : o.s ? ' P' : ' L'))).join('') + '</div></div>').join('');
+      if (gr.size) h += '<h2>' + (kogo ? kogo + 'na drugim końcu włókien' : 'Na drugim końcu włókien') + '</h2>' + [...gr].map(([kod, xs]) => '<div class="at-laczy-gr"><h3>' + (kod && kod !== '-' ? '<i style="background:' + KOL[kod] + '"></i>' + esc(NAZWA[kod]) : xs.some((o) => o.k >= 400) ? 'pod korą' : '<i style="background:#efe6d4"></i>sieć skroniowo-ciemieniowa') + '</h3><div class="wk-chips">' + xs.map((o) => cosPrzycisk((() => { const i = REG.findIndex((x) => x[0] === o.n); return i < 0 ? 'p' + (o.k + 1) : (o.s ? 'r-' : 'o-') + REG[i][4]; })(), o.n + (o.s === moja ? '' : o.s ? ' P' : ' L'))).join('') + '</div></div>').join('');
     }
-    const nr = moje[0], drogi = !nr ? [] : LISTA_DROG.filter((d) => w.typ === 'parcela' && w.k < 400 ? d.par.includes(w.k) : d.gdzie.some((x) => { const q = REG.findIndex((y) => y[0] === x) + 1; return q && (q === nr || wyzej(q, nr) || wyzej(nr, q)); }));
+    const nr = moje[0], drogi = !nr ? [] : LISTA_DROG.filter((d) => w.typ === 'parcela' && w.k < 400 ? d.par.some((x) => ks.includes(x)) : d.gdzie.some((x) => { const q = REG.findIndex((y) => y[0] === x) + 1; return q && (q === nr || wyzej(q, nr) || wyzej(nr, q)); }));
     if (drogi.length) h += '<h2>' + (kogo ? kogo + 'drogi, które tu sięgają' : 'Drogi, które tu sięgają') + '</h2><div class="wk-chips">' + drogi.map((d) => cosPrzycisk('d-' + d.kod, d.nazwa)).join('') + '</div>';
-    if (h && w && (w.typ === 'droga' || w.typ === 'parcela')) h += '<p class="at-laczy-skad">Włókna komputer odtworzył z obrazów dyfuzyjnego MRI. Nie widać po nich, w którą stronę biegnie aktywność.</p>';
+    if (h && w && ((w.typ === 'droga' && !rysowana(w.d)) || w.typ === 'parcela')) h += '<p class="at-laczy-skad">Włókna komputer odtworzył z obrazów dyfuzyjnego MRI. Nie widać po nich, w którą stronę biegnie aktywność.</p>';
     laczy.innerHTML = h; laczy.hidden = !h;
   }
   if (laczy) laczy.addEventListener('click', (e) => {
     const b = e.target.closest('[data-lacz]'); if (!b) return;
-    const id = b.dataset.lacz, w = id.startsWith('d-') ? { typ: 'droga', d: id.slice(2) } : id[0] === 'o' ? { typ: 'obszar', n: Number(id.slice(1)) } : { typ: 'parcela', k: Number(id.slice(1)) - 1 };
+    const id = b.dataset.lacz, w = id.startsWith('d-') ? { typ: 'droga', d: id.slice(2) } : /^[or]-/.test(id) ? { typ: 'parcela', k: parcelaObszaru(D, REG.findIndex((x) => x[4] === id.slice(2)) + 1, id[0] === 'r' ? 1 : 0), zListy: REG.findIndex((x) => x[4] === id.slice(2)) + 1, str: id[0] === 'r' ? 1 : 0 } : id[0] === 'o' ? { typ: 'obszar', n: Number(id.slice(1)) } : { typ: 'parcela', k: Number(id.slice(1)) - 1 };
     if (wZestawie(w)) return;
     dolacz(w);
     const g = mozg.querySelector('.at-glowny'); if (g) g.scrollIntoView({ block: 'nearest', behavior: cicho() ? 'auto' : 'smooth' });
   });
   // parcele obszaru od tej, która ma go najwięcej, w sieci, która zajmuje go najwięcej (drugi przegląd 2026-12-06: największa pojedyncza parcela zakrętu
   // przedśrodkowego należy do sieci grzbietowej uwagi, choć obszar zajmuje głównie sieć czuciowo-ruchowa); lewa półkula
-  let POLA = null;
-  function parceleObszaru(d, n) {
+  const POLA = [null, null];
+  const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) ? 0 : 1);
+  function parceleObszaru(d, n, str = 0) {
     if (!d || !vol) return [];
-    if (!POLA) { const NV = OBJ.wymiar[0] * OBJ.wymiar[1] * OBJ.wymiar[2]; POLA = Array.from({ length: 256 }, () => new Map()); for (let i = 0; i < NV; i++) { const a = vol[2 * NV + i], v = a && d.L[i]; if (v) POLA[a].set(v, (POLA[a].get(v) || 0) + 1); } }
-    const ile = new Map(), naSiec = new Map(), siec = (x) => (x <= 200 ? 'n' + d.meta.parcele[x - 1][2] : 'g' + x);
-    for (let a = 1; a < 256; a++) if (POLA[a].size && (OBJ.A2R[a] === n || wyzej(OBJ.A2R[a], n))) POLA[a].forEach((c, v) => ile.set(v, (ile.get(v) || 0) + c));
+    if (!POLA[str]) { const NV = OBJ.wymiar[0] * OBJ.wymiar[1] * OBJ.wymiar[2], V = str ? d.R : d.L; POLA[str] = Array.from({ length: 256 }, () => new Map()); for (let i = 0; i < NV; i++) { const a = vol[2 * NV + i], v = a && V[i]; if (v) { const k = indeks(v, str); POLA[str][a].set(k, (POLA[str][a].get(k) || 0) + 1); } } }
+    const ile = new Map(), naSiec = new Map(), siec = (k) => (k < 400 ? 'n' + d.meta.parcele[k][2] : 'g' + k), pola = POLA[str];
+    for (let a = 1; a < 256; a++) if (pola[a].size && (OBJ.A2R[a] === n || wyzej(OBJ.A2R[a], n))) pola[a].forEach((c, k) => ile.set(k, (ile.get(k) || 0) + c));
     ile.forEach((c, x) => naSiec.set(siec(x), (naSiec.get(siec(x)) || 0) + c));
-    const lista = [...ile].sort((p, q) => (naSiec.get(siec(q[0])) - naSiec.get(siec(p[0]))) || q[1] - p[1]).map(([v]) => (v <= 200 ? v - 1 : 400 + v - 201));
+    const lista = [...ile].sort((p, q) => (naSiec.get(siec(q[0])) - naSiec.get(siec(p[0]))) || q[1] - p[1]).map(([k]) => k);
     // parcela nosi nazwę struktury, której ma najwięcej, więc najpierw te, które nazywają się jak obszar
     const swoje = lista.filter((k) => { if (k >= 400) return true; const a = OBJ.A2R[d.meta.parcele[k][1]]; return a === n || wyzej(a, n); });
     return swoje.length ? swoje : lista;
   }
-  const parcelaObszaru = (d, n) => { const p = parceleObszaru(d, n); return p.length ? p[0] : -1; };
-  // Obszar z listy to kilka parceli, a włókna do pozostałych miejsc wychodzą często z innej niż największa. Dobór szuka dla wszystkich obszarów naraz
-  // parceli, które łączą się z jak największą liczbą pozostałych miejsc, a potem jak największą liczbą włókien; liczy się w stałej kolejności, więc to samo
-  // wychodzi, jakkolwiek ktoś je dodawał (przegląd 2026-12-31: skorupa, wzgórze i zakręt przedśrodkowy zależały od kolejności)
-  const DOBRANE = new Map();
-  const kluczDobr = () => zestaw.map((q) => q.id).join('.');
-  async function przydziel(d, lista) {
-    const kand = lista.map((w) => (w.typ === 'obszar' ? parceleObszaru(d, w.n) : w.typ !== 'parcela' ? [] : w.zListy ? parceleObszaru(d, w.zListy) : [w.k])), k = kand.map((x) => (x.length ? x[0] : -1));
-    if (!kand.some((x) => x.length > 1) || kand.filter((x) => x.length).length < 2) return k;
-    await Promise.all([...new Set(kand.flat())].slice(0, 80).map((x) => wczytajWlokna(POL_URL, x)));
-    const kol = kand.map((x, i) => i).sort((a, b) => (kand[a][0] ?? -1) - (kand[b][0] ?? -1));
-    const ile = (x, i) => kol.reduce((s, j) => { const c = j !== i && k[j] >= 0 ? wloknaZnane(x).get(k[j]) || 0 : 0; return s + (c ? 1e7 : 0) + c; }, 0);
-    for (let raz = 0; raz < 4; raz++) for (const i of kol) if (kand[i].length > 1) k[i] = kand[i].reduce((a, b) => (ile(b, i) > ile(a, i) ? b : a), kand[i][0]);
-    return k;
-  }
-  // miejsca zestawu, które przyszły z listy albo z trybu Obszary, dostają dobrane parcele
-  function wpiszDobor(k) {
-    zestaw.forEach((q, i) => {
-      if (k[i] < 0) return;
-      if (q.w.typ === 'parcela' && q.w.zListy && q.w.k !== k[i]) { const byl = wybor && wybor.typ === 'parcela' && wybor.k === q.w.k; q.w = { typ: 'parcela', k: k[i], zListy: q.w.zListy }; q.id = idPoz(q.w); if (byl) wybor = q.w; }
-    });
-    DOBRANE.set(kluczDobr(), new Map(zestaw.map((q, i) => [q.id, k[i]])));
-  }
-  async function dobierzObszary() {
-    if (tryb !== 'polaczenia' || zestaw.length < 2 || DOBRANE.has(kluczDobr())) return;
-    const kl = kluczDobr(), d = await zPolaczeniami(); if (!d) return;
-    const k = await przydziel(d, zestaw.map((q) => q.w));
-    if (tryb !== 'polaczenia' || kluczDobr() !== kl) return;
-    wpiszDobor(k); wybierz(wybor, false, 'dodaj');
-  }
+  const parcelaObszaru = (d, n, str = 0) => { const p = parceleObszaru(d, n, str); return p.length ? p[0] : -1; };
+  // Miejsce z listy to cały obszar, więc niesie wszystkie swoje parcele, a miejsce kliknięte na mózgu jedną (anatom, 2026-12-31: z zakrętu przedśrodkowego
+  // stał na mózgu sam dolny skrawek, więc wyglądało, jakby reszta zakrętu nie łączyła się ze skorupą ani ze wzgórzem; wcześniej tego wieczoru Atlas
+  // dobierał jedną parcelę, która łączy się z największą liczbą pozostałych miejsc)
+  const parceleW = (w) => { const n = w.typ === 'obszar' ? w.n : w.typ === 'parcela' ? w.zListy : 0; if (n && D) { const p = parceleObszaru(D, n, w.typ === 'obszar' ? stronaPola() : w.str || 0); if (p.length) return p; } return w.typ === 'parcela' && w.k >= 0 ? [w.k] : []; };
+  // strona, po której leżą miejsca w polu: do prawego zakrętu przedśrodkowego z otwarcia lista dokładała lewą skorupę, a między nimi nie ma włókien
+  // (audyt 2026-12-31: pierwsza próba pokazywała fałszywy brak połączeń)
+  const stronaPola = () => { const p = zestaw.map((q) => q.w).concat(wybor || []).filter((w) => w.typ === 'parcela').map((w) => (w.zListy ? w.str || 0 : stronaPar(w.k))); return p.length && p.every(Boolean) ? 1 : 0; };
   async function dolaczObszar(n) {
     const d = await zPolaczeniami(); if (!d) return;
-    const kand = parceleObszaru(d, n); if (!kand.length || zestaw.some((q) => q.w.n === n || q.w.zListy === n) || (wybor && wybor.zListy === n && !zestaw.length)) { if (zestaw.length) zdejmij(zestaw.filter((q) => q.w.n === n || q.w.zListy === n).map((q) => q.id)); return; }
-    if (wybor && !wZestawie(wybor)) wstaw(wybor);
-    const nowy = { typ: 'parcela', k: kand[0], zListy: n }, k = await przydziel(d, zestaw.map((q) => q.w).concat(nowy));
-    nowy.k = k[k.length - 1]; wpiszDobor(k); dolacz(nowy);
+    const str = stronaPola(), k = parcelaObszaru(d, n, str); if (k < 0) return;
+    dolacz({ typ: 'parcela', k, zListy: n, str });
   }
+  // Pole wybranych miejsc po lewej stronie mózgu (jego słowa, 2026-12-31: *make a box on the left with selected regions visible*; wcześniej chipy nad
+  // mózgiem): zestaw i to, co wybrane teraz, wiersz przy wierszu, a pod nimi dwa przyciski włókien. Klik w nazwę chowa i pokazuje miejsce, × je zdejmuje
   const pinBox = ATLAS ? document.querySelector('.at-przypiete') : null;
-  let pary = { brak: false, wlasne: 0, bez: [] };
+  const wPolu = (k) => pinBox && pinBox.querySelector(k), lista = wPolu('.at-wyb-lista'), uwaga = wPolu('.at-pin-brak'), czysc = wPolu('.at-pin-czysc'), polacz = pinBox ? [...pinBox.querySelectorAll('[data-pol]')] : [];
+  let pary = { bez: [], ile: -1 };
+  const parcelaW = (w) => parceleW(w)[0] ?? -1;
+  // miejsca, od których mogą iść włókna: obszary i parcele; póki połączenia się nie wczytały, obszar liczy się jako takie miejsce
+  const zWloknami = (w) => w.typ === 'parcela' || (w.typ === 'obszar' && (!D || parcelaW(w) >= 0));
+  const luzne = () => (wybor && !wZestawie(wybor) ? pozycje(wybor).filter((p) => !zestaw.some((q) => q.id === idPoz(p))).map((w) => ({ id: idPoz(w), w, kolor: w.typ === 'siec' || w.typ === 'plat' ? barwaPoz(w) : ZLOTE, widac: true, luzne: true })) : []);
+  const rysuje = () => (jakie === 'miedzy' && wszystkieMiejsca().filter((q) => q.widac && zWloknami(q.w)).length < 2 ? 'od' : jakie);
+  const wszystkieMiejsca = () => [...zestaw, ...luzne()];
   function chipy() {
     if (!pinBox) return;
-    let h = '';
-    if (wybor && samWybor && !wZestawie(wybor)) h += '<button type="button" class="at-pin-nowy" data-podpis="dodaj do wybranych">+ ' + esc(pozycje(wybor).map(nazwaPoz).join(', ')) + '</button>';
-    for (const q of zestaw) {
-      const imie = nazwaPoz(q.w), takich = zestaw.filter((x) => nazwaPoz(x.w) === imie), nz = esc(imie + (takich.length > 1 ? ', część ' + (takich.indexOf(q) + 1) : ''));
-      h += '<span class="at-pin"><button type="button" class="at-pin-pokaz" data-id="' + q.id + '" aria-pressed="' + q.widac + '" data-podpis="' + (q.widac ? 'schowaj' : 'pokaż') + '"><i style="background:' + barwaTeraz(q) + '"></i>' + nz + '</button>'
-        + '<button type="button" class="at-pin-x" data-id="' + q.id + '" aria-label="Usuń: ' + nz + '" data-podpis="usuń">×</button></span>';
+    const M = wszystkieMiejsca(), ob = M.filter((q) => zWloknami(q.w)), zW = ob.filter((q) => q.widac), co = rysuje();
+    const akt = document.activeElement, fk = akt && lista.contains(akt) ? [akt.dataset.id, akt.className, [...lista.children].indexOf(akt.closest('li'))] : null, bylo = lista.children.length;
+    lista.innerHTML = M.map((q) => {
+      const imie = nazwaPoz(q.w), takich = M.filter((x) => nazwaPoz(x.w) === imie), nz = esc(imie + (takich.length > 1 ? ', część ' + (takich.indexOf(q) + 1) : ''));
+      return '<li class="at-pin' + (q.luzne && zestaw.length ? ' at-pin-luzny' : '') + '"><button type="button" class="at-pin-pokaz" data-id="' + q.id + '" aria-pressed="' + q.widac + '" data-podpis="' + (q.widac ? 'schowaj' : 'pokaż') + '"><i style="--c:' + (q.luzne ? q.kolor : barwaTeraz(q)) + '"></i><span>' + nz + '</span></button>'
+        + (q.luzne && zestaw.length ? '<button type="button" class="at-pin-zostaw at-plus" data-id="' + q.id + '" aria-label="Zostaw w wybranych: ' + nz + '" data-podpis="zostaw w wybranych"></button>' : '')
+        + '<button type="button" class="at-pin-x" data-id="' + q.id + '" aria-label="Usuń: ' + nz + '" data-podpis="usuń">×</button></li>';
+    }).join('');
+    czysc.hidden = M.length < 2;
+    polacz.forEach((b) => { const da = zW.length >= (b.dataset.pol === 'od' ? 1 : 2); b.setAttribute('aria-disabled', String(!da)); b.setAttribute('aria-pressed', String(da && tryb === 'polaczenia' && co === b.dataset.pol)); });
+    // jedno zdanie: co dalej, kiedy pole jest puste albo ma jedno miejsce, i dlaczego przy wybranych miejscach nie widać włókien
+    const jednego = M.filter((q) => q.w.typ === 'obszar').length === 1;
+    let t = !M.length ? 'Zaznacz miejsce na mózgu albo wybierz je z listy.'
+      : !ob.length ? (M.some((q) => q.w.typ === 'obszar') ? (jednego ? 'W trybie Połączenia to miejsce nie ma włókien.' : 'W trybie Połączenia te miejsca nie mają włókien.') : 'Żeby zobaczyć połączenia, wybierz obszar.')
+      : !zW.length ? (ob.length > 1 ? 'Wybrane obszary są schowane.' : 'Wybrany obszar jest schowany.')
+      : tryb === 'polaczenia' && !jakie ? 'Połączenia są schowane.'
+      : zW.length > 1 ? '' : ob.length > 1 ? 'Pokaż drugi obszar, żeby zobaczyć połączenia między obszarami.' : 'Drugi obszar dodasz znakiem + przy nazwie na liście.';
+    if (['sn', 'van'].every((x) => M.some((q) => q.id === x))) t = 'Sieć istotności i sieć brzuszna uwagi zajmują na tej mapie to samo miejsce.';
+    if (tryb === 'polaczenia' && co && zW.length && pary.ile >= 0 && pary.pokaz === co) {
+      const kim = pary.bez.map((k) => zW.find((q) => parcelaW(q.w) === k)).filter(Boolean).filter((q, i, a) => a.indexOf(q) === i).map((q) => nazwaPoz(q.w)), sa = (k) => k >= 400 && !MA_WLOKNA.includes((k - 400) % 7);
+      if (co === 'miedzy' && !pary.ile) t = pary.bez.every(sa) ? 'Atlas nie rysuje włókien tych miejsc, bo ich końce są niepewne.' : 'Atlas nie ma włókien między tymi miejscami.';
+      else if (kim.length) t = kim.join(', ') + (co === 'miedzy' ? ' – Atlas nie rysuje włókien do pozostałych miejsc.' : ' – Atlas nie rysuje stąd włókien, bo ich końce są niepewne.');
     }
-    if (zestaw.length > 1) h += '<button type="button" class="at-pin-czysc">wyczyść</button>';
-    if (tryb === 'polaczenia' && zestaw.length > 1) {
-      const kim = pary.bez.map((k) => { const q = mozg.__stan && (mozg.__stan.zestaw || []).find((x) => x.k === k); return q ? nazwaPoz(q.w) : ''; }).filter(Boolean);
-      const t = pary.brak ? (pary.wlasne ? 'Atlas nie ma włókien między nimi, więc pokazuje te, które ma każde z osobna' : 'Atlas nie rysuje włókien tych miejsc, bo ich końce są niepewne') : kim.length ? kim.join(', ') + ' – Atlas nie rysuje włókien do pozostałych miejsc' : '';
-      if (t) h += '<span class="at-pin-brak" role="status">' + esc(t) + '</span>';
-    }
-    if (['sn', 'van'].every((x) => zestaw.some((q) => q.id === x))) h += '<span class="at-pin-brak">sieć istotności i sieć brzuszna uwagi zajmują na tej mapie to samo miejsce</span>';
-    pinBox.innerHTML = h; pinBox.hidden = !h;
+    // lista dłuższa niż pole pokazuje ostatnio dodane i mówi zanikiem, że jest jej więcej; klawiatura zostaje na swoim wierszu
+    if (M.length > bylo) lista.scrollTop = lista.scrollHeight;
+    wiecejWierszy();
+    if (fk && !lista.contains(document.activeElement)) { const te = [...lista.querySelectorAll('[data-id="' + fk[0] + '"]')], w = te.find((e) => e.className === fk[1]) || te[0] || (lista.children[Math.min(fk[2], lista.children.length - 1)] || document).querySelector('button'); if (w) w.focus({ preventScroll: true }); }
+    // między skorupą, gałką bladą a wzgórzem włókien w Atlasie nie ma, ale ich drogę pokazuje rysunek
+    const wPetli = tryb === 'polaczenia' && co === 'miedzy' && pary.pokaz === co && !pary.ile && zW.length > 1 && wJednejPetli(zW);
+    const nowa = esc(t) + (wPetli ? ' Drogę między nimi pokazuje <a href="/atlas/#droga-petla">narysowana pętla</a>.' : '');
+    if (uwaga.dataset.t !== nowa) { uwaga.dataset.t = nowa; uwaga.innerHTML = nowa; } uwaga.hidden = !t;
     // listy pokazują, co już jest w zestawie
     document.querySelectorAll('.at-wybor .at-plus').forEach((b) => { const jest = zestaw.some((q) => q.id === b.dataset.id); b.setAttribute('aria-pressed', String(jest)); });
     if (wyniki) wyniki.querySelectorAll('.at-plus').forEach((b) => b.classList.toggle('at-jest', zestaw.some((q) => q.id === b.dataset.id)));
   }
+  // pętla łączy skorupę, wewnętrzną część gałki bladej i wzgórze jednej półkuli, więc odsyłamy do niej tylko przy co najmniej dwóch z nich po jednej stronie
+  const PRZY_PETLI = { skorupa: 1, 'gałka blada': 2, 'gałka blada, część wewnętrzna': 2, 'wzgórze': 3, 'jądro brzuszne boczne wzgórza': 3, 'jądro brzuszne przednie wzgórza': 3 };
+  const wJednejPetli = (M) => { const x = M.map((q) => { const n = q.w.zListy || q.w.n, k = parcelaW(q.w); return [PRZY_PETLI[n ? REG[n - 1][0] : nazwaParceli(k)], stronaPar(k)]; }); return x.every(([p]) => p) && new Set(x.map(([p]) => p)).size > 1 && new Set(x.map(([, s]) => s)).size === 1; };
+  const wiecejWierszy = () => { if (lista) { lista.classList.toggle('at-dalej', lista.scrollTop + lista.clientHeight < lista.scrollHeight - 6); lista.classList.toggle('at-wyzej', lista.scrollTop > 6); } };
+  if (lista) lista.addEventListener('scroll', wiecejWierszy, { passive: true });
+  // przyciski włókien działają w każdym trybie: z innego przenoszą wybrane miejsca do Połączeń, a drugi klik oddaje tryb, z którego się przyszło
+  async function polaczenieMiejsc(co) {
+    if (tryb === 'polaczenia') {
+      if (rysuje() === co && skadTryb) { const t = skadTryb; skadTryb = ''; jakie = 'od'; przejdz(t); return; }
+      jakie = rysuje() === co ? '' : co; pary = { bez: [], ile: -1 }; wybierz(wybor, false, 'dodaj'); return;
+    }
+    const d = await zPolaczeniami(); if (!d) return;
+    const byl = tryb; jakie = co; pary = { bez: [], ile: -1 };
+    przejdz('polaczenia'); skadTryb = byl;
+  }
+  let przejdz = () => {};
   if (pinBox) pinBox.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    const id = b.dataset.id, q = zestaw.find((x) => x.id === id);
-    if (b.classList.contains('at-pin-nowy')) dolacz(wybor);
-    else if (b.classList.contains('at-pin-czysc')) { const jest = wZestawie(wybor); zestaw = []; wybierz(jest ? null : wybor, false, 'dodaj'); }
-    else if (b.classList.contains('at-pin-x')) zdejmij([id]);
-    else if (q) { q.widac = !q.widac; wybierz(wybor, false, 'dodaj'); }
-    const f = (id && pinBox.querySelector('[data-id="' + id + '"]')) || pinBox.querySelector('button') || document.querySelector('.at-tryb .sceny-btn'); if (f && e.detail === 0) f.focus();
+    const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return;
+    if (b.dataset.pol) {
+      polaczenieMiejsc(b.dataset.pol);
+      // na telefonie mózg bywa wtedy nad ekranem i przycisk wyglądał, jakby nic nie robił (student, 2026-12-31)
+      const sc = mozg.querySelector('.at-3d'), rs = sc && sc.getBoundingClientRect();
+      if (rs && rs.bottom < innerHeight * 0.4) scrollTo({ top: scrollY + rs.top - 56, behavior: cicho() ? 'auto' : 'smooth' });
+      return;
+    }
+    const id = b.dataset.id, q = zestaw.find((x) => x.id === id), l = luzne().find((x) => x.id === id);
+    if (b.classList.contains('at-pin-czysc')) { zestaw = []; jakie = 'od'; skadTryb = ''; wybierz(null, false, 'dodaj'); }
+    else if (b.classList.contains('at-pin-zostaw')) { wstaw(l.w); wybierz(wybor, false, 'dodaj'); }
+    else if (b.classList.contains('at-pin-x')) { if (q) zdejmij([id]); else { const kody = wybor.typ === 'siec' ? wybor.kody.filter((x) => x.toLowerCase() !== id) : []; wybierz(kody.length ? { typ: 'siec', kody } : null, false, 'dodaj'); } }
+    else { if (l) wstaw(l.w); const w = zestaw.find((x) => x.id === id); w.widac = !w.widac; wybierz(wybor, false, 'dodaj'); }
+    if (e.detail === 0 && !lista.contains(document.activeElement)) { const f = (id && lista.querySelector('[data-id="' + id + '"]')) || lista.querySelector('button') || document.querySelector('.at-tryb .sceny-btn'); if (f) f.focus(); }
   });
   if (ATLAS) {
     mozg.addEventListener('atlas-dolacz', (e) => dolacz(e.detail));
-    mozg.addEventListener('atlas-pary', (e) => { pary = { wlasne: 0, bez: [], ...e.detail }; chipy(); });
+    mozg.addEventListener('atlas-pary', (e) => { pary = e.detail; chipy(); });
   }
   function adres() {
     const p = stronaWyboru(wybor, tryb);
     const h = wybor && wybor.typ === 'plat' ? '#plat-' + platAdres(wybor.p) : !wybor ? (tryb === 'obszary' && STRONY.platy ? '#obszary' : tryb === 'polaczenia' ? '#polaczenia' : tryb === 'drogi' ? '#drogi' : '')
       : wybor.typ === 'droga' ? '#droga-' + wybor.d
-      : wybor.typ === 'parcela' ? '#polaczenie-' + (wybor.k + 1)
+      : wybor.typ === 'parcela' ? (wybor.zListy ? '#polaczenia-' + (wybor.str ? 'prawa-' : '') + REG[wybor.zListy - 1][4] : '#polaczenie-' + (wybor.k + 1))
       : p ? '' : wybor.typ === 'siec' ? '#siec-' + wybor.kody.map((n) => n.toLowerCase()).join('+') : '#obszar-' + REG[wybor.n - 1][4];
     const sc = p || STRONY.sieci || location.pathname, n = widokWAdresie(new URLSearchParams(location.search), sc, h).toString();
     history.replaceState(null, '', sc + (n ? '?' + n : '') + h);
@@ -1206,19 +1246,20 @@ export async function ziarno() {
     if (szukaj) szukaj.placeholder = t === 'polaczenia' ? 'szukaj miejsca' : 'szukaj obszaru';
     if (t === 'polaczenia') zPolaczeniami(); else brakPolaczen(false);
   }
-  const nazwaWSzukaniu = () => (wybor && wybor.typ === 'obszar' ? REG[wybor.n - 1][0] : wybor && wybor.typ === 'parcela' ? nazwaParceli(wybor.k) : '');
+  const nazwaWSzukaniu = () => (wybor && wybor.typ === 'obszar' ? REG[wybor.n - 1][0] : wybor && wybor.typ === 'parcela' ? (wybor.zListy ? REG[wybor.zListy - 1][0] : nazwaParceli(wybor.k)) : '');
   // obrys drogi na przekrojach czeka na jej plik
   function drogiDoczytaj() {
     for (const w of [wybor, ...zestaw.map((q) => q.w)]) if (w && w.typ === 'droga' && !droga(w.d)) wczytajDroge(w.d, OBJ).then(() => { widoki.forEach((v) => { v.obrysyMm = ''; }); rysujWszystko(); }).catch(() => {});
   }
   function wybierz(w, bezAdresu, skad = '') {
+    w = cale(w);
     if (skad !== 'dodaj') samWybor = !!w && skad !== 'tryb'; else if (!w) samWybor = false; else if (wZestawie(w)) samWybor = true;
     wybor = w;
     LIT.clear();
     // przy zestawie bez wyboru reszta mózgu jest szara, żeby zestaw było widać
     (w && w.typ === 'siec' ? w.kody : zestaw.length && !w ? [] : WSZYSTKIE).forEach((n) => LIT.add(n));
     widoki.forEach(wspolnota);
-    tagi(); panel(); if (!bezAdresu) adres();
+    tagi(); panel(); if (!bezAdresu) { adres(); zapiszCiecia(); }
     if (szukaj && document.activeElement !== szukaj) szukaj.value = nazwaWSzukaniu();
     // kilka sieci naraz (z karty wiki) lista nazywa kodami (przegląd Atlasu 2026-11-11: lista mówiła *wybierz sieć* nad pięcioma
     // zaznaczonymi sieciami)
@@ -1237,16 +1278,15 @@ export async function ziarno() {
     // stan zostaje też na siatce, żeby mózg w 3D, który wczytuje się dłużej, zaczął od bieżącego zaznaczenia
     if (ATLAS) {
       const nazwa = !w ? '' : w.typ === 'droga' ? nazwaDrogi(w.d) : w.typ === 'obszar' ? REG[w.n - 1][0] : w.typ === 'plat' ? w.p : w.typ === 'parcela' ? nazwaParceli(w.k) : w.kody.join(' · ');
-      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik', stoi: skad === 'dodaj' || ((skad === 'lista' || skad === 'tryb') && stalyWidok()), zestaw: zestaw.map((q) => ({ id: q.id, w: q.w, kolor: barwaTeraz(q), widac: q.widac, k: q.w.typ === 'parcela' ? q.w.k : q.w.typ === 'obszar' && tryb === 'polaczenia' && D ? (DOBRANE.get(kluczDobr()) || new Map()).get(q.id) ?? parcelaObszaru(D, q.w.n) : -1 })) };
-      dobierzObszary();
+      const detail = { karty: kartyWyboru(w, tryb), tryb, lit: [...LIT], wybor: w, nazwa, klik: skad === 'klik', stoi: skad === 'dodaj' || ((skad === 'lista' || skad === 'tryb') && stalyWidok()), ks: w && w.typ === 'parcela' ? parceleW(w) : [], zestaw: zestaw.map((q) => { const ks = tryb === 'polaczenia' || q.w.typ === 'parcela' ? parceleW(q.w) : []; return { id: q.id, w: ks.length ? { typ: 'parcela', k: ks[0], ks } : q.w, kolor: barwaTeraz(q), widac: q.widac }; }), pokaz: rysuje(), przyklad: !!w && !samWybor, wlasny: !bezAdresu && skad !== 'tryb', miejsca: tryb === 'polaczenia' ? wszystkieMiejsca().filter((q) => q.widac).map((q) => ({ ks: parceleW(q.w), kolor: q.luzne ? q.kolor : barwaTeraz(q) })).filter((m) => m.ks.length) : [] };
       chipy(); spis();
-      if (w && w.typ === 'parcela' && !wloknaGotowe(w.k) && POL_URL) wczytajWlokna(POL_URL, w.k).then(() => { if (wybor === w) spis(); });
+      if (w && w.typ === 'parcela' && POL_URL && !parceleW(w).every(wloknaGotowe)) Promise.all(parceleW(w).map((x) => wczytajWlokna(POL_URL, x))).then(() => { if (wybor === w) spis(); });
       odslon(w, skad);
       mozg.__stan = detail;
       mozg.dispatchEvent(new CustomEvent('atlas-wybor', { detail }));
     }
   }
-  const tenSam = (a, b) => a && b && a.typ === b.typ && (a.typ === 'droga' ? a.d === b.d : a.typ === 'obszar' ? a.n === b.n : a.typ === 'plat' ? a.p === b.p : a.typ === 'parcela' ? a.k === b.k : a.kody.join() === b.kody.join());
+  const tenSam = (a, b) => a && b && a.typ === b.typ && (a.typ === 'droga' ? a.d === b.d : a.typ === 'obszar' ? a.n === b.n : a.typ === 'plat' ? a.p === b.p : a.typ === 'parcela' ? a.k === b.k && (a.zListy || 0) === (b.zListy || 0) && (a.str || 0) === (b.str || 0) : a.kody.join() === b.kody.join());
   function kliknij(v, e) {
     if (tryb === 'drogi') return;   // drogę wybiera się z listy albo klikiem w jej włókna
     let w = null;
@@ -1282,6 +1322,8 @@ export async function ziarno() {
       const ms = /^#siec-([a-z+]+)$/.exec(h), mo = /^#obszar-([a-z0-9-]+)$/.exec(h), mp = /^#polaczenie-(\d+)$/.exec(h);
       const md = /^#droga-([a-z0-9]+)$/.exec(h);
       if (sciezka === STRONY.sieci && (h === '#drogi' || md)) return { w: md && jestDroga(md[1]) ? { typ: 'droga', d: md[1] } : null, t: 'drogi' };
+      const ml = /^#polaczenia-(prawa-)?([a-z0-9-]+)$/.exec(h), nl = ml ? REG.findIndex((r) => r[4] === ml[2]) + 1 : 0;
+      if (sciezka === STRONY.sieci && ml) return { w: nl ? { typ: 'obszar', n: nl, str: ml[1] ? 1 : 0 } : null, t: 'polaczenia' };
       if (sciezka === STRONY.sieci && (h === '#polaczenia' || mp)) {
         const k = mp ? Number(mp[1]) - 1 : -1;
         return { w: k >= 0 && k < 414 ? { typ: 'parcela', k } : null, t: 'polaczenia' };
@@ -1306,31 +1348,20 @@ export async function ziarno() {
       if (n) return { w: { typ: 'obszar', n: Number(n) }, t: 'obszary' };
       return undefined;
     };
-    function pokazPrzyklad() {
-      if (zestaw.length) return;   // zestaw stoi zamiast przykładu
-      if (tryb === 'obszary') {
-        const n = REG.findIndex((r) => r[0] === PRZYKLAD_OBSZAR) + 1;
-        if (n && vol) { wybierz({ typ: 'obszar', n }, true, 'tryb'); if (!stalyWidok()) doObszaru(n); }
-      } else if (tryb === 'drogi') {
-        wybierz({ typ: 'droga', d: 'af' }, true, 'tryb');   // otwarcie, jak hipokamp w Obszarach: pęczek łukowaty, wybór sesji
-      } else if (tryb === 'polaczenia') {
-        zPolaczeniami().then((d) => {
-          const n = REG.findIndex((r) => r[0] === PRZYKLAD_PARCELA) + 1, k = d && n ? parcelaObszaru(d, n) : -1;
-          if (k < 0 || wybor || tryb !== 'polaczenia') return;
-          wybierz({ typ: 'parcela', k }, true, 'tryb'); if (!stalyWidok()) doParceli(k);
-        });
-      }
-    }
     // cięcia zapisane w adresie są ważniejsze niż cięcie, które zrobiłoby zaznaczone połączenie
     let cieteZAdresu = new URLSearchParams(location.search).has('tnij');
     const zAdresu = () => {
       const z = zeStrony(location.pathname, location.hash) || { w: null, t: START.tryb || 'sieci' };
       ustawTryb(z.t); hotReg = 0;
+      if (z.t === 'polaczenia' && z.w && z.w.typ === 'obszar') {
+        wybierz(null, true, 'tryb');
+        zPolaczeniami().then((d) => { const k = d && tryb === 'polaczenia' && !wybor ? parcelaObszaru(d, z.w.n, z.w.str) : -1; if (k < 0) return; wybierz({ typ: 'parcela', k, zListy: z.w.n, str: z.w.str }, true); if (!cieteZAdresu && !zestaw.length) doParceli(k); cieteZAdresu = false; });
+        return;
+      }
       wybierz(z.w, true);
       // link z zestawem niesie cięcia nadawcy w adresie, więc zaznaczenie nie dokłada swojego
       if (z.w && z.w.typ === 'obszar' && !zestaw.length) doObszaru(z.w.n);
       if (z.w && z.w.typ === 'parcela' && !zestaw.length) zPolaczeniami().then((d) => { if (d && !cieteZAdresu && wybor && wybor.typ === 'parcela' && wybor.k === z.w.k) doParceli(z.w.k); cieteZAdresu = false; });
-      if (!z.w) pokazPrzyklad();
     };
     // link do strony Atlasu w samym Atlasie, z wiersza nad tytułem albo z listy płatów, zaznacza na miejscu bez przeładowania; link do
     // karty w wiki prowadzi do niej. Nasłuch na oknie, po dymku terminu: pierwsze stuknięcie w termin otwiera dymek i wtedy link czeka
@@ -1343,7 +1374,9 @@ export async function ziarno() {
       const z = zeStrony(u.pathname, u.hash);
       if (!z) return;
       e.preventDefault();
-      if (z.t !== tryb) ustawTryb(z.t);
+      // krok w historii, więc Wstecz wraca do tego, co stało przed kliknięciem; wybór zostaje w polu
+      history.pushState(history.state, '', location.href);
+      if (z.t !== tryb) { if (samWybor && wybor) wstaw(wybor); ustawTryb(z.t); }
       hotReg = 0;
       wybierz(z.w, false);
       if (z.w && z.w.typ === 'obszar') doObszaru(z.w.n);
@@ -1351,13 +1384,12 @@ export async function ziarno() {
     // ?razem=dmn.o-hipokamp.l-czolowy.p261: zestaw z linku
     for (const id0 of (new URLSearchParams(location.search).get('razem') || '').split('.').filter(Boolean).slice(0, 24)) {
       const id = id0.replace(/!$/, '');
-      const kod = id.toUpperCase(), n = id.startsWith('o-') ? REG.findIndex((x) => x[4] === id.slice(2)) + 1 : 0, p = id.startsWith('l-') ? PLATY.find((x) => platAdres(x) === id.slice(2)) : '', k = /^p\d+$/.test(id) ? Number(id.slice(1)) - 1 : -1;
-      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? { typ: 'obszar', n } : p ? { typ: 'plat', p } : k >= 0 && k < 414 ? { typ: 'parcela', k } : null;
+      const kod = id.toUpperCase(), n = /^[or]-/.test(id) ? REG.findIndex((x) => x[4] === id.slice(2)) + 1 : 0, p = id.startsWith('l-') ? PLATY.find((x) => platAdres(x) === id.slice(2)) : '', k = /^p\d+$/.test(id) ? Number(id.slice(1)) - 1 : -1;
+      const w = id.startsWith('d-') && jestDroga(id.slice(2)) ? { typ: 'droga', d: id.slice(2) } : WSZYSTKIE.includes(kod) ? { typ: 'siec', kody: [kod] } : n ? (id[0] === 'r' ? { typ: 'parcela', k: -1, zListy: n, str: 1 } : { typ: 'obszar', n }) : p ? { typ: 'plat', p } : k >= 0 && k < 414 ? { typ: 'parcela', k } : null;
       if (w) { wstaw(w); if (id0 !== id) { const q = zestaw.find((x) => x.id === id); if (q) q.widac = false; } }
     }
     if (zestaw.some((q) => q.w.typ === 'parcela')) zPolaczeniami();
     zAdresu();
-    if (zestaw.length) { mozg.__odslon = true; mozg.dispatchEvent(new CustomEvent('atlas-odslon')); }
     // goły adres zaczyna się w Połączeniach: kiedy mózg już stoi, włókna wyrastają z parceli PIERWSZA
     if (goly) {
       const ruszyl = () => { if (tryb === 'polaczenia' && !wybor) zPolaczeniami().then((d) => { if (d && tryb === 'polaczenia' && !wybor) { wybierz({ typ: 'parcela', k: PIERWSZA }, true, 'tryb'); if (!poza) adres(); } }); };
@@ -1386,7 +1418,13 @@ export async function ziarno() {
     // klik w mózg w 3D zaznacza jak klik w przekroju: drugi klik w to samo zdejmuje zaznaczenie; karta wczytuje się bez przewijania
     mozg.addEventListener('atlas-klik', (e) => { const w = e.detail; hotReg = 0; if (w && w.typ === 'obszar' && tryb !== 'obszary' && tryb !== 'polaczenia') { ustawTryb('obszary'); hot.clear(); hotPlat = ''; } if (w && e.detail.shift) { delete w.shift; dolacz(w); return; } if (w) delete w.shift; wybierz(tenSam(w, wybor) ? null : w, false, 'klik'); });
     // wstecz po zmianie ścieżki na miejscu wraca do wpisu z innym adresem bez zdarzenia hashchange (przegląd Atlasu 2026-11-11)
-    addEventListener('popstate', poZmianie);
+    addEventListener('popstate', () => {
+      poZmianie();
+      const q = new URLSearchParams(location.search), t = {};
+      for (const c of (q.get('tnij') || '').split('.')) { const m = /^([xyz])(-?\d*)_(-?\d*)$/.exec(c); if (m && (m[2] || m[3])) t[m[1]] = [m[2] ? Number(m[2]) : null, m[3] ? Number(m[3]) : null]; }
+      if (q.has('tnij')) mozg.dispatchEvent(new CustomEvent('atlas-ciecia', { detail: t }));
+      if (q.get('kat')) mozg.dispatchEvent(new CustomEvent('atlas-kat', { detail: q.get('kat') }));
+    });
     if (szukaj && wyniki) {
       // szukanie obszaru: wpisane słowa muszą wystąpić w nazwie, w innej nazwie albo w nazwie grupy, bez względu na wielkość liter
       // i polskie znaki; najpierw nazwy, które zaczynają się od wpisanego słowa, potem inne nazwy, potem reszta, w kolejności listy
@@ -1463,9 +1501,9 @@ export async function ziarno() {
         // przedśrodkowym trafiał w sieć grzbietową uwagi zamiast w korę ruchową)
         if (tryb === 'polaczenia') {
           zPolaczeniami().then((d) => {
-            const k = parcelaObszaru(d, n);
+            const str = samWybor || zestaw.length ? stronaPola() : 0, k = parcelaObszaru(d, n, str);
             if (k < 0) return;
-            wybierz({ typ: 'parcela', k, zListy: n }); if (!stalyWidok()) doParceli(k);
+            wybierz({ typ: 'parcela', k, zListy: n, str }); if (!stalyWidok()) doParceli(k);
             szukaj.value = nazwaWSzukaniu();
           });
           return;
@@ -1497,13 +1535,21 @@ export async function ziarno() {
     if (wybierajSiec) wybierajSiec.addEventListener('change', () => { const k = wybierajSiec.value; if (k !== 'wiele') wybierz(k ? { typ: 'siec', kody: [k] } : null, false, 'lista'); });
     if (wybierajDroge) wybierajDroge.addEventListener('change', () => { const d = wybierajDroge.value; wybierz(d ? { typ: 'droga', d } : null, false, 'lista'); });
     if (wybierajPlat) wybierajPlat.addEventListener('change', () => { const p = wybierajPlat.value; wybierz(p ? { typ: 'plat', p } : null, false, 'lista'); });
-    przyciski.forEach((b) => b.addEventListener('click', () => { if (b.dataset.tryb === tryb) return;
-      // miejsce wybrane przez czytelnika idzie z nim między Obszarami a Połączeniami (przegląd 2026-12-31: jądro ogoniaste zamieniało się w przykład)
-      const niesie = samWybor && !zestaw.length ? wybor : null;
-      ustawTryb(b.dataset.tryb); hotReg = 0; hotPlat = ''; wybierz(null, false, 'tryb'); if (!stalyWidok()) zdejmijSamo();
-      if (niesie && niesie.typ === 'obszar' && tryb === 'polaczenia') { zPolaczeniami().then((d) => { if (wybor || tryb !== 'polaczenia') return; const k = parcelaObszaru(d, niesie.n); if (k < 0) { pokazPrzyklad(); return; } wybierz({ typ: 'parcela', k, zListy: niesie.n }, false, 'lista'); if (!stalyWidok()) doParceli(k); }); return; }
-      if (niesie && niesie.typ === 'parcela' && tryb === 'obszary') { const n = niesie.zListy || REG.findIndex((x) => x[0] === nazwaParceli(niesie.k)) + 1; if (n) { wybierz({ typ: 'obszar', n }, false, 'lista'); if (!stalyWidok()) doObszaru(n); return; } }
-      pokazPrzyklad(); }));
+    // co jest w polu, zostaje w polu: wybór, który pasuje do trybu, jest dalej bieżący, inny staje obok jako zostawiony, a kamera i cięcia stoją. Przykłady,
+    // które tryb pokazywał przy wejściu, zeszły, bo wchodziły do pola, choć nikt ich nie wybrał (audyt 2026-12-31)
+    przejdz = (t) => {
+      if (t === tryb) return;
+      const w = samWybor ? wybor : null, obszar = !!w && (w.typ === 'obszar' || (w.typ === 'parcela' && !!w.zListy));
+      const pasuje = !!w && (t === 'obszary' ? obszar : t === 'polaczenia' ? w.typ === 'obszar' || w.typ === 'parcela' : w.typ === { sieci: 'siec', platy: 'plat', drogi: 'droga' }[t]);
+      if (w && !pasuje) wstaw(w);
+      ustawTryb(t); skadTryb = ''; hotReg = 0; hotPlat = '';
+      if (t !== 'polaczenia') for (const q of zestaw) if (q.w.zListy && !q.w.str) q.w = { typ: 'obszar', n: q.w.zListy };
+      if (!pasuje) { wybierz(null, false, zestaw.length ? 'dodaj' : 'tryb'); if (!zestaw.length && !stalyWidok()) zdejmijSamo(); return; }
+      if (t === 'obszary' && w.zListy) { wybierz({ typ: 'obszar', n: w.zListy }, false, 'dodaj'); return; }
+      if (t !== 'polaczenia' || w.typ !== 'obszar') { wybierz(w, false, 'dodaj'); return; }
+      zPolaczeniami().then((d) => { if (!d || tryb !== 'polaczenia' || wybor !== w) return; const str = stronaPola(), k = parcelaObszaru(d, w.n, str); wybierz(k < 0 ? w : { typ: 'parcela', k, zListy: w.n, str }, false, 'dodaj'); });
+    };
+    przyciski.forEach((b) => b.addEventListener('click', () => przejdz(b.dataset.tryb)));
     for (const z of ['click', 'change']) document.removeEventListener(z, zaWczesnie, true);
     if (wczesny) {
       const p = przyciski.find((b) => b.dataset.tryb === wczesny.tryb);
@@ -1573,7 +1619,7 @@ export async function ziarno() {
   zmienWidok = ustawWidok;
   // mózg pokazuje się raz, gotowy: w swoim miejscu, z cięciem i obrazem, na którym stoi
   { const g3 = mozg.querySelector('.at-glowny'), e3 = mozg.querySelector('.at-3d'), t0 = performance.now(), gotow = () => { if (!g3 || !e3) return; const jest = e3.classList.contains('at-3d-brak') || (e3.classList.contains('at-3d-gotowy') && ((widok === chceWidok && (!goly || D)) || performance.now() - t0 > 12000)); if (jest) requestAnimationFrame(() => requestAnimationFrame(() => g3.classList.add('at-gotow'))); else setTimeout(gotow, 60); }; gotow(); }
-  if (chceWidok || wAdresie) ustawWidok(chceWidok, (goly && chceWidok === 'anatomia') || chceWidok === wAdresie || wAdresie === 'rysunek');
+  if (chceWidok || wAdresie) ustawWidok(chceWidok, chceWidok === wAdresie || wAdresie === 'rysunek');
 
   let palec = false;
   widoki.forEach((v) => {
