@@ -1358,9 +1358,35 @@ export async function mozg3d(el) {
     }
     for (let v = 0; v < nv2; v++) { p[v * 3] = O.poczatek[0] + (c0 + p[v * 3]) * k; p[v * 3 + 1] = O.poczatek[1] + (by0 - 2 + p[v * 3 + 1]) * k; p[v * 3 + 2] = O.poczatek[2] + (bz0 - 2 + p[v * 3 + 2]) * k; }
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    g.setIndex(nv2 > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : new THREE.Uint16BufferAttribute(I, 1));
-    g.computeVertexNormals();
+    // tylko komory: w móżdżku to samo liczenie potrajało czas bryły, z 99 do 294 ms na laptopie
+    if (!ok.every((x, a) => !x || RODZAJ[a] === 'komora')) {
+      g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+      g.setIndex(nv2 > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : new THREE.Uint16BufferAttribute(I, 1));
+      g.computeVertexNormals();
+      return g;
+    }
+    // Gdzie struktura jest cienka na jedno pole, jeden wierzchołek należy do obu jej stron, ich normalne znoszą się i ściana gaśnie: w rogu dolnym komory bocznej
+    // stały ciemne trójkąty, które wyglądały jak dziury (2027-01-02). Taki narożnik dostaje swój wierzchołek z normalną samej swojej strony
+    const nt = I.length / 3, fn = new Float32Array(I.length), no = new Float32Array(p.length), przy = new Map(), Q = [], QN = [];
+    for (let t = 0; t < nt; t++) {
+      const [a, b, c] = [I[t * 3] * 3, I[t * 3 + 1] * 3, I[t * 3 + 2] * 3], ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], wx = p[c] - p[a], wy = p[c + 1] - p[a + 1], wz = p[c + 2] - p[a + 2];
+      fn[t * 3] = uy * wz - uz * wy; fn[t * 3 + 1] = uz * wx - ux * wz; fn[t * 3 + 2] = ux * wy - uy * wx;
+      for (const v of [a, b, c]) for (let o = 0; o < 3; o++) no[v + o] += fn[t * 3 + o];
+    }
+    const zgoda = (q, i, t) => (q[i] * fn[t * 3] + q[i + 1] * fn[t * 3 + 1] + q[i + 2] * fn[t * 3 + 2]) / ((Math.hypot(q[i], q[i + 1], q[i + 2]) * Math.hypot(fn[t * 3], fn[t * 3 + 1], fn[t * 3 + 2])) || 1);
+    const spor = new Uint8Array(nv2); for (let c = 0; c < I.length; c++) if (zgoda(no, I[c] * 3, (c / 3) | 0) < 0.25) spor[I[c]] = 1;
+    const obok = new Uint8Array(nv2); for (let t = 0; t < I.length; t += 3) if (spor[I[t]] || spor[I[t + 1]] || spor[I[t + 2]]) obok[I[t]] = obok[I[t + 1]] = obok[I[t + 2]] = 1;
+    for (let c = 0; c < I.length; c++) if (obok[I[c]]) { if (!przy.has(I[c])) przy.set(I[c], []); przy.get(I[c]).push((c / 3) | 0); }
+    // ściany przy narożniku i przy jego sąsiadach: z samych własnych schodki pól rzucały ciemne kreski
+    const IP = I.slice(), wokol = new Map(), sciany = (v) => { if (!wokol.has(v)) wokol.set(v, [...new Set([...new Set(przy.get(v).flatMap((u) => [IP[u * 3], IP[u * 3 + 1], IP[u * 3 + 2]]))].flatMap((x) => przy.get(x)))]); return wokol.get(v); };
+    for (let c = 0; c < I.length; c++) {
+      const v = I[c], t = (c / 3) | 0; if (!spor[v]) continue;
+      const s = [0, 0, 0]; for (const u of sciany(v)) if (zgoda(fn, u * 3, t) > 0) for (let o = 0; o < 3; o++) s[o] += fn[u * 3 + o];
+      I[c] = nv2 + Q.length / 3; Q.push(p[v * 3], p[v * 3 + 1], p[v * 3 + 2]); QN.push(...s);
+    }
+    const wsz = new Float32Array(p.length + Q.length), nor = new Float32Array(wsz.length); wsz.set(p); wsz.set(Q, p.length); nor.set(no); nor.set(QN, p.length);
+    g.setAttribute('position', new THREE.BufferAttribute(wsz, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.normalizeNormals();
+    g.setIndex(wsz.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(I, 1) : new THREE.Uint16BufferAttribute(I, 1));
     return g;
   }
   // zestaw z `ziarno.js`: każde miejsce stoi w całości, bez cięć, w swojej barwie; obszar to bryła z objętości, a sieć, płat i parcela kory

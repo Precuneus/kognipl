@@ -713,6 +713,8 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 @media (hover:hover){.at-laczy .wk-chip:hover{color:#ffd987;border-color:rgba(240,192,96,.6)}}
 .at-laczy .wk-chip:focus-visible{outline:2px solid #f0c060;outline-offset:2px}
 @media (max-width:720px){.at-laczy-gr{grid-template-columns:minmax(0,1fr);gap:2px}.at-laczy-gr h3{min-height:30px}}
+/* nazwa sieci stoi w jednej linii z pierwszym rzędem struktur; na telefonie stoi nad nimi i trzyma odstęp od grupy wyżej */
+@media (min-width:721px){.at-laczy .at-laczy-gr{padding:9px 0}.at-laczy .at-laczy-gr h3{margin:0}}
 /* niskie okno: pole suwaków urosło o zamek i szkło, więc przekroje stoją obok niego, a nie nad nim (audyt 2026-12-31) */
 @media (min-width:1000px) and (max-height:899px){
 :root:root .at-widoki:not(.at-pelny) .at-glowny:not(.at-bez-3d):not(.at-bez-ui) .at-kol{bottom:66px;right:calc(50% - 50vw + 252px)}
@@ -784,6 +786,16 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 #at-wyniki [role="option"].at-w-p3 { margin-left: 48px; }
 #at-wyniki [role="option"]:is(.at-w-p1, .at-w-p2, .at-w-p3)::before { content: ""; position: absolute; left: -7px; top: 0; bottom: 0; width: 1px; background: rgba(180, 155, 100, 0.38); }
 #at-wyniki [role="option"].at-w-p0.at-w-nad { margin-top: 8px; }
-.at-laczy-barwa { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; }
+/* wybrane miejsca nad spisem (2027-01-02): nazwa otwiera swój spis. Spisy leżą jeden na drugim, więc pudełko trzyma wysokość najdłuższego, najwyżej jednego ekranu, i nic, co widać, nie skacze */
+.at-spis-kto { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 18px; padding: 4px; border-radius: 13px; background: rgba(255,255,255,.04); }
+.at-spis-kto button { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 14px; border: 0; border-radius: 10px; background: none; font: 500 14px/1.25 Brygada,serif; color: #b3ab9e; text-align: left; cursor: pointer; }
+.at-spis-kto button i { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.at-spis-kto button[aria-selected="true"] { background: rgba(240,192,96,.16); color: #ffd987; }
+@media (hover:hover) { .at-spis-kto button:hover { color: #ffd987; } }
+.at-spis-kto button:focus-visible { outline: 2px solid #f0c060; outline-offset: -2px; }
+@media (max-width:999px) { .at-spis-kto button { min-height: 44px; } }
+.at-spis-stos { display: grid; }
+.at-spis-stos > div { grid-area: 1/1; min-width: 0; }
+.at-spis-stos > div[hidden] { display: block; visibility: hidden; max-height: 100svh; overflow: hidden; }
 .at-konce { margin: 0 0 6px; min-height: 36px; display: flex; align-items: center; color: #a09888; font-size: 14px; line-height: 1.4; }
 .at-nazwy-drog { margin: 0; color: #cfc8bb; font-size: 14px; line-height: 1.6; }

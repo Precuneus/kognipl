@@ -64,8 +64,9 @@ const POD_KORA = [
   // (przegląd 2026-11-11: nie było jednej odpowiedzi na pytanie o sieci móżdżku, a konary stały w dwóch grupach)
   ['móżdżek', ['móżdżek', 'robak móżdżku', 'część przyrobakowa móżdżku', 'część boczna półkuli móżdżku', 'jądra głębokie móżdżku']],
   ['węchomózgowie i kora bezziarnista', ['opuszka węchowa', 'jądro węchowe przednie', 'kora gruszkowata', 'kora wyspowa bezziarnista czołowa', 'kora wyspowa bezziarnista skroniowa', 'próg wyspy']],
-  // komory to przestrzenie z płynem, punkty orientacyjne, więc stoją na końcu, z wodociągiem, którym się łączą
-  ['komory', ['komora boczna', 'komora trzecia', 'wodociąg mózgu', 'komora czwarta', 'kanał środkowy rdzenia przedłużonego']],
+  // komory to przestrzenie z płynem, z wodociągiem, którym się łączą. Mają własny dział w menu, więc na liście Obszarów ich nie ma (jego słowa, 2027-01-02:
+  // *make komory a separate section, not in obszary*; wcześniej stały na końcu tej listy); `ziarno.js` rozdziela działy po nazwie tej grupy
+  ['układ komorowy', ['układ komorowy', 'komora boczna', 'komora trzecia', 'wodociąg mózgu', 'komora czwarta', 'kanał środkowy rdzenia przedłużonego']],
 ];
 // Istota biała jest w Drogach, a nie na liście Obszarów (jego *ok*, 2027-01-01): pięć pęczków stało w obu trybach pod jedną nazwą i z dwoma obrazami. Adresy
 // tych struktur działają dalej, bo karta Istota szara i istota biała otwiera jedną z nich, a na mózgu można je wskazać
@@ -165,6 +166,8 @@ export const ALIASY = {
   'pasmo wzrokowe': ['optic tract'],
   'promienistość wzrokowa': ['optic radiation'],
   'istota biała przodomózgowia': ['white matter', 'istota biała'],
+  'układ komorowy': ['komory mózgu', 'ventricular system', 'ventricles'],
+  'wodociąg mózgu': ['cerebral aqueduct', 'wodociąg Sylwiusza'],
   'komora boczna': ['lateral ventricle'],
   'komora trzecia': ['third ventricle'],
   'komora czwarta': ['fourth ventricle'],
