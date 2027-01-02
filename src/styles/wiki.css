@@ -784,4 +784,6 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 #at-wyniki [role="option"].at-w-p3 { margin-left: 48px; }
 #at-wyniki [role="option"]:is(.at-w-p1, .at-w-p2, .at-w-p3)::before { content: ""; position: absolute; left: -7px; top: 0; bottom: 0; width: 1px; background: rgba(180, 155, 100, 0.38); }
 #at-wyniki [role="option"].at-w-p0.at-w-nad { margin-top: 8px; }
+.at-laczy-barwa { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; }
+.at-konce { margin: 0 0 6px; min-height: 36px; display: flex; align-items: center; color: #a09888; font-size: 14px; line-height: 1.4; }
 .at-nazwy-drog { margin: 0; color: #cfc8bb; font-size: 14px; line-height: 1.6; }

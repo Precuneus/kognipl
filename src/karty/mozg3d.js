@@ -20,7 +20,7 @@ import { wstegi, matWstegi } from './wlokna.js';
 import { podpisy } from './podpisy.js';
 import { stronaZaznaczenia, nazwyPlatow } from './atlas-widok.js';
 import { wiazkiMiejsc, rozloz } from './wiazki.js';
-import { BARWA_DROGI } from './anatomia.js';
+import { BARWA_DROGI, BARWA_POD_KORA, BARWA_Z_KORY } from './anatomia.js';
 import { wczytajPolaczenia, dodajPrzedmurze, nrPod, stronaPar, plasterParcel, razem, razemSlowa, indeks, RAZEM, KREM, BIALE } from './polaczenia.js';
 
 const SZARY = '#57524a'; // ziarno sieci, która nie świeci
@@ -486,7 +486,7 @@ export async function mozg3d(el) {
         // ciemna powierzchnia, parcela pod wskaźnikiem jaśniejsza
         const p = vpar ? vpar[i] : -1;
         if (p < 0) kol.copy(ciem);
-        else if (sel >= 0) { if (wZaz(p, allen[i])) { if (wZest) kol.copy(ciem); else kol.copy(zloto).lerp(ciem, 0.3); } else kol.copy(ciem).lerp(krem, razem(D, sel, p) * 0.8); }
+        else if (sel >= 0) { if (wZaz(p, allen[i])) { if (wZest) kol.copy(ciem); else kol.copy(zloto).lerp(ciem, 0.3); } else if (stan.pokaz === 'miedzy') kol.copy(ciem); else kol.copy(ciem).lerp(krem, razem(D, sel, p) * 0.8); }   // „między” pyta o wybrane miejsca, a jasna reszta kory czytała się jak odpowiedź (audyt, 2027-01-02)
         else kol.copy(p === stan.hotPar ? szary : ciem);
       } else if (stan.tryb === 'platy') {
         const p = platPola(allen[i]), hp = stan.hot && REG[stan.hot - 1] ? REG[stan.hot - 1][2] : '';
@@ -512,7 +512,7 @@ export async function mozg3d(el) {
       if (pol) {
         const p = vpar ? vpar[i] : -1;
         if (p < 0) kol.copy(szary);
-        else if (sel >= 0) { if (wZaz(p, allen[i])) kol.copy(wZest ? szary : zloto); else kol.copy(szary).lerp(krem, razem(D, sel, p)); }
+        else if (sel >= 0) { if (wZaz(p, allen[i])) kol.copy(wZest ? szary : zloto); else if (stan.pokaz === 'miedzy') kol.copy(szary); else kol.copy(szary).lerp(krem, razem(D, sel, p)); }
         else kol.copy(p === stan.hotPar ? jasny : szary);
       } else if (stan.tryb === 'platy') { const p = platPola(allen[i]), hp = stan.hot && REG[stan.hot - 1] ? REG[stan.hot - 1][2] : ''; if (p && ((!stan.plat && !stan.zestaw.length) || p === stan.plat || p === hp)) kol.set(PLAT_KOL[p]); else kol.copy(szary); }
       else if (stan.tryb === 'obszary') kol.copy(stan.obszar && !wZestO && trafia(A2R[allen[i]], stan.obszar) ? (wprost(A2R[allen[i]], stan.obszar) ? zloto : blade) : stan.hot && trafia(A2R[allen[i]], stan.hot) ? jasny : szary);
@@ -1209,8 +1209,8 @@ export async function mozg3d(el) {
         for (let i = 0; i < LUK; i++) { kr.getPoint(i / (LUK - 1), q); L[i * 3] = q.x; L[i * 3 + 1] = q.y; L[i * 3 + 2] = q.z; }
       }
       // włókno rośnie od wybranego miejsca, a plik trzyma je w jednym kierunku, więc połowa idzie od swojego końca
-      const wst = w.wstecz && !luk, strona = (u) => (wst ? 1 - u : u), para = kon >= 0; let k0 = jedno ? (tk ? kTk : kStart) : barwy[pocz], k1 = para ? barwy[kon] : jedno ? (tk ? kTk : kSiec(w.siec)) : k0;
-      if (w.kodDrogi && jedno && !tk) k0 = k1 = new THREE.Color(BARWA_DROGI[w.kodDrogi] || '#d9cdb8');   // przez jedno miejsce biegnie kilka dróg, każda w swojej barwie
+      const wst = w.wstecz && !luk, strona = (u) => (wst ? 1 - u : u), para = kon >= 0; let k0 = jedno ? (tk ? kTk : kStart) : barwy[pocz], k1 = para ? barwy[kon] : jedno ? (tk ? kTk : w.partner >= 400 ? new THREE.Color(BARWA_POD_KORA) : kSiec(w.siec)) : k0;
+      if (w.kodDrogi && jedno && !tk) k0 = k1 = new THREE.Color(M[0].koncowe && M[0].drogi ? BARWA_Z_KORY : BARWA_DROGI[w.kodDrogi] || '#d9cdb8');   // przez jedno miejsce biegnie kilka dróg, każda w swojej barwie
       let ex = 0, ey = 0, ez = 0;
       lista.forEach(([p0, np], l) => {
         if (luk) luki.push({ L, od: p0, p: np, t: kiedy, a: alfa, luk: true });
@@ -1427,12 +1427,14 @@ export async function mozg3d(el) {
     }
     const f = g ? { g, n } : null; formy.set(kl, f); return f;
   }
-  const siatkaFormy = (f, kolor) => { const m = f.droga ? naPiksel(new THREE.Mesh(f.g, matDrogi(f.droga, kolor))) : new THREE.Mesh(f.g, new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.5, metalness: 0, emissive: kolor, emissiveIntensity: 0.1, side: f.n ? THREE.FrontSide : THREE.DoubleSide })); m.layers.enable(1); if (f.droga) { m.userData.droga = f.droga; rosnaDrogi(); } return m; };
+  // bryła obszaru leży na tej samej wysokości co kora, więc raz wychodziła nad nią, raz chowała się pod szkłem i świeciła w łaty (przegląd 2027-01-02)
+  const NAD_KORA = { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: PALEC ? -9000 : -4000 };
+  const siatkaFormy = (f, kolor) => { const m = f.droga ? naPiksel(new THREE.Mesh(f.g, matDrogi(f.droga, kolor))) : new THREE.Mesh(f.g, new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.5, metalness: 0, emissive: kolor, emissiveIntensity: 0.1, side: f.n ? THREE.FrontSide : THREE.DoubleSide, ...NAD_KORA })); m.layers.enable(1); if (f.droga) { m.userData.droga = f.droga; rosnaDrogi(); } return m; };
   // Przy włóknach wybrane miejsca stoją dalej, w swojej barwie i przezroczyste, więc widać i miejsce, i włókna, które się w nim kończą (jego słowa, 2027-01-01:
   // *we should have the regions still shown, now only the polaczenia are visible*; wcześniej powłoka o kryciu 0,3 malowana przed ścianą cięcia, więc ściana ją
   // zasłaniała). Miejsce maluje się po ścianach i włóknach, a przed szkłem kory. Dziecko bez barwy kładzie najpierw samą głębię, inaczej fałdy bryły prześwitują
   // przez siebie i robią plamy. W pełnym mózgu zostaje sam jego cień na korze (`poziomSzkla`)
-  const samaGlebia = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true });
+  const samaGlebia = new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, ...NAD_KORA });
   function przepusc(m, w) {
     if (stan.tryb !== 'polaczenia' || w.typ === 'droga') return 0;
     // jądro pod korą zostaje pełne, bo jest małe i leży tam, gdzie włókna się kończą; przy „między” prześwituje, bo drogi między pniem a móżdżkiem biegną w środku
@@ -1482,7 +1484,7 @@ export async function mozg3d(el) {
   let bylStan = '';
   siatka.addEventListener('atlas-wybor', (e) => {
     // inny widok albo zdjęte zaznaczenie chowa nazwę części, bo nazywała coś, czego już nie ma (przegląd 2026-11-11)
-    const byl = stan.tryb, d = e.detail, teraz = JSON.stringify([d.tryb, d.lit, d.wybor, d.wPolu, (d.zestaw || []).map((q) => [q.id, q.kolor, q.widac]), (d.zestaw || []).some((q) => q.w.gleb) && d.pokaz === 'miedzy']);
+    const byl = stan.tryb, d = e.detail, teraz = JSON.stringify([d.tryb, d.lit, d.wybor, d.wPolu, (d.zestaw || []).map((q) => [q.id, q.kolor, q.widac]), d.pokaz === 'miedzy']);
     zStanu(d);
     if (stan.tryb !== byl || !d.wybor) zamknij();
     // „od” i „między” zmieniają same włókna, więc kora, bryły i ściany cięć stoją, jak stały

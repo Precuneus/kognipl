@@ -39,6 +39,9 @@ export const TYLKO_DROGI = ['jądro półleżące', 'gałka blada', 'gałka blad
 // jedno zdanie o miejscu, z którego Atlas nie ma czego narysować
 export const SLOWA = {
   'przedmurze': 'U makaka niemal cała kora wysyła włókna do przedmurza.',   // [s:hou2026-claustrum-nearly-all-cortex]
+  'ciało kolankowate boczne': 'Włókna z siatkówki oka dochodzą tu pasmem wzrokowym.',   // [s:dragoi2026-retina-optic-nerve-lgn]
+  'ciało suteczkowate': 'Sklepienie biegnie do tego ciała, ale na skanie jego włókna urywają się kilka milimetrów wcześniej.',   // [s:wright2026-postcommissural-fornix-mammillary]
+  'okolica suteczkowata podwzgórza': 'Sklepienie biegnie do tej okolicy, ale na skanie jego włókna urywają się kilka milimetrów wcześniej.',   // [s:wright2026-postcommissural-fornix-mammillary]
   'ciało kolankowate przyśrodkowe': 'To stacja drogi słuchowej. Jej włókna biegną do kory słuchowej w zakręcie Heschla, ale skan ich nie pokazał.',   // [s:betts2022-auditory-pathway-relays]
   'jądro przyśrodkowo-grzbietowe wzgórza': 'Włókna między tym jądrem a korą przedczołową biegną w obie strony, ale na skanie prawie żadne się w nim nie kończy.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]
   'jądra przednie wzgórza': 'Przez te jądra ciała suteczkowate łączą się z zakrętem obręczy, ale skan nie pokazał tych włókien.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]
@@ -63,13 +66,23 @@ export const PRZEBIEG = {
   'część podstawna mostu': [...ZSTEPUJACE, 'mcp'], 'nakrywka mostu': ['ml', 'drtt', 'scp'],
   'piramida rdzenia przedłużonego': ['cst'], 'nakrywka rdzenia przedłużonego': ['ml', 'cbt', 'icp'],
   'móżdżek': ['mcp', 'icp', 'scp', 'drtt'], 'jądra głębokie móżdżku': ['scp', 'drtt'], 'robak móżdżku': ['icp'], 'część przyrobakowa móżdżku': ['icp', 'mcp'], 'część boczna półkuli móżdżku': ['mcp'],
-  'hipokamp': ['fx'], 'podwzgórze': ['fx'], 'okolica guzowa podwzgórza': ['fx'],
+  'hipokamp': ['fx'], 'podwzgórze': ['fx'], 'okolica guzowa podwzgórza': ['fx'], 'okolica suteczkowata podwzgórza': ['fx'], 'ciało suteczkowate': ['fx'],
   'wzgórze': ['ml', 'drtt', 'scp'], 'jądro brzuszne tylno-boczne wzgórza': ['ml'], 'ciało kolankowate boczne': ['pw', 'or'],
 };
+// Drogi, które schodzą z kory do pnia: zakręt, w którym się zaczynają, pokazuje je u siebie. Traktogram łączy korę tylko z korą, wzgórzem i prążkowiem, więc kora ruchowa
+// nie miała drogi do rdzenia, a spis wymieniał ją samą nazwą (anatom, 2027-01-02)
+export const Z_KORY = ZSTEPUJACE;
+// miejsca, z których Atlas nie ma włókien, policzone na gotowej stronie: przycisk szarzał dopiero po naciśnięciu, bo wcześniej strona nie ma jeszcze danych (student, 2027-01-02)
+export const BEZ_WLOKIEN = ['podstawa przodomózgowia', 'jądra przegrody', 'jądro łożyskowe prążka krańcowego', 'rozszerzone ciało migdałowate', 'gałka blada', 'gałka blada, część zewnętrzna', 'gałka blada, część wewnętrzna', 'jądro półleżące', 'jądro niskowzgórzowe', 'gałka blada brzuszna', 'jądra uzdeczki', 'szyszynka', 'warstwa niepewna', 'okolica przedwzrokowa podwzgórza', 'okolica nadwzrokowa podwzgórza', 'istota czarna', 'istota czarna, część zbita', 'istota czarna, część siatkowata', 'wzgórek górny', 'pole brzuszne nakrywki', 'okolica przedpokrywowa', 'wzgórek dolny', 'jądro przyramienne barwnikowe', 'jądro dolne oliwki', 'opuszka węchowa', 'kora wyspowa bezziarnista czołowa'];
 // Droga, która zaczyna się w miejscu, a jej włókna ze skanu urywają się obok: promienistość wzrokowa wychodzi z ciała kolankowatego bocznego, a jej początki leżą w poduszce
 // wzgórza, kilka milimetrów dalej. Liczy się cała, po swojej stronie mózgu [s:dragoi2026-optic-radiations-v1]
-export const CALA = { 'ciało kolankowate boczne': ['or'] };
+// Tak samo sklepienie: jego włókna urywają się 7 mm przed ciałem suteczkowatym, do którego biegną [s:wright2026-postcommissural-fornix-mammillary]
+export const CALA = { 'ciało kolankowate boczne': ['or'], 'ciało suteczkowate': ['fx'], 'okolica suteczkowata podwzgórza': ['fx'] };
 // miejsca w linii środkowej: otwierają się z obiema połowami
 export const OBIE_POLOWY = ['pień mózgu', 'śródmózgowie', 'nakrywka śródmózgowia', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'móżdżek', 'robak móżdżku', 'część przyrobakowa móżdżku', 'część boczna półkuli móżdżku', 'jądra głębokie móżdżku', 'podwzgórze'];
 // barwa drogi w miejscu, przez które biegnie ich kilka; ta sama kropka stoi przy jej nazwie pod mózgiem
+// włókno z kory, którego drugi koniec leży pod korą; do 2027-01-02 miało tę samą kremową biel, co sieć skroniowo-ciemieniowa
+export const BARWA_POD_KORA = '#a5dcea';
+// drogi, które schodzą z zakrętu do pnia: ich złoto i pomarańcz zlewały się tam z wybranym miejscem i z siecią kontroli (2027-01-02)
+export const BARWA_Z_KORY = '#86d96b';
 export const BARWA_DROGI = { cst: '#f2c14e', cbt: '#f08a4b', cptf: '#d95d6a', ml: '#5fa8e6', drtt: '#7bc86c', scp: '#3fb6a8', mcp: '#b58be0', icp: '#e58fc0', fx: '#e8d6ae', or: '#e0736e', pw: '#8fd0e8' };

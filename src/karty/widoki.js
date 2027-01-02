@@ -46,7 +46,7 @@ const CZESTE = ['zakręt czołowy górny, część tylna', 'wodociąg mózgu', '
   'jądro brzuszne tylno-boczne wzgórza', 'jądro brzuszne tylno-przyśrodkowe wzgórza', 'ciało kolankowate boczne', 'ciało kolankowate przyśrodkowe',
   'jądro podstawno-boczne ciała migdałowatego', 'jądra środkowe ciała migdałowatego'];
 // inne nazwy grup listy, do szukania (przegląd 2026-11-16: *zwoje podstawy* nic nie znajdowało)
-export const GRUPY_INNE = { 'jądra podstawy': ['zwoje podstawy', 'basal ganglia', 'prążkowie', 'striatum'], 'międzymózgowie': ['diencephalon'], 'pień mózgu': ['brainstem'] };
+export const GRUPY_INNE = { 'jądra podstawy': ['zwoje podstawy', 'basal ganglia'], 'płat czołowy': ['kora czołowa', 'frontal cortex'], 'płat ciemieniowy': ['kora ciemieniowa', 'parietal cortex'], 'płat skroniowy': ['kora skroniowa', 'temporal cortex'], 'płat potyliczny': ['kora potyliczna', 'occipital cortex'], 'międzymózgowie': ['diencephalon'], 'pień mózgu': ['brainstem'] };
 export const PLATY = ['płat czołowy', 'płat ciemieniowy', 'płat skroniowy', 'płat potyliczny', 'płat limbiczny', 'płat wyspowy'];
 // widok Płaty (jego słowa, 2026-11-11: *we should add płaty to the views*): płaty w barwach ryc. 2 wpisu 28.10 (rysunek płatów z Wikimedia
 // Commons: czołowy niebieski, ciemieniowy żółty, skroniowy zielony, potyliczny różowy), w głębokich odcieniach, odrębnych od jasnych barw
@@ -87,20 +87,20 @@ export const ALIASY = {
   'gałka blada brzuszna': ['ventral pallidum', 'VeP', 'pallidum brzuszne'],
   'rozszerzone ciało migdałowate': ['extended amygdala', 'EXA'],
   'ciało suteczkowate': ['mammillary body', 'corpus mamillare', 'ciała suteczkowate'],
-  'kora okołooczodołowa': ['OFC', 'orbitofrontal cortex', 'kora oczodołowo-czołowa', 'kora przedczołowa'],
-  'zakręt czołowy górny': ['superior frontal gyrus', 'SFG', 'kora przedczołowa w przedniej części'],
+  'kora okołooczodołowa': ['kora orbitofrontalna', 'PFC', 'prefrontal cortex', 'OFC', 'orbitofrontal cortex', 'kora oczodołowo-czołowa', 'kora przedczołowa'],
+  'zakręt czołowy górny': ['PFC', 'superior frontal gyrus', 'SFG', 'kora przedczołowa w przedniej części'],
   'zakręt czołowy górny, część tylna': ['dodatkowe pole ruchowe', 'SMA', 'pre-SMA', 'supplementary motor area', 'kora przedruchowa', 'premotor cortex'],
   'zakręt czołowy górny, część przednia': ['kora przedczołowa', 'prefrontal cortex'],
-  'zakręt czołowy środkowy': ['middle frontal gyrus', 'MFG', 'kora przedczołowa w przedniej części', 'grzbietowo-boczna kora przedczołowa', 'DLPFC', 'dorsolateral prefrontal cortex'],
-  'zakręt czołowy dolny': ['inferior frontal gyrus', 'IFG', 'kora przedczołowa'],
+  'zakręt czołowy środkowy': ['PFC', 'middle frontal gyrus', 'MFG', 'kora przedczołowa w przedniej części', 'grzbietowo-boczna kora przedczołowa', 'DLPFC', 'dorsolateral prefrontal cortex'],
+  'zakręt czołowy dolny': ['PFC', 'inferior frontal gyrus', 'IFG', 'kora przedczołowa'],
   'zakręt czołowy dolny, część trójkątna': ['pars triangularis', 'Broca', 'ośrodek Broki'],
   'zakręt czołowy dolny, część wieczkowa': ['pars opercularis', 'Broca', 'ośrodek Broki'],
-  'zakręt przedśrodkowy': ['precentral gyrus', 'M1', 'kora ruchowa pierwszorzędowa', 'kora motoryczna', 'primary motor cortex'],
-  'zakręt prosty': ['gyrus rectus', 'kora przedczołowa'],
-  'biegun czołowy': ['frontal pole', 'kora przedczołowa'],
+  'zakręt przedśrodkowy': ['motor cortex', 'precentral gyrus', 'M1', 'kora ruchowa pierwszorzędowa', 'kora motoryczna', 'primary motor cortex'],
+  'zakręt prosty': ['PFC', 'vmPFC', 'brzuszno-przyśrodkowa kora przedczołowa', 'gyrus rectus', 'kora przedczołowa'],
+  'biegun czołowy': ['PFC', 'frontal pole', 'kora przedczołowa'],
   'płacik okołośrodkowy, część przednia': ['paracentral lobule'],
   'płacik okołośrodkowy, część tylna': ['paracentral lobule'],
-  'zakręt zaśrodkowy': ['postcentral gyrus', 'S1', 'kora somatosensoryczna pierwszorzędowa'],
+  'zakręt zaśrodkowy': ['somatosensory cortex', 'kora czuciowa', 'postcentral gyrus', 'S1', 'kora somatosensoryczna pierwszorzędowa'],
   'płacik ciemieniowy górny': ['superior parietal lobule', 'SPL'],
   'zakręt nadbrzeżny': ['supramarginal gyrus', 'SMG'],
   'zakręt kątowy': ['angular gyrus'],
@@ -115,15 +115,17 @@ export const ALIASY = {
   'zakręt wrzecionowaty, część potyliczna': ['fusiform gyrus', 'FFA'],
   // V1 leży wzdłuż bruzdy ostrogowej na klinku i zakręcie językowatym i sięga bieguna; Allen nie ma osobnej V1 (przegląd 2026-11-11:
   // „kora wzrokowa pierwszorzędowa” przy całym obszarze uczyła, że cały klinek to V1)
-  'biegun potyliczny': ['occipital pole', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
-  'klinek': ['cuneus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'biegun potyliczny': ['visual cortex', 'pole 17', 'occipital pole', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'klinek': ['visual cortex', 'pole 17', 'cuneus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
   // zakręt językowaty, nazwa anatomiczna gyrus lingualis (jego słowo, 2026-11-11: *jezykowaty ok*); dawna nazwa strony zostaje do szukania
-  'zakręt językowaty': ['zakręt językowy', 'lingual gyrus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
+  'zakręt językowaty': ['visual cortex', 'pole 17', 'zakręt językowy', 'lingual gyrus', 'kora wzrokowa V1 wzdłuż bruzdy ostrogowej', 'bruzda ostrogowa'],
   'zakręt potyliczny dolny': ['inferior occipital gyrus'],
   'zakręt potyliczny górny': ['superior occipital gyrus'],
   'zakręt obręczy': ['cingulate gyrus'],
   'zakręt obręczy, część przednia': ['anterior cingulate', 'ACC'],
   'zakręt obręczy, część tylna': ['posterior cingulate', 'PCC'],
+  'jądra uzdeczki': ['habenula', 'uzdeczka'],
+  'szyszynka': ['pineal gland'],
   'hipokamp': ['hippocampus', 'formacja hipokampa'],
   'zakręt przyhipokampowy': ['parahippocampal gyrus', 'PHG'],
   // Allen dzieli tu zakręty, a nie pola, więc kora śródwęchowa nie ma swojego wpisu (jego pytanie, 2027-01-01: *there is no kora śródwęchowa in the atlas?*)
@@ -141,8 +143,8 @@ export const ALIASY = {
   'ciało kolankowate przyśrodkowe': ['medial geniculate nucleus', 'MGN'],
   'jądro ogoniaste': ['caudate nucleus', 'prążkowie', 'striatum'],
   'skorupa': ['putamen', 'prążkowie', 'striatum', 'jądro soczewkowate'],
-  'gałka blada': ['globus pallidus', 'jądro soczewkowate'],
-  'jądro półleżące': ['nucleus accumbens', 'prążkowie brzuszne'],
+  'gałka blada': ['pallidum', 'globus pallidus', 'jądro soczewkowate'],
+  'jądro półleżące': ['ventral striatum', 'NAc', 'nucleus accumbens', 'prążkowie brzuszne'],
   'jądro niskowzgórzowe': ['subthalamic nucleus', 'STN'],
   'przedmurze': ['claustrum'],
   'istota czarna': ['substantia nigra'],

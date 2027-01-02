@@ -53,6 +53,7 @@ function konce(D, O, vol, i, j, w) {
 // każdego miejsca, Map koniec -> włókna w traktogramie; wlasne: to samo dla końców, które leżą w samym miejscu, a drugim końcem sięgają innego wybranego
 const PALEC = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
 export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
+  const nieMa = M.length ? M[0].nieMa : null;
   const cale = M.some((m) => m.duze || m.szuka) ? await wczytajCale(url) : null, K = new Set(M.filter((m) => !m.duze).flatMap((m) => m.kand));
   for (const m of M.filter((x) => x.szuka && !x.duze)) {
     const ile = new Map(), policzKoniec = (k, e) => { const q = ile.get(k) || [0, 0]; q[1]++; if (m.jest(...rozloz(e))) q[0]++; ile.set(k, q); };
@@ -70,6 +71,8 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
     const gr = new Map(), kora = i < 400 && j < 400 && !!w, przez = kora && stronaPar(i) !== stronaPar(j), wPary = kora && !przez && PARY.has(numer(i, j));
     for (let l = 0; l < a.length; l++) {
       const blada = (przez && odstep(w, l, -1) > 30) || (wPary && odstep(w, l, 1) >= 60 && !wSekcji(O, a[l], b[l]));
+      // połączenie, którego anatomia nie zna, odpada z obu stron: płat potyliczny wymieniał skorupę, a skorupa jego nie (audyt, 2027-01-02)
+      if (nieMa && (i >= 400 || j >= 400) && (nieMa(rozloz(a[l]), rozloz(b[l])) || nieMa(rozloz(b[l]), rozloz(a[l])))) continue;
       const p = zAnatomia(gdzie(a[l]), b[l]); let q = zAnatomia(gdzie(b[l]), a[l]); if (!p.length && !q.length) continue;
       const tu = p.filter((x) => !q.includes(x)), tam = q.filter((x) => !p.includes(x));
       // miejsce po obu stronach ma też włókna między swoimi półkulami: oba końce leżą w nim, ale po dwóch stronach; „między” mówi o różnych miejscach, więc je pomija
@@ -108,6 +111,7 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   // zlewa się w kłąb; płat i sieć biorą z pary od jednego do czterech
   const jedno = M.length === 1, gest = (m) => (jedno ? 1 : M.length < 3 ? 0.4 : M.length < 5 ? 0.3 : 0.2) / Math.sqrt(Math.max(1, m.kand.length));
   for (const g of wynik) {
+    g.sam = Math.min(g.wl.length, Math.max(1, Math.round(g.czesc * Math.max(palec ? 4 : 6, Math.round((palec ? 20 : 40) * g.s)))));   // ile miałaby, gdyby jej miejsce stało samo
     if (!g.male) { const x = Math.min(g.wl.length, g.liczba < 50 ? 1 : g.liczba < 200 ? 2 : g.liczba < 700 ? 3 : 4); g.ile = palec ? Math.ceil(x / 2) : x; continue; }
     const q = g.kon >= 0 ? 1 : gest(M[g.pocz]);
     // wiązka, w której są włókna pewne i blade, dzieli między nie tyle, ile miałaby jedna
@@ -116,7 +120,8 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   wynik.sort((a, b) => b.s - a.s);
   // duży zakręt obok innych miejsc zostawia swoje mocniejsze połączenia, bo włókna wszystkich jego parceli zakrywały resztę
   const mam = M.map(() => 0), swoich = M.map((m, i) => wynik.filter((g) => g.male && g.kon < 0 && g.pocz === i).length);
-  const male = wynik.filter((g) => g.male && (g.kon >= 0 || jedno || M[g.pocz].kand.length <= 3 || mam[g.pocz]++ < Math.ceil(swoich[g.pocz] / 2)));
+  // słabsze zostają po jednym włóknie, a nie znikają, bo spis tego samego miejsca zmieniał się z tym, co stało obok (audyt, 2027-01-02)
+  const male = wynik.filter((g) => g.male); for (const g of male) if (!(g.kon >= 0 || jedno || M[g.pocz].kand.length <= 3 || mam[g.pocz]++ < Math.ceil(swoich[g.pocz] / 2))) g.ile = 1;
   // płat i sieć mają ponad tysiąc wiązek, które razem dają pełną barwę i zakrywają mniejsze miejsce obok, więc każdy ich kawałek oddaje najpierw swoją
   // najsilniejszą, potem drugą i dalej, aż do sufitu; osobno te, które łączą wybrane miejsca, i te, które z nich wychodzą
   const przerzedz = (xs, sufit) => {
@@ -126,6 +131,9 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   };
   const duze = wynik.filter((g) => !g.male), sufity = palec ? [360, jedno ? 600 : 260] : [720, jedno ? 1400 : 560];
   const zost = male.concat(przerzedz(duze.filter((g) => g.kon >= 0), sufity[0]), przerzedz(duze.filter((g) => g.kon < 0), sufity[1])).sort((a, b) => b.s - a.s);
+  // liczone przed sufitem i tak, jakby miejsce stało samo, więc spis miejsca nie zależy od sąsiadów, a każda wiązka ze spisu ma na rysunku choć jedno włókno
+  const narysowane = M.map(() => new Map());
+  for (const g of zost) if (!g.luk && !g.kodDrogi) for (const [, , a, b] of g.male ? g.wl.slice(0, g.sam) : g.wl.slice(0, g.ile)) for (const x of g.ma) { const p = gdzie(a).includes(x), q = gdzie(b).includes(x), e = p && (!q || M[x].obie) ? b : q && !p ? a : null; if (e !== null) narysowane[x].set(e, (narysowane[x].get(e) || 0) + 1); }
   // sufit na całość, żeby telefon obracał mózg płynnie; każda wiązka, która została, zachowuje choć jedno włókno. Te, które łączą miejsca, mają swój, żeby w
   // obu trybach stało ich tyle samo
   const przytnij = (xs, sufit) => { const razem = xs.reduce((n, g) => n + g.ile, 0); for (const g of xs) { if (razem > sufit) g.ile = Math.max(1, Math.round(g.ile * sufit / razem)); g.wl.length = g.ile; } };
@@ -142,7 +150,7 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
         const p0 = od[l], p1 = od[l + 1] - 1, ile_ = M.map(() => 0), samo = M.map(() => 0);
         for (let i = p0; i <= p1; i++) {
           const a = pole(L, i * 3); if (!a) continue;
-          const s = L[i * 3] > 0 ? 1 : 0, kraj = i - p0 < 3 || p1 - i < 3, tu = []; M.forEach((m, x) => { if (m.wPolu && (ma[x] || kraj) && m.wPolu(a, s)) tu.push(x); });
+          const s = L[i * 3] > 0 ? 1 : 0, kraj = i - p0 < 3 || p1 - i < 3, tu = []; M.forEach((m, x) => { if (m.wPolu && ((ma[x] && !m.koncowe) || (kraj && (ma[x] || !m.drogi))) && m.wPolu(a, s)) tu.push(x); });
           for (const x of tu) { ile_[x] += kraj ? 2 : 1; if (tu.length === 1) samo[x]++; }
         }
         M.forEach((m, x) => { if (m.cala && m.cala.includes(kod) && (m.obie || (L[p0 * 3] > 0 ? 1 : 0) === m.str)) { ile_[x] += 2; samo[x]++; } });
@@ -162,8 +170,6 @@ export async function policz({ D, O, vol, url, M, pokaz, palec = PALEC }) {
   }
   // ile narysowanych włókien kończy się gdzie: spis brał liczby ze skanu, a rysunek bierze siłę z macierzy i jej logarytm, więc z zakrętu kątowego szła gruba fioletowa
   // wiązka, której nie było na liście (audyt, 2027-01-02)
-  const narysowane = M.map(() => new Map());
-  for (const g of zost) if (!g.luk && !g.kodDrogi) for (const [, , a, b] of g.wl) for (const x of g.ma) { const p = gdzie(a).includes(x), q = gdzie(b).includes(x), e = p && (!q || M[x].obie) ? b : q && !p ? a : null; if (e !== null) narysowane[x].set(e, (narysowane[x].get(e) || 0) + 1); }
   // same przerywane łuki: macierz podaje połączenie, a traktogram nie ma dla niego ani jednego włókna
   return { wiazki: zost, ile, partnerzy, przez, narysowane, pewni, pewniWlasni, wlasne, samLuk: zost.length > 0 && zost.every((g) => g.luk) };
 }
