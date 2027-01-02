@@ -32,39 +32,44 @@ export const NIE_STAD = { 'skorupa': 'płat potyliczny' };
 // Granica z przodu, w milimetrach MNI: jądro brzuszne przednie prowadzi do tylnych okolic przedczołowych [s:alexander1986-prefrontal-loop-through-va-md], a zakręt
 // czołowy środkowy sięga bieguna, więc jego przednia połowa odpada (anatom, 2027-01-01)
 export const DO_PRZODU = { 'jądro brzuszne przednie wzgórza': 30 };
-// drogi całego wzgórza, które dotyczą jądra; jądro spoza spisu nie wymienia żadnej. Przy stacji drogi słuchowej stała promienistość wzrokowa
-export const DROGI_JADRA = {
-  'ciało kolankowate boczne': ['or'], 'ciało kolankowate przyśrodkowe': [], 'jądro brzuszne tylno-boczne wzgórza': ['ml', 'trs'], 'jądro brzuszne tylno-przyśrodkowe wzgórza': ['trs'],
-  'jądro brzuszne boczne wzgórza': ['drtt', 'trs'], 'jądro brzuszne przednie wzgórza': ['tra'], 'jądro przyśrodkowo-grzbietowe wzgórza': ['tra'], 'jądra przednie wzgórza': ['tra'],
-};
 
-// co z czym łączy droga, której choć jeden koniec leży poza Połączeniami: struktury na jednym i na drugim końcu. Sama lista końców nie wystarcza, bo dwa miejsca
-// na tym samym końcu, piramida i nakrywka rdzenia przedłużonego, miałyby łączyć się ze sobą
-const MOZDZEK_BOK = ['część boczna półkuli móżdżku', 'część przyrobakowa móżdżku'], RDZEN = ['piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego'];
-export const LACZY = {
-  fx: [['hipokamp'], ['podwzgórze']], cst: [['zakręt przedśrodkowy', 'zakręt czołowy górny, część tylna'], RDZEN], cbt: [['zakręt przedśrodkowy', 'zakręt czołowy dolny, część wieczkowa'], RDZEN],
-  cptf: [['zakręt czołowy górny', 'zakręt czołowy środkowy'], ['część podstawna mostu', 'nakrywka mostu']], ml: [['nakrywka rdzenia przedłużonego'], ['wzgórze']], drtt: [['jądra głębokie móżdżku'], ['wzgórze']],
-  scp: [['jądra głębokie móżdżku'], ['jądro czerwienne', 'wzgórze']], psw: [['ciało suteczkowate'], ['jądra przednie wzgórza']],
-  nac: [['jądro półleżące'], ['gałka blada brzuszna', 'pole brzuszne nakrywki', 'zakręt obręczy, część przednia', 'zakręt oczodołowy przyśrodkowy', 'hipokamp', 'ciało migdałowate']],
-  mcp: [['część podstawna mostu'], MOZDZEK_BOK], icp: [['nakrywka rdzenia przedłużonego'], ['robak móżdżku', 'część przyrobakowa móżdżku']],
-  migd: [['ciało migdałowate'], ['podwzgórze', 'jądro łożyskowe prążka krańcowego', 'zakręt obręczy, część przednia', 'zakręt oczodołowy tylny', 'zakręt oczodołowy przyśrodkowy']],
-};
-
-// miejsca, do których traktogram nie ma ani jednego włókna, za którym stoi anatomia, a ich drogi są narysowane
+// miejsca, do których traktogram nie ma ani jednego włókna, za którym stoi anatomia
 export const TYLKO_DROGI = ['jądro półleżące', 'gałka blada', 'gałka blada, część zewnętrzna', 'gałka blada, część wewnętrzna'];
 
 // jedno zdanie o miejscu, z którego Atlas nie ma czego narysować
 export const SLOWA = {
-  'przedmurze': 'U makaka niemal cała kora, poza pierwszorzędową korą wzrokową i polem 1 kory czuciowej, wysyła włókna do przedmurza.',   // [s:hou2026-claustrum-nearly-all-cortex]
+  'przedmurze': 'U makaka niemal cała kora wysyła włókna do przedmurza.',   // [s:hou2026-claustrum-nearly-all-cortex]
   'ciało kolankowate przyśrodkowe': 'To stacja drogi słuchowej. Jej włókna biegną do kory słuchowej w zakręcie Heschla, ale skan ich nie pokazał.',   // [s:betts2022-auditory-pathway-relays]
   'jądro przyśrodkowo-grzbietowe wzgórza': 'Włókna między tym jądrem a korą przedczołową biegną w obie strony, ale na skanie prawie żadne się w nim nie kończy.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]
   'jądra przednie wzgórza': 'Przez te jądra ciała suteczkowate łączą się z zakrętem obręczy, ale skan nie pokazał tych włókien.',   // [s:metzger2013-md-prefrontal-anterior-cingulate]
   'jądro środkowo-pośrodkowe wzgórza': 'Włókna tego jądra biegną do prążkowia, a Atlas rysuje tylko włókna do kory.',   // [s:knierim2026-striatum-afferents]
   'jądro przypęczkowe wzgórza': 'Włókna tego jądra biegną do prążkowia, a Atlas rysuje tylko włókna do kory.',   // [s:knierim2026-striatum-afferents]
-  'jądro półleżące': 'To część prążkowia brzusznego, do którego biegną włókna z kory okołooczodołowej i z przedniej części zakrętu obręczy. Ze skanu Atlas nie ma tu żadnego włókna.',   // [s:haber2010-circuit-stations] [s:knutson2001-nacc-of-ventral-striatum]
+  'jądro półleżące': 'To część prążkowia brzusznego, do którego biegną włókna z kory okołooczodołowej i z przedniej części zakrętu obręczy. Współczesne atlasy włókien nie są jeszcze w stanie wiarygodnie ich pokazać.',   // [s:haber2010-circuit-stations] [s:knutson2001-nacc-of-ventral-striatum]
   'skorupa, część brzuszno-tylna': 'Ta część skorupy jest mała i w Atlasie nie kończy się w niej żadne włókno.',
   'ogon jądra ogoniastego': 'Do ogona jądra ogoniastego biegną włókna z płata skroniowego, ale skan ich nie pokazał.',   // [s:knierim2026-striatum-afferents]
 };
 // małe jądra, w których po obu stronach mózgu nie kończy się żadne włókno; wiersz obiecywał przy nich włókna do kory
 export const PUSTE = ['jądra linii pośrodkowej wzgórza', 'jądro łączące wzgórza', 'jądro grzbietowo-boczne wzgórza', 'pole przednie ciała migdałowatego', 'jądra środkowe ciała migdałowatego', 'jądro podstawno-przyśrodkowe ciała migdałowatego', 'jądro korowe przednie ciała migdałowatego', 'jądro korowe tylne ciała migdałowatego', 'jądro przyśrodkowe ciała migdałowatego', 'pole migdałowato-hipokampowe'];
 for (const n of PUSTE) SLOWA[n] = 'W połączeniach Atlasu nie ma włókna, które się tu kończy.';
+
+// Nazwane drogi, które biegną przez miejsce albo się w nim kończą (jego słowa, 2027-01-02: *why the pien doesnt just show the pathways?*). Miejsce na liście Obszarów pokazuje
+// ich włókna u siebie; wcześniej liczyły się tylko włókna, które się w nim kończą, więc pień był pusty, a Atlas odsyłał do Dróg. Źródła jak w `drogi.py`
+// [s:betts2022-corticospinal-corticobulbar-origin-target] [s:knierim2026-corticostriate-corticopontine] [s:dougherty2026-lemniscus-vpl-postcentral]
+// [s:knierim2026-peduncles-in-and-out] [s:knierim2026-superior-peduncle-output] [s:dragoi2026-retina-optic-nerve-lgn] [s:dragoi2026-optic-radiations-v1]
+const ZSTEPUJACE = ['cst', 'cbt', 'cptf'];
+export const PRZEBIEG = {
+  'pień mózgu': [...ZSTEPUJACE, 'ml', 'drtt', 'scp', 'mcp', 'icp'],
+  'śródmózgowie': [...ZSTEPUJACE, 'ml', 'drtt', 'scp'], 'nakrywka śródmózgowia': ['ml', 'drtt', 'scp'], 'jądro czerwienne': ['drtt', 'scp'],
+  'część podstawna mostu': [...ZSTEPUJACE, 'mcp'], 'nakrywka mostu': ['ml', 'drtt', 'scp'],
+  'piramida rdzenia przedłużonego': ['cst'], 'nakrywka rdzenia przedłużonego': ['ml', 'cbt', 'icp'],
+  'móżdżek': ['mcp', 'icp', 'scp', 'drtt'], 'jądra głębokie móżdżku': ['scp', 'drtt'], 'robak móżdżku': ['icp'], 'część przyrobakowa móżdżku': ['icp', 'mcp'], 'część boczna półkuli móżdżku': ['mcp'],
+  'hipokamp': ['fx'], 'podwzgórze': ['fx'], 'okolica guzowa podwzgórza': ['fx'],
+  'wzgórze': ['ml', 'drtt', 'scp'], 'jądro brzuszne tylno-boczne wzgórza': ['ml'], 'ciało kolankowate boczne': ['pw', 'or'],
+};
+// Droga, która zaczyna się w miejscu, a jej włókna ze skanu urywają się obok: promienistość wzrokowa wychodzi z ciała kolankowatego bocznego, a jej początki leżą w poduszce
+// wzgórza, kilka milimetrów dalej. Liczy się cała, po swojej stronie mózgu [s:dragoi2026-optic-radiations-v1]
+export const CALA = { 'ciało kolankowate boczne': ['or'] };
+// miejsca w linii środkowej: otwierają się z obiema połowami
+export const OBIE_POLOWY = ['pień mózgu', 'śródmózgowie', 'nakrywka śródmózgowia', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'móżdżek', 'robak móżdżku', 'część przyrobakowa móżdżku', 'część boczna półkuli móżdżku', 'jądra głębokie móżdżku', 'podwzgórze'];
+// barwa drogi w miejscu, przez które biegnie ich kilka; ta sama kropka stoi przy jej nazwie pod mózgiem
+export const BARWA_DROGI = { cst: '#f2c14e', cbt: '#f08a4b', cptf: '#d95d6a', ml: '#5fa8e6', drtt: '#7bc86c', scp: '#3fb6a8', mcp: '#b58be0', icp: '#e58fc0', fx: '#e8d6ae', or: '#e0736e', pw: '#8fd0e8' };

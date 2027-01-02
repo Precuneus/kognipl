@@ -59,7 +59,7 @@ const POD_KORA = [
   ['ciało migdałowate i podstawa przodomózgowia', ['ciało migdałowate', 'rozszerzone ciało migdałowate', 'podstawa przodomózgowia', 'jądra przegrody', 'jądro łożyskowe prążka krańcowego']],
   ['jądra podstawy', ['jądra podstawy', 'jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'gałka blada', 'gałka blada brzuszna', 'jądro półleżące', 'przedmurze', 'jądro niskowzgórzowe']],
   ['międzymózgowie', ['wzgórze', 'podwzgórze']],
-  ['pień mózgu', ['śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki']],
+  ['pień mózgu', ['pień mózgu', 'śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki']],
   // móżdżek jako całość, grupa Allena (CB), z częściami za nią; trzy konary móżdżku razem w pniu, gdzie Allen stawia górny przy śródmózgowiu
   // (przegląd 2026-11-11: nie było jednej odpowiedzi na pytanie o sieci móżdżku, a konary stały w dwóch grupach)
   ['móżdżek', ['móżdżek', 'robak móżdżku', 'część przyrobakowa móżdżku', 'część boczna półkuli móżdżku', 'jądra głębokie móżdżku']],
@@ -175,7 +175,8 @@ export function listaObszarow(REG, karty) {
   // karty w obszarze i w jego częściach, każda raz, i jego własna karta
   const ile = (i) => new Set([i].concat(REG.map((_, j) => j + 1).filter((j) => wGrupie(JAK, j, i))).flatMap((j) => (karty[j] || []).map((x) => x[1]))).size + (REG[i - 1][1] ? 1 : 0);
   const klucz = (i) => { const k = KLUCZOWE.indexOf(REG[i - 1][0]); return k < 0 ? 1000 + i : k; };
-  const porzadek = (a, b) => !!ZBIORY[b] - !!ZBIORY[a] || ile(b) - ile(a) || klucz(a) - klucz(b);
+  const wZbiorze = (i) => Object.values(ZBIORY).some((xs) => xs.includes(i));
+  const porzadek = (a, b) => !!ZBIORY[b] - !!ZBIORY[a] || wZbiorze(b) - wZbiorze(a) || ile(b) - ile(a) || klucz(a) - klucz(b);
   const numery = REG.map((_, j) => j + 1);
   const gdzie = (i) => { const [n, , plat] = REG[i - 1]; return plat || (POD_KORA.find(([, xs]) => xs.includes(n)) || ['inne pod korą'])[0]; };
   const grupy = new Map([...PLATY, ...POD_KORA.map(([g]) => g), 'inne pod korą'].map((g) => [g, []]));
@@ -187,7 +188,15 @@ export function listaObszarow(REG, karty) {
   // obscure regions in a block below*): jeden z 40 obszarów rysunków, obszar z kartą albo z kartami, które w nim leżą, albo jądro
   // z podręcznika (CZESTE); reszta schodzi do bloku pod nim, w tych samych grupach, część z nazwą swojej grupy
   const czesty = (i) => KLUCZOWE.includes(REG[i - 1][0]) || CZESTE.includes(REG[i - 1][0]) || ile(i) > 0;
-  return [...grupy].filter(([, xs]) => xs.length).map(([g, xs]) => [g + (GRUPY_INNE[g] ? '|' + GRUPY_INNE[g].join('|') : ''), xs.sort(porzadek).flatMap(zCzesciami).map((i) => [REG[i - 1][0], i, ALIASY[REG[i - 1][0]] || [], czesty(i), JAK[i] ? REG[JAK[i] - 1][0] : ''])]);
+  // pod korą całe drzewo stoi w pierwszym bloku, bo jądra wzgórza rozeszły się na dwa (jego słowa, 2027-01-02: *first, on the obszary list it should be: wzgorze, lgn and
+  // so on. same for the jadra podstawy*); w korze rzadsze zakręty zostają w bloku pod spodem, a część stoi zawsze pod swoją całością: głowa hipokampa leżała
+  // daleko od hipokampa, który wyglądał na liście jak całość bez części (audyt, 2027-01-02)
+  const zCaloscia = (i) => czesty(i) || (!!JAK[i] && !osobno(i) && zCaloscia(JAK[i]));
+  const pod = new Set(POD_KORA.map(([g]) => g)), glebokosc = (i) => { let n = 0; for (let x = JAK[i], r = i; ; r = x, x = JAK[x]) { if (x && !osobno(r)) { n++; continue; } return n + (wZbiorze(r) && Object.entries(ZBIORY).some(([z, xs]) => xs.includes(r) && gdzie(Number(z)) === gdzie(r)) ? 1 : 0); } };
+  return [...grupy].filter(([, xs]) => xs.length).map(([g, xs]) => {
+    const L = xs.sort(porzadek).flatMap(zCzesciami), P = L.map(glebokosc);
+    return [g + (GRUPY_INNE[g] ? '|' + GRUPY_INNE[g].join('|') : ''), L.map((i, k) => [REG[i - 1][0], i, ALIASY[REG[i - 1][0]] || [], pod.has(g) || zCaloscia(i), JAK[i] ? REG[JAK[i] - 1][0] : '', P[k], k + 1 < L.length && P[k + 1] > P[k]])];
+  });
 }
 // karty każdej sieci, w kolejności alfabetu, bez karty samej sieci
 export function kartySieci(KARTY) {

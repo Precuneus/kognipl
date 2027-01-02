@@ -23,14 +23,14 @@ export function wczytajPolaczenia(url) {
     const cen10 = kopia16(NP * 3, Int16Array), ei = kopia16(ne, Uint16Array), ej = kopia16(ne, Uint16Array);
     const bajty = (n) => { const a = b.subarray(o, o + n); o += n; return a; };
     const ew = bajty(ne), L = bajty(NV), R = bajty(NV), wierz = bajty(nv), fc = bajty(NP * NP);
-    const cen = new Float32Array((NP + 2) * 3);
+    const cen = new Float32Array((NP + 4) * 3);
     for (let i = 0; i < NP * 3; i++) cen[i] = cen10[i] / 10;
     // partnerzy włókien każdej parceli: [indeks, siła 0..1]
     const wlokna = Array.from({ length: NP }, () => []);
     for (let e = 0; e < ne; e++) { const w = ew[e] / 255; wlokna[ei[e]].push([ej[e], w]); wlokna[ej[e]].push([ei[e], w]); }
     const sasiad = Array.from({ length: NP }, () => new Map());
     wlokna.forEach((xs, i) => xs.forEach(([j, w]) => sasiad[i].set(j, w)));
-    wlokna.push([], []); sasiad.push(new Map(), new Map());
+    for (let i = 0; i < 4; i++) { wlokna.push([]); sasiad.push(new Map()); }
     return { NV, nv, NP, cen, L, R, wierz, fc, wlokna, sasiad, meta };
   });
   return obietnica;
@@ -75,8 +75,10 @@ export function wczytajCale(url) {
 // półkula parceli, 0 lewa i 1 prawa
 // 414 i 415 to przedmurze, którego macierz nie zna, więc jego włókna przychodzą z samego traktogramu; pisze je `przedmurze.py` w potoku rysunków Atlasu
 export const PRZEDMURZE = 414;
-export const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) || k === PRZEDMURZE ? 0 : 1);
-export const nrPod = (k) => (k >= PRZEDMURZE ? 7 : (k - 400) % 7);
+// 416 i 417: miejsce bez własnej parceli, przez które biegną nazwane drogi, jak pień mózgu (`PRZEBIEG` w `anatomia.js`)
+export const PRZEBIEGI = 416;
+export const stronaPar = (k) => (k < 200 || (k >= 400 && k < 407) || k === PRZEDMURZE || k === PRZEBIEGI ? 0 : 1);
+export const nrPod = (k) => (k >= PRZEBIEGI ? 8 : k >= PRZEDMURZE ? 7 : (k - 400) % 7);
 
 // indeks w macierzy wartości kanału półkuli: 1..200 parcela kory, 201..207 struktura pod korą
 export const indeks = (v, h) => (!v ? -1 : v <= 200 ? h * 200 + v - 1 : v === 208 ? PRZEDMURZE + h : 400 + h * 7 + v - 201);
@@ -87,8 +89,8 @@ export function dodajPrzedmurze(D, O, NAZWY, vol) {
   const a = NAZWY.indexOf('przedmurze'), [NX, NY, NZ] = O.wymiar, [X0, Y0, Z0] = O.poczatek, NV = NX * NY * NZ, s = [0, 0, 0]; let n = 0;
   const L = D.L.slice(), R = D.R.slice();
   for (let i = 0; i < NV; i++) if (vol[2 * NV + i] === a) { L[i] = R[i] = 208; s[0] += X0 + (i % NX) * O.krok; s[1] += Y0 + Math.floor(i / (NX * NZ)) * O.krok; s[2] += Z0 + (Math.floor(i / NX) % NZ) * O.krok; n++; }
-  D.L = L; D.R = R; D.meta.pod.push('przedmurze');
-  for (const h of [0, 1]) { D.meta.parcele[PRZEDMURZE + h] = [h, a, 0]; D.cen.set([(h ? -1 : 1) * s[0] / n, s[1] / n, s[2] / n], (PRZEDMURZE + h) * 3); }
+  D.L = L; D.R = R; D.meta.pod.push('przedmurze', '');
+  for (const h of [0, 1]) { D.meta.parcele[PRZEDMURZE + h] = [h, a, 0]; D.meta.parcele[PRZEBIEGI + h] = [h, 0, 0]; D.cen.set([(h ? -1 : 1) * s[0] / n, s[1] / n, s[2] / n], (PRZEDMURZE + h) * 3); }
   return D;
 }
 

@@ -40,24 +40,22 @@ export function wstegi(THREE, wl) {
   return g;
 }
 // W: { r, matowe, swiatlo }; uPx: pół najmniejszej szerokości na ekranie, w milimetrach na milimetr odległości, żeby cienkie włókno nie rwało się na
-// piksele. Ku brzegom wstęga ciemnieje, więc sąsiednie włókna odcinają się od siebie. uMoc i uS: światło, które biegnie włóknem w stronę, w którą
-// droga przewodzi, jego siła od 0 do 1 i przebyta droga w milimetrach; bez niego włókno świeci równo
-const ZERO = { value: 0 };
-export function matWstegi(THREE, kolor, W, uCzas, uPx, uMoc = ZERO, uS = ZERO) {
+// piksele. Ku brzegom wstęga ciemnieje, więc sąsiednie włókna odcinają się od siebie.
+export function matWstegi(THREE, kolor, W, uCzas, uPx) {
   const m = new THREE.MeshStandardMaterial({ color: kolor, vertexColors: true, roughness: W.matowe, metalness: 0, side: THREE.DoubleSide }); m.forceSinglePass = true;
   // bez mieszania barw, żeby włókno pewne i blade, które prześwituje, szły jednym programem karty graficznej: osobny powstawał dopiero pod palcem
   m.blending = THREE.NoBlending;
   m.onBeforeCompile = (s) => {
-    s.uniforms.uT = uCzas; s.uniforms.uR = { value: W.r }; s.uniforms.uSw = { value: W.swiatlo }; s.uniforms.uPx = uPx; s.uniforms.uMoc = uMoc; s.uniforms.uS = uS;
+    s.uniforms.uT = uCzas; s.uniforms.uR = { value: W.r }; s.uniforms.uSw = { value: W.swiatlo }; s.uniforms.uPx = uPx;
     s.vertexShader = 'attribute float aT; attribute float aS; attribute vec4 aK; varying float vS; uniform float uR; uniform float uPx; varying float vT; varying float vX; varying vec3 vBok; varying vec3 vKu;\n' + s.vertexShader.replace('#include <project_vertex>',
       'vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0); vec3 wt = normalize((modelViewMatrix * vec4(aK.xyz, 0.0)).xyz), wb = cross(wt, normalize(-mvPosition.xyz));\n'
       + '  float wl = length(wb); wb = wl > 0.001 ? wb / wl : vec3(1.0, 0.0, 0.0); vX = aK.w; vBok = wb; vKu = cross(wb, wt); vT = aT; vS = aS;\n'
       + '  mvPosition.xyz += wb * aK.w * max(uR, uPx * -mvPosition.z); gl_Position = projectionMatrix * mvPosition;');
-    s.fragmentShader = 'uniform float uT; uniform float uSw; uniform float uMoc; uniform float uS; varying float vS; varying float vT; varying float vX; varying vec3 vBok; varying vec3 vKu;\n' + s.fragmentShader
-      .replace('#include <clipping_planes_fragment>', 'if (vT > uT) discard;\n  float wx = clamp(vX, -1.0, 1.0), wz = sqrt(1.0 - wx * wx), fz = fract((vS - uS) / 48.0), pu = uMoc * (fz < 0.8 ? pow(fz / 0.8, 5.0) : 1.0 - smoothstep(0.8, 1.0, fz));\n#include <clipping_planes_fragment>')
-      .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.38 * uMoc), vec3(1.0, 0.95, 0.84), 0.75 * pu) * mix(1.0, wz, 0.55);')
+    s.fragmentShader = 'uniform float uT; uniform float uSw; varying float vS; varying float vT; varying float vX; varying vec3 vBok; varying vec3 vKu;\n' + s.fragmentShader
+      .replace('#include <clipping_planes_fragment>', 'if (vT > uT) discard;\n  float wx = clamp(vX, -1.0, 1.0), wz = sqrt(1.0 - wx * wx);\n#include <clipping_planes_fragment>')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n  diffuseColor.rgb = diffuseColor.rgb * mix(1.0, wz, 0.55);')
       .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(normalize(vBok) * wx + normalize(vKu) * wz); vec3 nonPerturbedNormal = normal;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (uSw + 0.9 * pu + 0.7 * clamp(1.0 - (uT - vT) / 0.2, 0.0, 1.0) * step(uT, 8.0));');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * (uSw + 0.7 * clamp(1.0 - (uT - vT) / 0.2, 0.0, 1.0) * step(uT, 8.0));');
   };
-  m.customProgramCacheKey = () => 'wstegi-2'; return m;
+  m.customProgramCacheKey = () => 'wstegi-3'; return m;
 }

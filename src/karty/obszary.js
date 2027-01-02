@@ -14,7 +14,9 @@ OBSZARY.push(...grupy);
 // Zbiór: całość, którą nazywa karta, złożona ze struktur różnych grup Allena, więc jej części zostają też w swoich grupach (istota czarna
 // w śródmózgowiu). Jądra podstawy (audyt 2026-12-26: student nie mógł zaznaczyć ich razem): prążkowie z jądrem półleżącym, gałka blada,
 // jądro niskowzgórzowe i istota czarna, jak na karcie Drogi jąder podstawy; przedmurze nie należy do żadnej z tych dróg
-const ZBIORY_ = { 'jądra podstawy': ['jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'jądro półleżące', 'gałka blada', 'gałka blada brzuszna', 'jądro niskowzgórzowe', 'istota czarna'] };
+const ZBIORY_ = { 'jądra podstawy': ['jądro ogoniaste', 'skorupa', 'skorupa, część brzuszno-tylna', 'jądro półleżące', 'gałka blada', 'gałka blada brzuszna', 'jądro niskowzgórzowe', 'istota czarna'],
+  // pień jako całość (jego słowa, 2027-01-02: *why the pien doesnt just show the pathways?*): do tej pory był tylko nagłówkiem listy
+  'pień mózgu': ['śródmózgowie', 'część podstawna mostu', 'nakrywka mostu', 'piramida rdzenia przedłużonego', 'nakrywka rdzenia przedłużonego', 'jądro dolne oliwki'] };
 Object.keys(ZBIORY_).forEach((n) => OBSZARY.push({ nazwa: n, plat: '', rodzaj: 'grupa' }));
 const numer = (n) => OBSZARY.findIndex((o) => o.nazwa === n) + 1;
 export const JAK = [0].concat(OBSZARY.map((o, i) => (i < O.obszary.length && O.obszary[i][3] ? numer(O.obszary[i][3]) : 0)));
