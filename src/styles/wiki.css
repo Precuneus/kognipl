@@ -766,6 +766,7 @@ html.roj-cicho *,html.roj-cicho *::before,html.roj-cicho *::after{animation:none
 .at-3d-podpisy svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.at-3d-podpisy line{stroke:rgba(236,226,206,.6);stroke-width:1}.at-3d-podpisy circle{fill:#ffd987}
 .at-3d-kier{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:500 13px/1 Brygada,serif;letter-spacing:.04em;color:#cfc8bb;background:rgba(14,13,11,.72);border-radius:7px;padding:5px 8px}
 .at-glowny:not(.at-gotow) .at-3d-podpisy{visibility:hidden}
+.at-3d-czesc{left:0;top:0;transform:none;will-change:transform;padding:4px 7px;font-size:12.5px;color:#e2ddd4}.at-3d-czesc::before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--c)}.at-3d-czesc i{font-style:normal;color:#a09888}
 .at-3d-stop{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.at-3d-stop small{font:italic 400 12.5px/1 Brygada,serif;color:#eadfca}.at-3d-stop .at-3d-bezp{color:#ffd987}
 /* pętla: trasa, którą teraz idzie światło, i krok, przy którym stoi; druga trasa schodzi w tło, niczego nie ruszając z miejsca */
 .at-3d-stop,[data-droga]{transition:opacity .5s,border-color .3s,background-color .3s}.at-3d-stop.at-3d-obok{opacity:.35}.at-3d-stop.at-3d-teraz{border-color:#ffd987;background:rgba(40,34,22,.94)}
